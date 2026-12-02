@@ -135,8 +135,8 @@ format:
 *   **CNRS ANR Rosaly Post-Doctoral Researcher (12/2025–2027):** A two-year project focused on the **mechanical characterization of hydrogels embeded with smooth muscle cells**, intended for use in understanding aneurysms at the [Laboratoire de Mécanique des Solides (LMS)](https://lms.ip-paris.fr/personnel/doctorants-post-doctorants), Polytechnique.
 *   **Post-Doctoral Position (09/2025–11/2025):** A three-month appointment at [I2M Bordeaux](https://www.bdx-poromechanics.com/involved-persons.html), dedicated to **multiscale modeling, HPC software deployment, and porous fluids**.
 <div class="button" style="margin-top: 15px;">
-  <a href="https://softtissuemechanix.github.io/home.html" target="_blank" class="btn btn-outline-primary rounded-pill">{{< iconify fa6-solid:person-chalkboard >}} <span class="button-text">LMS Group Website</span></a>
-  <a href="https://github.com/SoftTissueMechaniX/fenicsoft" target="_blank" class="btn btn-outline-primary rounded-pill">{{< iconify fa6-solid:book >}} <span class="button-text">fenicsoft code</span></a>
+  <a href="https://softtissuemechanix.github.io/home.html" target="_blank" class="btn btn-outline-primary rounded-pill"><span class="button-text">LMS Group Website</span></a>
+  <a href="https://github.com/SoftTissueMechaniX/fenicsoft" target="_blank" class="btn btn-outline-primary rounded-pill"><span class="button-text">fenicsoft code</span></a>
 </div>
 :::
 
