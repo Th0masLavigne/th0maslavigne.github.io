@@ -1,0 +1,19 @@
+---
+title: "FEniCS 2026: Poromechanics and Skin Micro-circulation"
+description: "I presented our research on the impact of mechanical loading on human skin micro-circulation using a FEniCSx implementation at FEniCS 2026 in Paris."
+date: "2026-06-18"
+categories: ["Conferences"]
+location: "Paris, France"
+image: "fenics2026.png"
+banner-fit: contain
+---
+
+I recently attended the **FEniCS 2026** conference in Paris, France, where I presented our work titled: *"Poromechanics to investigate the impact of mechanical loading on human skin micro-circulation: a FEniCSx implementation"* (T. Lavigne, et al.).
+
+This research focuses on utilizing a poromechanical approach to better understand the complex interactions between mechanical stress and micro-vascular blood flow in human skin. By leveraging the advanced computational capabilities of **FEniCSx**, we were able to implement this coupled framework efficiently. It was a fantastic opportunity to share our methodologies with the FEniCS community and discuss the numerical challenges associated with biomechanical modeling.
+
+::: {.btn-row}
+[{{< iconify fa6-regular:file-lines >}} Read the abstract](https://zenodo.org/records/20632492){.btn .btn-outline-primary .btn-sm}
+[{{< iconify ion:logo-github >}} Code on GitHub](https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement.git){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:globe >}} Conference website](https://fenicsproject.org/fenics-2026/){.btn .btn-outline-primary .btn-sm}
+:::

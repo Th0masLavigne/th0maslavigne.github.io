@@ -1,0 +1,24 @@
+---
+title: "PhD Defense: Biomechanical Response of Human Skin"
+description: "Successfully defended my thesis on hierarchical poromechanical modeling of skin micro-circulation."
+date: "2025-06-24"
+categories: ["Award"]
+image: "defense3.jpg"
+---
+
+I successfully defended my PhD thesis entitled **'Biomechanical Response of Human Skin: a Hierarchical Porous Media Framework'**. This work explored a novel two-compartment porous model to capture the interaction between tissue mechanics and microcirculatory response.
+
+I am deeply grateful to my supervisors—Stéphane Bordas, Pierre-Yves Rohan, and Giuseppe Sciumè—and the distinguished jury (Yohan Payan, Stéphane Avril, Silvia Budday, and others) for the rich discussions. This defense marks the transition from doctoral candidate to postdoctoral researcher. On to the next chapter in computational biomechanics!
+
+None of this would have been possible without the support of many incredible people. A heartfelt thank you to:
+
+- **My Funding:** The FNR (Grant AFR-FNR 17013812) for believing in this project.
+- **My Mentors:** My supervisors for their guidance.
+- **My Network:** My colleagues, friends, and family for their unwavering support.
+- **The Unsung Heroes:** The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.
+- **The Volunteers:** Thank you for participating into the research.
+
+::: {.btn-row}
+[{{< iconify fa6-solid:book >}} Full manuscript](/resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Defense slides](/resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
+:::

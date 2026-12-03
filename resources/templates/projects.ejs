@@ -1,0 +1,60 @@
+<!--
+  Projects template (used by projects.qmd). Data: projects/projects.yml
+  1) overview cards (ongoing / past)  2) one detailed section per project.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<%
+const groups = [['Ongoing', 'Ongoing projects'], ['Past', 'Past projects']];
+const isOngoing = p => String(p.status || '').toLowerCase() === 'ongoing';
+const ordered = items.filter(isOngoing).concat(items.filter(p => !isOngoing(p)));
+const total = ordered.length;
+const pad = n => (n < 10 ? '0' : '') + n;
+%>
+<div class="proj-app" id="project-overview">
+<% for (const [key, label] of groups) { const list = ordered.filter(p => (key === 'Ongoing') === isOngoing(p)); if (!list.length) continue; %>
+<h2 class="proj-group-title"><%- label %> <span class="count"><%- list.length %></span></h2>
+<div class="proj-grid">
+<% for (const p of list) { %>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#<%- p.id %>">
+<div class="pc-inner">
+<div class="pc-title"><span><%- p.emoji || '' %></span><span><%- p.title %></span></div>
+<div class="proj-badges"><% if (p.role) { %><span class="badge-role"><%- p.role %></span><% } %><% if (p.funding) { %><span class="badge-fund"><%- p.funding %></span><% } %></div>
+<div class="pc-desc"><%- p.summary || '' %></div>
+<span class="pc-more">Read more ↓</span>
+</div>
+</a>
+</article>
+<% } %>
+</div>
+<% } %>
+<h2 class="section-heading" style="margin-top:3.5rem">Project details</h2>
+<% let withImage = 0; ordered.forEach((p, k) => { const flip = p.image && (withImage++ % 2 === 1); %>
+<section id="<%- p.id %>" class="project-section<%= flip ? ' flip' : '' %>">
+<div class="project-layout<%= p.image ? '' : ' no-media' %>">
+<div class="project-text-col reveal">
+<span class="stm-num"><%- pad(k + 1) %> / <%- pad(total) %> · <%- p.status %></span>
+<h2><span><%- p.emoji || '' %></span> <span><%- p.title %></span></h2>
+<div class="proj-badges">
+<% if (p.role) { %><span class="badge-role"><%- p.role %></span><% } %>
+<% if (p.funding && p['funding-url']) { %><a class="badge-fund" href="<%- p['funding-url'] %>"><%- p.funding %></a><% } else if (p.funding) { %><span class="badge-fund"><%- p.funding %></span><% } %>
+</div>
+<div class="proj-text">
+
+<%= p.description || p.summary || '' %>
+
+</div>
+<% if (p.themes) { %><p class="proj-themes"><strong>Research themes:</strong> <%- p.themes %></p><% } %>
+<div class="btn-row">
+<% if (p.publications) { %><a class="btn btn-primary btn-sm" href="publications.html?search=<%- encodeURIComponent(p.publications) %>"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a><% } %>
+<a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a>
+</div>
+</div>
+<% if (p.image) { %><div class="project-media reveal">
+<div class="project-figure<%= p['image-fit'] === 'cover' ? ' cover' : '' %>"><img src="<%- p.image %>" alt="<%- p.title %>" loading="lazy"></div>
+</div><% } %>
+</div>
+</section>
+<% }) %>
+</div>

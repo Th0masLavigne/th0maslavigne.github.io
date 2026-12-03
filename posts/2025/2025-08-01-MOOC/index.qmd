@@ -1,0 +1,10 @@
+---
+title: "Certification: INRIA Reproducible Research"
+description: "Achieved certification in reproducible research methodologies for transparent and open science."
+date: "2025-08-01"
+categories: ["Education"]
+image: "mooc.png"
+banner-fit: contain
+---
+
+I have officially completed the MOOC certification **'Recherche reproductible : principes méthodologiques pour une science transparente'** provided by **INRIA**. This program focused on critical tools for modern open science, including Markdown, Git, and computational notebooks. My research workflow is now fully aligned with these principles, ensuring that all my poromechanical simulations and experimental datasets remain transparent, auditable, and reusable by the international scientific community.

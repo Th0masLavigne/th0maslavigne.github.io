@@ -1,0 +1,30 @@
+---
+# =====================================================================
+# NEWS TEMPLATE — how to add a news item:
+#   1. create a folder  posts/<YEAR>/<YYYY-MM-DD-short-name>/
+#   2. copy this file into it and rename it  index.qmd
+#   3. put your pictures in the same folder
+#   4. edit the fields below and write the text
+# The news page (news.qmd) picks it up automatically. A date in the
+# future shows the item under "Upcoming" until that day has passed.
+# =====================================================================
+title: "Your news title"
+description: "One or two sentences shown on the news page."
+date: "2026-01-31"              # YYYY-MM-DD (event date)
+# end-date: "2026-02-02"        # optional: last day of a multi-day event
+location: "City, Country"       # optional
+categories: ["Award"]           # e.g. Award, Conferences, Education, Graduation, Technical, Visiting
+image: "picture.jpg"            # optional: thumbnail on the news page + banner on top of the post
+# banner-fit: contain           # optional: show the whole picture (logos, portrait photos)
+# banner: false                 # optional: no banner on the post page
+# gallery: ["photo2.jpg", "photo3.jpg"]   # optional: extra pictures at the bottom
+---
+
+Write the news here in Markdown: **bold**, *italic*, [links](https://example.org), lists…
+
+Buttons (optional) — keep the `::: {.btn-row}` block around them:
+
+::: {.btn-row}
+[{{< iconify fa6-regular:file-lines >}} Abstract](https://zenodo.org){.btn .btn-outline-primary .btn-sm}
+[{{< iconify ion:logo-github >}} Code](https://github.com/Th0masLavigne){.btn .btn-outline-primary .btn-sm}
+:::

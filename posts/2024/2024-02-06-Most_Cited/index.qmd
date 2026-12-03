@@ -1,0 +1,16 @@
+---
+title: "Award: Most Cited Paper - Journal of Strain Analysis"
+description: "Our work on pantographic metamaterials awarded the 'Most Cited Paper' prize."
+date: "2024-02-06"
+categories: ["Award"]
+image: "2024_01_Most-cited-paper.jpg"
+banner-fit: contain
+---
+
+Our 2020 article, **'Poynting Effects in Pantographic Metamaterials Captured via Multiscale DVC'**, has been distinguished by the **'Most Cited Paper'** prize in the *Journal of Strain Analysis for Engineering Design*.
+
+This project, conducted with Patrick Auger under the direction of François Hild and Benjamin Smaniotto, utilized micro-CT and multiscale DVC to reveal local contraction mechanisms in architectured materials. It is rewarding to see this work continuing to serve as a reference for validating complex constitutive models.
+
+::: {.btn-row}
+[{{< iconify fa6-solid:book >}} Read the paper](https://doi.org/10.1177/0309324720976625){.btn .btn-outline-primary .btn-sm}
+:::

@@ -1,240 +1,124 @@
 ---
 title: "Teaching & Supervision"
-bibliography: resources/biblio/biblio_web.bib
 toc: false
-format:
-  html:
-    page-layout: full
+page-layout: full
 ---
 
-<style>
-  /* --- GLOBAL CARD COLOR THEME --- */
-  :root {
-    --card-bg: #f4f9fc; 
-    --card-border: #031C59; 
-    --text-main: #031C59; 
-  }
+<!-- Each entry is a `teaching-card`: copy one block (from ::::: to :::::) to add a new one.
+     The `card-media` part (picture) is optional. Styles: section 9 of resources/style_css_files/styles.css -->
 
-  /* This completely fixes the Dark Mode issue by catching all Quarto theme toggles */
-  html[data-bs-theme="dark"], 
-  body.quarto-dark,
-  [data-bs-theme="dark"] {
-    --card-bg: rgba(198, 198, 198, 0.1);
-    --card-border: #99ddff;
-    --text-main: #f3f3f3;
-  }
+::: {.page-intro}
+My teaching project covers continuum mechanics, the finite element method and biomechanics, with a pedagogy based on numerical simulation and open resources.
+:::
 
-  /* --- TEACHING & SUPERVISION CARD STYLES --- */
-  .teaching-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-left: 5px solid var(--card-border); /* Matches the Appointments timeline */
-    border-radius: 0 12px 12px 0; /* Matches the Appointments timeline */
-    overflow: hidden;
-    margin-bottom: 2rem;
-    margin-top: 1rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    color: var(--bs-body-color);
-  }
+## {{< iconify fa-solid:users >}} Student Supervision {.section-heading}
 
-  .teaching-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 15px rgba(0, 139, 210, 0.15);
-  }
+::::: {.teaching-card .reveal}
+::: {.card-text}
+### Research & Computational Mentorship
+[LMS (École polytechnique, CNRS) & I2M (Univ. Bordeaux) | 2024 – present]{.card-subtitle}
 
-  .teaching-card-body {
-    display: flex;
-    flex-direction: row;
-    padding: 1.5rem;
-    gap: 2rem;
-    align-items: center;
-  }
-  
-  .teaching-img-wrapper {
-    flex: 0 0 25%;
-    max-width: 250px;
-    text-align: center;
-  }
+-   **Lohitz Martinez De Marañon (L3, LMS, 2026):** computational modelling of an indented hydrogel — meshing and hyperelastic parameter identification compared with hydrogel indentation tests.
+-   **Gaspard Deremble (L3, École polytechnique Bachelor, LMS, 2025–26):** computational modelling of the cornea — advanced meshing and hyperelastic parameter gradient compared with corneal inflation tests.
+-   **Parsa Namazian (M1, LMS, 2025–26):** poromechanics of hydrogels — cell realignment during contraction.
+-   **Matthieu Lacour (M2, I2M, 2024):** co-supervision of his M2 internship on micro-fluidic chip design; computational mentoring (FEniCS) during his PhD since 2025.
+-   **Laura Liquette (contract researcher, I2M):** computational support for FEniCS-based finite element modelling.
+-   Training of students in collaborative development (Git issues/branches, code review, testing, documentation).
+:::
+:::::
 
-  .teaching-img-wrapper img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    object-fit: cover;
-  }
-  
-  .teaching-text {
-    flex: 1;
-  }
+## {{< iconify fa-solid:chalkboard-user >}} University Teaching {.section-heading}
 
-  .teaching-text h3 {
-    margin-top: 0;
-    color: var(--text-main);
-    font-weight: 700;
-    margin-bottom: 5px;
-    font-size: 1.4rem;
-  }
+::::: {.teaching-card .reveal}
+::: {.card-text}
+### Lecturer & Teaching Assistant — Biomechanics
+[École polytechnique — MELENCLI programme | January 2027]{.card-subtitle}
 
-  .teaching-text h5 {
-    color: var(--card-border);
-    font-weight: 600;
-    margin-bottom: 15px;
-    font-size: 1.05rem;
-  }
+-   **Biomechanics:** *Basis of continuum mechanics for the clinical track*.
+:::
+:::::
 
-  .teaching-text p, .teaching-text ul {
-    color: var(--bs-body-color);
-    font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 15px;
-  }
-  
-  .teaching-text ul {
-    padding-left: 1.5rem;
-  }
+::::: {.teaching-card .reveal}
+::: {.card-media}
+![](resources/images/places/ensam.jpg){fig-alt="ENSAM Paris"}
+:::
+::: {.card-text}
+### Lecturer & Teaching Assistant (*vacataire*)
+[Arts et Métiers, Paris campus | 2022 – 2025]{.card-subtitle}
 
-  .teaching-text li {
-    margin-bottom: 0.5rem;
-  }
+**88 h** (TD-equivalent) of lectures, tutorials and assessments across three levels, for the apprenticeship engineering track, the Mechanics M1, the national Master *Ingénierie de la santé* and the Biomechanics track (BME Paris).
 
-  /* List specific style for the Supervision section */
-  .supervision-list li {
-    margin-bottom: 1rem;
-  }
+-   **L3:** Mathematical analysis, production operations management
+-   **M1:** Solid mechanics
+-   **M2:** Dynamics, experimental methods, anatomy of the musculo-skeletal system, mechanical behaviour of biological tissues, mechanics of complex materials, mathematics for engineering
 
-  /* Mobile Stacking */
-  @media (max-width: 768px) {
-    .teaching-card {
-      border-radius: 12px;
-      border-left: 1px solid var(--card-border);
-      border-top: 5px solid var(--card-border);
-    }
-    .teaching-card-body {
-      flex-direction: column;
-      text-align: left;
-    }
-    .teaching-img-wrapper {
-      max-width: 100%;
-      margin-bottom: 1rem;
-    }
-  }
-</style>
+::: {.btn-row}
+[{{< iconify fa6-solid:file-lines >}} Detailed teaching record in my CV](resources/documents/cv/thomas_lavigne_cv_en.pdf){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+:::::
 
-:::: {style='margin-top: 3em;'}
-::::
+::::: {.teaching-card .reveal}
+::: {.card-media}
+![](resources/images/places/ens.jpg){fig-alt="ENS Paris-Saclay"}
+:::
+::: {.card-text}
+### Academic Tutor
+[École Normale Supérieure (ENS) Paris-Saclay | 2019 – 2020]{.card-subtitle}
 
-## {{< iconify fa-solid:users >}} &nbsp; Student Mentorship & Supervision
+Provided dedicated, tutored sessions for M1 students requiring additional academic support.
 
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-text">
-<h3>Research & Computational Mentorship</h3>
-<h5>LMS (École Polytechnique) & I2M (Univ. Bordeaux) | 2024 - Present</h5>
-<p>I actively supervise and mentor junior researchers, focusing on computational modelling, poromechanics, experimental needs, and rigorous software engineering practices (Git, CI/CD testing, code review):</p>
-<ul class="supervision-list">
-<li><strong>Matthieu Lacour (M2 & PhD - I2M):</strong> Co-supervised M2 internship on micro-fluidic chip design. Currently providing advanced computational mentoring for his PhD on Finite Element modelling using FEniCS.</li>
-<li><strong>Gaspard Deremble (L3 - LMS):</strong> Supervising the computational modelling of the cornea, including advanced meshing methods and hyper-elastic material parameter gradients.</li>
-<li><strong>Parsa Namazian (M1 - LMS):</strong> Supervising research on the poromechanics of hydrogels and cellular realignment during contraction.</li>
-<li><strong>Laura Liquette (Contractual Researcher - I2M):</strong> Providing computational supervision and technical support for FEniCS-based Finite Element modelling.</li>
-</ul>
-</div>
-</div>
-</div>
+-   **Subjects covered:** Physics, Mathematics, Mechanics, Practical Works, and Reporting methods.
+:::
+:::::
 
-:::: {style='margin-top: 3em;'}
-::::
+## {{< iconify fa-solid:book-open-reader >}} Preparatory Classes & Publications {.section-heading}
 
-## {{< iconify fa-solid:chalkboard-user >}} &nbsp; University Teaching
+::::: {.teaching-card .reveal}
+::: {.card-media .contain}
+![](resources/images/livre_prepa.jpg){fig-alt="Physics Prep Book"}
+:::
+::: {.card-text}
+### Textbook Co-Author
+[Éditions Ellipses | Physique-chimie PSI-PSI* | 2026]{.card-subtitle}
 
-<!-- ENSAM CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<img src="resources/images/places/ensam.jpg" alt="ENSAM Paris">
-</div>
-<div class="teaching-text">
-<h3>Lecturer & Teaching Assistant</h3>
-<h5>ENSAM Paris (BME Program & Apprentices) | 2022 - 2025</h5>
-<p>Delivered over 75 hours of teaching across L3, M1, and M2 university levels.</p>
-<ul>
-<li><strong>L3:</strong> Mathematics</li>
-<li><strong>M1:</strong> Basics in Solid Mechanics, Finite Element Modelling</li>
-<li><strong>M2:</strong> Dynamics, Informatics, Experimental Methods</li>
-</ul>
-</div>
-</div>
-</div>
+Co-authored the physics preparatory book *Oraux corrigés et commentés de Physique-Chimie PSI/PSI\** (Ellipses, 2026) for undergraduate students (Classes Préparatoires aux Grandes Écoles).
 
-<!-- ENS CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<img src="resources/images/places/ens.jpg" alt="ENS Paris-Saclay">
-</div>
-<div class="teaching-text">
-<h3>Academic Tutor</h3>
-<h5>École Normale Supérieure (ENS) Paris-Saclay | 2019 - 2020</h5>
-<p>Provided dedicated, tutored sessions for M1 students requiring additional academic support.</p>
-<ul>
-<li><strong>Subjects covered:</strong> Physics, Mathematics, Mechanics, Practical Works, and Reporting methods.</li>
-</ul>
-</div>
-</div>
-</div>
+The book provides physics problems, detailed corrections, and methodological comments to help students prepare for highly competitive entrance exams to prestigious French "Grandes Écoles" (X, ENS, CentraleSupélec, Mines-Ponts).
 
-:::: {style='margin-top: 3em;'}
-::::
+::: {.btn-row}
+[View the book {{< iconify fa-solid:arrow-right >}}](https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+:::::
 
-## {{< iconify fa-solid:book-open-reader >}} &nbsp; Preparatory Classes & Publications
+::::: {.teaching-card .reveal}
+::: {.card-media}
+![](resources/images/places/hoche.jpg){fig-alt="Lycée Hoche"}
+:::
+::: {.card-text}
+### Oral Examiner (Khôlleur)
+[Lycée Hoche, Versailles | 2018 – 2020]{.card-subtitle}
 
-<!-- PREP BOOK CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<img src="resources/images/livre_prepa.jpg" alt="Physics Prep Book">
-</div>
-<div class="teaching-text">
-<h3>Textbook Co-Author</h3>
-<h5>Éditions Ellipses | Physique-chimie PSI-PSI*</h5>
-<p>Co-authored the physics preparatory book <em>Oraux corrigés et commentés de Physique-Chimie PSI/PSI*</em> for undergraduate students (Classes Préparatoires aux Grandes Écoles).</p>
-<p>The book provides physics problems, detailed corrections, and methodological comments to help students prepare for highly competitive entrance exams to prestigious French "Grandes Écoles" (X, ENS, CentraleSupélec, Mines-Ponts).</p>
-<a href="https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm mt-2">View Book &nbsp; {{< iconify fa-solid:arrow-right >}}</a>
-</div>
-</div>
-</div>
+Conducted weekly oral examinations in Physics, Chemistry, and Engineering Sciences for *classes préparatoires* PCSI/PSI* students. Evaluated and guided students preparing for competitive national engineering entrance exams.
+:::
+:::::
 
-<!-- HOCHE CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<img src="resources/images/places/hoche.jpg" alt="Lycée Hoche">
-</div>
-<div class="teaching-text">
-<h3>Oral Examiner (Khôlleur)</h3>
-<h5>Lycée Hoche, Versailles | 2018 - 2020</h5>
-<p>Conducted weekly oral examinations in Physics, Chemistry, and Engineering Sciences for classes préparatoires students. Evaluated and guided students preparing for competitive national engineering entrance exams.</p>
-</div>
-</div>
-</div>
+## {{< iconify fa-solid:laptop-code >}} Training in Numerical Tools {.section-heading}
 
-:::: {style='margin-top: 3em;'}
-::::
+::::: {.teaching-card .reveal}
+::: {.card-text}
+### FEniCSx & GMSH Open-Source Tutorials and Trainings
+[Online tutorials (v0.9.0, v0.10.0 in progress) | I2M Bordeaux 2024 | LMS 2026]{.card-subtitle}
 
-## {{< iconify fa-solid:laptop-code >}} &nbsp; Advanced Computational Courses
+Designed comprehensive open-source Jupyter notebooks and tutorials teaching the use of **FEniCSx** and **GMSH** for finite element modelling. The course covers local installation, Docker deployment, and using Spack for High-Performance Computing (HPC) environments.
 
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-text">
-<h3>FEniCSx & GMSH Open-Source Tutorials</h3>
-<h5>Available Online (v0.9.0) | (v0.10.0 in progress)</h5>
-<p>Designed comprehensive open-source Jupyter notebooks and tutorials teaching the use of <strong>FEniCSx</strong> and <strong>GMSH</strong> for finite element modelling. The course covers local installation, Docker deployment, and using Spack for High-Performance Computing (HPC) environments.</p>
-<div style="display: flex; gap: 10px; margin-top: 15px;">
-<a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm">{{< iconify fa-solid:globe >}} Tutorial Website</a>
-<a href="https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm">{{< iconify ion:logo-github >}} GitHub Repository</a>
-</div>
-</div>
-</div>
-</div>
+-   Co-organizer & animator of the **FEniCSx–Gmsh Training Symposium** (I2M Bordeaux, September 2024).
+-   Co-animator of the **Git Training** workshop (LMS, 2026).
+
+::: {.btn-row}
+[{{< iconify fa-solid:globe >}} Tutorial website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
+[{{< iconify ion:logo-github >}} GitHub repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+:::::

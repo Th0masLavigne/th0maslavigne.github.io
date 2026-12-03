@@ -1,0 +1,97 @@
+---
+title: "Software & Open Data"
+toc: false
+page-layout: full
+---
+
+<!-- One `repo-card` per repository: copy a block (from ::: {.repo-card} to :::) to add one. -->
+
+::: {.page-intro}
+All the codes, anonymized *in vivo* data (GDPR-compliant) and tutorials of my work are publicly released. These resources initiated international collaborations (Univ. Leeds, IMT Atlantique).
+:::
+
+## {{< iconify fa6-solid:cubes >}} Library {.section-heading}
+
+:::::: {.repo-grid}
+::: {.repo-card .featured .reveal}
+#### {{< iconify ion:logo-github >}} fenicsoft — development lead (2025–)
+Finite element library for soft, biological and porous materials, built on `dolfin_mech` and FEniCS: compositional architecture (meshing, kinematics, materials, operators, problems, time integration), unit & integration tests (>95% coverage), Sphinx documentation, pre-commit (ruff, typing), Docker & Spack deployment, MPI compatibility. Developed at LMS (ANR ROSALY); the Git review workflow is also used to supervise interns.
+
+::: {.btn-row}
+[{{< iconify ion:logo-github >}} github.com/SoftTissueMechaniX/fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-primary .btn-sm}
+:::
+:::
+::::::
+
+## {{< iconify fa6-solid:code-branch >}} Public repositories (author & maintainer) {.section-heading}
+
+:::::: {.repo-grid}
+::: {.repo-card .reveal}
+#### {{< iconify ion:logo-github >}} FEniCSx_GMSH_tutorials
+Tutorials for installing and using FEniCSx and Gmsh: local installation, Docker, and Spack for HPC clusters.
+
+::: {.btn-row}
+[Repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials){.btn .btn-outline-primary .btn-sm}
+[Website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+
+::: {.repo-card .reveal}
+#### {{< iconify ion:logo-github >}} Dolfinx_Porous_Media
+Single and bi-compartment poro-elastic models of perfused soft tissues in FEniCSx (DOLFINx): companion code of the tutorial paper.
+
+::: {.btn-row}
+[Repository](https://github.com/Th0masLavigne/Dolfinx_Porous_Media){.btn .btn-outline-primary .btn-sm}
+[Related paper](publications.qmd#pub_fenics_2023){.btn .btn-outline-secondary .btn-sm}
+:::
+:::
+
+::: {.repo-card .reveal}
+#### {{< iconify ion:logo-github >}} 2-compartment-poromechanical-and-LDF-measurement
+Bi-compartment poromechanical model of human skin micro-circulation, with anonymized Laser Doppler Flowmetry data.
+
+::: {.btn-row}
+[Repository](https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement){.btn .btn-outline-primary .btn-sm}
+[Related paper](publications.qmd#pub_skin_2025){.btn .btn-outline-secondary .btn-sm}
+:::
+:::
+
+::: {.repo-card .reveal}
+#### {{< iconify ion:logo-github >}} Skin_porous_modelling
+Poromechanical model of *in vivo* human skin during extension tests.
+
+::: {.btn-row}
+[Repository](https://github.com/Th0masLavigne/Skin_porous_modelling){.btn .btn-outline-primary .btn-sm}
+[Related paper](publications.qmd#pub_strain_2024){.btn .btn-outline-secondary .btn-sm}
+:::
+:::
+
+::: {.repo-card .reveal}
+#### {{< iconify ion:logo-github >}} Porous_media_Generation
+*In silico* generation of synthetic porous microstructures and permeability simulations.
+
+::: {.btn-row}
+[Repository](https://github.com/Th0masLavigne/Porous_media_Generation){.btn .btn-outline-primary .btn-sm}
+[Related preprint](publications.qmd#pub_synthetic_2025){.btn .btn-outline-secondary .btn-sm}
+:::
+:::
+
+::: {.repo-card .reveal}
+#### {{< iconify ion:logo-github >}} Porous liquids
+Codes of *Mechanics of porous liquids with strain-dependent porosity*.
+
+::: {.btn-row}
+[Repository](https://github.com/Th0masLavigne/mechanics_of_porous_liquids_with_strain-dependent_porosity){.btn .btn-outline-primary .btn-sm}
+[Related preprint](publications.qmd#pub_porous_liquid_2026){.btn .btn-outline-secondary .btn-sm}
+:::
+:::
+::::::
+
+## {{< iconify fa6-solid:handshake-angle >}} Contributions & HPC {.section-heading}
+
+-   **`dolfin_mech`** (M. Genet, LMS): MPI fixes, refactoring proposal, Sphinx documentation.
+-   **HPC deployments of FEniCSx:** MCIA regional cluster (Bordeaux), Cassiopée (Arts et Métiers) and AION (Uni.lu) — see the [news post](posts/2025/2025-20-11-HPC/index.qmd).
+
+::: {.btn-row}
+[{{< iconify ion:logo-github >}} All my repositories](https://github.com/Th0masLavigne){.btn .btn-primary .btn-sm}
+:::

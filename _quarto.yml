@@ -1,29 +1,28 @@
 project:
   type: website
+  output-dir: docs
+  # Folders copied as-is to the website (PDFs, pictures, slides…).
+  # Pictures used inside posts/*.qmd are copied automatically.
   resources:
     - "resources"
-    - "posts"
-    - "projects"
-  output-dir: docs
 
-
-# https://icon-sets.iconify.design/ion/?icon-filter=social
+# Icons: https://icon-sets.iconify.design  (e.g. {{< iconify fa6-solid:book >}})
 website:
+  title: "Thomas Lavigne, PhD"
+  site-url: https://th0maslavigne.github.io/
+  description: "Thomas Lavigne, PhD in biomechanics (biomécanique), specialized in vascular mechanics, poromechanics, hydrogels, and numerical simulation (fenics and fenicsx). Personal research webpage presenting projects in FEniCSx, Gmsh, porous media modeling, publications, CV, and post-doctoral work at ENS Paris-Saclay, I2M Bordeaux, Université du Luxembourg, LMS Polytechnique, and the IBHGC laboratory at ENSAM Paris."
+  image: resources/images/profile/profile_1200.jpg
+  favicon: resources/images/profile/favicon.png
+  open-graph: true
   back-to-top-navigation: true
   page-navigation: true
   bread-crumbs: true
-  open-graph: true 
-  title: "Thomas Lavigne, PhD"
-  image: resources/images/profile_pic2.jpeg
-  favicon: resources/images/profile_pic2.jpeg
-  description: "Thomas Lavigne, PhD in biomechanics (biomécanique), specialized in vascular mechanics, poromechanics, hydrogels, and numerical simulation (fenics and fenicsx). Personal research webpage presenting projects in FEniCSx, Gmsh, porous media modeling, publications, CV, and post-doctoral work at ENS Paris-Saclay, I2M Bordeaux, Université du Luxembourg, LMS Polytechnique, and the IBHGC laboratory at ENSAM Paris."
-  site-url: https://th0maslavigne.github.io/
   navbar:
     right:
       - href: index.qmd
         text: Home
       - href: news.qmd
-        text: News 
+        text: News
       - text: Research
         menu:
           - href: projects.qmd
@@ -32,68 +31,70 @@ website:
             text: Publications & Outreach
           - href: talks.qmd
             text: Talks
+          - href: software.qmd
+            text: Software & Open Data
       - text: Academia
         menu:
           - href: teaching.qmd
             text: Teaching & Supervision
           - href: education.qmd
-            text: Academic & Research Appointments
+            text: Appointments, Education & Awards
       - text: CV
         menu:
-        - text: Academic CV (EN)
-          href: resources/documents/cv/thomas_lavigne_cv_en.pdf
-        - text: Academic CV (FR)
-          href: resources/documents/cv/thomas_lavigne_cv_fr.pdf
-        - text: Narrative CV (2025)
-          href: resources/documents/cv/Narrative_CV_Lavigne.pdf
-        target: _blank
+          - text: Academic CV (EN)
+            href: resources/documents/cv/thomas_lavigne_cv_en.pdf
+          - text: Academic CV (FR)
+            href: resources/documents/cv/thomas_lavigne_cv_fr.pdf
+          - text: Narrative CV (2025)
+            href: resources/documents/cv/Narrative_CV_Lavigne.pdf
       - text: "{{< iconify ion:logo-github >}}"
         href: https://github.com/Th0masLavigne
+        aria-label: GitHub
       - text: "{{< iconify ion:flame-sharp >}}"
         href: https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html
-  page-footer: 
-    right: |
-      <ul style="list-style-type: none; padding: 0; margin: 0;">
-        <li>📍 <a href="https://lms.ip-paris.fr">Laboratoire de Mécanique des Solides</a> </li>
-        <li>📧 <a href="mailto:thomas.lavigne@polytechnique.edu">thomas.lavigne@polytechnique.edu</a></li>
-      </ul>
-
+        aria-label: FEniCSx & GMSH tutorials
+  page-footer:
+    left: |
+      <small>
+        &copy; 2026 Thomas Lavigne — All rights reserved.<br>
+        <a href="https://quarto.org/">Built with Quarto</a>
+      </small>
     center:
       - icon: github
         href: https://github.com/Th0masLavigne
-      - icon: twitter
+        aria-label: GitHub
+      - icon: twitter-x
         href: https://x.com/Thomas_Lavigne_
+        aria-label: X (Twitter)
       - icon: linkedin
         href: https://www.linkedin.com/in/thomas-l-7a6608109/
+        aria-label: LinkedIn
       - text: "{{< iconify fa-brands:orcid >}}"
         href: https://orcid.org/0000-0003-2690-3542
+        aria-label: ORCID
       - icon: mortarboard
         href: https://scholar.google.com/citations?user=FYXQf_UAAAAJ
+        aria-label: Google Scholar
       - text: "{{< iconify simple-icons:researchgate >}}"
         href: https://www.researchgate.net/profile/Thomas-Lavigne-2
-
-    left: |
-      <small>
-        &copy; 2025 Thomas Lavigne — All rights reserved.<br>
-        <a href="https://quarto.org/">Built with Quarto</a>
-      </small>
-
+        aria-label: ResearchGate
+    right: |
+      <ul style="list-style-type: none; padding: 0; margin: 0;">
+        <li>📍 <a href="https://lms.ip-paris.fr">Laboratoire de Mécanique des Solides</a></li>
+        <li>📧 <a href="mailto:thomas.lavigne@polytechnique.edu">thomas.lavigne@polytechnique.edu</a></li>
+      </ul>
 
 # https://quarto.org/docs/output-formats/html-themes.html
 format:
   html:
-    email-obfuscation: javascript
     theme:
-      light: [flatly,resources/style_css_files/style_site.scss]
-      dark: [darkly,resources/style_css_files/style_site_dark.scss]
+      light: [flatly, resources/style_css_files/style_site.scss]
+      dark: [darkly, resources/style_css_files/style_site_dark.scss]
     respect-user-color-scheme: false
     css: resources/style_css_files/styles.css
+    # Global JavaScript (carousel, news/talks timeline, publications, animations)
+    include-after-body: resources/style_css_files/site-scripts.html
+    email-obfuscation: javascript
+    link-external-newwindow: true   # every external link opens in a new tab
     toc: true
     smooth-scroll: true
-#     include-after-body:
-#       text: |
-#         <script type="application/javascript" src="resources/style_css_files/custom_hal.js"></script>
-#         <script type="application/javascript" src="resources/style_css_files/carousel.js"></script>
-
-# header-includes:
-#   - <script src="resources/style_css_files/carousel.js"></script>

@@ -1,0 +1,42 @@
+# =====================================================================
+# HOME-PAGE CAROUSEL — one entry per slide, shown in this order.
+#
+#   title      : slide title (mandatory)
+#   image      : picture path from the site root (mandatory).
+#                Landscape pictures ≥ 1200 px wide work best.
+#   text       : one short sentence (Markdown allowed, hidden on phones)
+#   chip       : small red label above the title (optional)
+#   link       : page opened by the link under the text (optional)
+#   link-text  : text of that link (default "Discover more")
+#   fit        : "cover"   → fills the frame, edges may be cropped (default)
+#                "contain" → whole picture visible on a blurred background
+#                            (use it for diagrams and square pictures)
+#   position   : which part stays visible with fit: cover, e.g. "50% 70%"
+#                (horizontal% vertical%), default "50% 50%"
+#   alt        : short description of the picture for screen readers
+# =====================================================================
+
+- title: "PhD Graphical Abstract"
+  image: "resources/images/misc/ETA_background.jpeg"
+  alt: "Graphical abstract: a forearm in a virtual lab with skin micro-circulation and damage maps"
+  chip: "PhD 2022–2025"
+  text: "Coupling biology and mechanics in human skin to understand pressure-ulcer onset."
+  link: "projects.html#skin"
+  link-text: "Discover the project"
+
+- title: "Human Skin as a Porous Network"
+  image: "resources/images/backgrounds/background_skin_1600.jpg"
+  alt: "Artistic view of the porous microstructure of human skin"
+  chip: "Poromechanics"
+  text: "Think of the skin as a living sponge filled with tiny blood vessels, squeezed under load."
+  link: "publications.html?search=Skin"
+  link-text: "Related publications"
+
+- title: "Soft Matter & Numerical Methods"
+  image: "resources/images/carousel/soft_matter_methods.jpg"
+  alt: "Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy"
+  fit: "contain"
+  chip: "LMS · Soft Tissue Biomechanics"
+  text: "Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package."
+  link: "https://softtissuemechanix.github.io/research.html#others"
+  link-text: "See the group's research"

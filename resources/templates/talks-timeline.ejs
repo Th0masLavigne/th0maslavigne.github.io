@@ -1,0 +1,59 @@
+<!--
+  Talks listing template (used by talks.qmd). Data: resources/talks/talks.yml
+  Cards are rendered in a hidden box; site-scripts.html then moves each one
+  to "Upcoming" or "Past" by comparing its date with TODAY.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<%
+const ICONS = { slides: ['fa6-solid:person-chalkboard', 'Slides'], abstract: ['fa6-regular:file-lines', 'Abstract'],
+  poster: ['fa6-regular:image', 'Poster'], video: ['fa6-brands:youtube', 'Video'], code: ['fa6-solid:code', 'Code'] };
+function linkRow(o) {
+  let html = '';
+  for (const key of Object.keys(ICONS)) {
+    const list = [].concat(o[key] || []);
+    list.forEach((url, k) => {
+      const label = ICONS[key][1] + (list.length > 1 ? ' ' + (k + 1) : '');
+      html += '<a class="btn btn-outline-primary btn-sm" href="' + url + '"><iconify-icon icon="' + ICONS[key][0] + '"></iconify-icon> ' + label + '</a>';
+    });
+  }
+  return html ? '<div class="btn-row">' + html + '</div>' : '';
+}
+%>
+<div class="news-app talks-app">
+<div class="news-filters" aria-label="Filter by type"></div>
+<div class="news-upcoming-section">
+<h2 class="news-heading"><span class="news-pulse" aria-hidden="true"></span> Upcoming <span class="count count-upcoming">0</span></h2>
+<div class="news-upcoming"></div>
+<p class="news-empty empty-upcoming">No upcoming talks currently scheduled.</p>
+</div>
+<h2 class="news-heading">Past <span class="count count-past">0</span></h2>
+<div class="news-timeline news-past"></div>
+<p class="news-empty empty-past" hidden>Nothing here yet.</p>
+<div class="news-source" hidden>
+<% for (const ev of items) { const talks = ev.talks || [ev]; %>
+<article class="news-card reveal" data-date="<%= ev.date %>" data-end="<%= ev['end-date'] ? String(ev['end-date']).slice(0, 10) : '' %>" data-cats="<%= ev.category || '' %>" data-month-only="<%= ev['month-only'] ? 'true' : '' %>">
+<div class="news-inner">
+<div class="news-date" aria-hidden="true"><span class="d"></span><span class="m"></span><span class="y"></span></div>
+<div class="news-body">
+<div class="news-meta">
+<% if (ev.category) { %><span class="news-cat"><%= ev.category %></span><% } %>
+<% if (ev.location) { %><span class="news-loc">📍 <%= ev.location %></span><% } %>
+<% if (ev.award) { %><span class="news-cat award">🏆 <%- ev.award %></span><% } %>
+</div>
+<h3 class="talk-event"><% if (ev.website) { %><a href="<%- ev.website %>"><%- ev.event %> <iconify-icon icon="fa6-solid:arrow-up-right-from-square" style="font-size:.7em"></iconify-icon></a><% } else { %><%- ev.event %><% } %></h3>
+<% for (const t of talks) { %>
+<div class="talk-item">
+<div class="t"><%- t.title %></div>
+<% if (t.authors) { %><div class="a"><%- t.authors %></div><% } %>
+<% if (ev.talks) { %><%= linkRow(t) %><% } %>
+</div>
+<% } %>
+<%= linkRow(ev) %>
+<span class="news-countdown" hidden></span>
+</div>
+</div>
+</article>
+<% } %>
+</div>
+</div>

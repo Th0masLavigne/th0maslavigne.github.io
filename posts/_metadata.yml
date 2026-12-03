@@ -1,0 +1,14 @@
+# =====================================================================
+# Shared settings for every news post (posts/YYYY/<folder>/index.qmd).
+# The filter below automatically adds, from each post's front matter:
+#   image     -> picture banner under the title   (banner-fit: contain for logos / portrait pictures,
+#                                                   banner: false to hide it)
+#   location  -> "📍 place" line
+#   gallery   -> grid of extra pictures at the end
+# and a "← All news" button at the bottom.
+# =====================================================================
+toc: false
+lightbox: auto
+date-format: "D MMMM YYYY"
+filters:
+  - _post-layout.lua

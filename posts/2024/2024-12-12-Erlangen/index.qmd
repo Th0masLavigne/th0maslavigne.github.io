@@ -1,0 +1,13 @@
+---
+title: "Visiting Brainiacs Laboratory at FAU"
+description: "A collaborative week in Erlangen exploring brain experimentation and computational modeling."
+date: "2024-12-12"
+categories: ["Visiting"]
+location: "Erlangen, Germany"
+image: "furth_1400.jpg"
+gallery: ["erlangen_1400.jpg", "nuremberg_1400.jpg"]
+---
+
+Thanks to collaborations with **Pr. Silvia Budday**, I spent a productive week visiting the state-of-the-art laboratory of the **Brainiacs** research team at the University of Erlangen-Nuremberg (FAU). This highly collaborative visit allowed me to gain in-depth exposure to advanced brain experimentation and modeling techniques.
+
+We discussed joint initiatives regarding **brain shift modeling** and the integration of DVC-based strain tracking into surgical navigation frameworks. A great step forward for our cross-border brain mechanics research.

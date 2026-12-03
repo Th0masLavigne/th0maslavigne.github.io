@@ -1,0 +1,25 @@
+---
+title: "Excellent Thesis Award & PhD Graduation"
+description: "Honored to receive the Excellent Thesis Award at the 2025 University of Luxembourg Graduation."
+date: "2025-12-10"
+categories: ["Award", "Graduation"]
+location: "Luxembourg"
+image: "ETA.JPG"
+gallery: ["ETA2.JPG", "ETA3.JPG"]
+---
+
+On December 10, 2025, I officially received my doctoral diploma during the University of Luxembourg’s PhD Graduation ceremony. I am incredibly honored to announce that I was also the recipient of an **Excellent Thesis Award (ETA)**, recognizing the quality and impact of my doctoral work.
+
+It was a privilege to be called on stage to accept this prize and present a portion of my research to an audience including the Rector, Vice-Rector, and the Minister of Higher Education. This milestone belongs to the entire Legato and IBHGC teams.
+
+None of this would have been possible without the support of many incredible people. A heartfelt thank you to:
+
+- **My Funding:** The FNR (Grant AFR-FNR 17013812) for believing in this project.
+- **My Mentors:** My supervisors for their guidance.
+- **My Network:** My colleagues, friends, and family for their unwavering support.
+- **The Unsung Heroes:** The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.
+- **The Volunteers:** Thank you for participating into the research.
+
+::: {.btn-row}
+[{{< iconify fa6-brands:youtube >}} Watch the ceremony recording](https://www.youtube.com/live/2Aq1HwV_Lv8){.btn .btn-outline-primary .btn-sm}
+:::

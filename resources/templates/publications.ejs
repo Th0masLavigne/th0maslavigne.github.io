@@ -1,0 +1,61 @@
+<!--
+  Publications template (used by publications.qmd). Data: resources/biblio/bibliography.yml
+  Every publication becomes a card; the year tabs, the search box and the
+  detail pop-up are handled by resources/style_css_files/site-scripts.html.
+  A leading "[...]" in a title (e.g. "[PREPRINT] My title") is shown as a red label.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<%
+function split(title) { const m = /^\s*\[([^\]]+)\]\s*(.*)$/.exec(title || ''); return m ? [m[1], m[2]] : ['', title || '']; }
+function doiUrl(d) {
+  d = String(d || '').trim();
+  if (/^https?:/.test(d)) return d;
+  if (/^10\./.test(d)) return 'https://doi.org/' + d;
+  if (/^hal-/.test(d)) return 'https://hal.science/' + d;
+  return '';
+}
+const sorted = items.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
+%>
+<section id="pub-app" class="pub-app">
+<div class="pub-toolbar">
+<input type="search" class="pub-search" placeholder="Search a title, an author, a keyword…" aria-label="Search publications">
+<span class="pub-count"></span>
+</div>
+<div class="pub-tabs" role="tablist" aria-label="Filter by year"></div>
+<div class="pub-folder">
+<div class="pub-grid">
+<div class="pub-filter-note" hidden>Showing publications related to <strong></strong> <button type="button" class="btn btn-outline-primary btn-sm">Clear filter ✕</button></div>
+<% for (const pub of sorted) { const [status, title] = split(pub.title); const url = doiUrl(pub.doi); const search = [pub.title, pub.authors, pub.journal, pub.keywords, pub.abstract, pub.year, pub.hal].join(' ').toLowerCase(); %>
+<article class="pub-card" id="<%- pub.id %>" data-year="<%- pub.year %>" data-search="<%- search %>" tabindex="0" role="button" aria-label="<%- title %>">
+<% if (pub.image) { %><img class="pub-card-img" src="<%- pub.image %>" alt="" loading="lazy"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal"><%- pub.journal %></span></div><% } %>
+<div class="pub-card-info">
+<% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
+<div class="pub-card-title"><%- title %></div>
+<div class="pub-card-authors"><%- pub.authors %></div>
+<div class="pub-card-journal"><%- pub.journal %> · <%- pub.year %></div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media"><% if (pub.image) { %><img src="<%- pub.image %>" alt="First page of the article"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal"><%- pub.journal %></span></div><% } %></div>
+<div class="pub-detail-info">
+<% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
+<h3 class="pub-detail-title"><%- title %></h3>
+<p><strong>Authors:</strong> <%- pub.authors %></p>
+<p><span class="pub-tag"><%- pub.journal %></span><span class="pub-tag alt"><%- pub.year %></span></p>
+<% if (pub.keywords) { %><p style="font-size:.9rem"><strong>Keywords:</strong> <em><%- String(pub.keywords).split('|').map(k => k.trim()).join(' · ') %></em></p><% } %>
+<% if (url || pub.hal || pub.pdf) { %><div class="btn-row">
+<% if (url) { %><a class="btn btn-primary btn-sm" href="<%- url %>" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (<%- pub.doi %>)</a><% } %>
+<% if (pub.hal) { %><a class="btn btn-outline-primary btn-sm" href="https://hal.science/<%- pub.hal %>" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (<%- pub.hal %>)</a><% } %>
+<% if (pub.pdf) { %><a class="btn btn-outline-primary btn-sm" href="<%- pub.pdf %>" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:file-pdf"></iconify-icon> PDF</a><% } %>
+</div><% } %>
+<% if (pub.abstract) { %><h4 style="margin-top:1.4rem">Abstract</h4><p class="pub-abstract"><%- pub.abstract %></p><% } %>
+</div>
+</div>
+</div>
+</article>
+<% } %>
+<p class="pub-empty" hidden>No publication matches your search.</p>
+</div>
+</div>
+</section>

@@ -1,0 +1,17 @@
+---
+title: "FEniCSx 0.9.0 available on MCIA Curta Cluster"
+description: "Leading the deployment of FEniCSx for high-performance computing at I2M Bordeaux."
+date: "2025-11-20"
+categories: ["Technical"]
+location: "Bordeaux, France"
+image: "fenics2.png"
+banner-fit: contain
+---
+
+As part of my postdoctoral responsibilities at I2M, I have successfully compiled and installed **FEniCSx 0.9.0** on the **MCIA Curta cluster**. This installation ensures that researchers can leverage the most recent improvements in finite element solving without managing complex local environments or containers.
+
+The module includes the full stack (DOLFINx, Basix, UFL, FFCx) and scientific libraries like Neper and nlopt. Users can now load the environment via `module load fenicsx`. I have also released a set of tutorials to help users get started with HPC-based poromechanical simulations.
+
+::: {.btn-row}
+[{{< iconify ion:flame-sharp >}} HPC tutorials](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/){.btn .btn-outline-primary .btn-sm}
+:::

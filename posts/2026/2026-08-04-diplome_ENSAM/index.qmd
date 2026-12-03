@@ -1,0 +1,21 @@
+---
+title: "PhD Graduation Ceremony: Arts et Métiers (ENSAM)"
+description: "Celebrating the conclusion of my cotutelle journey with a second graduation ceremony in Paris."
+date: "2026-04-08"
+categories: ["Graduation"]
+location: "Paris, France"
+image: "group_picture.jpeg"
+banner-fit: contain
+---
+
+Following my graduation in Luxembourg last December, I was honored to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my **cotutelle journey** between the University of Luxembourg and **Arts et Métiers (ENSAM Paris)**, in collaboration with I2M Bordeaux.
+
+Navigating a joint PhD across borders was a challenging but incredibly rewarding experience, allowing me to bridge two academic cultures. This ceremony was the perfect way to celebrate the 'French side' of my research on skin biomechanics alongside the colleagues and friends who made this journey possible.
+
+None of this would have been possible without the support of many incredible people. A heartfelt thank you to:
+
+- **My Funding:** The FNR (Grant AFR-FNR 17013812) for believing in this project.
+- **My Mentors:** My supervisors for their guidance.
+- **My Network:** My colleagues, friends, and family for their unwavering support.
+- **The Unsung Heroes:** The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.
+- **The Volunteers:** Thank you for participating into the research.

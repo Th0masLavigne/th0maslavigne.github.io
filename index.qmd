@@ -1,300 +1,232 @@
 ---
-title: ""
-bibliography: resources/biblio/biblio_web.bib
+title: "Thomas Lavigne, PhD"
+pagetitle: "Thomas Lavigne, PhD — Biomechanics & Computational Modeling"
 toc: false
+title-block-style: none
+page-layout: custom
+# Carousel: slides are listed in resources/carousel/carousel.yml
+listing:
+  id: home-carousel
+  contents: resources/carousel/carousel.yml
+  template: resources/templates/carousel.ejs
+  sort: false
+  page-size: 50
 format:
   html:
-    page-layout: custom
     include-in-header:
       - text: |
           <meta name="google-site-verification" content="tU9wtzWA1tzRdwTl-Sqo-j5PqUVDTz4gUn_Xy9Pji1Q" />
           <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
           <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    include-after-body:
-      - text: |
-            <script type="application/javascript" src="resources/style_css_files/custom_hal.js"></script>
-            <script type="application/javascript" src="resources/style_css_files/carousel.js"></script>
 ---
 
 <style>
-  body {
-    margin: 0;
-    background-color: transparent;
-    }
-
-  #quarto-content, .quarto-container, .page-layout-custom { background-color: transparent !important; }
-
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
-    background-image: 
-      linear-gradient(rgba(3, 28, 89, 0.1), rgba(3, 28, 89, 0.3)), 
-      url("resources/images/backgrounds/background_skin.JPG");
-    background-size: cover; 
-    background-position: center center;
-    background-repeat: no-repeat;
-  }
-
-  nav.navbar {
-    background: rgba(3, 28, 89, 0.85) !important; backdrop-filter: blur(10px); 
-    -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none !important;
-  }
-  
-  .main-sheet {
-    background-color: var(--bs-body-bg) !important; position: relative; z-index: 1;
-    width: 100vw !important; max-width: 100vw !important;
-    margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
-    margin-top: 45vh !important; border-radius: 30px 30px 0 0 !important;
-    padding: 3rem 5% !important; box-shadow: 0px -15px 40px rgba(0,0,0,0.2); transition: background-color 0.4s ease; 
-  }
-
-  @media (min-width: 992px) { .main-sheet { padding-left: 15vw !important; padding-right: 15vw !important; } }
-  @media (min-width: 1400px) { .main-sheet { padding-left: 22vw !important; padding-right: 22vw !important; } }
-
-  .hero-container { text-align: center; margin-top: -6.5rem; margin-bottom: 1.5rem; }
-  .hero-container img {
-    width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 5px solid var(--bs-body-bg); margin-bottom: 0.5rem;
-  }
-  .hero-container h1 { font-weight: 700; margin-top: 0; margin-bottom: 0.25rem; }
-
-  .info-card {
-    background: rgba(0, 139, 210, 0.05); border-left: 5px solid var(--bs-primary, #031C59);
-    padding: 1.5rem 2rem; margin-bottom: 2rem; border-radius: 0 12px 12px 0;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    color: var(--bs-body-color);
-  }
-  
-  .info-card.card-right { border-left: none; border-right: 5px solid var(--bs-primary, #031C59); border-radius: 12px 0 0 12px; }
-  .info-card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0,0,0,0.06); background: rgba(0, 139, 210, 0.1); }
-  .info-card h3 { margin-top: 0; color: var(--bs-primary, #031C59) !important; font-size: 1.4rem; }
-
-  body.quarto-dark .info-card { border-color: #99ddff; background: rgba(198, 198, 198, 0.2); }
-  body.quarto-dark .info-card h3 { color: #99ddff !important; }
-
-  #collab-map {
-    height: 450px;
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid var(--card-border);
-    margin-bottom: 2rem;
-    z-index: 1;
-  }
-
-  .carousel-slide {
-  border-radius: 12px; 
-  overflow: hidden;
-  position: relative; /* Ensures caption positioning stays relative to the slide */
-  }
-
-  .carousel-slide img {
-  width: 100%;
-  display: block;
-  border-radius: 12px; /* Redundant but safe for some browsers */
-  }
-
-  .carousel-titlecaption {
-    position: absolute; bottom: 0; left: 0; width: 100%;
-    background: rgba(148, 167, 217, 0.85) !important; backdrop-filter: blur(6px); padding: 15px 20px;
-    color: #ffffff !important; box-sizing: border-box; border-radius: 0 0 12px 12px; border-top: 2px solid #008BD2; font-size: 0.95rem;
-  }
+  /* The name is drawn on the hero picture: hide Quarto's default title block */
+  #title-block-header { display: none; }
 </style>
 
-:::::{.main-sheet}
+<!-- =====================================================================
+     1. HERO — picture, photo, name and profile links
+     Styles: .stm-hero in resources/style_css_files/styles.css
+     ===================================================================== -->
+```{=html}
+<section class="stm-hero" aria-label="Thomas Lavigne">
+  <img class="stm-hero-img"
+       src="resources/images/backgrounds/background_skin_1600.jpg"
+       srcset="resources/images/backgrounds/background_skin_900.jpg 900w,
+               resources/images/backgrounds/background_skin_1600.jpg 1600w,
+               resources/images/backgrounds/background_skin_2048.jpg 2048w"
+       sizes="100vw" alt="" fetchpriority="high">
+  <div class="stm-hero-text">
+    <img class="stm-hero-avatar" src="resources/images/profile/avatar_480.jpg" alt="Portrait of Thomas Lavigne">
+    <div>
+      <p class="stm-kicker">Post-doctoral researcher · Laboratoire de Mécanique des Solides · École polytechnique · IP Paris</p>
+      <h1>Thomas Lavigne,<span class="phd"> PhD</span></h1>
+      <p class="stm-tagline">Researcher in Biomechanics &amp; Computational Modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.</p>
+      <div class="stm-hero-links">
+        <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm"><iconify-icon icon="fa-brands:orcid"></iconify-icon> ORCID</a>
+        <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ" class="btn btn-sm"><iconify-icon icon="fa6-brands:google-scholar"></iconify-icon> Scholar</a>
+        <a href="https://www.researchgate.net/profile/Thomas-Lavigne-2" class="btn btn-sm"><iconify-icon icon="simple-icons:researchgate"></iconify-icon> ResearchGate</a>
+        <a href="https://hal.science/search/index/q/*/authIdHal_s/thomas-lavigne" class="btn btn-sm"><iconify-icon icon="academicons:hal"></iconify-icon> HAL</a>
+        <a href="https://github.com/Th0masLavigne" class="btn btn-sm"><iconify-icon icon="ion:logo-github"></iconify-icon> GitHub</a>
+        <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Email</a>
+      </div>
+    </div>
+  </div>
+</section>
+```
 
-<!-- HERO SECTION -->
-:::{.hero-container}
-<img src="resources/images/profile_pic2.jpeg" alt="Thomas Lavigne">
-<h1>Thomas Lavigne</h1>
-<p style="font-size: 1.15rem; color: var(--bs-body-color); opacity: 0.9; max-width: 600px; margin: 0 auto;">
-  Researcher in Biomechanics & Computational Modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.
-</p>
+:::::::: {.stm-home-body}
 
-<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 1rem;">
-  <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-outline-primary rounded-pill" target="_blank">{{< iconify fa-brands:orcid >}} Orcid</a>
-  <a href="https://scholar.google.com/citations?user=FYXQf_UAAAA" class="btn btn-outline-primary rounded-pill" target="_blank">{{< iconify fa6-brands:google-scholar >}} Scholar</a>
-  <a href="https://www.researchgate.net/profile/Thomas-Lavigne-2" class="btn btn-outline-primary rounded-pill" target="_blank">{{< iconify simple-icons:researchgate >}} ResearchGate</a>
-  <a href="https://github.com/Th0masLavigne" class="btn btn-outline-primary rounded-pill" target="_blank">{{< iconify ion:logo-github >}} GitHub</a>
-  <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-outline-primary rounded-pill">{{< iconify fa6-solid:envelope >}} Email</a>
-</div>
+<!-- =====================================================================
+     2. WELCOME (left) + CAROUSEL (right)
+     ===================================================================== -->
+::::::: {.grid .stm-home-grid .align-items-center}
+
+:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-left}
+
+[Welcome!]{.h2 .d-block .stm-welcome}
+
+My research focuses on characterizing the complex time-dependent mechanical behavior of soft biological tissues like human skin and skeletal muscle. I utilize advanced numerical simulation alongside theoretical developments and experiments to create models with direct applications in fields such as pressure ulcer prevention and tissue engineering.
+
+I combine theoretical developments, *in vivo* experimental campaigns, full-field measurements and high-performance open-source implementations (FEniCS/FEniCSx). I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique, extending this framework to cell-laden collagen hydrogels.
+
+::: {.btn-row}
+[{{< iconify fa6-solid:flask >}} Projects](projects.qmd){.btn .btn-primary .btn-sm}
+[{{< iconify fa6-solid:book >}} Publications](publications.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Talks](talks.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:file-lines >}} Academic CV](resources/documents/cv/thomas_lavigne_cv_en.pdf){.btn .btn-outline-primary .btn-sm}
 :::
 
----
+::::::
 
-<p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">
-  <strong>Welcome!</strong> My research focuses on characterizing the complex time-dependent mechanical behavior of soft biological tissues like human skin and skeletal muscle. I utilize advanced numerical simulation alongside theoretical developments and experiments to create models with direct applications in fields such as pressure ulcer prevention and tissue engineering.
-</p>
-
-::: {.info-card}
-### 🔬 Current & Recent Research
-*   **CNRS ANR Rosaly Post-Doctoral Researcher (12/2025–2027):** A two-year project focused on the **mechanical characterization of hydrogels embeded with smooth muscle cells**, intended for use in understanding aneurysms at the [Laboratoire de Mécanique des Solides (LMS)](https://lms.ip-paris.fr/personnel/doctorants-post-doctorants), Polytechnique.
-*   **Post-Doctoral Position (09/2025–11/2025):** A three-month appointment at [I2M Bordeaux](https://www.bdx-poromechanics.com/involved-persons.html), dedicated to **multiscale modeling, HPC software deployment, and porous fluids**.
-<div class="button" style="margin-top: 15px;">
-  <a href="https://softtissuemechanix.github.io/home.html" target="_blank" class="btn btn-outline-primary rounded-pill"><span class="button-text">LMS Group Website</span></a>
-  <a href="https://github.com/SoftTissueMechaniX/fenicsoft" target="_blank" class="btn btn-outline-primary rounded-pill"><span class="button-text">fenicsoft code</span></a>
-</div>
+:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-right}
+::: {#home-carousel}
 :::
+::::::
 
+:::::::
 
-::: {.info-card .card-right}
+<!-- =====================================================================
+     3. INFORMATION CARDS
+     ===================================================================== -->
+::::::: {.grid .stm-home-cards}
+
+<!-- Both cards stretch to the same height; their buttons stay aligned at the bottom.
+     Keep the two texts roughly the same length. -->
+:::::: {.g-col-12 .g-col-lg-6 .reveal}
+::::: {.info-card}
+### 🔬 Current and Recent Research
+
+-   **CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.
+-   **Development lead of [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft)**, a finite element library for soft, biological and porous materials (>95% test coverage, Sphinx docs, Docker/Spack, MPI).
+-   **Post-doc at [I2M Bordeaux](https://www.bdx-poromechanics.com/involved-persons.html) (09–11/2025):** multi-compartment poromechanics and HPC deployment of FEniCSx.
+-   **At LMS:** co-organiser of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) and of internal Git trainings; collaborations with LadHyX and SAINBIOSE.
+
+::: {.btn-row}
+[{{< iconify fa6-solid:users >}} LMS group website](https://softtissuemechanix.github.io/home.html){.btn .btn-outline-primary .btn-sm}
+[{{< iconify ion:logo-github >}} fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:code >}} Software](software.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+:::::
+::::::
+
+:::::: {.g-col-12 .g-col-lg-6 .reveal}
+::::: {.info-card}
 ### 🎓 The PhD Journey
-Former student of the **École Normale Supérieure (ENS) Paris-Saclay** (Mechanical Engineering), I recently earned a **Dual Doctoral Degree** (*Docteur en Sciences de l'Ingénieur*) through a **Co-tutelle PhD (2022-2025)** that was funded by an AFR grant of the Luxembourg Fond National de la Recherche (FNR). A French grant (CDSN) was also obtained for this work but was abandonned for the AFR FNR. 
 
-My thesis, *Biomechanical modelling of human skin: a hierarchical porous media framework*, successfully coupled mechanics and biology (microvascular response) to provide insights into the time-dependent, ischemic, and hyperemic responses of human skin to an external load. 
+Former *normalien* of **ENS Paris-Saclay**, I earned a **dual doctoral degree** through a co-tutelle PhD (2022–2025) between **Arts et Métiers (ENSAM)** and the **Université du Luxembourg**, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).
 
-**Joint Effort:** Université du Luxembourg & ENSAM Paris.<br>
-*Awarded the **2025 Excellent Thesis Award** (Uni.lu) and the Rolf Tarrach Prize (Les amis du Luxembourg). Shortlisted for the Outstanding PhD Award (FNR). Proposed for the the Prix Bézier (ENSAM).*
+My thesis, *Biomechanical response of human skin: a hierarchical porous media framework*, links the mechanical loading of human skin to its micro-circulation — combining theory, an *in vivo* campaign and open-source FEniCSx simulations to better understand pressure ulcers.
 
-<!-- Using your native 'button' class defined in style_site.scss! -->
-<div class="button" style="margin-top: 15px;">
-  <a href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" target="_blank" class="btn btn-outline-primary rounded-pill">{{< iconify fa6-solid:book >}} <span class="button-text">Full Manuscript</span></a>
-  <a href="resources/documents/phd/main_VF.pdf" target="_blank" class="btn btn-outline-primary rounded-pill">{{< iconify fa6-solid:person-chalkboard >}} <span class="button-text">Defense Slides</span></a>
-  <a href="resources/documents/phd/summary_thesis_lavigne.pdf" target="_blank" class="btn btn-outline-primary rounded-pill">{{< iconify fa6-solid:file-lines >}} <span class="button-text">Lay Abstract</span></a>
-  <a href="resources/documents/phd/Lavigne_tarrach_split.pdf" target="_blank" class="btn btn-outline-primary rounded-pill">{{< iconify fa6-solid:person-chalkboard >}} <span class="button-text">Lay Slides</span></a>
-</div>
+::: {.award-chips}
+[🏆 Rolf Tarrach Prize 2026]{.chip}
+[🏅 Excellent Thesis Award 2025]{.chip}
+[Prix Pierre Bézier candidate]{.chip .outline}
 :::
 
 
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-  <h3 style="margin: 0;">🌍 International Research Footprint</h3>
-  <button onclick="resetMap()" class="btn btn-outline-primary rounded-pill btn-sm">
-    <iconify-icon icon="fa6-solid:arrows-rotate"></iconify-icon> Reset View
-  </button>
-</div>
+::: {.btn-row}
+[{{< iconify fa6-solid:book >}} Manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Defense slides](resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:file-lines >}} Lay abstract](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Lay slides](resources/documents/phd/Lavigne_tarrach_split.pdf){.btn .btn-outline-primary .btn-sm}
+:::
+:::::
+::::::
 
-<p style="font-size: 0.9rem; margin-bottom: 15px;">
-  <span style="color: #2A81CB;">●</span> Research Labs & Education | <span style="color: #E84C3D;">●</span> Conferences & Symposiums
-</p>
-<div id="collab-map"></div>
+:::::::
 
+<!-- =====================================================================
+     4. MAP — edit the two lists `labs` and `conferences` in the script below
+     ===================================================================== -->
+::: {.map-head .reveal}
+### 🌍 International Research Footprint
+<button type="button" onclick="resetMap()" class="btn btn-outline-primary btn-sm">{{< iconify fa6-solid:arrows-rotate >}} Reset view</button>
+:::
 
+::: {.map-legend}
+<span><span class="dot" style="background:#2A81CB"></span>Research labs & education</span>
+<span><span class="dot" style="background:#E84C3D"></span>Conferences & symposiums</span>
+:::
+
+```{=html}
+<div id="collab-map" class="reveal"></div>
 <script>
-let map;
-const initialView = [48, 10]; // Centré sur l'Europe
-const initialZoom = 4;
-
-document.addEventListener('DOMContentLoaded', function() {
-  map = L.map('collab-map', {
-    scrollWheelZoom: false
-  }).setView(initialView, initialZoom);
-
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
-
-  // Laboratoires et Éducation (Marqueurs Bleus)
-  var labs = [
-    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-Doc Current" },
-    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (Co-tutelle) / Internship" },
-    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-Doc / PhD (Co-tutelle) / Internship" },
-    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (Co-tutelle) / Internship" },
+  /* ---- Map data: add / remove places here ---------------------------- */
+  var labs = [   // blue markers
+    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-Doc (current)" },
+    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (co-tutelle) / Internship" },
+    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-Doc / PhD (co-tutelle) / Internship" },
+    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (co-tutelle) / Internship" },
     { name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
     { name: "IMT Atlantique (Rennes)", coords: [48.1173, -1.6778], type: "Collab (Brain)" },
     { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },
     { name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)" },
     { name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
     { name: "University of Leeds", coords: [53.8067, -1.5550], type: "Collab (Breast)" },
-    { name: "Euler Institute (Lugano, Suisse)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
-    { name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Collab (Muscle modelling)" }
+    { name: "Euler Institute (Lugano, Switzerland)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
+    { name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Collab (Muscle modelling)" },
+    { name: "LadHyX, École polytechnique (Palaiseau)", coords: [48.7148, 2.2150], type: "Collab (Hydrogels)" },
+    { name: "SAINBIOSE (Saint-Étienne)", coords: [45.4237, 4.3906], type: "Collab (Hydrogels)" },
+    { name: "LMPS, Université Paris-Saclay (Gif-sur-Yvette)", coords: [48.7096, 2.1640], type: "Internships / Collab (DVC)" },
+    { name: "CISM (Udine, Italy)", coords: [46.0711, 13.2346], type: "Education (Advanced School 2026)" }
   ];
-
-  // Conférences (Points Rouges)
-  var conferences = [
+  var conferences = [   // red dots
     { name: "WCB 2022 (Taipei)", coords: [25.0330, 121.5654], date: "2022" },
     { name: "Euromech 670 (Rennes)", coords: [48.1173, -1.6778], date: "2026" },
+    { name: "FEniCS 2026 (Paris)", coords: [48.8566, 2.3522], date: "2026" },
     { name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024" },
     { name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
     { name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
     { name: "CMBBE / SB (Paris/St-Etienne)", coords: [48.8566, 2.3522], date: "2021-2023" },
-    { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" }
+    { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
+    { name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
+    { name: "F2M-MSP scientific days (Paris)", coords: [48.8467, 2.3557], date: "2023-2024" }
   ];
-
-  labs.forEach(function(loc) {
-    L.marker(loc.coords).addTo(map)
-      .bindPopup("<b>" + loc.name + "</b><br>" + loc.type);
+  /* -------------------------------------------------------------------- */
+  var map, initialView = [48, 10], initialZoom = 4;
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.L) { document.getElementById('collab-map').style.display = 'none'; return; }
+    map = L.map('collab-map', { scrollWheelZoom: false }).setView(initialView, initialZoom);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    labs.forEach(function (loc) {
+      L.marker(loc.coords).addTo(map).bindPopup('<b>' + loc.name + '</b><br>' + loc.type);
+    });
+    conferences.forEach(function (c) {
+      L.circleMarker(c.coords, { color: '#E84C3D', fillColor: '#E84C3D', fillOpacity: 0.8, radius: 7 })
+        .addTo(map).bindPopup('<b>' + c.name + '</b><br>Conference / symposium ' + c.date);
+    });
+    setTimeout(function () { map.invalidateSize(); }, 500);
   });
-
-  conferences.forEach(function(conf) {
-    L.circleMarker(conf.coords, {
-      color: '#E84C3D', fillColor: '#E84C3D', fillOpacity: 0.8, radius: 7
-    }).addTo(map).bindPopup("<b>" + conf.name + "</b><br>Congrès/Symposium " + conf.date);
-  });
-
-  setTimeout(function() { map.invalidateSize(); }, 500);
-});
-
-function resetMap() {
-  if (map) {
-    map.flyTo(initialView, initialZoom);
-  }
-}
+  function resetMap() { if (map) map.flyTo(initialView, initialZoom); }
 </script>
+```
 
-::: {.info-card}
+<!-- =====================================================================
+     5. COLLABORATIONS
+     ===================================================================== -->
+::::: {.info-card .reveal}
 ### 🤝 Collaborations & Mentoring
+
 I am deeply dedicated to open science and committed to sharing knowledge and fostering new research. I actively participate in **student mentoring**, guiding interns and junior researchers in computational mechanics and biomechanics.
 
-As part of the [Legato Team](https://sites.google.com/view/legato-team/team/luxembourg-team/thomas-lavigne), the [IBHGC](https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp), and the [I2M Porous Modelling team](https://www.bdx-poromechanics.com/involved-persons.html), I designed and maintain tutorials to help researchers master tools like **Git** and **FEniCSx**. 
+As part of the [Legato Team](https://sites.google.com/view/legato-team/team/luxembourg-team/thomas-lavigne), the [IBHGC](https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp), and the [I2M Porous Modelling team](https://www.bdx-poromechanics.com/involved-persons.html), I designed and maintain tutorials to help researchers master tools like **Git** and **FEniCSx**. I also collaborate on multidisciplinary studies, including:
 
-I also collaborate on multidisciplinary studies, including:
+-   Breast chemotherapy modeling (Univ. of Leeds)
+-   Brain growth & porous modeling (IMT Atlantique / Univ. of Luxembourg)
+-   Microfluidic chip design (Univ. de Bordeaux)
 
-*   Breast chemotherapy modeling (Univ. of Leeds)
-*   Brain growth & porous modeling (IMT Atlantique / Univ. of Luxembourg)
-*   Microfluidic chip design (Univ. de Bordeaux)
+**I am always open to new collaborations and student mentoring opportunities.** Feel free to contact me!
 
-**I am always open to new collaborations and student mentoring opportunities.** Feel free to [contact me via email](mailto:thomas.lavigne@polytechnique.edu)!
+::: {.btn-row}
+<a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a>
+[{{< iconify fa6-solid:chalkboard-user >}} Teaching & supervision](teaching.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify ion:flame-sharp >}} FEniCSx tutorials](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
 :::
-
-
-You can learn more about my detailed academic background in my [Academic CV](resources/documents/cv/thomas_lavigne_cv_en.pdf).
-
-
-<!-- CAROUSEL SECTION -->
-:::{.carousel style="margin-top: 3rem;"}
-<div class="carousel-slide">
-  <img src="resources/images/misc/ETA_background - Copie.jpeg" alt="PhD Graphical Abstract">
-  <div class="carousel-titlecaption"><strong>PhD Graphical Abstract</strong> Coupling biology and mechanics in Human skin.</div>
-</div>
-<div class="carousel-slide">
-  <img src="resources/images/backgrounds/background_skin.JPG" alt="LDF Experimental set-up">
-  <div class="carousel-titlecaption"><strong>Human Skin as a Porous Network.</strong></div>
-</div>
-<div class="carousel-slide">
-  <img src="resources/images/misc/brain.png" alt="Brain cortical folding">
-  <div class="carousel-titlecaption"><strong>Brain Biomechanics</strong> Modeling cortical folding and oncology.</div>
-</div>
-<div class="carousel-slide">
-  <img src="resources/images/misc/projet_pont.JPEG" alt="Building a Bridge">
-  <div class="carousel-titlecaption"><strong>Building a Bridge with ice sticks</strong> Design (theoretical, experimental, numerical) of an ice stick bridge (ENS 2018-2019).</div>
-</div>
-:::
-
-<div class="carousel-nav" style="text-align:center; margin-bottom: 4rem;">
-  <span class="prev" style="cursor: pointer; padding: 15px; font-size: 1.5rem;">&#10094;</span>
-  <span class="next" style="cursor: pointer; padding: 15px; font-size: 1.5rem;">&#10095;</span>
-</div>
-
-<script>
-  let slideIndex = 0; 
-  function showSlides(n) {
-    let slides = document.querySelectorAll(".carousel-slide");
-    if (slides.length === 0) return;
-    if (n >= slides.length) {slideIndex = 0} 
-    if (n < 0) {slideIndex = slides.length - 1}
-    slides.forEach(s => s.style.display = "none");
-    slides[slideIndex].style.display = "block";
-  }
-  document.addEventListener('DOMContentLoaded', () => {
-    showSlides(slideIndex); 
-    document.querySelector(".prev").onclick = () => showSlides(--slideIndex);
-    document.querySelector(".next").onclick = () => showSlides(++slideIndex);
-  });
-</script>
-
 :::::
+
+::::::::
