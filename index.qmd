@@ -44,12 +44,12 @@ format:
       <h1>Thomas Lavigne,<span class="phd"> PhD</span></h1>
       <p class="stm-tagline">Researcher in Biomechanics &amp; Computational Modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.</p>
       <div class="stm-hero-links">
-        <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm"><iconify-icon icon="fa-brands:orcid"></iconify-icon> ORCID</a>
-        <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ" class="btn btn-sm"><iconify-icon icon="fa6-brands:google-scholar"></iconify-icon> Scholar</a>
-        <a href="https://www.researchgate.net/profile/Thomas-Lavigne-2" class="btn btn-sm"><iconify-icon icon="simple-icons:researchgate"></iconify-icon> ResearchGate</a>
-        <a href="https://hal.science/search/index/q/*/authIdHal_s/thomas-lavigne" class="btn btn-sm"><iconify-icon icon="academicons:hal"></iconify-icon> HAL</a>
-        <a href="https://github.com/Th0masLavigne" class="btn btn-sm"><iconify-icon icon="ion:logo-github"></iconify-icon> GitHub</a>
-        <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Email</a>
+        <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm" aria-label="ORCID" title="ORCID"><iconify-icon icon="fa-brands:orcid"></iconify-icon><span class="lbl"> ORCID</span></a>
+        <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ" class="btn btn-sm" aria-label="Scholar" title="Scholar"><iconify-icon icon="fa6-brands:google-scholar"></iconify-icon><span class="lbl"> Scholar</span></a>
+        <a href="https://www.researchgate.net/profile/Thomas-Lavigne-2" class="btn btn-sm" aria-label="ResearchGate" title="ResearchGate"><iconify-icon icon="simple-icons:researchgate"></iconify-icon><span class="lbl"> ResearchGate</span></a>
+        <a href="https://hal.science/search/index/q/*/authIdHal_s/thomas-lavigne" class="btn btn-sm" aria-label="HAL" title="HAL"><iconify-icon icon="academicons:hal"></iconify-icon><span class="lbl"> HAL</span></a>
+        <a href="https://github.com/Th0masLavigne" class="btn btn-sm" aria-label="GitHub" title="GitHub"><iconify-icon icon="ion:logo-github"></iconify-icon><span class="lbl"> GitHub</span></a>
+        <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-sm" aria-label="Email" title="Email"><iconify-icon icon="fa6-solid:envelope"></iconify-icon><span class="lbl"> Email</span></a>
       </div>
     </div>
   </div>

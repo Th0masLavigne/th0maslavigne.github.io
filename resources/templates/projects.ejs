@@ -22,7 +22,7 @@ const pad = n => (n < 10 ? '0' : '') + n;
 <div class="pc-title"><span><%- p.emoji || '' %></span><span><%- p.title %></span></div>
 <div class="proj-badges"><% if (p.role) { %><span class="badge-role"><%- p.role %></span><% } %><% if (p.funding) { %><span class="badge-fund"><%- p.funding %></span><% } %></div>
 <div class="pc-desc"><%- p.summary || '' %></div>
-<span class="pc-more">Read more ↓</span>
+<div class="pc-more">Read more ↓</div>
 </div>
 </a>
 </article>

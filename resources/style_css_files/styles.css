@@ -15,6 +15,7 @@
      3. Reveal animation   8. Publications
      4. Home (hero, grid)  9. Content cards (education, teaching, outreach)
      5. Carousel          10. Single news post
+                          11. PHONES (everything specific to small screens)
    ===================================================================== */
 
 /* ---------------------------------------------------------------------
@@ -663,3 +664,82 @@ body.quarto-dark .awards-list .year { background: #99ddff; color: #031C59; }
 .news-date.month-only .d { font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; }
 .news-cat.award { background: #fff3d6; color: #7a4b00; }
 body.quarto-dark .news-cat.award { background: #5a4510; color: #ffe2a3; }
+
+/* =====================================================================
+   11. PHONES (≤ 576 px; news/talks/education cards from 640–768 px)
+   Everything that only changes the look on small screens is here,
+   so the desktop layout is never affected.
+   ===================================================================== */
+@media (max-width: 991.98px) {
+  /* Quarto removes the top padding of page blocks below 992 px: keep a gap under the hero */
+  #quarto-content > .stm-home-body { padding-top: 1.8rem; }
+}
+
+@media (max-width: 768px) {
+  /* education: logos on one compact row instead of one per line */
+  .timeline-logo-zone { padding: .9rem 1rem; gap: 12px 18px; }
+  .timeline-logo-zone img { width: auto; max-width: 90px; max-height: 40px; }
+}
+
+@media (max-width: 640px) {
+  /* news & talks: date becomes a slim band on top of the card, no side rail */
+  .news-card > a, .news-card > .news-inner { flex-direction: column; gap: 0; }
+  .news-date { flex: none; flex-direction: row; justify-content: flex-start; align-items: baseline; gap: .4rem; padding: .45rem 1rem; }
+  .news-date .d, .news-date.month-only .d { font-size: 1.05rem; letter-spacing: 0; }
+  .news-date .m { font-size: .8rem; margin: 0; }
+  .news-date .y { font-size: .8rem; opacity: .85; }
+  .news-body { padding: .75rem 1rem 1rem; }
+  .news-body > p { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .news-timeline { padding-left: 0; }
+  .news-timeline::before, .news-timeline .news-card::before, .news-year::before { display: none; }
+  .news-year { margin: 1.4rem 0 .6rem; }
+  .news-upcoming .news-card > a, .news-upcoming .news-card > .news-inner { border-left-width: 1px; }
+  .talk-item { padding-left: .6rem; }
+  /* filter chips: one row you can swipe */
+  .news-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: .2rem; }
+  .news-filters::-webkit-scrollbar { display: none; }
+  .news-filters button { flex: none; }
+}
+
+@media (max-width: 576px) {
+  /* text: justified lines are too short on a phone → left-aligned */
+  :where(#quarto-content) :where(p, li, dd, blockquote), .proj-card .pc-desc, .pub-abstract { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+
+  /* navbar: full site title */
+  .navbar-brand .navbar-title { font-size: 1.05rem; }
+
+  /* buttons: tidy equal-width grid, labels may wrap */
+  .btn { white-space: normal; max-width: 100%; }
+  .btn-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: .45rem; align-items: stretch; }
+  .btn-row .btn { width: 100%; }
+
+  /* home hero: grows with its content, smaller photo, icon-only round links */
+  .stm-hero { height: auto; min-height: 0; }
+  .stm-hero-text { position: relative; padding: 7rem 5vw 1.3rem; gap: .7rem; }
+  .stm-hero-avatar { width: 84px; height: 84px; border-width: 3px; }
+  .stm-hero-text .stm-tagline { font-size: .9rem; }
+  .stm-hero-links { gap: .4rem; margin-top: .8rem; }
+  .stm-hero-links .btn { width: 40px; height: 40px; padding: 0; font-size: 1.1rem; }
+  .stm-hero-links .lbl { display: none; }
+  .stm-home-body { padding-bottom: 3rem; }
+  .stm-home-grid { margin-bottom: 2rem; }
+  #collab-map { height: 320px; }
+
+  /* cards: less inner margin, more room for the text */
+  .info-card { padding: 1.1rem 1.1rem 1rem; }
+  .info-card ul, .timeline-content ul, .card-text ul { padding-left: 1rem; }
+  .timeline-content, .card-text { padding: 1rem 1.1rem; }
+  .repo-card, .skill-card { padding: .9rem 1rem; }
+  h2.section-heading, section.section-heading > h2 { margin-top: 2.2rem; }
+
+  /* projects: compact overview (title + badges), details below */
+  .proj-grid { gap: .6rem; }
+  a.proj-card { padding: .8rem .95rem; }
+  .proj-card .pc-desc, .proj-card .pc-more { display: none; }
+  .proj-card .pc-inner { gap: .4rem; }
+  .project-section { padding: 1.8rem 0; }
+
+  /* publications: full-width search, slimmer folder */
+  .pub-search { flex-basis: 100%; max-width: none; }
+  .pub-folder { padding: .8rem; }
+}

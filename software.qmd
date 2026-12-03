@@ -18,7 +18,7 @@ All the codes, anonymized *in vivo* data (GDPR-compliant) and tutorials of my wo
 Finite element library for soft, biological and porous materials, built on `dolfin_mech` and FEniCS: compositional architecture (meshing, kinematics, materials, operators, problems, time integration), unit & integration tests (>95% coverage), Sphinx documentation, pre-commit (ruff, typing), Docker & Spack deployment, MPI compatibility. Developed at LMS (ANR ROSALY); the Git review workflow is also used to supervise interns.
 
 ::: {.btn-row}
-[{{< iconify ion:logo-github >}} github.com/SoftTissueMechaniX/fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-primary .btn-sm}
+[{{< iconify ion:logo-github >}} fenicsoft on GitHub](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-primary .btn-sm}
 :::
 :::
 ::::::
