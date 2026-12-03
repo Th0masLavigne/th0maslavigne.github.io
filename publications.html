@@ -36,7 +36,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./resources/images/profile_pic2.jpeg" rel="icon" type="image/jpeg">
+<link href="./resources/images/profile/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -49,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6fbe4d8838d0acd5e8aedc421d59db89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-66b73a65f8be43f43328cba738286149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-6097dad9708496d43e16bd92ae7ce124.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-66b73a65f8be43f43328cba738286149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -80,18 +82,69 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-pub-list .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-id','listing-year','listing-title','listing-authors','listing-journal','listing-doi','listing-keywords','listing-abstract','listing-image','listing-hal','listing-pdf',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-id","listing-year","listing-title","listing-authors","listing-journal","listing-doi","listing-keywords","listing-abstract","listing-image","listing-hal","listing-pdf"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-pub-list'] = new List('listing-pub-list', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="resources/style_css_files/styles.css">
 <meta property="og:title" content="Publications &amp; Outreach – Thomas Lavigne, PhD">
 <meta property="og:description" content="Thomas Lavigne, PhD in biomechanics (biomécanique), specialized in vascular mechanics, poromechanics, hydrogels, and numerical simulation (fenics and fenicsx). Personal research webpage presenting projects in FEniCSx, Gmsh, porous media modeling, publications, CV, and post-doctoral work at ENS Paris-Saclay, I2M Bordeaux, Université du Luxembourg, LMS Polytechnique, and the IBHGC laboratory at ENSAM Paris.">
-<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/misc/muscle.png">
+<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/publications/review.png">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
-<meta property="og:image:alt" content="Muscle Passif">
-<meta property="og:image:height" content="233">
-<meta property="og:image:width" content="233">
+<meta property="og:image:alt" content="">
+<meta property="og:image:height" content="382">
+<meta property="og:image:width" content="468">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -305,6 +358,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./talks.html">
  <span class="dropdown-text">Talks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./software.html">
+ <span class="dropdown-text">Software &amp; Open Data</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -318,12 +375,12 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./education.html">
- <span class="dropdown-text">Academic &amp; Research Appointments</span></a>
+ <span class="dropdown-text">Appointments, Education &amp; Awards</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false" target="_blank">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">CV</span>
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cv">    
@@ -362,24 +419,9 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
-    <h2 id="toc-title">On this page</h2>
-   
-  <ul>
-  <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b203e7d7d-publications" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b203e7d7d-publications" class="nav-link active" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b203e7d7d-publications"><iconify-icon role="img" inline="" icon="fa-solid:book" aria-label="Icon book from fa-solid Iconify.design set." title="Icon book from fa-solid Iconify.design set."></iconify-icon> &nbsp; Publications</a></li>
-  <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d726567756c61723a70656e2d746f2d737175617265203e7d7d-work-in-progress" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d726567756c61723a70656e2d746f2d737175617265203e7d7d-work-in-progress" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d726567756c61723a70656e2d746f2d737175617265203e7d7d-work-in-progress"><iconify-icon role="img" inline="" icon="fa6-regular:pen-to-square" aria-label="Icon pen-to-square from fa6-regular Iconify.design set." title="Icon pen-to-square from fa6-regular Iconify.design set."></iconify-icon> &nbsp; Work in Progress</a></li>
-  <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-public-outreach" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-public-outreach" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-public-outreach"><iconify-icon role="img" inline="" icon="ion:share-social-sharp" aria-label="Icon share-social-sharp from ion Iconify.design set." title="Icon share-social-sharp from ion Iconify.design set."></iconify-icon> &nbsp; Public outreach</a>
-  <ul class="collapse">
-  <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-dissemination-phd-slides" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-dissemination-phd-slides" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-dissemination-phd-slides"><iconify-icon role="img" inline="" icon="fa-solid:caret-right" aria-label="Icon caret-right from fa-solid Iconify.design set." title="Icon caret-right from fa-solid Iconify.design set."></iconify-icon> Dissemination PhD Slides</a></li>
-  <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-articles-in-eduscol-french" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-articles-in-eduscol-french" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-articles-in-eduscol-french"><iconify-icon role="img" inline="" icon="fa-solid:caret-right" aria-label="Icon caret-right from fa-solid Iconify.design set." title="Icon caret-right from fa-solid Iconify.design set."></iconify-icon> Articles in Eduscol [French]</a></li>
-  </ul></li>
-  <li><a href="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-reviewing-tasks" id="toc-b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-reviewing-tasks" class="nav-link" data-scroll-target="#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-reviewing-tasks"><iconify-icon role="img" inline="" icon="ion:share-social-sharp" aria-label="Icon share-social-sharp from ion Iconify.design set." title="Icon share-social-sharp from ion Iconify.design set."></iconify-icon> &nbsp; Reviewing Tasks</a></li>
-  </ul>
-</nav>
-    </div>
+    
 <!-- main -->
-<main class="content column-page-left" id="quarto-document-content" tabindex="-1">
+<main class="content column-page" id="quarto-document-content" tabindex="-1">
 
 
 <header id="title-block-header" class="quarto-title-block default">
@@ -389,7 +431,7 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="quarto-title-meta column-page-left">
+<div class="quarto-title-meta column-page">
 
     
   
@@ -401,452 +443,1097 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<style>
-  /* --- GLOBAL COLOR THEME --- */
-  :root {
-    --card-bg: #f4f9fc; 
-    --card-border: #008BD2;
-    /* Light Mode: Make the folder a distinct soft blue */
-    --folder-bg: #e6f2f8; 
-    --folder-border: #008BD2; 
-    --text-main: #031C59; 
-    
-    /* Darken inactive tabs so the active one pops out */
-    --tab-inactive: rgba(3, 28, 89, 0.1);
-    --tab-hover: rgba(0, 139, 210, 0.2);
-  }
-
-  /* Dark Mode Catch-All */
-  html[data-bs-theme="dark"], 
-  body.quarto-dark,
-  [data-bs-theme="dark"] {
-    --card-bg: rgba(198, 198, 198, 0.1); 
-    /* Dark Mode: Make the folder a distinct dark blue */
-    --folder-bg: #1a2a5c; 
-    --card-border: #99ddff;
-    --folder-border: #99ddff;
-    --text-main: #f3f3f3;
-    
-    /* Darken inactive tabs significantly in dark mode */
-    --tab-inactive: rgba(0, 0, 0, 0.4);
-    --tab-hover: rgba(255, 255, 255, 0.15);
-  }
-
-  /* --- PUBLICATION FOLDER UI STYLES --- */
-  /* Tabs */
-  .pub-tabs {
-    display: flex; flex-wrap: wrap; margin-bottom: -1px; position: relative; z-index: 2;
-  }
-  
-  .pub-tab {
-    padding: 10px 25px; 
-    background: var(--tab-inactive); 
-    color: var(--text-main);
-    border: 1px solid var(--folder-border); 
-    border-bottom: none; 
-    border-radius: 10px 10px 0 0;
-    cursor: pointer; 
-    /* Slightly fade text for inactive tabs */
-    opacity: 0.7;
-    font-weight: 500; 
-    margin-right: 6px; 
-    position: relative; 
-    z-index: 1; 
-    transition: background 0.2s, transform 0.2s, opacity 0.2s;
-  }
-  
-  .pub-tab:hover { 
-    background: var(--tab-hover); 
-    opacity: 0.9;
-    z-index: 10; 
-  }
-  
-  /* The Active Tab matches the folder body exactly */
-  .pub-tab.active { 
-    background: var(--folder-bg) !important; 
-    border-bottom: 2px solid var(--folder-bg) !important; 
-    opacity: 1;
-    font-weight: 800; 
-    /* Add a subtle top border to make it pop like a real folder */
-    border-top: 3px solid var(--folder-border);
-    z-index: 15; 
-  }
-
-  /* Main Area & Grid */
-  .pub-content-area {
-    background: var(--folder-bg); 
-    border: 1px solid var(--folder-border);
-    border-radius: 0 12px 12px 12px; 
-    padding: 30px; 
-    min-height: 400px; 
-    position: relative; 
-    z-index: 1;
-    /* Add a subtle shadow to separate the folder from the page background */
-    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
-  }
-  
-  .pub-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 25px; }
-
-  .pub-card {
-    background: var(--bs-body-bg); border: 1px solid var(--folder-border); border-radius: 8px;
-    overflow: hidden; cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease;
-    display: flex; flex-direction: column; box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  }
-  .pub-card:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0, 139, 210, 0.15); }
-  .pub-card-img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-bottom: 1px solid rgba(0,0,0,0.1); }
-  .pub-card-info { padding: 15px; flex-grow: 1; }
-  .pub-card-title { font-size: 1.05rem; font-weight: 700; color: var(--text-main); margin-top: 0; margin-bottom: 8px; line-height: 1.3; }
-  .pub-card-authors { font-size: 0.85rem; color: var(--bs-body-color); margin: 0; }
-
-  /* Detail View */
-  .pub-detail { display: none; animation: fadeIn 0.3s ease; }
-  .pub-detail.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  .pub-back-btn {
-    display: inline-flex; align-items: center; background: transparent; border: 1px solid var(--folder-border);
-    color: var(--text-main); padding: 6px 15px; border-radius: 20px; cursor: pointer; font-weight: 600;
-    margin-bottom: 20px; transition: background 0.2s;
-  }
-  .pub-back-btn:hover { background: rgba(0, 139, 210, 0.1); }
-  
-  html[data-bs-theme="dark"] .pub-back-btn:hover,
-  body.quarto-dark .pub-back-btn:hover,
-  [data-bs-theme="dark"] .pub-back-btn:hover {
-    background: rgba(198, 198, 198, 0.2); 
-  }
-
-  .pub-detail-layout { display: flex; gap: 30px; flex-wrap: wrap; }
-  .pub-detail-img-container { flex: 1 1 300px; max-width: 400px; }
-  .pub-detail-img { width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid var(--folder-border); }
-  .pub-detail-info { flex: 2 1 400px; color: var(--bs-body-color); }
-  .pub-detail-title { font-size: 1.6rem; font-weight: 800; color: var(--text-main); margin-top: 0; margin-bottom: 15px; line-height: 1.2; }
-  
-  .pub-meta-tag {
-    display: inline-block; background: var(--folder-border); color: #ffffff;
-    padding: 3px 10px; border-radius: 4px; font-size: 0.85rem; font-weight: 700; margin-right: 10px; margin-bottom: 10px;
-  }
-  html[data-bs-theme="dark"] .pub-meta-tag,
-  body.quarto-dark .pub-meta-tag,
-  [data-bs-theme="dark"] .pub-meta-tag {
-    color: #031C59; 
-  }
-
-  /* --- OUTREACH CARD STYLES --- */
-  .outreach-card {
-    display: flex; flex-direction: column; 
-    background: var(--card-bg); 
-    border: 1px solid var(--card-border); 
-    border-left: 5px solid var(--card-border); 
-    border-radius: 0 12px 12px 0; 
-    overflow: hidden;
-    margin-bottom: 2rem; margin-top: 1rem; transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .outreach-card:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0, 139, 210, 0.15); }
-  .outreach-card-body { display: flex; flex-direction: row; padding: 1.5rem; gap: 2rem; align-items: center; }
-  
-  .outreach-img-wrapper { flex: 0 0 25%; max-width: 250px; text-align: center; }
-  .outreach-img-wrapper img { width: 100%; height: auto; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
-  
-  .outreach-text { flex: 1; color: var(--bs-body-color); }
-  .outreach-text h4 { margin-top: 0; color: var(--text-main); font-weight: 700; margin-bottom: 10px; }
-  .outreach-text p { color: inherit; font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px; text-align: justify; }
-  
-  /* Mobile Stacking */
-  @media (max-width: 768px) {
-    .outreach-card { border-radius: 12px; border-left: 1px solid var(--card-border); border-top: 5px solid var(--card-border); }
-    .outreach-card-body { flex-direction: column; text-align: center; }
-    .outreach-img-wrapper { max-width: 100%; }
-    .outreach-text p { text-align: center; }
-  }
-</style>
-<div style="margin-top: 3em;">
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b203e7d7d-publications" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b203e7d7d-publications"><iconify-icon role="img" inline="" icon="fa-solid:book" aria-label="Icon book from fa-solid Iconify.design set." title="Icon book from fa-solid Iconify.design set."></iconify-icon> Publications</h2>
+<p><strong>Peer-reviewed journal articles</strong>, plus preprints, submitted work and my PhD thesis. Search by title, author or keyword, or browse by year; click on a paper to read its abstract. Full list also on <a href="https://hal.science/search/index/q/*/authIdHal_s/thomas-lavigne">HAL</a> and <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ">Google Scholar</a>.</p>
+<div id="listing-pub-list" class="quarto-listing quarto-listing-container-custom">
+<!--
+  Publications template (used by publications.qmd). Data: resources/biblio/bibliography.yml
+  Every publication becomes a card; the year tabs, the search box and the
+  detail pop-up are handled by resources/style_css_files/site-scripts.html.
+  A leading "[...]" in a title (e.g. "[PREPRINT] My title") is shown as a red label.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<section id="pub-app" class="pub-app">
+<div class="pub-toolbar">
+<p><input type="search" class="pub-search" placeholder="Search a title, an author, a keyword…" aria-label="Search publications"> <span class="pub-count"></span></p>
+</div>
+<div class="pub-tabs" role="tablist" aria-label="Filter by year">
 
 </div>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b203e7d7d-publications" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b203e7d7d-publications"><iconify-icon role="img" inline="" icon="fa-solid:book" aria-label="Icon book from fa-solid Iconify.design set." title="Icon book from fa-solid Iconify.design set."></iconify-icon> &nbsp; Publications</h2>
-<!-- THE INTERACTIVE FOLDER UI -->
-<div id="publication-app" style="margin-top: 2em; margin-bottom: 4em;">
-<div id="pub-tabs" class="pub-tabs">
-
+<div class="pub-folder">
+<div class="pub-grid">
+<div class="pub-filter-note" hidden="">
+Showing publications related to <strong></strong> <button type="button" class="btn btn-outline-primary btn-sm">Clear filter ✕</button>
 </div>
-<div class="pub-content-area">
-<div id="pub-grid" class="pub-grid">
-
+<article class="pub-card" id="pub_porous_liquid_2026" data-year="2026" data-search="[minor revision] mechanics of porous liquids with strain-dependent porosity g. sciumè, t. lavigne, w. g. gray submitted to int. j. multiphase flow (ssrn preprint) porous liquids | poromechanics | thermodynamically constrained averaging theory (tcat) | biphasic flow the field of porous liquids (pls) has introduced materials that combine fluidity with permanent, intrinsic porosity, offering significant potential in several engineering applications such as gas separation and catalysis. current pl models assume a non-deforming porous architecture. this work broadens the concept to adaptive or dynamic porous liquids where internal porosity evolves dynamically under flow and deformation. to address this, we propose a physics-based, bi-phasic mathematical model founded on biot's poroelasticity, extended for a fluid-like porous scaffold using background provided by the thermodynamically constrained averaging theory (tcat). this framework explicitly couples the liquid scaffold deformation and interstitial fluid flow, providing a mechanistic explanation for the emergent apparent viscoelastic rheology. two illustrative applications are presented. in the first one the model demonstrates formal consistency by recovering the classical response of a poroelastic solid in a one-dimensional consolidation case. in the second application the numerical simulation of flow in a bifurcated channel reveal a unique capacity for transient infiltration into dead-end microchannels driven by coupled pressure redistribution and dynamic porosity changes. this work establishes a unified poromechanical formulation for pls, bridging the gap between molecular porous liquids and dynamic soft porous materials, and offering new insights into how microscale phase redistribution governs the macroscopic rheological behavior of the liquid. 2026 " tabindex="0" role="button" aria-label="Mechanics of porous liquids with strain-dependent porosity">
+<img class="pub-card-img" src="resources/images/publications/review.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<span class="pub-card-status">MINOR REVISION</span>
+<div class="pub-card-title">
+Mechanics of porous liquids with strain-dependent porosity
 </div>
-<div id="pub-detail" class="pub-detail">
-<button class="pub-back-btn" onclick="closeDetailView()">
-<iconify-icon role="img" inline="" icon="fa-solid:arrow-left" aria-label="Icon arrow-left from fa-solid Iconify.design set." title="Icon arrow-left from fa-solid Iconify.design set."></iconify-icon> &nbsp; Back to Grid
-</button>
+<div class="pub-card-authors">
+G. Sciumè, T. Lavigne, W. G. Gray
+</div>
+<div class="pub-card-journal">
+Submitted to Int. J. Multiphase Flow (SSRN preprint) · 2026
+</div>
+</div>
+<div class="pub-detail-content">
 <div class="pub-detail-layout">
-<div class="pub-detail-img-container">
-<p><img id="detail-img" class="pub-detail-img" src="" alt="First Page"></p>
+<div class="pub-detail-media">
+<img src="resources/images/publications/review.png" alt="First page of the article">
 </div>
 <div class="pub-detail-info">
-<h3 id="detail-title" class="pub-detail-title anchored">
+<span class="pub-card-status">MINOR REVISION</span>
+<h3 class="pub-detail-title anchored">
+Mechanics of porous liquids with strain-dependent porosity
 </h3>
-<p style="font-size: 1.1rem;">
-<strong>Authors:</strong> <span id="detail-authors"></span>
+<p>
+<strong>Authors:</strong> G. Sciumè, T. Lavigne, W. G. Gray
 </p>
 <p>
-<span id="detail-journal" class="pub-meta-tag"></span> <span class="pub-meta-tag" style="background: #D66547; color: #ffffff;">DOI: <a id="detail-doi" href="" target="_blank" style="color: inherit; text-decoration: underline;"></a></span>
+<span class="pub-tag">Submitted to Int. J. Multiphase Flow (SSRN preprint)</span><span class="pub-tag alt">2026</span>
 </p>
-<p style="font-size: 0.9rem;">
-<strong>Keywords:</strong> <i id="detail-keywords"></i>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Porous Liquids · Poromechanics · Thermodynamically Constrained Averaging Theory (TCAT) · Biphasic Flow</em>
 </p>
-<h4 style="margin-top: 25px; color: var(--text-main);" class="anchored">
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://dx.doi.org/10.2139/ssrn.7274320" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (https://dx.doi.org/10.2139/ssrn.7274320)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
-<p id="detail-abstract" style="text-align: justify; line-height: 1.6;">
+<p class="pub-abstract">
+The field of porous liquids (PLs) has introduced materials that combine fluidity with permanent, intrinsic porosity, offering significant potential in several engineering applications such as gas separation and catalysis. Current PL models assume a non-deforming porous architecture. This work broadens the concept to adaptive or dynamic porous liquids where internal porosity evolves dynamically under flow and deformation. To address this, we propose a physics-based, bi-phasic mathematical model founded on Biot's poroelasticity, extended for a fluid-like porous scaffold using background provided by the Thermodynamically Constrained Averaging Theory (TCAT). This framework explicitly couples the liquid scaffold deformation and interstitial fluid flow, providing a mechanistic explanation for the emergent apparent viscoelastic rheology. Two illustrative applications are presented. In the first one the model demonstrates formal consistency by recovering the classical response of a poroelastic solid in a one-dimensional consolidation case. In the second application the numerical simulation of flow in a bifurcated channel reveal a unique capacity for transient infiltration into dead-end microchannels driven by coupled pressure redistribution and dynamic porosity changes. This work establishes a unified poromechanical formulation for PLs, bridging the gap between molecular porous liquids and dynamic soft porous materials, and offering new insights into how microscale phase redistribution governs the macroscopic rheological behavior of the liquid.
 </p>
 </div>
 </div>
 </div>
+</article>
+<article class="pub-card" id="pub_two_phase_2024" data-year="2026" data-search="a mathematical model for two-phase flow in confined environments: numerical solution and validation g. sciumé, haohong pi, abdelaziz omari, thomas lavigne int. j. numer. method. fluids cahn-hilliard-navier-stokes | finite element modeling | interfacialdynamics | microfluidics | matisse this study presents a numerical framework for modeling two-phase flow in confined environments, focusing on the interplay between capillary and viscous forces. the model integrates the cahn-hilliard and navier-stokes (ch-ns) equations, utilizing a diffuse-interface approach to capture interfacial dynamics without the limitations of sharp-interface models. implemented in the finite element platform fenics, the framework incorporates dirichlet boundary conditions to model a fully non-wetting phase. the validation of the proposed model is achieved through two applications: the retraction of an oil droplet from a capillary tube and the drainage of water-wet microfluidic chips. numerical results align with experimental data, demonstrating the framework’s ability to replicate interfacial behaviors, including capillary-driven dynamics and fingering phenomena. this work provides a versatile computational tool for studying immiscible fluid flow, offering potential for advancements in fundamental research on microfluidics, enhanced oil recovery, and remediation of contaminated soil. 2026 hal-05406151v1" tabindex="0" role="button" aria-label="A mathematical model for two-phase flow in confined environments: numerical solution and validation">
+<img class="pub-card-img" src="resources/images/publications/sciume2025.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+A mathematical model for two-phase flow in confined environments: numerical solution and validation
+</div>
+<div class="pub-card-authors">
+G. Sciumé, Haohong Pi, Abdelaziz Omari, Thomas Lavigne
+</div>
+<div class="pub-card-journal">
+Int. J. Numer. Method. Fluids · 2026
 </div>
 </div>
-</section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d726567756c61723a70656e2d746f2d737175617265203e7d7d-work-in-progress" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d726567756c61723a70656e2d746f2d737175617265203e7d7d-work-in-progress"><iconify-icon role="img" inline="" icon="fa6-regular:pen-to-square" aria-label="Icon pen-to-square from fa6-regular Iconify.design set." title="Icon pen-to-square from fa6-regular Iconify.design set."></iconify-icon> &nbsp; Work in Progress</h2>
-<p style="color: var(--bs-body-color); margin-bottom: 25px; font-size: 1.05rem;">
-I am currently actively developing several exciting research avenues that are in preparation for submission and publication:
-</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-bottom: 4em;">
-<!-- WIP Card 1 -->
-<div style="background: var(--tab-inactive, rgba(0, 139, 210, 0.05)); border: 2px dashed var(--folder-border, #008BD2); padding: 20px; border-radius: 12px; transition: transform 0.2s;">
-<h5 style="color: var(--text-main, #031C59); font-weight: 700; margin-top: 0; display: flex; align-items: center; gap: 10px;" class="anchored">
-<iconify-icon icon="fa6-solid:brain"></iconify-icon> Brain Mechanics
-</h5>
-<p style="font-size: 0.95rem; margin-bottom: 0; color: var(--bs-body-color);">
-<strong>Cortical Folding &amp; DVC:</strong> Quantifying brain tissue strain and simulating fetal cortical folding using advanced Digital Volume Correlation (DVC) and complex contact mechanics.
-</p>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/sciume2025.png" alt="First page of the article">
 </div>
-<!-- WIP Card 2 -->
-<div style="background: var(--tab-inactive, rgba(0, 139, 210, 0.05)); border: 2px dashed var(--folder-border, #008BD2); padding: 20px; border-radius: 12px; transition: transform 0.2s;">
-<h5 style="color: var(--text-main, #031C59); font-weight: 700; margin-top: 0; display: flex; align-items: center; gap: 10px;" class="anchored">
-<iconify-icon icon="fa6-solid:dna"></iconify-icon> Cellular Hydrogels
-</h5>
-<p style="font-size: 0.95rem; margin-bottom: 0; color: var(--bs-body-color);">
-<strong>Force &amp; Remodeling:</strong> Investigating the active mechanics of smooth muscle cells, specifically focusing on how they exert force and dynamically remodel their surrounding collagen network.
-</p>
-</div>
-<!-- WIP Card 3 -->
-<div style="background: var(--tab-inactive, rgba(0, 139, 210, 0.05)); border: 2px dashed var(--folder-border, #008BD2); padding: 20px; border-radius: 12px; transition: transform 0.2s;">
-<h5 style="color: var(--text-main, #031C59); font-weight: 700; margin-top: 0; display: flex; align-items: center; gap: 10px;" class="anchored">
-<iconify-icon icon="fa6-solid:water"></iconify-icon> Porous Liquids
-</h5>
-<p style="font-size: 0.95rem; margin-bottom: 0; color: var(--bs-body-color);">
-<strong>Viscous Matrices:</strong> Developing and implementing novel computational frameworks to model poromechanical systems where the “matrix” itself behaves as a highly viscous fluid.
-</p>
-</div>
-</div>
-</section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-public-outreach" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-public-outreach"><iconify-icon role="img" inline="" icon="ion:share-social-sharp" aria-label="Icon share-social-sharp from ion Iconify.design set." title="Icon share-social-sharp from ion Iconify.design set."></iconify-icon> &nbsp; Public outreach</h2>
-<div style="margin-top: 2em;">
-
-</div>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-dissemination-phd-slides" class="level3">
-<h3 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-dissemination-phd-slides"><iconify-icon role="img" inline="" icon="fa-solid:caret-right" aria-label="Icon caret-right from fa-solid Iconify.design set." title="Icon caret-right from fa-solid Iconify.design set."></iconify-icon> Dissemination PhD Slides</h3>
-<p>You can find here work in progress for dissemination of my PhD research to a broader public.</p>
-<p><strong>Ajouter ici le résumé de thèse et la présentation Tarrach</strong></p>
-<div style="display: flex; gap: 10px; margin-top: 15px; margin-bottom: 30px;">
-<p><a href="resources/documents/phd/Lavigne_tarrach_template_ppt_split.pdf" target="_blank" class="btn btn-outline-primary rounded-pill"><iconify-icon role="img" inline="" icon="fa-solid:chalkboard" aria-label="Icon chalkboard from fa-solid Iconify.design set." title="Icon chalkboard from fa-solid Iconify.design set."></iconify-icon> Slides</a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" target="_blank" class="btn btn-outline-primary rounded-pill"><iconify-icon role="img" inline="" icon="fa-solid:chalkboard" aria-label="Icon chalkboard from fa-solid Iconify.design set." title="Icon chalkboard from fa-solid Iconify.design set."></iconify-icon> Lay Summary</a></p>
-</div>
-</section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-articles-in-eduscol-french" class="level3">
-<h3 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a63617265742d7269676874203e7d7d-articles-in-eduscol-french"><iconify-icon role="img" inline="" icon="fa-solid:caret-right" aria-label="Icon caret-right from fa-solid Iconify.design set." title="Icon caret-right from fa-solid Iconify.design set."></iconify-icon> Articles in Eduscol [French]</h3>
-<!-- EDUSCOL CARD 1 -->
-<div class="outreach-card">
-<div class="outreach-card-body">
-<div class="outreach-img-wrapper">
-<p><img src="resources/images/misc/muscle.png" alt="Muscle Passif"></p>
-</div>
-<div class="outreach-text">
-<h4 class="anchored">
-Caractérisation mécanique d’un tissu mou : le muscle passif
-</h4>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+A mathematical model for two-phase flow in confined environments: numerical solution and validation
+</h3>
 <p>
-This resource aims to present the scientific approach in biomechanics for modeling a soft tissue, namely muscle, at the macroscopic scale subjected to external loading (tension/compression). It was designed to complement the resource “Introduction to Biomechanics,” which covers several important points of this discipline. The present resource is based on research work conducted during the authors’ master’s degree in biomechanics.
+<strong>Authors:</strong> G. Sciumé, Haohong Pi, Abdelaziz Omari, Thomas Lavigne
 </p>
-<p><a href="https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/caracterisation-mecanique-dun-tissu-mou-le-muscle-passif" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm">Read on Eduscol &nbsp; <iconify-icon role="img" inline="" icon="fa-solid:arrow-right" aria-label="Icon arrow-right from fa-solid Iconify.design set." title="Icon arrow-right from fa-solid Iconify.design set."></iconify-icon></a></p>
-</div>
-</div>
-</div>
-<!-- EDUSCOL CARD 2 -->
-<div class="outreach-card">
-<div class="outreach-card-body">
-<div class="outreach-img-wrapper">
-<p><img src="resources/images/misc/Biomecanique.png" alt="Introduction à la Biomécanique"></p>
-</div>
-<div class="outreach-text">
-<h4 class="anchored">
-Introduction à la Biomécanique
-</h4>
 <p>
-Biomechanics, in its commonly accepted definition, consists of applying the tools, methods, and principles of mechanics to biological tissues and organs and their associated medical problems. It is an ancient discipline, studied since antiquity, but it became established as a distinct field in its own right during the 1960s and 1970s. This resource aims to present the main challenges, their associated analyses and measurement tools, and their clinical applications.
+<span class="pub-tag">Int. J. Numer. Method. Fluids</span><span class="pub-tag alt">2026</span>
 </p>
-<p><a href="https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/introduction-a-la-biomecanique" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm">Read on Eduscol &nbsp; <iconify-icon role="img" inline="" icon="fa-solid:arrow-right" aria-label="Icon arrow-right from fa-solid Iconify.design set." title="Icon arrow-right from fa-solid Iconify.design set."></iconify-icon></a></p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Cahn-Hilliard-Navier-Stokes · finite element modeling · interfacialdynamics · microfluidics · MATISSE</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1002/fld.70030" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1002/fld.70030)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05406151v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05406151v1)</a></p>
 </div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+This study presents a numerical framework for modeling two-phase flow in confined environments, focusing on the interplay between capillary and viscous forces. The model integrates the Cahn-Hilliard and Navier-Stokes (CH-NS) equations, utilizing a diffuse-interface approach to capture interfacial dynamics without the limitations of sharp-interface models. Implemented in the finite element platform FEniCS, the framework incorporates Dirichlet boundary conditions to model a fully non-wetting phase. The validation of the proposed model is achieved through two applications: The retraction of an oil droplet from a capillary tube and the drainage of water-wet microfluidic chips. Numerical results align with experimental data, demonstrating the framework’s ability to replicate interfacial behaviors, including capillary-driven dynamics and fingering phenomena. This work provides a versatile computational tool for studying immiscible fluid flow, offering potential for advancements in fundamental research on microfluidics, enhanced oil recovery, and remediation of contaminated soil.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_glioblastoma_2025" data-year="2026" data-search="non-invasive mapping of glioblastoma mass effect using digital volume correlation combined with mri: proof-of-concept meryem abbad andaloussi, m. lontsie zanmene, thomas lavigne, v. lubrano, stéphane urcun, françois hild, stéphane p.a. bordas brain research bulletin digital volume correlation | glioblastoma | elastic regularization | tumor induced displacements | strain fields | magnetic resonance imaging conventional imaging techniques lack the ability to quantify localized brain tissue displacements and strains associated with glioblastoma (gbm) growth and treatment response. in this proof-of-concept study, a non- invasive approach is presented to map displacement and strain fields using digital volume correlation (dvc) on serial t1-gadolinium mri scans of a gbm patient over 63 days. a comprehensive mri pre-processing pipeline was applied, followed by the generation of meshes segmenting healthy brain tissue, tumor, and ventricles. three distinct regularization scenarios were implemented to capture localized tissue deformations. dvc results were qualitatively compared to mri anatomical changes and quantitatively validated against symmetric normalization (syn) registration. dvc outperforms conventional syn registration in capturing heterogeneous tissue deformations. these preliminary findings suggest greater sensitivity to biomechanical alterations induced by tumor progression and demonstrate the potential of dvc-augmented imaging to serve as a quantitative biomarker for assessing gbm-induced brain mechanics. by generating maps of ventricle deformation, the method provides new opportunities for early detection and monitoring of elevated intracranial pressure (icp) in gbm patients. 2026 hal-05648161v1" tabindex="0" role="button" aria-label="Non-invasive mapping of glioblastoma mass effect using digital volume correlation combined with MRI: Proof-of-concept">
+<img class="pub-card-img" src="resources/images/publications/meryem.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+Non-invasive mapping of glioblastoma mass effect using digital volume correlation combined with MRI: Proof-of-concept
+</div>
+<div class="pub-card-authors">
+Meryem Abbad Andaloussi, M. Lontsie Zanmene, Thomas Lavigne, V. Lubrano, Stéphane Urcun, François Hild, Stéphane P.A. Bordas
+</div>
+<div class="pub-card-journal">
+Brain Research Bulletin · 2026
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/meryem.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+Non-invasive mapping of glioblastoma mass effect using digital volume correlation combined with MRI: Proof-of-concept
+</h3>
+<p>
+<strong>Authors:</strong> Meryem Abbad Andaloussi, M. Lontsie Zanmene, Thomas Lavigne, V. Lubrano, Stéphane Urcun, François Hild, Stéphane P.A. Bordas
+</p>
+<p>
+<span class="pub-tag">Brain Research Bulletin</span><span class="pub-tag alt">2026</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Digital volume correlation · Glioblastoma · Elastic regularization · Tumor induced displacements · Strain fields · Magnetic resonance imaging</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.brainresbull.2026.111991" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.brainresbull.2026.111991)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05648161v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05648161v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+Conventional imaging techniques lack the ability to quantify localized brain tissue displacements and strains associated with Glioblastoma (GBM) growth and treatment response. In this proof-of-concept study, a non- invasive approach is presented to map displacement and strain fields using Digital Volume Correlation (DVC) on serial T1-Gadolinium MRI scans of a GBM patient over 63 days. A comprehensive MRI pre-processing pipeline was applied, followed by the generation of meshes segmenting healthy brain tissue, tumor, and ventricles. Three distinct regularization scenarios were implemented to capture localized tissue deformations. DVC results were qualitatively compared to MRI anatomical changes and quantitatively validated against symmetric normalization (SyN) registration. DVC outperforms conventional SyN registration in capturing heterogeneous tissue deformations. These preliminary findings suggest greater sensitivity to biomechanical alterations induced by tumor progression and demonstrate the potential of DVC-augmented imaging to serve as a quantitative biomarker for assessing GBM-induced brain mechanics. By generating maps of ventricle deformation, the method provides new opportunities for early detection and monitoring of elevated intracranial pressure (ICP) in GBM patients.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_kerachni_submitted_2025" data-year="2026" data-search="[under review] open-source mri-informed computational model of human cortical folding a. kerachni, thomas lavigne, et al. submitted to journal of biomechanics open-source | mri-informed | cortical folding | computational model | brain to be communicated. 2026 hal-05370557v1" tabindex="0" role="button" aria-label="Open-source MRI-informed computational model of human cortical folding">
+<img class="pub-card-img" src="resources/images/publications/review.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<span class="pub-card-status">UNDER REVIEW</span>
+<div class="pub-card-title">
+Open-source MRI-informed computational model of human cortical folding
+</div>
+<div class="pub-card-authors">
+A. Kerachni, Thomas Lavigne, et al.
+</div>
+<div class="pub-card-journal">
+Submitted to Journal of Biomechanics · 2026
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/review.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<span class="pub-card-status">UNDER REVIEW</span>
+<h3 class="pub-detail-title anchored">
+Open-source MRI-informed computational model of human cortical folding
+</h3>
+<p>
+<strong>Authors:</strong> A. Kerachni, Thomas Lavigne, et al.
+</p>
+<p>
+<span class="pub-tag">Submitted to Journal of Biomechanics</span><span class="pub-tag alt">2026</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Open-Source · MRI-Informed · Cortical Folding · Computational Model · Brain</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05370557v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05370557v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+To be communicated.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_skin_2025" data-year="2025" data-search="hierarchical poromechanical approach to investigate the impact of mechanical loading on human skin micro-circulation thomas lavigne, stéphane urcun, bérengère fromy, audrey josset-lamaugarny, alexandre lagache, camilo a. suarez-afanador, stéphane p. a. bordas, pierre-yves rohan, giuseppe sciumè int. j. numer. method. biomed. eng. fenicsx | haemodynamics | human skin | poro-elasticity | skin extensive research on human skin anatomy has revealed that the skin functions as a complex multi-scale and multi-phase system, containing up to 70% of bounded and free circulating water. the presence of moving fluids significantly influences the mechanical and biological responses of the skin, affecting its time-dependent behavior and the transport of essential nutrients and oxygen to cells. poroelastic modeling emerges as a promising approach to investigate biologically relevant phenomena at finer scales while embedding crucial mechanisms at larger scales as it facilitates the integration of multi-scale and multi-physics processes. despite extensive use of poromechanics in other tissues, no hierarchical multi-compartment porous model that incorporates blood supply has yet been experimentally evaluated to simulate the in vivo mechanical and micro-circulatory response of human skin. this paper introduces a hierarchical two-compartment model that accounts for fluid distribution within the interstitium and the micro-circulation of blood. a general theoretical framework, which includes a biphasic interstitium (comprising interstitial fluid and non-structural cells), is formulated and studied through a one-dimensional consolidation test of a 100 μm column. the inclusion of a biphasic interstitium allows the model to account separately for the motion of cells and interstitial fluid, recognising their differing characteristic times. an extension of the model to include biological exchanges such as oxygen transport is discussed in the appendix. the preliminary evaluation demonstrated that cell viscosity introduces a second characteristic time beyond that of interstitial fluid movement. however, at high cell viscosity values and short time scales, cells exhibit behavior akin to that of solid materials. based on these observations, a simplified version of the model was used to replicate an experimental campaign carried out on short time scales. local pressure (up to 31 kpa) was applied to the skin of the dorsal face of the middle finger through a laser doppler probe pf801 (perimed sweden) attached to an apparatus as previously described (fromy b. res 1998). the model demonstrated its qualitative ability to represent both ischaemia and post-occlusive reactive hyperaemia, aligning with experimental observations. all numerical simulations were performed using the open source software fenicsx v0.9.0. to promote transparency and reproducibility, the anonymized experimental data and the corresponding finite element codes are publicly available on github. 2025 hal-05250618v1" tabindex="0" role="button" aria-label="Hierarchical poromechanical approach to investigate the impact of mechanical loading on human skin micro-circulation">
+<img class="pub-card-img" src="resources/images/publications/hierarch.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+Hierarchical poromechanical approach to investigate the impact of mechanical loading on human skin micro-circulation
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne, Stéphane Urcun, Bérengère Fromy, Audrey Josset-Lamaugarny, Alexandre Lagache, Camilo A. Suarez-Afanador, Stéphane P. A. Bordas, Pierre-Yves Rohan, Giuseppe Sciumè
+</div>
+<div class="pub-card-journal">
+Int. J. Numer. Method. Biomed. Eng. · 2025
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/hierarch.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+Hierarchical poromechanical approach to investigate the impact of mechanical loading on human skin micro-circulation
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne, Stéphane Urcun, Bérengère Fromy, Audrey Josset-Lamaugarny, Alexandre Lagache, Camilo A. Suarez-Afanador, Stéphane P. A. Bordas, Pierre-Yves Rohan, Giuseppe Sciumè
+</p>
+<p>
+<span class="pub-tag">Int. J. Numer. Method. Biomed. Eng.</span><span class="pub-tag alt">2025</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>FEniCSx · haemodynamics · human skin · poro-elasticity · Skin</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1002/cnm.70066" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1002/cnm.70066)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05250618v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05250618v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+Extensive research on human skin anatomy has revealed that the skin functions as a complex multi-scale and multi-phase system, containing up to 70% of bounded and free circulating water. The presence of moving fluids significantly influences the mechanical and biological responses of the skin, affecting its time-dependent behavior and the transport of essential nutrients and oxygen to cells. Poroelastic modeling emerges as a promising approach to investigate biologically relevant phenomena at finer scales while embedding crucial mechanisms at larger scales as it facilitates the integration of multi-scale and multi-physics processes. Despite extensive use of poromechanics in other tissues, no hierarchical multi-compartment porous model that incorporates blood supply has yet been experimentally evaluated to simulate the in vivo mechanical and micro-circulatory response of human skin. This paper introduces a hierarchical two-compartment model that accounts for fluid distribution within the interstitium and the micro-circulation of blood. A general theoretical framework, which includes a biphasic interstitium (comprising interstitial fluid and non-structural cells), is formulated and studied through a one-dimensional consolidation test of a 100 μm column. The inclusion of a biphasic interstitium allows the model to account separately for the motion of cells and interstitial fluid, recognising their differing characteristic times. An extension of the model to include biological exchanges such as oxygen transport is discussed in the appendix. The preliminary evaluation demonstrated that cell viscosity introduces a second characteristic time beyond that of interstitial fluid movement. However, at high cell viscosity values and short time scales, cells exhibit behavior akin to that of solid materials. Based on these observations, a simplified version of the model was used to replicate an experimental campaign carried out on short time scales. Local pressure (up to 31 kPa) was applied to the skin of the dorsal face of the middle finger through a laser Doppler probe PF801 (Perimed Sweden) attached to an apparatus as previously described (Fromy B. Res 1998). The model demonstrated its qualitative ability to represent both ischaemia and post-occlusive reactive hyperaemia, aligning with experimental observations. All numerical simulations were performed using the open source software FEniCSx v0.9.0. To promote transparency and reproducibility, the anonymized experimental data and the corresponding finite element codes are publicly available on GitHub.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_synthetic_2025" data-year="2025" data-search="[preprint] synthetic porous microstructures: automatic design, simulation, and permeability analysis thomas lavigne, camilo andrés suarez afanador, anas obeidat, stéphane urcun arxiv preprint porous media | permeability | synthetic microstructures | edac-dcpse | skin this study introduces an open-source computational framework for the generation and permeability evaluation of synthetic porous media. the proposed methodology integrates crystallographic and meshing tools to construct controlled microstructures with tunable porosity, facilitating seamless transitions from geometric modelling to computational domains for numerical simulations. the generated structures are analysed through fluid-structure interaction (fsi) simulations, leveraging the entropically damped artificial compressibility (edac) formulation in conjunction with the discretization-corrected particle strength exchange (dc-pse) method. a novel approach for the numerical estimation of the macroscopic permeability tensor is presented, employing a stochastic upscaling technique inspired by the volume averaging method. to validate the framework, we investigate the transition between creeping and non-darcy flow regimes through parametric permeability studies, utilizing a one-dimensional approach for practical benchmarking. the results establish a foundation for experimental validation and provide insights into the customised design of porous structures for engineering and biomedical applications, offering a versatile tool for research in fluid transport and porous media mechanics. 2025 hal-05370488v1" tabindex="0" role="button" aria-label="Synthetic Porous Microstructures: Automatic Design, Simulation, and Permeability Analysis">
+<img class="pub-card-img" src="resources/images/publications/synth.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<span class="pub-card-status">PREPRINT</span>
+<div class="pub-card-title">
+Synthetic Porous Microstructures: Automatic Design, Simulation, and Permeability Analysis
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne, Camilo Andrés Suarez Afanador, Anas Obeidat, Stéphane Urcun
+</div>
+<div class="pub-card-journal">
+arXiv Preprint · 2025
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/synth.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<span class="pub-card-status">PREPRINT</span>
+<h3 class="pub-detail-title anchored">
+Synthetic Porous Microstructures: Automatic Design, Simulation, and Permeability Analysis
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne, Camilo Andrés Suarez Afanador, Anas Obeidat, Stéphane Urcun
+</p>
+<p>
+<span class="pub-tag">arXiv Preprint</span><span class="pub-tag alt">2025</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Porous Media · Permeability · Synthetic Microstructures · EDAC-DCPSE · Skin</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.48550/arXiv.2502.14518" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.48550/arXiv.2502.14518)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05370488v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05370488v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+This study introduces an open-source computational framework for the generation and permeability evaluation of synthetic porous media. The proposed methodology integrates crystallographic and meshing tools to construct controlled microstructures with tunable porosity, facilitating seamless transitions from geometric modelling to computational domains for numerical simulations. The generated structures are analysed through fluid-structure interaction (FSI) simulations, leveraging the Entropically Damped Artificial Compressibility (EDAC) formulation in conjunction with the Discretization-Corrected Particle Strength Exchange (DC-PSE) method. A novel approach for the numerical estimation of the macroscopic permeability tensor is presented, employing a stochastic upscaling technique inspired by the volume averaging method. To validate the framework, we investigate the transition between creeping and non-Darcy flow regimes through parametric permeability studies, utilizing a one-dimensional approach for practical benchmarking. The results establish a foundation for experimental validation and provide insights into the customised design of porous structures for engineering and biomedical applications, offering a versatile tool for research in fluid transport and porous media mechanics.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_strain_2024" data-year="2025" data-search="poromechanical modelling of the time-dependent response of in vivo human skin during extension thomas lavigne, stéphane urcun, emmanuelle jacquet, jérôme chambert, aflah elouneg, camilo a. suarez-afanador, stéphane p. a. bordas, giuseppe sciumè, pierre-yves rohan int. j. numer. method. biomed. eng. fenicsx | human skin | poro-elasticity | time-dependent | skin this paper proposes a proof of concept application of a biphasic constitutive model to identify the mechanical properties of in vivo human skin under extension. although poromechanics theory has been extensively used to model other soft biological tissues, only a few studies have been published for skin, and most have been limited to ex vivo or in silico conditions. however, in vivo procedures are crucial to determine the subject-specific properties at different body sites. this study focuses on cyclic uni-axial extension of the upper arm skin, using unpublished data collected by chambert et al. our analysis shows that a two-layer finite element model allows representing all relevant features of the observed mechanical response to the imposed external loading, which was composed, in this contribution, of four loading-sustaining-unloading cycles. the root mean square error (rmse) between the calibrated model and the measured force-time response was 8.84e-3n. our biphasic model represents a preliminary step towards investigating the mechanical conditions responsible for the onset of injury. it allows for the analysis of changes in interstitial fluid (if) pressure, flow, and osmotic pressure, in addition to the mechanical fields. future work will focus on the interaction of multiple biochemical factors and the complex network of regulatory signals. 2025 hal-05400221v1" tabindex="0" role="button" aria-label="Poromechanical modelling of the time-dependent response of in vivo human skin during extension">
+<img class="pub-card-img" src="resources/images/publications/besancon.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+Poromechanical modelling of the time-dependent response of in vivo human skin during extension
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne, Stéphane Urcun, Emmanuelle Jacquet, Jérôme Chambert, Aflah Elouneg, Camilo A. Suarez-Afanador, Stéphane P. A. Bordas, Giuseppe Sciumè, Pierre-Yves Rohan
+</div>
+<div class="pub-card-journal">
+Int. J. Numer. Method. Biomed. Eng. · 2025
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/besancon.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+Poromechanical modelling of the time-dependent response of in vivo human skin during extension
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne, Stéphane Urcun, Emmanuelle Jacquet, Jérôme Chambert, Aflah Elouneg, Camilo A. Suarez-Afanador, Stéphane P. A. Bordas, Giuseppe Sciumè, Pierre-Yves Rohan
+</p>
+<p>
+<span class="pub-tag">Int. J. Numer. Method. Biomed. Eng.</span><span class="pub-tag alt">2025</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>FEniCSx · human skin · poro-elasticity · time-dependent · Skin</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1002/cnm.70111" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1002/cnm.70111)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05400221v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05400221v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+This paper proposes a proof of concept application of a biphasic constitutive model to identify the mechanical properties of in vivo human skin under extension. Although poromechanics theory has been extensively used to model other soft biological tissues, only a few studies have been published for skin, and most have been limited to ex vivo or in silico conditions. However, in vivo procedures are crucial to determine the subject-specific properties at different body sites. This study focuses on cyclic uni-axial extension of the upper arm skin, using unpublished data collected by Chambert et al.&nbsp;Our analysis shows that a two-layer finite element model allows representing all relevant features of the observed mechanical response to the imposed external loading, which was composed, in this contribution, of four loading-sustaining-unloading cycles. The Root Mean Square Error (RMSE) between the calibrated model and the measured Force-time response was 8.84e-3N. Our biphasic model represents a preliminary step towards investigating the mechanical conditions responsible for the onset of injury. It allows for the analysis of changes in Interstitial Fluid (IF) pressure, flow, and osmotic pressure, in addition to the mechanical fields. Future work will focus on the interaction of multiple biochemical factors and the complex network of regulatory signals.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_phd_thesis_2025" data-year="2025" data-search="[phd thesis] biomechanical response of human skin: a hierarchical porous media framework thomas lavigne phd thesis, arts et métiers / université du luxembourg human skin | poromechanics | micro-circulation | pressure ulcer | fenicsx | skin  2025 tel-05351779v1" tabindex="0" role="button" aria-label="Biomechanical response of human skin: a hierarchical porous media framework">
+<div class="pub-cover">
+<span class="pc-year">2025</span><span class="pc-journal">PhD thesis, Arts et Métiers / Université du Luxembourg</span>
+</div>
+<div class="pub-card-info">
+<span class="pub-card-status">PhD THESIS</span>
+<div class="pub-card-title">
+Biomechanical response of human skin: a hierarchical porous media framework
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne
+</div>
+<div class="pub-card-journal">
+PhD thesis, Arts et Métiers / Université du Luxembourg · 2025
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<div class="pub-cover">
+<span class="pc-year">2025</span><span class="pc-journal">PhD thesis, Arts et Métiers / Université du Luxembourg</span>
+</div>
+</div>
+<div class="pub-detail-info">
+<span class="pub-card-status">PhD THESIS</span>
+<h3 class="pub-detail-title anchored">
+Biomechanical response of human skin: a hierarchical porous media framework
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne
+</p>
+<p>
+<span class="pub-tag">PhD thesis, Arts et Métiers / Université du Luxembourg</span><span class="pub-tag alt">2025</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Human skin · Poromechanics · Micro-circulation · Pressure ulcer · FEniCSx · Skin</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-outline-primary btn-sm" href="https://hal.science/tel-05351779v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (tel-05351779v1)</a> <a class="btn btn-outline-primary btn-sm" href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:file-pdf"></iconify-icon> PDF</a></p>
+</div>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_rajabi_gcnn" data-year="2024" data-search="[preprint] physics-informed dynamic graph convolutional neural network with curriculum learning for pore-scale flow simulations rajabi, ..., thomas lavigne, et al. in progress physics-informed neural networks | graph convolutional neural network | pore-scale flow to be communicated. 2024 " tabindex="0" role="button" aria-label="Physics-informed Dynamic Graph Convolutional Neural Network with Curriculum Learning for Pore-scale Flow Simulations">
+<img class="pub-card-img" src="resources/images/publications/review.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<span class="pub-card-status">PREPRINT</span>
+<div class="pub-card-title">
+Physics-informed Dynamic Graph Convolutional Neural Network with Curriculum Learning for Pore-scale Flow Simulations
+</div>
+<div class="pub-card-authors">
+Rajabi, …, Thomas Lavigne, et al.
+</div>
+<div class="pub-card-journal">
+In progress · 2024
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/review.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<span class="pub-card-status">PREPRINT</span>
+<h3 class="pub-detail-title anchored">
+Physics-informed Dynamic Graph Convolutional Neural Network with Curriculum Learning for Pore-scale Flow Simulations
+</h3>
+<p>
+<strong>Authors:</strong> Rajabi, …, Thomas Lavigne, et al.
+</p>
+<p>
+<span class="pub-tag">In progress</span><span class="pub-tag alt">2024</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Physics-Informed Neural Networks · Graph Convolutional Neural Network · Pore-Scale Flow</em>
+</p>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+To be communicated.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_kerachni_scipedia_2024" data-year="2024" data-search="mri-based computational modeling of human cortical folding a. kerachni, thomas lavigne, s. urcun, m. alenya, o. camara, j. lefèvre, f. rousseau scipedia mri, computational modeling | human cortical folding | brain mechanics | brain to be communicated. 2024 " tabindex="0" role="button" aria-label="MRI-based computational modeling of human cortical folding">
+<img class="pub-card-img" src="resources/images/publications/kerachni.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+MRI-based computational modeling of human cortical folding
+</div>
+<div class="pub-card-authors">
+A. Kerachni, Thomas Lavigne, S. Urcun, M. Alenya, O. Camara, J. Lefèvre, F. Rousseau
+</div>
+<div class="pub-card-journal">
+Scipedia · 2024
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/kerachni.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+MRI-based computational modeling of human cortical folding
+</h3>
+<p>
+<strong>Authors:</strong> A. Kerachni, Thomas Lavigne, S. Urcun, M. Alenya, O. Camara, J. Lefèvre, F. Rousseau
+</p>
+<p>
+<span class="pub-tag">Scipedia</span><span class="pub-tag alt">2024</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>MRI, Computational Modeling · Human Cortical Folding · Brain Mechanics · Brain</em>
+</p>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+To be communicated.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_fenics_2023" data-year="2023" data-search="single and bi-compartment poro-elastic model of perfused biological soft tissues: fenicsx implementation and tutorial thomas lavigne, stéphane urcun, pierre-yves rohan, giuseppe sciumè, davide baroli, stéphane p.a. bordas j. mech. behav. biomed. mater. mixed space | poro-elasticity | bi-compartment | fenicsx | skin | matisse soft biological tissues demonstrate strong time-dependent and strain-rate mechanical behavior, arising from their intrinsic visco-elasticity and fluid–solid interactions. the time-dependent mechanical properties of soft tissues influence their physiological functions and are related to several pathological processes. poro-elastic modeling represents a promising approach because it allows the integration of multiscale/multiphysics data to probe biologically relevant phenomena at a smaller scale and embeds the relevant mechanisms at the larger scale. the implementation of multiphase flow poro-elastic models however is a complex undertaking, requiring extensive knowledge. the open-source software fenicsx project provides a novel tool for the automated solution of partial differential equations by the finite element method. this paper aims to provide the required tools to model the mixed formulation of poro-elasticity, from the theory to the implementation, within fenicsx. several benchmark cases are studied. a column under confined compression conditions is compared to the terzaghi analytical solution, using the l2-norm. an implementation of poro-hyper-elasticity is proposed. a bi-compartment column is compared to previously published results (cast3m implementation). for all cases, accurate results are obtained in terms of a normalized root mean square error (rmse). furthermore, the fenicsx computation is found three times faster than the legacy fenics one. the benefits of parallel computation are also highlighted. 2023 hal-04668801v1" tabindex="0" role="button" aria-label="Single and bi-compartment poro-elastic model of perfused biological soft tissues: FEniCSx implementation and tutorial">
+<img class="pub-card-img" src="resources/images/publications/tutos.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+Single and bi-compartment poro-elastic model of perfused biological soft tissues: FEniCSx implementation and tutorial
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne, Stéphane Urcun, Pierre-Yves Rohan, Giuseppe Sciumè, Davide Baroli, Stéphane P.A. Bordas
+</div>
+<div class="pub-card-journal">
+J. Mech. Behav. Biomed. Mater. · 2023
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/tutos.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+Single and bi-compartment poro-elastic model of perfused biological soft tissues: FEniCSx implementation and tutorial
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne, Stéphane Urcun, Pierre-Yves Rohan, Giuseppe Sciumè, Davide Baroli, Stéphane P.A. Bordas
+</p>
+<p>
+<span class="pub-tag">J. Mech. Behav. Biomed. Mater.</span><span class="pub-tag alt">2023</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Mixed space · Poro-elasticity · Bi-compartment · FEniCSx · Skin · MATISSE</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.jmbbm.2023.105902" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.jmbbm.2023.105902)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-04668801v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-04668801v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+Soft biological tissues demonstrate strong time-dependent and strain-rate mechanical behavior, arising from their intrinsic visco-elasticity and fluid–solid interactions. The time-dependent mechanical properties of soft tissues influence their physiological functions and are related to several pathological processes. Poro-elastic modeling represents a promising approach because it allows the integration of multiscale/multiphysics data to probe biologically relevant phenomena at a smaller scale and embeds the relevant mechanisms at the larger scale. The implementation of multiphase flow poro-elastic models however is a complex undertaking, requiring extensive knowledge. The open-source software FEniCSx Project provides a novel tool for the automated solution of partial differential equations by the finite element method. This paper aims to provide the required tools to model the mixed formulation of poro-elasticity, from the theory to the implementation, within FEniCSx. Several benchmark cases are studied. A column under confined compression conditions is compared to the Terzaghi analytical solution, using the L2-norm. An implementation of poro-hyper-elasticity is proposed. A bi-compartment column is compared to previously published results (Cast3m implementation). For all cases, accurate results are obtained in terms of a normalized Root Mean Square Error (RMSE). Furthermore, the FEniCSx computation is found three times faster than the legacy FEniCS one. The benefits of parallel computation are also highlighted.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_contact_2023" data-year="2023" data-search="identification of material parameters and traction field for soft bodies in contact thomas lavigne, stéphane p.a. bordas, jakub lengiewicz comput. methods appl. mech. eng. hyper-elasticity | inverse form | large strains | contact | calibration | soft bodies | breast we provide an optimization framework that is capable of identifying the material parameters and contact traction field from two measured deformed geometries of a soft body in contact. the novelty of the framework is the idea of parametrizing the missing contact traction field and incorporating it into the inverse+forward hyper-elasticity formulation. we provide the continuum- and finite element formulation of the framework, as well as the direct differentiation method of sensitivity analysis to efficiently obtain necessary gradients for the bfgs optimizer. the correctness of the formulation and the excellent performance of the framework are confirmed by a series of benchmark numerical examples. 2023 hal-05370526v1" tabindex="0" role="button" aria-label="Identification of material parameters and traction field for soft bodies in contact">
+<img class="pub-card-img" src="resources/images/publications/jakub.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+Identification of material parameters and traction field for soft bodies in contact
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne, Stéphane P.A. Bordas, Jakub Lengiewicz
+</div>
+<div class="pub-card-journal">
+Comput. Methods Appl. Mech. Eng. · 2023
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/jakub.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+Identification of material parameters and traction field for soft bodies in contact
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne, Stéphane P.A. Bordas, Jakub Lengiewicz
+</p>
+<p>
+<span class="pub-tag">Comput. Methods Appl. Mech. Eng.</span><span class="pub-tag alt">2023</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Hyper-elasticity · Inverse form · Large strains · Contact · Calibration · Soft bodies · Breast</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.cma.2023.115889" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.cma.2023.115889)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05370526v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05370526v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+We provide an optimization framework that is capable of identifying the material parameters and contact traction field from two measured deformed geometries of a soft body in contact. The novelty of the framework is the idea of parametrizing the missing contact traction field and incorporating it into the inverse+forward hyper-elasticity formulation. We provide the continuum- and finite element formulation of the framework, as well as the direct differentiation method of sensitivity analysis to efficiently obtain necessary gradients for the BFGS optimizer. The correctness of the formulation and the excellent performance of the framework are confirmed by a series of benchmark numerical examples.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_dvc_breast_2022" data-year="2022" data-search="digital volume correlation for large deformations of soft tissues: pipeline and proof of concept for the application to breast ex vivo deformations thomas lavigne, antoine mazier, a. perney, stéphane p.a. bordas, françois hild, jakub lengiewicz j. mech. behav. biomed. mater. digital volume correlation | elastic regularization | hard/soft tissues | large displacements | kinematic fields | x-ray tomography | breast being able to reposition tumors from prone imaging to supine surgery stances is key for bypassing current invasive marking used for conservative breast surgery. this study aims to demonstrate the feasibility of using digital volume correlation (dvc) to measure the deformation of a female quarter thorax between two different body positioning when subjected to gravity. a segmented multipart mesh (bones, cartilage and tissue) was constructed and a three-step fe-based dvc procedure with heterogeneous elastic regularization was implemented. with the proposed framework, the large displacement field of a hard/soft breast sample was recovered with low registration residuals and small error between the measured and manually determined deformations of phase interfaces. the present study showed the capacity of fe-based dvc to faithfully capture large deformations of hard/soft tissues. 2022 hal-03792835v1" tabindex="0" role="button" aria-label="Digital Volume Correlation for large deformations of soft tissues: Pipeline and proof of concept for the application to breast ex vivo deformations">
+<img class="pub-card-img" src="resources/images/publications/breast_dvc.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+Digital Volume Correlation for large deformations of soft tissues: Pipeline and proof of concept for the application to breast ex vivo deformations
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne, Antoine Mazier, A. Perney, Stéphane P.A. Bordas, François Hild, Jakub Lengiewicz
+</div>
+<div class="pub-card-journal">
+J. Mech. Behav. Biomed. Mater. · 2022
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/breast_dvc.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+Digital Volume Correlation for large deformations of soft tissues: Pipeline and proof of concept for the application to breast ex vivo deformations
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne, Antoine Mazier, A. Perney, Stéphane P.A. Bordas, François Hild, Jakub Lengiewicz
+</p>
+<p>
+<span class="pub-tag">J. Mech. Behav. Biomed. Mater.</span><span class="pub-tag alt">2022</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Digital Volume Correlation · Elastic regularization · Hard/soft tissues · Large displacements · Kinematic fields · X-ray tomography · Breast</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.jmbbm.2022.105490" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.jmbbm.2022.105490)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-03792835v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-03792835v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+Being able to reposition tumors from prone imaging to supine surgery stances is key for bypassing current invasive marking used for conservative breast surgery. This study aims to demonstrate the feasibility of using Digital Volume Correlation (DVC) to measure the deformation of a female quarter thorax between two different body positioning when subjected to gravity. A segmented multipart mesh (bones, cartilage and tissue) was constructed and a three-step FE-based DVC procedure with heterogeneous elastic regularization was implemented. With the proposed framework, the large displacement field of a hard/soft breast sample was recovered with low registration residuals and small error between the measured and manually determined deformations of phase interfaces. The present study showed the capacity of FE-based DVC to faithfully capture large deformations of hard/soft tissues.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_muscle_2022" data-year="2022" data-search="société de biomécanique young investigator award 2021: numerical investigation of the time-dependent stress-strain mechanical behaviour of skeletal muscle tissue in the context of pressure ulcer prevention thomas lavigne, giuseppe sciumè, séverine laporte, hélène pillet, stéphane urcun, benjamin wheatley, pierre-yves rohan clinical biomechanics pressure ulcer | load-tolerant soft tissues | muscle passive behaviour | viscoelasticity | poroelasticity | muscle background: pressure-induced tissue strain is one major pathway for pressure ulcer development and, especially, deep tissue injury. biomechanical investigation of the time-dependent stress–strain mechanical behaviour of skeletal muscle tissue is therefore essential. in the literature, a viscoelastic formulation is generally assumed for the experimental characterization of skeletal muscles, with the limitation that the underlying physical mechanisms that give rise to the time dependent stress–strain behaviour are not known. the objective of this study is to explore the capability of poroelasticity to reproduce the apparent viscoelastic behaviour of passive muscle tissue under confined compression. methods: experimental stress-relaxation response of 31 cylindrical porcine samples tested under fast and slow confined compression by vaidya and collaborators were used. an axisymmetric finite element model was developed in abaqus and, for each sample a one-to-one inverse analysis was performed to calibrate the specimen-specific constitutive parameters, namely, the drained young's modulus, the void ratio, hydraulic permeability, the poisson's ratio, the solid grain's and fluid's bulk moduli. findings: the peak stress and consolidation were recovered for most of the samples (n=25) by the poroelastic model (normalised root-mean-square error ≤0.03 for fast and slow confined compression conditions). interpretation: the strength of the proposed model is its fewer number of variables (n=6 for the proposed poroelastic model versus n=18 for the viscohyperelastic model proposed by vaidya and collaborators). the incorporation of poroelasticity to clinical models of pessure ulcer formation could lead to more precise and mechanistic explorations of soft tissue injury risk factors. 2022 hal-03564324v1" tabindex="0" role="button" aria-label="Société de Biomécanique Young Investigator Award 2021: Numerical investigation of the time-dependent stress-strain mechanical behaviour of skeletal muscle tissue in the context of pressure ulcer prevention">
+<img class="pub-card-img" src="resources/images/publications/m1.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<div class="pub-card-title">
+Société de Biomécanique Young Investigator Award 2021: Numerical investigation of the time-dependent stress-strain mechanical behaviour of skeletal muscle tissue in the context of pressure ulcer prevention
+</div>
+<div class="pub-card-authors">
+Thomas Lavigne, Giuseppe Sciumè, Séverine Laporte, Hélène Pillet, Stéphane Urcun, Benjamin Wheatley, Pierre-Yves Rohan
+</div>
+<div class="pub-card-journal">
+Clinical Biomechanics · 2022
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/m1.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<h3 class="pub-detail-title anchored">
+Société de Biomécanique Young Investigator Award 2021: Numerical investigation of the time-dependent stress-strain mechanical behaviour of skeletal muscle tissue in the context of pressure ulcer prevention
+</h3>
+<p>
+<strong>Authors:</strong> Thomas Lavigne, Giuseppe Sciumè, Séverine Laporte, Hélène Pillet, Stéphane Urcun, Benjamin Wheatley, Pierre-Yves Rohan
+</p>
+<p>
+<span class="pub-tag">Clinical Biomechanics</span><span class="pub-tag alt">2022</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Pressure ulcer · Load-tolerant soft tissues · Muscle passive behaviour · Viscoelasticity · Poroelasticity · Muscle</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.clinbiomech.2022.105592" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.clinbiomech.2022.105592)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-03564324v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-03564324v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+Background: Pressure-induced tissue strain is one major pathway for Pressure Ulcer development and, especially, Deep Tissue Injury. Biomechanical investigation of the time-dependent stress–strain mechanical behaviour of skeletal muscle tissue is therefore essential. In the literature, a viscoelastic formulation is generally assumed for the experimental characterization of skeletal muscles, with the limitation that the underlying physical mechanisms that give rise to the time dependent stress–strain behaviour are not known. The objective of this study is to explore the capability of poroelasticity to reproduce the apparent viscoelastic behaviour of passive muscle tissue under confined compression. Methods: Experimental stress-relaxation response of 31 cylindrical porcine samples tested under fast and slow confined compression by Vaidya and collaborators were used. An axisymmetric Finite Element model was developed in ABAQUS and, for each sample a one-to-one inverse analysis was performed to calibrate the specimen-specific constitutive parameters, namely, the drained Young's modulus, the void ratio, hydraulic permeability, the Poisson's ratio, the solid grain's and fluid's bulk moduli. Findings: The peak stress and consolidation were recovered for most of the samples (N=25) by the poroelastic model (normalised root-mean-square error ≤0.03 for fast and slow confined compression conditions). Interpretation: The strength of the proposed model is its fewer number of variables (N=6 for the proposed poroelastic model versus N=18 for the viscohyperelastic model proposed by Vaidya and collaborators). The incorporation of poroelasticity to clinical models of Pessure Ulcer formation could lead to more precise and mechanistic explorations of soft tissue injury risk factors.
+</p>
+</div>
+</div>
+</div>
+</article>
+<article class="pub-card" id="pub_poynting_2020" data-year="2020" data-search="[most cited paper 2024] poynting effects in pantographic metamaterial captured via multiscale dvc patrick auger, thomas lavigne, benjamin smaniotto, mario spagnuolo, francesco dell'isola, françois hild j. strain analysis poynting effect | pantographic metamaterial | multiscale dvc | strain analysis | metamaterial metamaterials are often studied for their peculiar mechanical properties. however, few 4d studies were conducted on 3d printed pantographs. this study aims at analyzing an in situ torsion test in a lab tomograph. the acquired scans were used to measure displacement fields via digital volume correlation. the final goal was to analyze the deformation mechanisms of an inconel pantograph and to rationalize potential poynting effects. 2020 hal-02974410v1" tabindex="0" role="button" aria-label="Poynting effects in pantographic metamaterial captured via multiscale DVC">
+<img class="pub-card-img" src="resources/images/publications/jsa.png" alt="" loading="lazy">
+<div class="pub-card-info">
+<span class="pub-card-status">Most Cited Paper 2024</span>
+<div class="pub-card-title">
+Poynting effects in pantographic metamaterial captured via multiscale DVC
+</div>
+<div class="pub-card-authors">
+Patrick Auger, Thomas Lavigne, Benjamin Smaniotto, Mario Spagnuolo, Francesco dell'Isola, François Hild
+</div>
+<div class="pub-card-journal">
+J. Strain Analysis · 2020
+</div>
+</div>
+<div class="pub-detail-content">
+<div class="pub-detail-layout">
+<div class="pub-detail-media">
+<img src="resources/images/publications/jsa.png" alt="First page of the article">
+</div>
+<div class="pub-detail-info">
+<span class="pub-card-status">Most Cited Paper 2024</span>
+<h3 class="pub-detail-title anchored">
+Poynting effects in pantographic metamaterial captured via multiscale DVC
+</h3>
+<p>
+<strong>Authors:</strong> Patrick Auger, Thomas Lavigne, Benjamin Smaniotto, Mario Spagnuolo, Francesco dell'Isola, François Hild
+</p>
+<p>
+<span class="pub-tag">J. Strain Analysis</span><span class="pub-tag alt">2020</span>
+</p>
+<p style="font-size:.9rem">
+<strong>Keywords:</strong> <em>Poynting Effect · Pantographic Metamaterial · Multiscale DVC · Strain Analysis · Metamaterial</em>
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1177/0309324720976625" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1177/0309324720976625)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-02974410v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-02974410v1)</a></p>
+</div>
+<h4 style="margin-top:1.4rem" class="anchored">
+Abstract
+</h4>
+<p class="pub-abstract">
+Metamaterials are often studied for their peculiar mechanical properties. However, few 4D studies were conducted on 3D printed pantographs. This study aims at analyzing an in situ torsion test in a lab tomograph. The acquired scans were used to measure displacement fields via digital volume correlation. The final goal was to analyze the deformation mechanisms of an Inconel pantograph and to rationalize potential Poynting effects.
+</p>
+</div>
+</div>
+</div>
+</article>
+<p class="pub-empty" hidden="">
+No publication matches your search.
+</p>
 </div>
 </div>
 </section>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 </section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-reviewing-tasks" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-reviewing-tasks"><iconify-icon role="img" inline="" icon="ion:share-social-sharp" aria-label="Icon share-social-sharp from ion Iconify.design set." title="Icon share-social-sharp from ion Iconify.design set."></iconify-icon> &nbsp; Reviewing Tasks</h2>
-<p>Participated in reviews for the <em>Journal of Biomechanics</em> and <em>Applied Mathematical Modelling</em>.</p>
-<!-- =======================================================
-     THE DATA FETCHER AND LOGIC FOR THE PUBLICATION APP
-     ======================================================= -->
-<script>
-  let publicationsData = [];
-  let years = [];
-  let currentYear = null;
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d726567756c61723a70656e2d746f2d737175617265203e7d7d-work-in-progress" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d726567756c61723a70656e2d746f2d737175617265203e7d7d-work-in-progress"><iconify-icon role="img" inline="" icon="fa6-regular:pen-to-square" aria-label="Icon pen-to-square from fa6-regular Iconify.design set." title="Icon pen-to-square from fa6-regular Iconify.design set."></iconify-icon> Work in Progress</h2>
+<p>I am currently actively developing or collaborating on several exciting research avenues that are in preparation for submission and publication:</p>
+<div class="wip-grid">
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a627261696e203e7d7d-brain-mechanics" class="level4 wip-card">
+<h4 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a627261696e203e7d7d-brain-mechanics"><iconify-icon role="img" inline="" icon="fa6-solid:brain" aria-label="Icon brain from fa6-solid Iconify.design set." title="Icon brain from fa6-solid Iconify.design set."></iconify-icon> Brain Mechanics</h4>
+<p><strong>Cortical Folding &amp; DVC:</strong> Quantifying brain tissue strain and simulating fetal cortical folding using advanced Digital Volume Correlation (DVC) and complex contact mechanics. Lead: M. Abbad Andaloussi and A. Kerachni.</p>
+</section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a646e61203e7d7d-cellular-hydrogels" class="level4 wip-card">
+<h4 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a646e61203e7d7d-cellular-hydrogels"><iconify-icon role="img" inline="" icon="fa6-solid:dna" aria-label="Icon dna from fa6-solid Iconify.design set." title="Icon dna from fa6-solid Iconify.design set."></iconify-icon> Cellular Hydrogels</h4>
+<p><strong>Force &amp; Remodeling:</strong> Investigating the active mechanics of smooth muscle cells, specifically focusing on how they exert force and dynamically remodel their surrounding collagen network. Paper in preparation with J.-M. Allain: <em>A poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells: theory, finite element implementation, and the role of the mechanical constraint</em>.</p>
+</section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a7761746572203e7d7d-porous-liquids" class="level4 wip-card">
+<h4 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a7761746572203e7d7d-porous-liquids"><iconify-icon role="img" inline="" icon="fa6-solid:water" aria-label="Icon water from fa6-solid Iconify.design set." title="Icon water from fa6-solid Iconify.design set."></iconify-icon> Porous Liquids</h4>
+<p><strong>Viscous Matrices:</strong> Developing and implementing novel computational frameworks to model poromechanical systems where the “matrix” itself behaves as a highly viscous fluid. Collaboration with G. Sciumè.</p>
+</section>
+</div>
+</section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-public-outreach" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e69667920696f6e3a73686172652d736f6369616c2d7368617270203e7d7d-public-outreach"><iconify-icon role="img" inline="" icon="ion:share-social-sharp" aria-label="Icon share-social-sharp from ion Iconify.design set." title="Icon share-social-sharp from ion Iconify.design set."></iconify-icon> Public Outreach</h2>
+<section id="dissemination-of-my-phd" class="level3">
+<h3 class="anchored" data-anchor-id="dissemination-of-my-phd">Dissemination of my PhD</h3>
+<p>Material presenting my PhD research to a broader public.</p>
+<!-- TODO (from the previous version): add the thesis summary and the Tarrach presentation here -->
+<div class="btn-row">
+<p><a href="resources/documents/phd/Lavigne_tarrach_template_ppt_split.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Lay slides</a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Lay summary</a></p>
+</div>
+</section>
+<section id="articles-in-eduscol-french" class="level3">
+<h3 class="anchored" data-anchor-id="articles-in-eduscol-french">Articles in Eduscol [French]</h3>
+<div class="outreach-card">
+<div class="card-media contain">
+<p><img src="resources/images/misc/muscle.png" class="img-fluid" alt="Muscle passif"></p>
+</div>
+<section id="caractérisation-mécanique-dun-tissu-mou-le-muscle-passif" class="level4 card-text">
+<h4 class="anchored" data-anchor-id="caractérisation-mécanique-dun-tissu-mou-le-muscle-passif">Caractérisation mécanique d’un tissu mou : le muscle passif</h4>
+<p>This resource aims to present the scientific approach in biomechanics for modeling a soft tissue, namely muscle, at the macroscopic scale subjected to external loading (tension/compression). It was designed to complement the resource “Introduction to Biomechanics,” which covers several important points of this discipline. The present resource is based on research work conducted during the authors’ master’s degree in biomechanics.</p>
+<div class="btn-row">
+<p><a href="https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/caracterisation-mecanique-dun-tissu-mou-le-muscle-passif" class="btn btn-outline-primary btn-sm">Read on Eduscol <iconify-icon role="img" inline="" icon="fa-solid:arrow-right" aria-label="Icon arrow-right from fa-solid Iconify.design set." title="Icon arrow-right from fa-solid Iconify.design set."></iconify-icon></a></p>
+</div>
+</section>
+</div>
+<div class="outreach-card">
+<div class="card-media contain">
+<p><img src="resources/images/misc/Biomecanique.png" class="img-fluid" alt="Introduction à la Biomécanique"></p>
+</div>
+<section id="introduction-à-la-biomécanique" class="level4 card-text">
+<h4 class="anchored" data-anchor-id="introduction-à-la-biomécanique">Introduction à la Biomécanique</h4>
+<p>Biomechanics, in its commonly accepted definition, consists of applying the tools, methods, and principles of mechanics to biological tissues and organs and their associated medical problems. It is an ancient discipline, studied since antiquity, but it became established as a distinct field in its own right during the 1960s and 1970s. This resource aims to present the main challenges, their associated analyses and measurement tools, and their clinical applications.</p>
+<div class="btn-row">
+<p><a href="https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/introduction-a-la-biomecanique" class="btn btn-outline-primary btn-sm">Read on Eduscol <iconify-icon role="img" inline="" icon="fa-solid:arrow-right" aria-label="Icon arrow-right from fa-solid Iconify.design set." title="Icon arrow-right from fa-solid Iconify.design set."></iconify-icon></a></p>
+</div>
+</section>
+</div>
+</section>
+</section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a70656f706c652d67726f7570203e7d7d-academic-service-open-science" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e696679206661362d736f6c69643a70656f706c652d67726f7570203e7d7d-academic-service-open-science"><iconify-icon role="img" inline="" icon="fa6-solid:people-group" aria-label="Icon people-group from fa6-solid Iconify.design set." title="Icon people-group from fa6-solid Iconify.design set."></iconify-icon> Academic Service &amp; Open Science</h2>
+<ul>
+<li><strong>Peer reviewer:</strong> <em>Journal of Biomechanics</em>, <em>Applied Mathematical Modelling</em>.</li>
+<li><strong>Event organisation:</strong> member of the organising team of the <a href="https://polemecanique.github.io/internal_seminars/">Pôle Mécanique seminars</a> (LMS, since 2025); co-organiser &amp; animator of the FEniCSx–Gmsh Training Symposium (I2M Bordeaux, September 2024); organising committee helper, CMBBE 2023 (Arts et Métiers Paris, May 2023).</li>
+<li><strong>Reproducible research:</strong> MOOC <em>“Recherche reproductible : principes méthodologiques pour une science transparente”</em> (Inria / FUN-MOOC); co-animator of the <em>Git Training</em> workshop (LMS, 2026). All codes and anonymized data are public — see <a href="./software.html">Software &amp; Open Data</a>.</li>
+<li><strong>Outreach:</strong> resources for high-school teachers and students on Eduscol (above); <a href="https://softtissuemechanix.github.io">LMS soft tissue biomechanics website</a>; formerly managed the Legato Team website and YouTube channel.</li>
+</ul>
 
-  // Check the URL for a search query (e.g., ?search=Cornea)
-  const urlParams = new URLSearchParams(window.location.search);
-  const searchQuery = urlParams.get('search');
-
-  // 1. Fetch the YAML file automatically
-  fetch('resources/biblio/bibliography.yml')
-    .then(response => {
-      if (!response.ok) throw new Error("Could not find bibliography.yml");
-      return response.text();
-    })
-    .then(yamlText => {
-      publicationsData = jsyaml.load(yamlText);
-      
-      if (publicationsData && publicationsData.length > 0) {
-        // Sorts Newest to Oldest (e.g., 2026, 2025, 2024)
-        years = [...new Set(publicationsData.map(pub => pub.year))].sort((a, b) => b - a);
-        
-        // Set the active tab to the newest year
-        currentYear = years[0]; 
-        
-        // Only render the year tabs if there is NO active search query
-        if (!searchQuery) {
-          renderTabs();
-        }
-        
-        renderGrid();
-      }
-    })
-    .catch(error => {
-      console.error("Error loading publications:", error);
-      document.getElementById('pub-grid').innerHTML = "<p><em>Loading publications... (Ensure bibliography.yml is deployed).</em></p>";
-    });
-
-  // 2. Render Functions
-  function renderTabs() {
-    const tabsContainer = document.getElementById('pub-tabs');
-    tabsContainer.innerHTML = '';
-    
-    years.forEach(year => {
-      const tab = document.createElement('div');
-      tab.className = `pub-tab ${year === currentYear ? 'active' : ''}`;
-      tab.innerText = year;
-      tab.onclick = () => {
-        currentYear = year;
-        closeDetailView(); 
-        renderTabs(); 
-        renderGrid();
-      };
-      tabsContainer.appendChild(tab);
-    });
-  }
-
-  function renderGrid() {
-    const grid = document.getElementById('pub-grid');
-    grid.innerHTML = '';
-    
-    let filteredPubs = [];
-
-    // If coming from a project page link (e.g., ?search=Cornea)
-    if (searchQuery) {
-      const query = searchQuery.toLowerCase();
-      
-      // Search across title, keywords, and abstract
-      filteredPubs = publicationsData.filter(pub => 
-        (pub.title && pub.title.toLowerCase().includes(query)) ||
-        (pub.keywords && pub.keywords.toLowerCase().includes(query)) ||
-        (pub.abstract && pub.abstract.toLowerCase().includes(query))
-      );
-
-      // Inject a "Clear Filter" header
-      const filterNotice = document.createElement('div');
-      filterNotice.style.gridColumn = "1 / -1"; // Spans the full width of the grid
-      filterNotice.innerHTML = `
-        <h4 style="color: var(--text-main); margin-top: 0;">
-          Showing research related to: <span style="color: var(--folder-border);">${searchQuery}</span>
-        </h4>
-        <button onclick="window.location.href='publications.html'" class="btn btn-sm btn-outline-primary rounded-pill mb-4">Clear Filter &nbsp; </button>
-      `;
-      grid.appendChild(filterNotice);
-
-    } else {
-      // Normal behavior: filter by selected year tab
-      filteredPubs = publicationsData.filter(pub => pub.year === currentYear);
-    }
-    
-    // Handle empty results
-    if (filteredPubs.length === 0) {
-      grid.innerHTML += `<p style="grid-column: 1 / -1; color: var(--bs-body-color);">No publications found matching your search.</p>`;
-      return;
-    }
-
-    filteredPubs.forEach(pub => {
-      const card = document.createElement('div');
-      card.className = 'pub-card';
-      card.onclick = () => openDetailView(pub);
-      
-      card.innerHTML = `
-        <img class="pub-card-img" src="${pub.image}" alt="Article Page">
-        <div class="pub-card-info">
-          <h4 class="pub-card-title">${pub.title}</h4>
-          <p class="pub-card-authors">${pub.authors}</p>
-        </div>
-      `;
-      grid.appendChild(card);
-    });
-  }
-
-  function openDetailView(pub) {
-    document.getElementById('pub-grid').style.display = 'none';
-    
-    // Hide the tabs if they exist so the interface stays clean
-    const tabsContainer = document.getElementById('pub-tabs');
-    if(tabsContainer) tabsContainer.style.display = 'none';
-
-    const detailView = document.getElementById('pub-detail');
-    detailView.classList.add('active');
-    
-    document.getElementById('detail-img').src = pub.image;
-    document.getElementById('detail-title').innerText = pub.title;
-    document.getElementById('detail-authors').innerText = pub.authors;
-    document.getElementById('detail-journal').innerText = pub.journal;
-    
-    const doiElem = document.getElementById('detail-doi');
-    doiElem.innerText = pub.doi;
-    doiElem.href = "https://doi.org/" + pub.doi;
-    
-    document.getElementById('detail-keywords').innerText = pub.keywords;
-    document.getElementById('detail-abstract').innerText = pub.abstract;
-  }
-
-  function closeDetailView() {
-    document.getElementById('pub-detail').classList.remove('active');
-    document.getElementById('pub-grid').style.display = 'grid';
-    
-    // Restore tabs unless we are in a search filter mode
-    if(!searchQuery) {
-        document.getElementById('pub-tabs').style.display = 'flex';
-    }
-  }
-</script>
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!-- =====================================================================
+     Global scripts — inlined in every page through `include-after-body`
+     in _quarto.yml (so no relative-path problems in posts/ sub-folders).
+     Each block only runs if its element exists on the page:
+       1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
+       2. navbar height (sticky offsets)      5. publications (#pub-app)
+       3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
+                                              7. news post category links
+     You normally never need to edit this file.
+     ===================================================================== -->
+<script>
+(function () {
+  document.documentElement.classList.add('stm-js');
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Reveal-on-scroll ------------------------------------------------ */
+  var revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
+    : null;
+  window.stmReveal = function (root) {
+    (root || document).querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el); else el.classList.add('is-visible');
+    });
+  };
+
+  /* 2. Real navbar height (for scroll offsets) ------------------------- */
+  function navHeight() {
+    var h = document.getElementById('quarto-header');
+    if (h) document.documentElement.style.setProperty('--stm-nav-h', h.offsetHeight + 'px');
+  }
+
+  /* 3. Carousel: autoplay, fade, dots, arrows, swipe, keyboard ---------- */
+  function initCarousel(root) {
+    var slides = root.querySelectorAll('.stm-slide');
+    if (!slides.length) return;
+    var dotsBox = root.querySelector('.stm-dots');
+    var bar = root.querySelector('.stm-progress span');
+    var delay = +root.dataset.interval || 6000;
+    var i = 0, t0 = 0, paused = false;
+    slides[0].classList.add('is-active');
+    if (slides.length < 2) { root.querySelectorAll('.stm-nav, .stm-dots, .stm-progress').forEach(function (x) { x.hidden = true; }); return; }
+
+    slides.forEach(function (s, k) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+      d.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(d);
+    });
+    var dots = dotsBox.querySelectorAll('button');
+    dots[0].classList.add('active');
+
+    function go(k) {
+      slides[i].classList.remove('is-active'); dots[i].classList.remove('active');
+      i = (k + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots[i].classList.add('active');
+      t0 = performance.now();
+    }
+    function tick(now) {
+      if (!paused && !reduceMotion) {
+        var p = (now - t0) / delay;
+        if (p >= 1) { go(i + 1); p = 0; }
+        if (bar) bar.style.width = (p * 100) + '%';
+      } else { t0 = now - (parseFloat(bar && bar.style.width) || 0) / 100 * delay; }
+      requestAnimationFrame(tick);
+    }
+    t0 = performance.now(); requestAnimationFrame(tick);
+
+    root.querySelector('.stm-prev').addEventListener('click', function () { go(i - 1); });
+    root.querySelector('.stm-next').addEventListener('click', function () { go(i + 1); });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    root.tabIndex = 0;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  }
+
+  /* 4. News / talks timeline -------------------------------------------
+     Cards are rendered (hidden) by Quarto; here they are moved to
+     "Upcoming" or "Past" by comparing their date with TODAY, so an event
+     switches automatically without re-rendering the site.             */
+  function parse(s) {                       // "YYYY-MM-DD" -> local midnight
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function initTimeline(app) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var DAY = 864e5;
+    var src = app.querySelector('.news-source');
+    var up = app.querySelector('.news-upcoming');
+    var past = app.querySelector('.news-past');
+    var cards = Array.prototype.slice.call(src.querySelectorAll('.news-card')).map(function (el) {
+      var start = parse(el.dataset.date), end = parse(el.dataset.end) || start;
+      return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
+    }).filter(function (c) { return c.start; });
+
+    cards.forEach(function (c) {
+      var b = c.el.querySelector('.news-date');
+      if (!b) return;
+      if (c.el.dataset.monthOnly === 'true') {               // `month-only: true`: no day shown
+        b.classList.add('month-only');
+        b.querySelector('.d').textContent = MONTHS[c.start.getMonth()];
+        b.querySelector('.m').textContent = '';
+      } else {
+        b.querySelector('.d').textContent = c.start.getDate();
+        b.querySelector('.m').textContent = MONTHS[c.start.getMonth()];
+      }
+      b.querySelector('.y').textContent = c.start.getFullYear();
+    });
+
+    var upcoming = cards.filter(function (c) { return c.end >= today; })
+                        .sort(function (a, b) { return a.start - b.start; });   // soonest first
+    var older = cards.filter(function (c) { return c.end < today; })
+                     .sort(function (a, b) { return b.start - a.start; });      // newest first
+
+    upcoming.forEach(function (c) {
+      var days = Math.round((c.start - today) / DAY);
+      var cd = c.el.querySelector('.news-countdown');
+      if (cd) {
+        cd.hidden = false;
+        cd.textContent = days <= 0 ? (c.end > c.start ? 'Happening now' : 'Today')
+                       : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+      }
+      up.appendChild(c.el);
+    });
+    var lastYear = null;
+    older.forEach(function (c) {
+      var y = c.start.getFullYear();
+      if (y !== lastYear) {
+        var h = document.createElement('div');
+        h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
+        past.appendChild(h); lastYear = y;
+      }
+      c.el.dataset.year = y;
+      past.appendChild(c.el);
+    });
+
+    /* category filter chips (?cat=Award preselects one) */
+    var cats = [];
+    cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
+    cats.sort();
+    var box = app.querySelector('.news-filters');
+    var wanted = new URLSearchParams(location.search).get('cat');
+    var hashCat = /#category=([^&]+)/.exec(location.hash);          // links from a post's category chips
+    if (!wanted && hashCat) wanted = decodeURIComponent(hashCat[1]);
+    var start = cats.indexOf(wanted) >= 0 ? wanted : 'All';
+    if (box && cats.length > 1) {
+      ['All'].concat(cats).forEach(function (k) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.textContent = k; if (k === start) bt.classList.add('active');
+        bt.addEventListener('click', function () {
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); });
+          apply(k);
+        });
+        box.appendChild(bt);
+      });
+    }
+    function apply(k) {
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k !== 'All' && c.cats.indexOf(k) < 0); });
+      past.querySelectorAll('.news-year').forEach(function (h) {
+        var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
+        h.classList.toggle('news-hidden', !any);
+      });
+      var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
+      var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
+      app.querySelector('.count-upcoming').textContent = nUp;
+      app.querySelector('.count-past').textContent = nPast;
+      app.querySelector('.empty-upcoming').hidden = nUp > 0;
+      app.querySelector('.empty-past').hidden = nPast > 0;
+      var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
+      if (upSection && app.dataset.hideEmptyUpcoming === 'true') upSection.hidden = nUp === 0;
+    }
+    apply(start);
+    window.stmReveal(app);
+  }
+
+  /* 5. Publications: year tabs, search, detail pop-up ------------------ */
+  function initPublications(app) {
+    var cards = Array.prototype.slice.call(app.querySelectorAll('.pub-card'));
+    var grid = app.querySelector('.pub-grid');
+    var tabsBox = app.querySelector('.pub-tabs');
+    var input = app.querySelector('.pub-search');
+    var counter = app.querySelector('.pub-count');
+    var note = app.querySelector('.pub-filter-note');
+    var empty = app.querySelector('.pub-empty');
+    var dialog = document.createElement('dialog');                    // detail pop-up
+    dialog.className = 'pub-dialog';
+    dialog.setAttribute('aria-label', 'Publication details');
+    dialog.innerHTML = '<div class="pub-dialog-inner"><button type="button" class="pub-dialog-close" aria-label="Close">×</button><div class="pub-dialog-body"></div></div>';
+    document.body.appendChild(dialog);
+    var body = dialog.querySelector('.pub-dialog-body');
+    var params = new URLSearchParams(location.search);
+    var query = params.get('search') || '';
+    var year = 'All';
+
+    var years = [];
+    cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
+    years.sort(function (a, b) { return b - a; });
+    /* opening tab: the most recent year with publications,
+       "All" when a search is given (?search=Skin), the paper's year for publications.html#<id> */
+    var linked = location.hash && document.getElementById(location.hash.slice(1));
+    if (query) year = 'All';
+    else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
+    else if (years.length) year = years[0];
+    ['All'].concat(years).forEach(function (y) {
+      var n = y === 'All' ? cards.length : cards.filter(function (c) { return c.dataset.year === y; }).length;
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
+      t.innerHTML = y + '<span class="n">' + n + '</span>';
+      t.addEventListener('click', function () {
+        year = y;
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+        apply();
+      });
+      tabsBox.appendChild(t);
+    });
+
+    function apply() {
+      var q = query.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var ok = (year === 'All' || c.dataset.year === year) && (!q || c.dataset.search.indexOf(q) >= 0);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+      empty.hidden = shown > 0;
+      note.hidden = !query;
+      if (query) note.querySelector('strong').textContent = query;
+    }
+    input.value = query;
+    input.addEventListener('input', function () {
+      query = input.value;
+      if (query.trim() && year !== 'All') {                         // a search looks in every year
+        year = 'All';
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); });
+      }
+      apply();
+    });
+    note.querySelector('button').addEventListener('click', function () {
+      query = ''; input.value = '';
+      history.replaceState(null, '', location.pathname);
+      apply();
+    });
+
+    function open(card) {
+      body.innerHTML = card.querySelector('.pub-detail-content').innerHTML;
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      history.replaceState(null, '', location.pathname + location.search + '#' + card.id);
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { open(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+    });
+    dialog.querySelector('.pub-dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
+
+    apply();
+    function openFromHash() {                                       // publications.html#<id>
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('pub-card') && !dialog.open) open(target);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
+  /* 6. Subtle parallax on the home hero picture (desktop only) ---------- */
+  function initParallax(img) {
+    if (reduceMotion) return;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || window.innerWidth < 768) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 800);
+        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* 7. News post: category chips link to the news page filtered on that category */
+  function linkPostCategories() {
+    var back = document.querySelector('.post-back a');
+    if (!back) return;
+    var newsUrl = back.getAttribute('href');
+    document.querySelectorAll('.quarto-category').forEach(function (el) {
+      if (el.closest('a')) return;
+      var a = document.createElement('a');
+      a.href = newsUrl + '?cat=' + encodeURIComponent(el.textContent.trim());
+      a.style.textDecoration = 'none'; a.style.color = 'inherit';
+      el.parentNode.insertBefore(a, el); a.appendChild(el);
+    });
+  }
+
+  function init() {
+    navHeight();
+    linkPostCategories();
+    document.querySelectorAll('.stm-carousel').forEach(initCarousel);
+    document.querySelectorAll('.news-app').forEach(initTimeline);
+    var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    window.stmReveal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('resize', navHeight);
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -969,6 +1656,24 @@ Biomechanics, in its commonly accepted definition, consists of applying the tool
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/th0maslavigne\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -983,6 +1688,12 @@ Biomechanics, in its commonly accepted definition, consists of applying the tool
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -1375,25 +2086,25 @@ Biomechanics, in its commonly accepted definition, consists of applying the tool
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2025 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Th0masLavigne">
-      <i class="bi bi-github" role="img">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://x.com/Thomas_Lavigne_">
-      <i class="bi bi-twitter" role="img">
+      <i class="bi bi-twitter-x" role="img" aria-label="X (Twitter)">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://www.linkedin.com/in/thomas-l-7a6608109/">
-      <i class="bi bi-linkedin" role="img">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
 </i> 
     </a>
   </li>  
@@ -1404,7 +2115,7 @@ Biomechanics, in its commonly accepted definition, consists of applying the tool
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ">
-      <i class="bi bi-mortarboard" role="img">
+      <i class="bi bi-mortarboard" role="img" aria-label="Google Scholar">
 </i> 
     </a>
   </li>  

@@ -36,7 +36,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./resources/images/profile_pic2.jpeg" rel="icon" type="image/jpeg">
+<link href="./resources/images/profile/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -49,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6fbe4d8838d0acd5e8aedc421d59db89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-66b73a65f8be43f43328cba738286149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-6097dad9708496d43e16bd92ae7ce124.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-66b73a65f8be43f43328cba738286149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -80,16 +82,68 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
-<style>html{ scroll-behavior: smooth; }</style>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
+<script>
 
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-projects-list .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-id','listing-title','listing-emoji','listing-status','listing-role','listing-funding','listing-themes','listing-image','listing-summary','listing-description','listing-publications','listing-funding-url','listing-image-fit',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-id","listing-title","listing-emoji","listing-status","listing-role","listing-funding","listing-themes","listing-image","listing-summary","listing-description","listing-publications","listing-funding-url","listing-image-fit"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-projects-list'] = new List('listing-projects-list', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="resources/style_css_files/styles.css">
 <meta property="og:title" content="Projects &amp; Research Themes – Thomas Lavigne, PhD">
-<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/profile_pic2.jpeg">
+<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/misc/ROSALY_logos.png">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
-<meta property="og:image:height" content="5210">
-<meta property="og:image:width" content="3907">
+<meta property="og:image:alt" content="ANR Rosaly: Hydrogel Mechanics">
+<meta property="og:image:height" content="411">
+<meta property="og:image:width" content="958">
 </head>
 
 <body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -303,6 +357,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./talks.html">
  <span class="dropdown-text">Talks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./software.html">
+ <span class="dropdown-text">Software &amp; Open Data</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -316,12 +374,12 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./education.html">
- <span class="dropdown-text">Academic &amp; Research Appointments</span></a>
+ <span class="dropdown-text">Appointments, Education &amp; Awards</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false" target="_blank">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">CV</span>
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cv">    
@@ -360,9 +418,7 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
 <!-- margin-sidebar -->
-    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
-        
-    </div>
+    
 <!-- main -->
 <main class="content column-page" id="quarto-document-content" tabindex="-1">
 
@@ -386,329 +442,832 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<style>
-  /* --- GLOBAL CARD COLOR THEME --- */
-  :root {
-    --card-bg: #ffffff; 
-    --card-border: #e0e6ed; 
-    --text-main: #031C59; 
-    --badge-role-bg: #5b626b;
-    --badge-role-text: #ffffff;
-    --badge-fund-text: #031C59;
-    --card-hover-bg: #a8d4ff; /* Slight tint for light mode hover */
-  }
-
-  /* Dark Mode Sync */
-  html[data-bs-theme="dark"], 
-  body.quarto-dark,
-  [data-bs-theme="dark"] {
-    --card-bg: rgba(198, 198, 198, 0.1);
-    --card-border: #99ddff;
-    --text-main: #f3f3f3;
-    --badge-role-bg: #99ddff;
-    --badge-role-text: #031C59;
-    --badge-fund-text: #99ddff;
-    --card-hover-bg: rgba(255, 255, 255, 0.4); /* Slight tint for dark mode hover */
-  }
-
-  /* --- PROJECT GRID STYLES --- */
-  .section-title {
-    color: var(--text-main);
-    font-weight: 700;
-    margin-top: 3rem;
-    margin-bottom: 0.5rem; /* Reduced to pull the subtitle closer */
-    border-bottom: 2px solid var(--card-border);
-    padding-bottom: 10px;
-  }
-
-  .section-subtitle {
-    font-size: 0.95rem;
-    color: var(--bs-body-color);
-    margin-bottom: 2rem;
-    font-style: italic;
-  }
-
-  .project-grid { 
-    display: grid; 
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); 
-    gap: 25px; 
-  }
-
-  .project-card {
-    background: var(--card-bg); 
-    border: 1px solid var(--card-border); 
-    border-radius: 8px;
-    padding: 20px;
-    cursor: pointer; 
-    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-    display: flex; 
-    flex-direction: column; 
-    box-shadow: 0 4px 6px rgba(0,0,0,0.02);
-    position: relative; /* For the "Click to read" text */
-  }
-  
-  .project-card:hover { 
-    transform: translateY(-5px); 
-    box-shadow: 0 8px 20px rgba(0, 139, 210, 0.15); 
-    background-color: var(--card-hover-bg); /* New hover background */
-  }
-
-  /* "Click to Read" indicator that appears on hover */
-  .click-indicator {
-    font-size: 0.8rem;
-    color: var(--badge-fund-text);
-    font-weight: 600;
-    margin-top: auto; /* Pushes it to the bottom */
-    padding-top: 15px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .project-card:hover .click-indicator {
-    opacity: 1;
-  }
-
-  .project-title { 
-    font-size: 1.15rem; 
-    font-weight: 700; 
-    color: var(--text-main); 
-    margin-top: 0; 
-    margin-bottom: 15px; 
-    line-height: 1.3; 
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .project-badges {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 15px;
-  }
-
-  .badge-role {
-    background: var(--badge-role-bg);
-    color: var(--badge-role-text);
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
-  .badge-fund {
-    background: transparent;
-    border: 1px solid var(--card-border);
-    color: var(--badge-fund-text);
-    padding: 4px 10px;
-    border-radius: 4px;
-    font-size: 0.8rem;
-    font-weight: 600;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-  }
-
-  .project-desc { 
-    font-size: 0.95rem; 
-    color: var(--bs-body-color); 
-    margin: 0; 
-    line-height: 1.5;
-  }
-
-  /* --- DETAIL VIEW STYLES --- */
-  .project-detail-container { 
-    display: none; 
-    animation: fadeIn 0.3s ease; 
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    padding: 40px;
-    margin-top: 2rem;
-  }
-  
-  .project-detail-container.active { display: block; }
-  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-  .back-btn {
-    display: inline-flex; align-items: center; background: transparent; border: 1px solid var(--card-border);
-    color: var(--text-main); padding: 8px 18px; border-radius: 20px; cursor: pointer; font-weight: 600;
-    margin-bottom: 30px; transition: background 0.2s;
-  }
-  
-  .back-btn:hover { background: rgba(0, 139, 210, 0.1); }
-  html[data-bs-theme="dark"] .back-btn:hover, body.quarto-dark .back-btn:hover { background: rgba(198, 198, 198, 0.2); }
-
-  .detail-layout { display: flex; gap: 40px; flex-wrap: wrap; }
-  
-  .detail-content { flex: 2 1 400px; color: var(--bs-body-color); }
-  .detail-title { font-size: 2rem; font-weight: 800; color: var(--text-main); margin-top: 0; margin-bottom: 20px; line-height: 1.2; }
-  
-  .detail-img-container { flex: 1 1 300px; max-width: 450px; }
-  .detail-img { width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); border: 1px solid var(--card-border); }
-  
-  .detail-categories {
-    font-size: 0.9rem;
-    color: var(--badge-fund-text);
-    font-style: italic;
-    margin-top: 20px;
-    margin-bottom: 20px;
-  }
-</style>
-<div style="margin-top: 3em;">
-
+<div class="page-intro">
+<p>From skin micro-circulation to hydrogels, brain and cornea mechanics: an overview of the projects I lead or contribute to. Click on a card to jump to its details.</p>
 </div>
-<!-- APP WRAPPER -->
-<div id="project-app">
-<!-- GRID VIEW -->
-<div id="grid-view">
-<h2 class="section-title anchored">
-Ongoing Projects
+<div id="listing-projects-list" class="quarto-listing quarto-listing-container-custom">
+<!--
+  Projects template (used by projects.qmd). Data: projects/projects.yml
+  1) overview cards (ongoing / past)  2) one detailed section per project.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<div id="project-overview" class="proj-app">
+<h2 class="proj-group-title anchored">
+Ongoing projects <span class="count">6</span>
 </h2>
-<p class="section-subtitle">
-Click on any project card to read more details about the research and methodology.
-</p>
-<div id="ongoing-grid" class="project-grid">
-
+<div class="proj-grid">
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#rosaly">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🧫</span><span>ANR Rosaly: Hydrogel Mechanics</span>
 </div>
-<h2 class="section-title anchored" style="margin-top: 4rem;">
-Past Projects
+<div class="proj-badges">
+<span class="badge-role">Lead PostDoc</span><span class="badge-fund">ANR ROSALY</span>
+</div>
+<div class="pc-desc">
+Simulation of the mechanical behavior of collagen hydrogels embedded with contractile cells for understanding aneurysms.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#cornea">
+<div class="pc-inner">
+<div class="pc-title">
+<span>👁️</span><span>Corneal Mechanics &amp; Refractive Surgery</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Collab</span><span class="badge-fund">Internal</span>
+</div>
+<div class="pc-desc">
+Investigating the intricate lamellar microstructure of the healthy and pathological cornea to predict surgical responses.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#matisse">
+<div class="pc-inner">
+<div class="pc-title">
+<span>💻</span><span>ANR MATISSE: Porous Liquids &amp; HPC</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Lead PostDoc</span><span class="badge-fund">ANR MATISSE</span>
+</div>
+<div class="pc-desc">
+Simulation of porous liquids using FEniCSx and HPC software deployment at I2M Bordeaux.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#brain">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🧠</span><span>Brain Tissue: Cortical Folding &amp; Oncology</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Collab</span><span class="badge-fund">NS</span>
+</div>
+<div class="pc-desc">
+Poromechanics and DVC investigations of fetal cortical folding and complex contact methods.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#patent">
+<div class="pc-inner">
+<div class="pc-title">
+<span>📜</span><span>Patent: Neurosurgical Navigation System</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Co-Inventor</span><span class="badge-fund">Patent LU509777 (accepted)</span>
+</div>
+<div class="pc-desc">
+Accepted patent for a neurosurgical navigation system using physics-informed intraoperative brain deformation tracking.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#skin">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🩸</span><span>Unraveling Mechano-Biological Couplings</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Lead (PhD)</span><span class="badge-fund">AFR-FNR Grant</span>
+</div>
+<div class="pc-desc">
+Hierarchical porous media framework for personalized medicine and targeted pressure ulcer prevention.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+</div>
+<h2 class="proj-group-title anchored">
+Past projects <span class="count">5</span>
 </h2>
-<p class="section-subtitle">
-Click on any project card to read more details about the research and methodology.
-</p>
-<div id="past-grid" class="project-grid">
-
+<div class="proj-grid">
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#breast-oncology">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🎗️</span><span>Breast Oncology &amp; Chemotherapy</span>
 </div>
+<div class="proj-badges">
+<span class="badge-role">Collab</span><span class="badge-fund">NS</span>
 </div>
-<!-- DETAIL VIEW -->
-<div id="detail-view" class="project-detail-container">
-<button class="back-btn" onclick="closeProjectDetail()">
-<iconify-icon role="img" inline="" icon="fa-solid:arrow-left" aria-label="Icon arrow-left from fa-solid Iconify.design set." title="Icon arrow-left from fa-solid Iconify.design set."></iconify-icon> &nbsp; Back to Projects
-</button>
-<div class="detail-layout">
-<div class="detail-content">
-<h2 id="detail-title" class="detail-title anchored">
+<div class="pc-desc">
+Collaborative research on image segmentation, and diffusive modeling of chemotherapeutic drugs.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#breast-mechanics">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🎀</span><span>Soft Tissue Modelling: Breast Application</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Lead (Intern)</span><span class="badge-fund">ARPE ENS</span>
+</div>
+<div class="pc-desc">
+Biomechanical characterization of soft tissues under complex conditions involving large deformation and contact.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#muscle">
+<div class="pc-inner">
+<div class="pc-title">
+<span>💪</span><span>Skeletal Muscle Tissue Modelling</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Lead (Master)</span><span class="badge-fund">ENS</span>
+</div>
+<div class="pc-desc">
+Numerical investigation of the time-dependent stress–strain mechanical behaviour in the context of pressure ulcer prevention.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#rugby">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🏉</span><span>Neck Muscle Response in Rugby Impacts</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Lead (Intern)</span><span class="badge-fund">ENS</span>
+</div>
+<div class="pc-desc">
+Simulink-Based Biomechanical Model of Neck Muscle Response and Concussion Risk.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#pantograph">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🏗️</span><span>Poynting Effects in Pantographic Metamaterials</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Co-Lead (Intern)</span><span class="badge-fund">ENS</span>
+</div>
+<div class="pc-desc">
+Experimental analysis into the complex mechanical behavior of pantographic metamaterials via Multiscale DVC.
+</div>
+<p><span class="pc-more">Read more ↓</span></p>
+</div>
+</a>
+</article>
+</div>
+<h2 class="section-heading anchored" style="margin-top:3.5rem">
+Project details
 </h2>
-<div class="project-badges" style="margin-bottom: 25px;">
-<p><span id="detail-role" class="badge-role"></span> <span id="detail-fund" class="badge-fund"></span></p>
+<section id="rosaly" class="project-section">
+<div class="project-layout">
+<div class="project-text-col reveal">
+<span class="stm-num">01 / 11 · Ongoing</span>
+<h2 class="anchored">
+<span>🧫</span> <span>ANR Rosaly: Hydrogel Mechanics</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Lead PostDoc</span> <span class="badge-fund">ANR ROSALY</span></p>
 </div>
-<p id="detail-full-desc" style="text-align: justify; line-height: 1.7; font-size: 1.05rem;">
+<div class="proj-text">
+<p>During my postdoctoral position, I will focus on simulating the mechanical behavior of collagen hydrogels using poroelasticity models implemented in FEniCS. The core work involves using experimental data to identify the material’s mechanical properties based on its fabrication conditions.</p>
+<p>A key objective is the enhancement of these models to incorporate the complex influence of contractile cells within the gel, specifically including their mechanoperception response. Further development will integrate microstructural information to accurately describe how the collagen fibers move and reorient under mechanical load.</p>
+<p>The current model is triphasic (matrix–fluid–cells), with active cell stress, cell diffusion, haptotaxis and proliferation, implemented in the open-source <a href="https://github.com/SoftTissueMechaniX/fenicsoft">fenicsoft</a> library. A paper on a poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells is in preparation with J.-M. Allain. Collaborations: LadHyX (Paris) and SAINBIOSE (Saint-Étienne).</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Aneurysm, Poromechanics
 </p>
-<p class="detail-categories">
-<strong>Research Themes:</strong> <span id="detail-categories-text"></span>
+<div class="btn-row">
+<p><a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<div class="project-figure">
+<img src="resources/images/misc/ROSALY_logos.png" alt="ANR Rosaly: Hydrogel Mechanics" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section id="cornea" class="project-section">
+<div class="project-layout no-media">
+<div class="project-text-col reveal">
+<span class="stm-num">02 / 11 · Ongoing</span>
+<h2 class="anchored">
+<span>👁️</span> <span>Corneal Mechanics &amp; Refractive Surgery</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Collab</span> <span class="badge-fund">Internal</span></p>
+</div>
+<div class="proj-text">
+<p>We investigate the intricate lamellar microstructure of the healthy and pathological cornea to predict its response to surgical interventions and degenerative diseases. Our multiscale approach combines advanced experimental testing (bulge tests, Optical Coherence Tomography, and 3D Digital Volume Correlation) with custom, microstructure-informed finite element models to characterize anisotropy, structural gradients, and active collagen remodeling.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Ocular Mechanics, Digital Volume Correlation
 </p>
-</div>
-<div id="detail-img-wrapper" class="detail-img-container">
-<p><img id="detail-image" class="detail-img" src="" alt="Project Image"></p>
-</div>
+<div class="btn-row">
+<p><a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
 </div>
 </div>
 </div>
-<!-- THE DATA FETCHER AND LOGIC -->
-<script>
-  let projectsData = [];
+</section>
+<section id="matisse" class="project-section flip">
+<div class="project-layout">
+<div class="project-text-col reveal">
+<span class="stm-num">03 / 11 · Ongoing</span>
+<h2 class="anchored">
+<span>💻</span> <span>ANR MATISSE: Porous Liquids &amp; HPC</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Lead PostDoc</span> <span class="badge-fund">ANR MATISSE</span></p>
+</div>
+<div class="proj-text">
+<p>I primarily focused on simulating the mechanical behavior of porous fluids (e.g., poroelastic models for fluids) using the advanced finite element software FEniCSx. In addition to leading these simulations, I provide essential computational and numerical support to four specific PhD students to help them overcome technical hurdles in their research.</p>
+<p>A key institutional responsibility involves installing and configuring the FEniCSx environment on the available MCIA HPC (High-Performance Computing) cluster.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Poromechanics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=MATISSE"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<div class="project-figure">
+<img src="resources/images/misc/I2M_logo_wide.png" alt="ANR MATISSE: Porous Liquids &amp; HPC" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section id="brain" class="project-section">
+<div class="project-layout no-media">
+<div class="project-text-col reveal">
+<span class="stm-num">04 / 11 · Ongoing</span>
+<h2 class="anchored">
+<span>🧠</span> <span>Brain Tissue: Cortical Folding &amp; Oncology</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Collab</span> <span class="badge-fund">NS</span></p>
+</div>
+<div class="proj-text">
+<p>This collaborative project focuses on the biomechanical modeling of brain tissue, specifically examining cortical folding in fetuses and oncology applications. Working alongside researchers (Meryem Abbad Andaloussi, Univ. Luxembourg, A. Kerachni, IMT Atlantique), we utilize advanced poromechanical models and Digital Volume Correlation (DVC) techniques to analyze strain and deformation in soft brain matter.</p>
+<p>By implementing robust contact methods, we aim to accurately simulate the complex interactions during fetal brain development and tumor growth, providing crucial insights for neurodevelopmental studies and surgical planning.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Brain Mechanics, Digital Volume Correlation
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Brain"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="patent" class="project-section">
+<div class="project-layout no-media">
+<div class="project-text-col reveal">
+<span class="stm-num">05 / 11 · Ongoing</span>
+<h2 class="anchored">
+<span>📜</span> <span>Patent: Neurosurgical Navigation System</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Co-Inventor</span> <span class="badge-fund">Patent LU509777 (accepted)</span></p>
+</div>
+<div class="proj-text">
+<p>This patent (application LU509777, Luxembourg — status: accepted) covers a novel neurosurgical navigation system designed to accurately track intraoperative brain deformation (commonly known as ‘brain shift’). By integrating physics-informed computational modeling, the system dynamically updates the brain’s geometric and mechanical state during surgery.</p>
+<p>This approach bridges advanced biomechanics and clinical practice, enhancing surgical precision and safety by providing surgeons with real-time, highly accurate navigational guidance.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Patent, Brain Mechanics, Surgical Navigation
+</p>
+<div class="btn-row">
+<p><a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="skin" class="project-section">
+<div class="project-layout">
+<div class="project-text-col reveal">
+<span class="stm-num">06 / 11 · Ongoing</span>
+<h2 class="anchored">
+<span>🩸</span> <span>Unraveling Mechano-Biological Couplings</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Lead (PhD)</span> <a class="badge-fund" href="https://www.fnr.lu/funding-instruments/afr/">AFR-FNR Grant</a></p>
+</div>
+<div class="proj-text">
+<p>For years, research models studied two risk factors separately — how tissue is compressed and how blood circulates within it. My PhD work combines them in a unified porous model, developed and evaluated alongside new experiments on human patients.</p>
+<p>Think of the skin as a living sponge filled with tiny blood vessels. When pressure is applied, it’s gradually squeezed, cutting off oxygen — and when released, blood rushes back in. This new model reveals the subtle interplay between mechanical stress and biological response, helping us understand when and how damage starts.</p>
+<ul>
+<li><strong>Model:</strong> bi-compartment poromechanical framework (TCAT-based, finite strain) distinguishing interstitial fluid from blood flow, to simulate mechanically induced ischaemia and reactive hyperaemia.</li>
+<li><strong>Experiments:</strong> gender-inclusive <em>in vivo</em> campaign on 11 volunteers combining controlled indentation and Laser Doppler Flowmetry (ethics RCB 2023-A00418-37), with IBHGC and LBTI.</li>
+<li><strong>Numerical phantom:</strong> synthetic 3D porous microstructures and EDAC-DCPSE flow simulations to compute effective permeability tensors <em>in silico</em>.</li>
+<li><strong>Open science:</strong> monolithic FEniCSx implementation run on HPC clusters; codes and anonymized data are public.</li>
+</ul>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Skin Mechanics, Poromechanics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Skin"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<div class="project-figure cover">
+<img src="resources/images/misc/ETA_background.jpeg" alt="Unraveling Mechano-Biological Couplings" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section id="breast-oncology" class="project-section">
+<div class="project-layout no-media">
+<div class="project-text-col reveal">
+<span class="stm-num">07 / 11 · Past</span>
+<h2 class="anchored">
+<span>🎗️</span> <span>Breast Oncology &amp; Chemotherapy</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Collab</span> <span class="badge-fund">NS</span></p>
+</div>
+<div class="proj-text">
+<p>This collaboration (with R. Collet, Univ. Leeds) investigates the efficacy of chemotherapy treatments in breast oncology through advanced computational modeling. The project involves precise image segmentation of breast tissues to create patient-specific geometries.</p>
+<p>We then develop diffusive models to simulate the transport and absorption of chemotherapeutic drugs within the tumor microenvironment. By analyzing these diffusion patterns, we aim to optimize drug delivery strategies and personalize oncological treatments for better clinical outcomes.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Breast Oncology, Mass Transport
+</p>
+<div class="btn-row">
+<p><a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+</div>
+</section>
+<section id="breast-mechanics" class="project-section flip">
+<div class="project-layout">
+<div class="project-text-col reveal">
+<span class="stm-num">08 / 11 · Past</span>
+<h2 class="anchored">
+<span>🎀</span> <span>Soft Tissue Modelling: Breast Application</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Lead (Intern)</span> <span class="badge-fund">ARPE ENS</span></p>
+</div>
+<div class="proj-text">
+<p>This area of research is dedicated to the advanced biomechanical characterization of soft tissues and bodies, particularly under complex conditions involving large deformation and contact. First, we developed and evaluated a Digital Volume Correlation (DVC) pipeline to accurately measure 3D kinematic fields within soft tissues under significant displacements.</p>
+<p>Complementary to this, the project designed a novel optimization framework that employs an inverse+forward hyper-elasticity formulation to simultaneously identify the unknown material parameters and the contact traction field of soft bodies from measured deformed geometries.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Breast Mechanics, Digital Volume Correlation, Contact Mechanics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Breast"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<div class="project-figure">
+<img src="resources/images/misc/breast_scheme.png" alt="Soft Tissue Modelling: Breast Application" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section id="muscle" class="project-section">
+<div class="project-layout">
+<div class="project-text-col reveal">
+<span class="stm-num">09 / 11 · Past</span>
+<h2 class="anchored">
+<span>💪</span> <span>Skeletal Muscle Tissue Modelling</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Lead (Master)</span> <span class="badge-fund">ENS</span></p>
+</div>
+<div class="proj-text">
+<p>This project focuses on the numerical investigation of the time-dependent stress-strain mechanical behaviour of skeletal muscle tissue. This research addresses a critical clinical challenge: the development of Pressure Ulcers (PU).</p>
+<p>While existing literature often relies on simplified viscoelastic formulations, this work advances the field by developing sophisticated computational models that explicitly characterize the underlying physical mechanisms governing the tissue’s time-dependent response under prolonged loading.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Muscle Mechanics, Poromechanics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Muscle"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<div class="project-figure">
+<img src="resources/images/misc/indent.png" alt="Skeletal Muscle Tissue Modelling" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section id="rugby" class="project-section flip">
+<div class="project-layout">
+<div class="project-text-col reveal">
+<span class="stm-num">10 / 11 · Past</span>
+<h2 class="anchored">
+<span>🏉</span> <span>Neck Muscle Response in Rugby Impacts</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Lead (Intern)</span> <span class="badge-fund">ENS</span></p>
+</div>
+<div class="proj-text">
+<p>This research project was dedicated to developing advanced biomechanical models to investigate head and neck dynamics during impact events, with a direct application to concussion prevention in sports such as rugby.</p>
+<p>The central technical task involved the creation and implementation of rheological muscle models for the cervical spine region within the MATLAB/Simulink simulation environment to assess the protective effect of muscle preactivation.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Impact Mechanics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<div class="project-figure cover">
+<img src="resources/images/misc/impact.jpeg" alt="Neck Muscle Response in Rugby Impacts" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+<section id="pantograph" class="project-section">
+<div class="project-layout">
+<div class="project-text-col reveal">
+<span class="stm-num">11 / 11 · Past</span>
+<h2 class="anchored">
+<span>🏗️</span> <span>Poynting Effects in Pantographic Metamaterials</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Co-Lead (Intern)</span> <span class="badge-fund">ENS</span></p>
+</div>
+<div class="proj-text">
+<p>This project provides a critical experimental analysis into the complex mechanical behavior of pantographic metamaterials, specifically seeking to understand how their architectured structure influences the Poynting effect.</p>
+<p>Researchers employed a sophisticated multiscale Digital Volume Correlation (DVC) methodology to analyze an in situ torsion test on a 3D-printed Inconel pantograph, utilizing micro-computed tomography to acquire detailed 3D volumes. This was later applied to breast tissue.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Digital Volume Correlation
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Metamaterial"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<div class="project-figure">
+<img src="resources/images/misc/mesh.png" alt="Poynting Effects in Pantographic Metamaterials" loading="lazy">
+</div>
+</div>
+</div>
+</section>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
 
-  document.addEventListener('DOMContentLoaded', () => {
-    fetch('projects/projects.yml')
-      .then(response => {
-        if (!response.ok) throw new Error(`File not found (HTTP ${response.status})`);
-        return response.text();
-      })
-      .then(yamlText => {
-        try {
-          projectsData = jsyaml.load(yamlText);
-        } catch (e) {
-          throw new Error("Your YAML file has a syntax error. Check your spaces and indents!");
-        }
-        
-        if (projectsData && projectsData.length > 0) {
-          renderProjectGrids();
-        }
-      })
-      .catch(error => {
-        console.error("Error loading projects:", error);
-        document.getElementById('grid-view').innerHTML = `
-          <div style="background: rgba(214, 101, 71, 0.1); border: 1px solid #D66547; padding: 20px; border-radius: 8px; color: #D66547;">
-            <h4 style="margin-top: 0;">Error Loading Projects</h4>
-            <p>${error.message}</p>
-          </div>
-        `;
-      });
-  });
-
-  function renderProjectGrids() {
-    const ongoingGrid = document.getElementById('ongoing-grid');
-    const pastGrid = document.getElementById('past-grid');
-    
-    if (!ongoingGrid || !pastGrid) return;
-    
-    ongoingGrid.innerHTML = '';
-    pastGrid.innerHTML = '';
-
-    projectsData.forEach((project, index) => {
-      const card = document.createElement('div');
-      card.className = 'project-card';
-      card.onclick = () => openProjectDetail(index); 
-      
-      card.innerHTML = `
-        <h3 class="project-title"><span>${project.emoji}</span> <span>${project.title}</span></h3>
-        <div class="project-badges">
-          <span class="badge-role">${project.role}</span>
-          <span class="badge-fund"> ${project.funding}</span>
-        </div>
-        <p class="project-desc">${project.short_description}</p>
-        <span class="click-indicator">Read More &rarr;</span>
-      `;
-      
-      if (project.status && project.status.toLowerCase() === 'ongoing') {
-        ongoingGrid.appendChild(card);
-      } else {
-        pastGrid.appendChild(card);
-      }
-    });
-  }
-
-  function openProjectDetail(index) {
-    const project = projectsData[index];
-    
-    document.getElementById('grid-view').style.display = 'none';
-    document.getElementById('detail-view').classList.add('active');
-    
-    document.getElementById('detail-title').innerHTML = `${project.emoji} ${project.title}`;
-    document.getElementById('detail-role').innerText = project.role;
-    document.getElementById('detail-fund').innerHTML = ` ${project.funding}`;
-    
-    // THIS IS THE CRUCIAL FIX (.innerHTML instead of .innerText)
-    document.getElementById('detail-full-desc').innerHTML = project.full_description;
-    
-    document.getElementById('detail-categories-text').innerText = project.categories;
-    
-    const imgWrapper = document.getElementById('detail-img-wrapper');
-    const imgEl = document.getElementById('detail-image');
-    
-    if (project.image && project.image.trim() !== '') {
-      imgEl.src = project.image;
-      imgWrapper.style.display = 'block';
-    } else {
-      imgWrapper.style.display = 'none';
-    }
-    
-    window.scrollTo({ top: document.getElementById('project-app').offsetTop - 50, behavior: 'smooth' });
-  }
-
-  function closeProjectDetail() {
-    document.getElementById('detail-view').classList.remove('active');
-    document.getElementById('grid-view').style.display = 'block';
-  }
-</script>
 
 
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!-- =====================================================================
+     Global scripts — inlined in every page through `include-after-body`
+     in _quarto.yml (so no relative-path problems in posts/ sub-folders).
+     Each block only runs if its element exists on the page:
+       1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
+       2. navbar height (sticky offsets)      5. publications (#pub-app)
+       3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
+                                              7. news post category links
+     You normally never need to edit this file.
+     ===================================================================== -->
+<script>
+(function () {
+  document.documentElement.classList.add('stm-js');
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Reveal-on-scroll ------------------------------------------------ */
+  var revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
+    : null;
+  window.stmReveal = function (root) {
+    (root || document).querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el); else el.classList.add('is-visible');
+    });
+  };
+
+  /* 2. Real navbar height (for scroll offsets) ------------------------- */
+  function navHeight() {
+    var h = document.getElementById('quarto-header');
+    if (h) document.documentElement.style.setProperty('--stm-nav-h', h.offsetHeight + 'px');
+  }
+
+  /* 3. Carousel: autoplay, fade, dots, arrows, swipe, keyboard ---------- */
+  function initCarousel(root) {
+    var slides = root.querySelectorAll('.stm-slide');
+    if (!slides.length) return;
+    var dotsBox = root.querySelector('.stm-dots');
+    var bar = root.querySelector('.stm-progress span');
+    var delay = +root.dataset.interval || 6000;
+    var i = 0, t0 = 0, paused = false;
+    slides[0].classList.add('is-active');
+    if (slides.length < 2) { root.querySelectorAll('.stm-nav, .stm-dots, .stm-progress').forEach(function (x) { x.hidden = true; }); return; }
+
+    slides.forEach(function (s, k) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+      d.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(d);
+    });
+    var dots = dotsBox.querySelectorAll('button');
+    dots[0].classList.add('active');
+
+    function go(k) {
+      slides[i].classList.remove('is-active'); dots[i].classList.remove('active');
+      i = (k + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots[i].classList.add('active');
+      t0 = performance.now();
+    }
+    function tick(now) {
+      if (!paused && !reduceMotion) {
+        var p = (now - t0) / delay;
+        if (p >= 1) { go(i + 1); p = 0; }
+        if (bar) bar.style.width = (p * 100) + '%';
+      } else { t0 = now - (parseFloat(bar && bar.style.width) || 0) / 100 * delay; }
+      requestAnimationFrame(tick);
+    }
+    t0 = performance.now(); requestAnimationFrame(tick);
+
+    root.querySelector('.stm-prev').addEventListener('click', function () { go(i - 1); });
+    root.querySelector('.stm-next').addEventListener('click', function () { go(i + 1); });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    root.tabIndex = 0;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  }
+
+  /* 4. News / talks timeline -------------------------------------------
+     Cards are rendered (hidden) by Quarto; here they are moved to
+     "Upcoming" or "Past" by comparing their date with TODAY, so an event
+     switches automatically without re-rendering the site.             */
+  function parse(s) {                       // "YYYY-MM-DD" -> local midnight
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function initTimeline(app) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var DAY = 864e5;
+    var src = app.querySelector('.news-source');
+    var up = app.querySelector('.news-upcoming');
+    var past = app.querySelector('.news-past');
+    var cards = Array.prototype.slice.call(src.querySelectorAll('.news-card')).map(function (el) {
+      var start = parse(el.dataset.date), end = parse(el.dataset.end) || start;
+      return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
+    }).filter(function (c) { return c.start; });
+
+    cards.forEach(function (c) {
+      var b = c.el.querySelector('.news-date');
+      if (!b) return;
+      if (c.el.dataset.monthOnly === 'true') {               // `month-only: true`: no day shown
+        b.classList.add('month-only');
+        b.querySelector('.d').textContent = MONTHS[c.start.getMonth()];
+        b.querySelector('.m').textContent = '';
+      } else {
+        b.querySelector('.d').textContent = c.start.getDate();
+        b.querySelector('.m').textContent = MONTHS[c.start.getMonth()];
+      }
+      b.querySelector('.y').textContent = c.start.getFullYear();
+    });
+
+    var upcoming = cards.filter(function (c) { return c.end >= today; })
+                        .sort(function (a, b) { return a.start - b.start; });   // soonest first
+    var older = cards.filter(function (c) { return c.end < today; })
+                     .sort(function (a, b) { return b.start - a.start; });      // newest first
+
+    upcoming.forEach(function (c) {
+      var days = Math.round((c.start - today) / DAY);
+      var cd = c.el.querySelector('.news-countdown');
+      if (cd) {
+        cd.hidden = false;
+        cd.textContent = days <= 0 ? (c.end > c.start ? 'Happening now' : 'Today')
+                       : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+      }
+      up.appendChild(c.el);
+    });
+    var lastYear = null;
+    older.forEach(function (c) {
+      var y = c.start.getFullYear();
+      if (y !== lastYear) {
+        var h = document.createElement('div');
+        h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
+        past.appendChild(h); lastYear = y;
+      }
+      c.el.dataset.year = y;
+      past.appendChild(c.el);
+    });
+
+    /* category filter chips (?cat=Award preselects one) */
+    var cats = [];
+    cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
+    cats.sort();
+    var box = app.querySelector('.news-filters');
+    var wanted = new URLSearchParams(location.search).get('cat');
+    var hashCat = /#category=([^&]+)/.exec(location.hash);          // links from a post's category chips
+    if (!wanted && hashCat) wanted = decodeURIComponent(hashCat[1]);
+    var start = cats.indexOf(wanted) >= 0 ? wanted : 'All';
+    if (box && cats.length > 1) {
+      ['All'].concat(cats).forEach(function (k) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.textContent = k; if (k === start) bt.classList.add('active');
+        bt.addEventListener('click', function () {
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); });
+          apply(k);
+        });
+        box.appendChild(bt);
+      });
+    }
+    function apply(k) {
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k !== 'All' && c.cats.indexOf(k) < 0); });
+      past.querySelectorAll('.news-year').forEach(function (h) {
+        var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
+        h.classList.toggle('news-hidden', !any);
+      });
+      var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
+      var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
+      app.querySelector('.count-upcoming').textContent = nUp;
+      app.querySelector('.count-past').textContent = nPast;
+      app.querySelector('.empty-upcoming').hidden = nUp > 0;
+      app.querySelector('.empty-past').hidden = nPast > 0;
+      var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
+      if (upSection && app.dataset.hideEmptyUpcoming === 'true') upSection.hidden = nUp === 0;
+    }
+    apply(start);
+    window.stmReveal(app);
+  }
+
+  /* 5. Publications: year tabs, search, detail pop-up ------------------ */
+  function initPublications(app) {
+    var cards = Array.prototype.slice.call(app.querySelectorAll('.pub-card'));
+    var grid = app.querySelector('.pub-grid');
+    var tabsBox = app.querySelector('.pub-tabs');
+    var input = app.querySelector('.pub-search');
+    var counter = app.querySelector('.pub-count');
+    var note = app.querySelector('.pub-filter-note');
+    var empty = app.querySelector('.pub-empty');
+    var dialog = document.createElement('dialog');                    // detail pop-up
+    dialog.className = 'pub-dialog';
+    dialog.setAttribute('aria-label', 'Publication details');
+    dialog.innerHTML = '<div class="pub-dialog-inner"><button type="button" class="pub-dialog-close" aria-label="Close">×</button><div class="pub-dialog-body"></div></div>';
+    document.body.appendChild(dialog);
+    var body = dialog.querySelector('.pub-dialog-body');
+    var params = new URLSearchParams(location.search);
+    var query = params.get('search') || '';
+    var year = 'All';
+
+    var years = [];
+    cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
+    years.sort(function (a, b) { return b - a; });
+    /* opening tab: the most recent year with publications,
+       "All" when a search is given (?search=Skin), the paper's year for publications.html#<id> */
+    var linked = location.hash && document.getElementById(location.hash.slice(1));
+    if (query) year = 'All';
+    else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
+    else if (years.length) year = years[0];
+    ['All'].concat(years).forEach(function (y) {
+      var n = y === 'All' ? cards.length : cards.filter(function (c) { return c.dataset.year === y; }).length;
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
+      t.innerHTML = y + '<span class="n">' + n + '</span>';
+      t.addEventListener('click', function () {
+        year = y;
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+        apply();
+      });
+      tabsBox.appendChild(t);
+    });
+
+    function apply() {
+      var q = query.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var ok = (year === 'All' || c.dataset.year === year) && (!q || c.dataset.search.indexOf(q) >= 0);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+      empty.hidden = shown > 0;
+      note.hidden = !query;
+      if (query) note.querySelector('strong').textContent = query;
+    }
+    input.value = query;
+    input.addEventListener('input', function () {
+      query = input.value;
+      if (query.trim() && year !== 'All') {                         // a search looks in every year
+        year = 'All';
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); });
+      }
+      apply();
+    });
+    note.querySelector('button').addEventListener('click', function () {
+      query = ''; input.value = '';
+      history.replaceState(null, '', location.pathname);
+      apply();
+    });
+
+    function open(card) {
+      body.innerHTML = card.querySelector('.pub-detail-content').innerHTML;
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      history.replaceState(null, '', location.pathname + location.search + '#' + card.id);
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { open(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+    });
+    dialog.querySelector('.pub-dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
+
+    apply();
+    function openFromHash() {                                       // publications.html#<id>
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('pub-card') && !dialog.open) open(target);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
+  /* 6. Subtle parallax on the home hero picture (desktop only) ---------- */
+  function initParallax(img) {
+    if (reduceMotion) return;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || window.innerWidth < 768) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 800);
+        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* 7. News post: category chips link to the news page filtered on that category */
+  function linkPostCategories() {
+    var back = document.querySelector('.post-back a');
+    if (!back) return;
+    var newsUrl = back.getAttribute('href');
+    document.querySelectorAll('.quarto-category').forEach(function (el) {
+      if (el.closest('a')) return;
+      var a = document.createElement('a');
+      a.href = newsUrl + '?cat=' + encodeURIComponent(el.textContent.trim());
+      a.style.textDecoration = 'none'; a.style.color = 'inherit';
+      el.parentNode.insertBefore(a, el); a.appendChild(el);
+    });
+  }
+
+  function init() {
+    navHeight();
+    linkPostCategories();
+    document.querySelectorAll('.stm-carousel').forEach(initCarousel);
+    document.querySelectorAll('.news-app').forEach(initTimeline);
+    var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    window.stmReveal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('resize', navHeight);
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -831,6 +1390,24 @@ Click on any project card to read more details about the research and methodolog
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/th0maslavigne\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -845,6 +1422,12 @@ Click on any project card to read more details about the research and methodolog
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -1237,25 +1820,25 @@ Click on any project card to read more details about the research and methodolog
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2025 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Th0masLavigne">
-      <i class="bi bi-github" role="img">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://x.com/Thomas_Lavigne_">
-      <i class="bi bi-twitter" role="img">
+      <i class="bi bi-twitter-x" role="img" aria-label="X (Twitter)">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://www.linkedin.com/in/thomas-l-7a6608109/">
-      <i class="bi bi-linkedin" role="img">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
 </i> 
     </a>
   </li>  
@@ -1266,7 +1849,7 @@ Click on any project card to read more details about the research and methodolog
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ">
-      <i class="bi bi-mortarboard" role="img">
+      <i class="bi bi-mortarboard" role="img" aria-label="Google Scholar">
 </i> 
     </a>
   </li>  

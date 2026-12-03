@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Thomas Lavigne, PhD</title>
+<title>Thomas Lavigne, PhD — Biomechanics &amp; Computational Modeling – Thomas Lavigne, PhD</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -36,7 +36,9 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./resources/images/profile_pic2.jpeg" rel="icon" type="image/jpeg">
+<link href="./resources/images/profile/favicon.png" rel="icon" type="image/png">
+<script src="site_libs/quarto-listing/list.min.js"></script>
+<script src="site_libs/quarto-listing/quarto-listing.js"></script>
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -49,9 +51,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6fbe4d8838d0acd5e8aedc421d59db89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-59253f7fd9198db4b64c013ea543e066.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-dee51a892411f942bf433900d23c7b4b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-59253f7fd9198db4b64c013ea543e066.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -80,18 +82,70 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-home-carousel .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-title','listing-image','listing-alt','listing-chip','listing-text','listing-link','listing-link-text','listing-fit',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-title","listing-image","listing-alt","listing-chip","listing-text","listing-link","listing-link-text","listing-fit"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-home-carousel'] = new List('listing-home-carousel', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+  </script>
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="google-site-verification" content="tU9wtzWA1tzRdwTl-Sqo-j5PqUVDTz4gUn_Xy9Pji1Q">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="resources/style_css_files/styles.css">
-<meta property="og:title" content="– Thomas Lavigne, PhD">
-<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/profile_pic2.jpeg">
+<meta property="og:title" content="Thomas Lavigne, PhD — Biomechanics &amp; Computational Modeling">
+<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/profile/profile_1200.jpg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
-<meta property="og:image:height" content="5210">
-<meta property="og:image:width" content="3907">
+<meta property="og:image:height" content="1600">
+<meta property="og:image:width" content="1200">
 </head>
 
 <body class="nav-fixed fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
@@ -305,6 +359,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./talks.html">
  <span class="dropdown-text">Talks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./software.html">
+ <span class="dropdown-text">Software &amp; Open Data</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -318,12 +376,12 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./education.html">
- <span class="dropdown-text">Academic &amp; Research Appointments</span></a>
+ <span class="dropdown-text">Appointments, Education &amp; Awards</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false" target="_blank">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">CV</span>
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cv">    
@@ -365,278 +423,568 @@ ul.task-list li input[type="checkbox"] {
 <!-- main -->
 
 
+<header id="title-block-header">
+<h1 class="title display-7">Thomas Lavigne, PhD</h1>
 
+</header>
 
 
 <style>
-  body {
-    margin: 0;
-    background-color: transparent;
-    }
-
-  #quarto-content, .quarto-container, .page-layout-custom { background-color: transparent !important; }
-
-  body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
-    background-image: 
-      linear-gradient(rgba(3, 28, 89, 0.1), rgba(3, 28, 89, 0.3)), 
-      url("resources/images/backgrounds/background_skin.JPG");
-    background-size: cover; 
-    background-position: center center;
-    background-repeat: no-repeat;
-  }
-
-  nav.navbar {
-    background: rgba(3, 28, 89, 0.85) !important; backdrop-filter: blur(10px); 
-    -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.1); box-shadow: none !important;
-  }
-  
-  .main-sheet {
-    background-color: var(--bs-body-bg) !important; position: relative; z-index: 1;
-    width: 100vw !important; max-width: 100vw !important;
-    margin-left: calc(50% - 50vw) !important; margin-right: calc(50% - 50vw) !important;
-    margin-top: 45vh !important; border-radius: 30px 30px 0 0 !important;
-    padding: 3rem 5% !important; box-shadow: 0px -15px 40px rgba(0,0,0,0.2); transition: background-color 0.4s ease; 
-  }
-
-  @media (min-width: 992px) { .main-sheet { padding-left: 15vw !important; padding-right: 15vw !important; } }
-  @media (min-width: 1400px) { .main-sheet { padding-left: 22vw !important; padding-right: 22vw !important; } }
-
-  .hero-container { text-align: center; margin-top: -6.5rem; margin-bottom: 1.5rem; }
-  .hero-container img {
-    width: 160px; height: 160px; border-radius: 50%; object-fit: cover;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.2); border: 5px solid var(--bs-body-bg); margin-bottom: 0.5rem;
-  }
-  .hero-container h1 { font-weight: 700; margin-top: 0; margin-bottom: 0.25rem; }
-
-  .info-card {
-    background: rgba(0, 139, 210, 0.05); border-left: 5px solid var(--bs-primary, #031C59);
-    padding: 1.5rem 2rem; margin-bottom: 2rem; border-radius: 0 12px 12px 0;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    color: var(--bs-body-color);
-  }
-  
-  .info-card.card-right { border-left: none; border-right: 5px solid var(--bs-primary, #031C59); border-radius: 12px 0 0 12px; }
-  .info-card:hover { transform: translateY(-6px); box-shadow: 0 10px 20px rgba(0,0,0,0.06); background: rgba(0, 139, 210, 0.1); }
-  .info-card h3 { margin-top: 0; color: var(--bs-primary, #031C59) !important; font-size: 1.4rem; }
-
-  body.quarto-dark .info-card { border-color: #99ddff; background: rgba(198, 198, 198, 0.2); }
-  body.quarto-dark .info-card h3 { color: #99ddff !important; }
-
-  #collab-map {
-    height: 450px;
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid var(--card-border);
-    margin-bottom: 2rem;
-    z-index: 1;
-  }
-
-  .carousel-slide {
-  border-radius: 12px; 
-  overflow: hidden;
-  position: relative; /* Ensures caption positioning stays relative to the slide */
-  }
-
-  .carousel-slide img {
-  width: 100%;
-  display: block;
-  border-radius: 12px; /* Redundant but safe for some browsers */
-  }
-
-  .carousel-titlecaption {
-    position: absolute; bottom: 0; left: 0; width: 100%;
-    background: rgba(148, 167, 217, 0.85) !important; backdrop-filter: blur(6px); padding: 15px 20px;
-    color: #ffffff !important; box-sizing: border-box; border-radius: 0 0 12px 12px; border-top: 2px solid #008BD2; font-size: 0.95rem;
-  }
+  /* The name is drawn on the hero picture: hide Quarto's default title block */
+  #title-block-header { display: none; }
 </style>
-<div class="main-sheet">
-<!-- HERO SECTION -->
-<div class="hero-container">
-<img src="resources/images/profile_pic2.jpeg" alt="Thomas Lavigne">
-<h1>
-Thomas Lavigne
-</h1>
-<p style="font-size: 1.15rem; color: var(--bs-body-color); opacity: 0.9; max-width: 600px; margin: 0 auto;">
-Researcher in Biomechanics &amp; Computational Modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.
-</p>
-<div style="display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 1rem;">
-<p><a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-outline-primary rounded-pill" target="_blank"><iconify-icon role="img" inline="" icon="fa-brands:orcid" aria-label="Icon orcid from fa-brands Iconify.design set." title="Icon orcid from fa-brands Iconify.design set."></iconify-icon> Orcid</a> <a href="https://scholar.google.com/citations?user=FYXQf_UAAAA" class="btn btn-outline-primary rounded-pill" target="_blank"><iconify-icon role="img" inline="" icon="fa6-brands:google-scholar" aria-label="Icon google-scholar from fa6-brands Iconify.design set." title="Icon google-scholar from fa6-brands Iconify.design set."></iconify-icon> Scholar</a> <a href="https://www.researchgate.net/profile/Thomas-Lavigne-2" class="btn btn-outline-primary rounded-pill" target="_blank"><iconify-icon role="img" inline="" icon="simple-icons:researchgate" aria-label="Icon researchgate from simple-icons Iconify.design set." title="Icon researchgate from simple-icons Iconify.design set."></iconify-icon> ResearchGate</a> <a href="https://github.com/Th0masLavigne" class="btn btn-outline-primary rounded-pill" target="_blank"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> GitHub</a> <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-outline-primary rounded-pill"><iconify-icon role="img" inline="" icon="fa6-solid:envelope" aria-label="Icon envelope from fa6-solid Iconify.design set." title="Icon envelope from fa6-solid Iconify.design set."></iconify-icon> Email</a></p>
-</div>
-</div>
-<hr>
-<p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">
-<strong>Welcome!</strong> My research focuses on characterizing the complex time-dependent mechanical behavior of soft biological tissues like human skin and skeletal muscle. I utilize advanced numerical simulation alongside theoretical developments and experiments to create models with direct applications in fields such as pressure ulcer prevention and tissue engineering.
-</p>
-<section id="current-recent-research" class="level3 info-card">
-<h3 data-anchor-id="current-recent-research">🔬 Current &amp; Recent Research</h3>
-<ul>
-<li><strong>CNRS ANR Rosaly Post-Doctoral Researcher (12/2025–2027):</strong> A two-year project focused on the <strong>mechanical characterization of hydrogels embeded with smooth muscle cells</strong>, intended for use in understanding aneurysms at the <a href="https://lms.ip-paris.fr/personnel/doctorants-post-doctorants">Laboratoire de Mécanique des Solides (LMS)</a>, Polytechnique.</li>
-<li><strong>Post-Doctoral Position (09/2025–11/2025):</strong> A three-month appointment at <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Bordeaux</a>, dedicated to <strong>multiscale modeling, HPC software deployment, and porous fluids</strong>.
-<div class="button" style="margin-top: 15px;">
-<p><a href="https://softtissuemechanix.github.io/home.html" target="_blank" class="btn btn-outline-primary rounded-pill"><span class="button-text">LMS Group Website</span></a> <a href="https://github.com/SoftTissueMechaniX/fenicsoft" target="_blank" class="btn btn-outline-primary rounded-pill"><span class="button-text">fenicsoft code</span></a></p>
-</div></li>
-</ul>
+<!-- =====================================================================
+     1. HERO — picture, photo, name and profile links
+     Styles: .stm-hero in resources/style_css_files/styles.css
+     ===================================================================== -->
+<section class="stm-hero" aria-label="Thomas Lavigne">
+  <img class="stm-hero-img" src="resources/images/backgrounds/background_skin_1600.jpg" srcset="resources/images/backgrounds/background_skin_900.jpg 900w,
+               resources/images/backgrounds/background_skin_1600.jpg 1600w,
+               resources/images/backgrounds/background_skin_2048.jpg 2048w" sizes="100vw" alt="" fetchpriority="high">
+  <div class="stm-hero-text">
+    <img class="stm-hero-avatar" src="resources/images/profile/avatar_480.jpg" alt="Portrait of Thomas Lavigne">
+    <div>
+      <p class="stm-kicker">Post-doctoral researcher · Laboratoire de Mécanique des Solides · École polytechnique · IP Paris</p>
+      <h1>Thomas Lavigne,<span class="phd"> PhD</span></h1>
+      <p class="stm-tagline">Researcher in Biomechanics &amp; Computational Modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.</p>
+      <div class="stm-hero-links">
+        <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm"><iconify-icon icon="fa-brands:orcid"></iconify-icon> ORCID</a>
+        <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ" class="btn btn-sm"><iconify-icon icon="fa6-brands:google-scholar"></iconify-icon> Scholar</a>
+        <a href="https://www.researchgate.net/profile/Thomas-Lavigne-2" class="btn btn-sm"><iconify-icon icon="simple-icons:researchgate"></iconify-icon> ResearchGate</a>
+        <a href="https://hal.science/search/index/q/*/authIdHal_s/thomas-lavigne" class="btn btn-sm"><iconify-icon icon="academicons:hal"></iconify-icon> HAL</a>
+        <a href="https://github.com/Th0masLavigne" class="btn btn-sm"><iconify-icon icon="ion:logo-github"></iconify-icon> GitHub</a>
+        <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Email</a>
+      </div>
+    </div>
+  </div>
 </section>
-<section id="the-phd-journey" class="level3 info-card card-right">
-<h3 data-anchor-id="the-phd-journey">🎓 The PhD Journey</h3>
-<p>Former student of the <strong>École Normale Supérieure (ENS) Paris-Saclay</strong> (Mechanical Engineering), I recently earned a <strong>Dual Doctoral Degree</strong> (<em>Docteur en Sciences de l’Ingénieur</em>) through a <strong>Co-tutelle PhD (2022-2025)</strong> that was funded by an AFR grant of the Luxembourg Fond National de la Recherche (FNR). A French grant (CDSN) was also obtained for this work but was abandonned for the AFR FNR.</p>
-<p>My thesis, <em>Biomechanical modelling of human skin: a hierarchical porous media framework</em>, successfully coupled mechanics and biology (microvascular response) to provide insights into the time-dependent, ischemic, and hyperemic responses of human skin to an external load.</p>
-<p><strong>Joint Effort:</strong> Université du Luxembourg &amp; ENSAM Paris.<br> <em>Awarded the <strong>2025 Excellent Thesis Award</strong> (Uni.lu) and the Rolf Tarrach Prize (Les amis du Luxembourg). Shortlisted for the Outstanding PhD Award (FNR). Proposed for the the Prix Bézier (ENSAM).</em></p>
-<!-- Using your native 'button' class defined in style_site.scss! -->
-<div class="button" style="margin-top: 15px;">
-<p><a href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" target="_blank" class="btn btn-outline-primary rounded-pill"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> <span class="button-text">Full Manuscript</span></a> <a href="resources/documents/phd/main_VF.pdf" target="_blank" class="btn btn-outline-primary rounded-pill"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> <span class="button-text">Defense Slides</span></a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" target="_blank" class="btn btn-outline-primary rounded-pill"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> <span class="button-text">Lay Abstract</span></a> <a href="resources/documents/phd/Lavigne_tarrach_split.pdf" target="_blank" class="btn btn-outline-primary rounded-pill"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> <span class="button-text">Lay Slides</span></a></p>
+<div class="stm-home-body">
+<!-- =====================================================================
+     2. WELCOME (left) + CAROUSEL (right)
+     ===================================================================== -->
+<div class="grid stm-home-grid align-items-center">
+<div class="g-col-12 g-col-lg-6 reveal reveal-left">
+<p><span class="h2 d-block stm-welcome">Welcome!</span></p>
+<p>My research focuses on characterizing the complex time-dependent mechanical behavior of soft biological tissues like human skin and skeletal muscle. I utilize advanced numerical simulation alongside theoretical developments and experiments to create models with direct applications in fields such as pressure ulcer prevention and tissue engineering.</p>
+<p>I combine theoretical developments, <em>in vivo</em> experimental campaigns, full-field measurements and high-performance open-source implementations (FEniCS/FEniCSx). I am currently a <strong>CNRS post-doctoral researcher (ANR ROSALY)</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique, extending this framework to cell-laden collagen hydrogels.</p>
+<div class="btn-row">
+<p><a href="./projects.html" class="btn btn-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:flask" aria-label="Icon flask from fa6-solid Iconify.design set." title="Icon flask from fa6-solid Iconify.design set."></iconify-icon> Projects</a> <a href="./publications.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Publications</a> <a href="./talks.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Talks</a> <a href="resources/documents/cv/thomas_lavigne_cv_en.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Academic CV</a></p>
 </div>
-</section>
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
-<h3 style="margin: 0;">
-🌍 International Research Footprint
+</div>
+<div class="g-col-12 g-col-lg-6 reveal reveal-right">
+<div id="listing-home-carousel" class="quarto-listing quarto-listing-container-custom">
+<!--
+  Home-page carousel template (used by index.qmd).
+  Slides come from resources/carousel/carousel.yml — edit that file, not this one.
+  Behaviour (autoplay, dots, swipe…) is in resources/style_css_files/site-scripts.html.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<div class="stm-carousel" data-interval="6000" role="region" aria-roledescription="carousel" aria-label="Research highlights">
+<div class="stm-slides">
+<div class="stm-slide">
+<img class="stm-slide-main" src="resources/images/misc/ETA_background.jpeg" alt="Graphical abstract: a forearm in a virtual lab with skin micro-circulation and damage maps" loading="lazy">
+<div class="stm-caption">
+<span class="stm-chip">PhD 2022–2025</span>
+<h3>
+PhD Graphical Abstract
 </h3>
-<p><button onclick="resetMap()" class="btn btn-outline-primary rounded-pill btn-sm"> <iconify-icon icon="fa6-solid:arrows-rotate"></iconify-icon> Reset View </button></p>
-</div>
-<p style="font-size: 0.9rem; margin-bottom: 15px;">
-<span style="color: #2A81CB;">●</span> Research Labs &amp; Education | <span style="color: #E84C3D;">●</span> Conferences &amp; Symposiums
+<p>
+Coupling biology and mechanics in human skin to understand pressure-ulcer onset.
 </p>
-<div id="collab-map">
+<p><a class="stm-more" href="projects.html#skin">Discover the project →</a></p>
+</div>
+</div>
+<div class="stm-slide">
+<img class="stm-slide-main" src="resources/images/backgrounds/background_skin_1600.jpg" alt="Artistic view of the porous microstructure of human skin" loading="lazy">
+<div class="stm-caption">
+<span class="stm-chip">Poromechanics</span>
+<h3>
+Human Skin as a Porous Network
+</h3>
+<p>
+Think of the skin as a living sponge filled with tiny blood vessels, squeezed under load.
+</p>
+<p><a class="stm-more" href="publications.html?search=Skin">Related publications →</a></p>
+</div>
+</div>
+<div class="stm-slide fit-contain">
+<img class="stm-slide-bg" src="resources/images/carousel/soft_matter_methods.jpg" alt="" aria-hidden="true" loading="lazy"> <img class="stm-slide-main" src="resources/images/carousel/soft_matter_methods.jpg" alt="Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy" loading="lazy">
+<div class="stm-caption">
+<span class="stm-chip">LMS · Soft Tissue Biomechanics</span>
+<h3>
+Soft Matter &amp; Numerical Methods
+</h3>
+<p>
+Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package.
+</p>
+<p><a class="stm-more" href="https://softtissuemechanix.github.io/research.html#others">See the group's research →</a></p>
+</div>
+</div>
+</div>
+<button class="stm-nav stm-prev" type="button" aria-label="Previous slide">
+‹
+</button>
+<button class="stm-nav stm-next" type="button" aria-label="Next slide">
+›
+</button>
+<div class="stm-dots">
 
 </div>
+<div class="stm-progress">
+<span></span>
+</div>
+</div>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+</div>
+</div>
+<!-- =====================================================================
+     3. INFORMATION CARDS
+     ===================================================================== -->
+<div class="grid stm-home-cards">
+<!-- Both cards stretch to the same height; their buttons stay aligned at the bottom.
+     Keep the two texts roughly the same length. -->
+<div class="g-col-12 g-col-lg-6 reveal">
+<section id="current-and-recent-research" class="level3 info-card">
+<h3 data-anchor-id="current-and-recent-research">🔬 Current and Recent Research</h3>
+<ul>
+<li><strong>CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.</li>
+<li><strong>Development lead of <a href="https://github.com/SoftTissueMechaniX/fenicsoft">fenicsoft</a></strong>, a finite element library for soft, biological and porous materials (&gt;95% test coverage, Sphinx docs, Docker/Spack, MPI).</li>
+<li><strong>Post-doc at <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Bordeaux</a> (09–11/2025):</strong> multi-compartment poromechanics and HPC deployment of FEniCSx.</li>
+<li><strong>At LMS:</strong> co-organiser of the <a href="https://polemecanique.github.io/internal_seminars/">Pôle Mécanique seminars</a> and of internal Git trainings; collaborations with LadHyX and SAINBIOSE.</li>
+</ul>
+<div class="btn-row">
+<p><a href="https://softtissuemechanix.github.io/home.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:users" aria-label="Icon users from fa6-solid Iconify.design set." title="Icon users from fa6-solid Iconify.design set."></iconify-icon> LMS group website</a> <a href="https://github.com/SoftTissueMechaniX/fenicsoft" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> fenicsoft</a> <a href="./software.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:code" aria-label="Icon code from fa6-solid Iconify.design set." title="Icon code from fa6-solid Iconify.design set."></iconify-icon> Software</a></p>
+</div>
+</section>
+</div>
+<div class="g-col-12 g-col-lg-6 reveal">
+<section id="the-phd-journey" class="level3 info-card">
+<h3 data-anchor-id="the-phd-journey">🎓 The PhD Journey</h3>
+<p>Former <em>normalien</em> of <strong>ENS Paris-Saclay</strong>, I earned a <strong>dual doctoral degree</strong> through a co-tutelle PhD (2022–2025) between <strong>Arts et Métiers (ENSAM)</strong> and the <strong>Université du Luxembourg</strong>, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).</p>
+<p>My thesis, <em>Biomechanical response of human skin: a hierarchical porous media framework</em>, links the mechanical loading of human skin to its micro-circulation — combining theory, an <em>in vivo</em> campaign and open-source FEniCSx simulations to better understand pressure ulcers.</p>
+<div class="award-chips">
+<p><span class="chip">🏆 Rolf Tarrach Prize 2026</span> <span class="chip">🏅 Excellent Thesis Award 2025</span> <span class="chip outline">Prix Pierre Bézier candidate</span></p>
+</div>
+<div class="btn-row">
+<p><a href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Manuscript</a> <a href="resources/documents/phd/main_VF.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Defense slides</a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Lay abstract</a> <a href="resources/documents/phd/Lavigne_tarrach_split.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Lay slides</a></p>
+</div>
+</section>
+</div>
+</div>
+<!-- =====================================================================
+     4. MAP — edit the two lists `labs` and `conferences` in the script below
+     ===================================================================== -->
+<section id="international-research-footprint" class="level3 map-head reveal">
+<h3 data-anchor-id="international-research-footprint">🌍 International Research Footprint</h3>
+<button type="button" onclick="resetMap()" class="btn btn-outline-primary btn-sm">
+<iconify-icon role="img" inline="" icon="fa6-solid:arrows-rotate" aria-label="Icon arrows-rotate from fa6-solid Iconify.design set." title="Icon arrows-rotate from fa6-solid Iconify.design set."></iconify-icon> Reset view
+</button>
+</section>
+<div class="map-legend">
+<p><span><span class="dot" style="background:#2A81CB"></span>Research labs &amp; education</span> <span><span class="dot" style="background:#E84C3D"></span>Conferences &amp; symposiums</span></p>
+</div>
+<div id="collab-map" class="reveal"></div>
 <script>
-let map;
-const initialView = [48, 10]; // Centré sur l'Europe
-const initialZoom = 4;
-
-document.addEventListener('DOMContentLoaded', function() {
-  map = L.map('collab-map', {
-    scrollWheelZoom: false
-  }).setView(initialView, initialZoom);
-
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    maxZoom: 19,
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-  }).addTo(map);
-
-  // Laboratoires et Éducation (Marqueurs Bleus)
-  var labs = [
-    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-Doc Current" },
-    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (Co-tutelle) / Internship" },
-    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-Doc / PhD (Co-tutelle) / Internship" },
-    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (Co-tutelle) / Internship" },
+  /* ---- Map data: add / remove places here ---------------------------- */
+  var labs = [   // blue markers
+    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-Doc (current)" },
+    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (co-tutelle) / Internship" },
+    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-Doc / PhD (co-tutelle) / Internship" },
+    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (co-tutelle) / Internship" },
     { name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
     { name: "IMT Atlantique (Rennes)", coords: [48.1173, -1.6778], type: "Collab (Brain)" },
     { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },
     { name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)" },
     { name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
     { name: "University of Leeds", coords: [53.8067, -1.5550], type: "Collab (Breast)" },
-    { name: "Euler Institute (Lugano, Suisse)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
-    { name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Collab (Muscle modelling)" }
+    { name: "Euler Institute (Lugano, Switzerland)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
+    { name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Collab (Muscle modelling)" },
+    { name: "LadHyX, École polytechnique (Palaiseau)", coords: [48.7148, 2.2150], type: "Collab (Hydrogels)" },
+    { name: "SAINBIOSE (Saint-Étienne)", coords: [45.4237, 4.3906], type: "Collab (Hydrogels)" },
+    { name: "LMPS, Université Paris-Saclay (Gif-sur-Yvette)", coords: [48.7096, 2.1640], type: "Internships / Collab (DVC)" },
+    { name: "CISM (Udine, Italy)", coords: [46.0711, 13.2346], type: "Education (Advanced School 2026)" }
   ];
-
-  // Conférences (Points Rouges)
-  var conferences = [
+  var conferences = [   // red dots
     { name: "WCB 2022 (Taipei)", coords: [25.0330, 121.5654], date: "2022" },
     { name: "Euromech 670 (Rennes)", coords: [48.1173, -1.6778], date: "2026" },
+    { name: "FEniCS 2026 (Paris)", coords: [48.8566, 2.3522], date: "2026" },
     { name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024" },
     { name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
     { name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
     { name: "CMBBE / SB (Paris/St-Etienne)", coords: [48.8566, 2.3522], date: "2021-2023" },
-    { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" }
+    { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
+    { name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
+    { name: "F2M-MSP scientific days (Paris)", coords: [48.8467, 2.3557], date: "2023-2024" }
   ];
-
-  labs.forEach(function(loc) {
-    L.marker(loc.coords).addTo(map)
-      .bindPopup("<b>" + loc.name + "</b><br>" + loc.type);
+  /* -------------------------------------------------------------------- */
+  var map, initialView = [48, 10], initialZoom = 4;
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!window.L) { document.getElementById('collab-map').style.display = 'none'; return; }
+    map = L.map('collab-map', { scrollWheelZoom: false }).setView(initialView, initialZoom);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+    labs.forEach(function (loc) {
+      L.marker(loc.coords).addTo(map).bindPopup('<b>' + loc.name + '</b><br>' + loc.type);
+    });
+    conferences.forEach(function (c) {
+      L.circleMarker(c.coords, { color: '#E84C3D', fillColor: '#E84C3D', fillOpacity: 0.8, radius: 7 })
+        .addTo(map).bindPopup('<b>' + c.name + '</b><br>Conference / symposium ' + c.date);
+    });
+    setTimeout(function () { map.invalidateSize(); }, 500);
   });
-
-  conferences.forEach(function(conf) {
-    L.circleMarker(conf.coords, {
-      color: '#E84C3D', fillColor: '#E84C3D', fillOpacity: 0.8, radius: 7
-    }).addTo(map).bindPopup("<b>" + conf.name + "</b><br>Congrès/Symposium " + conf.date);
-  });
-
-  setTimeout(function() { map.invalidateSize(); }, 500);
-});
-
-function resetMap() {
-  if (map) {
-    map.flyTo(initialView, initialZoom);
-  }
-}
+  function resetMap() { if (map) map.flyTo(initialView, initialZoom); }
 </script>
-<section id="collaborations-mentoring" class="level3 info-card">
+<!-- =====================================================================
+     5. COLLABORATIONS
+     ===================================================================== -->
+<section id="collaborations-mentoring" class="level3 info-card reveal">
 <h3 data-anchor-id="collaborations-mentoring">🤝 Collaborations &amp; Mentoring</h3>
 <p>I am deeply dedicated to open science and committed to sharing knowledge and fostering new research. I actively participate in <strong>student mentoring</strong>, guiding interns and junior researchers in computational mechanics and biomechanics.</p>
-<p>As part of the <a href="https://sites.google.com/view/legato-team/team/luxembourg-team/thomas-lavigne">Legato Team</a>, the <a href="https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp">IBHGC</a>, and the <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Porous Modelling team</a>, I designed and maintain tutorials to help researchers master tools like <strong>Git</strong> and <strong>FEniCSx</strong>.</p>
-<p>I also collaborate on multidisciplinary studies, including:</p>
+<p>As part of the <a href="https://sites.google.com/view/legato-team/team/luxembourg-team/thomas-lavigne">Legato Team</a>, the <a href="https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp">IBHGC</a>, and the <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Porous Modelling team</a>, I designed and maintain tutorials to help researchers master tools like <strong>Git</strong> and <strong>FEniCSx</strong>. I also collaborate on multidisciplinary studies, including:</p>
 <ul>
 <li>Breast chemotherapy modeling (Univ. of Leeds)</li>
 <li>Brain growth &amp; porous modeling (IMT Atlantique / Univ. of Luxembourg)</li>
 <li>Microfluidic chip design (Univ. de Bordeaux)</li>
 </ul>
-<p><strong>I am always open to new collaborations and student mentoring opportunities.</strong> Feel free to <script type="text/javascript">
-<!--
-h='&#112;&#x6f;&#108;&#x79;&#116;&#x65;&#x63;&#104;&#110;&#x69;&#x71;&#x75;&#x65;&#46;&#x65;&#100;&#x75;';a='&#64;';n='&#116;&#104;&#x6f;&#x6d;&#x61;&#x73;&#46;&#108;&#x61;&#118;&#x69;&#x67;&#110;&#x65;';e=n+a+h;
-document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+'&#x63;&#x6f;&#110;&#116;&#x61;&#x63;&#116;&#32;&#x6d;&#x65;&#32;&#118;&#x69;&#x61;&#32;&#x65;&#x6d;&#x61;&#x69;&#108;'+'<\/'+'a'+'>');
-// -->
-</script><noscript>contact me via email (thomas.lavigne at polytechnique dot edu)</noscript>!</p>
+<p><strong>I am always open to new collaborations and student mentoring opportunities.</strong> Feel free to contact me!</p>
+<div class="btn-row">
+<p><a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a> <a href="./teaching.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:chalkboard-user" aria-label="Icon chalkboard-user from fa6-solid Iconify.design set." title="Icon chalkboard-user from fa6-solid Iconify.design set."></iconify-icon> Teaching &amp; supervision</a> <a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:flame-sharp" aria-label="Icon flame-sharp from ion Iconify.design set." title="Icon flame-sharp from ion Iconify.design set."></iconify-icon> FEniCSx tutorials</a></p>
+</div>
 </section>
-<p>You can learn more about my detailed academic background in my <a href="resources/documents/cv/thomas_lavigne_cv_en.pdf">Academic CV</a>.</p>
-<!-- CAROUSEL SECTION -->
-<div class="carousel" style="margin-top: 3rem;">
-<div class="carousel-slide">
-<img src="resources/images/misc/ETA_background - Copie.jpeg" alt="PhD Graphical Abstract">
-<div class="carousel-titlecaption">
-<strong>PhD Graphical Abstract</strong> Coupling biology and mechanics in Human skin.
 </div>
-</div>
-<div class="carousel-slide">
-<img src="resources/images/backgrounds/background_skin.JPG" alt="LDF Experimental set-up">
-<div class="carousel-titlecaption">
-<strong>Human Skin as a Porous Network.</strong>
-</div>
-</div>
-<div class="carousel-slide">
-<img src="resources/images/misc/brain.png" alt="Brain cortical folding">
-<div class="carousel-titlecaption">
-<strong>Brain Biomechanics</strong> Modeling cortical folding and oncology.
-</div>
-</div>
-<div class="carousel-slide">
-<img src="resources/images/misc/projet_pont.JPEG" alt="Building a Bridge">
-<div class="carousel-titlecaption">
-<strong>Building a Bridge with ice sticks</strong> Design (theoretical, experimental, numerical) of an ice stick bridge (ENS 2018-2019).
-</div>
-</div>
-</div>
-<div class="carousel-nav" style="text-align:center; margin-bottom: 4rem;">
-<p><span class="prev" style="cursor: pointer; padding: 15px; font-size: 1.5rem;">❮</span> <span class="next" style="cursor: pointer; padding: 15px; font-size: 1.5rem;">❯</span></p>
-</div>
+
+
+
+
+
+<!-- =====================================================================
+     Global scripts — inlined in every page through `include-after-body`
+     in _quarto.yml (so no relative-path problems in posts/ sub-folders).
+     Each block only runs if its element exists on the page:
+       1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
+       2. navbar height (sticky offsets)      5. publications (#pub-app)
+       3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
+                                              7. news post category links
+     You normally never need to edit this file.
+     ===================================================================== -->
 <script>
-  let slideIndex = 0; 
-  function showSlides(n) {
-    let slides = document.querySelectorAll(".carousel-slide");
-    if (slides.length === 0) return;
-    if (n >= slides.length) {slideIndex = 0} 
-    if (n < 0) {slideIndex = slides.length - 1}
-    slides.forEach(s => s.style.display = "none");
-    slides[slideIndex].style.display = "block";
+(function () {
+  document.documentElement.classList.add('stm-js');
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Reveal-on-scroll ------------------------------------------------ */
+  var revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
+    : null;
+  window.stmReveal = function (root) {
+    (root || document).querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el); else el.classList.add('is-visible');
+    });
+  };
+
+  /* 2. Real navbar height (for scroll offsets) ------------------------- */
+  function navHeight() {
+    var h = document.getElementById('quarto-header');
+    if (h) document.documentElement.style.setProperty('--stm-nav-h', h.offsetHeight + 'px');
   }
-  document.addEventListener('DOMContentLoaded', () => {
-    showSlides(slideIndex); 
-    document.querySelector(".prev").onclick = () => showSlides(--slideIndex);
-    document.querySelector(".next").onclick = () => showSlides(++slideIndex);
-  });
+
+  /* 3. Carousel: autoplay, fade, dots, arrows, swipe, keyboard ---------- */
+  function initCarousel(root) {
+    var slides = root.querySelectorAll('.stm-slide');
+    if (!slides.length) return;
+    var dotsBox = root.querySelector('.stm-dots');
+    var bar = root.querySelector('.stm-progress span');
+    var delay = +root.dataset.interval || 6000;
+    var i = 0, t0 = 0, paused = false;
+    slides[0].classList.add('is-active');
+    if (slides.length < 2) { root.querySelectorAll('.stm-nav, .stm-dots, .stm-progress').forEach(function (x) { x.hidden = true; }); return; }
+
+    slides.forEach(function (s, k) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+      d.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(d);
+    });
+    var dots = dotsBox.querySelectorAll('button');
+    dots[0].classList.add('active');
+
+    function go(k) {
+      slides[i].classList.remove('is-active'); dots[i].classList.remove('active');
+      i = (k + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots[i].classList.add('active');
+      t0 = performance.now();
+    }
+    function tick(now) {
+      if (!paused && !reduceMotion) {
+        var p = (now - t0) / delay;
+        if (p >= 1) { go(i + 1); p = 0; }
+        if (bar) bar.style.width = (p * 100) + '%';
+      } else { t0 = now - (parseFloat(bar && bar.style.width) || 0) / 100 * delay; }
+      requestAnimationFrame(tick);
+    }
+    t0 = performance.now(); requestAnimationFrame(tick);
+
+    root.querySelector('.stm-prev').addEventListener('click', function () { go(i - 1); });
+    root.querySelector('.stm-next').addEventListener('click', function () { go(i + 1); });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    root.tabIndex = 0;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  }
+
+  /* 4. News / talks timeline -------------------------------------------
+     Cards are rendered (hidden) by Quarto; here they are moved to
+     "Upcoming" or "Past" by comparing their date with TODAY, so an event
+     switches automatically without re-rendering the site.             */
+  function parse(s) {                       // "YYYY-MM-DD" -> local midnight
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function initTimeline(app) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var DAY = 864e5;
+    var src = app.querySelector('.news-source');
+    var up = app.querySelector('.news-upcoming');
+    var past = app.querySelector('.news-past');
+    var cards = Array.prototype.slice.call(src.querySelectorAll('.news-card')).map(function (el) {
+      var start = parse(el.dataset.date), end = parse(el.dataset.end) || start;
+      return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
+    }).filter(function (c) { return c.start; });
+
+    cards.forEach(function (c) {
+      var b = c.el.querySelector('.news-date');
+      if (!b) return;
+      if (c.el.dataset.monthOnly === 'true') {               // `month-only: true`: no day shown
+        b.classList.add('month-only');
+        b.querySelector('.d').textContent = MONTHS[c.start.getMonth()];
+        b.querySelector('.m').textContent = '';
+      } else {
+        b.querySelector('.d').textContent = c.start.getDate();
+        b.querySelector('.m').textContent = MONTHS[c.start.getMonth()];
+      }
+      b.querySelector('.y').textContent = c.start.getFullYear();
+    });
+
+    var upcoming = cards.filter(function (c) { return c.end >= today; })
+                        .sort(function (a, b) { return a.start - b.start; });   // soonest first
+    var older = cards.filter(function (c) { return c.end < today; })
+                     .sort(function (a, b) { return b.start - a.start; });      // newest first
+
+    upcoming.forEach(function (c) {
+      var days = Math.round((c.start - today) / DAY);
+      var cd = c.el.querySelector('.news-countdown');
+      if (cd) {
+        cd.hidden = false;
+        cd.textContent = days <= 0 ? (c.end > c.start ? 'Happening now' : 'Today')
+                       : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+      }
+      up.appendChild(c.el);
+    });
+    var lastYear = null;
+    older.forEach(function (c) {
+      var y = c.start.getFullYear();
+      if (y !== lastYear) {
+        var h = document.createElement('div');
+        h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
+        past.appendChild(h); lastYear = y;
+      }
+      c.el.dataset.year = y;
+      past.appendChild(c.el);
+    });
+
+    /* category filter chips (?cat=Award preselects one) */
+    var cats = [];
+    cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
+    cats.sort();
+    var box = app.querySelector('.news-filters');
+    var wanted = new URLSearchParams(location.search).get('cat');
+    var hashCat = /#category=([^&]+)/.exec(location.hash);          // links from a post's category chips
+    if (!wanted && hashCat) wanted = decodeURIComponent(hashCat[1]);
+    var start = cats.indexOf(wanted) >= 0 ? wanted : 'All';
+    if (box && cats.length > 1) {
+      ['All'].concat(cats).forEach(function (k) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.textContent = k; if (k === start) bt.classList.add('active');
+        bt.addEventListener('click', function () {
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); });
+          apply(k);
+        });
+        box.appendChild(bt);
+      });
+    }
+    function apply(k) {
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k !== 'All' && c.cats.indexOf(k) < 0); });
+      past.querySelectorAll('.news-year').forEach(function (h) {
+        var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
+        h.classList.toggle('news-hidden', !any);
+      });
+      var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
+      var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
+      app.querySelector('.count-upcoming').textContent = nUp;
+      app.querySelector('.count-past').textContent = nPast;
+      app.querySelector('.empty-upcoming').hidden = nUp > 0;
+      app.querySelector('.empty-past').hidden = nPast > 0;
+      var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
+      if (upSection && app.dataset.hideEmptyUpcoming === 'true') upSection.hidden = nUp === 0;
+    }
+    apply(start);
+    window.stmReveal(app);
+  }
+
+  /* 5. Publications: year tabs, search, detail pop-up ------------------ */
+  function initPublications(app) {
+    var cards = Array.prototype.slice.call(app.querySelectorAll('.pub-card'));
+    var grid = app.querySelector('.pub-grid');
+    var tabsBox = app.querySelector('.pub-tabs');
+    var input = app.querySelector('.pub-search');
+    var counter = app.querySelector('.pub-count');
+    var note = app.querySelector('.pub-filter-note');
+    var empty = app.querySelector('.pub-empty');
+    var dialog = document.createElement('dialog');                    // detail pop-up
+    dialog.className = 'pub-dialog';
+    dialog.setAttribute('aria-label', 'Publication details');
+    dialog.innerHTML = '<div class="pub-dialog-inner"><button type="button" class="pub-dialog-close" aria-label="Close">×</button><div class="pub-dialog-body"></div></div>';
+    document.body.appendChild(dialog);
+    var body = dialog.querySelector('.pub-dialog-body');
+    var params = new URLSearchParams(location.search);
+    var query = params.get('search') || '';
+    var year = 'All';
+
+    var years = [];
+    cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
+    years.sort(function (a, b) { return b - a; });
+    /* opening tab: the most recent year with publications,
+       "All" when a search is given (?search=Skin), the paper's year for publications.html#<id> */
+    var linked = location.hash && document.getElementById(location.hash.slice(1));
+    if (query) year = 'All';
+    else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
+    else if (years.length) year = years[0];
+    ['All'].concat(years).forEach(function (y) {
+      var n = y === 'All' ? cards.length : cards.filter(function (c) { return c.dataset.year === y; }).length;
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
+      t.innerHTML = y + '<span class="n">' + n + '</span>';
+      t.addEventListener('click', function () {
+        year = y;
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+        apply();
+      });
+      tabsBox.appendChild(t);
+    });
+
+    function apply() {
+      var q = query.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var ok = (year === 'All' || c.dataset.year === year) && (!q || c.dataset.search.indexOf(q) >= 0);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+      empty.hidden = shown > 0;
+      note.hidden = !query;
+      if (query) note.querySelector('strong').textContent = query;
+    }
+    input.value = query;
+    input.addEventListener('input', function () {
+      query = input.value;
+      if (query.trim() && year !== 'All') {                         // a search looks in every year
+        year = 'All';
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); });
+      }
+      apply();
+    });
+    note.querySelector('button').addEventListener('click', function () {
+      query = ''; input.value = '';
+      history.replaceState(null, '', location.pathname);
+      apply();
+    });
+
+    function open(card) {
+      body.innerHTML = card.querySelector('.pub-detail-content').innerHTML;
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      history.replaceState(null, '', location.pathname + location.search + '#' + card.id);
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { open(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+    });
+    dialog.querySelector('.pub-dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
+
+    apply();
+    function openFromHash() {                                       // publications.html#<id>
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('pub-card') && !dialog.open) open(target);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
+  /* 6. Subtle parallax on the home hero picture (desktop only) ---------- */
+  function initParallax(img) {
+    if (reduceMotion) return;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || window.innerWidth < 768) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 800);
+        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* 7. News post: category chips link to the news page filtered on that category */
+  function linkPostCategories() {
+    var back = document.querySelector('.post-back a');
+    if (!back) return;
+    var newsUrl = back.getAttribute('href');
+    document.querySelectorAll('.quarto-category').forEach(function (el) {
+      if (el.closest('a')) return;
+      var a = document.createElement('a');
+      a.href = newsUrl + '?cat=' + encodeURIComponent(el.textContent.trim());
+      a.style.textDecoration = 'none'; a.style.color = 'inherit';
+      el.parentNode.insertBefore(a, el); a.appendChild(el);
+    });
+  }
+
+  function init() {
+    navHeight();
+    linkPostCategories();
+    document.querySelectorAll('.stm-carousel').forEach(initCarousel);
+    document.querySelectorAll('.news-app').forEach(initTimeline);
+    var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    window.stmReveal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('resize', navHeight);
+})();
 </script>
-</div>
-
-
-
-
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -759,6 +1107,24 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+'&#x6
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/th0maslavigne\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -773,6 +1139,12 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+'&#x6
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -1165,25 +1537,25 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+'&#x6
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2025 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Th0masLavigne">
-      <i class="bi bi-github" role="img">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://x.com/Thomas_Lavigne_">
-      <i class="bi bi-twitter" role="img">
+      <i class="bi bi-twitter-x" role="img" aria-label="X (Twitter)">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://www.linkedin.com/in/thomas-l-7a6608109/">
-      <i class="bi bi-linkedin" role="img">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
 </i> 
     </a>
   </li>  
@@ -1194,7 +1566,7 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+'&#x6
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ">
-      <i class="bi bi-mortarboard" role="img">
+      <i class="bi bi-mortarboard" role="img" aria-label="Google Scholar">
 </i> 
     </a>
   </li>  
@@ -1217,8 +1589,6 @@ document.write('<a h'+'ref'+'="ma'+'ilto'+':'+e+'" clas'+'s="em' + 'ail">'+'&#x6
 </div>
   </div>
 </footer>
-<script type="application/javascript" src="resources/style_css_files/custom_hal.js"></script>
-<script type="application/javascript" src="resources/style_css_files/carousel.js"></script>
 
 
 

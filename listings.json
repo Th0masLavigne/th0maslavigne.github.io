@@ -1,0 +1,34 @@
+[
+  {
+    "listing": "/projects.html",
+    "items": []
+  },
+  {
+    "listing": "/publications.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": []
+  },
+  {
+    "listing": "/news.html",
+    "items": [
+      "/posts/2026/RolfTarrach/index.html",
+      "/posts/2026/2026-06-18-FEniCS2026/index.html",
+      "/posts/2026/2026-05-05-CISM/index.html",
+      "/posts/2026/2026-08-04-diplome_ENSAM/index.html",
+      "/posts/2025/2025-10-12-ETA/index.html",
+      "/posts/2025/2025-20-11-HPC/index.html",
+      "/posts/2025/2025-08-01-MOOC/index.html",
+      "/posts/2025/2025-24-06-PhD/index.html",
+      "/posts/2024/2024-12-12-Erlangen/index.html",
+      "/posts/2024/2024-09-10-FEniCSx/index.html",
+      "/posts/2024/2024-02-06-Most_Cited/index.html"
+    ]
+  },
+  {
+    "listing": "/talks.html",
+    "items": []
+  }
+]

@@ -1,0 +1,39 @@
+<!--
+  News listing template (used by news.qmd). One card per posts/**/index.qmd.
+  Cards are rendered in a hidden box; site-scripts.html then moves each one
+  to "Upcoming" or "Past" by comparing its date with TODAY, so an event
+  switches automatically, no re-render needed.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<div class="news-app" data-hide-empty-upcoming="true">
+<div class="news-filters" aria-label="Filter by category"></div>
+<div class="news-upcoming-section">
+<h2 class="news-heading"><span class="news-pulse" aria-hidden="true"></span> Upcoming <span class="count count-upcoming">0</span></h2>
+<div class="news-upcoming"></div>
+<p class="news-empty empty-upcoming">No upcoming event for the moment — stay tuned!</p>
+</div>
+<h2 class="news-heading">Past <span class="count count-past">0</span></h2>
+<div class="news-timeline news-past"></div>
+<p class="news-empty empty-past" hidden>Nothing here yet.</p>
+<div class="news-source" hidden>
+<% for (const item of items) { %>
+<article class="news-card reveal" <%= metadataAttrs(item) %> data-date="<%= item.date %>" data-end="<%= item['end-date'] ? String(item['end-date']).slice(0, 10) : '' %>" data-cats="<%= (item.categories || []).join('|') %>">
+<a href="<%- item.path %>">
+<div class="news-date" aria-hidden="true"><span class="d"></span><span class="m"></span><span class="y"></span></div>
+<div class="news-body">
+<div class="news-meta">
+<% for (const cat of (item.categories || [])) { %><span class="news-cat"><%= cat %></span><% } %>
+<% if (item.location) { %><span class="news-loc">📍 <%= item.location %></span><% } %>
+</div>
+<h3><%= item.title %></h3>
+<% if (item.description) { %><p><%= item.description %></p><% } %>
+<span class="news-countdown" hidden></span>
+<span class="news-readmore">Read more →</span>
+</div>
+<% if (item.image) { %><div class="news-thumb<%= item['banner-fit'] === 'contain' ? ' contain' : '' %>"><img src="<%- item.image %>" alt="" loading="lazy"></div><% } %>
+</a>
+</article>
+<% } %>
+</div>
+</div>

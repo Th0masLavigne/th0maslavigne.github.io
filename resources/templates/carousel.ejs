@@ -1,0 +1,27 @@
+<!--
+  Home-page carousel template (used by index.qmd).
+  Slides come from resources/carousel/carousel.yml — edit that file, not this one.
+  Behaviour (autoplay, dots, swipe…) is in resources/style_css_files/site-scripts.html.
+  Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<div class="stm-carousel" data-interval="6000" role="region" aria-roledescription="carousel" aria-label="Research highlights">
+<div class="stm-slides">
+<% for (const s of items) { const contain = s.fit === 'contain'; %>
+<div class="stm-slide<%= contain ? ' fit-contain' : '' %>">
+<% if (contain) { %><img class="stm-slide-bg" src="<%- s.image %>" alt="" aria-hidden="true" loading="lazy"><% } %>
+<img class="stm-slide-main" src="<%- s.image %>" alt="<%- s.alt || '' %>" loading="lazy"<% if (s.position) { %> style="object-position: <%- s.position %>"<% } %>>
+<div class="stm-caption">
+<% if (s.chip) { %><span class="stm-chip"><%- s.chip %></span><% } %>
+<h3><%- s.title %></h3>
+<% if (s.text) { %><p><%- s.text %></p><% } %>
+<% if (s.link) { %><a class="stm-more" href="<%- s.link %>"><%- s['link-text'] || 'Discover more' %> →</a><% } %>
+</div>
+</div>
+<% } %>
+</div>
+<button class="stm-nav stm-prev" type="button" aria-label="Previous slide">&#8249;</button>
+<button class="stm-nav stm-next" type="button" aria-label="Next slide">&#8250;</button>
+<div class="stm-dots"></div>
+<div class="stm-progress"><span></span></div>
+</div>

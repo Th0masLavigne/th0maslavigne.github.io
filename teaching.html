@@ -36,7 +36,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./resources/images/profile_pic2.jpeg" rel="icon" type="image/jpeg">
+<link href="./resources/images/profile/favicon.png" rel="icon" type="image/png">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
@@ -49,9 +49,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-6fbe4d8838d0acd5e8aedc421d59db89.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-6a18e1b3fe1fba97c8279fec86ea21e6.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-66b73a65f8be43f43328cba738286149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-6097dad9708496d43e16bd92ae7ce124.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-66b73a65f8be43f43328cba738286149.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -303,6 +303,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./talks.html">
  <span class="dropdown-text">Talks</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./software.html">
+ <span class="dropdown-text">Software &amp; Open Data</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
@@ -316,12 +320,12 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./education.html">
- <span class="dropdown-text">Academic &amp; Research Appointments</span></a>
+ <span class="dropdown-text">Appointments, Education &amp; Awards</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false" target="_blank">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">CV</span>
     </a>
     <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cv">    
@@ -384,292 +388,443 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<style>
-  /* --- GLOBAL CARD COLOR THEME --- */
-  :root {
-    --card-bg: #f4f9fc; 
-    --card-border: #031C59; 
-    --text-main: #031C59; 
-  }
-
-  /* This completely fixes the Dark Mode issue by catching all Quarto theme toggles */
-  html[data-bs-theme="dark"], 
-  body.quarto-dark,
-  [data-bs-theme="dark"] {
-    --card-bg: rgba(198, 198, 198, 0.1);
-    --card-border: #99ddff;
-    --text-main: #f3f3f3;
-  }
-
-  /* --- TEACHING & SUPERVISION CARD STYLES --- */
-  .teaching-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    border-left: 5px solid var(--card-border); /* Matches the Appointments timeline */
-    border-radius: 0 12px 12px 0; /* Matches the Appointments timeline */
-    overflow: hidden;
-    margin-bottom: 2rem;
-    margin-top: 1rem;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    color: var(--bs-body-color);
-  }
-
-  .teaching-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 15px rgba(0, 139, 210, 0.15);
-  }
-
-  .teaching-card-body {
-    display: flex;
-    flex-direction: row;
-    padding: 1.5rem;
-    gap: 2rem;
-    align-items: center;
-  }
-  
-  .teaching-img-wrapper {
-    flex: 0 0 25%;
-    max-width: 250px;
-    text-align: center;
-  }
-
-  .teaching-img-wrapper img {
-    width: 100%;
-    height: auto;
-    border-radius: 8px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    object-fit: cover;
-  }
-  
-  .teaching-text {
-    flex: 1;
-  }
-
-  .teaching-text h3 {
-    margin-top: 0;
-    color: var(--text-main);
-    font-weight: 700;
-    margin-bottom: 5px;
-    font-size: 1.4rem;
-  }
-
-  .teaching-text h5 {
-    color: var(--card-border);
-    font-weight: 600;
-    margin-bottom: 15px;
-    font-size: 1.05rem;
-  }
-
-  .teaching-text p, .teaching-text ul {
-    color: var(--bs-body-color);
-    font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 15px;
-  }
-  
-  .teaching-text ul {
-    padding-left: 1.5rem;
-  }
-
-  .teaching-text li {
-    margin-bottom: 0.5rem;
-  }
-
-  /* List specific style for the Supervision section */
-  .supervision-list li {
-    margin-bottom: 1rem;
-  }
-
-  /* Mobile Stacking */
-  @media (max-width: 768px) {
-    .teaching-card {
-      border-radius: 12px;
-      border-left: 1px solid var(--card-border);
-      border-top: 5px solid var(--card-border);
-    }
-    .teaching-card-body {
-      flex-direction: column;
-      text-align: left;
-    }
-    .teaching-img-wrapper {
-      max-width: 100%;
-      margin-bottom: 1rem;
-    }
-  }
-</style>
-<div style="margin-top: 3em;">
-
+<!-- Each entry is a `teaching-card`: copy one block (from ::::: to :::::) to add a new one.
+     The `card-media` part (picture) is optional. Styles: section 9 of resources/style_css_files/styles.css -->
+<div class="page-intro">
+<p>My teaching project covers continuum mechanics, the finite element method and biomechanics, with a pedagogy based on numerical simulation and open resources.</p>
 </div>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a7573657273203e7d7d-student-mentorship-supervision" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a7573657273203e7d7d-student-mentorship-supervision"><iconify-icon role="img" inline="" icon="fa-solid:users" aria-label="Icon users from fa-solid Iconify.design set." title="Icon users from fa-solid Iconify.design set."></iconify-icon> &nbsp; Student Mentorship &amp; Supervision</h2>
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-text">
-<h3 class="anchored">
-Research &amp; Computational Mentorship
-</h3>
-<h5 class="anchored">
-LMS (École Polytechnique) &amp; I2M (Univ. Bordeaux) | 2024 - Present
-</h5>
-<p>
-I actively supervise and mentor junior researchers, focusing on computational modelling, poromechanics, experimental needs, and rigorous software engineering practices (Git, CI/CD testing, code review):
-</p>
-<ul class="supervision-list">
-<li>
-<strong>Matthieu Lacour (M2 &amp; PhD - I2M):</strong> Co-supervised M2 internship on micro-fluidic chip design. Currently providing advanced computational mentoring for his PhD on Finite Element modelling using FEniCS.
-</li>
-<li>
-<strong>Gaspard Deremble (L3 - LMS):</strong> Supervising the computational modelling of the cornea, including advanced meshing methods and hyper-elastic material parameter gradients.
-</li>
-<li>
-<strong>Parsa Namazian (M1 - LMS):</strong> Supervising research on the poromechanics of hydrogels and cellular realignment during contraction.
-</li>
-<li>
-<strong>Laura Liquette (Contractual Researcher - I2M):</strong> Providing computational supervision and technical support for FEniCS-based Finite Element modelling.
-</li>
-</ul>
-</div>
-</div>
-</div>
-<div style="margin-top: 3em;">
-
-</div>
-</section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6368616c6b626f6172642d75736572203e7d7d-university-teaching" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6368616c6b626f6172642d75736572203e7d7d-university-teaching"><iconify-icon role="img" inline="" icon="fa-solid:chalkboard-user" aria-label="Icon chalkboard-user from fa-solid Iconify.design set." title="Icon chalkboard-user from fa-solid Iconify.design set."></iconify-icon> &nbsp; University Teaching</h2>
-<!-- ENSAM CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<p><img src="resources/images/places/ensam.jpg" alt="ENSAM Paris"></p>
-</div>
-<div class="teaching-text">
-<h3 class="anchored">
-Lecturer &amp; Teaching Assistant
-</h3>
-<h5 class="anchored">
-ENSAM Paris (BME Program &amp; Apprentices) | 2022 - 2025
-</h5>
-<p>
-Delivered over 75 hours of teaching across L3, M1, and M2 university levels.
-</p>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a7573657273203e7d7d-student-supervision" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a7573657273203e7d7d-student-supervision"><iconify-icon role="img" inline="" icon="fa-solid:users" aria-label="Icon users from fa-solid Iconify.design set." title="Icon users from fa-solid Iconify.design set."></iconify-icon> Student Supervision</h2>
+<div class="teaching-card reveal">
+<section id="research-computational-mentorship" class="level3 card-text">
+<h3 class="anchored" data-anchor-id="research-computational-mentorship">Research &amp; Computational Mentorship</h3>
+<p><span class="card-subtitle">LMS (École polytechnique, CNRS) &amp; I2M (Univ. Bordeaux) | 2024 – present</span></p>
 <ul>
-<li>
-<strong>L3:</strong> Mathematics
-</li>
-<li>
-<strong>M1:</strong> Basics in Solid Mechanics, Finite Element Modelling
-</li>
-<li>
-<strong>M2:</strong> Dynamics, Informatics, Experimental Methods
-</li>
+<li><strong>Lohitz Martinez De Marañon (L3, LMS, 2026):</strong> computational modelling of an indented hydrogel — meshing and hyperelastic parameter identification compared with hydrogel indentation tests.</li>
+<li><strong>Gaspard Deremble (L3, École polytechnique Bachelor, LMS, 2025–26):</strong> computational modelling of the cornea — advanced meshing and hyperelastic parameter gradient compared with corneal inflation tests.</li>
+<li><strong>Parsa Namazian (M1, LMS, 2025–26):</strong> poromechanics of hydrogels — cell realignment during contraction.</li>
+<li><strong>Matthieu Lacour (M2, I2M, 2024):</strong> co-supervision of his M2 internship on micro-fluidic chip design; computational mentoring (FEniCS) during his PhD since 2025.</li>
+<li><strong>Laura Liquette (contract researcher, I2M):</strong> computational support for FEniCS-based finite element modelling.</li>
+<li>Training of students in collaborative development (Git issues/branches, code review, testing, documentation).</li>
 </ul>
+</section>
 </div>
-</div>
-</div>
-<!-- ENS CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<p><img src="resources/images/places/ens.jpg" alt="ENS Paris-Saclay"></p>
-</div>
-<div class="teaching-text">
-<h3 class="anchored">
-Academic Tutor
-</h3>
-<h5 class="anchored">
-École Normale Supérieure (ENS) Paris-Saclay | 2019 - 2020
-</h5>
-<p>
-Provided dedicated, tutored sessions for M1 students requiring additional academic support.
-</p>
+</section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6368616c6b626f6172642d75736572203e7d7d-university-teaching" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6368616c6b626f6172642d75736572203e7d7d-university-teaching"><iconify-icon role="img" inline="" icon="fa-solid:chalkboard-user" aria-label="Icon chalkboard-user from fa-solid Iconify.design set." title="Icon chalkboard-user from fa-solid Iconify.design set."></iconify-icon> University Teaching</h2>
+<div class="teaching-card reveal">
+<section id="lecturer-teaching-assistant-biomechanics" class="level3 card-text">
+<h3 class="anchored" data-anchor-id="lecturer-teaching-assistant-biomechanics">Lecturer &amp; Teaching Assistant — Biomechanics</h3>
+<p><span class="card-subtitle">École polytechnique — MELENCLI programme | January 2027</span></p>
 <ul>
-<li>
-<strong>Subjects covered:</strong> Physics, Mathematics, Mechanics, Practical Works, and Reporting methods.
-</li>
+<li><strong>Biomechanics:</strong> <em>Basis of continuum mechanics for the clinical track</em>.</li>
 </ul>
+</section>
 </div>
+<div class="teaching-card reveal">
+<div class="card-media">
+<p><img src="resources/images/places/ensam.jpg" class="img-fluid" alt="ENSAM Paris"></p>
 </div>
-</div>
-<div style="margin-top: 3em;">
-
+<section id="lecturer-teaching-assistant-vacataire" class="level3 card-text">
+<h3 class="anchored" data-anchor-id="lecturer-teaching-assistant-vacataire">Lecturer &amp; Teaching Assistant (<em>vacataire</em>)</h3>
+<p><span class="card-subtitle">Arts et Métiers, Paris campus | 2022 – 2025</span></p>
+<p><strong>88 h</strong> (TD-equivalent) of lectures, tutorials and assessments across three levels, for the apprenticeship engineering track, the Mechanics M1, the national Master <em>Ingénierie de la santé</em> and the Biomechanics track (BME Paris).</p>
+<ul>
+<li><strong>L3:</strong> Mathematical analysis, production operations management</li>
+<li><strong>M1:</strong> Solid mechanics</li>
+<li><strong>M2:</strong> Dynamics, experimental methods, anatomy of the musculo-skeletal system, mechanical behaviour of biological tissues, mechanics of complex materials, mathematics for engineering</li>
+</ul>
+<div class="btn-row">
+<p><a href="resources/documents/cv/thomas_lavigne_cv_en.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Detailed teaching record in my CV</a></p>
 </div>
 </section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b2d6f70656e2d726561646572203e7d7d-preparatory-classes-publications" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b2d6f70656e2d726561646572203e7d7d-preparatory-classes-publications"><iconify-icon role="img" inline="" icon="fa-solid:book-open-reader" aria-label="Icon book-open-reader from fa-solid Iconify.design set." title="Icon book-open-reader from fa-solid Iconify.design set."></iconify-icon> &nbsp; Preparatory Classes &amp; Publications</h2>
-<!-- PREP BOOK CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<p><img src="resources/images/livre_prepa.jpg" alt="Physics Prep Book"></p>
 </div>
-<div class="teaching-text">
-<h3 class="anchored">
-Textbook Co-Author
-</h3>
-<h5 class="anchored">
-Éditions Ellipses | Physique-chimie PSI-PSI*
-</h5>
-<p>
-Co-authored the physics preparatory book <em>Oraux corrigés et commentés de Physique-Chimie PSI/PSI*</em> for undergraduate students (Classes Préparatoires aux Grandes Écoles).
-</p>
-<p>
-The book provides physics problems, detailed corrections, and methodological comments to help students prepare for highly competitive entrance exams to prestigious French “Grandes Écoles” (X, ENS, CentraleSupélec, Mines-Ponts).
-</p>
-<p><a href="https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm mt-2">View Book &nbsp; <iconify-icon role="img" inline="" icon="fa-solid:arrow-right" aria-label="Icon arrow-right from fa-solid Iconify.design set." title="Icon arrow-right from fa-solid Iconify.design set."></iconify-icon></a></p>
+<div class="teaching-card reveal">
+<div class="card-media">
+<p><img src="resources/images/places/ens.jpg" class="img-fluid" alt="ENS Paris-Saclay"></p>
 </div>
-</div>
-</div>
-<!-- HOCHE CARD -->
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-img-wrapper">
-<p><img src="resources/images/places/hoche.jpg" alt="Lycée Hoche"></p>
-</div>
-<div class="teaching-text">
-<h3 class="anchored">
-Oral Examiner (Khôlleur)
-</h3>
-<h5 class="anchored">
-Lycée Hoche, Versailles | 2018 - 2020
-</h5>
-<p>
-Conducted weekly oral examinations in Physics, Chemistry, and Engineering Sciences for classes préparatoires students. Evaluated and guided students preparing for competitive national engineering entrance exams.
-</p>
-</div>
-</div>
-</div>
-<div style="margin-top: 3em;">
-
+<section id="academic-tutor" class="level3 card-text">
+<h3 class="anchored" data-anchor-id="academic-tutor">Academic Tutor</h3>
+<p><span class="card-subtitle">École Normale Supérieure (ENS) Paris-Saclay | 2019 – 2020</span></p>
+<p>Provided dedicated, tutored sessions for M1 students requiring additional academic support.</p>
+<ul>
+<li><strong>Subjects covered:</strong> Physics, Mathematics, Mechanics, Practical Works, and Reporting methods.</li>
+</ul>
+</section>
 </div>
 </section>
-<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6c6170746f702d636f6465203e7d7d-advanced-computational-courses" class="level2">
-<h2 class="anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6c6170746f702d636f6465203e7d7d-advanced-computational-courses"><iconify-icon role="img" inline="" icon="fa-solid:laptop-code" aria-label="Icon laptop-code from fa-solid Iconify.design set." title="Icon laptop-code from fa-solid Iconify.design set."></iconify-icon> &nbsp; Advanced Computational Courses</h2>
-<div class="teaching-card">
-<div class="teaching-card-body">
-<div class="teaching-text">
-<h3 class="anchored">
-FEniCSx &amp; GMSH Open-Source Tutorials
-</h3>
-<h5 class="anchored">
-Available Online (v0.9.0) | (v0.10.0 in progress)
-</h5>
-<p>
-Designed comprehensive open-source Jupyter notebooks and tutorials teaching the use of <strong>FEniCSx</strong> and <strong>GMSH</strong> for finite element modelling. The course covers local installation, Docker deployment, and using Spack for High-Performance Computing (HPC) environments.
-</p>
-<div style="display: flex; gap: 10px; margin-top: 15px;">
-<p><a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm"><iconify-icon role="img" inline="" icon="fa-solid:globe" aria-label="Icon globe from fa-solid Iconify.design set." title="Icon globe from fa-solid Iconify.design set."></iconify-icon> Tutorial Website</a> <a href="https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git" target="_blank" class="btn btn-outline-primary rounded-pill btn-sm"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> GitHub Repository</a></p>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b2d6f70656e2d726561646572203e7d7d-preparatory-classes-publications" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b2d6f70656e2d726561646572203e7d7d-preparatory-classes-publications"><iconify-icon role="img" inline="" icon="fa-solid:book-open-reader" aria-label="Icon book-open-reader from fa-solid Iconify.design set." title="Icon book-open-reader from fa-solid Iconify.design set."></iconify-icon> Preparatory Classes &amp; Publications</h2>
+<div class="teaching-card reveal">
+<div class="card-media contain">
+<p><img src="resources/images/livre_prepa.jpg" class="img-fluid" alt="Physics Prep Book"></p>
 </div>
+<section id="textbook-co-author" class="level3 card-text">
+<h3 class="anchored" data-anchor-id="textbook-co-author">Textbook Co-Author</h3>
+<p><span class="card-subtitle">Éditions Ellipses | Physique-chimie PSI-PSI* | 2026</span></p>
+<p>Co-authored the physics preparatory book <em>Oraux corrigés et commentés de Physique-Chimie PSI/PSI*</em> (Ellipses, 2026) for undergraduate students (Classes Préparatoires aux Grandes Écoles).</p>
+<p>The book provides physics problems, detailed corrections, and methodological comments to help students prepare for highly competitive entrance exams to prestigious French “Grandes Écoles” (X, ENS, CentraleSupélec, Mines-Ponts).</p>
+<div class="btn-row">
+<p><a href="https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche" class="btn btn-outline-primary btn-sm">View the book <iconify-icon role="img" inline="" icon="fa-solid:arrow-right" aria-label="Icon arrow-right from fa-solid Iconify.design set." title="Icon arrow-right from fa-solid Iconify.design set."></iconify-icon></a></p>
 </div>
+</section>
 </div>
+<div class="teaching-card reveal">
+<div class="card-media">
+<p><img src="resources/images/places/hoche.jpg" class="img-fluid" alt="Lycée Hoche"></p>
+</div>
+<section id="oral-examiner-khôlleur" class="level3 card-text">
+<h3 class="anchored" data-anchor-id="oral-examiner-khôlleur">Oral Examiner (Khôlleur)</h3>
+<p><span class="card-subtitle">Lycée Hoche, Versailles | 2018 – 2020</span></p>
+<p>Conducted weekly oral examinations in Physics, Chemistry, and Engineering Sciences for <em>classes préparatoires</em> PCSI/PSI* students. Evaluated and guided students preparing for competitive national engineering entrance exams.</p>
+</section>
+</div>
+</section>
+<section id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6c6170746f702d636f6465203e7d7d-training-in-numerical-tools" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6c6170746f702d636f6465203e7d7d-training-in-numerical-tools"><iconify-icon role="img" inline="" icon="fa-solid:laptop-code" aria-label="Icon laptop-code from fa-solid Iconify.design set." title="Icon laptop-code from fa-solid Iconify.design set."></iconify-icon> Training in Numerical Tools</h2>
+<div class="teaching-card reveal">
+<section id="fenicsx-gmsh-open-source-tutorials-and-trainings" class="level3 card-text">
+<h3 class="anchored" data-anchor-id="fenicsx-gmsh-open-source-tutorials-and-trainings">FEniCSx &amp; GMSH Open-Source Tutorials and Trainings</h3>
+<p><span class="card-subtitle">Online tutorials (v0.9.0, v0.10.0 in progress) | I2M Bordeaux 2024 | LMS 2026</span></p>
+<p>Designed comprehensive open-source Jupyter notebooks and tutorials teaching the use of <strong>FEniCSx</strong> and <strong>GMSH</strong> for finite element modelling. The course covers local installation, Docker deployment, and using Spack for High-Performance Computing (HPC) environments.</p>
+<ul>
+<li>Co-organizer &amp; animator of the <strong>FEniCSx–Gmsh Training Symposium</strong> (I2M Bordeaux, September 2024).</li>
+<li>Co-animator of the <strong>Git Training</strong> workshop (LMS, 2026).</li>
+</ul>
+<div class="btn-row">
+<p><a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa-solid:globe" aria-label="Icon globe from fa-solid Iconify.design set." title="Icon globe from fa-solid Iconify.design set."></iconify-icon> Tutorial website</a> <a href="https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> GitHub repository</a></p>
+</div>
+</section>
 </div>
 
 
 </section>
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!-- =====================================================================
+     Global scripts — inlined in every page through `include-after-body`
+     in _quarto.yml (so no relative-path problems in posts/ sub-folders).
+     Each block only runs if its element exists on the page:
+       1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
+       2. navbar height (sticky offsets)      5. publications (#pub-app)
+       3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
+                                              7. news post category links
+     You normally never need to edit this file.
+     ===================================================================== -->
+<script>
+(function () {
+  document.documentElement.classList.add('stm-js');
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Reveal-on-scroll ------------------------------------------------ */
+  var revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
+    : null;
+  window.stmReveal = function (root) {
+    (root || document).querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el); else el.classList.add('is-visible');
+    });
+  };
+
+  /* 2. Real navbar height (for scroll offsets) ------------------------- */
+  function navHeight() {
+    var h = document.getElementById('quarto-header');
+    if (h) document.documentElement.style.setProperty('--stm-nav-h', h.offsetHeight + 'px');
+  }
+
+  /* 3. Carousel: autoplay, fade, dots, arrows, swipe, keyboard ---------- */
+  function initCarousel(root) {
+    var slides = root.querySelectorAll('.stm-slide');
+    if (!slides.length) return;
+    var dotsBox = root.querySelector('.stm-dots');
+    var bar = root.querySelector('.stm-progress span');
+    var delay = +root.dataset.interval || 6000;
+    var i = 0, t0 = 0, paused = false;
+    slides[0].classList.add('is-active');
+    if (slides.length < 2) { root.querySelectorAll('.stm-nav, .stm-dots, .stm-progress').forEach(function (x) { x.hidden = true; }); return; }
+
+    slides.forEach(function (s, k) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+      d.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(d);
+    });
+    var dots = dotsBox.querySelectorAll('button');
+    dots[0].classList.add('active');
+
+    function go(k) {
+      slides[i].classList.remove('is-active'); dots[i].classList.remove('active');
+      i = (k + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots[i].classList.add('active');
+      t0 = performance.now();
+    }
+    function tick(now) {
+      if (!paused && !reduceMotion) {
+        var p = (now - t0) / delay;
+        if (p >= 1) { go(i + 1); p = 0; }
+        if (bar) bar.style.width = (p * 100) + '%';
+      } else { t0 = now - (parseFloat(bar && bar.style.width) || 0) / 100 * delay; }
+      requestAnimationFrame(tick);
+    }
+    t0 = performance.now(); requestAnimationFrame(tick);
+
+    root.querySelector('.stm-prev').addEventListener('click', function () { go(i - 1); });
+    root.querySelector('.stm-next').addEventListener('click', function () { go(i + 1); });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    root.tabIndex = 0;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  }
+
+  /* 4. News / talks timeline -------------------------------------------
+     Cards are rendered (hidden) by Quarto; here they are moved to
+     "Upcoming" or "Past" by comparing their date with TODAY, so an event
+     switches automatically without re-rendering the site.             */
+  function parse(s) {                       // "YYYY-MM-DD" -> local midnight
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function initTimeline(app) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var DAY = 864e5;
+    var src = app.querySelector('.news-source');
+    var up = app.querySelector('.news-upcoming');
+    var past = app.querySelector('.news-past');
+    var cards = Array.prototype.slice.call(src.querySelectorAll('.news-card')).map(function (el) {
+      var start = parse(el.dataset.date), end = parse(el.dataset.end) || start;
+      return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
+    }).filter(function (c) { return c.start; });
+
+    cards.forEach(function (c) {
+      var b = c.el.querySelector('.news-date');
+      if (!b) return;
+      if (c.el.dataset.monthOnly === 'true') {               // `month-only: true`: no day shown
+        b.classList.add('month-only');
+        b.querySelector('.d').textContent = MONTHS[c.start.getMonth()];
+        b.querySelector('.m').textContent = '';
+      } else {
+        b.querySelector('.d').textContent = c.start.getDate();
+        b.querySelector('.m').textContent = MONTHS[c.start.getMonth()];
+      }
+      b.querySelector('.y').textContent = c.start.getFullYear();
+    });
+
+    var upcoming = cards.filter(function (c) { return c.end >= today; })
+                        .sort(function (a, b) { return a.start - b.start; });   // soonest first
+    var older = cards.filter(function (c) { return c.end < today; })
+                     .sort(function (a, b) { return b.start - a.start; });      // newest first
+
+    upcoming.forEach(function (c) {
+      var days = Math.round((c.start - today) / DAY);
+      var cd = c.el.querySelector('.news-countdown');
+      if (cd) {
+        cd.hidden = false;
+        cd.textContent = days <= 0 ? (c.end > c.start ? 'Happening now' : 'Today')
+                       : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+      }
+      up.appendChild(c.el);
+    });
+    var lastYear = null;
+    older.forEach(function (c) {
+      var y = c.start.getFullYear();
+      if (y !== lastYear) {
+        var h = document.createElement('div');
+        h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
+        past.appendChild(h); lastYear = y;
+      }
+      c.el.dataset.year = y;
+      past.appendChild(c.el);
+    });
+
+    /* category filter chips (?cat=Award preselects one) */
+    var cats = [];
+    cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
+    cats.sort();
+    var box = app.querySelector('.news-filters');
+    var wanted = new URLSearchParams(location.search).get('cat');
+    var hashCat = /#category=([^&]+)/.exec(location.hash);          // links from a post's category chips
+    if (!wanted && hashCat) wanted = decodeURIComponent(hashCat[1]);
+    var start = cats.indexOf(wanted) >= 0 ? wanted : 'All';
+    if (box && cats.length > 1) {
+      ['All'].concat(cats).forEach(function (k) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.textContent = k; if (k === start) bt.classList.add('active');
+        bt.addEventListener('click', function () {
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); });
+          apply(k);
+        });
+        box.appendChild(bt);
+      });
+    }
+    function apply(k) {
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k !== 'All' && c.cats.indexOf(k) < 0); });
+      past.querySelectorAll('.news-year').forEach(function (h) {
+        var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
+        h.classList.toggle('news-hidden', !any);
+      });
+      var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
+      var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
+      app.querySelector('.count-upcoming').textContent = nUp;
+      app.querySelector('.count-past').textContent = nPast;
+      app.querySelector('.empty-upcoming').hidden = nUp > 0;
+      app.querySelector('.empty-past').hidden = nPast > 0;
+      var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
+      if (upSection && app.dataset.hideEmptyUpcoming === 'true') upSection.hidden = nUp === 0;
+    }
+    apply(start);
+    window.stmReveal(app);
+  }
+
+  /* 5. Publications: year tabs, search, detail pop-up ------------------ */
+  function initPublications(app) {
+    var cards = Array.prototype.slice.call(app.querySelectorAll('.pub-card'));
+    var grid = app.querySelector('.pub-grid');
+    var tabsBox = app.querySelector('.pub-tabs');
+    var input = app.querySelector('.pub-search');
+    var counter = app.querySelector('.pub-count');
+    var note = app.querySelector('.pub-filter-note');
+    var empty = app.querySelector('.pub-empty');
+    var dialog = document.createElement('dialog');                    // detail pop-up
+    dialog.className = 'pub-dialog';
+    dialog.setAttribute('aria-label', 'Publication details');
+    dialog.innerHTML = '<div class="pub-dialog-inner"><button type="button" class="pub-dialog-close" aria-label="Close">×</button><div class="pub-dialog-body"></div></div>';
+    document.body.appendChild(dialog);
+    var body = dialog.querySelector('.pub-dialog-body');
+    var params = new URLSearchParams(location.search);
+    var query = params.get('search') || '';
+    var year = 'All';
+
+    var years = [];
+    cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
+    years.sort(function (a, b) { return b - a; });
+    /* opening tab: the most recent year with publications,
+       "All" when a search is given (?search=Skin), the paper's year for publications.html#<id> */
+    var linked = location.hash && document.getElementById(location.hash.slice(1));
+    if (query) year = 'All';
+    else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
+    else if (years.length) year = years[0];
+    ['All'].concat(years).forEach(function (y) {
+      var n = y === 'All' ? cards.length : cards.filter(function (c) { return c.dataset.year === y; }).length;
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
+      t.innerHTML = y + '<span class="n">' + n + '</span>';
+      t.addEventListener('click', function () {
+        year = y;
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+        apply();
+      });
+      tabsBox.appendChild(t);
+    });
+
+    function apply() {
+      var q = query.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var ok = (year === 'All' || c.dataset.year === year) && (!q || c.dataset.search.indexOf(q) >= 0);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+      empty.hidden = shown > 0;
+      note.hidden = !query;
+      if (query) note.querySelector('strong').textContent = query;
+    }
+    input.value = query;
+    input.addEventListener('input', function () {
+      query = input.value;
+      if (query.trim() && year !== 'All') {                         // a search looks in every year
+        year = 'All';
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); });
+      }
+      apply();
+    });
+    note.querySelector('button').addEventListener('click', function () {
+      query = ''; input.value = '';
+      history.replaceState(null, '', location.pathname);
+      apply();
+    });
+
+    function open(card) {
+      body.innerHTML = card.querySelector('.pub-detail-content').innerHTML;
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      history.replaceState(null, '', location.pathname + location.search + '#' + card.id);
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { open(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+    });
+    dialog.querySelector('.pub-dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
+
+    apply();
+    function openFromHash() {                                       // publications.html#<id>
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('pub-card') && !dialog.open) open(target);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
+  /* 6. Subtle parallax on the home hero picture (desktop only) ---------- */
+  function initParallax(img) {
+    if (reduceMotion) return;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || window.innerWidth < 768) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 800);
+        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* 7. News post: category chips link to the news page filtered on that category */
+  function linkPostCategories() {
+    var back = document.querySelector('.post-back a');
+    if (!back) return;
+    var newsUrl = back.getAttribute('href');
+    document.querySelectorAll('.quarto-category').forEach(function (el) {
+      if (el.closest('a')) return;
+      var a = document.createElement('a');
+      a.href = newsUrl + '?cat=' + encodeURIComponent(el.textContent.trim());
+      a.style.textDecoration = 'none'; a.style.color = 'inherit';
+      el.parentNode.insertBefore(a, el); a.appendChild(el);
+    });
+  }
+
+  function init() {
+    navHeight();
+    linkPostCategories();
+    document.querySelectorAll('.stm-carousel').forEach(initCarousel);
+    document.querySelectorAll('.news-app').forEach(initTimeline);
+    var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    window.stmReveal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('resize', navHeight);
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     // Ensure there is a toggle, if there isn't float one in the top right
@@ -792,6 +947,24 @@ Designed comprehensive open-source Jupyter notebooks and tutorials teaching the 
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
         var filterRegex = new RegExp("https:\/\/th0maslavigne\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
@@ -806,6 +979,12 @@ Designed comprehensive open-source Jupyter notebooks and tutorials teaching the 
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
           if (!link.classList.contains('no-external-icon')) {
           }
         }
@@ -1198,25 +1377,25 @@ Designed comprehensive open-source Jupyter notebooks and tutorials teaching the 
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2025 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/Th0masLavigne">
-      <i class="bi bi-github" role="img">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://x.com/Thomas_Lavigne_">
-      <i class="bi bi-twitter" role="img">
+      <i class="bi bi-twitter-x" role="img" aria-label="X (Twitter)">
 </i> 
     </a>
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://www.linkedin.com/in/thomas-l-7a6608109/">
-      <i class="bi bi-linkedin" role="img">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
 </i> 
     </a>
   </li>  
@@ -1227,7 +1406,7 @@ Designed comprehensive open-source Jupyter notebooks and tutorials teaching the 
   </li>  
     <li class="nav-item compact">
     <a class="nav-link" href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ">
-      <i class="bi bi-mortarboard" role="img">
+      <i class="bi bi-mortarboard" role="img" aria-label="Google Scholar">
 </i> 
     </a>
   </li>  
