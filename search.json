@@ -53,7 +53,7 @@
     "href": "teaching.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6368616c6b626f6172642d75736572203e7d7d-university-teaching",
     "title": "Teaching & Supervision",
     "section": " University Teaching",
-    "text": "University Teaching\n\n\nLecturer & Teaching Assistant — Biomechanics\nÉcole polytechnique — MELENCLI programme | January 2027\n\nBiomechanics: Basis of continuum mechanics for the clinical track.\n\n\n\n\n\n\n\n\nLecturer & Teaching Assistant (vacataire)\nArts et Métiers, Paris campus | 2022 – 2025\n88 h (TD-equivalent) of lectures, tutorials and assessments across three levels, for the apprenticeship engineering track, the Mechanics M1, the national Master Ingénierie de la santé and the Biomechanics track (BME Paris).\n\nL3: Mathematical analysis, production operations management\nM1: Solid mechanics\nM2: Dynamics, experimental methods, anatomy of the musculo-skeletal system, mechanical behaviour of biological tissues, mechanics of complex materials, mathematics for engineering\n\n\n Detailed teaching record in my CV\n\n\n\n\n\n\n\n\nAcademic Tutor\nÉcole Normale Supérieure (ENS) Paris-Saclay | 2019 – 2020\nProvided dedicated, tutored sessions for M1 students requiring additional academic support.\n\nSubjects covered: Physics, Mathematics, Mechanics, Practical Works, and Reporting methods."
+    "text": "University Teaching\n\n\nLecturer & Teaching Assistant — Biomechanics\nÉcole polytechnique — MELENCLI programme | January 2027\n\nBiomechanics: Basis of continuum mechanics for the clinical track.\n\nInteractive course notes (in French): stresses, strains, boundary conditions and constitutive laws of soft tissues, with figures where students pull on the arrows and watch the terms of the matrices react.\n\n Interactive course notes (FR)\n\n\n\n\n\n\n\n\nLecturer & Teaching Assistant (vacataire)\nArts et Métiers, Paris campus | 2022 – 2025\n88 h (TD-equivalent) of lectures, tutorials and assessments across three levels, for the apprenticeship engineering track, the Mechanics M1, the national Master Ingénierie de la santé and the Biomechanics track (BME Paris).\n\nL3: Mathematical analysis, production operations management\nM1: Solid mechanics\nM2: Dynamics, experimental methods, anatomy of the musculo-skeletal system, mechanical behaviour of biological tissues, mechanics of complex materials, mathematics for engineering\n\n\n Detailed teaching record in my CV\n\n\n\n\n\n\n\n\nAcademic Tutor\nÉcole Normale Supérieure (ENS) Paris-Saclay | 2019 – 2020\nProvided dedicated, tutored sessions for M1 students requiring additional academic support.\n\nSubjects covered: Physics, Mathematics, Mechanics, Practical Works, and Reporting methods."
   },
   {
     "objectID": "teaching.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b2d6f70656e2d726561646572203e7d7d-preparatory-classes-publications",
@@ -112,74 +112,32 @@
     "text": "Academic Service & Open Science\n\nPeer reviewer: Journal of Biomechanics, Applied Mathematical Modelling.\nEvent organisation: member of the organising team of the Pôle Mécanique seminars (LMS, since 2025); co-organiser & animator of the FEniCSx–Gmsh Training Symposium (I2M Bordeaux, September 2024); organising committee helper, CMBBE 2023 (Arts et Métiers Paris, May 2023).\nReproducible research: MOOC “Recherche reproductible : principes méthodologiques pour une science transparente” (Inria / FUN-MOOC); co-animator of the Git Training workshop (LMS, 2026). All codes and anonymized data are public — see Software & Open Data.\nOutreach: resources for high-school teachers and students on Eduscol (above); LMS soft tissue biomechanics website; formerly managed the Legato Team website and YouTube channel."
   },
   {
-    "objectID": "posts/2026/2026-05-05-CISM/index.html",
-    "href": "posts/2026/2026-05-05-CISM/index.html",
-    "title": "CISM School: Parameter Identification Using Full-Field Measurements",
+    "objectID": "courses.html",
+    "href": "courses.html",
+    "title": "Course Resources",
     "section": "",
-    "text": "📍 Udine, Italy\n\nI am currently in Udine, Italy, attending the CISM-ECCOMAS Advanced School: Parameter Identification Using Full-Field Measurements. This intensive course covers how full-field measurement techniques—including Digital Image Correlation (DIC) and Digital Volume Correlation (DVC)—provide the spatially distributed data necessary to identify material parameters for complex constitutive models.\nThe curriculum explores a variety of identification strategies, ranging from classical Least Squares and the Virtual Field Method to modern Physics-Informed Neural Networks (PINNs). A major focus of the week is Uncertainty Quantification, utilizing Bayesian frameworks to provide reliability indicators for determined parameters. These methodologies are directly applicable to my ongoing work in characterizing the poromechanical properties of hydrogels and biological tissues.\n\n Course flyer\n\n\n\n\n← All news\n\n\n Back to top"
+    "text": "Open teaching material for my courses: interactive course notes and tutorials, freely accessible."
   },
   {
-    "objectID": "posts/2026/2026-08-04-diplome_ENSAM/index.html",
-    "href": "posts/2026/2026-08-04-diplome_ENSAM/index.html",
-    "title": "PhD Graduation Ceremony: Arts et Métiers (ENSAM)",
-    "section": "",
-    "text": "📍 Paris, France\n\nFollowing my graduation in Luxembourg last December, I was honored to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my cotutelle journey between the University of Luxembourg and Arts et Métiers (ENSAM Paris), in collaboration with I2M Bordeaux.\nNavigating a joint PhD across borders was a challenging but incredibly rewarding experience, allowing me to bridge two academic cultures. This ceremony was the perfect way to celebrate the ‘French side’ of my research on skin biomechanics alongside the colleagues and friends who made this journey possible.\nNone of this would have been possible without the support of many incredible people. A heartfelt thank you to:\n\nMy Funding: The FNR (Grant AFR-FNR 17013812) for believing in this project.\nMy Mentors: My supervisors for their guidance.\nMy Network: My colleagues, friends, and family for their unwavering support.\nThe Unsung Heroes: The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.\nThe Volunteers: Thank you for participating into the research.\n\n\n\n\n← All news\n\n\n Back to top"
+    "objectID": "courses.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b2d6f70656e203e7d7d-courses",
+    "href": "courses.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a626f6f6b2d6f70656e203e7d7d-courses",
+    "title": "Course Resources",
+    "section": " Courses",
+    "text": "Courses\n\n\nContinuum mechanics for clinicians (MECENCLI)\nÉcole polytechnique — clinical track | Course notes in French\nIntroduction to stresses, strains, boundary conditions and constitutive laws of soft tissues, for students of the clinical track. The figures are interactive: students pull on the arrows of a drawing (imposed forces or displacements) and watch which terms of the stress or strain matrix light up, with symbols only (σxx, Cxy…), no numbers.\n\nStresses, strains, small strains\nBoundary conditions and classical tests\nConstitutive laws, growth and remodelling of living tissues\n\n\n Open the course (FR)"
   },
   {
-    "objectID": "posts/2024/2024-12-12-Erlangen/index.html",
-    "href": "posts/2024/2024-12-12-Erlangen/index.html",
-    "title": "Visiting Brainiacs Laboratory at FAU",
-    "section": "",
-    "text": "📍 Erlangen, Germany\n\nThanks to collaborations with Pr. Silvia Budday, I spent a productive week visiting the state-of-the-art laboratory of the Brainiacs research team at the University of Erlangen-Nuremberg (FAU). This highly collaborative visit allowed me to gain in-depth exposure to advanced brain experimentation and modeling techniques.\nWe discussed joint initiatives regarding brain shift modeling and the integration of DVC-based strain tracking into surgical navigation frameworks. A great step forward for our cross-border brain mechanics research.\n\n\n\n\n\n\n\n← All news\n\n\n Back to top"
+    "objectID": "courses.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6c6170746f702d636f6465203e7d7d-tutorials",
+    "href": "courses.html#b58fc729-690b-4000-b19f-365a4093b2ff7b7b3c2069636f6e6966792066612d736f6c69643a6c6170746f702d636f6465203e7d7d-tutorials",
+    "title": "Course Resources",
+    "section": " Tutorials",
+    "text": "Tutorials\n\n\nFEniCSx & GMSH tutorials\nOnline tutorials and Jupyter notebooks\nFinite element modelling with FEniCSx and meshing with GMSH: installation (local, Docker, Spack for HPC) and worked examples.\n\n Tutorial website  GitHub repository"
   },
   {
-    "objectID": "posts/2024/2024-09-10-FEniCSx/index.html",
-    "href": "posts/2024/2024-09-10-FEniCSx/index.html",
-    "title": "First FEniCSx-Gmsh Training-Symposium",
+    "objectID": "posts/2026/2026-06-18-FEniCS2026/index.html",
+    "href": "posts/2026/2026-06-18-FEniCS2026/index.html",
+    "title": "FEniCS 2026: Poromechanics and Skin Micro-circulation",
     "section": "",
-    "text": "📍 Talence, France\n\nWe had an inspiring time at the First FEniCSx-Gmsh Training-Symposium at I2M, Université de Bordeaux. I had the pleasure of co-organizing this event, which brought together researchers from Luxembourg and France for three days of scientific exchange.\nThe symposium focused on bridging the gap between advanced meshing (Gmsh) and the latest DOLFINx developments, fostering a collaborative ecosystem for open-source biomechanical modeling.\n\n View tutorials\n\n\n\n\n← All news\n\n\n Back to top"
-  },
-  {
-    "objectID": "posts/2025/2025-24-06-PhD/index.html",
-    "href": "posts/2025/2025-24-06-PhD/index.html",
-    "title": "PhD Defense: Biomechanical Response of Human Skin",
-    "section": "",
-    "text": "I successfully defended my PhD thesis entitled ‘Biomechanical Response of Human Skin: a Hierarchical Porous Media Framework’. This work explored a novel two-compartment porous model to capture the interaction between tissue mechanics and microcirculatory response.\nI am deeply grateful to my supervisors—Stéphane Bordas, Pierre-Yves Rohan, and Giuseppe Sciumè—and the distinguished jury (Yohan Payan, Stéphane Avril, Silvia Budday, and others) for the rich discussions. This defense marks the transition from doctoral candidate to postdoctoral researcher. On to the next chapter in computational biomechanics!\nNone of this would have been possible without the support of many incredible people. A heartfelt thank you to:\n\nMy Funding: The FNR (Grant AFR-FNR 17013812) for believing in this project.\nMy Mentors: My supervisors for their guidance.\nMy Network: My colleagues, friends, and family for their unwavering support.\nThe Unsung Heroes: The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.\nThe Volunteers: Thank you for participating into the research.\n\n\n Full manuscript  Defense slides\n\n\n\n\n← All news\n\n\n Back to top"
-  },
-  {
-    "objectID": "posts/2025/2025-08-01-MOOC/index.html",
-    "href": "posts/2025/2025-08-01-MOOC/index.html",
-    "title": "Certification: INRIA Reproducible Research",
-    "section": "",
-    "text": "I have officially completed the MOOC certification ‘Recherche reproductible : principes méthodologiques pour une science transparente’ provided by INRIA. This program focused on critical tools for modern open science, including Markdown, Git, and computational notebooks. My research workflow is now fully aligned with these principles, ensuring that all my poromechanical simulations and experimental datasets remain transparent, auditable, and reusable by the international scientific community.\n\n\n\n← All news\n\n\n Back to top"
-  },
-  {
-    "objectID": "resources/presentations/phd_defense/presentation.html#pressure-ulcers-pus",
-    "href": "resources/presentations/phd_defense/presentation.html#pressure-ulcers-pus",
-    "title": "Biomechanical Response of Human Skin: A Hierarchical Porous Media Framework.",
-    "section": "Pressure Ulcers (PUs)",
-    "text": "Pressure Ulcers (PUs)\n\n\nPressure ulcers: localised injuries to the skin and underlying soft tissue that form during prolonged exposure to mechanical loads.\n\n\n\n\nStage 1 and stage 2 account for 70% of PUs {.fragment}\n20% of hospitalised patients {.fragment}\n34% of amputees experienced a skin lesion {.fragment}"
-  },
-  {
-    "objectID": "posts/2025/2025-10-12-ETA/index.html",
-    "href": "posts/2025/2025-10-12-ETA/index.html",
-    "title": "Excellent Thesis Award & PhD Graduation",
-    "section": "",
-    "text": "📍 Luxembourg\n\nOn December 10, 2025, I officially received my doctoral diploma during the University of Luxembourg’s PhD Graduation ceremony. I am incredibly honored to announce that I was also the recipient of an Excellent Thesis Award (ETA), recognizing the quality and impact of my doctoral work.\nIt was a privilege to be called on stage to accept this prize and present a portion of my research to an audience including the Rector, Vice-Rector, and the Minister of Higher Education. This milestone belongs to the entire Legato and IBHGC teams.\nNone of this would have been possible without the support of many incredible people. A heartfelt thank you to:\n\nMy Funding: The FNR (Grant AFR-FNR 17013812) for believing in this project.\nMy Mentors: My supervisors for their guidance.\nMy Network: My colleagues, friends, and family for their unwavering support.\nThe Unsung Heroes: The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.\nThe Volunteers: Thank you for participating into the research.\n\n\n Watch the ceremony recording\n\n\n\n\n\n\n\n\n← All news\n\n\n Back to top"
-  },
-  {
-    "objectID": "posts/2025/2025-20-11-HPC/index.html",
-    "href": "posts/2025/2025-20-11-HPC/index.html",
-    "title": "FEniCSx 0.9.0 available on MCIA Curta Cluster",
-    "section": "",
-    "text": "📍 Bordeaux, France\n\nAs part of my postdoctoral responsibilities at I2M, I have successfully compiled and installed FEniCSx 0.9.0 on the MCIA Curta cluster. This installation ensures that researchers can leverage the most recent improvements in finite element solving without managing complex local environments or containers.\nThe module includes the full stack (DOLFINx, Basix, UFL, FFCx) and scientific libraries like Neper and nlopt. Users can now load the environment via module load fenicsx. I have also released a set of tutorials to help users get started with HPC-based poromechanical simulations.\n\n HPC tutorials\n\n\n\n\n← All news\n\n\n Back to top"
-  },
-  {
-    "objectID": "posts/2024/2024-02-06-Most_Cited/index.html",
-    "href": "posts/2024/2024-02-06-Most_Cited/index.html",
-    "title": "Award: Most Cited Paper - Journal of Strain Analysis",
-    "section": "",
-    "text": "Our 2020 article, ‘Poynting Effects in Pantographic Metamaterials Captured via Multiscale DVC’, has been distinguished by the ‘Most Cited Paper’ prize in the Journal of Strain Analysis for Engineering Design.\nThis project, conducted with Patrick Auger under the direction of François Hild and Benjamin Smaniotto, utilized micro-CT and multiscale DVC to reveal local contraction mechanisms in architectured materials. It is rewarding to see this work continuing to serve as a reference for validating complex constitutive models.\n\n Read the paper\n\n\n\n\n← All news\n\n\n Back to top"
+    "text": "📍 Paris, France\n\nI recently attended the FEniCS 2026 conference in Paris, France, where I presented our work titled: “Poromechanics to investigate the impact of mechanical loading on human skin micro-circulation: a FEniCSx implementation” (T. Lavigne, et al.).\nThis research focuses on utilizing a poromechanical approach to better understand the complex interactions between mechanical stress and micro-vascular blood flow in human skin. By leveraging the advanced computational capabilities of FEniCSx, we were able to implement this coupled framework efficiently. It was a fantastic opportunity to share our methodologies with the FEniCS community and discuss the numerical challenges associated with biomechanical modeling.\n\n Read the abstract  Code on GitHub  Conference website\n\n\n\n\n← All news\n\n\n Back to top"
   },
   {
     "objectID": "posts/2026/RolfTarrach/index.html",
@@ -189,11 +147,774 @@
     "text": "📍 Chamber of Commerce, Luxembourg\n\nOn July 8, 2026, I had the immense honor of officially receiving the 15th Rolf Tarrach Award (Amis de l’Université du Luxembourg a.s.b.l.) for the best doctoral thesis at the Université du Luxembourg during a memorable evening at the Chamber of Commerce.\nThis award highlights my PhD thesis, “Biomechanical Response of Human Skin: A Hierarchical Porous Media Framework.” My research combined computational modeling with experimental methods to investigate how prolonged pressure restricts blood flow and can damage human skin. By better understanding these mechanisms, our models aim to help healthcare professionals predict and prevent severe pressure ulcers before they appear in patients with limited mobility.\nI would like to extend a special thank you to Gerard Hoffmann, Alexandra Da silva, Christine Valenza, my supervisor Stéphane P.A. Bordas, and rector emeritus Rolf Tarrach for sharing this fantastic moment with me on stage. I am also deeply grateful to the sponsors whose support funds the award: Intesa Sanpaolo Wealth Management Luxembourg and the Luis y Antonio Portabella Foundation.\nThis PhD was a rewarding cotutelle journey between the Université du Luxembourg and Arts et Métiers ParisTech (involving Pierre-Yves Rohan at i-biomec and Giuseppe Sciumè at I2M Bordeaux), funded by the Luxembourg National Research Fund (FNR).\nFollowing this wonderful milestone, I am excited to announce that I am now continuing my research journey as a postdoctoral researcher at the Laboratoire de Mécanique des Solides at École Polytechnique.\n\n Lay slides\n\n\n\n\n← All news\n\n\n Back to top"
   },
   {
-    "objectID": "posts/2026/2026-06-18-FEniCS2026/index.html",
-    "href": "posts/2026/2026-06-18-FEniCS2026/index.html",
-    "title": "FEniCS 2026: Poromechanics and Skin Micro-circulation",
+    "objectID": "posts/2024/2024-02-06-Most_Cited/index.html",
+    "href": "posts/2024/2024-02-06-Most_Cited/index.html",
+    "title": "Award: Most Cited Paper - Journal of Strain Analysis",
     "section": "",
-    "text": "📍 Paris, France\n\nI recently attended the FEniCS 2026 conference in Paris, France, where I presented our work titled: “Poromechanics to investigate the impact of mechanical loading on human skin micro-circulation: a FEniCSx implementation” (T. Lavigne, et al.).\nThis research focuses on utilizing a poromechanical approach to better understand the complex interactions between mechanical stress and micro-vascular blood flow in human skin. By leveraging the advanced computational capabilities of FEniCSx, we were able to implement this coupled framework efficiently. It was a fantastic opportunity to share our methodologies with the FEniCS community and discuss the numerical challenges associated with biomechanical modeling.\n\n Read the abstract  Code on GitHub  Conference website\n\n\n\n\n← All news\n\n\n Back to top"
+    "text": "Our 2020 article, ‘Poynting Effects in Pantographic Metamaterials Captured via Multiscale DVC’, has been distinguished by the ‘Most Cited Paper’ prize in the Journal of Strain Analysis for Engineering Design.\nThis project, conducted with Patrick Auger under the direction of François Hild and Benjamin Smaniotto, utilized micro-CT and multiscale DVC to reveal local contraction mechanisms in architectured materials. It is rewarding to see this work continuing to serve as a reference for validating complex constitutive models.\n\n Read the paper\n\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "posts/2025/2025-20-11-HPC/index.html",
+    "href": "posts/2025/2025-20-11-HPC/index.html",
+    "title": "FEniCSx 0.9.0 available on MCIA Curta Cluster",
+    "section": "",
+    "text": "📍 Bordeaux, France\n\nAs part of my postdoctoral responsibilities at I2M, I have successfully compiled and installed FEniCSx 0.9.0 on the MCIA Curta cluster. This installation ensures that researchers can leverage the most recent improvements in finite element solving without managing complex local environments or containers.\nThe module includes the full stack (DOLFINx, Basix, UFL, FFCx) and scientific libraries like Neper and nlopt. Users can now load the environment via module load fenicsx. I have also released a set of tutorials to help users get started with HPC-based poromechanical simulations.\n\n HPC tutorials\n\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "posts/2025/2025-10-12-ETA/index.html",
+    "href": "posts/2025/2025-10-12-ETA/index.html",
+    "title": "Excellent Thesis Award & PhD Graduation",
+    "section": "",
+    "text": "📍 Luxembourg\n\nOn December 10, 2025, I officially received my doctoral diploma during the University of Luxembourg’s PhD Graduation ceremony. I am incredibly honored to announce that I was also the recipient of an Excellent Thesis Award (ETA), recognizing the quality and impact of my doctoral work.\nIt was a privilege to be called on stage to accept this prize and present a portion of my research to an audience including the Rector, Vice-Rector, and the Minister of Higher Education. This milestone belongs to the entire Legato and IBHGC teams.\nNone of this would have been possible without the support of many incredible people. A heartfelt thank you to:\n\nMy Funding: The FNR (Grant AFR-FNR 17013812) for believing in this project.\nMy Mentors: My supervisors for their guidance.\nMy Network: My colleagues, friends, and family for their unwavering support.\nThe Unsung Heroes: The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.\nThe Volunteers: Thank you for participating into the research.\n\n\n Watch the ceremony recording\n\n\n\n\n\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "resources/presentations/phd_defense/presentation.html#pressure-ulcers-pus",
+    "href": "resources/presentations/phd_defense/presentation.html#pressure-ulcers-pus",
+    "title": "Biomechanical Response of Human Skin: A Hierarchical Porous Media Framework.",
+    "section": "Pressure Ulcers (PUs)",
+    "text": "Pressure Ulcers (PUs)\n\n\nPressure ulcers: localised injuries to the skin and underlying soft tissue that form during prolonged exposure to mechanical loads.\n\n\n\n\nStage 1 and stage 2 account for 70% of PUs {.fragment}\n20% of hospitalised patients {.fragment}\n34% of amputees experienced a skin lesion {.fragment}"
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html",
+    "href": "teaching/mecencli/03-deformations.html",
+    "title": "3. Déformations",
+    "section": "",
+    "text": "Pour un ressort, \\(\\vect{F} = k\\,(\\vect{x} - \\vect{x}_0)\\) : la force est proportionnelle à l’écart à la position d’équilibre. Pour un solide :\n\nla force devient la contrainte : \\(\\vect{F} \\;\\to\\; \\tens{\\sigma}\\), avec \\(\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n}\\) et \\(\\vect{F} = \\iint \\tens{\\sigma}\\cdot\\vect{n}\\,\\mathrm{d}S\\) (chapitre 2) ;\nl’allongement devient la déformation : \\(\\vect{x} - \\vect{x}_0 \\;\\to\\; \\tens{C}\\) ou \\(\\tens{\\varepsilon}\\) (ce chapitre et le suivant).",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#rappel-du-ressort-au-solide",
+    "href": "teaching/mecencli/03-deformations.html#rappel-du-ressort-au-solide",
+    "title": "3. Déformations",
+    "section": "",
+    "text": "Pour un ressort, \\(\\vect{F} = k\\,(\\vect{x} - \\vect{x}_0)\\) : la force est proportionnelle à l’écart à la position d’équilibre. Pour un solide :\n\nla force devient la contrainte : \\(\\vect{F} \\;\\to\\; \\tens{\\sigma}\\), avec \\(\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n}\\) et \\(\\vect{F} = \\iint \\tens{\\sigma}\\cdot\\vect{n}\\,\\mathrm{d}S\\) (chapitre 2) ;\nl’allongement devient la déformation : \\(\\vect{x} - \\vect{x}_0 \\;\\to\\; \\tens{C}\\) ou \\(\\tens{\\varepsilon}\\) (ce chapitre et le suivant).",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#configurations-et-transformation",
+    "href": "teaching/mecencli/03-deformations.html#configurations-et-transformation",
+    "title": "3. Déformations",
+    "section": "Configurations et transformation",
+    "text": "Configurations et transformation\nOn compare deux états de l’objet :\n\nla configuration de référence (non déformée) : un point matériel y est repéré par \\(\\vect{X}\\), dans la base \\((\\vect{E}_x, \\vect{E}_y, \\vect{E}_z)\\) ;\nla configuration actuelle (déformée) : le même point est en \\(\\vect{x}\\), dans la base \\((\\vect{e}_x, \\vect{e}_y, \\vect{e}_z)\\).\n\nLa transformation \\(\\phi\\) envoie chaque point de la référence sur sa position actuelle :\n\\[\n\\vect{x} = \\vect{\\phi}(\\vect{X}, t).\n\\]\nLe déplacement d’un point est \\(\\vect{u} = \\vect{x} - \\vect{X}\\).\n\nÀ essayer. Comparez les trois boutons : avec une translation ou une rotation, la grille tracée sur la matière reste une grille de carrés identiques ; avec une déformation, elle se courbe. Déplacez \\(X\\) : le petit carré voisin devient un parallélogramme différent selon l’endroit, décrit par \\(\\tens{F}(X)\\) (section suivante).\n\n\n\n\n\n\n\nAvertissementLe déplacement ne suffit pas à mesurer une déformation\n\n\n\n\\(\\vect{u}\\) contient aussi les mouvements de corps rigide (translations et rotations), qui ne déforment pas la matière. Il faut un outil qui ne voie que les changements de longueurs et d’angles.",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#comment-sécartent-deux-points-voisins-le-gradient-tensf",
+    "href": "teaching/mecencli/03-deformations.html#comment-sécartent-deux-points-voisins-le-gradient-tensf",
+    "title": "3. Déformations",
+    "section": "Comment s’écartent deux points voisins ? Le gradient \\(\\tens{F}\\)",
+    "text": "Comment s’écartent deux points voisins ? Le gradient \\(\\tens{F}\\)\nConsidérons deux points voisins, séparés par \\(\\Delta\\vect{X} = \\vect{X}' - \\vect{X}\\) dans la référence et par \\(\\Delta\\vect{x} = \\vect{x}' - \\vect{x}\\) dans la configuration actuelle :\n\\[\n\\Delta\\vect{x} = \\vect{\\phi}(\\vect{X} + \\Delta\\vect{X}) - \\vect{\\phi}(\\vect{X}).\n\\]\nC’est exactement la situation de la dérivée, \\(f'(x) = \\lim\\limits_{\\mathrm{d}x\\to 0} \\dfrac{f(x+\\mathrm{d}x) - f(x)}{\\mathrm{d}x}\\) : quand les points sont très proches,\n\\[\n\\Delta\\vect{x} = \\tens{F}\\cdot\\Delta\\vect{X}\n\\qquad\\text{avec}\\qquad\n\\tens{F} = \\grad\\vect{\\phi} =\n\\begin{bmatrix}\n\\dfrac{\\partial\\phi_x}{\\partial X} & \\dfrac{\\partial\\phi_x}{\\partial Y} & \\dfrac{\\partial\\phi_x}{\\partial Z}\\\\[2mm]\n\\dfrac{\\partial\\phi_y}{\\partial X} & \\dfrac{\\partial\\phi_y}{\\partial Y} & \\dfrac{\\partial\\phi_y}{\\partial Z}\\\\[2mm]\n\\dfrac{\\partial\\phi_z}{\\partial X} & \\dfrac{\\partial\\phi_z}{\\partial Y} & \\dfrac{\\partial\\phi_z}{\\partial Z}\n\\end{bmatrix}.\n\\]\n\\(\\tens{F}\\) est le gradient de la transformation. Il ne contient plus les translations (une translation ajoute la même chose à \\(\\vect{x}\\) et \\(\\vect{x}'\\)), mais il contient encore les rotations.",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#changements-de-longueur-le-tenseur-des-dilatations-tensc",
+    "href": "teaching/mecencli/03-deformations.html#changements-de-longueur-le-tenseur-des-dilatations-tensc",
+    "title": "3. Déformations",
+    "section": "Changements de longueur : le tenseur des dilatations \\(\\tens{C}\\)",
+    "text": "Changements de longueur : le tenseur des dilatations \\(\\tens{C}\\)\nMesurons les longueurs au carré, avec le produit scalaire (voir l’annexe) :\n\\[\nL^2 = \\Delta\\vect{X}\\cdot\\Delta\\vect{X}, \\qquad \\ell^2 = \\Delta\\vect{x}\\cdot\\Delta\\vect{x} .\n\\]\nComme \\(\\Delta\\vect{x} = \\tens{F}\\,\\Delta\\vect{X}\\) :\n\\[\n\\ell^2 = \\trans{(\\tens{F}\\,\\Delta\\vect{X})}\\,(\\tens{F}\\,\\Delta\\vect{X}) = \\trans{\\Delta\\vect{X}}\\;\\underbrace{\\trans{\\tens{F}}\\,\\tens{F}}_{\\tens{C}}\\;\\Delta\\vect{X}.\n\\]\nOn obtient le tenseur des dilatations (de Cauchy-Green droit) :\n\\[\n\\boxed{\\;\\tens{C} = \\trans{\\tens{F}}\\,\\tens{F}\\;}\n\\]\n\\(\\tens{C}\\) est symétrique (\\(C_{xy} = C_{yx}\\)…) et ne voit plus les rotations : une rotation ne change ni les longueurs ni les angles.\n\nÀ essayer. Tirez l’extrémité de la flèche verte (le segment qui était selon \\(\\vect{E}_x\\)) ou de la flèche rose (selon \\(\\vect{E}_y\\)) ; faites glisser l’intérieur du carré (translation) ou la flèche ronde (rotation). Observez : une translation ne change pas \\(\\tens{F}\\) ; une rotation change \\(\\tens{F}\\) mais pas \\(\\tens{C}\\). Cliquez un terme de \\(\\tens{C}\\) pour voir sa signification sur le dessin.",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#interpréter-les-termes-de-tensc",
+    "href": "teaching/mecencli/03-deformations.html#interpréter-les-termes-de-tensc",
+    "title": "3. Déformations",
+    "section": "Interpréter les termes de \\(\\tens{C}\\)",
+    "text": "Interpréter les termes de \\(\\tens{C}\\)\n\nLa diagonale : des dilatations\nPrenons un petit segment initialement selon \\(\\vect{E}_x\\) : \\(\\Delta\\vect{X} = L\\,\\vect{E}_x\\). Alors\n\\[\n\\ell^2 = \\trans{\\Delta\\vect{X}}\\,\\tens{C}\\,\\Delta\\vect{X} = C_{xx}\\,L^2\n\\qquad\\Rightarrow\\qquad\nC_{xx} = \\frac{\\ell^2}{L^2} = \\lambda_x^2 ,\n\\]\noù \\(\\lambda_x = \\ell / L\\) est la dilatation (ou étirement) d’un segment initialement selon \\(\\vect{E}_x\\). De même \\(C_{yy} = \\lambda_y^2\\), \\(C_{zz} = \\lambda_z^2\\).\n\n\\(C_{xx} = 1\\) : la longueur ne change pas (\\(\\ell = L\\))…\n… mais attention : cela ne veut pas dire que le segment est resté selon \\(\\vect{E}_x\\) (il a pu tourner).\nLes dilatations sont toujours positives : \\(\\lambda &gt; 0\\).\n\n\n\nHors diagonale : des glissements\nLes termes diagonaux ne disent pas si deux segments initialement perpendiculaires le restent. Prenons \\(\\vect{A} = L_y\\,\\vect{E}_y\\) et \\(\\vect{B} = L_x\\,\\vect{E}_x\\) (donc \\(\\vect{A}\\cdot\\vect{B} = 0\\)), qui deviennent \\(\\vect{a}\\) et \\(\\vect{b}\\) :\n\\[\n\\vect{a}\\cdot\\vect{b} = \\trans{\\vect{A}}\\,\\tens{C}\\,\\vect{B} = L_x L_y\\, C_{xy}\n\\qquad\\text{peut être}\\neq 0.\n\\]\nSi l’angle entre \\(\\vect{a}\\) et \\(\\vect{b}\\) vaut \\(\\tfrac{\\pi}{2} - \\theta\\) (\\(\\theta\\) : angle de glissement), alors \\(\\vect{a}\\cdot\\vect{b} = \\lVert\\vect{a}\\rVert\\,\\lVert\\vect{b}\\rVert\\,\\sin\\theta\\) avec \\(\\lVert\\vect{a}\\rVert = \\lambda_y L_y\\) et \\(\\lVert\\vect{b}\\rVert = \\lambda_x L_x\\) :\n\\[\n\\sin\\theta = \\frac{C_{xy}}{\\sqrt{C_{xx}\\,C_{yy}}}.\n\\]\n\n\n\n\n\n\n\nTerme\nSignification\n\n\n\n\n\\(C_{xx}\\), \\(C_{yy}\\), \\(C_{zz}\\)\ndilatation au carré d’un segment initialement selon \\(\\vect{E}_x\\), \\(\\vect{E}_y\\), \\(\\vect{E}_z\\)\n\n\n\\(C_{xy}\\), \\(C_{xz}\\), \\(C_{yz}\\)\nglissement entre deux segments initialement selon les deux axes concernés\n\n\n\n\n\n\n\n\n\nImportantSans déformation, \\(\\tens{C} = \\Id\\)\n\n\n\nDiagonale égale à 1 (longueurs conservées), hors diagonale nulle (angles droits conservés). Vrai aussi pour une translation ou une rotation.",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#directions-principales-et-volume",
+    "href": "teaching/mecencli/03-deformations.html#directions-principales-et-volume",
+    "title": "3. Déformations",
+    "section": "Directions principales et volume",
+    "text": "Directions principales et volume\n\\(\\tens{C}\\) étant symétrique (comme \\(\\tens{\\sigma}\\)), il existe en chaque point une base locale \\((\\vect{E}_I, \\vect{E}_{II}, \\vect{E}_{III})\\) dans laquelle ses termes hors diagonale sont nuls :\n\\[\n\\tens{C} = \\begin{bmatrix}\\lambda_I^2 & 0 & 0\\\\ 0 & \\lambda_{II}^2 & 0\\\\ 0 & 0 & \\lambda_{III}^2\\end{bmatrix}_{(\\vect{E}_I, \\vect{E}_{II}, \\vect{E}_{III})}.\n\\]\nCe sont les directions principales ; \\(\\lambda_I\\), \\(\\lambda_{II}\\), \\(\\lambda_{III}\\) sont les dilatations principales : un petit cube orienté selon ces directions devient un pavé droit, sans glissement.\nLe changement local de volume est donné par\n\\[\nJ = \\frac{\\mathrm{d}\\Omega}{\\mathrm{d}\\Omega_0} = \\lambda_I\\,\\lambda_{II}\\,\\lambda_{III} = \\det\\tens{F} = \\sqrt{\\det\\tens{C}} .\n\\]\n\\(J &gt; 1\\) : le volume augmente ; \\(J &lt; 1\\) : il diminue ; \\(J = 1\\) : transformation isochore (matériau incompressible, comme beaucoup de tissus mous gorgés d’eau).",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#le-tenseur-de-green-lagrange",
+    "href": "teaching/mecencli/03-deformations.html#le-tenseur-de-green-lagrange",
+    "title": "3. Déformations",
+    "section": "Le tenseur de Green-Lagrange",
+    "text": "Le tenseur de Green-Lagrange\nOn rencontre souvent\n\\[\n\\tens{e} = \\tfrac{1}{2}\\left(\\tens{C} - \\Id\\right),\n\\]\npar exemple :\n\\[\ne_{xx} = \\tfrac{1}{2}\\left(C_{xx} - 1\\right) = \\tfrac{1}{2}\\left(\\frac{\\ell_x^2}{L_x^2} - 1\\right).\n\\]\n\nAvantage : \\(\\tens{e} = \\tens{0}\\) quand il ne se passe rien (alors que \\(\\tens{C} = \\Id\\)).\nInconvénient : son interprétation géométrique est moins directe que celle de \\(\\tens{C}\\).",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#à-retenir",
+    "href": "teaching/mecencli/03-deformations.html#à-retenir",
+    "title": "3. Déformations",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\n\\(\\vect{x} = \\vect{\\phi}(\\vect{X})\\), \\(\\vect{u} = \\vect{x} - \\vect{X}\\) ; \\(\\tens{F} = \\grad\\vect{\\phi}\\) transporte les petits segments : \\(\\Delta\\vect{x} = \\tens{F}\\,\\Delta\\vect{X}\\).\n\\(\\tens{F}\\) ignore les translations mais pas les rotations ; \\(\\tens{C} = \\trans{\\tens{F}}\\tens{F}\\) ignore les deux.\nDiagonale de \\(\\tens{C}\\) : dilatations au carré ; hors diagonale : glissements.\n\\(J = \\det\\tens{F}\\) : variation de volume.",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/03-deformations.html#pour-vérifier",
+    "href": "teaching/mecencli/03-deformations.html#pour-vérifier",
+    "title": "3. Déformations",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNoteUn tissu tourne sans se déformer. Que valent \\(\\tens{F}\\) et \\(\\tens{C}\\) ?\n\n\n\n\n\n\\(\\tens{F}\\) est la matrice de rotation (différente de \\(\\Id\\)), mais \\(\\tens{C} = \\trans{\\tens{F}}\\tens{F} = \\Id\\) : aucune déformation. Essayez le bouton « Rotation » de la figure.\n\n\n\n\n\n\n\n\n\nNote\\(C_{xx} = 1\\) en un point. Le segment selon \\(\\vect{E}_x\\) est-il resté horizontal ?\n\n\n\n\n\nPas forcément : \\(C_{xx} = 1\\) dit seulement que sa longueur n’a pas changé. Il a pu tourner, et former un autre angle avec ses voisins (\\(C_{xy} \\neq 0\\)).\n\n\n\n\n\n\n\n\n\nNotePourquoi \\(J\\) ne peut-il pas être négatif ?\n\n\n\n\n\n\\(J &lt; 0\\) voudrait dire qu’un petit volume a été « retourné » (traversé par lui-même), ce qui est physiquement impossible. \\(J = 0\\) voudrait dire qu’il a été écrasé à volume nul.",
+    "crumbs": [
+      "Chapitres",
+      "3. Déformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/annexe-outils-math.html",
+    "href": "teaching/mecencli/annexe-outils-math.html",
+    "title": "Annexe — Outils mathématiques",
+    "section": "",
+    "text": "Dans une base orthonormée \\((\\vect{e}_x, \\vect{e}_y, \\vect{e}_z)\\), un vecteur s’écrit\n\\[\n\\vect{V} = V_x\\,\\vect{e}_x + V_y\\,\\vect{e}_y + V_z\\,\\vect{e}_z = \\begin{pmatrix}V_x\\\\ V_y\\\\ V_z\\end{pmatrix}.\n\\]\n\nNorme (longueur) : \\(\\lVert\\vect{V}\\rVert = \\sqrt{V_x^2 + V_y^2 + V_z^2}\\).\nVecteur unitaire : \\(\\lVert\\vect{n}\\rVert = 1\\) ; il n’indique qu’une direction.",
+    "crumbs": [
+      "Annexes",
+      "Annexe — Outils mathématiques"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/annexe-outils-math.html#vecteurs",
+    "href": "teaching/mecencli/annexe-outils-math.html#vecteurs",
+    "title": "Annexe — Outils mathématiques",
+    "section": "",
+    "text": "Dans une base orthonormée \\((\\vect{e}_x, \\vect{e}_y, \\vect{e}_z)\\), un vecteur s’écrit\n\\[\n\\vect{V} = V_x\\,\\vect{e}_x + V_y\\,\\vect{e}_y + V_z\\,\\vect{e}_z = \\begin{pmatrix}V_x\\\\ V_y\\\\ V_z\\end{pmatrix}.\n\\]\n\nNorme (longueur) : \\(\\lVert\\vect{V}\\rVert = \\sqrt{V_x^2 + V_y^2 + V_z^2}\\).\nVecteur unitaire : \\(\\lVert\\vect{n}\\rVert = 1\\) ; il n’indique qu’une direction.",
+    "crumbs": [
+      "Annexes",
+      "Annexe — Outils mathématiques"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/annexe-outils-math.html#produit-scalaire",
+    "href": "teaching/mecencli/annexe-outils-math.html#produit-scalaire",
+    "title": "Annexe — Outils mathématiques",
+    "section": "Produit scalaire",
+    "text": "Produit scalaire\n\\[\n\\vect{A}\\cdot\\vect{B} = A_x B_x + A_y B_y + A_z B_z = \\lVert\\vect{A}\\rVert\\,\\lVert\\vect{B}\\rVert\\cos\\alpha ,\n\\]\noù \\(\\alpha\\) est l’angle entre les deux vecteurs. Trois usages dans le cours :\n\nlongueur au carré : \\(\\vect{V}\\cdot\\vect{V} = \\lVert\\vect{V}\\rVert^2\\) ;\nperpendicularité : \\(\\vect{A}\\cdot\\vect{B} = 0 \\iff \\vect{A} \\perp \\vect{B}\\) ;\nprojection : \\(\\vect{T}\\cdot\\vect{n}\\) est la composante de \\(\\vect{T}\\) selon la direction unitaire \\(\\vect{n}\\).\n\nEn écriture matricielle : \\(\\vect{A}\\cdot\\vect{B} = \\trans{\\vect{A}}\\,\\vect{B}\\) (une ligne fois une colonne).",
+    "crumbs": [
+      "Annexes",
+      "Annexe — Outils mathématiques"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/annexe-outils-math.html#matrices-et-produit-matrice-vecteur",
+    "href": "teaching/mecencli/annexe-outils-math.html#matrices-et-produit-matrice-vecteur",
+    "title": "Annexe — Outils mathématiques",
+    "section": "Matrices et produit matrice-vecteur",
+    "text": "Matrices et produit matrice-vecteur\nUne matrice \\(3\\times3\\) range neuf nombres ; \\(M_{ij}\\) est le terme de la ligne \\(i\\) et de la colonne \\(j\\). Le produit par un vecteur se fait « ligne × colonne » :\n\\[\n\\begin{bmatrix}M_{11} & M_{12} & M_{13}\\\\ M_{21} & M_{22} & M_{23}\\\\ M_{31} & M_{32} & M_{33}\\end{bmatrix}\n\\begin{pmatrix}V_1\\\\ V_2\\\\ V_3\\end{pmatrix}\n=\n\\begin{pmatrix}\nM_{11}V_1 + M_{12}V_2 + M_{13}V_3\\\\\nM_{21}V_1 + M_{22}V_2 + M_{23}V_3\\\\\nM_{31}V_1 + M_{32}V_2 + M_{33}V_3\n\\end{pmatrix}.\n\\]\n\n\n\nCas particulier très utile : multiplier par un vecteur de base extrait une colonne de la matrice.\n\n\n\nLe produit de deux matrices suit la même règle : le terme \\((i,j)\\) de \\(\\tens{A}\\,\\tens{B}\\) est la ligne \\(i\\) de \\(\\tens{A}\\) « fois » la colonne \\(j\\) de \\(\\tens{B}\\). C’est ainsi que l’on calcule \\(\\tens{C} = \\trans{\\tens{F}}\\,\\tens{F}\\).",
+    "crumbs": [
+      "Annexes",
+      "Annexe — Outils mathématiques"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/annexe-outils-math.html#transposée-et-symétrie",
+    "href": "teaching/mecencli/annexe-outils-math.html#transposée-et-symétrie",
+    "title": "Annexe — Outils mathématiques",
+    "section": "Transposée et symétrie",
+    "text": "Transposée et symétrie\nLa transposée échange lignes et colonnes :\n\\[\n\\tens{M} = \\begin{bmatrix}M_{11} & M_{12}\\\\ M_{21} & M_{22}\\end{bmatrix}\n\\quad\\longrightarrow\\quad\n\\trans{\\tens{M}} = \\begin{bmatrix}M_{11} & M_{21}\\\\ M_{12} & M_{22}\\end{bmatrix}.\n\\]\nUne matrice est symétrique si \\(\\tens{M} = \\trans{\\tens{M}}\\), c’est-à-dire \\(M_{12} = M_{21}\\) (et en 3D \\(M_{13} = M_{31}\\), \\(M_{23} = M_{32}\\)). Les tenseurs \\(\\tens{\\sigma}\\), \\(\\tens{C}\\), \\(\\tens{e}\\) et \\(\\tens{\\varepsilon}\\) sont symétriques ; \\(\\tens{F}\\) et \\(\\grad\\vect{u}\\) ne le sont pas en général.\n\n\n\n\n\n\nAstuceToute matrice symétrique est diagonalisable\n\n\n\nIl existe une base orthonormée (les directions principales) dans laquelle elle est diagonale. C’est ce qui permet de parler de contraintes principales et de dilatations principales.",
+    "crumbs": [
+      "Annexes",
+      "Annexe — Outils mathématiques"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/annexe-outils-math.html#trace-et-déterminant",
+    "href": "teaching/mecencli/annexe-outils-math.html#trace-et-déterminant",
+    "title": "Annexe — Outils mathématiques",
+    "section": "Trace et déterminant",
+    "text": "Trace et déterminant\n\nTrace : somme des termes diagonaux, \\(\\tr\\tens{M} = M_{11} + M_{22} + M_{33}\\).\nDéterminant : en 2D, \\(\\det\\tens{M} = M_{11}M_{22} - M_{12}M_{21}\\). Pour \\(\\tens{F}\\), il mesure le facteur de changement de volume (de surface en 2D).\n\nCes deux quantités ne dépendent pas de la base choisie : ce sont des invariants.",
+    "crumbs": [
+      "Annexes",
+      "Annexe — Outils mathématiques"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/annexe-outils-math.html#dérivée-et-gradient",
+    "href": "teaching/mecencli/annexe-outils-math.html#dérivée-et-gradient",
+    "title": "Annexe — Outils mathématiques",
+    "section": "Dérivée et gradient",
+    "text": "Dérivée et gradient\nPour une fonction d’une variable, la dérivée décrit la variation locale :\n\\[\nf(x + \\mathrm{d}x) \\simeq f(x) + f'(x)\\,\\mathrm{d}x .\n\\]\nPour un champ de vecteurs \\(\\vect{\\phi}(\\vect{X})\\), la même idée donne une matrice de dérivées partielles, le gradient :\n\\[\n\\vect{\\phi}(\\vect{X} + \\Delta\\vect{X}) \\simeq \\vect{\\phi}(\\vect{X}) + \\grad\\vect{\\phi}\\cdot\\Delta\\vect{X},\n\\qquad\n(\\grad\\vect{\\phi})_{ij} = \\frac{\\partial\\phi_i}{\\partial X_j}.\n\\]\nLigne \\(i\\) : la composante dérivée ; colonne \\(j\\) : la direction dans laquelle on dérive.",
+    "crumbs": [
+      "Annexes",
+      "Annexe — Outils mathématiques"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/05-probleme-mecanique.html",
+    "href": "teaching/mecencli/05-probleme-mecanique.html",
+    "title": "5. Le problème mécanique",
+    "section": "",
+    "text": "Le ressort \\(\\vect{F} = k\\,\\vect{x}\\) résume tout : une force, un déplacement, une raideur. Pour un solide :\n\n\n\n\n\n\n\nRessort\nSolide\n\n\n\n\nforce \\(\\vect{F}\\)\ncontraintes \\(\\tens{\\sigma}\\)\n\n\nallongement \\(\\vect{x}\\)\ndéformations \\(\\tens{C}\\) ou \\(\\tens{\\varepsilon}\\)\n\n\nraideur \\(k\\)\nloi de comportement \\(\\tens{\\sigma}(\\tens{C})\\) ou \\(\\tens{\\sigma}(\\tens{\\varepsilon})\\)\n\n\n\nUn problème mécanique, c’est donc :\n\nun solide : une géométrie ;\nun comportement : \\(\\tens{\\sigma}(\\tens{C})\\) (chapitre 6) ;\ndes conditions au bord du solide : des forces (vecteurs contrainte) appliquées et des déplacements imposés ;\ndes forces volumiques éventuelles : gravité, forces magnétiques… ;\net, implicitement, l’équilibre \\(\\dive\\tens{\\sigma} + \\vect{f}_{\\text{vol}} = \\vect{0}\\) : l’équivalent de la loi de Newton (chapitre 2).",
+    "crumbs": [
+      "Chapitres",
+      "5. Le problème mécanique"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/05-probleme-mecanique.html#les-ingrédients",
+    "href": "teaching/mecencli/05-probleme-mecanique.html#les-ingrédients",
+    "title": "5. Le problème mécanique",
+    "section": "",
+    "text": "Le ressort \\(\\vect{F} = k\\,\\vect{x}\\) résume tout : une force, un déplacement, une raideur. Pour un solide :\n\n\n\n\n\n\n\nRessort\nSolide\n\n\n\n\nforce \\(\\vect{F}\\)\ncontraintes \\(\\tens{\\sigma}\\)\n\n\nallongement \\(\\vect{x}\\)\ndéformations \\(\\tens{C}\\) ou \\(\\tens{\\varepsilon}\\)\n\n\nraideur \\(k\\)\nloi de comportement \\(\\tens{\\sigma}(\\tens{C})\\) ou \\(\\tens{\\sigma}(\\tens{\\varepsilon})\\)\n\n\n\nUn problème mécanique, c’est donc :\n\nun solide : une géométrie ;\nun comportement : \\(\\tens{\\sigma}(\\tens{C})\\) (chapitre 6) ;\ndes conditions au bord du solide : des forces (vecteurs contrainte) appliquées et des déplacements imposés ;\ndes forces volumiques éventuelles : gravité, forces magnétiques… ;\net, implicitement, l’équilibre \\(\\dive\\tens{\\sigma} + \\vect{f}_{\\text{vol}} = \\vect{0}\\) : l’équivalent de la loi de Newton (chapitre 2).",
+    "crumbs": [
+      "Chapitres",
+      "5. Le problème mécanique"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/05-probleme-mecanique.html#les-conditions-aux-limites",
+    "href": "teaching/mecencli/05-probleme-mecanique.html#les-conditions-aux-limites",
+    "title": "5. Le problème mécanique",
+    "section": "Les conditions aux limites",
+    "text": "Les conditions aux limites\n\n\n\n\n\n\n\n\n\n\n\nZone\nCondition\nType\n\n\n\n\n① encastrement\n\\(\\vect{u} = \\vect{0}\\)\ndéplacement imposé\n\n\n② pression d’un fluide\n\\(\\vect{T} = -p\\,\\vect{n}\\)\nvecteur contrainte imposé\n\n\n③ appui glissant\n\\(u_n = \\vect{u}\\cdot\\vect{n} = 0\\) (et pas d’effort tangentiel)\nmixte : déplacement imposé dans la direction normale\n\n\nailleurs\n\\(\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n} = \\vect{0}\\)\nbord libre\n\n\n\n\n\n\n\n\n\nImportantLa règle\n\n\n\nEn chaque point du bord et pour chaque direction, on impose soit un déplacement, soit un vecteur contrainte — pas les deux. Si l’on n’impose rien, c’est que \\(\\vect{T} = \\vect{0}\\) (bord libre).\n\n\n\nInterfaces\nÀ l’interface entre deux parties collées d’un objet (deux tissus, un implant et l’os…), le déplacement \\(\\vect{u}\\) est continu (pas de décollement) et le vecteur contrainte \\(\\vect{T}\\) est continu (action–réaction).",
+    "crumbs": [
+      "Chapitres",
+      "5. Le problème mécanique"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/05-probleme-mecanique.html#les-essais-classiques",
+    "href": "teaching/mecencli/05-probleme-mecanique.html#les-essais-classiques",
+    "title": "5. Le problème mécanique",
+    "section": "Les essais classiques",
+    "text": "Les essais classiques\nPour caractériser un tissu, on réalise des essais dont les conditions aux limites créent un état de contrainte simple et connu :\n\ntraction / compression uniaxiale : on mesure la force \\(F_x\\) en fonction de l’allongement ;\nbiaxial : deux directions tirées indépendamment (cas particulier : équibiaxial, \\(\\lambda_x = \\lambda_y\\)) — adapté aux membranes ;\ntube (vaisseau, œsophage…) : pression interne et traction axiale ;\ncisaillement ;\nflexion 3 ou 4 points : une partie en traction, une partie en compression → l’analyse est plus complexe, il faut un modèle.\n\n\nÀ essayer. Pour chaque essai, repérez les bords à déplacement imposé (hachures), les forces imposées (flèches vertes, à tirer) et les bords libres. Quand la force change, l’échantillon prend la forme donnée par la solution analytique (matériau élastique linéaire isotrope, voir le chapitre 6 ; théorie des poutres pour la flexion) : la configuration de référence reste en pointillés, les flèches orange montrent le déplacement \\(\\vect{u}\\) (exagéré) de quelques points, partis des petits cercles. Inversez le sens de la force : le signe de \\(\\sigma_{xx}\\) change.",
+    "crumbs": [
+      "Chapitres",
+      "5. Le problème mécanique"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/05-probleme-mecanique.html#à-retenir",
+    "href": "teaching/mecencli/05-probleme-mecanique.html#à-retenir",
+    "title": "5. Le problème mécanique",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\nProblème mécanique = géométrie + comportement + conditions aux limites + forces volumiques (+ équilibre).\nAu bord : déplacement ou vecteur contrainte, direction par direction ; rien d’imposé = bord libre.\nLes essais classiques sont choisis pour produire des états de contrainte simples.",
+    "crumbs": [
+      "Chapitres",
+      "5. Le problème mécanique"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/05-probleme-mecanique.html#pour-vérifier",
+    "href": "teaching/mecencli/05-probleme-mecanique.html#pour-vérifier",
+    "title": "5. Le problème mécanique",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNoteOn impose uniquement des forces sur tout le bord d’un échantillon. Problème ?\n\n\n\n\n\nRien n’empêche alors l’échantillon de se translater ou de tourner en bloc : il faut bloquer au moins les mouvements de corps rigide par quelques déplacements imposés (et les forces imposées doivent s’équilibrer).\n\n\n\n\n\n\n\n\n\nNotePeut-on imposer à la fois \\(u_x\\) et \\(T_x\\) sur le même bord ?\n\n\n\n\n\nNon : dans une direction donnée, c’est l’un ou l’autre. On peut en revanche imposer \\(u_x\\) et \\(T_y\\) (appui glissant, par exemple).",
+    "crumbs": [
+      "Chapitres",
+      "5. Le problème mécanique"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html",
+    "href": "teaching/mecencli/02-contraintes.html",
+    "title": "2. Contraintes",
+    "section": "",
+    "text": "Coupons (par la pensée) un objet chargé. Sur une petite facette de surface \\(\\mathrm{d}S\\), la matière située d’un côté exerce une force \\(\\mathrm{d}\\vect{F}\\) sur la matière située de l’autre côté. On définit le vecteur contrainte :\n\\[\n\\vect{T} = \\frac{\\mathrm{d}\\vect{F}}{\\mathrm{d}S}\n\\qquad \\text{(une force par unité de surface, en pascals).}\n\\]\nLa facette est repérée par sa normale \\(\\vect{n}\\) : un vecteur perpendiculaire à la surface, sortant, et unitaire (\\(\\lVert\\vect{n}\\rVert = 1\\)).\n\n\n\n\n\nLe vecteur contrainte dépend de l’orientation de la facette. Cauchy a montré que cette dépendance est linéaire : il existe une matrice \\(3\\times 3\\), le tenseur des contraintes \\(\\tens{\\sigma}\\), telle que\n\\[\n\\boxed{\\;\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n}\\;}\n\\qquad\n\\tens{\\sigma} = \\begin{bmatrix}\n\\sigma_{xx} & \\sigma_{xy} & \\sigma_{xz}\\\\\n\\sigma_{yx} & \\sigma_{yy} & \\sigma_{yz}\\\\\n\\sigma_{zx} & \\sigma_{zy} & \\sigma_{zz}\n\\end{bmatrix}.\n\\]\nIci \\(\\vect{n}\\) indique seulement une direction : le résultat ne doit pas dépendre de la « longueur » de \\(\\vect{n}\\). C’est pour cela qu’on impose \\(\\lVert\\vect{n}\\rVert = 1\\) : avec \\(\\vect{n} = 2\\vect{e}_x\\) on trouverait un vecteur contrainte deux fois trop grand.\n\n\n\n\n\n\nAstuceRappel : multiplier une matrice par un vecteur\n\n\n\n\n\nChaque composante du résultat = une ligne de la matrice « fois » la colonne du vecteur, terme à terme, puis on additionne.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#le-vecteur-contrainte",
+    "href": "teaching/mecencli/02-contraintes.html#le-vecteur-contrainte",
+    "title": "2. Contraintes",
+    "section": "",
+    "text": "Coupons (par la pensée) un objet chargé. Sur une petite facette de surface \\(\\mathrm{d}S\\), la matière située d’un côté exerce une force \\(\\mathrm{d}\\vect{F}\\) sur la matière située de l’autre côté. On définit le vecteur contrainte :\n\\[\n\\vect{T} = \\frac{\\mathrm{d}\\vect{F}}{\\mathrm{d}S}\n\\qquad \\text{(une force par unité de surface, en pascals).}\n\\]\nLa facette est repérée par sa normale \\(\\vect{n}\\) : un vecteur perpendiculaire à la surface, sortant, et unitaire (\\(\\lVert\\vect{n}\\rVert = 1\\)).\n\n\n\n\n\nLe vecteur contrainte dépend de l’orientation de la facette. Cauchy a montré que cette dépendance est linéaire : il existe une matrice \\(3\\times 3\\), le tenseur des contraintes \\(\\tens{\\sigma}\\), telle que\n\\[\n\\boxed{\\;\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n}\\;}\n\\qquad\n\\tens{\\sigma} = \\begin{bmatrix}\n\\sigma_{xx} & \\sigma_{xy} & \\sigma_{xz}\\\\\n\\sigma_{yx} & \\sigma_{yy} & \\sigma_{yz}\\\\\n\\sigma_{zx} & \\sigma_{zy} & \\sigma_{zz}\n\\end{bmatrix}.\n\\]\nIci \\(\\vect{n}\\) indique seulement une direction : le résultat ne doit pas dépendre de la « longueur » de \\(\\vect{n}\\). C’est pour cela qu’on impose \\(\\lVert\\vect{n}\\rVert = 1\\) : avec \\(\\vect{n} = 2\\vect{e}_x\\) on trouverait un vecteur contrainte deux fois trop grand.\n\n\n\n\n\n\nAstuceRappel : multiplier une matrice par un vecteur\n\n\n\n\n\nChaque composante du résultat = une ligne de la matrice « fois » la colonne du vecteur, terme à terme, puis on additionne.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#lire-la-matrice-les-faces-dun-petit-cube",
+    "href": "teaching/mecencli/02-contraintes.html#lire-la-matrice-les-faces-dun-petit-cube",
+    "title": "2. Contraintes",
+    "section": "Lire la matrice : les faces d’un petit cube",
+    "text": "Lire la matrice : les faces d’un petit cube\nPrenons un petit cube dont les faces sont normales aux axes. Sur la face de normale \\(\\vect{n} = \\vect{e}_x\\), le vecteur contrainte s’obtient en multipliant \\(\\tens{\\sigma}\\) par \\(\\vect{e}_x\\) :\n\n\n\nMultiplier par \\(\\vect{e}_x\\) « extrait » la première colonne de \\(\\tens{\\sigma}\\) :\n\\[\n\\vect{T}(\\vect{e}_x) = \\sigma_{xx}\\,\\vect{e}_x + \\sigma_{yx}\\,\\vect{e}_y + \\sigma_{zx}\\,\\vect{e}_z .\n\\]\n\n\\(\\sigma_{xx}\\) est la partie normale (perpendiculaire à la face) : on la note \\(\\sigma_n\\) ;\n\\(\\sigma_{yx}\\) et \\(\\sigma_{zx}\\) forment la partie tangentielle (dans le plan de la face) : le cisaillement \\(\\vect{\\tau}\\).\n\nSur la face opposée, de normale \\(-\\vect{e}_x\\), on trouve \\(\\vect{T}(-\\vect{e}_x) = -\\vect{T}(\\vect{e}_x)\\) : les deux faces sont tirées en sens opposés, le cube est en équilibre.\n\nÀ essayer. Tirez la flèche de droite vers la droite : seul \\(\\sigma_{xx}\\) s’allume. Tirez-la maintenant vers le haut : \\(\\sigma_{yx}\\) apparaît… et les faces du haut et du bas se chargent toutes seules. L’équilibre des moments du petit cube l’impose.\n\n\nPourquoi la matrice est symétrique\nSi seules les faces \\(\\pm x\\) portaient du cisaillement vertical, ces deux forces formeraient un couple et feraient tourner le cube. Pour un cube élémentaire (taille → 0), l’équilibre des moments impose donc un cisaillement « complémentaire » sur les faces \\(\\pm y\\) :\n\\[\n\\sigma_{xy} = \\sigma_{yx}, \\qquad \\sigma_{xz} = \\sigma_{zx}, \\qquad \\sigma_{yz} = \\sigma_{zy}.\n\\]\n\n\n\n\n\n\nImportant\\(\\tens{\\sigma}\\) est symétrique\n\n\n\nIl n’y a que 6 composantes indépendantes : 3 contraintes normales (\\(\\sigma_{xx}, \\sigma_{yy}, \\sigma_{zz}\\)) et 3 cisaillements (\\(\\sigma_{xy}, \\sigma_{xz}, \\sigma_{yz}\\)).",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#que-signifie-chaque-terme",
+    "href": "teaching/mecencli/02-contraintes.html#que-signifie-chaque-terme",
+    "title": "2. Contraintes",
+    "section": "Que signifie chaque terme ?",
+    "text": "Que signifie chaque terme ?\n\n\n\n\n\n\n\nTerme\nSignification\n\n\n\n\n\\(\\sigma_{xx}\\), \\(\\sigma_{yy}\\), \\(\\sigma_{zz}\\)\ncontrainte normale sur la facette de normale \\(\\vect{e}_x\\), \\(\\vect{e}_y\\), \\(\\vect{e}_z\\) — positive en traction, négative en compression\n\n\n\\(\\sigma_{xy} = \\sigma_{yx}\\)\ncisaillement sur la facette de normale \\(\\vect{e}_y\\) dans la direction \\(\\vect{e}_x\\) (ou sur la facette de normale \\(\\vect{e}_x\\) dans la direction \\(\\vect{e}_y\\))\n\n\n\\(\\sigma_{xz} = \\sigma_{zx}\\)\ncisaillement entre les directions \\(x\\) et \\(z\\)\n\n\n\\(\\sigma_{yz} = \\sigma_{zy}\\)\ncisaillement entre les directions \\(y\\) et \\(z\\)\n\n\n\nRègle de lecture : \\(\\sigma_{ij}\\) = composante selon \\(\\vect{e}_i\\) du vecteur contrainte sur la facette de normale \\(\\vect{e}_j\\) (ligne = direction de la force, colonne = orientation de la facette).",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#quelques-états-de-contrainte",
+    "href": "teaching/mecencli/02-contraintes.html#quelques-états-de-contrainte",
+    "title": "2. Contraintes",
+    "section": "Quelques états de contrainte",
+    "text": "Quelques états de contrainte\nLes boutons de la figure plus haut donnent ces états. En deux dimensions :\n\nTraction simpleCisaillement purBiaxialPression\n\n\n\\[\n\\tens{\\sigma} = \\begin{bmatrix}\\sigma & 0\\\\ 0 & 0\\end{bmatrix}\n\\quad\\Rightarrow\\quad\n\\vect{T}(\\vect{e}_x) = \\sigma\\,\\vect{e}_x, \\qquad \\vect{T}(\\vect{e}_y) = \\vect{0}.\n\\]\nOn tire selon \\(x\\) (\\(\\sigma &gt; 0\\)) ou on comprime (\\(\\sigma &lt; 0\\)). Les faces latérales sont libres.\n\n\n\\[\n\\tens{\\sigma} = \\begin{bmatrix}0 & \\tau\\\\ \\tau & 0\\end{bmatrix}\n\\quad\\Rightarrow\\quad\n\\vect{T}(\\vect{e}_x) = \\tau\\,\\vect{e}_y, \\qquad \\vect{T}(\\vect{e}_y) = \\tau\\,\\vect{e}_x.\n\\]\nLes vecteurs contrainte sont dans le plan des faces : uniquement du cisaillement.\n\n\n\\[\n\\tens{\\sigma} = \\begin{bmatrix}\\sigma & 0\\\\ 0 & \\sigma\\end{bmatrix}\n\\quad\\Rightarrow\\quad\n\\vect{T}(\\vect{e}_x) = \\sigma\\,\\vect{e}_x, \\qquad \\vect{T}(\\vect{e}_y) = \\sigma\\,\\vect{e}_y\n\\qquad (\\text{si } \\sigma_{zz} = 0).\n\\]\nTypique des membranes (peau, péricarde) tirées dans leur plan.\n\n\n\\[\n\\tens{\\sigma} = -p\\,\\Id\n\\quad\\Rightarrow\\quad\n\\vect{T}(\\vect{n}) = -p\\,\\vect{n} \\quad \\text{pour toute facette.}\n\\]\nLa matière est comprimée de la même façon dans toutes les directions : c’est l’état d’un fluide au repos.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#facette-inclinée-normale-et-cisaillement-dépendent-de-lorientation",
+    "href": "teaching/mecencli/02-contraintes.html#facette-inclinée-normale-et-cisaillement-dépendent-de-lorientation",
+    "title": "2. Contraintes",
+    "section": "Facette inclinée : normale et cisaillement dépendent de l’orientation",
+    "text": "Facette inclinée : normale et cisaillement dépendent de l’orientation\nReprenons la traction simple et regardons une facette inclinée à 45°, de normale \\(\\vect{n} = \\tfrac{1}{\\sqrt 2}(\\vect{e}_x + \\vect{e}_y)\\) et de vecteur tangent \\(\\vect{t} = \\tfrac{1}{\\sqrt 2}(-\\vect{e}_x + \\vect{e}_y)\\) :\n\\[\n\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n} = \\frac{1}{\\sqrt2}\\begin{bmatrix}\\sigma & 0\\\\ 0 & 0\\end{bmatrix}\\begin{pmatrix}1\\\\1\\end{pmatrix}\n= \\frac{\\sigma}{\\sqrt2}\\,\\vect{e}_x\n= \\frac{\\sigma}{2}\\,\\vect{n} - \\frac{\\sigma}{2}\\,\\vect{t}.\n\\]\nUne traction « pure » sur les faces du cube produit donc du cisaillement sur les facettes inclinées. Inversement, pour le cisaillement \\(\\tens{\\sigma} = \\begin{bmatrix}0&\\tau\\\\\\tau&0\\end{bmatrix}\\), on trouve \\(\\vect{T} = \\tau\\,\\vect{n}\\) sur la facette à 45° (purement normal !) et \\(\\vect{T} = -\\tau\\,\\vect{n}\\) sur la facette à −45°.\n\n\n\n\n\n\nImportantNormale ou cisaillement ? Cela dépend de la facette regardée\n\n\n\nL’état de contrainte \\(\\tens{\\sigma}\\) est le même ; ce sont ses composantes sur une facette qui changent avec l’orientation de celle-ci.\n\n\n\nÀ essayer. Faites tourner la normale \\(\\vect{n}\\) (point jaune) : le produit \\(\\tens{\\sigma}\\cdot\\vect{n}\\) se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton « Directions principales » cherche une facette sans cisaillement.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#directions-principales",
+    "href": "teaching/mecencli/02-contraintes.html#directions-principales",
+    "title": "2. Contraintes",
+    "section": "Directions principales",
+    "text": "Directions principales\nComme \\(\\tens{\\sigma}\\) est symétrique, on peut toujours trouver une base orthonormée \\((\\vect{E}_I, \\vect{E}_{II}, \\vect{E}_{III})\\) dans laquelle il n’a plus de terme hors diagonale :\n\\[\n\\tens{\\sigma} = \\begin{bmatrix}\\sigma_I & 0 & 0\\\\ 0 & \\sigma_{II} & 0\\\\ 0 & 0 & \\sigma_{III}\\end{bmatrix}_{(\\vect{E}_I, \\vect{E}_{II}, \\vect{E}_{III})}.\n\\]\n\nLes facettes de normales \\(\\vect{E}_I\\), \\(\\vect{E}_{II}\\), \\(\\vect{E}_{III}\\) ne subissent aucun cisaillement : leur vecteur contrainte est purement normal.\n\\(\\vect{E}_I, \\vect{E}_{II}, \\vect{E}_{III}\\) sont les directions principales et \\(\\sigma_I, \\sigma_{II}, \\sigma_{III}\\) les contraintes principales.\n\n\n\n\n\n\n\nAvertissementLa base principale dépend de \\(\\tens{\\sigma}\\)\n\n\n\nElle change d’un point à l’autre de l’objet, et d’un chargement à l’autre.\n\n\n\n\n\n\n\n\n\n\nÉtat\nDirections principales\n\\(\\tens{\\sigma}\\) dans cette base\n\n\n\n\nTraction simple\n\\((\\vect{e}_x, \\vect{e}_y, \\vect{e}_z)\\)\n\\(\\mathrm{diag}(\\sigma, 0, 0)\\)\n\n\nCisaillement\n\\(\\vect{E}_I = \\tfrac{1}{\\sqrt2}(\\vect{e}_x + \\vect{e}_y)\\), \\(\\vect{E}_{II} = \\tfrac{1}{\\sqrt2}(\\vect{e}_x - \\vect{e}_y)\\), \\(\\vect{e}_z\\)\n\\(\\mathrm{diag}(\\tau, -\\tau, 0)\\)\n\n\nBiaxial égal\ntoute base contenant \\(\\vect{e}_z\\)\n\\(\\mathrm{diag}(\\sigma, \\sigma, 0)\\)\n\n\n\nLa base principale n’est pas unique seulement lorsque deux (ou trois) contraintes principales sont égales.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#cercle-de-mohr-et-rupture",
+    "href": "teaching/mecencli/02-contraintes.html#cercle-de-mohr-et-rupture",
+    "title": "2. Contraintes",
+    "section": "Cercle de Mohr et rupture",
+    "text": "Cercle de Mohr et rupture\nToutes les paires (contrainte normale \\(\\sigma_n\\), cisaillement \\(\\tau\\)) possibles sur les facettes passant par un point se trouvent dans la zone délimitée par trois cercles construits sur \\(\\sigma_I\\), \\(\\sigma_{II}\\), \\(\\sigma_{III}\\) (les cercles de Mohr). En deux dimensions, la figure ci-dessus trace l’unique cercle : quand la facette tourne, le point \\((\\sigma_n, \\tau)\\) parcourt le cercle.\n\nLe plus grand cisaillement possible est le rayon du plus grand cercle : \\(\\tau_{\\max} = \\tfrac{1}{2}(\\sigma_{\\max} - \\sigma_{\\min})\\).\nLes critères de rupture comparent ces grandeurs à ce que le matériau supporte (cisaillement maximal, traction maximale…).",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#la-contrainte-de-von-mises",
+    "href": "teaching/mecencli/02-contraintes.html#la-contrainte-de-von-mises",
+    "title": "2. Contraintes",
+    "section": "La contrainte de von Mises",
+    "text": "La contrainte de von Mises\nLes logiciels de simulation affichent souvent une seule « carte de contrainte » : la contrainte équivalente de von Mises\n\\[\n\\sigma_{VM} = \\sqrt{\\tfrac{1}{2}\\left[(\\sigma_I - \\sigma_{II})^2 + (\\sigma_{II} - \\sigma_{III})^2 + (\\sigma_{III} - \\sigma_I)^2\\right]}.\n\\]\n\n\n\n\n\n\nAvertissementCe que dit (et ne dit pas) von Mises\n\n\n\n\\(\\sigma_{VM}\\) indique où les contraintes (de cisaillement) sont fortes, mais pas leur direction, ni s’il s’agit de traction ou de compression. Elle est nulle pour une pression pure (\\(\\sigma_I = \\sigma_{II} = \\sigma_{III}\\)).",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#équilibre-local",
+    "href": "teaching/mecencli/02-contraintes.html#équilibre-local",
+    "title": "2. Contraintes",
+    "section": "Équilibre local",
+    "text": "Équilibre local\nPour un point matériel, Newton s’écrit \\(m\\,\\ddot{\\vect{x}} = \\vect{F}_{\\text{vol}} + \\vect{F}_{\\text{voisins}}\\). Pour un petit volume de matière, les forces des « voisins » sont les vecteurs contrainte sur ses faces ; leur bilan fait apparaître une dérivée spatiale de \\(\\tens{\\sigma}\\), la divergence :\n\\[\n\\rho\\,\\vect{\\gamma} = \\vect{f}_{\\text{vol}} + \\dive\\tens{\\sigma} .\n\\]\nPar exemple, selon \\(x\\) :\n\\[\n\\rho\\,\\gamma_x = f_x + \\frac{\\partial \\sigma_{xx}}{\\partial x} + \\frac{\\partial \\sigma_{xy}}{\\partial y} + \\frac{\\partial \\sigma_{xz}}{\\partial z}.\n\\]\nÀ l’équilibre statique, \\(\\vect{\\gamma} = \\vect{0}\\) : \\(\\dive\\tens{\\sigma} + \\vect{f}_{\\text{vol}} = \\vect{0}\\). Si \\(\\tens{\\sigma}\\) est le même partout (état homogène) et sans force de volume, l’équilibre est automatiquement satisfait.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#à-retenir",
+    "href": "teaching/mecencli/02-contraintes.html#à-retenir",
+    "title": "2. Contraintes",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\nSur une facette de normale \\(\\vect{n}\\) : \\(\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n}\\) ; la colonne \\(j\\) de \\(\\tens{\\sigma}\\) est le vecteur contrainte sur la facette de normale \\(\\vect{e}_j\\).\n\\(\\tens{\\sigma}\\) est symétrique (équilibre des moments) : 6 composantes indépendantes.\nDiagonale = contraintes normales (traction &gt; 0, compression &lt; 0) ; hors diagonale = cisaillements.\nNormal et cisaillement dépendent de l’orientation de la facette ; dans la base principale, il n’y a plus de cisaillement.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/02-contraintes.html#pour-vérifier",
+    "href": "teaching/mecencli/02-contraintes.html#pour-vérifier",
+    "title": "2. Contraintes",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNoteOn ne charge que la face de droite d’un cube, tangentiellement. Est-ce possible à l’équilibre ?\n\n\n\n\n\nNon. Il faut un effort opposé sur la face de gauche (équilibre des forces) et des cisaillements sur les faces du haut et du bas (équilibre des moments) : \\(\\sigma_{xy} = \\sigma_{yx}\\).\n\n\n\n\n\n\n\n\n\nNoteEn traction simple selon \\(x\\), y a-t-il du cisaillement dans le matériau ?\n\n\n\n\n\nPas sur les faces normales aux axes, mais oui sur les facettes inclinées : à 45°, la partie tangentielle vaut \\(\\sigma/2\\) en valeur absolue. C’est le cisaillement maximal.\n\n\n\n\n\n\n\n\n\nNoteQue vaut la contrainte de von Mises dans un tissu soumis à une pression uniforme ?\n\n\n\n\n\nZéro : les trois contraintes principales sont égales à \\(-p\\). Pourtant le tissu est comprimé — d’où l’intérêt de regarder aussi les contraintes principales.",
+    "crumbs": [
+      "Chapitres",
+      "2. Contraintes"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html",
+    "href": "teaching/mecencli/04-petites-transformations.html",
+    "title": "4. Petites transformations",
+    "section": "",
+    "text": "Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l’objet se déforme très peu : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du chapitre 3.\nOn part du déplacement \\(\\vect{u} = \\vect{x} - \\vect{X}\\) et de son gradient :\n\\[\n\\grad\\vect{u} = \\grad\\vect{x} - \\grad\\vect{X} = \\tens{F} - \\Id\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{F} = \\Id + \\grad\\vect{u}.\n\\]\nEn deux dimensions (ligne = composante de \\(\\vect{u}\\), colonne = direction de dérivation) :\n\\[\n\\grad\\vect{u} =\n\\begin{bmatrix}\n\\dfrac{\\partial u_x}{\\partial X} & \\dfrac{\\partial u_x}{\\partial Y}\\\\[2mm]\n\\dfrac{\\partial u_y}{\\partial X} & \\dfrac{\\partial u_y}{\\partial Y}\n\\end{bmatrix}.\n\\]\n\n\n\n\n\n\nImportantHypothèse des petites transformations\n\n\n\n\\[\\lVert\\grad\\vect{u}\\rVert \\ll 1 .\\] Il faut à la fois que l’objet se déforme peu et qu’il tourne peu.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#lidée",
+    "href": "teaching/mecencli/04-petites-transformations.html#lidée",
+    "title": "4. Petites transformations",
+    "section": "",
+    "text": "Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l’objet se déforme très peu : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du chapitre 3.\nOn part du déplacement \\(\\vect{u} = \\vect{x} - \\vect{X}\\) et de son gradient :\n\\[\n\\grad\\vect{u} = \\grad\\vect{x} - \\grad\\vect{X} = \\tens{F} - \\Id\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{F} = \\Id + \\grad\\vect{u}.\n\\]\nEn deux dimensions (ligne = composante de \\(\\vect{u}\\), colonne = direction de dérivation) :\n\\[\n\\grad\\vect{u} =\n\\begin{bmatrix}\n\\dfrac{\\partial u_x}{\\partial X} & \\dfrac{\\partial u_x}{\\partial Y}\\\\[2mm]\n\\dfrac{\\partial u_y}{\\partial X} & \\dfrac{\\partial u_y}{\\partial Y}\n\\end{bmatrix}.\n\\]\n\n\n\n\n\n\nImportantHypothèse des petites transformations\n\n\n\n\\[\\lVert\\grad\\vect{u}\\rVert \\ll 1 .\\] Il faut à la fois que l’objet se déforme peu et qu’il tourne peu.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#le-tenseur-des-petites-déformations",
+    "href": "teaching/mecencli/04-petites-transformations.html#le-tenseur-des-petites-déformations",
+    "title": "4. Petites transformations",
+    "section": "Le tenseur des petites déformations",
+    "text": "Le tenseur des petites déformations\nDéveloppons \\(\\tens{C}\\) :\n\\[\n\\tens{C} = \\trans{\\tens{F}}\\,\\tens{F} = (\\Id + \\trans{\\grad\\vect{u}})(\\Id + \\grad\\vect{u})\n= \\Id + \\grad\\vect{u} + \\trans{\\grad\\vect{u}} + \\underbrace{\\trans{\\grad\\vect{u}}\\,\\grad\\vect{u}}_{\\text{négligeable}} .\n\\]\nLe dernier terme est un produit de deux petites quantités : on le néglige devant les autres. Il reste \\(\\tens{C} \\simeq \\Id + 2\\,\\tens{\\varepsilon}\\), avec le tenseur des (petites) déformations (strain tensor) :\n\\[\n\\boxed{\\;\\tens{\\varepsilon} = \\tfrac{1}{2}\\left(\\grad\\vect{u} + \\trans{\\grad\\vect{u}}\\right)\\;}\n\\]\nC’est la partie symétrique du gradient du déplacement :\n\n\n\nOn a aussi \\(\\tens{\\varepsilon} \\simeq \\tfrac{1}{2}(\\tens{C} - \\Id) = \\tens{e}\\) : en petites transformations, \\(\\tens{\\varepsilon}\\) et le tenseur de Green-Lagrange se confondent.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#interpréter-les-termes-de-tensvarepsilon",
+    "href": "teaching/mecencli/04-petites-transformations.html#interpréter-les-termes-de-tensvarepsilon",
+    "title": "4. Petites transformations",
+    "section": "Interpréter les termes de \\(\\tens{\\varepsilon}\\)",
+    "text": "Interpréter les termes de \\(\\tens{\\varepsilon}\\)\n\nDiagonale : allongements relatifs\nUn segment de longueur \\(L_x\\) selon \\(\\vect{E}_x\\) devient \\(\\ell_x = L_x + \\Delta L_x\\) avec \\(\\Delta L_x \\ll L_x\\) :\n\\[\nC_{xx} = \\left(\\frac{L_x + \\Delta L_x}{L_x}\\right)^2 = 1 + 2\\,\\frac{\\Delta L_x}{L_x} + \\underbrace{\\left(\\frac{\\Delta L_x}{L_x}\\right)^2}_{\\text{négligeable}}\n\\]\nd’où, avec \\(C_{xx} \\simeq 1 + 2\\,\\varepsilon_{xx}\\) :\n\\[\n\\varepsilon_{xx} \\simeq \\frac{\\Delta L_x}{L_x}.\n\\]\n\\(\\varepsilon_{xx}\\) est l’allongement relatif d’un segment initialement selon \\(\\vect{E}_x\\) (positif s’il s’allonge, négatif s’il se raccourcit). De même \\(\\varepsilon_{yy} \\simeq \\Delta L_y / L_y\\).\n\n\nHors diagonale : demi-glissements\nDeux segments initialement selon \\(\\vect{E}_x\\) et \\(\\vect{E}_y\\) forment après déformation un angle \\(\\tfrac{\\pi}{2} - \\theta\\) ; en sautant les détails du calcul :\n\\[\n2\\,\\varepsilon_{xy} \\simeq \\theta .\n\\]\n\n\n\n\n\nTrace : variation de volume\n\\[\n\\frac{V - V_0}{V_0} \\simeq \\tr\\tens{\\varepsilon} = \\varepsilon_{xx} + \\varepsilon_{yy} + \\varepsilon_{zz}.\n\\]\nUn matériau incompressible vérifie \\(\\tr\\tens{\\varepsilon} = 0\\).\n\n\n\n\n\n\nNoteSans déformation, \\(\\tens{\\varepsilon} = \\tens{0}\\)\n\n\n\nEt les mouvements de corps rigide ? Une translation donne bien \\(\\tens{\\varepsilon} = \\tens{0}\\). Une rotation aussi… à condition qu’elle soit petite. C’est tout l’enjeu de la section suivante.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#jusquoù-est-ce-petit",
+    "href": "teaching/mecencli/04-petites-transformations.html#jusquoù-est-ce-petit",
+    "title": "4. Petites transformations",
+    "section": "Jusqu’où est-ce « petit » ?",
+    "text": "Jusqu’où est-ce « petit » ?\nOn considère généralement qu’une quantité est petite devant 1 lorsqu’elle est inférieure à 0,1 (voire 0,01). Au-delà, \\(\\tens{\\varepsilon}\\) cesse d’être une bonne mesure de la déformation — en particulier, une rotation finie produit un \\(\\tens{\\varepsilon}\\) non nul alors que rien ne se déforme.\n\nÀ essayer. Cliquez « Rotation » : \\(\\tens{e} = \\tens{0}\\) (exact) mais \\(\\varepsilon_{xx}\\) et \\(\\varepsilon_{yy}\\) s’allument. Déformez ensuite très légèrement le carré : \\(\\tens{e}\\) et \\(\\tens{\\varepsilon}\\) coïncident.\n\n\n\n\n\n\n\nAstuceEn pratique\n\n\n\n\nPetites transformations : os, dents, implants métalliques, la plupart des structures rigides.\nGrandes transformations : peau, vaisseaux, tendons sur toute leur plage, cerveau, cœur… → on garde \\(\\tens{F}\\), \\(\\tens{C}\\) ou \\(\\tens{e}\\) (chapitre 6).",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#à-retenir",
+    "href": "teaching/mecencli/04-petites-transformations.html#à-retenir",
+    "title": "4. Petites transformations",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\n\\(\\tens{F} = \\Id + \\grad\\vect{u}\\) ; si \\(\\lVert\\grad\\vect{u}\\rVert \\ll 1\\) : \\(\\tens{\\varepsilon} = \\tfrac12(\\grad\\vect{u} + \\trans{\\grad\\vect{u}})\\).\n\\(\\varepsilon_{xx}\\) = allongement relatif ; \\(2\\varepsilon_{xy}\\) = glissement ; \\(\\tr\\tens{\\varepsilon}\\) = variation relative de volume.\nValable seulement si l’objet se déforme et tourne peu.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#pour-vérifier",
+    "href": "teaching/mecencli/04-petites-transformations.html#pour-vérifier",
+    "title": "4. Petites transformations",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNotePourquoi \\(\\grad\\vect{u}\\) seul ne suffit-il pas comme mesure de déformation ?\n\n\n\n\n\nParce qu’il contient aussi les (petites) rotations : sa partie antisymétrique \\(\\tfrac12(\\grad\\vect{u} - \\trans{\\grad\\vect{u}})\\) décrit une rotation, pas une déformation. On ne garde que la partie symétrique.\n\n\n\n\n\n\n\n\n\nNoteUn échantillon s’allonge selon \\(x\\) et s’amincit selon \\(y\\) et \\(z\\) de sorte que \\(\\tr\\tens\\varepsilon = 0\\). Que peut-on dire ?\n\n\n\n\n\nSon volume ne change pas (au premier ordre) : le matériau se comporte comme incompressible.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html",
+    "href": "teaching/mecencli/07-croissance-remodelage.html",
+    "title": "7. Croissance et remodelage",
+    "section": "",
+    "text": "Un tissu vivant n’est pas un matériau figé : ses cellules perçoivent leur environnement mécanique et le modifient. Deux phénomènes en découlent : le remodelage (les propriétés changent) et la croissance (la quantité de matière change).",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#remodelage",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#remodelage",
+    "title": "7. Croissance et remodelage",
+    "section": "Remodelage",
+    "text": "Remodelage\n\nEn petites transformations\nL’exemple typique est l’os : la déformation \\(\\tens{\\varepsilon}\\) pilote, lentement (en semaines ou en mois), l’évolution de la densité \\(\\rho\\), qui modifie la rigidité \\(E\\), qui modifie à son tour rapidement la déformation sous un même chargement :\n\\[\n\\tens{\\varepsilon} \\;\\xrightarrow{\\ \\text{lent}\\ }\\; \\rho \\;\\longrightarrow\\; E \\;\\xrightarrow{\\ \\text{rapide}\\ }\\; \\tens{\\varepsilon} .\n\\]\n\n\n\n\n\n\nAvertissementLe matériau peut devenir anisotrope\n\n\n\nLe remodelage se fait selon les directions les plus sollicitées : un matériau initialement isotrope peut développer des directions privilégiées.\n\n\n\n\nEn grandes transformations\nDans les tissus mous, la déformation (\\(\\tens{e}\\)) fait évoluer lentement les paramètres de la loi de comportement (\\(c_1\\), \\(k_1\\)…), et les cellules peuvent aussi déposer de nouvelles fibres.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#contraintes-résiduelles",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#contraintes-résiduelles",
+    "title": "7. Croissance et remodelage",
+    "section": "Contraintes résiduelles",
+    "text": "Contraintes résiduelles\nCe dépôt de fibres sous charge a une conséquence étonnante : une fois la charge retirée, le tissu n’est pas libre de contraintes.\n\n\n\nIl reste des forces intérieures qui s’auto-équilibrent : ce sont les contraintes résiduelles (ou précontraintes). Elles sont invisibles tant que le tissu est intact ; on les révèle en coupant — une artère coupée selon sa longueur s’ouvre, une incision cutanée bâille.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#croissance-volumique",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#croissance-volumique",
+    "title": "7. Croissance et remodelage",
+    "section": "Croissance volumique",
+    "text": "Croissance volumique\nSi une partie du tissu grossit, elle n’est en général plus compatible avec ses voisins et avec ses conditions aux limites. On décompose alors la transformation en deux étapes fictives :\n\nen petites transformations : \\(\\tens{\\varepsilon} = \\tens{\\varepsilon}_c + \\tens{\\varepsilon}_e\\) (croissance + élasticité) ;\nen grandes transformations : \\(\\tens{F} = \\tens{F}_e\\cdot\\tens{F}_g\\) — d’abord une croissance libre \\(\\tens{F}_g\\) (growth), puis une transformation élastique \\(\\tens{F}_e\\) qui « recolle » le tout. Seule \\(\\tens{F}_e\\) crée des contraintes.\n\n\n\n\n\nUne loi de croissance : l’homéostasie\nQuand est-ce que le tissu croît ? Une hypothèse classique est l’homéostasie : il existe un état mécanique « optimal », et le tissu croît (ou se résorbe) tant qu’il s’en écarte. Par exemple, pour un taux de croissance \\(g\\) :\n\\[\n\\dot g = A\\,(\\sigma - \\sigma_0),\n\\]\noù \\(\\sigma_0\\) est la contrainte « cible » et \\(A\\) règle la vitesse d’adaptation.\n\n\n\n\n\n\nNoteCroissance de deux tissus voisins\n\n\n\nSi un seul de deux tissus collés grossit (figure ci-dessus), les deux se retrouvent comprimés : la croissance génère des contraintes résiduelles. C’est un mécanisme important du développement des organes… et de certaines pathologies (tumeurs).",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#à-retenir",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#à-retenir",
+    "title": "7. Croissance et remodelage",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\nRemodelage : la mécanique modifie lentement les propriétés (densité, rigidité, fibres), qui modifient à leur tour la réponse mécanique.\nContraintes résiduelles : efforts internes auto-équilibrés, révélés quand on coupe.\nCroissance : \\(\\tens{F} = \\tens{F}_e\\,\\tens{F}_g\\) ; l’incompatibilité de la croissance crée des contraintes.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#pour-vérifier",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#pour-vérifier",
+    "title": "7. Croissance et remodelage",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNoteUn tissu au repos (aucune force extérieure) peut-il être sous contrainte ?\n\n\n\n\n\nOui : s’il contient des contraintes résiduelles. Les parties tendues et comprimées s’équilibrent entre elles, la résultante est nulle.\n\n\n\n\n\n\n\n\n\nNoteDans \\(\\tens{F} = \\tens{F}_e\\,\\tens{F}_g\\), quel terme entre dans la loi de comportement ?\n\n\n\n\n\n\\(\\tens{F}_e\\) : seule la partie élastique de la transformation crée des contraintes. \\(\\tens{F}_g\\) décrit l’ajout de matière, sans contrainte.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/index.html",
+    "href": "teaching/mecencli/index.html",
+    "title": "Mécanique pour les cliniciens",
+    "section": "",
+    "text": "Ce support accompagne le cours de mécanique des milieux continus de la filière clinique. Il suit le fil des séances : contraintes, déformations, problème mécanique, lois de comportement, puis croissance et remodelage des tissus vivants.",
+    "crumbs": [
+      "Accueil du cours"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/index.html#comment-utiliser-ce-support",
+    "href": "teaching/mecencli/index.html#comment-utiliser-ce-support",
+    "title": "Mécanique pour les cliniciens",
+    "section": "Comment utiliser ce support",
+    "text": "Comment utiliser ce support\nLes figures encadrées sont interactives. On n’y règle pas des nombres : on tire sur les flèches du schéma (forces ou déplacements imposés au bord) et on regarde quels termes de la matrice s’allument. Aucune valeur numérique n’est affichée : seulement des symboles (\\(\\sigma_{xx}\\), \\(C_{xy}\\)…), des zéros et des signes.\n\nEssayez dès maintenant : tirez la flèche verte de droite vers la droite (traction), puis vers le haut (cisaillement).",
+    "crumbs": [
+      "Accueil du cours"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/index.html#plan-du-cours",
+    "href": "teaching/mecencli/index.html#plan-du-cours",
+    "title": "Mécanique pour les cliniciens",
+    "section": "Plan du cours",
+    "text": "Plan du cours\n\n\n\n\nChapitre\nCe qu’on y apprend\n\n\n\n\n1\nIntroduction\nPourquoi la biomécanique ; ce qu’est un milieu continu\n\n\n2\nContraintes\nVecteur contrainte, tenseur \\(\\tens{\\sigma}\\), directions principales, von Mises\n\n\n3\nDéformations\nTransformation, gradient \\(\\tens{F}\\), tenseur des dilatations \\(\\tens{C}\\)\n\n\n4\nPetites transformations\nTenseur des déformations \\(\\tens{\\varepsilon}\\) et ses limites\n\n\n5\nLe problème mécanique\nConditions aux limites, essais classiques\n\n\n6\nLois de comportement\nÉlasticité, viscoélasticité, hyperélasticité des tissus\n\n\n7\nCroissance et remodelage\nContraintes résiduelles, croissance volumique\n\n\nA\nOutils mathématiques\nVecteurs, matrices, produit matrice-vecteur, gradient",
+    "crumbs": [
+      "Accueil du cours"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/index.html#notations",
+    "href": "teaching/mecencli/index.html#notations",
+    "title": "Mécanique pour les cliniciens",
+    "section": "Notations",
+    "text": "Notations\n\n\n\n\n\n\n\n\nObjet\nNotation\nExemple\n\n\n\n\nScalaire\nlettre simple\n\\(J\\), \\(\\lambda\\)\n\n\nVecteur\nflèche\n\\(\\vect{n}\\), \\(\\vect{T}\\), \\(\\vect{u}\\)\n\n\nTenseur d’ordre 2 (matrice \\(3\\times3\\))\ndouble soulignement\n\\(\\tens{\\sigma}\\), \\(\\tens{F}\\), \\(\\tens{C}\\)\n\n\nComposante\nindices\n\\(\\sigma_{xy}\\) = ligne \\(x\\), colonne \\(y\\)\n\n\nTransposée\nexposant à gauche\n\\(\\trans{\\tens{F}}\\)\n\n\nIdentité\n\\(\\Id\\)\n\\(\\Id = \\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}\\)\n\n\nConfiguration de référence / actuelle\nmajuscules / minuscules\n\\(\\vect{X}\\), \\(\\vect{E}_x\\) / \\(\\vect{x}\\), \\(\\vect{e}_x\\)\n\n\n\n\n\n\n\n\n\nAstuceLes maths dont on a besoin\n\n\n\nTout tient en quelques opérations : produit scalaire, produit d’une matrice par un vecteur, transposée, dérivée. Elles sont rappelées (et animées) dans l’annexe.",
+    "crumbs": [
+      "Accueil du cours"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/01-introduction.html",
+    "href": "teaching/mecencli/01-introduction.html",
+    "title": "1. Introduction",
+    "section": "",
+    "text": "Les tissus du corps sont des matériaux, aux comportements mécaniques très variés :\n\ncertains sont raides (os, dents), d’autres mous (peau, vaisseaux, cerveau, foie) ;\nbeaucoup de tissus mous supportent de grandes déformations sous de faibles forces avant de rompre (peau, tendon) — un comportement très différent de celui des matériaux d’ingénieur.\n\nComprendre leur mécanique sert à :\n\ndiagnostiquer : une pathologie modifie souvent la rigidité d’un tissu (la palpation est déjà un test mécanique ; l’élastographie le quantifie) ;\naméliorer les traitements : planification chirurgicale, simulation numérique, conception de dispositifs (prothèses, stents, implants) ;\ncomprendre les blessures et leurs mécanismes ;\nremplacer des tissus : greffes, ingénierie tissulaire ;\nformer aux gestes médicaux : simulateurs réalistes ;\ncomprendre la biologie : le rôle de la microstructure (collagène, fibres musculaires) et le remodelage, c’est-à-dire la façon dont les cellules perçoivent et modifient leur environnement mécanique.",
+    "crumbs": [
+      "Chapitres",
+      "1. Introduction"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/01-introduction.html#pourquoi-étudier-la-biomécanique",
+    "href": "teaching/mecencli/01-introduction.html#pourquoi-étudier-la-biomécanique",
+    "title": "1. Introduction",
+    "section": "",
+    "text": "Les tissus du corps sont des matériaux, aux comportements mécaniques très variés :\n\ncertains sont raides (os, dents), d’autres mous (peau, vaisseaux, cerveau, foie) ;\nbeaucoup de tissus mous supportent de grandes déformations sous de faibles forces avant de rompre (peau, tendon) — un comportement très différent de celui des matériaux d’ingénieur.\n\nComprendre leur mécanique sert à :\n\ndiagnostiquer : une pathologie modifie souvent la rigidité d’un tissu (la palpation est déjà un test mécanique ; l’élastographie le quantifie) ;\naméliorer les traitements : planification chirurgicale, simulation numérique, conception de dispositifs (prothèses, stents, implants) ;\ncomprendre les blessures et leurs mécanismes ;\nremplacer des tissus : greffes, ingénierie tissulaire ;\nformer aux gestes médicaux : simulateurs réalistes ;\ncomprendre la biologie : le rôle de la microstructure (collagène, fibres musculaires) et le remodelage, c’est-à-dire la façon dont les cellules perçoivent et modifient leur environnement mécanique.",
+    "crumbs": [
+      "Chapitres",
+      "1. Introduction"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/01-introduction.html#du-point-matériel-au-milieu-continu",
+    "href": "teaching/mecencli/01-introduction.html#du-point-matériel-au-milieu-continu",
+    "title": "1. Introduction",
+    "section": "Du point matériel au milieu continu",
+    "text": "Du point matériel au milieu continu\nEn mécanique du point (le cours précédent), on suit la position d’un objet ponctuel au cours du temps, et la loi de Newton relie son accélération aux forces :\n\\[\nm\\,\\frac{\\mathrm{d}^2\\vect{x}}{\\mathrm{d}t^2} = \\vect{F}.\n\\]\nEn mécanique des milieux continus, on suit les déformations d’un objet volumique au cours du temps. Il faut alors répondre à trois questions :\n\n\n\nMécanique du point\nMilieu continu\nChapitre\n\n\n\n\nun point\nun « petit volume » de matière\nce chapitre\n\n\nla position \\(\\vect{x}(t)\\)\nla déformation (strain)\n3, 4\n\n\nla force \\(\\vect{F}\\)\nles contraintes (stress) et les forces extérieures\n2\n\n\nla raideur d’un ressort \\(k\\)\nla loi de comportement\n6\n\n\n\n\n\nForces appliquées → Contraintes \\(\\tens{\\sigma}\\) chap. 2 ⇅ loi de comportement chap. 6 Déplacements imposés → Déformations \\(\\tens{C}, \\tens{\\varepsilon}\\) chap. 3–4\n\nLe fil rouge du cours : comme pour un ressort \\(F = k\\,x\\), mais en trois dimensions.",
+    "crumbs": [
+      "Chapitres",
+      "1. Introduction"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/01-introduction.html#quest-ce-quun-milieu-continu",
+    "href": "teaching/mecencli/01-introduction.html#quest-ce-quun-milieu-continu",
+    "title": "1. Introduction",
+    "section": "Qu’est-ce qu’un milieu continu ?",
+    "text": "Qu’est-ce qu’un milieu continu ?\nUn milieu continu est un milieu où la matière remplit tout l’espace qu’elle occupe. Mais la matière vivante est pleine de « trous » (pores, cellules, vaisseaux…). Que faire ?\n\nles trous gros et visibles sont traités comme tels : ce sont des bords de l’objet ;\nles trous petits et invisibles font partie de la matière : ils sont « moyennés » dans ses propriétés.\n\nOù est la limite entre petit et gros ? C’est la question du volume élémentaire représentatif (VER, representative volume element) : le petit cube de matière qui joue le rôle du « point » de la mécanique du point.\n\nUne question d’échelles\nPrenons l’exemple du muscle : on peut le regarder à l’échelle de l’organe (taille \\(L\\), de l’ordre du centimètre), à l’échelle des faisceaux de fibres, ou à l’échelle des cellules (taille \\(\\ell\\), de l’ordre de la dizaine de micromètres).\nSi l’on choisit un cube de taille intermédiaire \\(d\\) tel que\n\\[\n\\ell \\ll d \\ll L,\n\\]\nalors :\n\n\\(d \\ll L\\) : le cube est trop petit pour être « vu » à l’échelle de l’organe → c’est un point ;\n\\(d \\gg \\ell\\) : il contient beaucoup de cellules → il paraît homogène.\n\nCe cube est un VER.\n\n\n\n\n\n\nAvertissementDans les tissus vivants, les échelles sont rarement bien séparées\n\n\n\nIl existe souvent des échelles intermédiaires (faisceaux, couches…), et le tissu peut paraître homogène ou hétérogène selon l’échelle d’observation. On fait avec — mais on le garde à l’esprit lorsqu’on interprète un modèle.",
+    "crumbs": [
+      "Chapitres",
+      "1. Introduction"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/01-introduction.html#à-retenir",
+    "href": "teaching/mecencli/01-introduction.html#à-retenir",
+    "title": "1. Introduction",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\nLa mécanique des milieux continus décrit des objets volumiques qui se déforment.\nLe « point » devient un volume élémentaire représentatif, petit devant l’objet mais grand devant la microstructure.\nIl faudra décrire les efforts intérieurs (contraintes), les changements de forme (déformations), et le lien entre les deux (comportement).",
+    "crumbs": [
+      "Chapitres",
+      "1. Introduction"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/01-introduction.html#pour-vérifier",
+    "href": "teaching/mecencli/01-introduction.html#pour-vérifier",
+    "title": "1. Introduction",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNoteUne cavité de la taille de l’organe doit-elle être « moyennée » dans le matériau ?\n\n\n\n\n\nNon : un trou visible à l’échelle de l’objet (une cavité, une lumière vasculaire) est traité comme un bord du domaine, avec ses propres conditions aux limites (voir le chapitre 5).\n\n\n\n\n\n\n\n\n\nNotePourquoi a-t-on besoin d’une loi de comportement en plus de l’équilibre ?\n\n\n\n\n\nL’équilibre relie les forces entre elles, la cinématique décrit les déplacements. Rien ne dit encore comment un matériau donné répond à une déformation : c’est le rôle de la loi de comportement, l’équivalent de la raideur \\(k\\) du ressort.",
+    "crumbs": [
+      "Chapitres",
+      "1. Introduction"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/06-comportement.html",
+    "href": "teaching/mecencli/06-comportement.html",
+    "title": "6. Lois de comportement",
+    "section": "",
+    "text": "La loi de comportement relie contraintes et déformations : c’est l’équivalent de la raideur \\(k\\) du ressort. Elle est propre à chaque matériau, et c’est souvent ce que l’on cherche à mesurer.",
+    "crumbs": [
+      "Chapitres",
+      "6. Lois de comportement"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/06-comportement.html#petites-transformations-élasticité-linéaire",
+    "href": "teaching/mecencli/06-comportement.html#petites-transformations-élasticité-linéaire",
+    "title": "6. Lois de comportement",
+    "section": "Petites transformations : élasticité linéaire",
+    "text": "Petites transformations : élasticité linéaire\nEn petites transformations, le plus simple est une relation linéaire entre \\(\\tens{\\sigma}\\) et \\(\\tens{\\varepsilon}\\) (loi de Hooke généralisée) :\n\\[\n\\tens{\\sigma} = \\mathbb{C} : \\tens{\\varepsilon}\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{\\varepsilon} = \\mathbb{S} : \\tens{\\sigma},\n\\]\noù \\(\\mathbb{C}\\) (rigidité) et \\(\\mathbb{S}\\) (souplesse) relient chaque composante de l’un à toutes les composantes de l’autre. Le nombre de paramètres dépend des symétries du matériau.\nPour les voir, on range les 6 composantes indépendantes de \\(\\tens{\\sigma}\\) et de \\(\\tens{\\varepsilon}\\) dans des vecteurs (notation de Voigt, avec \\(2\\varepsilon_{yz}\\), \\(2\\varepsilon_{xz}\\), \\(2\\varepsilon_{xy}\\) pour les glissements) : la loi de Hooke devient une matrice \\(6\\times6\\) symétrique.\n\nÀ essayer. Passez d’une classe à l’autre : les coefficients se remplissent à mesure que le matériau perd ses symétries (2, 5, 9 puis 21 paramètres). Dans les trois premiers cas, les blocs hors diagonale qui relient traction et cisaillement restent nuls dans les axes du matériau. Basculez entre souplesse et rigidité.\n\n\n\n\n\n\n\n\n\nClasse\nExemples\nParamètres indépendants\n\n\n\n\nIsotrope\ngels, matrice peu organisée, beaucoup de polymères\n2 (\\(E\\), \\(\\nu\\))\n\n\nIsotrope transverse\ntendon, ligament, os long (une direction de fibres)\n5\n\n\nOrthotrope\ndeux familles de fibres perpendiculaires, structures en couches\n9\n\n\nAnisotrope\naucune symétrie, ou matériau vu hors de ses axes\n21\n\n\n\nDans le cas isotrope, la loi s’écrit aussi de façon compacte :\n\\[\n\\tens{\\varepsilon} = \\frac{1+\\nu}{E}\\,\\tens{\\sigma} - \\frac{\\nu}{E}\\,(\\tr\\tens{\\sigma})\\,\\Id .\n\\]\nUne traction selon \\(x\\) allonge selon \\(x\\) et raccourcit selon \\(y\\) et \\(z\\) (effet Poisson), sans glissement.\n\n\n\n\n\n\nAvertissement\\(\\mathbb{C}\\) s’écrit dans la base du matériau\n\n\n\nLe matériau a des directions naturelles (fibres, couches, axe de l’os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors « tourner » la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.\n\n\n\nViscoélasticité\nLes tissus biologiques dissipent de l’énergie : leur réponse dépend de la vitesse de chargement (fluage, relaxation, hystérésis). Le modèle le plus simple ajoute un terme proportionnel à la vitesse de déformation :\n\\[\n\\tens{\\sigma} = \\underbrace{\\mathbb{C} : \\tens{\\varepsilon}}_{\\text{élasticité}} + \\underbrace{\\mathbb{V} : \\dot{\\tens{\\varepsilon}}}_{\\text{viscosité}} ,\n\\]\noù \\(\\dot{\\tens{\\varepsilon}}\\) est la vitesse de déformation ; souvent, la viscosité se résume à un seul nombre : \\(\\mathbb{V} \\to \\eta\\).",
+    "crumbs": [
+      "Chapitres",
+      "6. Lois de comportement"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/06-comportement.html#grandes-transformations-deux-familles-de-comportement",
+    "href": "teaching/mecencli/06-comportement.html#grandes-transformations-deux-familles-de-comportement",
+    "title": "6. Lois de comportement",
+    "section": "Grandes transformations : deux familles de comportement",
+    "text": "Grandes transformations : deux familles de comportement\nDeux grandes catégories se distinguent par la forme de leur courbe de traction :\n\nles polymères (élastomères, biofilms…) : courbe en « S », avec un plateau puis une rigidification ;\nles tissus conjonctifs (peau, tendon, vaisseaux) : courbe en « J » — un pied de courbe très souple, puis une zone quasi linéaire, puis la rupture.\n\n\nÀ essayer. Tirez lentement le bord de l’échantillon : dans le pied de courbe, les fibres de collagène ondulées se déplient sans être étirées ; elles sont ensuite recrutées une à une, d’où la rigidification progressive. Comparez avec l’élastomère : les chaînes pelotonnées se déroulent jusqu’à être tendues entre deux points de réticulation.\n\n\n\n\n\n\n\nAvertissementQuelle contrainte trace-t-on ?\n\n\n\nEn grandes déformations la section change beaucoup. \\(F/S\\) (section actuelle) est la contrainte « vraie » ; \\(F/S_0\\) (section initiale) est la contrainte nominale, plus facile à mesurer. Il faut toujours préciser laquelle on utilise.",
+    "crumbs": [
+      "Chapitres",
+      "6. Lois de comportement"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/06-comportement.html#hyperélasticité",
+    "href": "teaching/mecencli/06-comportement.html#hyperélasticité",
+    "title": "6. Lois de comportement",
+    "section": "Hyperélasticité",
+    "text": "Hyperélasticité\nÉcrire directement \\(\\tens{\\sigma}(\\tens{e})\\) est compliqué. On part plutôt de l’énergie élastique stockée par unité de volume, \\(\\psi(\\tens{e})\\) — l’équivalent de \\(\\tfrac12 k x^2\\) pour le ressort. Les contraintes s’obtiennent en dérivant cette énergie par rapport à la déformation (comme \\(F = \\mathrm{d}(\\tfrac12 kx^2)/\\mathrm{d}x = kx\\)).\nSi le matériau est isotrope, \\(\\psi\\) ne dépend que des invariants de \\(\\tens{C}\\), des combinaisons qui ne changent pas quand on tourne le repère :\n\\[\n\\begin{aligned}\nI_1 &= \\tr\\tens{C} = \\lambda_I^2 + \\lambda_{II}^2 + \\lambda_{III}^2, \\\\\nI_2 &= \\tfrac12\\left[(\\tr\\tens{C})^2 - \\tr(\\tens{C}^2)\\right], \\\\\nI_3 &= \\det\\tens{C} = J^2 .\n\\end{aligned}\n\\]\nAu repos, \\(I_1 = I_2 = 3\\) et \\(I_3 = 1\\). Quelques modèles classiques :\n\nNéo-hookéenMooney-RivlinTissus conjonctifsAvec des fibres\n\n\n\\[\n\\psi = \\underbrace{c_1\\,(I_1 - 3)}_{\\text{étirement}} + \\underbrace{K\\,(J - 1)^2}_{\\text{changement de volume}} .\n\\]\nAvec \\(K \\gg c_1\\), changer de volume coûte très cher : le matériau est quasi incompressible. (Il existe plusieurs variantes du terme de volume.)\n\n\n\\[\n\\psi = \\sum_{i,j} c_{ij}\\,(I_1 - 3)^i\\,(I_2 - 3)^j + K\\,(J - 1)^2 ,\n\\]\nplus souple pour décrire les élastomères ; même hypothèse de quasi-incompressibilité.\n\n\nLa rigidification en « J » s’obtient avec une exponentielle, par exemple :\n\\[\n\\psi = \\frac{k_1}{2k_2}\\left[\\exp\\!\\big(k_2\\,(I_1 - 3)\\big) - 1\\right] + K\\,(J - 1)^2 .\n\\]\nIl existe beaucoup de variantes : \\((I_1 - 3)^2\\), \\(I_2\\)… dans l’exponentielle.\n\n\nSi le tissu contient des fibres orientées selon \\(\\vect{a}_0\\), il est anisotrope. On ajoute un invariant qui mesure l’étirement \\(\\lambda_f\\) dans la direction des fibres :\n\\[\nI_4 = \\vect{a}_0\\cdot\\tens{C}\\,\\vect{a}_0 = \\lambda_f^2 ,\n\\]\net, par exemple (modèle de Gasser-Ogden-Holzapfel) :\n\\[\n\\psi = c_1\\,(I_1 - 3) + \\frac{k_1}{2k_2}\\left[\\exp\\!\\big(k_2\\,(I_4 - 1)^2\\big) - 1\\right] + K\\,(J - 1)^2 ,\n\\]\nle terme des fibres n’agissant qu’en tension (\\(I_4 &gt; 1\\)). En pratique, on utilise souvent les versions « isochores » des invariants.",
+    "crumbs": [
+      "Chapitres",
+      "6. Lois de comportement"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/06-comportement.html#à-retenir",
+    "href": "teaching/mecencli/06-comportement.html#à-retenir",
+    "title": "6. Lois de comportement",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\nPetites transformations : \\(\\tens{\\sigma} = \\mathbb{C} : \\tens{\\varepsilon}\\) ; le nombre de paramètres dépend des symétries ; attention à la base du matériau.\nLa viscosité ajoute une dépendance à la vitesse.\nTissus conjonctifs : courbe en J (recrutement des fibres) ; préciser contrainte vraie ou nominale.\nHyperélasticité : on se donne une énergie \\(\\psi\\) des invariants \\(I_1, I_2, I_3\\) (et \\(I_4\\) pour les fibres).",
+    "crumbs": [
+      "Chapitres",
+      "6. Lois de comportement"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/06-comportement.html#pour-vérifier",
+    "href": "teaching/mecencli/06-comportement.html#pour-vérifier",
+    "title": "6. Lois de comportement",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNotePourquoi le pied de courbe d’un tendon est-il si souple ?\n\n\n\n\n\nParce que les fibres de collagène sont initialement ondulées : on commence par les déplier, ce qui ne demande presque aucun effort. La raideur augmente à mesure qu’elles deviennent droites et s’étirent.\n\n\n\n\n\n\n\n\n\nNoteQue se passe-t-il si l’on mesure un tissu fibreux dans une direction qui n’est pas celle des fibres ?\n\n\n\n\n\nOn mesure un mélange de la réponse de la matrice et des fibres, qui dépend de l’angle : les paramètres obtenus ne sont pas ceux du matériau dans sa base naturelle.",
+    "crumbs": [
+      "Chapitres",
+      "6. Lois de comportement"
+    ]
+  },
+  {
+    "objectID": "posts/2025/2025-08-01-MOOC/index.html",
+    "href": "posts/2025/2025-08-01-MOOC/index.html",
+    "title": "Certification: INRIA Reproducible Research",
+    "section": "",
+    "text": "I have officially completed the MOOC certification ‘Recherche reproductible : principes méthodologiques pour une science transparente’ provided by INRIA. This program focused on critical tools for modern open science, including Markdown, Git, and computational notebooks. My research workflow is now fully aligned with these principles, ensuring that all my poromechanical simulations and experimental datasets remain transparent, auditable, and reusable by the international scientific community.\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "posts/2025/2025-24-06-PhD/index.html",
+    "href": "posts/2025/2025-24-06-PhD/index.html",
+    "title": "PhD Defense: Biomechanical Response of Human Skin",
+    "section": "",
+    "text": "I successfully defended my PhD thesis entitled ‘Biomechanical Response of Human Skin: a Hierarchical Porous Media Framework’. This work explored a novel two-compartment porous model to capture the interaction between tissue mechanics and microcirculatory response.\nI am deeply grateful to my supervisors—Stéphane Bordas, Pierre-Yves Rohan, and Giuseppe Sciumè—and the distinguished jury (Yohan Payan, Stéphane Avril, Silvia Budday, and others) for the rich discussions. This defense marks the transition from doctoral candidate to postdoctoral researcher. On to the next chapter in computational biomechanics!\nNone of this would have been possible without the support of many incredible people. A heartfelt thank you to:\n\nMy Funding: The FNR (Grant AFR-FNR 17013812) for believing in this project.\nMy Mentors: My supervisors for their guidance.\nMy Network: My colleagues, friends, and family for their unwavering support.\nThe Unsung Heroes: The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.\nThe Volunteers: Thank you for participating into the research.\n\n\n Full manuscript  Defense slides\n\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "posts/2024/2024-09-10-FEniCSx/index.html",
+    "href": "posts/2024/2024-09-10-FEniCSx/index.html",
+    "title": "First FEniCSx-Gmsh Training-Symposium",
+    "section": "",
+    "text": "📍 Talence, France\n\nWe had an inspiring time at the First FEniCSx-Gmsh Training-Symposium at I2M, Université de Bordeaux. I had the pleasure of co-organizing this event, which brought together researchers from Luxembourg and France for three days of scientific exchange.\nThe symposium focused on bridging the gap between advanced meshing (Gmsh) and the latest DOLFINx developments, fostering a collaborative ecosystem for open-source biomechanical modeling.\n\n View tutorials\n\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "posts/2024/2024-12-12-Erlangen/index.html",
+    "href": "posts/2024/2024-12-12-Erlangen/index.html",
+    "title": "Visiting Brainiacs Laboratory at FAU",
+    "section": "",
+    "text": "📍 Erlangen, Germany\n\nThanks to collaborations with Pr. Silvia Budday, I spent a productive week visiting the state-of-the-art laboratory of the Brainiacs research team at the University of Erlangen-Nuremberg (FAU). This highly collaborative visit allowed me to gain in-depth exposure to advanced brain experimentation and modeling techniques.\nWe discussed joint initiatives regarding brain shift modeling and the integration of DVC-based strain tracking into surgical navigation frameworks. A great step forward for our cross-border brain mechanics research.\n\n\n\n\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "posts/2026/2026-08-04-diplome_ENSAM/index.html",
+    "href": "posts/2026/2026-08-04-diplome_ENSAM/index.html",
+    "title": "PhD Graduation Ceremony: Arts et Métiers (ENSAM)",
+    "section": "",
+    "text": "📍 Paris, France\n\nFollowing my graduation in Luxembourg last December, I was honored to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my cotutelle journey between the University of Luxembourg and Arts et Métiers (ENSAM Paris), in collaboration with I2M Bordeaux.\nNavigating a joint PhD across borders was a challenging but incredibly rewarding experience, allowing me to bridge two academic cultures. This ceremony was the perfect way to celebrate the ‘French side’ of my research on skin biomechanics alongside the colleagues and friends who made this journey possible.\nNone of this would have been possible without the support of many incredible people. A heartfelt thank you to:\n\nMy Funding: The FNR (Grant AFR-FNR 17013812) for believing in this project.\nMy Mentors: My supervisors for their guidance.\nMy Network: My colleagues, friends, and family for their unwavering support.\nThe Unsung Heroes: The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.\nThe Volunteers: Thank you for participating into the research.\n\n\n\n\n← All news\n\n\n Back to top"
+  },
+  {
+    "objectID": "posts/2026/2026-05-05-CISM/index.html",
+    "href": "posts/2026/2026-05-05-CISM/index.html",
+    "title": "CISM School: Parameter Identification Using Full-Field Measurements",
+    "section": "",
+    "text": "📍 Udine, Italy\n\nI am currently in Udine, Italy, attending the CISM-ECCOMAS Advanced School: Parameter Identification Using Full-Field Measurements. This intensive course covers how full-field measurement techniques—including Digital Image Correlation (DIC) and Digital Volume Correlation (DVC)—provide the spatially distributed data necessary to identify material parameters for complex constitutive models.\nThe curriculum explores a variety of identification strategies, ranging from classical Least Squares and the Virtual Field Method to modern Physics-Informed Neural Networks (PINNs). A major focus of the week is Uncertainty Quantification, utilizing Bayesian frameworks to provide reliability indicators for determined parameters. These methodologies are directly applicable to my ongoing work in characterizing the poromechanical properties of hydrogels and biological tissues.\n\n Course flyer\n\n\n\n\n← All news\n\n\n Back to top"
   },
   {
     "objectID": "software.html",
