@@ -428,6 +428,149 @@
     ]
   },
   {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html",
+    "href": "teaching/mecencli/07-croissance-remodelage.html",
+    "title": "7. Croissance et remodelage",
+    "section": "",
+    "text": "Un tissu vivant n’est pas un matériau figé : ses cellules perçoivent leur environnement mécanique et le modifient. Deux phénomènes en découlent : le remodelage (les propriétés changent) et la croissance (la quantité de matière change).",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#remodelage",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#remodelage",
+    "title": "7. Croissance et remodelage",
+    "section": "Remodelage",
+    "text": "Remodelage\n\nEn petites transformations\nL’exemple typique est l’os : la déformation \\(\\tens{\\varepsilon}\\) pilote, lentement (en semaines ou en mois), l’évolution de la densité \\(\\rho\\), qui modifie la rigidité \\(E\\), qui modifie à son tour rapidement la déformation sous un même chargement :\n\\[\n\\tens{\\varepsilon} \\;\\xrightarrow{\\ \\text{lent}\\ }\\; \\rho \\;\\longrightarrow\\; E \\;\\xrightarrow{\\ \\text{rapide}\\ }\\; \\tens{\\varepsilon} .\n\\]\n\n\n\n\n\n\nAvertissementLe matériau peut devenir anisotrope\n\n\n\nLe remodelage se fait selon les directions les plus sollicitées : un matériau initialement isotrope peut développer des directions privilégiées.\n\n\n\n\nEn grandes transformations\nDans les tissus mous, la déformation (\\(\\tens{e}\\)) fait évoluer lentement les paramètres de la loi de comportement (\\(c_1\\), \\(k_1\\)…), et les cellules peuvent aussi déposer de nouvelles fibres.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#contraintes-résiduelles",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#contraintes-résiduelles",
+    "title": "7. Croissance et remodelage",
+    "section": "Contraintes résiduelles",
+    "text": "Contraintes résiduelles\nCe dépôt de fibres sous charge a une conséquence étonnante : une fois la charge retirée, le tissu n’est pas libre de contraintes.\n\n\n\nIl reste des forces intérieures qui s’auto-équilibrent : ce sont les contraintes résiduelles (ou précontraintes). Elles sont invisibles tant que le tissu est intact ; on les révèle en coupant — une artère coupée selon sa longueur s’ouvre, une incision cutanée bâille.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#croissance-volumique",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#croissance-volumique",
+    "title": "7. Croissance et remodelage",
+    "section": "Croissance volumique",
+    "text": "Croissance volumique\nSi une partie du tissu grossit, elle n’est en général plus compatible avec ses voisins et avec ses conditions aux limites. On décompose alors la transformation en deux étapes fictives :\n\nen petites transformations : \\(\\tens{\\varepsilon} = \\tens{\\varepsilon}_c + \\tens{\\varepsilon}_e\\) (croissance + élasticité) ;\nen grandes transformations : \\(\\tens{F} = \\tens{F}_e\\cdot\\tens{F}_g\\) — d’abord une croissance libre \\(\\tens{F}_g\\) (growth), puis une transformation élastique \\(\\tens{F}_e\\) qui « recolle » le tout. Seule \\(\\tens{F}_e\\) crée des contraintes.\n\n\n\n\n\nUne loi de croissance : l’homéostasie\nQuand est-ce que le tissu croît ? Une hypothèse classique est l’homéostasie : il existe un état mécanique « optimal », et le tissu croît (ou se résorbe) tant qu’il s’en écarte. Par exemple, pour un taux de croissance \\(g\\) :\n\\[\n\\dot g = A\\,(\\sigma - \\sigma_0),\n\\]\noù \\(\\sigma_0\\) est la contrainte « cible » et \\(A\\) règle la vitesse d’adaptation.\n\n\n\n\n\n\nNoteCroissance de deux tissus voisins\n\n\n\nSi un seul de deux tissus collés grossit (figure ci-dessus), les deux se retrouvent comprimés : la croissance génère des contraintes résiduelles. C’est un mécanisme important du développement des organes… et de certaines pathologies (tumeurs).",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#à-retenir",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#à-retenir",
+    "title": "7. Croissance et remodelage",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\nRemodelage : la mécanique modifie lentement les propriétés (densité, rigidité, fibres), qui modifient à leur tour la réponse mécanique.\nContraintes résiduelles : efforts internes auto-équilibrés, révélés quand on coupe.\nCroissance : \\(\\tens{F} = \\tens{F}_e\\,\\tens{F}_g\\) ; l’incompatibilité de la croissance crée des contraintes.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/07-croissance-remodelage.html#pour-vérifier",
+    "href": "teaching/mecencli/07-croissance-remodelage.html#pour-vérifier",
+    "title": "7. Croissance et remodelage",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNoteUn tissu au repos (aucune force extérieure) peut-il être sous contrainte ?\n\n\n\n\n\nOui : s’il contient des contraintes résiduelles. Les parties tendues et comprimées s’équilibrent entre elles, la résultante est nulle.\n\n\n\n\n\n\n\n\n\nNoteDans \\(\\tens{F} = \\tens{F}_e\\,\\tens{F}_g\\), quel terme entre dans la loi de comportement ?\n\n\n\n\n\n\\(\\tens{F}_e\\) : seule la partie élastique de la transformation crée des contraintes. \\(\\tens{F}_g\\) décrit l’ajout de matière, sans contrainte.",
+    "crumbs": [
+      "Chapitres",
+      "7. Croissance et remodelage"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html",
+    "href": "teaching/mecencli/04-petites-transformations.html",
+    "title": "4. Petites transformations",
+    "section": "",
+    "text": "Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l’objet se déforme très peu : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du chapitre 3.\nOn part du déplacement \\(\\vect{u} = \\vect{x} - \\vect{X}\\) et de son gradient :\n\\[\n\\grad\\vect{u} = \\grad\\vect{x} - \\grad\\vect{X} = \\tens{F} - \\Id\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{F} = \\Id + \\grad\\vect{u}.\n\\]\nEn deux dimensions (ligne = composante de \\(\\vect{u}\\), colonne = direction de dérivation) :\n\\[\n\\grad\\vect{u} =\n\\begin{bmatrix}\n\\dfrac{\\partial u_x}{\\partial X} & \\dfrac{\\partial u_x}{\\partial Y}\\\\[2mm]\n\\dfrac{\\partial u_y}{\\partial X} & \\dfrac{\\partial u_y}{\\partial Y}\n\\end{bmatrix}.\n\\]\n\n\n\n\n\n\nImportantHypothèse des petites transformations\n\n\n\n\\[\\lVert\\grad\\vect{u}\\rVert \\ll 1 .\\] Il faut à la fois que l’objet se déforme peu et qu’il tourne peu.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#lidée",
+    "href": "teaching/mecencli/04-petites-transformations.html#lidée",
+    "title": "4. Petites transformations",
+    "section": "",
+    "text": "Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l’objet se déforme très peu : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du chapitre 3.\nOn part du déplacement \\(\\vect{u} = \\vect{x} - \\vect{X}\\) et de son gradient :\n\\[\n\\grad\\vect{u} = \\grad\\vect{x} - \\grad\\vect{X} = \\tens{F} - \\Id\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{F} = \\Id + \\grad\\vect{u}.\n\\]\nEn deux dimensions (ligne = composante de \\(\\vect{u}\\), colonne = direction de dérivation) :\n\\[\n\\grad\\vect{u} =\n\\begin{bmatrix}\n\\dfrac{\\partial u_x}{\\partial X} & \\dfrac{\\partial u_x}{\\partial Y}\\\\[2mm]\n\\dfrac{\\partial u_y}{\\partial X} & \\dfrac{\\partial u_y}{\\partial Y}\n\\end{bmatrix}.\n\\]\n\n\n\n\n\n\nImportantHypothèse des petites transformations\n\n\n\n\\[\\lVert\\grad\\vect{u}\\rVert \\ll 1 .\\] Il faut à la fois que l’objet se déforme peu et qu’il tourne peu.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#le-tenseur-des-petites-déformations",
+    "href": "teaching/mecencli/04-petites-transformations.html#le-tenseur-des-petites-déformations",
+    "title": "4. Petites transformations",
+    "section": "Le tenseur des petites déformations",
+    "text": "Le tenseur des petites déformations\nDéveloppons \\(\\tens{C}\\) :\n\\[\n\\tens{C} = \\trans{\\tens{F}}\\,\\tens{F} = (\\Id + \\trans{\\grad\\vect{u}})(\\Id + \\grad\\vect{u})\n= \\Id + \\grad\\vect{u} + \\trans{\\grad\\vect{u}} + \\underbrace{\\trans{\\grad\\vect{u}}\\,\\grad\\vect{u}}_{\\text{négligeable}} .\n\\]\nLe dernier terme est un produit de deux petites quantités : on le néglige devant les autres. Il reste \\(\\tens{C} \\simeq \\Id + 2\\,\\tens{\\varepsilon}\\), avec le tenseur des (petites) déformations (strain tensor) :\n\\[\n\\boxed{\\;\\tens{\\varepsilon} = \\tfrac{1}{2}\\left(\\grad\\vect{u} + \\trans{\\grad\\vect{u}}\\right)\\;}\n\\]\nC’est la partie symétrique du gradient du déplacement :\n\n\n\nOn a aussi \\(\\tens{\\varepsilon} \\simeq \\tfrac{1}{2}(\\tens{C} - \\Id) = \\tens{e}\\) : en petites transformations, \\(\\tens{\\varepsilon}\\) et le tenseur de Green-Lagrange se confondent.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#interpréter-les-termes-de-tensvarepsilon",
+    "href": "teaching/mecencli/04-petites-transformations.html#interpréter-les-termes-de-tensvarepsilon",
+    "title": "4. Petites transformations",
+    "section": "Interpréter les termes de \\(\\tens{\\varepsilon}\\)",
+    "text": "Interpréter les termes de \\(\\tens{\\varepsilon}\\)\n\nDiagonale : allongements relatifs\nUn segment de longueur \\(L_x\\) selon \\(\\vect{E}_x\\) devient \\(\\ell_x = L_x + \\Delta L_x\\) avec \\(\\Delta L_x \\ll L_x\\) :\n\\[\nC_{xx} = \\left(\\frac{L_x + \\Delta L_x}{L_x}\\right)^2 = 1 + 2\\,\\frac{\\Delta L_x}{L_x} + \\underbrace{\\left(\\frac{\\Delta L_x}{L_x}\\right)^2}_{\\text{négligeable}}\n\\]\nd’où, avec \\(C_{xx} \\simeq 1 + 2\\,\\varepsilon_{xx}\\) :\n\\[\n\\varepsilon_{xx} \\simeq \\frac{\\Delta L_x}{L_x}.\n\\]\n\\(\\varepsilon_{xx}\\) est l’allongement relatif d’un segment initialement selon \\(\\vect{E}_x\\) (positif s’il s’allonge, négatif s’il se raccourcit). De même \\(\\varepsilon_{yy} \\simeq \\Delta L_y / L_y\\).\n\n\nHors diagonale : demi-glissements\nDeux segments initialement selon \\(\\vect{E}_x\\) et \\(\\vect{E}_y\\) forment après déformation un angle \\(\\tfrac{\\pi}{2} - \\theta\\) ; en sautant les détails du calcul :\n\\[\n2\\,\\varepsilon_{xy} \\simeq \\theta .\n\\]\n\n\n\n\n\nTrace : variation de volume\n\\[\n\\frac{V - V_0}{V_0} \\simeq \\tr\\tens{\\varepsilon} = \\varepsilon_{xx} + \\varepsilon_{yy} + \\varepsilon_{zz}.\n\\]\nUn matériau incompressible vérifie \\(\\tr\\tens{\\varepsilon} = 0\\).\n\n\n\n\n\n\nNoteSans déformation, \\(\\tens{\\varepsilon} = \\tens{0}\\)\n\n\n\nEt les mouvements de corps rigide ? Une translation donne bien \\(\\tens{\\varepsilon} = \\tens{0}\\). Une rotation aussi… à condition qu’elle soit petite. C’est tout l’enjeu de la section suivante.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#jusquoù-est-ce-petit",
+    "href": "teaching/mecencli/04-petites-transformations.html#jusquoù-est-ce-petit",
+    "title": "4. Petites transformations",
+    "section": "Jusqu’où est-ce « petit » ?",
+    "text": "Jusqu’où est-ce « petit » ?\nOn considère généralement qu’une quantité est petite devant 1 lorsqu’elle est inférieure à 0,1 (voire 0,01). Au-delà, \\(\\tens{\\varepsilon}\\) cesse d’être une bonne mesure de la déformation — en particulier, une rotation finie produit un \\(\\tens{\\varepsilon}\\) non nul alors que rien ne se déforme.\n\nÀ essayer. Cliquez « Rotation » : \\(\\tens{e} = \\tens{0}\\) (exact) mais \\(\\varepsilon_{xx}\\) et \\(\\varepsilon_{yy}\\) s’allument. Déformez ensuite très légèrement le carré : \\(\\tens{e}\\) et \\(\\tens{\\varepsilon}\\) coïncident.\n\n\n\n\n\n\n\nAstuceAvec des nombres\n\n\n\nDans le playground, tapez \\(\\tens{F}\\) (ou \\(\\grad\\vect{u}\\)) et comparez les valeurs de \\(\\tens{e}\\) et de \\(\\tens{\\varepsilon}\\), par exemple pour une rotation de 10° puis de 45°.\n\n\n\n\n\n\n\n\nAstuceEn pratique\n\n\n\n\nPetites transformations : os, dents, implants métalliques, la plupart des structures rigides.\nGrandes transformations : peau, vaisseaux, tendons sur toute leur plage, cerveau, cœur… → on garde \\(\\tens{F}\\), \\(\\tens{C}\\) ou \\(\\tens{e}\\) (chapitre 6).",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#à-retenir",
+    "href": "teaching/mecencli/04-petites-transformations.html#à-retenir",
+    "title": "4. Petites transformations",
+    "section": "À retenir",
+    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\n\\(\\tens{F} = \\Id + \\grad\\vect{u}\\) ; si \\(\\lVert\\grad\\vect{u}\\rVert \\ll 1\\) : \\(\\tens{\\varepsilon} = \\tfrac12(\\grad\\vect{u} + \\trans{\\grad\\vect{u}})\\).\n\\(\\varepsilon_{xx}\\) = allongement relatif ; \\(2\\varepsilon_{xy}\\) = glissement ; \\(\\tr\\tens{\\varepsilon}\\) = variation relative de volume.\nValable seulement si l’objet se déforme et tourne peu.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/04-petites-transformations.html#pour-vérifier",
+    "href": "teaching/mecencli/04-petites-transformations.html#pour-vérifier",
+    "title": "4. Petites transformations",
+    "section": "Pour vérifier",
+    "text": "Pour vérifier\n\n\n\n\n\n\nNotePourquoi \\(\\grad\\vect{u}\\) seul ne suffit-il pas comme mesure de déformation ?\n\n\n\n\n\nParce qu’il contient aussi les (petites) rotations : sa partie antisymétrique \\(\\tfrac12(\\grad\\vect{u} - \\trans{\\grad\\vect{u}})\\) décrit une rotation, pas une déformation. On ne garde que la partie symétrique.\n\n\n\n\n\n\n\n\n\nNoteUn échantillon s’allonge selon \\(x\\) et s’amincit selon \\(y\\) et \\(z\\) de sorte que \\(\\tr\\tens\\varepsilon = 0\\). Que peut-on dire ?\n\n\n\n\n\nSon volume ne change pas (au premier ordre) : le matériau se comporte comme incompressible.",
+    "crumbs": [
+      "Chapitres",
+      "4. Petites transformations"
+    ]
+  },
+  {
     "objectID": "teaching/mecencli/02-contraintes.html",
     "href": "teaching/mecencli/02-contraintes.html",
     "title": "2. Contraintes",
@@ -487,7 +630,7 @@
     "href": "teaching/mecencli/02-contraintes.html#facette-inclinée-normale-et-cisaillement-dépendent-de-lorientation",
     "title": "2. Contraintes",
     "section": "Facette inclinée : normale et cisaillement dépendent de l’orientation",
-    "text": "Facette inclinée : normale et cisaillement dépendent de l’orientation\nReprenons la traction simple et regardons une facette inclinée à 45°, de normale \\(\\vect{n} = \\tfrac{1}{\\sqrt 2}(\\vect{e}_x + \\vect{e}_y)\\) et de vecteur tangent \\(\\vect{t} = \\tfrac{1}{\\sqrt 2}(-\\vect{e}_x + \\vect{e}_y)\\) :\n\\[\n\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n} = \\frac{1}{\\sqrt2}\\begin{bmatrix}\\sigma & 0\\\\ 0 & 0\\end{bmatrix}\\begin{pmatrix}1\\\\1\\end{pmatrix}\n= \\frac{\\sigma}{\\sqrt2}\\,\\vect{e}_x\n= \\frac{\\sigma}{2}\\,\\vect{n} - \\frac{\\sigma}{2}\\,\\vect{t}.\n\\]\nUne traction « pure » sur les faces du cube produit donc du cisaillement sur les facettes inclinées. Inversement, pour le cisaillement \\(\\tens{\\sigma} = \\begin{bmatrix}0&\\tau\\\\\\tau&0\\end{bmatrix}\\), on trouve \\(\\vect{T} = \\tau\\,\\vect{n}\\) sur la facette à 45° (purement normal !) et \\(\\vect{T} = -\\tau\\,\\vect{n}\\) sur la facette à −45°.\n\n\n\n\n\n\nImportantNormale ou cisaillement ? Cela dépend de la facette regardée\n\n\n\nL’état de contrainte \\(\\tens{\\sigma}\\) est le même ; ce sont ses composantes sur une facette qui changent avec l’orientation de celle-ci.\n\n\n\nÀ essayer. Faites tourner la normale \\(\\vect{n}\\) (point jaune) : le produit \\(\\tens{\\sigma}\\cdot\\vect{n}\\) se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton « Directions principales » cherche une facette sans cisaillement.",
+    "text": "Facette inclinée : normale et cisaillement dépendent de l’orientation\nReprenons la traction simple et regardons une facette inclinée à 45°, de normale \\(\\vect{n} = \\tfrac{1}{\\sqrt 2}(\\vect{e}_x + \\vect{e}_y)\\) et de vecteur tangent \\(\\vect{t} = \\tfrac{1}{\\sqrt 2}(-\\vect{e}_x + \\vect{e}_y)\\) :\n\\[\n\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n} = \\frac{1}{\\sqrt2}\\begin{bmatrix}\\sigma & 0\\\\ 0 & 0\\end{bmatrix}\\begin{pmatrix}1\\\\1\\end{pmatrix}\n= \\frac{\\sigma}{\\sqrt2}\\,\\vect{e}_x\n= \\frac{\\sigma}{2}\\,\\vect{n} - \\frac{\\sigma}{2}\\,\\vect{t}.\n\\]\nUne traction « pure » sur les faces du cube produit donc du cisaillement sur les facettes inclinées. Inversement, pour le cisaillement \\(\\tens{\\sigma} = \\begin{bmatrix}0&\\tau\\\\\\tau&0\\end{bmatrix}\\), on trouve \\(\\vect{T} = \\tau\\,\\vect{n}\\) sur la facette à 45° (purement normal !) et \\(\\vect{T} = -\\tau\\,\\vect{n}\\) sur la facette à −45°.\n\n\n\n\n\n\nImportantNormale ou cisaillement ? Cela dépend de la facette regardée\n\n\n\nL’état de contrainte \\(\\tens{\\sigma}\\) est le même ; ce sont ses composantes sur une facette qui changent avec l’orientation de celle-ci.\n\n\n\nÀ essayer. Faites tourner la normale \\(\\vect{n}\\) (point jaune) : le produit \\(\\tens{\\sigma}\\cdot\\vect{n}\\) se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton « Directions principales » cherche une facette sans cisaillement.\n\n\n\n\n\n\n\nAstuceAvec des nombres\n\n\n\nLe playground reprend cette figure avec des valeurs : tapez \\(\\tens{\\sigma}\\) en kPa, tournez la facette, lisez \\(\\sigma_n\\), \\(\\tau\\), \\(\\sigma_I\\), \\(\\sigma_{II}\\) et \\(\\sigma_{VM}\\).",
     "crumbs": [
       "Chapitres",
       "2. Contraintes"
@@ -560,146 +703,43 @@
     ]
   },
   {
-    "objectID": "teaching/mecencli/04-petites-transformations.html",
-    "href": "teaching/mecencli/04-petites-transformations.html",
-    "title": "4. Petites transformations",
+    "objectID": "teaching/mecencli/playground.html",
+    "href": "teaching/mecencli/playground.html",
+    "title": "Playground",
     "section": "",
-    "text": "Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l’objet se déforme très peu : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du chapitre 3.\nOn part du déplacement \\(\\vect{u} = \\vect{x} - \\vect{X}\\) et de son gradient :\n\\[\n\\grad\\vect{u} = \\grad\\vect{x} - \\grad\\vect{X} = \\tens{F} - \\Id\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{F} = \\Id + \\grad\\vect{u}.\n\\]\nEn deux dimensions (ligne = composante de \\(\\vect{u}\\), colonne = direction de dérivation) :\n\\[\n\\grad\\vect{u} =\n\\begin{bmatrix}\n\\dfrac{\\partial u_x}{\\partial X} & \\dfrac{\\partial u_x}{\\partial Y}\\\\[2mm]\n\\dfrac{\\partial u_y}{\\partial X} & \\dfrac{\\partial u_y}{\\partial Y}\n\\end{bmatrix}.\n\\]\n\n\n\n\n\n\nImportantHypothèse des petites transformations\n\n\n\n\\[\\lVert\\grad\\vect{u}\\rVert \\ll 1 .\\] Il faut à la fois que l’objet se déforme peu et qu’il tourne peu.",
+    "text": "Dans les chapitres, les figures n’affichent que des symboles. Ici, au contraire, on tape des nombres dans les matrices et on regarde la réponse : forme déformée, flèches, valeurs calculées.\nToutes les matrices démarrent au repos : \\(\\tens{\\sigma} = \\tens{0}\\), \\(\\tens{F} = \\Id\\), \\(\\tens{\\varepsilon} = \\tens{0}\\) : rien ne se passe tant qu’on n’a rien changé.",
     "crumbs": [
-      "Chapitres",
-      "4. Petites transformations"
+      "Playground (avec des nombres)"
     ]
   },
   {
-    "objectID": "teaching/mecencli/04-petites-transformations.html#lidée",
-    "href": "teaching/mecencli/04-petites-transformations.html#lidée",
-    "title": "4. Petites transformations",
-    "section": "",
-    "text": "Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l’objet se déforme très peu : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du chapitre 3.\nOn part du déplacement \\(\\vect{u} = \\vect{x} - \\vect{X}\\) et de son gradient :\n\\[\n\\grad\\vect{u} = \\grad\\vect{x} - \\grad\\vect{X} = \\tens{F} - \\Id\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{F} = \\Id + \\grad\\vect{u}.\n\\]\nEn deux dimensions (ligne = composante de \\(\\vect{u}\\), colonne = direction de dérivation) :\n\\[\n\\grad\\vect{u} =\n\\begin{bmatrix}\n\\dfrac{\\partial u_x}{\\partial X} & \\dfrac{\\partial u_x}{\\partial Y}\\\\[2mm]\n\\dfrac{\\partial u_y}{\\partial X} & \\dfrac{\\partial u_y}{\\partial Y}\n\\end{bmatrix}.\n\\]\n\n\n\n\n\n\nImportantHypothèse des petites transformations\n\n\n\n\\[\\lVert\\grad\\vect{u}\\rVert \\ll 1 .\\] Il faut à la fois que l’objet se déforme peu et qu’il tourne peu.",
+    "objectID": "teaching/mecencli/playground.html#contraintes",
+    "href": "teaching/mecencli/playground.html#contraintes",
+    "title": "Playground",
+    "section": "1. Contraintes : un état de contrainte en un point",
+    "text": "1. Contraintes : un état de contrainte en un point\nOn se donne \\(\\tens{\\sigma}\\) (chapitre 2). Les flèches sur les faces du carré représentent les vecteurs contrainte \\(\\vect{T} = \\tens{\\sigma}\\cdot\\vect{n}\\) : en couleur la partie normale (traction ou compression), en violet le cisaillement. La facette jaune, d’angle \\(\\theta\\), se règle au clavier, au curseur ou en tirant sur le point jaune.\n\nÀ essayer. Tapez \\(\\sigma_{xx} = 10\\) : une traction. Faites tourner la facette et regardez \\(\\sigma_n\\) et \\(\\tau\\) changer, puis le point se déplacer sur le cercle de Mohr. Ajoutez du cisaillement (\\(\\sigma_{xy}\\)) : les directions principales tournent.\n\n\n\n\n\n\n\nNote« Traction x » : sur quelle facette le cisaillement est-il le plus grand ? Combien vaut-il ?\n\n\n\n\n\nÀ \\(\\theta = 45°\\) (ou \\(135°\\)) : \\(\\sigma_n = 5\\) kPa et \\(|\\tau| = 5\\) kPa, la moitié de \\(\\sigma_{xx}\\). C’est le résultat du chapitre 2, \\(\\vect{T} = \\tfrac{\\sigma}{2}\\,\\vect{n} - \\tfrac{\\sigma}{2}\\,\\vect{t}\\), et c’est aussi le rayon du cercle de Mohr (\\(\\tau_{\\max}\\)).\n\n\n\n\n\n\n\n\n\nNote« Cisaillement pur » : où sont les directions principales ?\n\n\n\n\n\nÀ \\(45°\\) et \\(135°\\) : \\(\\sigma_I = 10\\) kPa (traction) selon \\(\\tfrac{1}{\\sqrt2}(\\vect{e}_x + \\vect{e}_y)\\) et \\(\\sigma_{II} = -10\\) kPa (compression) dans la direction perpendiculaire. Sur la facette à \\(45°\\), \\(\\vect{T}\\) est purement normal.\n\n\n\n\n\n\n\n\n\nNote« Pression » : le chapitre 2 dit que \\(\\sigma_{VM}\\) est nulle pour une pression pure. Pourquoi lit-on ici \\(\\sigma_{VM} = 10\\) kPa ?\n\n\n\n\n\nParce que cette « pression » n’agit que dans le plan : \\(\\sigma_{xx} = \\sigma_{yy} = -10\\) kPa mais \\(\\sigma_{zz} = 0\\). Ce n’est pas une pression pure (il faudrait aussi \\(\\sigma_{zz} = -10\\) kPa). Avec \\(\\sigma_I = \\sigma_{II} = -10\\) et \\(\\sigma_{III} = 0\\) : \\[\\sigma_{VM} = \\sqrt{\\tfrac12\\left[0^2 + 10^2 + 10^2\\right]} = 10 \\text{ kPa}.\\]\n\n\n\n\n\n\n\n\n\nNoteÀ la main : retrouvez \\(\\sigma_I\\), \\(\\sigma_{II}\\) et la direction de \\(\\vect{E}_I\\) pour l’état « Quelconque »\n\n\n\n\n\nAvec \\(\\sigma_{xx} = 8\\), \\(\\sigma_{xy} = 4\\), \\(\\sigma_{yy} = -2\\) kPa : \\[\\sigma_{I,II} = \\frac{8 + (-2)}{2} \\pm \\sqrt{\\left(\\frac{8 - (-2)}{2}\\right)^2 + 4^2} = 3 \\pm \\sqrt{41} \\approx 3 \\pm 6{,}40 ,\\] soit \\(\\sigma_I \\approx 9{,}40\\) kPa et \\(\\sigma_{II} \\approx -3{,}40\\) kPa ; \\(\\tan 2\\theta_I = \\dfrac{2 \\times 4}{8 - (-2)} = 0{,}8\\), d’où \\(\\theta_I \\approx 19{,}3°\\).",
     "crumbs": [
-      "Chapitres",
-      "4. Petites transformations"
+      "Playground (avec des nombres)"
     ]
   },
   {
-    "objectID": "teaching/mecencli/04-petites-transformations.html#le-tenseur-des-petites-déformations",
-    "href": "teaching/mecencli/04-petites-transformations.html#le-tenseur-des-petites-déformations",
-    "title": "4. Petites transformations",
-    "section": "Le tenseur des petites déformations",
-    "text": "Le tenseur des petites déformations\nDéveloppons \\(\\tens{C}\\) :\n\\[\n\\tens{C} = \\trans{\\tens{F}}\\,\\tens{F} = (\\Id + \\trans{\\grad\\vect{u}})(\\Id + \\grad\\vect{u})\n= \\Id + \\grad\\vect{u} + \\trans{\\grad\\vect{u}} + \\underbrace{\\trans{\\grad\\vect{u}}\\,\\grad\\vect{u}}_{\\text{négligeable}} .\n\\]\nLe dernier terme est un produit de deux petites quantités : on le néglige devant les autres. Il reste \\(\\tens{C} \\simeq \\Id + 2\\,\\tens{\\varepsilon}\\), avec le tenseur des (petites) déformations (strain tensor) :\n\\[\n\\boxed{\\;\\tens{\\varepsilon} = \\tfrac{1}{2}\\left(\\grad\\vect{u} + \\trans{\\grad\\vect{u}}\\right)\\;}\n\\]\nC’est la partie symétrique du gradient du déplacement :\n\n\n\nOn a aussi \\(\\tens{\\varepsilon} \\simeq \\tfrac{1}{2}(\\tens{C} - \\Id) = \\tens{e}\\) : en petites transformations, \\(\\tens{\\varepsilon}\\) et le tenseur de Green-Lagrange se confondent.",
+    "objectID": "teaching/mecencli/playground.html#transformation",
+    "href": "teaching/mecencli/playground.html#transformation",
+    "title": "Playground",
+    "section": "2. Transformation : de \\(\\tens{F}\\) à \\(\\tens{C}\\), \\(\\tens{e}\\) et \\(\\tens{\\varepsilon}\\)",
+    "text": "2. Transformation : de \\(\\tens{F}\\) à \\(\\tens{C}\\), \\(\\tens{e}\\) et \\(\\tens{\\varepsilon}\\)\nOn se donne le gradient de la transformation \\(\\tens{F}\\) (chapitre 3) — ou, au choix, le gradient du déplacement \\(\\grad\\vect{u} = \\tens{F} - \\Id\\) (chapitre 4). Les colonnes de \\(\\tens{F}\\) sont les images des côtés du carré : \\(\\vect{a} = \\tens{F}\\cdot\\vect{E}_x\\) (vert) et \\(\\vect{b} = \\tens{F}\\cdot\\vect{E}_y\\) (rose). Le cercle devient une ellipse dont les axes sont les directions principales.\nOn compare ensuite la déformation exacte \\(\\tens{e} = \\tfrac12(\\tens{C} - \\Id)\\) et sa version linéarisée \\(\\tens{\\varepsilon} = \\tfrac12(\\grad\\vect{u} + \\trans{\\grad\\vect{u}})\\).\n\nÀ essayer. Tapez \\(F_{xx} = 1{,}1\\) : le carré s’allonge de 10 %. Mettez ensuite un terme hors diagonale (\\(F_{xy} = 0{,}3\\)) : l’angle droit se referme, \\(C_{xy}\\) s’allume. Essayez enfin les rotations.\n\n\n\n\n\n\n\nNote« Allongement 10 % » puis « 50 % » : comparez \\(e_{xx}\\) et \\(\\varepsilon_{xx}\\)\n\n\n\n\n\nÀ 10 % : \\(C_{xx} = 1{,}1^2 = 1{,}21\\), \\(e_{xx} = 0{,}105\\) et \\(\\varepsilon_{xx} = 0{,}1\\) — 5 % d’écart. À 50 % : \\(C_{xx} = 2{,}25\\), \\(e_{xx} = 0{,}625\\) et \\(\\varepsilon_{xx} = 0{,}5\\) — 25 % d’écart. Avec \\(\\lambda = \\ell/L\\) : \\(\\varepsilon_{xx} = \\lambda - 1\\) et \\(e_{xx} = \\tfrac12(\\lambda^2 - 1) = (\\lambda - 1) + \\tfrac12(\\lambda - 1)^2\\) ; l’écart est exactement le terme négligé en petites transformations.\n\n\n\n\n\n\n\n\n\nNote« Rotation 10° » puis « Rotation 45° » : que valent \\(\\tens{C}\\), \\(\\tens{e}\\) et \\(\\tens{\\varepsilon}\\) ?\n\n\n\n\n\nDans les deux cas \\(\\tens{C} = \\Id\\) et \\(\\tens{e} = \\tens{0}\\) : rien n’est déformé. Mais \\(\\varepsilon_{xx} = \\varepsilon_{yy} = \\cos\\theta - 1\\) : environ \\(-0{,}015\\) à 10°, et \\(-0{,}29\\) à 45°. La version linéarisée « voit » une déformation qui n’existe pas, d’autant plus grande que la rotation est grande.\n\n\n\n\n\n\n\n\n\nNoteEn mode \\(\\grad\\vect{u}\\), tapez \\(\\partial u_x/\\partial Y = 0{,}1\\) et \\(\\partial u_y/\\partial X = -0{,}1\\). Que vaut \\(\\tens{\\varepsilon}\\) ? Pourquoi ?\n\n\n\n\n\n\\(\\tens{\\varepsilon} = \\tens{0}\\) : ce \\(\\grad\\vect{u}\\) est antisymétrique, il décrit une (petite) rotation et sa partie symétrique est nulle. Le calcul exact donne \\(\\tens{C} = 1{,}01\\,\\Id\\), donc \\(e_{xx} = e_{yy} = 0{,}005\\) : une petite erreur du second ordre, parce qu’une vraie rotation n’est pas tout à fait linéaire.\n\n\n\n\n\n\n\n\n\nNoteTrouvez un \\(\\tens{F}\\) qui n’est pas une rotation et ne change pas l’aire. Et si l’on tape \\(F_{xx} = -1\\) ?\n\n\n\n\n\nIl suffit que \\(J = F_{xx}F_{yy} - F_{xy}F_{yx} = 1\\) : par exemple « Sans changement d’aire » (\\(1{,}25 \\times 0{,}8 = 1\\)) ou le « Glissement » (\\(F_{xy} = 0{,}3\\), \\(J = 1\\) alors que l’angle change). Avec \\(F_{xx} = -1\\) (le reste inchangé), \\(J = -1\\) : le carré est retourné comme dans un miroir, ce qui est impossible pour de la matière.",
     "crumbs": [
-      "Chapitres",
-      "4. Petites transformations"
+      "Playground (avec des nombres)"
     ]
   },
   {
-    "objectID": "teaching/mecencli/04-petites-transformations.html#interpréter-les-termes-de-tensvarepsilon",
-    "href": "teaching/mecencli/04-petites-transformations.html#interpréter-les-termes-de-tensvarepsilon",
-    "title": "4. Petites transformations",
-    "section": "Interpréter les termes de \\(\\tens{\\varepsilon}\\)",
-    "text": "Interpréter les termes de \\(\\tens{\\varepsilon}\\)\n\nDiagonale : allongements relatifs\nUn segment de longueur \\(L_x\\) selon \\(\\vect{E}_x\\) devient \\(\\ell_x = L_x + \\Delta L_x\\) avec \\(\\Delta L_x \\ll L_x\\) :\n\\[\nC_{xx} = \\left(\\frac{L_x + \\Delta L_x}{L_x}\\right)^2 = 1 + 2\\,\\frac{\\Delta L_x}{L_x} + \\underbrace{\\left(\\frac{\\Delta L_x}{L_x}\\right)^2}_{\\text{négligeable}}\n\\]\nd’où, avec \\(C_{xx} \\simeq 1 + 2\\,\\varepsilon_{xx}\\) :\n\\[\n\\varepsilon_{xx} \\simeq \\frac{\\Delta L_x}{L_x}.\n\\]\n\\(\\varepsilon_{xx}\\) est l’allongement relatif d’un segment initialement selon \\(\\vect{E}_x\\) (positif s’il s’allonge, négatif s’il se raccourcit). De même \\(\\varepsilon_{yy} \\simeq \\Delta L_y / L_y\\).\n\n\nHors diagonale : demi-glissements\nDeux segments initialement selon \\(\\vect{E}_x\\) et \\(\\vect{E}_y\\) forment après déformation un angle \\(\\tfrac{\\pi}{2} - \\theta\\) ; en sautant les détails du calcul :\n\\[\n2\\,\\varepsilon_{xy} \\simeq \\theta .\n\\]\n\n\n\n\n\nTrace : variation de volume\n\\[\n\\frac{V - V_0}{V_0} \\simeq \\tr\\tens{\\varepsilon} = \\varepsilon_{xx} + \\varepsilon_{yy} + \\varepsilon_{zz}.\n\\]\nUn matériau incompressible vérifie \\(\\tr\\tens{\\varepsilon} = 0\\).\n\n\n\n\n\n\nNoteSans déformation, \\(\\tens{\\varepsilon} = \\tens{0}\\)\n\n\n\nEt les mouvements de corps rigide ? Une translation donne bien \\(\\tens{\\varepsilon} = \\tens{0}\\). Une rotation aussi… à condition qu’elle soit petite. C’est tout l’enjeu de la section suivante.",
+    "objectID": "teaching/mecencli/playground.html#loi-de-comportement",
+    "href": "teaching/mecencli/playground.html#loi-de-comportement",
+    "title": "Playground",
+    "section": "3. Loi de comportement : élasticité linéaire isotrope",
+    "text": "3. Loi de comportement : élasticité linéaire isotrope\nOn relie maintenant les deux (chapitre 6). Pour un matériau élastique linéaire isotrope, en contraintes planes, la loi de Hooke s’écrit :\n\\[\n\\varepsilon_{xx} = \\frac{\\sigma_{xx} - \\nu\\,\\sigma_{yy}}{E}, \\qquad\n\\varepsilon_{yy} = \\frac{\\sigma_{yy} - \\nu\\,\\sigma_{xx}}{E}, \\qquad\n\\varepsilon_{xy} = \\frac{1 + \\nu}{E}\\,\\sigma_{xy}, \\qquad\n\\varepsilon_{zz} = -\\frac{\\nu}{E}\\,(\\sigma_{xx} + \\sigma_{yy}).\n\\]\nComme au chapitre 5, on peut imposer soit les forces (on tape \\(\\tens{\\sigma}\\), on lit \\(\\tens{\\varepsilon}\\)), soit les déplacements (on tape \\(\\tens{\\varepsilon}\\), on lit le \\(\\tens{\\sigma}\\) nécessaire). Le centre de l’échantillon est fixe et l’on n’ajoute pas de rotation.\n\nÀ essayer. Tapez \\(\\sigma_{xx} = 10\\) kPa : l’échantillon s’allonge selon \\(x\\) et s’amincit selon \\(y\\). Changez \\(E\\) (plus raide, moins déformé), puis \\(\\nu\\) (plus ou moins d’effet Poisson). Les déplacements sont dessinés à l’échelle réelle ; pour un matériau raide, amplifiez-les.\n\n\n\n\n\n\n\nNote« Traction x » avec \\(E = 100\\) kPa et \\(\\nu = 0{,}3\\) : que valent les déformations ? Et avec \\(\\nu = 0{,}5\\) ?\n\n\n\n\n\n\\(\\varepsilon_{xx} = 10/100 = 0{,}1\\), \\(\\varepsilon_{yy} = \\varepsilon_{zz} = -0{,}3 \\times 0{,}1 = -0{,}03\\), et \\(\\tr\\tens{\\varepsilon} = 0{,}04\\) : le volume augmente de 4 %. Avec \\(\\nu = 0{,}5\\) : \\(\\varepsilon_{yy} = \\varepsilon_{zz} = -0{,}05\\) et \\(\\tr\\tens{\\varepsilon} = 0\\), le volume ne change pas (matériau incompressible).\n\n\n\n\n\n\n\n\n\nNoteMême traction de 10 kPa sur de l’os cortical (\\(E \\approx 20\\) GPa). Quelle contrainte faut-il pour l’allonger de 0,1 % ?\n\n\n\n\n\n\\(\\varepsilon_{xx} = 10 / (2 \\times 10^7) = 5 \\times 10^{-7}\\) : invisible, même amplifié mille fois. Pour \\(\\varepsilon_{xx} = 0{,}001\\), il faut \\(\\sigma_{xx} = E\\,\\varepsilon_{xx} = 2 \\times 10^7 \\times 0{,}001 = 2 \\times 10^4\\) kPa \\(= 20\\) MPa.\n\n\n\n\n\n\n\n\n\nNote« Allongement x, côtés bloqués » : pourquoi faut-il une contrainte \\(\\sigma_{yy}\\) alors qu’on n’allonge que selon \\(x\\) ?\n\n\n\n\n\nLaissé libre, l’échantillon s’amincirait selon \\(y\\) (effet Poisson, \\(\\varepsilon_{yy} = -\\nu\\,\\varepsilon_{xx}\\)). Pour garder \\(\\varepsilon_{yy} = 0\\), il faut tirer selon \\(y\\) : \\(\\sigma_{yy} = \\nu\\,\\sigma_{xx} \\approx 1{,}65\\) kPa, avec \\(\\sigma_{xx} = \\dfrac{E\\,\\varepsilon_{xx}}{1 - \\nu^2} \\approx 5{,}49\\) kPa. Comparez avec « côtés libres » : \\(\\sigma_{xx} = E\\,\\varepsilon_{xx} = 5\\) kPa et \\(\\sigma_{yy} = 0\\). Bloquer les côtés rend l’échantillon plus raide.\n\n\n\n\n\n\n\n\n\nNoteDoublez \\(\\sigma_{xx}\\) : comment varient \\(\\varepsilon_{xx}\\) et l’énergie \\(\\psi\\) ?\n\n\n\n\n\n\\(\\varepsilon_{xx}\\) double (la loi est linéaire) et \\(\\psi = \\tfrac12\\,\\tens{\\sigma}:\\tens{\\varepsilon}\\) est multipliée par 4, comme l’énergie \\(\\tfrac12 k x^2\\) d’un ressort.\n\n\n\n\n\n\n\n\n\nNoteDans la figure 2, choisissez « Rotation 45° » puis « Envoyer ε vers la loi de comportement ». Qu’est-ce qui ne va pas ?\n\n\n\n\n\nLa loi de Hooke prédit une compression d’environ \\(-42\\) kPa dans les deux directions… pour un objet qui a seulement tourné sans se déformer. Ces contraintes sont fausses : \\(\\tens{\\varepsilon}\\) n’est valable qu’en petites transformations (petites déformations et petites rotations). En grandes transformations, la loi de comportement doit s’écrire avec \\(\\tens{C}\\) ou \\(\\tens{e}\\), qui ne voient pas les rotations (chapitre 6).\n\n\n\n\n\n\n\n\n\nAstucePour aller plus loin\n\n\n\nUn matériau anisotrope (tendon, os) a plus de paramètres : voir la matrice de Hooke selon les symétries au chapitre 6. Les grandes déformations des tissus mous demandent des lois hyperélastiques (même chapitre).",
     "crumbs": [
-      "Chapitres",
-      "4. Petites transformations"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/04-petites-transformations.html#jusquoù-est-ce-petit",
-    "href": "teaching/mecencli/04-petites-transformations.html#jusquoù-est-ce-petit",
-    "title": "4. Petites transformations",
-    "section": "Jusqu’où est-ce « petit » ?",
-    "text": "Jusqu’où est-ce « petit » ?\nOn considère généralement qu’une quantité est petite devant 1 lorsqu’elle est inférieure à 0,1 (voire 0,01). Au-delà, \\(\\tens{\\varepsilon}\\) cesse d’être une bonne mesure de la déformation — en particulier, une rotation finie produit un \\(\\tens{\\varepsilon}\\) non nul alors que rien ne se déforme.\n\nÀ essayer. Cliquez « Rotation » : \\(\\tens{e} = \\tens{0}\\) (exact) mais \\(\\varepsilon_{xx}\\) et \\(\\varepsilon_{yy}\\) s’allument. Déformez ensuite très légèrement le carré : \\(\\tens{e}\\) et \\(\\tens{\\varepsilon}\\) coïncident.\n\n\n\n\n\n\n\nAstuceEn pratique\n\n\n\n\nPetites transformations : os, dents, implants métalliques, la plupart des structures rigides.\nGrandes transformations : peau, vaisseaux, tendons sur toute leur plage, cerveau, cœur… → on garde \\(\\tens{F}\\), \\(\\tens{C}\\) ou \\(\\tens{e}\\) (chapitre 6).",
-    "crumbs": [
-      "Chapitres",
-      "4. Petites transformations"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/04-petites-transformations.html#à-retenir",
-    "href": "teaching/mecencli/04-petites-transformations.html#à-retenir",
-    "title": "4. Petites transformations",
-    "section": "À retenir",
-    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\n\\(\\tens{F} = \\Id + \\grad\\vect{u}\\) ; si \\(\\lVert\\grad\\vect{u}\\rVert \\ll 1\\) : \\(\\tens{\\varepsilon} = \\tfrac12(\\grad\\vect{u} + \\trans{\\grad\\vect{u}})\\).\n\\(\\varepsilon_{xx}\\) = allongement relatif ; \\(2\\varepsilon_{xy}\\) = glissement ; \\(\\tr\\tens{\\varepsilon}\\) = variation relative de volume.\nValable seulement si l’objet se déforme et tourne peu.",
-    "crumbs": [
-      "Chapitres",
-      "4. Petites transformations"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/04-petites-transformations.html#pour-vérifier",
-    "href": "teaching/mecencli/04-petites-transformations.html#pour-vérifier",
-    "title": "4. Petites transformations",
-    "section": "Pour vérifier",
-    "text": "Pour vérifier\n\n\n\n\n\n\nNotePourquoi \\(\\grad\\vect{u}\\) seul ne suffit-il pas comme mesure de déformation ?\n\n\n\n\n\nParce qu’il contient aussi les (petites) rotations : sa partie antisymétrique \\(\\tfrac12(\\grad\\vect{u} - \\trans{\\grad\\vect{u}})\\) décrit une rotation, pas une déformation. On ne garde que la partie symétrique.\n\n\n\n\n\n\n\n\n\nNoteUn échantillon s’allonge selon \\(x\\) et s’amincit selon \\(y\\) et \\(z\\) de sorte que \\(\\tr\\tens\\varepsilon = 0\\). Que peut-on dire ?\n\n\n\n\n\nSon volume ne change pas (au premier ordre) : le matériau se comporte comme incompressible.",
-    "crumbs": [
-      "Chapitres",
-      "4. Petites transformations"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/07-croissance-remodelage.html",
-    "href": "teaching/mecencli/07-croissance-remodelage.html",
-    "title": "7. Croissance et remodelage",
-    "section": "",
-    "text": "Un tissu vivant n’est pas un matériau figé : ses cellules perçoivent leur environnement mécanique et le modifient. Deux phénomènes en découlent : le remodelage (les propriétés changent) et la croissance (la quantité de matière change).",
-    "crumbs": [
-      "Chapitres",
-      "7. Croissance et remodelage"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/07-croissance-remodelage.html#remodelage",
-    "href": "teaching/mecencli/07-croissance-remodelage.html#remodelage",
-    "title": "7. Croissance et remodelage",
-    "section": "Remodelage",
-    "text": "Remodelage\n\nEn petites transformations\nL’exemple typique est l’os : la déformation \\(\\tens{\\varepsilon}\\) pilote, lentement (en semaines ou en mois), l’évolution de la densité \\(\\rho\\), qui modifie la rigidité \\(E\\), qui modifie à son tour rapidement la déformation sous un même chargement :\n\\[\n\\tens{\\varepsilon} \\;\\xrightarrow{\\ \\text{lent}\\ }\\; \\rho \\;\\longrightarrow\\; E \\;\\xrightarrow{\\ \\text{rapide}\\ }\\; \\tens{\\varepsilon} .\n\\]\n\n\n\n\n\n\nAvertissementLe matériau peut devenir anisotrope\n\n\n\nLe remodelage se fait selon les directions les plus sollicitées : un matériau initialement isotrope peut développer des directions privilégiées.\n\n\n\n\nEn grandes transformations\nDans les tissus mous, la déformation (\\(\\tens{e}\\)) fait évoluer lentement les paramètres de la loi de comportement (\\(c_1\\), \\(k_1\\)…), et les cellules peuvent aussi déposer de nouvelles fibres.",
-    "crumbs": [
-      "Chapitres",
-      "7. Croissance et remodelage"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/07-croissance-remodelage.html#contraintes-résiduelles",
-    "href": "teaching/mecencli/07-croissance-remodelage.html#contraintes-résiduelles",
-    "title": "7. Croissance et remodelage",
-    "section": "Contraintes résiduelles",
-    "text": "Contraintes résiduelles\nCe dépôt de fibres sous charge a une conséquence étonnante : une fois la charge retirée, le tissu n’est pas libre de contraintes.\n\n\n\nIl reste des forces intérieures qui s’auto-équilibrent : ce sont les contraintes résiduelles (ou précontraintes). Elles sont invisibles tant que le tissu est intact ; on les révèle en coupant — une artère coupée selon sa longueur s’ouvre, une incision cutanée bâille.",
-    "crumbs": [
-      "Chapitres",
-      "7. Croissance et remodelage"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/07-croissance-remodelage.html#croissance-volumique",
-    "href": "teaching/mecencli/07-croissance-remodelage.html#croissance-volumique",
-    "title": "7. Croissance et remodelage",
-    "section": "Croissance volumique",
-    "text": "Croissance volumique\nSi une partie du tissu grossit, elle n’est en général plus compatible avec ses voisins et avec ses conditions aux limites. On décompose alors la transformation en deux étapes fictives :\n\nen petites transformations : \\(\\tens{\\varepsilon} = \\tens{\\varepsilon}_c + \\tens{\\varepsilon}_e\\) (croissance + élasticité) ;\nen grandes transformations : \\(\\tens{F} = \\tens{F}_e\\cdot\\tens{F}_g\\) — d’abord une croissance libre \\(\\tens{F}_g\\) (growth), puis une transformation élastique \\(\\tens{F}_e\\) qui « recolle » le tout. Seule \\(\\tens{F}_e\\) crée des contraintes.\n\n\n\n\n\nUne loi de croissance : l’homéostasie\nQuand est-ce que le tissu croît ? Une hypothèse classique est l’homéostasie : il existe un état mécanique « optimal », et le tissu croît (ou se résorbe) tant qu’il s’en écarte. Par exemple, pour un taux de croissance \\(g\\) :\n\\[\n\\dot g = A\\,(\\sigma - \\sigma_0),\n\\]\noù \\(\\sigma_0\\) est la contrainte « cible » et \\(A\\) règle la vitesse d’adaptation.\n\n\n\n\n\n\nNoteCroissance de deux tissus voisins\n\n\n\nSi un seul de deux tissus collés grossit (figure ci-dessus), les deux se retrouvent comprimés : la croissance génère des contraintes résiduelles. C’est un mécanisme important du développement des organes… et de certaines pathologies (tumeurs).",
-    "crumbs": [
-      "Chapitres",
-      "7. Croissance et remodelage"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/07-croissance-remodelage.html#à-retenir",
-    "href": "teaching/mecencli/07-croissance-remodelage.html#à-retenir",
-    "title": "7. Croissance et remodelage",
-    "section": "À retenir",
-    "text": "À retenir\n\n\n\n\n\n\nImportantL’essentiel\n\n\n\n\nRemodelage : la mécanique modifie lentement les propriétés (densité, rigidité, fibres), qui modifient à leur tour la réponse mécanique.\nContraintes résiduelles : efforts internes auto-équilibrés, révélés quand on coupe.\nCroissance : \\(\\tens{F} = \\tens{F}_e\\,\\tens{F}_g\\) ; l’incompatibilité de la croissance crée des contraintes.",
-    "crumbs": [
-      "Chapitres",
-      "7. Croissance et remodelage"
-    ]
-  },
-  {
-    "objectID": "teaching/mecencli/07-croissance-remodelage.html#pour-vérifier",
-    "href": "teaching/mecencli/07-croissance-remodelage.html#pour-vérifier",
-    "title": "7. Croissance et remodelage",
-    "section": "Pour vérifier",
-    "text": "Pour vérifier\n\n\n\n\n\n\nNoteUn tissu au repos (aucune force extérieure) peut-il être sous contrainte ?\n\n\n\n\n\nOui : s’il contient des contraintes résiduelles. Les parties tendues et comprimées s’équilibrent entre elles, la résultante est nulle.\n\n\n\n\n\n\n\n\n\nNoteDans \\(\\tens{F} = \\tens{F}_e\\,\\tens{F}_g\\), quel terme entre dans la loi de comportement ?\n\n\n\n\n\n\\(\\tens{F}_e\\) : seule la partie élastique de la transformation crée des contraintes. \\(\\tens{F}_g\\) décrit l’ajout de matière, sans contrainte.",
-    "crumbs": [
-      "Chapitres",
-      "7. Croissance et remodelage"
+      "Playground (avec des nombres)"
     ]
   },
   {
@@ -717,7 +757,7 @@
     "href": "teaching/mecencli/index.html#comment-utiliser-ce-support",
     "title": "Mécanique pour les cliniciens",
     "section": "Comment utiliser ce support",
-    "text": "Comment utiliser ce support\nLes figures encadrées sont interactives. On n’y règle pas des nombres : on tire sur les flèches du schéma (forces ou déplacements imposés au bord) et on regarde quels termes de la matrice s’allument. Aucune valeur numérique n’est affichée : seulement des symboles (\\(\\sigma_{xx}\\), \\(C_{xy}\\)…), des zéros et des signes.\n\nEssayez dès maintenant : tirez la flèche verte de droite vers la droite (traction), puis vers le haut (cisaillement).",
+    "text": "Comment utiliser ce support\nLes figures encadrées sont interactives. On n’y règle pas des nombres : on tire sur les flèches du schéma (forces ou déplacements imposés au bord) et on regarde quels termes de la matrice s’allument. Aucune valeur numérique n’est affichée : seulement des symboles (\\(\\sigma_{xx}\\), \\(C_{xy}\\)…), des zéros et des signes. Seule exception : le playground, où l’on tape des nombres dans les matrices pour voir la réponse.\n\nEssayez dès maintenant : tirez la flèche verte de droite vers la droite (traction), puis vers le haut (cisaillement).",
     "crumbs": [
       "Accueil du cours"
     ]
@@ -727,7 +767,7 @@
     "href": "teaching/mecencli/index.html#plan-du-cours",
     "title": "Mécanique pour les cliniciens",
     "section": "Plan du cours",
-    "text": "Plan du cours\n\n\n\n\nChapitre\nCe qu’on y apprend\n\n\n\n\n1\nIntroduction\nPourquoi la biomécanique ; ce qu’est un milieu continu\n\n\n2\nContraintes\nVecteur contrainte, tenseur \\(\\tens{\\sigma}\\), directions principales, von Mises\n\n\n3\nDéformations\nTransformation, gradient \\(\\tens{F}\\), tenseur des dilatations \\(\\tens{C}\\)\n\n\n4\nPetites transformations\nTenseur des déformations \\(\\tens{\\varepsilon}\\) et ses limites\n\n\n5\nLe problème mécanique\nConditions aux limites, essais classiques\n\n\n6\nLois de comportement\nÉlasticité, viscoélasticité, hyperélasticité des tissus\n\n\n7\nCroissance et remodelage\nContraintes résiduelles, croissance volumique\n\n\nA\nOutils mathématiques\nVecteurs, matrices, produit matrice-vecteur, gradient",
+    "text": "Plan du cours\n\n\n\n\nChapitre\nCe qu’on y apprend\n\n\n\n\n1\nIntroduction\nPourquoi la biomécanique ; ce qu’est un milieu continu\n\n\n2\nContraintes\nVecteur contrainte, tenseur \\(\\tens{\\sigma}\\), directions principales, von Mises\n\n\n3\nDéformations\nTransformation, gradient \\(\\tens{F}\\), tenseur des dilatations \\(\\tens{C}\\)\n\n\n4\nPetites transformations\nTenseur des déformations \\(\\tens{\\varepsilon}\\) et ses limites\n\n\n5\nLe problème mécanique\nConditions aux limites, essais classiques\n\n\n6\nLois de comportement\nÉlasticité, viscoélasticité, hyperélasticité des tissus\n\n\n7\nCroissance et remodelage\nContraintes résiduelles, croissance volumique\n\n\nP\nPlayground\nLes mêmes objets avec des nombres : \\(\\tens{\\sigma}\\), \\(\\tens{F}\\), loi de Hooke\n\n\nA\nOutils mathématiques\nVecteurs, matrices, produit matrice-vecteur, gradient",
     "crumbs": [
       "Accueil du cours"
     ]
@@ -824,7 +864,7 @@
     "href": "teaching/mecencli/06-comportement.html#petites-transformations-élasticité-linéaire",
     "title": "6. Lois de comportement",
     "section": "Petites transformations : élasticité linéaire",
-    "text": "Petites transformations : élasticité linéaire\nEn petites transformations, le plus simple est une relation linéaire entre \\(\\tens{\\sigma}\\) et \\(\\tens{\\varepsilon}\\) (loi de Hooke généralisée) :\n\\[\n\\tens{\\sigma} = \\mathbb{C} : \\tens{\\varepsilon}\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{\\varepsilon} = \\mathbb{S} : \\tens{\\sigma},\n\\]\noù \\(\\mathbb{C}\\) (rigidité) et \\(\\mathbb{S}\\) (souplesse) relient chaque composante de l’un à toutes les composantes de l’autre. Le nombre de paramètres dépend des symétries du matériau.\nPour les voir, on range les 6 composantes indépendantes de \\(\\tens{\\sigma}\\) et de \\(\\tens{\\varepsilon}\\) dans des vecteurs (notation de Voigt, avec \\(2\\varepsilon_{yz}\\), \\(2\\varepsilon_{xz}\\), \\(2\\varepsilon_{xy}\\) pour les glissements) : la loi de Hooke devient une matrice \\(6\\times6\\) symétrique.\n\nÀ essayer. Passez d’une classe à l’autre : les coefficients se remplissent à mesure que le matériau perd ses symétries (2, 5, 9 puis 21 paramètres). Dans les trois premiers cas, les blocs hors diagonale qui relient traction et cisaillement restent nuls dans les axes du matériau. Basculez entre souplesse et rigidité.\n\n\n\n\n\n\n\n\n\nClasse\nExemples\nParamètres indépendants\n\n\n\n\nIsotrope\ngels, matrice peu organisée, beaucoup de polymères\n2 (\\(E\\), \\(\\nu\\))\n\n\nIsotrope transverse\ntendon, ligament, os long (une direction de fibres)\n5\n\n\nOrthotrope\ndeux familles de fibres perpendiculaires, structures en couches\n9\n\n\nAnisotrope\naucune symétrie, ou matériau vu hors de ses axes\n21\n\n\n\nDans le cas isotrope, la loi s’écrit aussi de façon compacte :\n\\[\n\\tens{\\varepsilon} = \\frac{1+\\nu}{E}\\,\\tens{\\sigma} - \\frac{\\nu}{E}\\,(\\tr\\tens{\\sigma})\\,\\Id .\n\\]\nUne traction selon \\(x\\) allonge selon \\(x\\) et raccourcit selon \\(y\\) et \\(z\\) (effet Poisson), sans glissement.\n\n\n\n\n\n\nAvertissement\\(\\mathbb{C}\\) s’écrit dans la base du matériau\n\n\n\nLe matériau a des directions naturelles (fibres, couches, axe de l’os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors « tourner » la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.\n\n\n\nViscoélasticité\nLes tissus biologiques dissipent de l’énergie : leur réponse dépend de la vitesse de chargement (fluage, relaxation, hystérésis). Le modèle le plus simple ajoute un terme proportionnel à la vitesse de déformation :\n\\[\n\\tens{\\sigma} = \\underbrace{\\mathbb{C} : \\tens{\\varepsilon}}_{\\text{élasticité}} + \\underbrace{\\mathbb{V} : \\dot{\\tens{\\varepsilon}}}_{\\text{viscosité}} ,\n\\]\noù \\(\\dot{\\tens{\\varepsilon}}\\) est la vitesse de déformation ; souvent, la viscosité se résume à un seul nombre : \\(\\mathbb{V} \\to \\eta\\).",
+    "text": "Petites transformations : élasticité linéaire\nEn petites transformations, le plus simple est une relation linéaire entre \\(\\tens{\\sigma}\\) et \\(\\tens{\\varepsilon}\\) (loi de Hooke généralisée) :\n\\[\n\\tens{\\sigma} = \\mathbb{C} : \\tens{\\varepsilon}\n\\qquad\\Longleftrightarrow\\qquad\n\\tens{\\varepsilon} = \\mathbb{S} : \\tens{\\sigma},\n\\]\noù \\(\\mathbb{C}\\) (rigidité) et \\(\\mathbb{S}\\) (souplesse) relient chaque composante de l’un à toutes les composantes de l’autre. Le nombre de paramètres dépend des symétries du matériau.\nPour les voir, on range les 6 composantes indépendantes de \\(\\tens{\\sigma}\\) et de \\(\\tens{\\varepsilon}\\) dans des vecteurs (notation de Voigt, avec \\(2\\varepsilon_{yz}\\), \\(2\\varepsilon_{xz}\\), \\(2\\varepsilon_{xy}\\) pour les glissements) : la loi de Hooke devient une matrice \\(6\\times6\\) symétrique.\n\nÀ essayer. Passez d’une classe à l’autre : les coefficients se remplissent à mesure que le matériau perd ses symétries (2, 5, 9 puis 21 paramètres). Dans les trois premiers cas, les blocs hors diagonale qui relient traction et cisaillement restent nuls dans les axes du matériau. Basculez entre souplesse et rigidité.\n\n\n\n\n\n\n\n\n\nClasse\nExemples\nParamètres indépendants\n\n\n\n\nIsotrope\ngels, matrice peu organisée, beaucoup de polymères\n2 (\\(E\\), \\(\\nu\\))\n\n\nIsotrope transverse\ntendon, ligament, os long (une direction de fibres)\n5\n\n\nOrthotrope\ndeux familles de fibres perpendiculaires, structures en couches\n9\n\n\nAnisotrope\naucune symétrie, ou matériau vu hors de ses axes\n21\n\n\n\nDans le cas isotrope, la loi s’écrit aussi de façon compacte :\n\\[\n\\tens{\\varepsilon} = \\frac{1+\\nu}{E}\\,\\tens{\\sigma} - \\frac{\\nu}{E}\\,(\\tr\\tens{\\sigma})\\,\\Id .\n\\]\nUne traction selon \\(x\\) allonge selon \\(x\\) et raccourcit selon \\(y\\) et \\(z\\) (effet Poisson), sans glissement.\n\n\n\n\n\n\nAstuceAvec des nombres\n\n\n\nLe playground applique cette loi : choisissez \\(E\\) et \\(\\nu\\), imposez \\(\\tens{\\sigma}\\) ou \\(\\tens{\\varepsilon}\\), et regardez l’échantillon se déformer (contraintes planes).\n\n\n\n\n\n\n\n\nAvertissement\\(\\mathbb{C}\\) s’écrit dans la base du matériau\n\n\n\nLe matériau a des directions naturelles (fibres, couches, axe de l’os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors « tourner » la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.\n\n\n\nViscoélasticité\nLes tissus biologiques dissipent de l’énergie : leur réponse dépend de la vitesse de chargement (fluage, relaxation, hystérésis). Le modèle le plus simple ajoute un terme proportionnel à la vitesse de déformation :\n\\[\n\\tens{\\sigma} = \\underbrace{\\mathbb{C} : \\tens{\\varepsilon}}_{\\text{élasticité}} + \\underbrace{\\mathbb{V} : \\dot{\\tens{\\varepsilon}}}_{\\text{viscosité}} ,\n\\]\noù \\(\\dot{\\tens{\\varepsilon}}\\) est la vitesse de déformation ; souvent, la viscosité se résume à un seul nombre : \\(\\mathbb{V} \\to \\eta\\).",
     "crumbs": [
       "Chapitres",
       "6. Lois de comportement"

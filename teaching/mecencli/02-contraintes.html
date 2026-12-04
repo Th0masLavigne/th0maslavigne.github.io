@@ -480,6 +480,12 @@ window.Quarto = {
 </li>
       </ul>
   </li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/playground.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Playground (avec des nombres)</span></a>
+  </div>
+</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
@@ -735,6 +741,19 @@ window.Quarto = {
 <div class="meca" data-widget="contraintes-2d" data-facette="oui" data-mohr="oui">
 <p><strong>À essayer.</strong> Faites tourner la normale <span class="math inline">\(\vect{n}\)</span> (point jaune)&nbsp;: le produit <span class="math inline">\(\tens{\sigma}\cdot\vect{n}\)</span> se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton «&nbsp;Directions principales&nbsp;» cherche une facette sans cisaillement.</p>
 </div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Avec des nombres
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Le <a href="../../teaching/mecencli/playground.html#contraintes">playground</a> reprend cette figure avec des valeurs&nbsp;: tapez <span class="math inline">\(\tens{\sigma}\)</span> en kPa, tournez la facette, lisez <span class="text-nowrap"><span class="math inline">\(\sigma_n\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> <span class="math inline">\(\sigma_{II}\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span>.</span></p>
+</div>
+</div>
 </section>
 <section id="directions-principales" class="level2">
 <h2 class="anchored" data-anchor-id="directions-principales">Directions principales</h2>
@@ -856,7 +875,7 @@ window.Quarto = {
 <section id="pour-vérifier" class="level2">
 <h2 class="anchored" data-anchor-id="pour-vérifier">Pour vérifier</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -865,25 +884,9 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Non. Il faut un effort opposé sur la face de gauche (équilibre des forces) <strong>et</strong> des cisaillements sur les faces du haut et du bas (équilibre des moments)&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_{xy} = \sigma_{yx}\)</span>.</span></p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>En traction simple selon <span class="text-nowrap"><span class="math inline">\(x\)</span>,</span> y a-t-il du cisaillement dans le matériau ?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Pas sur les faces normales aux axes, mais <strong>oui</strong> sur les facettes inclinées&nbsp;: à 45°, la partie tangentielle vaut <span class="math inline">\(\sigma/2\)</span> en valeur absolue. C’est le cisaillement maximal.</p>
+<p>Non. Il faut un effort opposé sur la face de gauche (équilibre des forces) <strong>et</strong> des cisaillements sur les faces du haut et du bas (équilibre des moments)&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_{xy} = \sigma_{yx}\)</span>.</span></p>
 </div>
 </div>
 </div>
@@ -893,11 +896,27 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Que vaut la contrainte de von Mises dans un tissu soumis à une pression uniforme ?
+<span class="screen-reader-only">Note</span>En traction simple selon <span class="text-nowrap"><span class="math inline">\(x\)</span>,</span> y a-t-il du cisaillement dans le matériau ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pas sur les faces normales aux axes, mais <strong>oui</strong> sur les facettes inclinées&nbsp;: à 45°, la partie tangentielle vaut <span class="math inline">\(\sigma/2\)</span> en valeur absolue. C’est le cisaillement maximal.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Que vaut la contrainte de von Mises dans un tissu soumis à une pression uniforme ?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Zéro&nbsp;: les trois contraintes principales sont égales à <span class="text-nowrap"><span class="math inline">\(-p\)</span>.</span> Pourtant le tissu est comprimé — d’où l’intérêt de regarder aussi les contraintes principales.</p>
 </div>
@@ -1861,6 +1880,7 @@ window.Quarto = {
 <script src="assets/mw-materiau.js"></script>
 <script src="assets/mw-courbe.js"></script>
 <script src="assets/mw-etapes.js"></script>
+<script src="assets/mw-playground.js"></script>
 
 
 
