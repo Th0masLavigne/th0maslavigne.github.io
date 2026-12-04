@@ -73,6 +73,8 @@ website:
             - teaching/mecencli/05-probleme-mecanique.qmd
             - teaching/mecencli/06-comportement.qmd
             - teaching/mecencli/07-croissance-remodelage.qmd
+        - href: teaching/mecencli/playground.qmd
+          text: "Playground (avec des nombres)"
         - section: "Annexes"
           contents:
             - teaching/mecencli/annexe-outils-math.qmd

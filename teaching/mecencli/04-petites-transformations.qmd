@@ -105,6 +105,11 @@ On considère généralement qu'une quantité est petite devant 1 lorsqu'elle es
 :::
 
 ::: {.callout-tip}
+## Avec des nombres
+Dans le [playground](playground.qmd#transformation), tapez $\tens{F}$ (ou $\grad\vect{u}$) et comparez les valeurs de $\tens{e}$ et de $\tens{\varepsilon}$, par exemple pour une rotation de 10° puis de 45°.
+:::
+
+::: {.callout-tip}
 ## En pratique
 - **Petites transformations** : os, dents, implants métalliques, la plupart des structures rigides.
 - **Grandes transformations** : peau, vaisseaux, tendons sur toute leur plage, cerveau, cœur… → on garde $\tens{F}$, $\tens{C}$ ou $\tens{e}$ ([chapitre 6](06-comportement.qmd)).

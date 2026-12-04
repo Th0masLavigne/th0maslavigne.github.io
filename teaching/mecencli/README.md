@@ -13,10 +13,12 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 |------|------|
 | `index.qmd` | course home page (plan, notations) |
 | `01-…qmd` → `07-…qmd`, `annexe-…qmd` | one page per chapter |
+| `playground.qmd` | « Playground » page: the same objects with numbers typed by the student (widgets `pg-*`) |
 | `_metadata.yml` | options shared by the course pages: French, typography filter, table of contents, LaTeX macros, loading of the figures |
 | `assets/meca-widgets.css` | all the styles of the figures (colours = variables at the top, dark mode included) |
 | `assets/mw-core.js` | shared helpers + start-up (load first) |
 | `assets/mw-<name>.js` | one file per interactive figure |
+| `assets/mw-playground.js` | the three numerical playgrounds (`pg-*`) and their shared helpers (editable matrices, number formatting) |
 
 The menu on the left is the `sidebar` block in `../../_quarto.yml`.
 
@@ -67,7 +69,8 @@ div is shown as a caption under the figure.
 :::
 ```
 
-The figures never display numbers: only symbols (σ_xx, C_xy…), zeros and signs.
+The figures never display numbers: only symbols (σ_xx, C_xy…), zeros and signs. **Exception: the `pg-*`
+widgets of the playground page**, where the student types numbers in the matrices (see the second table).
 
 | `widget=` | What the student does | Options |
 |-----------|----------------------|---------|
@@ -83,6 +86,19 @@ The figures never display numbers: only symbols (σ_xx, C_xy…), zeros and sign
 | `symetries-materiau` | switches isotropic / transversely isotropic / orthotropic / anisotropic: the 6×6 Hooke matrix (Voigt) fills with typical coefficients (1/E, −ν/E, 1/G… or λ+2μ, λ, μ, C_ij); hover a coefficient for its meaning | `classe="…"`, `forme="souplesse\|rigidite"` |
 | `courbe-tissu` | pulls a sample: collagen fibres uncrimp (J-curve) or, for an elastomer, coiled chains uncoil between cross-links (S-curve); point on the curve | `materiau="polymere"` |
 | `etapes` | step-by-step story; `croissance`: F_g (incompatible), F_e (residual stresses), then the growth law run in time until σ = σ0 | `scenario="precontrainte"` or `scenario="croissance"` |
+
+Playground widgets (`assets/mw-playground.js`, page `playground.qmd`). Every matrix starts at rest
+(σ = 0, F = 1, ε = 0). Typing: comma or dot, ↑ / ↓ = one step (Shift: ×10). Hovering a computed value shows the
+calculation with the numbers. Lists in options are separated by `;` or spaces (`sigma="10 ; 0 ; 5"`).
+
+| `widget=` | What the student types → sees | Options |
+|-----------|-------------------------------|---------|
+| `pg-contraintes` | σ (2×2, kPa) → stress vectors on the faces, a facet of angle θ (input, slider or drag) with T = σ·n, σ_n, τ; principal stresses and directions; Mohr circle; von Mises and τ_max (plane stress) | `sigma="xx ; xy ; yy"`, `theta="30"`, `unite="kPa"` |
+| `pg-transformation` | F or ∇u (2×2) → deformed square, grid, circle → ellipse, sides a = F·E_x and b = F·E_y with their angle; J, C, λ_x, λ_y, glissement θ, λ_I, λ_II; e = ½(C − 1) versus ε, size of ∇u (small or not) | `F="xx ; xy ; yx ; yy"` |
+| `pg-hooke` | E, ν, then σ (forces) **or** ε (displacements), plane stress → the other tensor, ε_zz, tr ε, energy ψ = ½ σ:ε; deformed sample (true scale or ×10…×1000), imposed / required forces and displacements | `E="100"`, `nu="0,3"`, `mode="sigma\|epsilon"`, `sigma="…"`, `epsilon="…"`, `unite="kPa"` |
+
+Buttons « Envoyer … » pass σ (pg-contraintes ↔ pg-hooke) or ε (pg-transformation → pg-hooke) to the first figure
+of that kind on the same page; they are hidden when there is none.
 
 ### Write a new figure
 

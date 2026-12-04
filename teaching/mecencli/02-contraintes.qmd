@@ -161,6 +161,11 @@ L'état de contrainte $\tens{\sigma}$ est le même ; ce sont ses **composantes**
 **À essayer.** Faites tourner la normale $\vect{n}$ (point jaune) : le produit $\tens{\sigma}\cdot\vect{n}$ se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton « Directions principales » cherche une facette sans cisaillement.
 :::
 
+::: {.callout-tip}
+## Avec des nombres
+Le [playground](playground.qmd#contraintes) reprend cette figure avec des valeurs : tapez $\tens{\sigma}$ en kPa, tournez la facette, lisez $\sigma_n$, $\tau$, $\sigma_I$, $\sigma_{II}$ et $\sigma_{VM}$.
+:::
+
 ## Directions principales
 
 Comme $\tens{\sigma}$ est **symétrique**, on peut toujours trouver une base orthonormée $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ dans laquelle il n'a **plus de terme hors diagonale** :

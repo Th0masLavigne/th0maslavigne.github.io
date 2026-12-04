@@ -1,0 +1,132 @@
+---
+title: "Playground"
+subtitle: "Les mêmes objets que dans le cours, cette fois avec des nombres"
+description: ""
+---
+
+Dans les chapitres, les figures n'affichent que des symboles. Ici, au contraire, **on tape des nombres dans les matrices** et on regarde la réponse : forme déformée, flèches, valeurs calculées.
+
+Toutes les matrices démarrent **au repos** : $\tens{\sigma} = \tens{0}$, $\tens{F} = \Id$, $\tens{\varepsilon} = \tens{0}$ : rien ne se passe tant qu'on n'a rien changé.
+
+::: {.callout-tip}
+## Mode d'emploi
+- Cliquez dans une case et tapez une valeur (virgule ou point). Les flèches **↑ ↓** du clavier la font varier pas à pas (**Maj + ↑ ↓** : pas dix fois plus grand).
+- Les boutons sous chaque figure chargent des cas types ; « Repos » remet tout à zéro.
+- **Survolez** (ou touchez) une valeur calculée : le calcul détaillé s'affiche, avec vos nombres.
+- Les boutons « Envoyer… » font passer $\tens{\sigma}$ ou $\tens{\varepsilon}$ d'une figure à l'autre.
+:::
+
+::: {.callout-note collapse="true"}
+## Hypothèses communes aux trois figures
+- **Deux dimensions** : on regarde le plan $(x, y)$ d'un petit élément de matière ; l'état est le même en tout point (homogène).
+- Contraintes en **kPa** (l'ordre de grandeur des tissus mous).
+- Pour la loi de comportement : matériau **élastique linéaire isotrope** (deux paramètres, $E$ et $\nu$), **petites déformations**, et échantillon **mince** chargé dans son plan (**contraintes planes** : $\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$).
+:::
+
+## 1. Contraintes : un état de contrainte en un point {#contraintes}
+
+On se donne $\tens{\sigma}$ ([chapitre 2](02-contraintes.qmd)). Les flèches sur les faces du carré représentent les vecteurs contrainte $\vect{T} = \tens{\sigma}\cdot\vect{n}$ : en couleur la partie normale (traction ou compression), en violet le cisaillement. La facette jaune, d'angle $\theta$, se règle au clavier, au curseur ou en tirant sur le point jaune.
+
+::: {.meca widget="pg-contraintes"}
+**À essayer.** Tapez $\sigma_{xx} = 10$ : une traction. Faites tourner la facette et regardez $\sigma_n$ et $\tau$ changer, puis le point se déplacer sur le cercle de Mohr. Ajoutez du cisaillement ($\sigma_{xy}$) : les directions principales tournent.
+:::
+
+::: {.callout-note collapse="true"}
+## « Traction x » : sur quelle facette le cisaillement est-il le plus grand ? Combien vaut-il ?
+À $\theta = 45°$ (ou $135°$) : $\sigma_n = 5$ kPa et $|\tau| = 5$ kPa, **la moitié** de $\sigma_{xx}$. C'est le résultat du chapitre 2, $\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}$, et c'est aussi le rayon du cercle de Mohr ($\tau_{\max}$).
+:::
+
+::: {.callout-note collapse="true"}
+## « Cisaillement pur » : où sont les directions principales ?
+À $45°$ et $135°$ : $\sigma_I = 10$ kPa (traction) selon $\tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$ et $\sigma_{II} = -10$ kPa (compression) dans la direction perpendiculaire. Sur la facette à $45°$, $\vect{T}$ est purement normal.
+:::
+
+::: {.callout-note collapse="true"}
+## « Pression » : le chapitre 2 dit que $\sigma_{VM}$ est nulle pour une pression pure. Pourquoi lit-on ici $\sigma_{VM} = 10$ kPa ?
+Parce que cette « pression » n'agit que **dans le plan** : $\sigma_{xx} = \sigma_{yy} = -10$ kPa mais $\sigma_{zz} = 0$. Ce n'est pas une pression pure (il faudrait aussi $\sigma_{zz} = -10$ kPa). Avec $\sigma_I = \sigma_{II} = -10$ et $\sigma_{III} = 0$ :
+$$\sigma_{VM} = \sqrt{\tfrac12\left[0^2 + 10^2 + 10^2\right]} = 10 \text{ kPa}.$$
+:::
+
+::: {.callout-note collapse="true"}
+## À la main : retrouvez $\sigma_I$, $\sigma_{II}$ et la direction de $\vect{E}_I$ pour l'état « Quelconque »
+Avec $\sigma_{xx} = 8$, $\sigma_{xy} = 4$, $\sigma_{yy} = -2$ kPa :
+$$\sigma_{I,II} = \frac{8 + (-2)}{2} \pm \sqrt{\left(\frac{8 - (-2)}{2}\right)^2 + 4^2} = 3 \pm \sqrt{41} \approx 3 \pm 6{,}40 ,$$
+soit $\sigma_I \approx 9{,}40$ kPa et $\sigma_{II} \approx -3{,}40$ kPa ; $\tan 2\theta_I = \dfrac{2 \times 4}{8 - (-2)} = 0{,}8$, d'où $\theta_I \approx 19{,}3°$.
+:::
+
+## 2. Transformation : de $\tens{F}$ à $\tens{C}$, $\tens{e}$ et $\tens{\varepsilon}$ {#transformation}
+
+On se donne le gradient de la transformation $\tens{F}$ ([chapitre 3](03-deformations.qmd)) — ou, au choix, le gradient du déplacement $\grad\vect{u} = \tens{F} - \Id$ ([chapitre 4](04-petites-transformations.qmd)). Les **colonnes** de $\tens{F}$ sont les images des côtés du carré : $\vect{a} = \tens{F}\cdot\vect{E}_x$ (vert) et $\vect{b} = \tens{F}\cdot\vect{E}_y$ (rose). Le cercle devient une ellipse dont les axes sont les directions principales.
+
+On compare ensuite la déformation **exacte** $\tens{e} = \tfrac12(\tens{C} - \Id)$ et sa version **linéarisée** $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$.
+
+::: {.meca widget="pg-transformation"}
+**À essayer.** Tapez $F_{xx} = 1{,}1$ : le carré s'allonge de 10 %. Mettez ensuite un terme hors diagonale ($F_{xy} = 0{,}3$) : l'angle droit se referme, $C_{xy}$ s'allume. Essayez enfin les rotations.
+:::
+
+::: {.callout-note collapse="true"}
+## « Allongement 10 % » puis « 50 % » : comparez $e_{xx}$ et $\varepsilon_{xx}$
+À 10 % : $C_{xx} = 1{,}1^2 = 1{,}21$, $e_{xx} = 0{,}105$ et $\varepsilon_{xx} = 0{,}1$ — 5 % d'écart. À 50 % : $C_{xx} = 2{,}25$, $e_{xx} = 0{,}625$ et $\varepsilon_{xx} = 0{,}5$ — 25 % d'écart. Avec $\lambda = \ell/L$ : $\varepsilon_{xx} = \lambda - 1$ et $e_{xx} = \tfrac12(\lambda^2 - 1) = (\lambda - 1) + \tfrac12(\lambda - 1)^2$ ; l'écart est exactement le terme négligé en petites transformations.
+:::
+
+::: {.callout-note collapse="true"}
+## « Rotation 10° » puis « Rotation 45° » : que valent $\tens{C}$, $\tens{e}$ et $\tens{\varepsilon}$ ?
+Dans les deux cas $\tens{C} = \Id$ et $\tens{e} = \tens{0}$ : rien n'est déformé. Mais $\varepsilon_{xx} = \varepsilon_{yy} = \cos\theta - 1$ : environ $-0{,}015$ à 10°, et $-0{,}29$ à 45°. La version linéarisée « voit » une déformation qui n'existe pas, d'autant plus grande que la rotation est grande.
+:::
+
+::: {.callout-note collapse="true"}
+## En mode $\grad\vect{u}$, tapez $\partial u_x/\partial Y = 0{,}1$ et $\partial u_y/\partial X = -0{,}1$. Que vaut $\tens{\varepsilon}$ ? Pourquoi ?
+$\tens{\varepsilon} = \tens{0}$ : ce $\grad\vect{u}$ est **antisymétrique**, il décrit une (petite) rotation et sa partie symétrique est nulle. Le calcul exact donne $\tens{C} = 1{,}01\,\Id$, donc $e_{xx} = e_{yy} = 0{,}005$ : une petite erreur du second ordre, parce qu'une vraie rotation n'est pas tout à fait linéaire.
+:::
+
+::: {.callout-note collapse="true"}
+## Trouvez un $\tens{F}$ qui n'est pas une rotation et ne change pas l'aire. Et si l'on tape $F_{xx} = -1$ ?
+Il suffit que $J = F_{xx}F_{yy} - F_{xy}F_{yx} = 1$ : par exemple « Sans changement d'aire » ($1{,}25 \times 0{,}8 = 1$) ou le « Glissement » ($F_{xy} = 0{,}3$, $J = 1$ alors que l'angle change). Avec $F_{xx} = -1$ (le reste inchangé), $J = -1$ : le carré est retourné comme dans un miroir, ce qui est impossible pour de la matière.
+:::
+
+## 3. Loi de comportement : élasticité linéaire isotrope {#loi-de-comportement}
+
+On relie maintenant les deux ([chapitre 6](06-comportement.qmd)). Pour un matériau élastique linéaire isotrope, en contraintes planes, la loi de Hooke s'écrit :
+
+$$
+\varepsilon_{xx} = \frac{\sigma_{xx} - \nu\,\sigma_{yy}}{E}, \qquad
+\varepsilon_{yy} = \frac{\sigma_{yy} - \nu\,\sigma_{xx}}{E}, \qquad
+\varepsilon_{xy} = \frac{1 + \nu}{E}\,\sigma_{xy}, \qquad
+\varepsilon_{zz} = -\frac{\nu}{E}\,(\sigma_{xx} + \sigma_{yy}).
+$$
+
+Comme au [chapitre 5](05-probleme-mecanique.qmd), on peut imposer **soit les forces** (on tape $\tens{\sigma}$, on lit $\tens{\varepsilon}$), **soit les déplacements** (on tape $\tens{\varepsilon}$, on lit le $\tens{\sigma}$ nécessaire). Le centre de l'échantillon est fixe et l'on n'ajoute pas de rotation.
+
+::: {.meca widget="pg-hooke"}
+**À essayer.** Tapez $\sigma_{xx} = 10$ kPa : l'échantillon s'allonge selon $x$ et s'amincit selon $y$. Changez $E$ (plus raide, moins déformé), puis $\nu$ (plus ou moins d'effet Poisson). Les déplacements sont dessinés **à l'échelle réelle** ; pour un matériau raide, amplifiez-les.
+:::
+
+::: {.callout-note collapse="true"}
+## « Traction x » avec $E = 100$ kPa et $\nu = 0{,}3$ : que valent les déformations ? Et avec $\nu = 0{,}5$ ?
+$\varepsilon_{xx} = 10/100 = 0{,}1$, $\varepsilon_{yy} = \varepsilon_{zz} = -0{,}3 \times 0{,}1 = -0{,}03$, et $\tr\tens{\varepsilon} = 0{,}04$ : le volume augmente de 4 %. Avec $\nu = 0{,}5$ : $\varepsilon_{yy} = \varepsilon_{zz} = -0{,}05$ et $\tr\tens{\varepsilon} = 0$, le volume ne change pas (matériau incompressible).
+:::
+
+::: {.callout-note collapse="true"}
+## Même traction de 10 kPa sur de l'os cortical ($E \approx 20$ GPa). Quelle contrainte faut-il pour l'allonger de 0,1 % ?
+$\varepsilon_{xx} = 10 / (2 \times 10^7) = 5 \times 10^{-7}$ : invisible, même amplifié mille fois. Pour $\varepsilon_{xx} = 0{,}001$, il faut $\sigma_{xx} = E\,\varepsilon_{xx} = 2 \times 10^7 \times 0{,}001 = 2 \times 10^4$ kPa $= 20$ MPa.
+:::
+
+::: {.callout-note collapse="true"}
+## « Allongement x, côtés bloqués » : pourquoi faut-il une contrainte $\sigma_{yy}$ alors qu'on n'allonge que selon $x$ ?
+Laissé libre, l'échantillon s'amincirait selon $y$ (effet Poisson, $\varepsilon_{yy} = -\nu\,\varepsilon_{xx}$). Pour garder $\varepsilon_{yy} = 0$, il faut tirer selon $y$ : $\sigma_{yy} = \nu\,\sigma_{xx} \approx 1{,}65$ kPa, avec $\sigma_{xx} = \dfrac{E\,\varepsilon_{xx}}{1 - \nu^2} \approx 5{,}49$ kPa. Comparez avec « côtés libres » : $\sigma_{xx} = E\,\varepsilon_{xx} = 5$ kPa et $\sigma_{yy} = 0$. Bloquer les côtés rend l'échantillon plus raide.
+:::
+
+::: {.callout-note collapse="true"}
+## Doublez $\sigma_{xx}$ : comment varient $\varepsilon_{xx}$ et l'énergie $\psi$ ?
+$\varepsilon_{xx}$ double (la loi est linéaire) et $\psi = \tfrac12\,\tens{\sigma}:\tens{\varepsilon}$ est multipliée par 4, comme l'énergie $\tfrac12 k x^2$ d'un ressort.
+:::
+
+::: {.callout-note collapse="true"}
+## Dans la figure 2, choisissez « Rotation 45° » puis « Envoyer ε vers la loi de comportement ». Qu'est-ce qui ne va pas ?
+La loi de Hooke prédit une compression d'environ $-42$ kPa dans les deux directions… pour un objet qui a seulement **tourné** sans se déformer. Ces contraintes sont fausses : $\tens{\varepsilon}$ n'est valable qu'en petites transformations (petites déformations **et** petites rotations). En grandes transformations, la loi de comportement doit s'écrire avec $\tens{C}$ ou $\tens{e}$, qui ne voient pas les rotations (chapitre 6).
+:::
+
+::: {.callout-tip}
+## Pour aller plus loin
+Un matériau **anisotrope** (tendon, os) a plus de paramètres : voir la matrice de Hooke selon les symétries au [chapitre 6](06-comportement.qmd). Les **grandes déformations** des tissus mous demandent des lois hyperélastiques (même chapitre).
+:::

@@ -49,3 +49,4 @@ format:
           <script src="assets/mw-materiau.js"></script>
           <script src="assets/mw-courbe.js"></script>
           <script src="assets/mw-etapes.js"></script>
+          <script src="assets/mw-playground.js"></script>

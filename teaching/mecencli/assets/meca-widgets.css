@@ -188,7 +188,7 @@ body.quarto-dark .mw-btn.active { background: #99ddff; color: #031C59; }
 }
 .mw-toast.show { opacity: 1; transform: none; }
 .mw-legend { display: flex; flex-wrap: wrap; gap: .3rem .9rem; justify-content: center; font-size: .8rem; opacity: .9; }
-.mw-legend span::before { content: ""; display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .3em; vertical-align: -.08em; background: var(--c); }
+.mw-legend > span::before { content: ""; display: inline-block; width: .8em; height: .8em; border-radius: 3px; margin-right: .3em; vertical-align: -.08em; background: var(--c); }
 .mw-switch { display: inline-flex; align-items: center; gap: .35rem; font-size: .84rem; cursor: pointer; user-select: none; }
 .mw-slider { width: 100%; max-width: 320px; accent-color: var(--mw-hl); }
 
@@ -224,6 +224,35 @@ body.quarto-dark .mw-btn.active { background: #99ddff; color: #031C59; }
 .mw-pill { display: inline-block; padding: .05rem .5rem; border-radius: 999px; font-size: .78rem; font-family: system-ui, sans-serif; border: 1px solid currentColor; }
 .mw-pill.ok { color: var(--mw-T); }
 .mw-pill.warn { color: var(--mw-pos); }
+
+/* Playground (pg-* widgets, page playground.qmd): numbers typed in the matrices */
+.mw[data-widget^="pg-"] { scroll-margin-top: 4.5rem; }   /* « Envoyer … » scrolls here, below the navbar */
+.mw-mat.pg-edit .mw-cell { padding: .12em .2em; user-select: auto; cursor: text; }
+.mw .pg-in {
+  width: 4.7em; min-width: 0; margin: 0; padding: .12em 0;
+  border: none; border-bottom: 1.5px dashed currentColor; border-radius: 0; box-shadow: none; outline: none;
+  background: transparent; color: inherit; font: inherit; font-family: var(--mw-font-math); text-align: center;
+}
+.mw .pg-in:focus { border-bottom-style: solid; }
+.mw-mat.pg-edit .mw-cell:focus-within { box-shadow: 0 0 0 2px var(--mw-hl) inset; }
+.mw .mw-cell.pg-bad, .mw .pg-field.pg-bad { box-shadow: 0 0 0 2px var(--mw-pos) inset; border-radius: 8px; }
+.pg-field { display: inline-flex; align-items: baseline; gap: .35em; padding: .1em .35em; font-size: .95rem; cursor: text; }
+.pg-field .pg-in { width: 5.4em; }
+.pg-unit { font-family: system-ui, sans-serif; font-size: .78rem; opacity: .75; }
+.pg-val { font-size: .93rem; padding: .05em .35em; border-radius: 6px; }
+.pg-val:empty { display: none; }
+.pg-val.clickable, .pg-out .mw-cell.clickable { cursor: help; }
+.pg-val.clickable:hover { background: color-mix(in srgb, var(--mw-hl) 12%, transparent); }
+.pg-out .mw-cell { min-width: 3.9em; }
+.pg-sec {
+  width: 100%; display: flex; flex-direction: column; align-items: center; gap: .45rem;
+  padding-top: .55rem; border-top: 1px solid var(--mw-grid);
+}
+.mw-panel > .pg-sec:first-child { border-top: none; padding-top: 0; }
+.pg-sec-title { align-self: flex-start; font-size: .8rem; font-weight: 600; opacity: .8; }
+.pg-sec-title:empty { display: none; }
+.pg-rowlab { align-self: center; margin-right: .15rem; font-size: .8rem; opacity: .75; }
+.pg-mohr { width: 100%; max-width: 380px; margin: .3rem auto 0; }
 
 /* Long display equations: on a narrow screen they scroll sideways
    instead of running under the table of contents */

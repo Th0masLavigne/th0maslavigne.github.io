@@ -13,7 +13,7 @@ Ce support accompagne le cours de mécanique des milieux continus de la filière
 
 ## Comment utiliser ce support
 
-Les figures encadrées sont **interactives**. On n'y règle pas des nombres : on **tire sur les flèches du schéma** (forces ou déplacements imposés au bord) et on regarde **quels termes de la matrice s'allument**. Aucune valeur numérique n'est affichée : seulement des symboles ($\sigma_{xx}$, $C_{xy}$…), des zéros et des signes.
+Les figures encadrées sont **interactives**. On n'y règle pas des nombres : on **tire sur les flèches du schéma** (forces ou déplacements imposés au bord) et on regarde **quels termes de la matrice s'allument**. Aucune valeur numérique n'est affichée : seulement des symboles ($\sigma_{xx}$, $C_{xy}$…), des zéros et des signes. Seule exception : le [playground](playground.qmd), où l'on tape des nombres dans les matrices pour voir la réponse.
 
 ::: {.meca widget="contraintes-2d" boutons="non"}
 Essayez dès maintenant : tirez la flèche verte de droite vers la droite (traction), puis vers le haut (cisaillement).
@@ -30,6 +30,7 @@ Essayez dès maintenant : tirez la flèche verte de droite vers la droite (tract
 | 5 | [Le problème mécanique](05-probleme-mecanique.qmd) | Conditions aux limites, essais classiques |
 | 6 | [Lois de comportement](06-comportement.qmd) | Élasticité, viscoélasticité, hyperélasticité des tissus |
 | 7 | [Croissance et remodelage](07-croissance-remodelage.qmd) | Contraintes résiduelles, croissance volumique |
+| P | [Playground](playground.qmd) | Les mêmes objets avec des nombres : $\tens{\sigma}$, $\tens{F}$, loi de Hooke |
 | A | [Outils mathématiques](annexe-outils-math.qmd) | Vecteurs, matrices, produit matrice-vecteur, gradient |
 
 ## Notations

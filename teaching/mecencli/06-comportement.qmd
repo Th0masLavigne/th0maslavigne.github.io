@@ -39,6 +39,11 @@ $$
 
 Une traction selon $x$ allonge selon $x$ et raccourcit selon $y$ et $z$ (effet Poisson), sans glissement.
 
+::: {.callout-tip}
+## Avec des nombres
+Le [playground](playground.qmd#loi-de-comportement) applique cette loi : choisissez $E$ et $\nu$, imposez $\tens{\sigma}$ ou $\tens{\varepsilon}$, et regardez l'échantillon se déformer (contraintes planes).
+:::
+
 ::: {.callout-warning}
 ## $\mathbb{C}$ s'écrit dans la base du matériau
 Le matériau a des **directions naturelles** (fibres, couches, axe de l'os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors « tourner » la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.
