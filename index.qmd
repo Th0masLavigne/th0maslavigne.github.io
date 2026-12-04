@@ -75,7 +75,7 @@ I combine theoretical developments, *in vivo* experimental campaigns, full-field
 [{{< iconify fa6-solid:flask >}} Projects](projects.qmd){.btn .btn-primary .btn-sm}
 [{{< iconify fa6-solid:book >}} Publications](publications.qmd){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:person-chalkboard >}} Talks](talks.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-lines >}} Academic CV](resources/documents/cv/thomas_lavigne_cv_en.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:file-lines >}} Academic CV](resources/documents/cv/thomas_lavigne_cv_2.pdf){.btn .btn-outline-primary .btn-sm}
 :::
 
 ::::::

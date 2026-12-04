@@ -59,7 +59,7 @@ Interactive course notes (in French): stresses, strains, boundary conditions and
 -   **M2:** Dynamics, experimental methods, anatomy of the musculo-skeletal system, mechanical behaviour of biological tissues, mechanics of complex materials, mathematics for engineering
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:file-lines >}} Detailed teaching record in my CV](resources/documents/cv/thomas_lavigne_cv_en.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:file-lines >}} Detailed teaching record in my CV](resources/documents/cv/thomas_lavigne_cv_2.pdf){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
