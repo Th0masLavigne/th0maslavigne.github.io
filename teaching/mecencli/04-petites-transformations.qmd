@@ -1,0 +1,132 @@
+---
+title: "4. Petites transformations"
+subtitle: "Le tenseur des déformations ε et ses limites"
+description: "Hypothèse des petites transformations, gradient du déplacement, tenseur des déformations, interprétation, variation de volume, domaine de validité."
+---
+
+## L'idée
+
+Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l'objet se déforme **très peu** : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du [chapitre 3](03-deformations.qmd).
+
+On part du déplacement $\vect{u} = \vect{x} - \vect{X}$ et de son gradient :
+
+$$
+\grad\vect{u} = \grad\vect{x} - \grad\vect{X} = \tens{F} - \Id
+\qquad\Longleftrightarrow\qquad
+\tens{F} = \Id + \grad\vect{u}.
+$$
+
+En deux dimensions (ligne = composante de $\vect{u}$, colonne = direction de dérivation) :
+
+$$
+\grad\vect{u} =
+\begin{bmatrix}
+\dfrac{\partial u_x}{\partial X} & \dfrac{\partial u_x}{\partial Y}\\[2mm]
+\dfrac{\partial u_y}{\partial X} & \dfrac{\partial u_y}{\partial Y}
+\end{bmatrix}.
+$$
+
+::: {.callout-important}
+## Hypothèse des petites transformations
+$$\lVert\grad\vect{u}\rVert \ll 1 .$$
+Il faut à la fois que l'objet **se déforme peu** et qu'il **tourne peu**.
+:::
+
+## Le tenseur des petites déformations
+
+Développons $\tens{C}$ :
+
+$$
+\tens{C} = \trans{\tens{F}}\,\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u})
+= \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\trans{\grad\vect{u}}\,\grad\vect{u}}_{\text{négligeable}} .
+$$
+
+Le dernier terme est un produit de deux petites quantités : on le néglige devant les autres. Il reste $\tens{C} \simeq \Id + 2\,\tens{\varepsilon}$, avec le **tenseur des (petites) déformations** (*strain tensor*) :
+
+$$
+\boxed{\;\tens{\varepsilon} = \tfrac{1}{2}\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)\;}
+$$
+
+C'est la **partie symétrique** du gradient du déplacement :
+
+::: {.meca widget="gradient-symetrique"}
+:::
+
+On a aussi $\tens{\varepsilon} \simeq \tfrac{1}{2}(\tens{C} - \Id) = \tens{e}$ : en petites transformations, $\tens{\varepsilon}$ et le tenseur de Green-Lagrange se confondent.
+
+## Interpréter les termes de $\tens{\varepsilon}$
+
+### Diagonale : allongements relatifs
+
+Un segment de longueur $L_x$ selon $\vect{E}_x$ devient $\ell_x = L_x + \Delta L_x$ avec $\Delta L_x \ll L_x$ :
+
+$$
+C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{négligeable}}
+$$
+
+d'où, avec $C_{xx} \simeq 1 + 2\,\varepsilon_{xx}$ :
+
+$$
+\varepsilon_{xx} \simeq \frac{\Delta L_x}{L_x}.
+$$
+
+$\varepsilon_{xx}$ est l'**allongement relatif** d'un segment initialement selon $\vect{E}_x$ (positif s'il s'allonge, négatif s'il se raccourcit). De même $\varepsilon_{yy} \simeq \Delta L_y / L_y$.
+
+### Hors diagonale : demi-glissements
+
+Deux segments initialement selon $\vect{E}_x$ et $\vect{E}_y$ forment après déformation un angle $\tfrac{\pi}{2} - \theta$ ; en sautant les détails du calcul :
+
+$$
+2\,\varepsilon_{xy} \simeq \theta .
+$$
+
+::: {.meca widget="composantes-3d" tenseur="epsilon"}
+:::
+
+### Trace : variation de volume
+
+$$
+\frac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon} = \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz}.
+$$
+
+Un matériau incompressible vérifie $\tr\tens{\varepsilon} = 0$.
+
+::: {.callout-note}
+## Sans déformation, $\tens{\varepsilon} = \tens{0}$
+Et les mouvements de corps rigide ? Une translation donne bien $\tens{\varepsilon} = \tens{0}$. Une rotation aussi… **à condition qu'elle soit petite**. C'est tout l'enjeu de la section suivante.
+:::
+
+## Jusqu'où est-ce « petit » ?
+
+On considère généralement qu'une quantité est petite devant 1 lorsqu'elle est inférieure à 0,1 (voire 0,01). Au-delà, $\tens{\varepsilon}$ cesse d'être une bonne mesure de la déformation — en particulier, **une rotation finie produit un $\tens{\varepsilon}$ non nul** alors que rien ne se déforme.
+
+::: {.meca widget="deformations-2d" epsilon="oui"}
+**À essayer.** Cliquez « Rotation » : $\tens{e} = \tens{0}$ (exact) mais $\varepsilon_{xx}$ et $\varepsilon_{yy}$ s'allument. Déformez ensuite très légèrement le carré : $\tens{e}$ et $\tens{\varepsilon}$ coïncident.
+:::
+
+::: {.callout-tip}
+## En pratique
+- **Petites transformations** : os, dents, implants métalliques, la plupart des structures rigides.
+- **Grandes transformations** : peau, vaisseaux, tendons sur toute leur plage, cerveau, cœur… → on garde $\tens{F}$, $\tens{C}$ ou $\tens{e}$ ([chapitre 6](06-comportement.qmd)).
+:::
+
+## À retenir
+
+::: {.callout-important}
+## L'essentiel
+- $\tens{F} = \Id + \grad\vect{u}$ ; si $\lVert\grad\vect{u}\rVert \ll 1$ : $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$.
+- $\varepsilon_{xx}$ = allongement relatif ; $2\varepsilon_{xy}$ = glissement ; $\tr\tens{\varepsilon}$ = variation relative de volume.
+- Valable seulement si l'objet se déforme **et** tourne peu.
+:::
+
+## Pour vérifier
+
+::: {.callout-note collapse="true"}
+## Pourquoi $\grad\vect{u}$ seul ne suffit-il pas comme mesure de déformation ?
+Parce qu'il contient aussi les (petites) **rotations** : sa partie antisymétrique $\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})$ décrit une rotation, pas une déformation. On ne garde que la partie symétrique.
+:::
+
+::: {.callout-note collapse="true"}
+## Un échantillon s'allonge selon $x$ et s'amincit selon $y$ et $z$ de sorte que $\tr\tens\varepsilon = 0$. Que peut-on dire ?
+Son volume ne change pas (au premier ordre) : le matériau se comporte comme **incompressible**.
+:::

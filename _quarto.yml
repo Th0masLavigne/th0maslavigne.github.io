@@ -37,6 +37,8 @@ website:
         menu:
           - href: teaching.qmd
             text: Teaching & Supervision
+          - href: courses.qmd
+            text: Course Resources
           - href: education.qmd
             text: Appointments, Education & Awards
       - text: CV
@@ -53,6 +55,27 @@ website:
       - text: "{{< iconify ion:flame-sharp >}}"
         href: https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html
         aria-label: FEniCSx & GMSH tutorials
+  # Sidebar of the MECENCLI course: shown only on the pages listed here.
+  # New chapter → add its file to the list below (order = order of the menu).
+  sidebar:
+    - id: mecencli
+      title: "Mécanique · cliniciens"
+      style: docked
+      contents:
+        - href: teaching/mecencli/index.qmd
+          text: "Accueil du cours"
+        - section: "Chapitres"
+          contents:
+            - teaching/mecencli/01-introduction.qmd
+            - teaching/mecencli/02-contraintes.qmd
+            - teaching/mecencli/03-deformations.qmd
+            - teaching/mecencli/04-petites-transformations.qmd
+            - teaching/mecencli/05-probleme-mecanique.qmd
+            - teaching/mecencli/06-comportement.qmd
+            - teaching/mecencli/07-croissance-remodelage.qmd
+        - section: "Annexes"
+          contents:
+            - teaching/mecencli/annexe-outils-math.qmd
   page-footer:
     left: |
       <small>

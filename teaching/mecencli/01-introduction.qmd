@@ -1,0 +1,104 @@
+---
+title: "1. Introduction"
+subtitle: "Pourquoi la mécanique ? Qu'est-ce qu'un milieu continu ?"
+description: "Pourquoi étudier la biomécanique, du point matériel au milieu continu, volume élémentaire représentatif."
+---
+
+## Pourquoi étudier la biomécanique ?
+
+Les tissus du corps sont des **matériaux**, aux comportements mécaniques très variés :
+
+- certains sont **raides** (os, dents), d'autres **mous** (peau, vaisseaux, cerveau, foie) ;
+- beaucoup de tissus mous supportent de **grandes déformations sous de faibles forces** avant de rompre (peau, tendon) — un comportement très différent de celui des matériaux d'ingénieur.
+
+Comprendre leur mécanique sert à :
+
+- **diagnostiquer** : une pathologie modifie souvent la rigidité d'un tissu (la palpation est déjà un test mécanique ; l'élastographie le quantifie) ;
+- **améliorer les traitements** : planification chirurgicale, simulation numérique, conception de dispositifs (prothèses, stents, implants) ;
+- **comprendre les blessures** et leurs mécanismes ;
+- **remplacer des tissus** : greffes, ingénierie tissulaire ;
+- **former aux gestes médicaux** : simulateurs réalistes ;
+- **comprendre la biologie** : le rôle de la microstructure (collagène, fibres musculaires) et le **remodelage**, c'est-à-dire la façon dont les cellules perçoivent et modifient leur environnement mécanique.
+
+## Du point matériel au milieu continu
+
+En mécanique du point (le cours précédent), on suit la **position** d'un objet ponctuel au cours du temps, et la loi de Newton relie son accélération aux forces :
+
+$$
+m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
+$$
+
+En **mécanique des milieux continus**, on suit les **déformations d'un objet volumique** au cours du temps. Il faut alors répondre à trois questions :
+
+| Mécanique du point | Milieu continu | Chapitre |
+|:--|:--|:--|
+| un point | un « petit volume » de matière | ce chapitre |
+| la position $\vect{x}(t)$ | la **déformation** (*strain*) | [3](03-deformations.qmd), [4](04-petites-transformations.qmd) |
+| la force $\vect{F}$ | les **contraintes** (*stress*) et les forces extérieures | [2](02-contraintes.qmd) |
+| la raideur d'un ressort $k$ | la **loi de comportement** | [6](06-comportement.qmd) |
+
+<!-- Diagram on a fixed grid (styles: .mw-flow in assets/meca-widgets.css).
+     Each [ … ]{.xxx} is one cell; the class gives its place in the grid. -->
+::: {.mw-flow}
+[Forces appliquées]{.box .f}
+[→]{.arr .a1}
+[Contraintes $\tens{\sigma}$ <small>chap. 2</small>]{.box .s}
+[[⇅]{.arr} [loi de comportement <small>chap. 6</small>]{}]{.law}
+[Déplacements imposés]{.box .d}
+[→]{.arr .a2}
+[Déformations $\tens{C}, \tens{\varepsilon}$ <small>chap. 3–4</small>]{.box .e}
+:::
+
+[Le fil rouge du cours : comme pour un ressort $F = k\,x$, mais en trois dimensions.]{.mw-flow-cap}
+
+## Qu'est-ce qu'un milieu continu ?
+
+Un milieu continu est un milieu où **la matière remplit tout l'espace qu'elle occupe**. Mais la matière vivante est pleine de « trous » (pores, cellules, vaisseaux…). Que faire ?
+
+- les trous **gros et visibles** sont traités comme tels : ce sont des **bords** de l'objet ;
+- les trous **petits et invisibles** font partie de la matière : ils sont « moyennés » dans ses propriétés.
+
+Où est la limite entre petit et gros ? C'est la question du **volume élémentaire représentatif** (VER, *representative volume element*) : le petit cube de matière qui joue le rôle du « point » de la mécanique du point.
+
+### Une question d'échelles
+
+Prenons l'exemple du **muscle** : on peut le regarder à l'échelle de l'organe (taille $L$, de l'ordre du centimètre), à l'échelle des faisceaux de fibres, ou à l'échelle des cellules (taille $\ell$, de l'ordre de la dizaine de micromètres).
+
+Si l'on choisit un cube de taille intermédiaire $d$ tel que
+
+$$
+\ell \ll d \ll L,
+$$
+
+alors :
+
+- $d \ll L$ : le cube est trop petit pour être « vu » à l'échelle de l'organe → c'est un **point** ;
+- $d \gg \ell$ : il contient beaucoup de cellules → il paraît **homogène**.
+
+Ce cube est un **VER**.
+
+::: {.callout-warning}
+## Dans les tissus vivants, les échelles sont rarement bien séparées
+Il existe souvent des échelles intermédiaires (faisceaux, couches…), et le tissu peut paraître homogène ou hétérogène selon l'échelle d'observation. On fait avec — mais on le garde à l'esprit lorsqu'on interprète un modèle.
+:::
+
+## À retenir
+
+::: {.callout-important}
+## L'essentiel
+- La mécanique des milieux continus décrit des **objets volumiques qui se déforment**.
+- Le « point » devient un **volume élémentaire représentatif**, petit devant l'objet mais grand devant la microstructure.
+- Il faudra décrire les **efforts intérieurs** (contraintes), les **changements de forme** (déformations), et le **lien** entre les deux (comportement).
+:::
+
+## Pour vérifier
+
+::: {.callout-note collapse="true"}
+## Une cavité de la taille de l'organe doit-elle être « moyennée » dans le matériau ?
+Non : un trou visible à l'échelle de l'objet (une cavité, une lumière vasculaire) est traité comme un **bord** du domaine, avec ses propres conditions aux limites (voir le [chapitre 5](05-probleme-mecanique.qmd)).
+:::
+
+::: {.callout-note collapse="true"}
+## Pourquoi a-t-on besoin d'une loi de comportement en plus de l'équilibre ?
+L'équilibre relie les **forces** entre elles, la cinématique décrit les **déplacements**. Rien ne dit encore comment un matériau donné répond à une déformation : c'est le rôle de la loi de comportement, l'équivalent de la raideur $k$ du ressort.
+:::

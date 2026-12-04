@@ -1,0 +1,155 @@
+---
+title: "6. Lois de comportement"
+subtitle: "La « raideur » d'un tissu"
+description: "Élasticité linéaire et symétries matérielles, viscoélasticité, grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres)."
+---
+
+La loi de comportement relie contraintes et déformations : c'est l'équivalent de la raideur $k$ du ressort. Elle est propre à chaque matériau, et c'est souvent ce que l'on cherche à **mesurer**.
+
+## Petites transformations : élasticité linéaire
+
+En petites transformations, le plus simple est une relation **linéaire** entre $\tens{\sigma}$ et $\tens{\varepsilon}$ (loi de Hooke généralisée) :
+
+$$
+\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}
+\qquad\Longleftrightarrow\qquad
+\tens{\varepsilon} = \mathbb{S} : \tens{\sigma},
+$$
+
+où $\mathbb{C}$ (rigidité) et $\mathbb{S}$ (souplesse) relient chaque composante de l'un à toutes les composantes de l'autre. Le nombre de paramètres dépend des **symétries** du matériau.
+
+Pour les voir, on range les 6 composantes indépendantes de $\tens{\sigma}$ et de $\tens{\varepsilon}$ dans des vecteurs (notation de Voigt, avec $2\varepsilon_{yz}$, $2\varepsilon_{xz}$, $2\varepsilon_{xy}$ pour les glissements) : la loi de Hooke devient une **matrice $6\times6$ symétrique**.
+
+::: {.meca widget="symetries-materiau"}
+**À essayer.** Passez d'une classe à l'autre : les coefficients se remplissent à mesure que le matériau perd ses symétries (2, 5, 9 puis 21 paramètres). Dans les trois premiers cas, les blocs hors diagonale qui relient traction et cisaillement restent **nuls** dans les axes du matériau. Basculez entre souplesse et rigidité.
+:::
+
+| Classe | Exemples | Paramètres indépendants |
+|:--|:--|:-:|
+| Isotrope | gels, matrice peu organisée, beaucoup de polymères | 2 ($E$, $\nu$) |
+| Isotrope transverse | tendon, ligament, os long (une direction de fibres) | 5 |
+| Orthotrope | deux familles de fibres perpendiculaires, structures en couches | 9 |
+| Anisotrope | aucune symétrie, ou matériau vu hors de ses axes | 21 |
+
+Dans le cas isotrope, la loi s'écrit aussi de façon compacte :
+
+$$
+\tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id .
+$$
+
+Une traction selon $x$ allonge selon $x$ et raccourcit selon $y$ et $z$ (effet Poisson), sans glissement.
+
+::: {.callout-warning}
+## $\mathbb{C}$ s'écrit dans la base du matériau
+Le matériau a des **directions naturelles** (fibres, couches, axe de l'os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors « tourner » la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.
+:::
+
+### Viscoélasticité
+
+Les tissus biologiques dissipent de l'énergie : leur réponse dépend de la **vitesse** de chargement (fluage, relaxation, hystérésis). Le modèle le plus simple ajoute un terme proportionnel à la vitesse de déformation :
+
+$$
+\tens{\sigma} = \underbrace{\mathbb{C} : \tens{\varepsilon}}_{\text{élasticité}} + \underbrace{\mathbb{V} : \dot{\tens{\varepsilon}}}_{\text{viscosité}} ,
+$$
+
+où $\dot{\tens{\varepsilon}}$ est la vitesse de déformation ; souvent, la viscosité se résume à un seul nombre : $\mathbb{V} \to \eta$.
+
+## Grandes transformations : deux familles de comportement
+
+Deux grandes catégories se distinguent par la forme de leur courbe de traction :
+
+- les **polymères** (élastomères, biofilms…) : courbe en « S », avec un plateau puis une rigidification ;
+- les **tissus conjonctifs** (peau, tendon, vaisseaux) : courbe en « J » — un **pied de courbe** très souple, puis une zone quasi **linéaire**, puis la rupture.
+
+::: {.meca widget="courbe-tissu"}
+**À essayer.** Tirez lentement le bord de l'échantillon : dans le pied de courbe, les fibres de collagène ondulées se déplient sans être étirées ; elles sont ensuite **recrutées** une à une, d'où la rigidification progressive. Comparez avec l'élastomère : les chaînes pelotonnées se déroulent jusqu'à être tendues entre deux points de réticulation.
+:::
+
+::: {.callout-warning}
+## Quelle contrainte trace-t-on ?
+En grandes déformations la section change beaucoup. $F/S$ (section **actuelle**) est la contrainte « vraie » ; $F/S_0$ (section **initiale**) est la contrainte **nominale**, plus facile à mesurer. Il faut toujours préciser laquelle on utilise.
+:::
+
+## Hyperélasticité
+
+Écrire directement $\tens{\sigma}(\tens{e})$ est compliqué. On part plutôt de l'**énergie élastique** stockée par unité de volume, $\psi(\tens{e})$ — l'équivalent de $\tfrac12 k x^2$ pour le ressort. Les contraintes s'obtiennent en **dérivant** cette énergie par rapport à la déformation (comme $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$).
+
+Si le matériau est **isotrope**, $\psi$ ne dépend que des **invariants** de $\tens{C}$, des combinaisons qui ne changent pas quand on tourne le repère :
+
+$$
+\begin{aligned}
+I_1 &= \tr\tens{C} = \lambda_I^2 + \lambda_{II}^2 + \lambda_{III}^2, \\
+I_2 &= \tfrac12\left[(\tr\tens{C})^2 - \tr(\tens{C}^2)\right], \\
+I_3 &= \det\tens{C} = J^2 .
+\end{aligned}
+$$
+
+Au repos, $I_1 = I_2 = 3$ et $I_3 = 1$. Quelques modèles classiques :
+
+::: {.panel-tabset}
+
+### Néo-hookéen
+
+$$
+\psi = \underbrace{c_1\,(I_1 - 3)}_{\text{étirement}} + \underbrace{K\,(J - 1)^2}_{\text{changement de volume}} .
+$$
+
+Avec $K \gg c_1$, changer de volume coûte très cher : le matériau est **quasi incompressible**. (Il existe plusieurs variantes du terme de volume.)
+
+### Mooney-Rivlin
+
+$$
+\psi = \sum_{i,j} c_{ij}\,(I_1 - 3)^i\,(I_2 - 3)^j + K\,(J - 1)^2 ,
+$$
+
+plus souple pour décrire les élastomères ; même hypothèse de quasi-incompressibilité.
+
+### Tissus conjonctifs
+
+La rigidification en « J » s'obtient avec une **exponentielle**, par exemple :
+
+$$
+\psi = \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(I_1 - 3)\big) - 1\right] + K\,(J - 1)^2 .
+$$
+
+Il existe beaucoup de variantes : $(I_1 - 3)^2$, $I_2$… dans l'exponentielle.
+
+### Avec des fibres
+
+Si le tissu contient des fibres orientées selon $\vect{a}_0$, il est **anisotrope**. On ajoute un invariant qui mesure l'étirement $\lambda_f$ **dans la direction des fibres** :
+
+$$
+I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
+$$
+
+et, par exemple (modèle de Gasser-Ogden-Holzapfel) :
+
+$$
+\psi = c_1\,(I_1 - 3) + \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(I_4 - 1)^2\big) - 1\right] + K\,(J - 1)^2 ,
+$$
+
+le terme des fibres n'agissant qu'en tension ($I_4 > 1$). En pratique, on utilise souvent les versions « isochores » des invariants.
+
+:::
+
+## À retenir
+
+::: {.callout-important}
+## L'essentiel
+- Petites transformations : $\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}$ ; le nombre de paramètres dépend des symétries ; attention à la base du matériau.
+- La viscosité ajoute une dépendance à la vitesse.
+- Tissus conjonctifs : courbe en J (recrutement des fibres) ; préciser contrainte vraie ou nominale.
+- Hyperélasticité : on se donne une énergie $\psi$ des invariants $I_1, I_2, I_3$ (et $I_4$ pour les fibres).
+:::
+
+## Pour vérifier
+
+::: {.callout-note collapse="true"}
+## Pourquoi le pied de courbe d'un tendon est-il si souple ?
+Parce que les fibres de collagène sont initialement **ondulées** : on commence par les déplier, ce qui ne demande presque aucun effort. La raideur augmente à mesure qu'elles deviennent droites et s'étirent.
+:::
+
+::: {.callout-note collapse="true"}
+## Que se passe-t-il si l'on mesure un tissu fibreux dans une direction qui n'est pas celle des fibres ?
+On mesure un mélange de la réponse de la matrice et des fibres, qui dépend de l'angle : les paramètres obtenus ne sont pas ceux du matériau dans sa base naturelle.
+:::

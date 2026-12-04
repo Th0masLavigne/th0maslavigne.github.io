@@ -1,0 +1,97 @@
+---
+title: "Annexe — Outils mathématiques"
+subtitle: "Le minimum nécessaire, avec des exemples symboliques"
+description: "Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, transposée, symétrie, trace, déterminant, dérivée et gradient."
+---
+
+## Vecteurs
+
+Dans une base orthonormée $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$, un vecteur s'écrit
+
+$$
+\vect{V} = V_x\,\vect{e}_x + V_y\,\vect{e}_y + V_z\,\vect{e}_z = \begin{pmatrix}V_x\\ V_y\\ V_z\end{pmatrix}.
+$$
+
+- **Norme** (longueur) : $\lVert\vect{V}\rVert = \sqrt{V_x^2 + V_y^2 + V_z^2}$.
+- **Vecteur unitaire** : $\lVert\vect{n}\rVert = 1$ ; il n'indique qu'une **direction**.
+
+## Produit scalaire
+
+$$
+\vect{A}\cdot\vect{B} = A_x B_x + A_y B_y + A_z B_z = \lVert\vect{A}\rVert\,\lVert\vect{B}\rVert\cos\alpha ,
+$$
+
+où $\alpha$ est l'angle entre les deux vecteurs. Trois usages dans le cours :
+
+- **longueur au carré** : $\vect{V}\cdot\vect{V} = \lVert\vect{V}\rVert^2$ ;
+- **perpendicularité** : $\vect{A}\cdot\vect{B} = 0 \iff \vect{A} \perp \vect{B}$ ;
+- **projection** : $\vect{T}\cdot\vect{n}$ est la composante de $\vect{T}$ selon la direction unitaire $\vect{n}$.
+
+En écriture matricielle : $\vect{A}\cdot\vect{B} = \trans{\vect{A}}\,\vect{B}$ (une ligne fois une colonne).
+
+## Matrices et produit matrice-vecteur
+
+Une matrice $3\times3$ range neuf nombres ; $M_{ij}$ est le terme de la ligne $i$ et de la colonne $j$. Le produit par un vecteur se fait « ligne × colonne » :
+
+$$
+\begin{bmatrix}M_{11} & M_{12} & M_{13}\\ M_{21} & M_{22} & M_{23}\\ M_{31} & M_{32} & M_{33}\end{bmatrix}
+\begin{pmatrix}V_1\\ V_2\\ V_3\end{pmatrix}
+=
+\begin{pmatrix}
+M_{11}V_1 + M_{12}V_2 + M_{13}V_3\\
+M_{21}V_1 + M_{22}V_2 + M_{23}V_3\\
+M_{31}V_1 + M_{32}V_2 + M_{33}V_3
+\end{pmatrix}.
+$$
+
+::: {.meca widget="produit-matrice-vecteur"}
+:::
+
+Cas particulier très utile : multiplier par un **vecteur de base** extrait une **colonne** de la matrice.
+
+::: {.meca widget="produit-matrice-vecteur" vecteur="e_2"}
+:::
+
+Le produit de deux matrices suit la même règle : le terme $(i,j)$ de $\tens{A}\,\tens{B}$ est la ligne $i$ de $\tens{A}$ « fois » la colonne $j$ de $\tens{B}$. C'est ainsi que l'on calcule $\tens{C} = \trans{\tens{F}}\,\tens{F}$.
+
+## Transposée et symétrie
+
+La **transposée** échange lignes et colonnes :
+
+$$
+\tens{M} = \begin{bmatrix}M_{11} & M_{12}\\ M_{21} & M_{22}\end{bmatrix}
+\quad\longrightarrow\quad
+\trans{\tens{M}} = \begin{bmatrix}M_{11} & M_{21}\\ M_{12} & M_{22}\end{bmatrix}.
+$$
+
+Une matrice est **symétrique** si $\tens{M} = \trans{\tens{M}}$, c'est-à-dire $M_{12} = M_{21}$ (et en 3D $M_{13} = M_{31}$, $M_{23} = M_{32}$). Les tenseurs $\tens{\sigma}$, $\tens{C}$, $\tens{e}$ et $\tens{\varepsilon}$ sont symétriques ; $\tens{F}$ et $\grad\vect{u}$ ne le sont pas en général.
+
+::: {.callout-tip}
+## Toute matrice symétrique est diagonalisable
+Il existe une base orthonormée (les **directions principales**) dans laquelle elle est diagonale. C'est ce qui permet de parler de contraintes principales et de dilatations principales.
+:::
+
+## Trace et déterminant
+
+- **Trace** : somme des termes diagonaux, $\tr\tens{M} = M_{11} + M_{22} + M_{33}$.
+- **Déterminant** : en 2D, $\det\tens{M} = M_{11}M_{22} - M_{12}M_{21}$. Pour $\tens{F}$, il mesure le facteur de changement de volume (de surface en 2D).
+
+Ces deux quantités ne dépendent pas de la base choisie : ce sont des **invariants**.
+
+## Dérivée et gradient
+
+Pour une fonction d'une variable, la dérivée décrit la variation locale :
+
+$$
+f(x + \mathrm{d}x) \simeq f(x) + f'(x)\,\mathrm{d}x .
+$$
+
+Pour un champ de vecteurs $\vect{\phi}(\vect{X})$, la même idée donne une **matrice de dérivées partielles**, le **gradient** :
+
+$$
+\vect{\phi}(\vect{X} + \Delta\vect{X}) \simeq \vect{\phi}(\vect{X}) + \grad\vect{\phi}\cdot\Delta\vect{X},
+\qquad
+(\grad\vect{\phi})_{ij} = \frac{\partial\phi_i}{\partial X_j}.
+$$
+
+Ligne $i$ : la composante dérivée ; colonne $j$ : la direction dans laquelle on dérive.

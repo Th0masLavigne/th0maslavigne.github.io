@@ -18,6 +18,9 @@
 \usepackage{graphicx}
 \usepackage{wrapfig}
 \usepackage{ifthen}
+\usepackage{xurl}
+\usepackage{needspace}
+\emergencystretch=2em
 
 % ---- COLORS ----
 \definecolor{accentblue}{RGB}{47, 84, 150}   % Deep academic blue
@@ -36,15 +39,13 @@
 % ---- NO PAGE NUMBER ----
 \pagestyle{empty}
 
-% ---- SECTION STYLE (Wandercraft-inspired: colored title + full-width rule) ----
+% ---- SECTION STYLE ----
 \titleformat{\section}
   {\large\bfseries\color{accentblue}}
   {}{0em}{}
   [\vspace{-12pt}\textcolor{accentblue}{\rule{\linewidth}{0.8pt}}\vspace{2pt}]
-
 \titlespacing*{\section}{0pt}{10pt}{4pt}
 
-% ---- SUBSECTION: job/degree title ----
 \titleformat{\subsection}[runin]
   {\normalsize\bfseries}
   {}{0em}{}[]
@@ -82,13 +83,17 @@
 \begin{minipage}[t]{0.72\linewidth}
   \vspace{0pt}
   {\LARGE\bfseries THOMAS LAVIGNE, PhD}\\[4pt]
-  {\normalsize\textcolor{darkgray}{Post-Doctoral Researcher | Biomechanics \& Poromechanics}}\\[6pt]
+  {\normalsize\textcolor{darkgray}{CNRS Post-Doctoral Researcher | Biomechanics \& Poromechanics}}\\[6pt]
   \textcolor{medgray}{%
-    \faMapMarker\ 22 Esplanade Jacques Chirac, Suresnes, 92150, France\\[2pt]
-    \faMobile\ +33 (0)7 50 28 93 48 \quad|\quad
-    \faEnvelope\ \href{mailto:lavignethomas@hotmail.fr}{lavignethomas@hotmail.fr}\\[2pt]
+    \faUniversity\ LMS, CNRS UMR 7649, École polytechnique, 91120 Palaiseau, France\\[2pt]
+    \faMapMarker\ 22 Esplanade Jacques Chirac, 92150 Suresnes, France \quad|\quad
+    \faMobile\ +33 (0)7 50 28 93 48\\[2pt]
+    \faEnvelope\ \href{mailto:thomas.lavigne@polytechnique.edu}{thomas.lavigne@polytechnique.edu} \quad|\quad
+    \href{mailto:lavignethomas@hotmail.fr}{lavignethomas@hotmail.fr}\\[2pt]
     \faGlobe\ \href{https://th0maslavigne.github.io}{th0maslavigne.github.io} \quad|\quad
-    \faOrcid\ ORCID: \href{https://orcid.org/0000-0003-2690-3542}{0000-0003-2690-3542}
+    \faOrcid\ \href{https://orcid.org/0000-0003-2690-3542}{0000-0003-2690-3542}\\[2pt]
+    \faBook\ HAL: \href{https://hal.science/search/index/q/*/authIdHal_s/thomas-lavigne}{thomas-lavigne} \quad|\quad
+    \faGithub\ \href{https://github.com/Th0masLavigne}{Th0masLavigne}
   }
 \end{minipage}%
 \hfill
@@ -99,108 +104,111 @@
 \end{minipage}
 
 \section*{PROFESSIONAL SUMMARY}
-Computational biomechanics researcher specializing in the poromechanical and multiscale modeling of soft biological tissues. 
-Awarded a Dual Doctoral Degree (cotutelle Université du Luxembourg / ENSAM Paris) focused on developing a physics-based, hierarchical porous media framework to understand human skin micro-circulation and pressure ulcer aetiology. 
-Recognized for bridging complex theoretical developments, \textit{in vivo} experimental campaigns, and high-performance numerical implementation. Dedicated to Open Science and reproducibility, having developed open-source simulation tutorials and a Python package (FEniCSx). 
-Described by the PhD defense jury as an exceptional scientist positioned to become a ``reference in this emerging field."
+Computational biomechanics \textbf{postdoctoral} researcher specializing in the poromechanical and multiscale modelling of soft biological tissues.
+Dual doctoral degree (cotutelle ENSAM / Université du Luxembourg, with I2M Bordeaux) on a physics-based, hierarchical porous media framework linking mechanical loading of human skin to micro-circulation and pressure ulcer aetiology -- \textbf{Rolf Tarrach Prize 2026} and \textbf{Excellent Thesis Award 2025}.
+Combines theoretical developments, \textit{in vivo} experimental campaigns, full-field measurements and high-performance open-source implementation (FEniCS/FEniCSx).
+Currently extending this framework to cell-laden collagen hydrogels (ANR ROSALY, LMS) and leading the development of the soft-tissue finite element library \texttt{fenicsoft}.
+Described by the PhD defence committee as ranking ``among the most productive and promising young researchers.''
 
 % ---- EDUCATION ----
 \section{EDUCATION}
 
-\cventry{Co-tutelle PhD in Engineering Sciences (Biomechanics)}{Sept. 2022 – July 2025}%
-{Legato Team (Univ. Luxembourg), IBHGC (ENSAM Paris, France), \& I2M (Univ. Bordeaux, France)}{%
-  \item \textbf{Thesis:} \textit{Biomechanical Response of Human Skin: A Hierarchical Porous Media Framework.}
-  \item \textbf{Funding:} AFR-FNR Grant N°17013812
-  \item \textbf{Directors:} Pr. Stéphane Bordas (Uni.lu), Dr. Pierre-Yves Rohan (ENSAM), Dr. Giuseppe Sciumè (I2M).
-  \item \textbf{2025 Excellent Thesis Award} (University of Luxembourg) — Nominated for the \textbf{Tarrach Prize} and \textbf{Prix Bézier} (ENSAM). Applicant for the \textbf{FNR Outstanding PhD Thesis} Award.
-  \item \textbf{Best Poster Award} (Ranked 2nd, PhD Day, Luxembourg 2024).
+\cventry{CISM-ECCOMAS Advanced School: \textit{Parameter Identification Using Full-Field Data}}{May 2026}%
+{International Centre for Mechanical Sciences (CISM), Udine, Italy --- Coord.: S. Hartmann, F. Hild}{%
+  \item Full-field measurements (Digital Image/Volume Correlation, infrared thermography), integrated/FE-based correlation, finite element model updating and virtual fields method, Bayesian uncertainty quantification and identifiability.
+}
+
+\cventry{Co-tutelle PhD in Engineering Sciences (Biomechanics)}{Sept. 2022 – June 2025}%
+{ENSAM Paris (IBHGC, France) \& Université du Luxembourg (DSSE, Luxembourg), with I2M (Univ. Bordeaux, France)}{%
+  \item \textbf{Thesis:} \textit{Biomechanical Response of Human Skin: A Hierarchical Porous Media Framework} (\textit{Réponse biomécanique de la peau humaine : une approche multi-compartiment des milieux poreux}). \textbf{Defended 24 June 2025}.
+  \item \textbf{Degrees:} Docteur en Sciences pour l'Ingénieur (ENSAM) and Docteur en Sciences de l'Ingénieur (Univ. Luxembourg).
+  \item \textbf{Committee:} Pr. Y. Payan (reviewer), Pr. S. Avril (reviewer), Pr. C. Vincenot (president).
+  \item \textbf{Supervisors:} Dr. P.-Y. Rohan (ENSAM, director), Pr. S. Bordas (Uni.lu, co-director), Dr. G. Sciumè (I2M, co-supervisor). \textbf{Funding:} AFR-FNR Grant N°17013812.
+  \item \textbf{Awards:} Rolf Tarrach Prize 2026; Excellent Thesis Award 2025 (Uni.lu); unanimously proposed by the committee for the Prix Pierre Bézier (ENSAM).
 }
 
 \cventry{Pre-Doctoral Research Year (ENS International Mobility)}{Sept. 2021 – Sept. 2022}%
 {Legato Team (Univ. Luxembourg) \& École Normale Supérieure (ENS) Paris-Saclay}{%
-  \item One-year research fellowship focused on the surrogate modelling of breast tissue deformation using DVC and FEM.
-  \item This successful placement laid the foundation for the subsequent co-tutelle PhD project.
+  \item One-year research fellowship on the surrogate modelling of breast tissue deformation using Digital Volume Correlation and Finite Element Modelling, which laid the foundation for the co-tutelle PhD project.
 }
 
 \cventry{Master of Science in Biomechanics (BME Paris Program)}{2020 – 2021}%
-{École Nationale Supérieure des Arts et Métiers (ENSAM), Paris}{%
-  \item Graduated with high honours, ranking \textbf{4th out of 27} students.
-  \item Specialized in computational biomechanics, soft tissue mechanics, and advanced finite element modelling.
+{École Nationale Supérieure des ENSAM (ENSAM), Paris}{%
+  \item Graduated with high honours, ranked {4th out of 27}. Computational biomechanics, soft tissue mechanics, advanced Finite Element Modelling.
 }
 
 \cventry{Master 1 \& Bachelor's in Mechanical Engineering Sciences}{2018 – 2020}%
-{École Normale Supérieure (ENS) Paris-Saclay}{%
-  \item \textbf{Master 1 (Mécanique et ingénierie de production - MIP):} Ranked \textbf{1st out of 18} students.
-  \item \textbf{Bachelor's Degree:} Received with high honours, ranking \textbf{12th out of 70} students.
-  }
+{École Normale Supérieure (ENS) Paris-Saclay — \textit{Normalien} (civil servant trainee)}{%
+  \item \textbf{Master 1 (MIP):} ranked {1st out of 18}. \textbf{Bachelor's degree:} high honours, ranked {12th out of 70}.
+}
 
 \cventry{Classes Préparatoires aux Grandes Écoles (PCSI/PSI*)}{2016 – 2018}%
 {Lycée Hoche, Versailles}{%
-  \item Intensive two-year academic program in advanced mathematics, physics, and engineering sciences.
-  \item Rigorous preparation for the highly competitive national entrance exams to the French \textit{Grandes Écoles} (leading to admission at ENS Paris-Saclay).
+  \item Intensive two-year program in mathematics, physics and engineering sciences, leading to admission at ENS Paris-Saclay.
 }
 
 \newpage
-
 % ---- FELLOWSHIPS & AWARDS ----
-\section{FELLOWSHIPS \& AWARDS}
+\section{AWARDS \& FELLOWSHIPS}
 
 \noindent
 \begin{tabularx}{\linewidth}{lX}
-  2025 & \textbf{Excellent Thesis Award}, University of Luxembourg - among best 10\% of doctoral theses of the year at the Faculty of Science, Technology and Medicine \\
-  2025 & \textbf{PhD Graduation Talk}, University of Luxembourg - among 5 people chosen out of the PhD graduates to hold a pitch talk at the PhD graduation ceremony \\
-  2025 & \textbf{Nominated}, Tarrach Prize — Les Amis de l'Université du Luxembourg \\
-  2025 & \textbf{Proposed}, Prix Bézier — ENSAM \\
-  2025 & \textbf{Applicant}, FNR Outstanding PhD Thesis Award \\
+  2026 & \textbf{Rolf Tarrach Prize} — Les Amis de l'Université du Luxembourg (best doctoral thesis of the year) \\
+  2026 & \textbf{Prix Pierre Bézier candidate} — thesis unanimously proposed by the PhD committee (ENSAM) \\
+  2025 & \textbf{Excellent Thesis Award}, University of Luxembourg — best 10\% of doctoral theses of the Faculty of Science, Technology and Medicine \\
+  2025 & \textbf{PhD Graduation Talk}, University of Luxembourg — one of 5 graduates selected to give a pitch at the PhD graduation ceremony \\
   2024 & \textbf{Best Poster Award} (2nd place), PhD Day, Luxembourg \\
   2024 & \textbf{Most Cited Paper Prize}, Journal of Strain Analysis (2020 paper on pantographic metamaterials) \\
+  2021 & Contribution (as intern) to the supervisor's \textbf{Société de Biomécanique Young Investigator Award} \\ ~\\ ~\\
   2022 & \textbf{AFR-FNR Doctoral Fellowship} N°17013812 \\
-  2022 & Contrat Doctoral Spécifique Normalien (\textbf{CDSN} ENS grant) declined in favour of AFR-FNR \\
-  2021 & Supervisor's \textbf{Société de Biomécanique Young Investigator Award} (contribution as intern) \\
+  2022 & Contrat Doctoral Spécifique Normalien (\textbf{CDSN}, ENS) declined in favour of the AFR-FNR \\
 \end{tabularx}
-
 
 % ---- EMPLOYMENT ----
 \section{EMPLOYMENT}
 
-\cventry{Post-Doctoral Researcher (CNRS ANR Rosaly)}{Dec. 2025 – Nov. 2027}%
-{Laboratoire de Mécanique des Solides (LMS), École Polytechnique, CNRS, UMR 7649}{%
-  \item Leading poromechanical modelling and characterization of collagen hydrogels embedded with smooth muscle cells.
-  \item Development of open-source and collaborative package for soft tissue mechanics.
-  \item Group website (in progress): \href{https://th0maslavigne.github.io/LMS_Biomechanics/home.html}{th0maslavigne.github.io/LMS\_Biomechanics}
+\cventry{CNRS Post-Doctoral Researcher (ANR ROSALY)}{Dec. 2025 – Nov. 2027}%
+{Laboratoire de Mécanique des Solides (LMS), CNRS UMR 7649, École polytechnique, Institut Polytechnique de Paris}{%
+  \item \textbf{Poromechanical modelling} and characterization of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context): triphasic matrix--fluid--cell model with active cell stress, cell diffusion, haptotaxis and proliferation.
+  \item \textbf{Development lead of \texttt{fenicsoft}}, a Finite Element library for soft, biological and porous materials built on \texttt{dolfin\_mech} and FEniCS: compositional architecture (meshing, kinematics, materials, operators, problems, time integration), $>$95\% test coverage, Sphinx documentation, Docker/Spack deployment, MPI compatibility (\href{https://github.com/SoftTissueMechaniX/fenicsoft}{github.com/SoftTissueMechaniX/fenicsoft}). Git review workflow used to supervise interns.
+  \item \textbf{Contributions} to \texttt{dolfin\_mech} (bug fixes, refactoring proposal, Sphinx documentation).
+  \item \textbf{Responsibilities:} Pôle Méca Internal Seminars co-organiser (\href{https://polemecanique.github.io/internal_seminars/}{polemecanique.github.io\/internal\_seminars}), student \textbf{supervision}, co-organiser of internal \textbf{git trainings}, group website developer (\href{https://softtissuemechanix.github.io}{https://softtissuemechanix.github.io}). 
+  \item \textbf{Collaborations:} LadHyX (Paris), SAINBIOSE (Saint-Etienne).
 }
 
 \cventry{Post-Doctoral Researcher}{Sept. 2025 – Nov. 2025}%
 {Univ. Bordeaux, CNRS, Bordeaux INP, I2M, UMR 5295}{%
-  \item Extended multi-compartment poromechanical models for biological soft tissues.
-  \item Students co-supervision.
-  \item HPC installation of FEniCSx (MCIA cluster).
+  \item Extended \textbf{multi-compartment poromechanical models} for biological soft tissues; student \textbf{co-supervision}; 
+  \item \textbf{HPC deployment} of FEniCSx (MCIA regional cluster) and methods for the whole team including them in tutorials documentation (\href{https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html}{th0maslavigne.github.io/FEniCSx\_GMSH\_tutorials}).
 }
 
-\cventry{Doctoral Researcher (AFR FNR Grant N°17013812)}{Sept. 2022 – June 2025}%
-{Legato Team (Univ. Luxembourg, Luxembourg) / IBHGC (ENSAM Paris, France) / I2M (Univ. Bordeaux, France)}{%
-  \item \textbf{Model Development:} Novel bi-compartment poromechanical framework distinguishing interstitial fluid from blood flow to simulate mechanically induced ischaemia and reactive hyperaemia.
-  \item \textbf{Experimental Campaign:} Gender-inclusive \textit{in vivo} campaign on 11 human volunteers combining controlled mechanical indentation with Laser Doppler Flowmetry (LDF).
-  \item \textbf{Numerical Innovation:} "Numerical Phantom" methodology using synthetic 3D porous microstructures and EDAC-DCPSE fluid dynamics to calculate effective permeability tensors \textit{in silico}.
-  \item \textbf{Open Access:} Systematic diffusion through public repositories, preprints and open-access publications.
-  \item \textbf{Collaborations:} LBTI (Lyon, France), FEMTO-ST (Besançon, France), Euler Institute (Lugano, Switzerland), LMPS (Gif-sur-Yvette, France).
+\cventry{Doctoral Researcher (AFR-FNR Grant N°17013812)}{Sept. 2022 – June 2025}%
+{Legato Team (Univ. Luxembourg) / IBHGC (ENSAM, Paris) / I2M (Univ. Bordeaux)}{%
+  \item \textbf{Model development:} bi-compartment poromechanical framework (TCAT-based, finite strain) distinguishing interstitial fluid from blood flow to simulate mechanically induced ischaemia and reactive hyperaemia.
+  \item \textbf{Experimental campaign:} gender-inclusive \textit{in vivo} campaign on 11 volunteers combining controlled indentation and Laser Doppler Flowmetry (ethics RCB 2023-A00418-37), with IBHGC (Paris) and LBTI (Lyon).
+  \item \textbf{Numerical innovation:} ``numerical phantom'' methodology using synthetic 3D porous microstructures and EDAC-DCPSE flow simulations to compute effective permeability tensors \textit{in silico}.
+  \item \textbf{HPC:} monolithic FEniCSx implementation (Taylor--Hood, MUMPS), deployed on Cassiopée (ENSAM) and AION (Uni.lu) clusters.
+  \item \textbf{Open science:} all codes, anonymized data and tutorials publicly released (\href{https://github.com/Th0masLavigne}{github.com/Th0masLavigne}).
+  \item \textbf{Collaborations:} LBTI (Lyon), FEMTO-ST (Besançon), Euler Institute (Lugano, Switzerland), LMPS (Gif-sur-Yvette).
 }
 
-\cventry{Research Intern}{Sept. 2021 – Sept. 2022}%
+\cventry{Research Intern (ENS International Mobility)}{Sept. 2021 – Sept. 2022}%
 {Legato Team (Univ. Luxembourg) \& LMPS (France) — Supervisor: Pr. S. Bordas}{%
-  \item \textit{Surrogate Modelling of Breast Tissue Deformation.} Adapted Digital Volume Correlation (DVC) techniques to capture breast deformation from medical CT-scans.
-  \item \textit{Inverse Deformation and Contact traction force field.} Inverse Finite Element simulations to identify traction force field of a deformed sample. Adaptation for an end-to-end pipeline: image processing, patient-specific meshing, inverse/forward hyper-elastic FEM.
-}
+  \item \textbf{Surrogate modelling of breast tissue deformation:} Finite Element-based Digital Volume Correlation for large deformations from CT scans.
+  \item \textbf{Inverse deformation and contact traction:} inverse Finite Element identification of material parameters and traction field; end-to-end pipeline (image processing, patient-specific meshing, inverse/forward hyperelastic material).
+} 
 
-\cventry{Research Intern}{Sept. 2020 – Aug. 2021}%
-{IBHGC (Ensam Paris, France) — Supervisor: Dr. P.-Y. Rohan}{%
-  \item \textit{Experimental investigation of skeletal muscle tissue response to compressive loads using consolidation theory.} Development and evaluation of a poromechanical framework applied to porcine muscle compression tests. Work contributed directly to the supervisor winning the 2021 Société de Biomécanique Young Investigator Award.
+\newpage
+
+\cventry{M2 Research Intern}{Sept. 2020 – Aug. 2021}%
+{IBHGC (ENSAM, Paris) — Supervisor: Dr. P.-Y. Rohan}{%
+  \item {Skeletal muscle under compression using consolidation theory:} \textbf{poromechanical framework evaluated} on porcine muscle confined compression tests. Contributed to the supervisor's 2021 Société de Biomécanique Young Investigator Award.
 }
 
 \cventry{Research Intern \& Mechanical Engineering Projects}{2019 – 2020}%
-{IBHGC (ENSAM Paris, France) \& LMT Laboratory (ENS Paris-Saclay, France)}{%
-  \item \textit{IBHGC (2020):} Modeling impact on pro rugby players (Supervisor: S. Laporte). Development of a Matlab model of the neck muscles to simulate head acceleration and concussion risks.
-  \item \textit{LMT (2019-2020):} Tomographic tracking of torsion on metamaterials (Supervisor: F. Hild) and digital volume correlation to compute strain fields. Resulted in the 2024 "Most Cited Paper Prize" from the \textit{Journal of Strain Analysis}.
+{IBHGC (ENSAM, Paris) \& LMT (ENS Paris-Saclay)}{%
+  \item \textbf{IBHGC (2020):} neck muscle model (Matlab) of head acceleration and concussion risk in professional rugby players (M1, Supervisor: S. Laporte).
+  \item \textbf{LMT (2019--2020):} tomographic torsion tests on pantographic metamaterials and multiscale DVC (L3, Supervisor: F. Hild) — 2024 Most Cited Paper Prize, \textit{J. Strain Analysis}.
 }
 
 % ---- PUBLICATIONS ----
@@ -208,42 +216,55 @@ Described by the PhD defense jury as an exceptional scientist positioned to beco
 
 \textbf{Peer-Reviewed Journal Articles}
 
-\pubentry{Sciumè, G., ..., \textbf{Lavigne, T.}, et al. \textit{A mathematical model for two-phase flow in confined environments: numerical solution and validation.} \textit{Int. J. Numer. Method. Fluids} \href{https://doi.org/10.1002/fld.70030}{DOI: 10.1002/fld.70030}}
+\pubentry{Abbad Andaloussi, M., Lontsie Zanmene, M., \textbf{Lavigne, T.}, Lubrano, V., Urcun, S., Hild, F., Bordas, S. (2026). \textit{Non-invasive mapping of glioblastoma mass effect using Digital Volume Correlation combined with MRI: proof-of-concept.} \textit{Brain Research Bulletin}, 242, 111991. \href{https://doi.org/10.1016/j.brainresbull.2026.111991}{DOI: 10.1016/j.brainresbull.2026.111991}, HALid: hal-05648161v1}
 
-\pubentry{\textbf{Lavigne, T.}, et al. (2025). \textit{Hierarchical poromechanical approach to investigate the impact of mechanical loading on human skin micro-circulation.} \textit{Int. J. Numer. Method. Biomed. Eng.} \href{https://doi.org/10.1002/cnm.70066}{DOI: 10.1002/cnm.70066}}
+\pubentry{Sciumè, G., Pi, H., Omari, A., \textbf{Lavigne, T.} (2026). \textit{A mathematical model for two-phase flow in confined environments: numerical solution and validation.} \textit{Int. J. Numer. Methods Fluids}, 98(3), 306--320. \href{https://doi.org/10.1002/fld.70030}{DOI: 10.1002/fld.70030}, HALid: hal-05406151v1}
 
-\pubentry{\textbf{Lavigne, T.}, et al. (2024). \textit{Poromechanical modelling of the time-dependent response of in vivo human skin during extension.} \textit{Int. J. Numer. Method. Biomed. Eng.} \href{https://doi.org/10.1002/cnm.70111}{DOI: 10.1002/cnm.70111}}
+\pubentry{\textbf{Lavigne, T.}, Urcun, S., Fromy, B., Josset-Lamaugarny, A., Lagache, A., Suarez-Afanador, C. A., Bordas, S. P. A., Rohan, P.-Y., Sciumè, G. (2025). \textit{Hierarchical poromechanical approach to investigate the impact of mechanical loading on human skin micro-circulation.} \textit{Int. J. Numer. Methods Biomed. Eng.}, e70066. \href{https://doi.org/10.1002/cnm.70066}{DOI: 10.1002/cnm.70066}, HALid: hal-05250618v1}
 
-\pubentry{\textbf{Lavigne, T.}, et al. (2023). \textit{Single and bi-compartment poro-elastic model of perfused biological soft tissues: FEniCSx implementation and tutorial.} \textit{J. Mech. Behav. Biomed. Mater.} \href{https://doi.org/10.1016/j.jmbbm.2023.105902}{DOI: 10.1016/j.jmbbm.2023.105902}}
+\pubentry{\textbf{Lavigne, T.}, Urcun, S., Jacquet, E., Chambert, J., Elouneg, A., Suarez-Afanador, C. A., Bordas, S. P. A., Sciumè, G., Rohan, P.-Y. (2025). \textit{Poromechanical modelling of the time-dependent response of in vivo human skin during extension.} \textit{Int. J. Numer. Methods Biomed. Eng.}, 41(12), e70111. \href{https://doi.org/10.1002/cnm.70111}{DOI: 10.1002/cnm.70111}, HALid: hal-05400221v1}
 
-\pubentry{\textbf{Lavigne, T.}, et al. (2023). \textit{Identification of material parameters and traction field for soft bodies in contact.} \textit{Comput. Methods Appl. Mech. Eng.} \href{https://doi.org/10.1016/j.cma.2023.115889}{DOI: 10.1016/j.cma.2023.115889}}
+\pubentry{\textbf{Lavigne, T.}, Urcun, S., Rohan, P.-Y., Sciumè, G., Baroli, D., Bordas, S. P. A. (2023). \textit{Single and bi-compartment poro-elastic model of perfused biological soft tissues: FEniCSx implementation and tutorial.} \textit{J. Mech. Behav. Biomed. Mater.}, 143, 105902. \href{https://doi.org/10.1016/j.jmbbm.2023.105902}{DOI: 10.1016/j.jmbbm.2023.105902}, HALid: hal-04668801v1}
 
-\pubentry{\textbf{Lavigne, T.}, et al. (2022). \textit{Digital Volume Correlation for Large Deformations of Soft Tissues: Pipeline and Proof of Concept.} \textit{J. Mech. Behav. Biomed. Mater.} \href{https://doi.org/10.1016/j.jmbbm.2022.105490}{DOI: 10.1016/j.jmbbm.2022.105490}}
+\pubentry{\textbf{Lavigne, T.}, Bordas, S. P. A., Lengiewicz, J. (2023). \textit{Identification of material parameters and traction field for soft bodies in contact.} \textit{Comput. Methods Appl. Mech. Eng.}, 406, 115889. \href{https://doi.org/10.1016/j.cma.2023.115889}{DOI: 10.1016/j.cma.2023.115889}, HALid: hal-05370526v1}
 
-\pubentry{\textbf{Lavigne, T.}, et al. (2022). \textit{Société de Biomécanique Young Investigator Award 2021: Numerical investigation of the time-dependent stress–strain mechanical behaviour of skeletal muscle tissue in the context of pressure ulcer prevention.} \textit{Clinical Biomechanics.} \href{https://doi.org/10.1016/j.clinbiomech.2022.105592}{DOI: 10.1016/j.clinbiomech.2022.105592} \textbf{(Société de Biomécanique Young Investigator Award 2021)}}
+\pubentry{\textbf{Lavigne, T.}, Mazier, A., Perney, A., Bordas, S. P. A., Hild, F., Lengiewicz, J. (2022). \textit{Digital Volume Correlation for large deformations of soft tissues: pipeline and proof of concept for the application to breast ex vivo deformations.} \textit{J. Mech. Behav. Biomed. Mater.}, 136, 105490. \href{https://doi.org/10.1016/j.jmbbm.2022.105490}{DOI: 10.1016/j.jmbbm.2022.105490}, HALid: hal-03792835v1}
 
-\pubentry{Auger, P., \textbf{Lavigne, T.}, et al. (2020). \textit{Poynting effects in pantographic metamaterial captured via multiscale DVC.} \textit{J. Strain Analysis.} \href{https://doi.org/10.1177/0309324720976625}{DOI: 10.1177/0309324720976625} \textbf{(Most Cited Paper Prize 2024)}}
+\pubentry{\textbf{Lavigne, T.}, Sciumè, G., Laporte, S., Pillet, H., Urcun, S., Wheatley, B., Rohan, P.-Y. (2022). \textit{Société de Biomécanique Young Investigator Award 2021: Numerical investigation of the time-dependent stress--strain mechanical behaviour of skeletal muscle tissue in the context of pressure ulcer prevention.} \textit{Clinical Biomechanics}, 93, 105592. \href{https://doi.org/10.1016/j.clinbiomech.2022.105592}{DOI: 10.1016/j.clinbiomech.2022.105592}, HALid: hal-03564324v1}
 
-\textbf{Preprints, Under Review \& Contributions}
+\pubentry{Auger, P., \textbf{Lavigne, T.}, Smaniotto, B., Spagnuolo, M., dell'Isola, F., Hild, F. (2020). \textit{Poynting effects in pantographic metamaterial captured via multiscale DVC.} \textit{J. Strain Analysis}. \href{https://doi.org/10.1177/0309324720976625}{DOI: 10.1177/0309324720976625} {(Most Cited Paper Prize 2024)}, HALid: hal-02974410v1}
 
-\pubentry{\textbf{Lavigne, T.}, et al. (2025). \textit{Synthetic Porous Microstructures: Automatic Design, Simulation, and Permeability Analysis.} \textit{arXiv:2502.14518}}
+\textbf{Preprints, Submitted \& Other Contributions}
 
-\pubentry{Abbad Andaloussi, M., ..., \textbf{Lavigne, T.}, et al. (202X) \textit{Quantification of Glioblastoma growth induced displacement using Digital Volume Correlation: A proof of concept.} \textbf{(Under review)}}
+\pubentry{\textcolor{black}{\textbf{Lavigne, T.}, Allain, J.-M. \textit{A poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells: theory, finite element implementation, and the role of the mechanical constraint.} \textbf{(In preparation)}}}
 
-\pubentry{Rajabi, ..., \textbf{Lavigne, T.}, et al. \textit{Physics-informed Dynamic Graph Convolutional Neural Network with Curriculum Learning for Pore-scale Flow Simulations.} \textbf{(In progress)} \href{https://hdl.handle.net/10993/57127}{hdl.handle.net/10993/57127}}
+\pubentry{Sciumè, G., \textbf{Lavigne, T.}, \& Gray, W. G. (2026). \textit{Mechanics of porous liquids with strain-dependent porosity.} \textit{Submitted to International Journal of Multiphase Flow} \textbf{(minor revision in progress)}. \href{https://doi.org/10.2139/ssrn.7274320}{DOI: 10.2139/ssrn.7274320} (SSRN preprint).}
 
-\pubentry{Kerachni, A., ..., \textbf{Lavigne, T.}, et al. (2024). \textit{MRI-based computational modeling of human cortical folding.} \textit{Scipedia.}}
+\pubentry{\textbf{Lavigne, T.}, Suarez-Afanador, C. A., Obeidat, A., Urcun, S. (2025). \textit{Synthetic porous microstructures: automatic design, simulation, and permeability analysis.} \href{https://arxiv.org/abs/2502.14518}{arXiv:2502.14518}, HALid: hal-05370488v1}
 
-\pubentry{Kerachni, A., \textbf{Lavigne, T.}, ..., et al. (202X). \textit{Open-source MRI-informed computational model
-of human cortical folding} \textbf{Submitted.}}
+\pubentry{Kerachni, A., \textbf{Lavigne, T.}, Urcun, S., Alenya, M., Camara, O., Lefèvre, J., Rousseau, F. (2024). \textit{MRI-based computational modeling of human cortical folding.} \textit{Scipedia. Conference proceeding.} }
+
+\pubentry{Kerachni, A., \textbf{Lavigne, T.}, et al. \textit{Open-source MRI-informed computational model of human cortical folding.} \textit{Submitted to Journal of Biomechanics} \textbf{under review}, HALid: hal-05370557v1}
+
+\pubentry{\textbf{Lavigne, T.} (2025). \textit{Biomechanical response of human skin: a hierarchical porous media framework.} PhD thesis, ENSAM / Université du Luxembourg. \href{https://th0maslavigne.github.io/resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf}{Manuscript}, HALid: tel-05351779v1}
+
+
 
 % ---- PATENTS ----
 \section{PATENTS \& INTELLECTUAL PROPERTY}
 
 \cventry{Co-Inventor — Neurosurgical Navigation System Using Physics-Informed Intraoperative Brain Deformation Tracking}{}%
-{Application Number: LU509777 (Luxembourg) — Status: Pending}{}
+{Application Number: LU509777 (Luxembourg) — Status: Accepted}{}
 
-\newpage
+% ---- SOFTWARE ----
+\section{SOFTWARE \& OPEN DATA}
+
+\begin{itemize}
+  \item \textbf{\texttt{fenicsoft}} (2025--, development lead): finite element library for soft, biological and porous materials, built on \texttt{dolfin\_mech}; unit \& integration tests ($>$95\% coverage), Sphinx docs, pre-commit (ruff, typing), Docker \& Spack, MPI. \href{https://github.com/SoftTissueMechaniX/fenicsoft}{github.com/SoftTissueMechaniX/fenicsoft}.
+  \item \textbf{Public repositories} (author \& maintainer): \href{https://github.com/Th0masLavigne/Dolfinx_Porous_Media}{Dolfinx\_Porous\_Media}, \href{https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials}{FEniCSx\_GMSH\_tutorials}, \href{https://github.com/Th0masLavigne/Skin_porous_modelling}{Skin\_porous\_modelling}, \href{https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement}{2-compartment-LDF}, \href{https://github.com/Th0masLavigne/Porous_media_Generation}{Porous\_media\_Generation}, \href{https://github.com/Th0masLavigne/mechanics_of_porous_liquids_with_strain-dependent_porosity}{Porous\_liquids}, including anonymized \textit{in vivo} data (GDPR), \textit{in silico} generation and simulation scripts. These resources initiated international collaborations (Univ. Leeds, IMT Atlantique).
+  \item \textbf{Contributions:} \texttt{dolfin\_mech} (M. Genet, LMS): MPI fixes, refactoring proposal, Sphinx documentation.
+\end{itemize}
+
 % ---- CONFERENCES & INVITED TALKS ----
 \section{CONFERENCES \& INVITED TALKS}
 
@@ -251,103 +272,117 @@ of human cortical folding} \textbf{Submitted.}}
 
 \noindent
 \begin{tabularx}{\linewidth}{lX}
-  Apr. 2026 & \textbf{Euromech 670} (France). — \textit{"Poromechanics to investigate the impact of mechanical loading on human skin microcirculation."} \\
-  Sept. 2024 & \textbf{EPUAP 2024} (Lausanne, Switzerland) — \textit{"Poro-elasticity to capture the time-dependent mechanical behaviour of in vivo human skin during an extension test."} \\
-  Apr. 2024 & \textbf{Journée scientifique F2M-MSP} (Polytechnique Saclay) — \textit{"Modélisation poro-élastique de la peau humaine in vivo."} \\
-  Aug. 2023 & \textbf{BSSM's 17th International Conference on Advances in Experimental Mechanics} (Glasgow) — \textit{"FE-based Heterogeneous Digital Volume Correlation to Measure Large Deformations of Breast's Soft Tissues."} \\
-  Feb. 2023 & \textbf{Journée scientifique de la F2M-MSP} (Jussieu Paris) — \textit{"Multiscale Modelling of the muscle."} \\
-  July 2022 & \textbf{9th World Congress of Biomechanics (WCB)} (Taipei) — \textit{"Towards real-time patient-specific breast simulations: from full-field information to surrogate model."} (Co-authored with Mazier A., et al.) \\
-  July 2022 & \textbf{9th World Congress of Biomechanics (WCB)} (Taipei) — \textit{"Modelling the apparent viscoelastic behaviour of passive muscle tissue under confined compression using a poroelastic framework."} \\
-  Oct. 2021 & \textbf{46th Congress of the Biomechanical Society.} (Saint-Etienne) - \textit{"The possible role of poro-elasticity in the apparent viscoelastic behaviour of passive muscle: a case study."} \\
+  June 2026 & \textbf{FEniCS 2026} (France) — \textit{``Poromechanics to investigate the impact of mechanical loading on human skin micro-circulation: a FEniCSx implementation.''} \\
+  Apr. 2026 & \textbf{Euromech Colloquium 670} (France) — \textit{``Poromechanics to investigate the impact of mechanical loading on human skin microcirculation.''} \\
+  Sept. 2024 & \textbf{EPUAP 2024} (Lausanne, Switzerland) — \textit{``Poro-elasticity to capture the time-dependent mechanical behaviour of in vivo human skin during an extension test.''} \\
+  Apr. 2024 & \textbf{Journée scientifique F2M-MSP} (École polytechnique) — \textit{``Modélisation poro-élastique de la peau humaine in vivo.''} \\
+  Aug. 2023 & \textbf{BSSM 17th Int. Conf. on Advances in Experimental Mechanics} (Glasgow, UK) — \textit{``FE-based heterogeneous Digital Volume Correlation to measure large deformations of breast soft tissues.''} \\
+  Feb. 2023 & \textbf{Journée scientifique F2M-MSP} (Jussieu, Paris) — \textit{``Multiscale modelling of the muscle.''} \\
+  July 2022 & \textbf{9th World Congress of Biomechanics} (Taipei) — \textit{``Towards real-time patient-specific breast simulations: from full-field information to surrogate model.''} (with Mazier A., et al.) \\
+  July 2022 & \textbf{9th World Congress of Biomechanics} (Taipei) — \textit{``Modelling the apparent viscoelastic behaviour of passive muscle tissue under confined compression using a poroelastic framework.''} \\
+  Oct. 2021 & \textbf{46th Congress of the Société de Biomécanique} (Saint-Étienne) — \textit{``The possible role of poro-elasticity in the apparent viscoelastic behaviour of passive muscle: a case study.''} \\
 \end{tabularx}
 
 \vspace{4pt}\noindent\textbf{Poster Presentations}
 
 \noindent
 \begin{tabularx}{\linewidth}{lX}
-  June 2024 & \textbf{PhD Day} (Luxembourg) — \textit{"Poromechanics to account for the interplay between the mechanical and biological responses for the human skin."} \textbf{(Best Poster Award, Rank 2nd)} \\
-  Apr. 2024 & \textbf{Interpore BeneLux 2024} — \textit{"Poromechanics to account for the time-dependent behaviour of human skin during extension tests."} (Also co-authored a 2nd poster on image-informed breast tumour models). \\
-  May 2023 & \textbf{18th Int. Symposium CMBBE} (Paris) — \textit{"On the feasibility of using FE-based Digital Volume Correlation to map breast deformation."} \\
+  June 2024 & \textbf{PhD Day} (Luxembourg) — \textit{``Poromechanics to account for the interplay between the mechanical and biological responses for the human skin.''} \textbf{(Best Poster Award, 2nd)} \\
+  Apr. 2024 & \textbf{Interpore BeNeLux 2024} — \textit{``Poromechanics to account for the time-dependent behaviour of human skin during extension tests.''} (and co-author of a poster on image-informed breast tumour models) \\
+  May 2023 & \textbf{18th Int. Symposium CMBBE} (Paris) — \textit{``On the feasibility of using FE-based Digital Volume Correlation to map breast deformation.''} \\
 \end{tabularx}
 
-\vspace{4pt}\noindent\textbf{Invited Research Visits}
+\vspace{4pt}\noindent\textbf{Research Visits}
 
 \noindent
 \begin{tabularx}{\linewidth}{lX}
-  Sept. 2026 & \textbf{INRIA, Rennes (France)} — Planned visiting with S. Urcun. \\
-  Dec. 2024 & \textbf{LKM, Erlangen (Germany)} — Invited international exchange to share PhD research findings and discuss brain mechanics with S. Budday team. \\
-  Sept. 2024 & \textbf{I2M, Bordeaux (France)} — Invited to co-host the FEniCSx/GMSH mini-symposium with G. Sciumè. \\
+  %Feb. 2027 & \textbf{Inria, Rennes (France)} — Research visit with S. Urcun. \\
+  Dec. 2024 & \textbf{LKM, FAU Erlangen (Germany)} — Invited exchange on brain mechanics with S. Budday's team. \\
+  Sept. 2024 & \textbf{I2M, Bordeaux (France)} — Invited to co-host the FEniCSx/GMSH training symposium with G. Sciumè. \\
 \end{tabularx}
 
-
-% ---- COMMITTEE ROLES & COMMUNITY ----
+% ---- ACADEMIC SERVICE ----
 \section{ACADEMIC SERVICE \& OPEN SCIENCE}
 
-\vspace{2pt}\noindent\textbf{Open Science \& Software Development}
 \begin{itemize}
-  \item \textbf{Software Development:} Progressed from tutorial creation to developing a standalone Python package for porous media modelling using FEniCSx. These resources initiated international collaborations (e.g., Univ. Leeds, IMT Atlantique). Currently developing a new package dedicated to soft tissue modelling.
-  \item \textbf{Public Repositories:} Maintainer of 5 active GitHub projects: \href{https://github.com/Th0masLavigne/Dolfinx_Porous_Media}{Dolfinx\_Porous\_Media}, \href{https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials}{FEniCSx\_GMSH\_tutorials}, \href{https://github.com/Th0masLavigne/Skin_porous_modelling}{Skin\_porous\_modelling}, \href{https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement}{2-compartment-LDF}, and \href{https://github.com/Th0masLavigne/Porous_media_Generation}{Synthetic Porous Media Generation}. These repositories include all in vivo anonymized experimental data, in silico generation scripts, and simulation models.
-  \item \textbf{Certification:} MOOC \textit{"Recherche reproductible : principes méthodologiques pour une science transparente"} (Inria / FUN-MOOC).
+  \item \textbf{Peer reviewer:} \textit{Journal of Biomechanics}, \textit{Applied Mathematical Modelling}.
+  \item \textbf{Event organization:}  Member of the organizing team of the \textit{Pôle Mécanique Seminars} series (LMS, since 2025). co-organizer \& animator of the FEniCSx--Gmsh Training Symposium (I2M Bordeaux, Sept. 2024); organizing committee helper, CMBBE 2023 (ENSAM Paris, May 2023).
+  \item \textbf{Reproducible research:} MOOC \textit{``Recherche reproductible : principes méthodologiques pour une science transparente''} (Inria / FUN-MOOC). Co-animator of the \textit{Git Training} workshop (LMS, 2026).
+  \item \textbf{Outreach:} outreach for high-school students via Eduscol; LMS biomechanics website (\url{softtissuemechanix.github.io}); formerly managed the Legato Team website and YouTube channel.
 \end{itemize}
 
-\vspace{2pt}\noindent\textbf{Academic Service \& Event Organization}
-\begin{itemize}
-  \item \textbf{Peer Reviewer:} Active reviewer for the \textit{Journal of Biomechanics} and \textit{Applied Mathematical Modelling}.
-  \item \textbf{Symposia \& Conferences:} Co-Organizer \& Animator of the FEniCSx-Gmsh Training Symposium (I2M Bordeaux, Sept. 2024). Organizing Committee Helper for the CMBBE 2023 Congress (ENSAM Paris, May 2023).
-\end{itemize}
-
-\vspace{2pt}\noindent\textbf{Scientific Outreach \& Communication}
-\begin{itemize}
-  \item \textbf{Publishing \& Education:} Co-authored the physics prep book \textit{Oraux corrigés et commentés de Physique-Chimie PSI/PSI*} (ELLIPSES). Conducted science outreach for high school students via Eduscol.
-  \item \textbf{Digital Media:} Developing the website for the joint LMS subgroup. Previously managed the Legato Team laboratory website and YouTube channel.
-\end{itemize}
-
-\newpage
 % ---- TEACHING & SUPERVISION ----
 \section{TEACHING \& SUPERVISION}
 
-\cventry{Student Co-Supervision}{2025 – 2026}%
-{LMS, École Polytechnique, CNRS, UMR 7649}{%
-  \item \textbf{Gaspard Deremble (L3):} Computational modelling of the cornea. Supervised the development of advanced meshing methods and the implementation of a hyper-elastic material parameter gradient to optimize and compare with experimental corneal inflation tests.
-  \item \textbf{Parsa Namazian (M1):} Poromechanics of hydrogels. Supervised the study of cellular realignment within hydrogels during contraction.
-  \item \textbf{Software Engineering Mentorship:} Trained both students in collaborative development practices (Git), emphasizing reproducibility, CI/CD testing, documentation via work items, and rigorous code review processes.
+\cventry{Student Supervision}{2024 – 2026}%
+{LMS (École polytechnique, CNRS) \& I2M (Univ. Bordeaux)}{%
+  \item \textbf{Lohitz Martinez De Marañon (L3, LMS, 2026):} computational modelling of an indented hydrogel — meshing and hyperelastic parameter identification compared with hydrogel indentation tests.
+  \item \textbf{Gaspard Deremble (L3, École polytechnique Bachelor, LMS, 2025--26):} computational modelling of the cornea — advanced meshing and hyperelastic parameter gradient compared with corneal inflation tests.
+  \item \textbf{Parsa Namazian (M1, LMS, 2025--26):} poromechanics of hydrogels — cell realignment during contraction.
+  \item \textbf{Matthieu Lacour (M2, I2M, 2024):} co-supervision of his M2 internship on micro-fluidic chip design; computational mentoring (FEniCS) during his PhD since 2025.
+  \item \textbf{Laura Liquette (contract researcher, I2M):} computational support for FEniCS-based Finite Element modelling.
+  \item Training of students in collaborative development (Git issues/branches, code review, testing, documentation).
 }
 
-\cventry{Research \& Computational Mentorship}{2024 – 2025}%
-{Univ. Bordeaux, CNRS, Bordeaux INP, I2M, UMR 5295}{%
-  \item \textbf{Matthieu Lacour (M2 \& PhD):} Co-supervised his M2 internship (2024) on micro-fluidic chips design, and currently providing advanced computational mentoring for his PhD (2025) on Finite Element modelling using FEniCS.
-  \item \textbf{Laura Liquette (Contractual Researcher):} Providing computational supervision and technical support for FEniCS-based Finite Element modelling.
+\cventry{Lecturer \& Teaching Assistant}{Jan. 2027}%
+{École polytechnique --- programme MELENCLI}{%
+  \item \textbf{Biomechanics} : \textit{Basis of continuum mechanics for the clinical track}.
 }
 
-\cventry{Lecturer \& Teaching Assistant}{2022 – 2025}%
-{ENSAM Paris}{%
-  \item Delivered \textbf{75 hours of teaching} across L3, M1, and M2 levels. 
-  \item Courses included: Mathematics (L3), Basics in Solid Mechanics (M1), Finite Element Modelling (M1), Experimental Methods (M2), and Dynamics (M2).
+\cventry{Lecturer \& Teaching Assistant (\textit{vacataire})}{2022 – 2025}%
+{ENSAM, Paris campus — apprenticeship engineering track (L3), Mechanics M1, national Master \textit{Ingénierie de la santé}, Biomechanics track (BME Paris, M2)}{%
+  \item \textbf{88 h TD-equivalent certified} (17 h lectures + 62.5 h tutorials), across three levels (L3, M1, M2) and three formats (lectures, tutorials, assessments), in mathematics, solid mechanics and biomechanics.
 }
-
-\cventry{Academic Tutor}{2020}%
-{ENS Paris-Saclay}{%
-  \item Provided tutored sessions for M1 students requiring additional academic support.
+\vspace{-2pt}
+{\small
+\noindent
+\begin{tabularx}{\linewidth}{@{}l X l l r@{}}
+  \toprule
+  \textbf{Year} & \textbf{Course} & \textbf{Level} & \textbf{Format} & \textbf{Hours} \\
+  \midrule
+  2022--23 & Production operations management (apprenticeship track) & L3 & Tutorial & 1.5 \\
+  2022--23 & Mathematical analysis (apprenticeship track) & L3 & Lect. / Tut. & 3 / 9 \\
+  2022--23 & Solid mechanics & M1 & Tutorial & 20 \\
+  2022--23 & Engineering science (Master \textit{Ingénierie de la santé}, biomechanics): Dynamics & M2 & Lect. / Tut. & 8 / 18 \\
+  2022--23 & Health science (Master \textit{Ingénierie de la santé}, biomechanics): Experimental Methods & M2 & Tutorial & 12 \\
+  2024--25 & Anatomy of the musculo-skeletal system & M2 & Tutorial & 2 \\
+  2024--25 & Mechanical behavior of biological tissues & M2 & Lecture & 1.25 \\
+  2024--25 & Mechanics of complex materials and modeling & M2 & Lecture & 2.5 \\
+  2024--25 & Mathematics for engineering & M2 & Lecture & 2.25 \\
+  \midrule
+  & \textbf{Total} & & & \textbf{17 Lect. + 62.5 Tut. = 88 h eq. TD} \\
+  \bottomrule
+\end{tabularx}
 }
+\vspace{2pt}
+{\small\noindent\textit{No teaching in 2023--24: as required by the cotutelle agreement, I was employed by the University of Luxembourg that year and the authorisation to hold a secondary teaching activity in France was not granted. Teaching resumed upon return to France (2024--25).}}
+\vspace{4pt}
 
-\cventry{Oral Examiner (\textit{Khôlleur})}{2018 – 2020}%
-{Lycée Hoche, Versailles}{%
-  \item Weekly oral examinations in Physics, Chemistry, and Engineering Sciences for \textit{classes préparatoires} students.
+\cventry{Other Teaching \& Training Activities (not counted in hours)}{2018 – present}%
+{Lycée Hoche (Versailles), ENS Paris-Saclay, I2M Bordeaux, LMS}{%
+  \item \textbf{Oral examiner (\textit{khôlleur}, 2018--2020):} weekly oral examinations in Physics, Chemistry and Engineering Sciences, \textit{classes préparatoires} PCSI/PSI*, Lycée Hoche.
+  \item \textbf{Academic tutor (2020):} tutoring of M1 students requiring additional support, ENS Paris-Saclay.
+  \item \textbf{Training in numerical tools:} co-organizer \& animator of the FEniCSx--Gmsh Training Symposium (I2M Bordeaux, 2024), co-animator of the \textit{Git Training} workshop (LMS, 2026); open-source FEniCSx/Gmsh tutorials.
+  \item \textbf{Textbook:} co-author of \textit{Oraux corrigés et commentés de Physique-Chimie PSI/PSI*} (Ellipses, 2026).
+  \item \textbf{Teaching project:} continuum mechanics, the finite element method and biomechanics, with a pedagogy based on numerical simulation and open resources.
 }
 
 % ---- TECHNICAL SKILLS & LANGUAGES ----
+\needspace{8\baselineskip}
 \section{TECHNICAL SKILLS \& LANGUAGES}
 
 \noindent
 \begin{tabularx}{\linewidth}{lX}
-  \textbf{Programming \& Software} & Python, FEniCSx, Matlab, C++ (Basic), Cast3M, Abaqus, Mathematica (AceFEM/AceGEN), CATIA, SolidWorks, Slicer3D, Git, HPC, \LaTeX \\[3pt]
-  \textbf{Specialised Methods} & Digital Volume Correlation (DVC), Finite Element Method (FEM), Medical Image Processing \\[3pt]
-  \textbf{Languages} & French (Native), English (CAE C1 Advanced), Spanish (Basic) \\
+  \textbf{Numerical mechanics} & FEniCS/FEniCSx, \texttt{dolfin\_mech}, Gmsh, deal.II (user), Cast3M, Abaqus, Mathematica (AceFEM/AceGEN) \\[3pt]
+  \textbf{Software engineering} & Python (advanced), Matlab, C++ (basic); Git workflows \& code review, pytest, CI/CD, pre-commit (ruff), Sphinx; Docker, Spack; MPI; HPC deployment (Cassiopée, AION, MCIA) \\[3pt]
+  \textbf{Specialised methods} & Poromechanics (multi-compartment, finite strain), inverse identification, Digital Volume Correlation (DVC), medical image processing (Slicer3D), \textit{in vivo} testing (indentation, extension, Laser Doppler Flowmetry) \\[3pt]
+  \textbf{Other} & CATIA, SolidWorks, \LaTeX \\[3pt]
+  \textbf{Languages} & French (native), English (CAE C1), Spanish (basic) \\
 \end{tabularx}
 
 % ---- PERSONAL INTERESTS ----
 \section{PERSONAL INTERESTS}
 
-\noindent Cycling \quad|\quad Scuba-Diving (3rd Level National License) \quad|\quad Skiing \quad|\quad Guitar \quad|\quad Photography
+\noindent Cycling \quad|\quad Scuba diving (3rd level national licence) \quad|\quad Skiing \quad|\quad Guitar \quad|\quad Photography
 
 \end{document}

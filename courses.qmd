@@ -1,0 +1,47 @@
+---
+title: "Course Resources"
+toc: false
+page-layout: full
+---
+
+<!-- Each course is a `teaching-card`: copy one block (from ::::: to :::::) to add a new one.
+     Same styles as teaching.qmd (section 9 of resources/style_css_files/styles.css). -->
+
+::: {.page-intro}
+Open teaching material for my courses: interactive course notes and tutorials, freely accessible.
+:::
+
+## {{< iconify fa-solid:book-open >}} Courses {.section-heading}
+
+::::: {.teaching-card .reveal}
+::: {.card-text}
+### Continuum mechanics for clinicians (MECENCLI)
+[École polytechnique — clinical track | Course notes in French]{.card-subtitle}
+
+Introduction to stresses, strains, boundary conditions and constitutive laws of soft tissues, for students of the clinical track. The figures are interactive: students pull on the arrows of a drawing (imposed forces or displacements) and watch which terms of the stress or strain matrix light up, with symbols only (σ<sub>xx</sub>, C<sub>xy</sub>…), no numbers.
+
+-   Stresses, strains, small strains
+-   Boundary conditions and classical tests
+-   Constitutive laws, growth and remodelling of living tissues
+
+::: {.btn-row}
+[{{< iconify fa6-solid:shapes >}} Open the course (FR)](teaching/mecencli/index.qmd){.btn .btn-primary .btn-sm}
+:::
+:::
+:::::
+
+## {{< iconify fa-solid:laptop-code >}} Tutorials {.section-heading}
+
+::::: {.teaching-card .reveal}
+::: {.card-text}
+### FEniCSx & GMSH tutorials
+[Online tutorials and Jupyter notebooks]{.card-subtitle}
+
+Finite element modelling with **FEniCSx** and meshing with **GMSH**: installation (local, Docker, Spack for HPC) and worked examples.
+
+::: {.btn-row}
+[{{< iconify fa-solid:globe >}} Tutorial website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
+[{{< iconify ion:logo-github >}} GitHub repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git){.btn .btn-outline-primary .btn-sm}
+:::
+:::
+:::::

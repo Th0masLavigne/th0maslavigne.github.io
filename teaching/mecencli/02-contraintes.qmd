@@ -1,0 +1,249 @@
+---
+title: "2. Contraintes"
+subtitle: "Les efforts à l'intérieur de la matière"
+description: "Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, équilibre local."
+---
+
+## Le vecteur contrainte
+
+Coupons (par la pensée) un objet chargé. Sur une petite **facette** de surface $\mathrm{d}S$, la matière située d'un côté exerce une force $\mathrm{d}\vect{F}$ sur la matière située de l'autre côté. On définit le **vecteur contrainte** :
+
+$$
+\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S}
+\qquad \text{(une force par unité de surface, en pascals).}
+$$
+
+La facette est repérée par sa **normale** $\vect{n}$ : un vecteur perpendiculaire à la surface, sortant, et **unitaire** ($\lVert\vect{n}\rVert = 1$).
+
+::: {.meca widget="coupure"}
+:::
+
+### Le tenseur des contraintes
+
+Le vecteur contrainte dépend de l'orientation de la facette. Cauchy a montré que cette dépendance est **linéaire** : il existe une matrice $3\times 3$, le **tenseur des contraintes** $\tens{\sigma}$, telle que
+
+$$
+\boxed{\;\vect{T} = \tens{\sigma}\cdot\vect{n}\;}
+\qquad
+\tens{\sigma} = \begin{bmatrix}
+\sigma_{xx} & \sigma_{xy} & \sigma_{xz}\\
+\sigma_{yx} & \sigma_{yy} & \sigma_{yz}\\
+\sigma_{zx} & \sigma_{zy} & \sigma_{zz}
+\end{bmatrix}.
+$$
+
+Ici $\vect{n}$ indique **seulement une direction** : le résultat ne doit pas dépendre de la « longueur » de $\vect{n}$. C'est pour cela qu'on impose $\lVert\vect{n}\rVert = 1$ : avec $\vect{n} = 2\vect{e}_x$ on trouverait un vecteur contrainte deux fois trop grand.
+
+::: {.callout-tip collapse="true"}
+## Rappel : multiplier une matrice par un vecteur
+Chaque composante du résultat = une **ligne** de la matrice « fois » la **colonne** du vecteur, terme à terme, puis on additionne.
+
+::: {.meca widget="produit-matrice-vecteur"}
+:::
+:::
+
+## Lire la matrice : les faces d'un petit cube
+
+Prenons un petit cube dont les faces sont normales aux axes. Sur la face de normale $\vect{n} = \vect{e}_x$, le vecteur contrainte s'obtient en multipliant $\tens{\sigma}$ par $\vect{e}_x$ :
+
+::: {.meca widget="produit-matrice-vecteur" matrice="σ" indices="xyz" vecteur="e_x" resultat="T" schema="cube"}
+:::
+
+Multiplier par $\vect{e}_x$ « extrait » la **première colonne** de $\tens{\sigma}$ :
+
+$$
+\vect{T}(\vect{e}_x) = \sigma_{xx}\,\vect{e}_x + \sigma_{yx}\,\vect{e}_y + \sigma_{zx}\,\vect{e}_z .
+$$
+
+- $\sigma_{xx}$ est la partie **normale** (perpendiculaire à la face) : on la note $\sigma_n$ ;
+- $\sigma_{yx}$ et $\sigma_{zx}$ forment la partie **tangentielle** (dans le plan de la face) : le **cisaillement** $\vect{\tau}$.
+
+Sur la face opposée, de normale $-\vect{e}_x$, on trouve $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$ : les deux faces sont tirées en sens opposés, le cube est en équilibre.
+
+::: {.meca widget="contraintes-2d"}
+**À essayer.** Tirez la flèche de droite vers la droite : seul $\sigma_{xx}$ s'allume. Tirez-la maintenant vers le haut : $\sigma_{yx}$ apparaît… et les faces du haut et du bas se chargent **toutes seules**. L'équilibre des moments du petit cube l'impose.
+:::
+
+### Pourquoi la matrice est symétrique
+
+Si seules les faces $\pm x$ portaient du cisaillement vertical, ces deux forces formeraient un **couple** et feraient tourner le cube. Pour un cube élémentaire (taille → 0), l'équilibre des moments impose donc un cisaillement « complémentaire » sur les faces $\pm y$ :
+
+$$
+\sigma_{xy} = \sigma_{yx}, \qquad \sigma_{xz} = \sigma_{zx}, \qquad \sigma_{yz} = \sigma_{zy}.
+$$
+
+::: {.callout-important}
+## $\tens{\sigma}$ est symétrique
+Il n'y a que **6 composantes indépendantes** : 3 contraintes normales ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) et 3 cisaillements ($\sigma_{xy}, \sigma_{xz}, \sigma_{yz}$).
+:::
+
+## Que signifie chaque terme ?
+
+| Terme | Signification |
+|:--|:--|
+| $\sigma_{xx}$, $\sigma_{yy}$, $\sigma_{zz}$ | contrainte **normale** sur la facette de normale $\vect{e}_x$, $\vect{e}_y$, $\vect{e}_z$ — positive en **traction**, négative en **compression** |
+| $\sigma_{xy} = \sigma_{yx}$ | **cisaillement** sur la facette de normale $\vect{e}_y$ dans la direction $\vect{e}_x$ (ou sur la facette de normale $\vect{e}_x$ dans la direction $\vect{e}_y$) |
+| $\sigma_{xz} = \sigma_{zx}$ | cisaillement entre les directions $x$ et $z$ |
+| $\sigma_{yz} = \sigma_{zy}$ | cisaillement entre les directions $y$ et $z$ |
+
+Règle de lecture : $\sigma_{ij}$ = composante **selon $\vect{e}_i$** du vecteur contrainte sur la facette **de normale $\vect{e}_j$** (ligne = direction de la force, colonne = orientation de la facette).
+
+::: {.meca widget="composantes-3d"}
+:::
+
+## Quelques états de contrainte
+
+Les boutons de la figure plus haut donnent ces états. En deux dimensions :
+
+::: {.panel-tabset}
+
+### Traction simple
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}
+\quad\Rightarrow\quad
+\vect{T}(\vect{e}_x) = \sigma\,\vect{e}_x, \qquad \vect{T}(\vect{e}_y) = \vect{0}.
+$$
+
+On tire selon $x$ ($\sigma > 0$) ou on comprime ($\sigma < 0$). Les faces latérales sont libres.
+
+### Cisaillement pur
+
+$$
+\tens{\sigma} = \begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}
+\quad\Rightarrow\quad
+\vect{T}(\vect{e}_x) = \tau\,\vect{e}_y, \qquad \vect{T}(\vect{e}_y) = \tau\,\vect{e}_x.
+$$
+
+Les vecteurs contrainte sont **dans le plan** des faces : uniquement du cisaillement.
+
+### Biaxial
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}
+\quad\Rightarrow\quad
+\vect{T}(\vect{e}_x) = \sigma\,\vect{e}_x, \qquad \vect{T}(\vect{e}_y) = \sigma\,\vect{e}_y
+\qquad (\text{si } \sigma_{zz} = 0).
+$$
+
+Typique des membranes (peau, péricarde) tirées dans leur plan.
+
+### Pression
+
+$$
+\tens{\sigma} = -p\,\Id
+\quad\Rightarrow\quad
+\vect{T}(\vect{n}) = -p\,\vect{n} \quad \text{pour toute facette.}
+$$
+
+La matière est comprimée de la même façon dans toutes les directions : c'est l'état d'un fluide au repos.
+
+:::
+
+## Facette inclinée : normale et cisaillement dépendent de l'orientation
+
+Reprenons la **traction simple** et regardons une facette inclinée à 45°, de normale $\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)$ et de vecteur tangent $\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)$ :
+
+$$
+\vect{T} = \tens{\sigma}\cdot\vect{n} = \frac{1}{\sqrt2}\begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}
+= \frac{\sigma}{\sqrt2}\,\vect{e}_x
+= \frac{\sigma}{2}\,\vect{n} - \frac{\sigma}{2}\,\vect{t}.
+$$
+
+Une traction « pure » sur les faces du cube produit donc **du cisaillement** sur les facettes inclinées. Inversement, pour le cisaillement $\tens{\sigma} = \begin{bmatrix}0&\tau\\\tau&0\end{bmatrix}$, on trouve $\vect{T} = \tau\,\vect{n}$ sur la facette à 45° (purement normal !) et $\vect{T} = -\tau\,\vect{n}$ sur la facette à −45°.
+
+::: {.callout-important}
+## Normale ou cisaillement ? Cela dépend de la facette regardée
+L'état de contrainte $\tens{\sigma}$ est le même ; ce sont ses **composantes** sur une facette qui changent avec l'orientation de celle-ci.
+:::
+
+::: {.meca widget="contraintes-2d" facette="oui" mohr="oui"}
+**À essayer.** Faites tourner la normale $\vect{n}$ (point jaune) : le produit $\tens{\sigma}\cdot\vect{n}$ se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton « Directions principales » cherche une facette sans cisaillement.
+:::
+
+## Directions principales
+
+Comme $\tens{\sigma}$ est **symétrique**, on peut toujours trouver une base orthonormée $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ dans laquelle il n'a **plus de terme hors diagonale** :
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma_I & 0 & 0\\ 0 & \sigma_{II} & 0\\ 0 & 0 & \sigma_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
+$$
+
+- Les facettes de normales $\vect{E}_I$, $\vect{E}_{II}$, $\vect{E}_{III}$ ne subissent **aucun cisaillement** : leur vecteur contrainte est purement normal.
+- $\vect{E}_I, \vect{E}_{II}, \vect{E}_{III}$ sont les **directions principales** et $\sigma_I, \sigma_{II}, \sigma_{III}$ les **contraintes principales**.
+
+::: {.callout-warning}
+## La base principale dépend de $\tens{\sigma}$
+Elle change d'un point à l'autre de l'objet, et d'un chargement à l'autre.
+:::
+
+| État | Directions principales | $\tens{\sigma}$ dans cette base |
+|:--|:--|:--|
+| Traction simple | $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$ | $\mathrm{diag}(\sigma, 0, 0)$ |
+| Cisaillement | $\vect{E}_I = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$, $\vect{E}_{II} = \tfrac{1}{\sqrt2}(\vect{e}_x - \vect{e}_y)$, $\vect{e}_z$ | $\mathrm{diag}(\tau, -\tau, 0)$ |
+| Biaxial égal | **toute** base contenant $\vect{e}_z$ | $\mathrm{diag}(\sigma, \sigma, 0)$ |
+
+La base principale n'est pas unique seulement lorsque deux (ou trois) contraintes principales sont égales.
+
+## Cercle de Mohr et rupture
+
+Toutes les paires (contrainte normale $\sigma_n$, cisaillement $\tau$) possibles sur les facettes passant par un point se trouvent dans la zone délimitée par **trois cercles** construits sur $\sigma_I$, $\sigma_{II}$, $\sigma_{III}$ (les **cercles de Mohr**). En deux dimensions, la figure ci-dessus trace l'unique cercle : quand la facette tourne, le point $(\sigma_n, \tau)$ parcourt le cercle.
+
+- Le **plus grand cisaillement** possible est le rayon du plus grand cercle : $\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})$.
+- Les **critères de rupture** comparent ces grandeurs à ce que le matériau supporte (cisaillement maximal, traction maximale…).
+
+## La contrainte de von Mises
+
+Les logiciels de simulation affichent souvent une seule « carte de contrainte » : la **contrainte équivalente de von Mises**
+
+$$
+\sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}.
+$$
+
+::: {.callout-warning}
+## Ce que dit (et ne dit pas) von Mises
+$\sigma_{VM}$ indique **où** les contraintes (de cisaillement) sont fortes, mais **pas leur direction**, ni s'il s'agit de traction ou de compression. Elle est **nulle pour une pression pure** ($\sigma_I = \sigma_{II} = \sigma_{III}$).
+:::
+
+## Équilibre local
+
+Pour un point matériel, Newton s'écrit $m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{voisins}}$. Pour un petit volume de matière, les forces des « voisins » sont les vecteurs contrainte sur ses faces ; leur bilan fait apparaître une **dérivée spatiale** de $\tens{\sigma}$, la divergence :
+
+$$
+\rho\,\vect{\gamma} = \vect{f}_{\text{vol}} + \dive\tens{\sigma} .
+$$
+
+Par exemple, selon $x$ :
+
+$$
+\rho\,\gamma_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z}.
+$$
+
+À l'équilibre statique, $\vect{\gamma} = \vect{0}$ : $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$. Si $\tens{\sigma}$ est le même partout (état homogène) et sans force de volume, l'équilibre est automatiquement satisfait.
+
+## À retenir
+
+::: {.callout-important}
+## L'essentiel
+- Sur une facette de normale $\vect{n}$ : $\vect{T} = \tens{\sigma}\cdot\vect{n}$ ; la colonne $j$ de $\tens{\sigma}$ est le vecteur contrainte sur la facette de normale $\vect{e}_j$.
+- $\tens{\sigma}$ est **symétrique** (équilibre des moments) : 6 composantes indépendantes.
+- Diagonale = contraintes **normales** (traction > 0, compression < 0) ; hors diagonale = **cisaillements**.
+- Normal et cisaillement dépendent de l'orientation de la facette ; dans la **base principale**, il n'y a plus de cisaillement.
+:::
+
+## Pour vérifier
+
+::: {.callout-note collapse="true"}
+## On ne charge que la face de droite d'un cube, tangentiellement. Est-ce possible à l'équilibre ?
+Non. Il faut un effort opposé sur la face de gauche (équilibre des forces) **et** des cisaillements sur les faces du haut et du bas (équilibre des moments) : $\sigma_{xy} = \sigma_{yx}$.
+:::
+
+::: {.callout-note collapse="true"}
+## En traction simple selon $x$, y a-t-il du cisaillement dans le matériau ?
+Pas sur les faces normales aux axes, mais **oui** sur les facettes inclinées : à 45°, la partie tangentielle vaut $\sigma/2$ en valeur absolue. C'est le cisaillement maximal.
+:::
+
+::: {.callout-note collapse="true"}
+## Que vaut la contrainte de von Mises dans un tissu soumis à une pression uniforme ?
+Zéro : les trois contraintes principales sont égales à $-p$. Pourtant le tissu est comprimé — d'où l'intérêt de regarder aussi les contraintes principales.
+:::

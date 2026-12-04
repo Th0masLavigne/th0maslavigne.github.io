@@ -1,0 +1,190 @@
+---
+title: "3. Déformations"
+subtitle: "Décrire un changement de forme"
+description: "Configurations, transformation, déplacement, gradient de la transformation F, tenseur des dilatations C, interprétation, volume, Green-Lagrange."
+---
+
+## Rappel : du ressort au solide
+
+Pour un ressort, $\vect{F} = k\,(\vect{x} - \vect{x}_0)$ : la force est proportionnelle à l'**écart à la position d'équilibre**. Pour un solide :
+
+- la force devient la **contrainte** : $\vect{F} \;\to\; \tens{\sigma}$, avec $\vect{T} = \tens{\sigma}\cdot\vect{n}$ et $\vect{F} = \iint \tens{\sigma}\cdot\vect{n}\,\mathrm{d}S$ ([chapitre 2](02-contraintes.qmd)) ;
+- l'allongement devient la **déformation** : $\vect{x} - \vect{x}_0 \;\to\; \tens{C}$ ou $\tens{\varepsilon}$ (ce chapitre et le suivant).
+
+## Configurations et transformation
+
+On compare deux états de l'objet :
+
+- la **configuration de référence** (non déformée) : un point matériel y est repéré par $\vect{X}$, dans la base $(\vect{E}_x, \vect{E}_y, \vect{E}_z)$ ;
+- la **configuration actuelle** (déformée) : le même point est en $\vect{x}$, dans la base $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$.
+
+La **transformation** $\phi$ envoie chaque point de la référence sur sa position actuelle :
+
+$$
+\vect{x} = \vect{\phi}(\vect{X}, t).
+$$
+
+Le **déplacement** d'un point est $\vect{u} = \vect{x} - \vect{X}$.
+
+::: {.meca widget="configurations"}
+**À essayer.** Comparez les trois boutons : avec une translation ou une rotation, la grille tracée sur la matière reste une grille de carrés identiques ; avec une déformation, elle se courbe. Déplacez $X$ : le petit carré voisin devient un parallélogramme différent selon l'endroit, décrit par $\tens{F}(X)$ (section suivante).
+:::
+
+::: {.callout-warning}
+## Le déplacement ne suffit pas à mesurer une déformation
+$\vect{u}$ contient aussi les **mouvements de corps rigide** (translations et rotations), qui ne déforment pas la matière. Il faut un outil qui ne voie que les changements de **longueurs** et d'**angles**.
+:::
+
+## Comment s'écartent deux points voisins ? Le gradient $\tens{F}$
+
+Considérons deux points voisins, séparés par $\Delta\vect{X} = \vect{X}' - \vect{X}$ dans la référence et par $\Delta\vect{x} = \vect{x}' - \vect{x}$ dans la configuration actuelle :
+
+$$
+\Delta\vect{x} = \vect{\phi}(\vect{X} + \Delta\vect{X}) - \vect{\phi}(\vect{X}).
+$$
+
+C'est exactement la situation de la dérivée, $f'(x) = \lim\limits_{\mathrm{d}x\to 0} \dfrac{f(x+\mathrm{d}x) - f(x)}{\mathrm{d}x}$ : quand les points sont très proches,
+
+$$
+\Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}
+\qquad\text{avec}\qquad
+\tens{F} = \grad\vect{\phi} =
+\begin{bmatrix}
+\dfrac{\partial\phi_x}{\partial X} & \dfrac{\partial\phi_x}{\partial Y} & \dfrac{\partial\phi_x}{\partial Z}\\[2mm]
+\dfrac{\partial\phi_y}{\partial X} & \dfrac{\partial\phi_y}{\partial Y} & \dfrac{\partial\phi_y}{\partial Z}\\[2mm]
+\dfrac{\partial\phi_z}{\partial X} & \dfrac{\partial\phi_z}{\partial Y} & \dfrac{\partial\phi_z}{\partial Z}
+\end{bmatrix}.
+$$
+
+$\tens{F}$ est le **gradient de la transformation**. Il ne contient plus les translations (une translation ajoute la même chose à $\vect{x}$ et $\vect{x}'$), mais il contient **encore les rotations**.
+
+## Changements de longueur : le tenseur des dilatations $\tens{C}$
+
+Mesurons les longueurs au carré, avec le produit scalaire (voir l'[annexe](annexe-outils-math.qmd)) :
+
+$$
+L^2 = \Delta\vect{X}\cdot\Delta\vect{X}, \qquad \ell^2 = \Delta\vect{x}\cdot\Delta\vect{x} .
+$$
+
+Comme $\Delta\vect{x} = \tens{F}\,\Delta\vect{X}$ :
+
+$$
+\ell^2 = \trans{(\tens{F}\,\Delta\vect{X})}\,(\tens{F}\,\Delta\vect{X}) = \trans{\Delta\vect{X}}\;\underbrace{\trans{\tens{F}}\,\tens{F}}_{\tens{C}}\;\Delta\vect{X}.
+$$
+
+On obtient le **tenseur des dilatations** (de Cauchy-Green droit) :
+
+$$
+\boxed{\;\tens{C} = \trans{\tens{F}}\,\tens{F}\;}
+$$
+
+$\tens{C}$ est **symétrique** ($C_{xy} = C_{yx}$…) et ne voit plus les rotations : une rotation ne change ni les longueurs ni les angles.
+
+::: {.meca widget="deformations-2d"}
+**À essayer.** Tirez l'extrémité de la flèche verte (le segment qui était selon $\vect{E}_x$) ou de la flèche rose (selon $\vect{E}_y$) ; faites glisser l'intérieur du carré (translation) ou la flèche ronde (rotation). Observez : une translation ne change pas $\tens{F}$ ; une rotation change $\tens{F}$ mais **pas** $\tens{C}$. Cliquez un terme de $\tens{C}$ pour voir sa signification sur le dessin.
+:::
+
+## Interpréter les termes de $\tens{C}$
+
+### La diagonale : des dilatations
+
+Prenons un petit segment initialement selon $\vect{E}_x$ : $\Delta\vect{X} = L\,\vect{E}_x$. Alors
+
+$$
+\ell^2 = \trans{\Delta\vect{X}}\,\tens{C}\,\Delta\vect{X} = C_{xx}\,L^2
+\qquad\Rightarrow\qquad
+C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
+$$
+
+où $\lambda_x = \ell / L$ est la **dilatation** (ou étirement) d'un segment initialement selon $\vect{E}_x$. De même $C_{yy} = \lambda_y^2$, $C_{zz} = \lambda_z^2$.
+
+- $C_{xx} = 1$ : la longueur ne change pas ($\ell = L$)…
+- … mais **attention** : cela ne veut pas dire que le segment est resté selon $\vect{E}_x$ (il a pu tourner).
+- Les dilatations sont toujours **positives** : $\lambda > 0$.
+
+### Hors diagonale : des glissements
+
+Les termes diagonaux ne disent pas si deux segments initialement **perpendiculaires** le restent. Prenons $\vect{A} = L_y\,\vect{E}_y$ et $\vect{B} = L_x\,\vect{E}_x$ (donc $\vect{A}\cdot\vect{B} = 0$), qui deviennent $\vect{a}$ et $\vect{b}$ :
+
+$$
+\vect{a}\cdot\vect{b} = \trans{\vect{A}}\,\tens{C}\,\vect{B} = L_x L_y\, C_{xy}
+\qquad\text{peut être}\neq 0.
+$$
+
+Si l'angle entre $\vect{a}$ et $\vect{b}$ vaut $\tfrac{\pi}{2} - \theta$ ($\theta$ : **angle de glissement**), alors $\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\,\lVert\vect{b}\rVert\,\sin\theta$ avec $\lVert\vect{a}\rVert = \lambda_y L_y$ et $\lVert\vect{b}\rVert = \lambda_x L_x$ :
+
+$$
+\sin\theta = \frac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}.
+$$
+
+| Terme | Signification |
+|:--|:--|
+| $C_{xx}$, $C_{yy}$, $C_{zz}$ | dilatation **au carré** d'un segment initialement selon $\vect{E}_x$, $\vect{E}_y$, $\vect{E}_z$ |
+| $C_{xy}$, $C_{xz}$, $C_{yz}$ | **glissement** entre deux segments initialement selon les deux axes concernés |
+
+::: {.callout-important}
+## Sans déformation, $\tens{C} = \Id$
+Diagonale égale à 1 (longueurs conservées), hors diagonale nulle (angles droits conservés). Vrai aussi pour une translation ou une rotation.
+:::
+
+## Directions principales et volume
+
+$\tens{C}$ étant symétrique (comme $\tens{\sigma}$), il existe en chaque point une base locale $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ dans laquelle ses termes hors diagonale sont nuls :
+
+$$
+\tens{C} = \begin{bmatrix}\lambda_I^2 & 0 & 0\\ 0 & \lambda_{II}^2 & 0\\ 0 & 0 & \lambda_{III}^2\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
+$$
+
+Ce sont les **directions principales** ; $\lambda_I$, $\lambda_{II}$, $\lambda_{III}$ sont les **dilatations principales** : un petit cube orienté selon ces directions devient un pavé droit, sans glissement.
+
+Le changement local de **volume** est donné par
+
+$$
+J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}} .
+$$
+
+$J > 1$ : le volume augmente ; $J < 1$ : il diminue ; $J = 1$ : transformation **isochore** (matériau incompressible, comme beaucoup de tissus mous gorgés d'eau).
+
+## Le tenseur de Green-Lagrange
+
+On rencontre souvent
+
+$$
+\tens{e} = \tfrac{1}{2}\left(\tens{C} - \Id\right),
+$$
+
+par exemple :
+
+$$
+e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\frac{\ell_x^2}{L_x^2} - 1\right).
+$$
+
+- **Avantage** : $\tens{e} = \tens{0}$ quand il ne se passe rien (alors que $\tens{C} = \Id$).
+- **Inconvénient** : son interprétation géométrique est moins directe que celle de $\tens{C}$.
+
+## À retenir
+
+::: {.callout-important}
+## L'essentiel
+- $\vect{x} = \vect{\phi}(\vect{X})$, $\vect{u} = \vect{x} - \vect{X}$ ; $\tens{F} = \grad\vect{\phi}$ transporte les petits segments : $\Delta\vect{x} = \tens{F}\,\Delta\vect{X}$.
+- $\tens{F}$ ignore les translations mais pas les rotations ; $\tens{C} = \trans{\tens{F}}\tens{F}$ ignore les deux.
+- Diagonale de $\tens{C}$ : dilatations au carré ; hors diagonale : glissements.
+- $J = \det\tens{F}$ : variation de volume.
+:::
+
+## Pour vérifier
+
+::: {.callout-note collapse="true"}
+## Un tissu tourne sans se déformer. Que valent $\tens{F}$ et $\tens{C}$ ?
+$\tens{F}$ est la matrice de rotation (différente de $\Id$), mais $\tens{C} = \trans{\tens{F}}\tens{F} = \Id$ : aucune déformation. Essayez le bouton « Rotation » de la figure.
+:::
+
+::: {.callout-note collapse="true"}
+## $C_{xx} = 1$ en un point. Le segment selon $\vect{E}_x$ est-il resté horizontal ?
+Pas forcément : $C_{xx} = 1$ dit seulement que sa **longueur** n'a pas changé. Il a pu tourner, et former un autre angle avec ses voisins ($C_{xy} \neq 0$).
+:::
+
+::: {.callout-note collapse="true"}
+## Pourquoi $J$ ne peut-il pas être négatif ?
+$J < 0$ voudrait dire qu'un petit volume a été « retourné » (traversé par lui-même), ce qui est physiquement impossible. $J = 0$ voudrait dire qu'il a été écrasé à volume nul.
+:::

@@ -1,0 +1,51 @@
+# =====================================================================
+# Options shared by every page of the MECENCLI course (this folder).
+# The interactive figures are declared in the pages with
+#     ::: {.meca widget="…"}
+#     :::
+# and drawn by the scripts below (assets/mw-*.js). See assets/README.md.
+# =====================================================================
+lang: fr
+# French typography: non-breaking spaces before : ; ? ! (see the file for details)
+filters:
+  - assets/french-typo.lua
+toc: true
+toc-depth: 2
+toc-title: "Sur cette page"
+number-sections: false
+crossref:
+  eq-prefix: "éq."
+format:
+  html:
+    css: assets/meca-widgets.css
+    # Notations shared by all pages (vectors, tensors), usable in $…$ everywhere,
+    # including headings and the table of contents. Defined in the MathJax
+    # configuration so that they are known before anything is typeset.
+    include-in-header:
+      - text: |
+          <script>
+          window.MathJax = { tex: { macros: {
+            vect: ["\\vec{#1}", 1],
+            tens: ["\\underline{\\underline{#1}}", 1],
+            Id: "\\underline{\\underline{1}}",
+            trans: ["{}^{t}\\mkern2mu #1", 1],
+            grad: "\\nabla",
+            dive: "\\operatorname{div}",
+            tr: "\\operatorname{tr}"
+          } } };
+          </script>
+    include-after-body:
+      - text: |
+          <script src="assets/mw-core.js"></script>
+          <script src="assets/mw-produit.js"></script>
+          <script src="assets/mw-coupure.js"></script>
+          <script src="assets/mw-contraintes.js"></script>
+          <script src="assets/mw-composantes.js"></script>
+          <script src="assets/mw-configurations.js"></script>
+          <script src="assets/mw-deformations.js"></script>
+          <script src="assets/mw-gradient.js"></script>
+          <script src="assets/mw-essais.js"></script>
+          <script src="assets/mw-cl.js"></script>
+          <script src="assets/mw-materiau.js"></script>
+          <script src="assets/mw-courbe.js"></script>
+          <script src="assets/mw-etapes.js"></script>

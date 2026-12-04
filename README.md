@@ -21,6 +21,8 @@ Most updates only touch **one data file** — no HTML, no CSS:
 | change the home-page carousel      | `resources/carousel/carousel.yml`                        |
 | edit home text, cards, map places  | `index.qmd` (map places: the `labs` / `conferences` lists) |
 | teaching, appointments             | `teaching.qmd`, `education.qmd` (copy a card block)       |
+| add a course to *Academia → Course Resources* | `courses.qmd` (copy a card block) |
+| the MECENCLI course (chapters, interactive figures) | `teaching/mecencli/` — see `teaching/mecencli/README.md` |
 | menu, footer, site title           | `_quarto.yml`                                            |
 
 Every data file starts with a comment that lists its fields.

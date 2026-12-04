@@ -1,0 +1,79 @@
+---
+title: "5. Le problème mécanique"
+subtitle: "Ce qu'il faut donner pour pouvoir résoudre"
+description: "Ingrédients d'un problème de mécanique, conditions aux limites (déplacement ou vecteur contrainte), interfaces, essais classiques."
+---
+
+## Les ingrédients
+
+Le ressort $\vect{F} = k\,\vect{x}$ résume tout : une force, un déplacement, une raideur. Pour un solide :
+
+| Ressort | Solide |
+|:--|:--|
+| force $\vect{F}$ | contraintes $\tens{\sigma}$ |
+| allongement $\vect{x}$ | déformations $\tens{C}$ ou $\tens{\varepsilon}$ |
+| raideur $k$ | **loi de comportement** $\tens{\sigma}(\tens{C})$ ou $\tens{\sigma}(\tens{\varepsilon})$ |
+
+Un **problème mécanique**, c'est donc :
+
+1. **un solide** : une géométrie ;
+2. **un comportement** : $\tens{\sigma}(\tens{C})$ ([chapitre 6](06-comportement.qmd)) ;
+3. **des conditions au bord** du solide : des forces (vecteurs contrainte) appliquées et des déplacements imposés ;
+4. **des forces volumiques** éventuelles : gravité, forces magnétiques… ;
+5. et, implicitement, **l'équilibre** $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$ : l'équivalent de la loi de Newton ([chapitre 2](02-contraintes.qmd)).
+
+## Les conditions aux limites
+
+::: {.meca widget="conditions-limites"}
+:::
+
+| Zone | Condition | Type |
+|:--|:--|:--|
+| ① encastrement | $\vect{u} = \vect{0}$ | déplacement imposé |
+| ② pression d'un fluide | $\vect{T} = -p\,\vect{n}$ | vecteur contrainte imposé |
+| ③ appui glissant | $u_n = \vect{u}\cdot\vect{n} = 0$ (et pas d'effort tangentiel) | mixte : déplacement imposé dans la direction normale |
+| ailleurs | $\vect{T} = \tens{\sigma}\cdot\vect{n} = \vect{0}$ | bord libre |
+
+::: {.callout-important}
+## La règle
+En chaque point du bord et **pour chaque direction**, on impose **soit** un déplacement, **soit** un vecteur contrainte — **pas les deux**. Si l'on n'impose rien, c'est que $\vect{T} = \vect{0}$ (bord libre).
+:::
+
+### Interfaces
+
+À l'interface entre deux parties **collées** d'un objet (deux tissus, un implant et l'os…), le déplacement $\vect{u}$ est **continu** (pas de décollement) **et** le vecteur contrainte $\vect{T}$ est **continu** (action–réaction).
+
+## Les essais classiques
+
+Pour caractériser un tissu, on réalise des essais dont les conditions aux limites créent un état de contrainte **simple et connu** :
+
+1. **traction / compression uniaxiale** : on mesure la force $F_x$ en fonction de l'allongement ;
+2. **biaxial** : deux directions tirées indépendamment (cas particulier : **équibiaxial**, $\lambda_x = \lambda_y$) — adapté aux membranes ;
+3. **tube** (vaisseau, œsophage…) : pression interne et traction axiale ;
+4. **cisaillement** ;
+5. **flexion 3 ou 4 points** : une partie en traction, une partie en compression → l'analyse est plus complexe, **il faut un modèle**.
+
+::: {.meca widget="essais"}
+**À essayer.** Pour chaque essai, repérez les bords à déplacement imposé (hachures), les forces imposées (flèches vertes, à tirer) et les bords libres. Quand la force change, l'échantillon prend la forme donnée par la **solution analytique** (matériau élastique linéaire isotrope, voir le [chapitre 6](06-comportement.qmd) ; théorie des poutres pour la flexion) : la configuration de référence reste en pointillés, les flèches orange montrent le déplacement $\vect{u}$ (exagéré) de quelques points, partis des petits cercles. Inversez le sens de la force : le signe de $\sigma_{xx}$ change.
+:::
+
+## À retenir
+
+::: {.callout-important}
+## L'essentiel
+- Problème mécanique = géométrie + comportement + conditions aux limites + forces volumiques (+ équilibre).
+- Au bord : déplacement **ou** vecteur contrainte, direction par direction ; rien d'imposé = bord libre.
+- Les essais classiques sont choisis pour produire des états de contrainte simples.
+:::
+
+## Pour vérifier
+
+::: {.callout-note collapse="true"}
+## On impose uniquement des forces sur tout le bord d'un échantillon. Problème ?
+Rien n'empêche alors l'échantillon de se translater ou de tourner en bloc : il faut bloquer au moins les **mouvements de corps rigide** par quelques déplacements imposés (et les forces imposées doivent s'équilibrer).
+:::
+
+::: {.callout-note collapse="true"}
+## Peut-on imposer à la fois $u_x$ et $T_x$ sur le même bord ?
+Non : dans une direction donnée, c'est l'un **ou** l'autre. On peut en revanche imposer $u_x$ et $T_y$ (appui glissant, par exemple).
+:::
