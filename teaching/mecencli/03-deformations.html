@@ -644,9 +644,9 @@ window.Quarto = {
 <div class="objectifs">
 <p>À la fin de ce chapitre, vous savez&nbsp;:</p>
 <ul>
-<li>décrire un changement de forme par la transformation <span class="math inline">\(\vect{\phi}\)</span>⁠, le déplacement <span class="math inline">\(\vect{u}\)</span> et le gradient <span class="math inline">\(\tens{F}\)</span>⁠ ;</li>
+<li>décrire un changement de forme par la transformation <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{\phi}\)</span>,</span> le déplacement <span class="math inline">\(\vect{u}\)</span> et le gradient <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span> ;</span></li>
 <li>expliquer pourquoi <span class="math inline">\(\tens{F}\)</span> contient les rotations et <span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F}\)</span> non ;</li>
-<li>interpréter chaque terme de <span class="math inline">\(\tens{C}\)</span> (dilatations, glissements) et calculer la variation de volume <span class="math inline">\(J\)</span>⁠ ;</li>
+<li>interpréter chaque terme de <span class="math inline">\(\tens{C}\)</span> (dilatations, glissements) et calculer la variation de volume <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J\)</span> ;</span></li>
 <li>calculer les dilatations d’une paroi artérielle qui se gonfle.</li>
 </ul>
 </div>
@@ -654,7 +654,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="rappel-du-ressort-au-solide">Rappel&nbsp;: du ressort au solide</h2>
 <p>Pour un ressort, la force qu’il faut exercer pour le maintenir allongé est <span class="math inline">\(\vect{F} = k\,(\vect{x} - \vect{x}_0)\)</span> (le ressort, lui, tire en sens inverse)&nbsp;: elle est proportionnelle à l’<strong>écart à la position d’équilibre</strong>. Pour un solide&nbsp;:</p>
 <ul>
-<li>la force devient la <strong>contrainte</strong>&nbsp;: <span class="math inline">\(\vect{F} \;\to\; \tens{\sigma}\)</span>⁠, avec <span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span> et <span class="math inline">\(\vect{F} = \iint \tens{\sigma}\cdot\vect{n}\,\mathrm{d}S\)</span> (<a href="../../teaching/mecencli/02-contraintes.html">chapitre 2</a>) ;</li>
+<li>la force devient la <strong>contrainte</strong>&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{F} \;\to\; \tens{\sigma}\)</span>,</span> avec <span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span> et <span class="math inline">\(\vect{F} = \iint \tens{\sigma}\cdot\vect{n}\,\mathrm{d}S\)</span> (<a href="../../teaching/mecencli/02-contraintes.html">chapitre 2</a>) ;</li>
 <li>l’allongement devient la <strong>déformation</strong>&nbsp;: <span class="math inline">\(\vect{x} - \vect{x}_0 \;\to\; \tens{C}\)</span> ou <span class="math inline">\(\tens{\varepsilon}\)</span> (ce chapitre et le suivant).</li>
 </ul>
 </section>
@@ -662,16 +662,16 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="configurations-et-transformation">Configurations et transformation</h2>
 <p>On compare deux états de l’objet&nbsp;:</p>
 <ul>
-<li>la <strong>configuration de référence</strong> (non déformée)&nbsp;: un point matériel y est repéré par <span class="math inline">\(\vect{X}\)</span>⁠, dans la base <span class="math inline">\((\vect{E}_x, \vect{E}_y, \vect{E}_z)\)</span>⁠ ;</li>
-<li>la <strong>configuration actuelle</strong> (déformée)&nbsp;: le même point est en <span class="math inline">\(\vect{x}\)</span>⁠, dans la base <span class="math inline">\((\vect{e}_x, \vect{e}_y, \vect{e}_z)\)</span>⁠.</li>
+<li>la <strong>configuration de référence</strong> (non déformée)&nbsp;: un point matériel y est repéré par <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{X}\)</span>,</span> dans la base <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\((\vect{E}_x, \vect{E}_y, \vect{E}_z)\)</span> ;</span></li>
+<li>la <strong>configuration actuelle</strong> (déformée)&nbsp;: le même point est en <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{x}\)</span>,</span> dans la base <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\((\vect{e}_x, \vect{e}_y, \vect{e}_z)\)</span>.</span></li>
 </ul>
 <p>La <strong>transformation</strong> <span class="math inline">\(\vect{\phi}\)</span> envoie chaque point de la référence sur sa position actuelle&nbsp;:</p>
 <p><span class="math display">\[
 \vect{x} = \vect{\phi}(\vect{X}, t).
 \]</span></p>
-<p>Le <strong>déplacement</strong> d’un point est <span class="math inline">\(\vect{u} = \vect{x} - \vect{X}\)</span>⁠.</p>
+<p>Le <strong>déplacement</strong> d’un point est <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{u} = \vect{x} - \vect{X}\)</span>.</span></p>
 <div class="meca" data-widget="configurations">
-<p><strong>À essayer.</strong> Comparez les trois boutons&nbsp;: avec une translation ou une rotation, la grille tracée sur la matière reste une grille de carrés identiques ; avec une déformation, elle se courbe. Déplacez <span class="math inline">\(X\)</span>⁠&nbsp;: le petit carré voisin devient un parallélogramme différent selon l’endroit, décrit par <span class="math inline">\(\tens{F}(X)\)</span> (section suivante).</p>
+<p><strong>À essayer.</strong> Comparez les trois boutons&nbsp;: avec une translation ou une rotation, la grille tracée sur la matière reste une grille de carrés identiques ; avec une déformation, elle se courbe. Déplacez <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(X\)</span>&nbsp;:</span> le petit carré voisin devient un parallélogramme différent selon l’endroit, décrit par <span class="math inline">\(\tens{F}(X)\)</span> (section suivante).</p>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -693,7 +693,7 @@ window.Quarto = {
 <p><span class="math display">\[
 \Delta\vect{x} = \vect{\phi}(\vect{X} + \Delta\vect{X}) - \vect{\phi}(\vect{X}).
 \]</span></p>
-<p>C’est exactement la situation de la dérivée, <span class="math inline">\(f'(x) = \lim\limits_{\mathrm{d}x\to 0} \dfrac{f(x+\mathrm{d}x) - f(x)}{\mathrm{d}x}\)</span>⁠&nbsp;: quand les points sont très proches,</p>
+<p>C’est exactement la situation de la dérivée, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(f'(x) = \lim\limits_{\mathrm{d}x\to 0} \dfrac{f(x+\mathrm{d}x) - f(x)}{\mathrm{d}x}\)</span>&nbsp;:</span> quand les points sont très proches,</p>
 <p><span class="math display">\[
 \Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}
 \qquad\text{avec}\qquad
@@ -704,7 +704,7 @@ window.Quarto = {
 \dfrac{\partial\phi_z}{\partial X} &amp; \dfrac{\partial\phi_z}{\partial Y} &amp; \dfrac{\partial\phi_z}{\partial Z}
 \end{bmatrix}.
 \]</span></p>
-<p><span class="math inline">\(\tens{F}\)</span> est le <strong>gradient de la transformation</strong>. Il ne contient plus les translations (une translation ajoute la même chose à <span class="math inline">\(\vect{x}\)</span> et <span class="math inline">\(\vect{x}'\)</span>⁠), mais il contient <strong>encore les rotations</strong>.</p>
+<p><span class="math inline">\(\tens{F}\)</span> est le <strong>gradient de la transformation</strong>. Il ne contient plus les translations (une translation ajoute la même chose à <span class="math inline">\(\vect{x}\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{x}'\)</span>),</span> mais il contient <strong>encore les rotations</strong>.</p>
 </section>
 <section id="changements-de-longueur-le-tenseur-des-dilatations-tensc" class="level2">
 <h2 class="anchored" data-anchor-id="changements-de-longueur-le-tenseur-des-dilatations-tensc">Changements de longueur&nbsp;: le tenseur des dilatations <span class="math inline">\(\tens{C}\)</span></h2>
@@ -712,7 +712,7 @@ window.Quarto = {
 <p><span class="math display">\[
 L^2 = \Delta\vect{X}\cdot\Delta\vect{X}, \qquad \ell^2 = \Delta\vect{x}\cdot\Delta\vect{x} .
 \]</span></p>
-<p>Comme <span class="math inline">\(\Delta\vect{x} = \tens{F}\,\Delta\vect{X}\)</span>⁠&nbsp;:</p>
+<p>Comme <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\Delta\vect{x} = \tens{F}\,\Delta\vect{X}\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 \ell^2 = \trans{(\tens{F}\,\Delta\vect{X})}\,(\tens{F}\,\Delta\vect{X}) = \trans{\Delta\vect{X}}\;\underbrace{\trans{\tens{F}}\,\tens{F}}_{\tens{C}}\;\Delta\vect{X}.
 \]</span></p>
@@ -720,36 +720,36 @@ L^2 = \Delta\vect{X}\cdot\Delta\vect{X}, \qquad \ell^2 = \Delta\vect{x}\cdot\Del
 <p><span class="math display">\[
 \boxed{\;\tens{C} = \trans{\tens{F}}\,\tens{F}\;}
 \]</span></p>
-<p><span class="math inline">\(\tens{C}\)</span> est <strong>symétrique</strong> (<span class="math inline">\(C_{xy} = C_{yx}\)</span>⁠…) et ne voit plus les rotations&nbsp;: une rotation ne change ni les longueurs ni les angles.</p>
+<p><span class="math inline">\(\tens{C}\)</span> est <strong>symétrique</strong> (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xy} = C_{yx}\)</span>…)</span> et ne voit plus les rotations&nbsp;: une rotation ne change ni les longueurs ni les angles.</p>
 <div class="meca" data-widget="deformations-2d">
-<p><strong>À essayer.</strong> Tirez l’extrémité de la flèche verte (le segment qui était selon <span class="math inline">\(\vect{E}_x\)</span>⁠) ou de la flèche rose (selon <span class="math inline">\(\vect{E}_y\)</span>⁠) ; faites glisser l’intérieur du carré (translation) ou la flèche ronde (rotation). Observez&nbsp;: une translation ne change pas <span class="math inline">\(\tens{F}\)</span>⁠ ; une rotation change <span class="math inline">\(\tens{F}\)</span> mais <strong>pas</strong> <span class="math inline">\(\tens{C}\)</span>⁠. Cliquez un terme de <span class="math inline">\(\tens{C}\)</span> pour voir sa signification sur le dessin.</p>
+<p><strong>À essayer.</strong> Tirez l’extrémité de la flèche verte (le segment qui était selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_x\)</span>)</span> ou de la flèche rose (selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_y\)</span>) ;</span> faites glisser l’intérieur du carré (translation) ou la flèche ronde (rotation). Observez&nbsp;: une translation ne change pas <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span> ;</span> une rotation change <span class="math inline">\(\tens{F}\)</span> mais <strong>pas</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>.</span> Cliquez un terme de <span class="math inline">\(\tens{C}\)</span> pour voir sa signification sur le dessin.</p>
 </div>
 </section>
 <section id="interpréter-les-termes-de-tensc" class="level2">
 <h2 class="anchored" data-anchor-id="interpréter-les-termes-de-tensc">Interpréter les termes de <span class="math inline">\(\tens{C}\)</span></h2>
 <section id="la-diagonale-des-dilatations" class="level3">
 <h3 class="anchored" data-anchor-id="la-diagonale-des-dilatations">La diagonale&nbsp;: des dilatations</h3>
-<p>Prenons un petit segment initialement selon <span class="math inline">\(\vect{E}_x\)</span>⁠&nbsp;: <span class="math inline">\(\Delta\vect{X} = L\,\vect{E}_x\)</span>⁠. Alors</p>
+<p>Prenons un petit segment initialement selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_x\)</span>&nbsp;:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\Delta\vect{X} = L\,\vect{E}_x\)</span>.</span> Alors</p>
 <p><span class="math display">\[
 \ell^2 = \trans{\Delta\vect{X}}\,\tens{C}\,\Delta\vect{X} = C_{xx}\,L^2
 \qquad\Rightarrow\qquad
 C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
 \]</span></p>
-<p>où <span class="math inline">\(\lambda_x = \ell / L\)</span> est la <strong>dilatation</strong> (ou étirement) d’un segment initialement selon <span class="math inline">\(\vect{E}_x\)</span>⁠. De même <span class="math inline">\(C_{yy} = \lambda_y^2\)</span>⁠, <span class="math inline">\(C_{zz} = \lambda_z^2\)</span>⁠.</p>
+<p>où <span class="math inline">\(\lambda_x = \ell / L\)</span> est la <strong>dilatation</strong> (ou étirement) d’un segment initialement selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_x\)</span>.</span> De même <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{yy} = \lambda_y^2\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{zz} = \lambda_z^2\)</span>.</span></p>
 <ul>
-<li><span class="math inline">\(C_{xx} = 1\)</span>⁠&nbsp;: la longueur ne change pas (<span class="math inline">\(\ell = L\)</span>⁠)…</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xx} = 1\)</span>&nbsp;:</span> la longueur ne change pas (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\ell = L\)</span>)…</span></li>
 <li>… mais <strong>attention</strong>&nbsp;: cela ne veut pas dire que le segment est resté selon <span class="math inline">\(\vect{E}_x\)</span> (il a pu tourner).</li>
-<li>Les dilatations sont toujours <strong>positives</strong>&nbsp;: <span class="math inline">\(\lambda &gt; 0\)</span>⁠.</li>
+<li>Les dilatations sont toujours <strong>positives</strong>&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda &gt; 0\)</span>.</span></li>
 </ul>
 </section>
 <section id="hors-diagonale-des-glissements" class="level3">
 <h3 class="anchored" data-anchor-id="hors-diagonale-des-glissements">Hors diagonale&nbsp;: des glissements</h3>
-<p>Les termes diagonaux ne disent pas si deux segments initialement <strong>perpendiculaires</strong> le restent. Prenons <span class="math inline">\(\vect{A} = L_y\,\vect{E}_y\)</span> et <span class="math inline">\(\vect{B} = L_x\,\vect{E}_x\)</span> (donc <span class="math inline">\(\vect{A}\cdot\vect{B} = 0\)</span>⁠), qui deviennent <span class="math inline">\(\vect{a}\)</span> et <span class="math inline">\(\vect{b}\)</span>⁠&nbsp;:</p>
+<p>Les termes diagonaux ne disent pas si deux segments initialement <strong>perpendiculaires</strong> le restent. Prenons <span class="math inline">\(\vect{A} = L_y\,\vect{E}_y\)</span> et <span class="math inline">\(\vect{B} = L_x\,\vect{E}_x\)</span> (donc <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{A}\cdot\vect{B} = 0\)</span>),</span> qui deviennent <span class="math inline">\(\vect{a}\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{b}\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 \vect{a}\cdot\vect{b} = \trans{\vect{A}}\,\tens{C}\,\vect{B} = L_x L_y\, C_{xy}
 \qquad\text{peut être}\neq 0.
 \]</span></p>
-<p>Si l’angle entre <span class="math inline">\(\vect{a}\)</span> et <span class="math inline">\(\vect{b}\)</span> vaut <span class="math inline">\(\tfrac{\pi}{2} - \gamma\)</span> (<span class="math inline">\(\gamma\)</span>⁠&nbsp;: <strong>angle de glissement</strong>), alors <span class="math inline">\(\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\,\lVert\vect{b}\rVert\,\sin\gamma\)</span> avec <span class="math inline">\(\lVert\vect{a}\rVert = \lambda_y L_y\)</span> et <span class="math inline">\(\lVert\vect{b}\rVert = \lambda_x L_x\)</span>⁠&nbsp;:</p>
+<p>Si l’angle entre <span class="math inline">\(\vect{a}\)</span> et <span class="math inline">\(\vect{b}\)</span> vaut <span class="math inline">\(\tfrac{\pi}{2} - \gamma\)</span> (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\gamma\)</span>&nbsp;:</span> <strong>angle de glissement</strong>), alors <span class="math inline">\(\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\,\lVert\vect{b}\rVert\,\sin\gamma\)</span> avec <span class="math inline">\(\lVert\vect{a}\rVert = \lambda_y L_y\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lVert\vect{b}\rVert = \lambda_x L_x\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 \sin\gamma = \frac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}.
 \]</span></p>
@@ -766,11 +766,11 @@ C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="math inline">\(C_{xx}\)</span>⁠, <span class="math inline">\(C_{yy}\)</span>⁠, <span class="math inline">\(C_{zz}\)</span></td>
-<td style="text-align: left;">dilatation <strong>au carré</strong> d’un segment initialement selon <span class="math inline">\(\vect{E}_x\)</span>⁠, <span class="math inline">\(\vect{E}_y\)</span>⁠, <span class="math inline">\(\vect{E}_z\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xx}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{yy}\)</span>,</span> <span class="math inline">\(C_{zz}\)</span></td>
+<td style="text-align: left;">dilatation <strong>au carré</strong> d’un segment initialement selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_x\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_y\)</span>,</span> <span class="math inline">\(\vect{E}_z\)</span></td>
 </tr>
 <tr class="even">
-<td style="text-align: left;"><span class="math inline">\(C_{xy}\)</span>⁠, <span class="math inline">\(C_{xz}\)</span>⁠, <span class="math inline">\(C_{yz}\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xy}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xz}\)</span>,</span> <span class="math inline">\(C_{yz}\)</span></td>
 <td style="text-align: left;"><strong>glissement</strong> entre deux segments initialement selon les deux axes concernés</td>
 </tr>
 </tbody>
@@ -792,11 +792,11 @@ C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
 </section>
 <section id="directions-principales-et-volume" class="level2">
 <h2 class="anchored" data-anchor-id="directions-principales-et-volume">Directions principales et volume</h2>
-<p><span class="math inline">\(\tens{C}\)</span> étant symétrique (comme <span class="math inline">\(\tens{\sigma}\)</span>⁠), il existe en chaque point une base locale <span class="math inline">\((\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})\)</span> dans laquelle ses termes hors diagonale sont nuls&nbsp;:</p>
+<p><span class="math inline">\(\tens{C}\)</span> étant symétrique (comme <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>),</span> il existe en chaque point une base locale <span class="math inline">\((\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})\)</span> dans laquelle ses termes hors diagonale sont nuls&nbsp;:</p>
 <p><span class="math display">\[
 \tens{C} = \begin{bmatrix}\lambda_I^2 &amp; 0 &amp; 0\\ 0 &amp; \lambda_{II}^2 &amp; 0\\ 0 &amp; 0 &amp; \lambda_{III}^2\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
 \]</span></p>
-<p>Ce sont les <strong>directions principales</strong> ; <span class="math inline">\(\lambda_I\)</span>⁠, <span class="math inline">\(\lambda_{II}\)</span>⁠, <span class="math inline">\(\lambda_{III}\)</span> sont les <strong>dilatations principales</strong>&nbsp;: un petit cube orienté selon ces directions devient un pavé droit, sans glissement.</p>
+<p>Ce sont les <strong>directions principales</strong> ; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_I\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_{II}\)</span>,</span> <span class="math inline">\(\lambda_{III}\)</span> sont les <strong>dilatations principales</strong>&nbsp;: un petit cube orienté selon ces directions devient un pavé droit, sans glissement.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -815,10 +815,10 @@ C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
 \qquad
 \tens{U} = \begin{bmatrix}\lambda_I &amp; 0 &amp; 0\\ 0 &amp; \lambda_{II} &amp; 0\\ 0 &amp; 0 &amp; \lambda_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})},
 \]</span></p>
-<p>où <span class="math inline">\(\tens{R}\)</span> est une rotation (<span class="math inline">\(\trans{\tens{R}}\cdot\tens{R} = \Id\)</span>⁠) et <span class="math inline">\(\tens{U}\)</span> est symétrique&nbsp;: le petit cube orienté selon les directions principales est d’abord étiré de <span class="math inline">\(\lambda_I\)</span>⁠, <span class="math inline">\(\lambda_{II}\)</span>⁠, <span class="math inline">\(\lambda_{III}\)</span> (il devient un pavé droit), puis tourné en bloc par <span class="math inline">\(\tens{R}\)</span>⁠.</p>
-<p>On retrouve alors <span class="math inline">\(\tens{C} = \trans{\tens{F}}\cdot\tens{F} = \tens{U}\cdot\trans{\tens{R}}\cdot\tens{R}\cdot\tens{U} = \tens{U}^2\)</span>⁠&nbsp;: <strong>la rotation disparaît</strong> de <span class="math inline">\(\tens{C}\)</span>⁠. C’est pour cela que <span class="math inline">\(\tens{C}\)</span> ne voit que les longueurs et les angles.</p>
-<p>On peut aussi tourner d’abord et étirer ensuite&nbsp;: <span class="math inline">\(\tens{F} = \tens{V}\cdot\tens{R}\)</span>⁠, avec la même rotation. <span class="math inline">\(\tens{V}\)</span> a les mêmes dilatations principales que <span class="math inline">\(\tens{U}\)</span>⁠, mais selon les directions <strong>tournées</strong> <span class="math inline">\(\tens{R}\cdot\vect{E}_I\)</span>⁠, …&nbsp;: c’est l’étirement vu dans la configuration actuelle.</p>
-<p><em>Exemple.</em> Pour le patch de peau du <a href="../../teaching/mecencli/entrainement/td2-deformations.html">TD 2</a>, <span class="math inline">\(\tens{R}\)</span> est une rotation d’environ <span class="math inline">\(-1{,}4°\)</span> seulement&nbsp;: presque tout <span class="math inline">\(\tens{F}\)</span> est de l’étirement. Pour l’avant-bras qui tourne de 30° sans se déformer (<a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html">TD 3</a>), c’est l’inverse&nbsp;: <span class="math inline">\(\tens{U} = \Id\)</span> et <span class="math inline">\(\tens{F} = \tens{R}\)</span>⁠.</p>
+<p>où <span class="math inline">\(\tens{R}\)</span> est une rotation (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\trans{\tens{R}}\cdot\tens{R} = \Id\)</span>)</span> et <span class="math inline">\(\tens{U}\)</span> est symétrique&nbsp;: le petit cube orienté selon les directions principales est d’abord étiré de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_I\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_{II}\)</span>,</span> <span class="math inline">\(\lambda_{III}\)</span> (il devient un pavé droit), puis tourné en bloc par <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{R}\)</span>.</span></p>
+<p>On retrouve alors <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\cdot\tens{F} = \tens{U}\cdot\trans{\tens{R}}\cdot\tens{R}\cdot\tens{U} = \tens{U}^2\)</span>&nbsp;:</span> <strong>la rotation disparaît</strong> de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>.</span> C’est pour cela que <span class="math inline">\(\tens{C}\)</span> ne voit que les longueurs et les angles.</p>
+<p>On peut aussi tourner d’abord et étirer ensuite&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{V}\cdot\tens{R}\)</span>,</span> avec la même rotation. <span class="math inline">\(\tens{V}\)</span> a les mêmes dilatations principales que <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{U}\)</span>,</span> mais selon les directions <strong>tournées</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{R}\cdot\vect{E}_I\)</span>,</span> …&nbsp;: c’est l’étirement vu dans la configuration actuelle.</p>
+<p><em>Exemple.</em> Pour le patch de peau du <a href="../../teaching/mecencli/entrainement/td2-deformations.html">TD 2</a>, <span class="math inline">\(\tens{R}\)</span> est une rotation d’environ <span class="math inline">\(-1{,}4°\)</span> seulement&nbsp;: presque tout <span class="math inline">\(\tens{F}\)</span> est de l’étirement. Pour l’avant-bras qui tourne de 30° sans se déformer (<a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html">TD 3</a>), c’est l’inverse&nbsp;: <span class="math inline">\(\tens{U} = \Id\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{R}\)</span>.</span></p>
 </div>
 </div>
 </div>
@@ -826,7 +826,7 @@ C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
 <p><span class="math display">\[
 J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}} .
 \]</span></p>
-<p><span class="math inline">\(J &gt; 1\)</span>⁠&nbsp;: le volume augmente ; <span class="math inline">\(J &lt; 1\)</span>⁠&nbsp;: il diminue ; <span class="math inline">\(J = 1\)</span>⁠&nbsp;: transformation <strong>isochore</strong> (matériau incompressible, comme beaucoup de tissus mous gorgés d’eau).</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J &gt; 1\)</span>&nbsp;:</span> le volume augmente ; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J &lt; 1\)</span>&nbsp;:</span> il diminue ; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = 1\)</span>&nbsp;:</span> transformation <strong>isochore</strong> (matériau incompressible, comme beaucoup de tissus mous gorgés d’eau).</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -837,31 +837,31 @@ J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lamb
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Un tissu mou est surtout fait d’eau, presque incompressible&nbsp;: sous une charge rapide, son volume change très peu (<span class="math inline">\(J \approx 1\)</span>⁠). Mais cette eau peut <strong>s’écouler</strong> à travers le réseau solide (collagène, protéoglycanes). Sous une charge maintenue, le tissu perd du fluide et son volume diminue lentement&nbsp;: le cartilage s’amincit au cours de la journée, un tendon étiré s’amincit plus que ne le voudrait l’incompressibilité. L’hypothèse <span class="math inline">\(J = 1\)</span> est donc une approximation, valable aux temps courts. Des modèles <strong>poroélastiques</strong> (un squelette solide déformable traversé par un fluide) captent cet écoulement, et le comportement apparent qui en résulte dépend du temps&nbsp;: le tissu continue de se déformer sous une charge constante, et sa contrainte diminue sous une déformation constante.</p>
+<p>Un tissu mou est surtout fait d’eau, presque incompressible&nbsp;: sous une charge rapide, son volume change très peu (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J \approx 1\)</span>).</span> Mais cette eau peut <strong>s’écouler</strong> à travers le réseau solide (collagène, protéoglycanes). Sous une charge maintenue, le tissu perd du fluide et son volume diminue lentement&nbsp;: le cartilage s’amincit au cours de la journée, un tendon étiré s’amincit plus que ne le voudrait l’incompressibilité. L’hypothèse <span class="math inline">\(J = 1\)</span> est donc une approximation, valable aux temps courts. Des modèles <strong>poroélastiques</strong> (un squelette solide déformable traversé par un fluide) captent cet écoulement, et le comportement apparent qui en résulte dépend du temps&nbsp;: le tissu continue de se déformer sous une charge constante, et sa contrainte diminue sous une déformation constante.</p>
 </div>
 </div>
 <div class="fil-rouge">
 <p>Cas d’étude&nbsp;: l’artère qui se gonfle</p>
-<p>Dans la paroi, on travaille en coordonnées cylindriques <span class="math inline">\((r, \theta, z)\)</span>⁠, avec la base locale <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span> du <a href="../../teaching/mecencli/02-contraintes.html#cartographies">chapitre 2</a>. Un point au rayon <span class="math inline">\(R\)</span> (au repos) passe au rayon <span class="math inline">\(r\)</span> sous pression ; le vaisseau peut aussi être allongé selon son axe&nbsp;: un segment de longueur <span class="math inline">\(L\)</span> au repos mesure <span class="math inline">\(\ell\)</span> dans le corps.</p>
+<p>Dans la paroi, on travaille en coordonnées cylindriques <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\((r, \theta, z)\)</span>,</span> avec la base locale <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span> du <a href="../../teaching/mecencli/02-contraintes.html#cartographies">chapitre 2</a>. Un point au rayon <span class="math inline">\(R\)</span> (au repos) passe au rayon <span class="math inline">\(r\)</span> sous pression ; le vaisseau peut aussi être allongé selon son axe&nbsp;: un segment de longueur <span class="math inline">\(L\)</span> au repos mesure <span class="math inline">\(\ell\)</span> dans le corps.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="images/artere-gonflement.svg" class="img-fluid figure-img" alt="Deux coupes d'artère : au repos, un anneau mince de rayon R et d'épaisseur dR est surligné dans la paroi ; sous pression, la paroi est plus grande et plus mince, l'anneau a le rayon r et l'épaisseur dr. En dessous, un segment de longueur L devient un segment plus long de longueur ℓ." width="560"></p>
-<figcaption>Un anneau mince de matière, de rayon <span class="math inline">\(R\)</span> et d’épaisseur <span class="math inline">\(\mathrm{d}R\)</span> au repos, passe au rayon <span class="math inline">\(r\)</span> et à l’épaisseur <span class="math inline">\(\mathrm{d}r\)</span> sous pression ; un segment de longueur <span class="math inline">\(L\)</span> devient <span class="math inline">\(\ell\)</span>⁠. Même volume de matière, plus grand rayon et plus long&nbsp;: la paroi s’amincit.</figcaption>
+<figcaption>Un anneau mince de matière, de rayon <span class="math inline">\(R\)</span> et d’épaisseur <span class="math inline">\(\mathrm{d}R\)</span> au repos, passe au rayon <span class="math inline">\(r\)</span> et à l’épaisseur <span class="math inline">\(\mathrm{d}r\)</span> sous pression ; un segment de longueur <span class="math inline">\(L\)</span> devient <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\ell\)</span>.</span> Même volume de matière, plus grand rayon et plus long&nbsp;: la paroi s’amincit.</figcaption>
 </figure>
 </div>
-<p>Dans la base <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span>⁠, sans torsion, la transformation est diagonale&nbsp;:</p>
+<p>Dans la base <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span>,</span> sans torsion, la transformation est diagonale&nbsp;:</p>
 <p><span class="math display">\[
 \tens{F} = \begin{bmatrix}\lambda_r &amp; 0 &amp; 0\\ 0 &amp; \lambda_\theta &amp; 0\\ 0 &amp; 0 &amp; \lambda_z\end{bmatrix},
 \qquad
 \lambda_\theta = \frac{r}{R}, \qquad \lambda_z = \frac{\ell}{L}, \qquad \lambda_r = \frac{\mathrm{d}r}{\mathrm{d}R}.
 \]</span></p>
 <ul>
-<li><span class="math inline">\(\lambda_\theta = r/R\)</span>⁠&nbsp;: le cercle de rayon <span class="math inline">\(R\)</span> devient un cercle de rayon <span class="math inline">\(r\)</span>⁠, son périmètre est multiplié par <span class="math inline">\(r/R\)</span>⁠.</li>
-<li><span class="math inline">\(\lambda_r = \mathrm{d}r/\mathrm{d}R\)</span>⁠&nbsp;: l’épaisseur d’un anneau mince de matière est multipliée par <span class="math inline">\(\mathrm{d}r/\mathrm{d}R\)</span>⁠.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_\theta = r/R\)</span>&nbsp;:</span> le cercle de rayon <span class="math inline">\(R\)</span> devient un cercle de rayon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r\)</span>,</span> son périmètre est multiplié par <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r/R\)</span>.</span></li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_r = \mathrm{d}r/\mathrm{d}R\)</span>&nbsp;:</span> l’épaisseur d’un anneau mince de matière est multipliée par <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\mathrm{d}r/\mathrm{d}R\)</span>.</span></li>
 <li>Les artères sont <strong>étirées selon leur axe</strong> dans le corps (<span class="math inline">\(\lambda_z = \ell/L\)</span> souvent entre 1,1 et 1,5)&nbsp;: une artère prélevée se <strong>rétracte</strong> ; c’est déjà une précontrainte (chapitre 7).</li>
-<li>La paroi est quasi incompressible&nbsp;: <span class="math inline">\(J = \lambda_r\,\lambda_\theta\,\lambda_z \approx 1\)</span>⁠. Si le rayon augmente, la paroi <strong>s’amincit</strong>&nbsp;: <span class="math inline">\(\lambda_r \approx 1/(\lambda_\theta\,\lambda_z) &lt; 1\)</span>⁠.</li>
+<li>La paroi est quasi incompressible&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = \lambda_r\,\lambda_\theta\,\lambda_z \approx 1\)</span>.</span> Si le rayon augmente, la paroi <strong>s’amincit</strong>&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_r \approx 1/(\lambda_\theta\,\lambda_z) &lt; 1\)</span>.</span></li>
 </ul>
-<p>Les directions <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span> sont ici les <strong>directions principales</strong> de <span class="math inline">\(\tens{C}\)</span>⁠&nbsp;: pas de glissement entre elles.</p>
+<p>Les directions <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span> sont ici les <strong>directions principales</strong> de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>&nbsp;:</span> pas de glissement entre elles.</p>
 </div>
 </section>
 <section id="le-tenseur-de-green-lagrange" class="level2">
@@ -875,8 +875,8 @@ J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lamb
 e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1\right).
 \]</span></p>
 <ul>
-<li><strong>Avantage</strong>&nbsp;: <span class="math inline">\(\tens{e} = \tens{0}\)</span> quand il ne se passe rien (alors que <span class="math inline">\(\tens{C} = \Id\)</span>⁠).</li>
-<li><strong>Inconvénient</strong>&nbsp;: son interprétation géométrique est moins directe que celle de <span class="math inline">\(\tens{C}\)</span>⁠.</li>
+<li><strong>Avantage</strong>&nbsp;: <span class="math inline">\(\tens{e} = \tens{0}\)</span> quand il ne se passe rien (alors que <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C} = \Id\)</span>).</span></li>
+<li><strong>Inconvénient</strong>&nbsp;: son interprétation géométrique est moins directe que celle de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>.</span></li>
 </ul>
 </section>
 <section id="à-retenir" class="level2">
@@ -892,10 +892,10 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><span class="math inline">\(\vect{x} = \vect{\phi}(\vect{X})\)</span>⁠, <span class="math inline">\(\vect{u} = \vect{x} - \vect{X}\)</span>⁠ ; <span class="math inline">\(\tens{F} = \grad\vect{\phi}\)</span> transporte les petits segments&nbsp;: <span class="math inline">\(\Delta\vect{x} = \tens{F}\,\Delta\vect{X}\)</span>⁠.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{x} = \vect{\phi}(\vect{X})\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{u} = \vect{x} - \vect{X}\)</span> ;</span> <span class="math inline">\(\tens{F} = \grad\vect{\phi}\)</span> transporte les petits segments&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\Delta\vect{x} = \tens{F}\,\Delta\vect{X}\)</span>.</span></li>
 <li><span class="math inline">\(\tens{F}\)</span> ignore les translations mais pas les rotations ; <span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F}\)</span> ignore les deux.</li>
-<li>Diagonale de <span class="math inline">\(\tens{C}\)</span>⁠&nbsp;: dilatations au carré ; hors diagonale&nbsp;: glissements.</li>
-<li><span class="math inline">\(J = \det\tens{F}\)</span>⁠&nbsp;: variation de volume.</li>
+<li>Diagonale de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>&nbsp;:</span> dilatations au carré ; hors diagonale&nbsp;: glissements.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = \det\tens{F}\)</span>&nbsp;:</span> variation de volume.</li>
 </ul>
 </div>
 </div>
@@ -908,13 +908,13 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Un tissu tourne sans se déformer. Que valent <span class="math inline">\(\tens{F}\)</span> et <span class="math inline">\(\tens{C}\)</span>⁠ ?
+<span class="screen-reader-only">Note</span>Un tissu tourne sans se déformer. Que valent <span class="math inline">\(\tens{F}\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span> ?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\tens{F}\)</span> est la matrice de rotation (différente de <span class="math inline">\(\Id\)</span>⁠), mais <span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F} = \Id\)</span>⁠&nbsp;: aucune déformation. Essayez le bouton «&nbsp;Rotation&nbsp;» de la figure.</p>
+<p><span class="math inline">\(\tens{F}\)</span> est la matrice de rotation (différente de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\Id\)</span>),</span> mais <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F} = \Id\)</span>&nbsp;:</span> aucune déformation. Essayez le bouton «&nbsp;Rotation&nbsp;» de la figure.</p>
 </div>
 </div>
 </div>
@@ -930,7 +930,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Pas forcément&nbsp;: <span class="math inline">\(C_{xx} = 1\)</span> dit seulement que sa <strong>longueur</strong> n’a pas changé. Il a pu tourner, et former un autre angle avec ses voisins (<span class="math inline">\(C_{xy} \neq 0\)</span>⁠).</p>
+<p>Pas forcément&nbsp;: <span class="math inline">\(C_{xx} = 1\)</span> dit seulement que sa <strong>longueur</strong> n’a pas changé. Il a pu tourner, et former un autre angle avec ses voisins (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xy} \neq 0\)</span>).</span></p>
 </div>
 </div>
 </div>
@@ -940,13 +940,13 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Une artère de rayon intérieur 10 mm passe à 11 mm sous pression, sans s’allonger. Que valent <span class="math inline">\(\lambda_\theta\)</span> sur la paroi interne et, si la paroi est incompressible, <span class="math inline">\(\lambda_r\)</span>⁠ ?
+<span class="screen-reader-only">Note</span>Une artère de rayon intérieur 10 mm passe à 11 mm sous pression, sans s’allonger. Que valent <span class="math inline">\(\lambda_\theta\)</span> sur la paroi interne et, si la paroi est incompressible, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_r\)</span> ?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\lambda_\theta = 11/10 = 1{,}1\)</span>⁠, <span class="math inline">\(\lambda_z = 1\)</span>⁠, donc, sur la paroi interne, <span class="math inline">\(\lambda_r \approx 1/1{,}1 \approx 0{,}91\)</span>⁠&nbsp;: la paroi s’y amincit d’environ 9 %. Le carré de l’étirement circonférentiel, <span class="math inline">\(C_{\theta\theta} = 1{,}21\)</span>⁠.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_\theta = 11/10 = 1{,}1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_z = 1\)</span>,</span> donc, sur la paroi interne, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_r \approx 1/1{,}1 \approx 0{,}91\)</span>&nbsp;:</span> la paroi s’y amincit d’environ 9 %. Le carré de l’étirement circonférentiel, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{\theta\theta} = 1{,}21\)</span>.</span></p>
 </div>
 </div>
 </div>

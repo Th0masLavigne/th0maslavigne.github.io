@@ -650,7 +650,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="remodelling">Remodelling</h2>
 <section id="in-small-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="in-small-transformations">In small transformations</h3>
-<p>The typical example is bone: the strain <span class="math inline">\(\tens{\varepsilon}\)</span> drives, <strong>slowly</strong> (over weeks or months), the evolution of the density <span class="math inline">\(\rho\)</span>⁠, which changes the stiffness <span class="math inline">\(E\)</span>⁠, which in turn <strong>quickly</strong> changes the strain under the same load:</p>
+<p>The typical example is bone: the strain <span class="math inline">\(\tens{\varepsilon}\)</span> drives, <strong>slowly</strong> (over weeks or months), the evolution of the density <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\rho\)</span>,</span> which changes the stiffness <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>,</span> which in turn <strong>quickly</strong> changes the strain under the same load:</p>
 <p><span class="math display">\[
 \tens{\varepsilon} \;\xrightarrow{\ \text{slow}\ }\; \rho \;\longrightarrow\; E \;\xrightarrow{\ \text{fast}\ }\; \tens{\varepsilon} .
 \]</span></p>
@@ -681,7 +681,7 @@ window.Quarto = {
 </section>
 <section id="in-large-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="in-large-transformations">In large transformations</h3>
-<p>In soft tissues, the strain (<span class="math inline">\(\tens{e}\)</span>⁠) slowly changes the <strong>parameters</strong> of the constitutive law (<span class="math inline">\(c_1\)</span>⁠, <span class="math inline">\(k_1\)</span>⁠…), and the cells can also <strong>deposit new fibres</strong>.</p>
+<p>In soft tissues, the strain (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e}\)</span>)</span> slowly changes the <strong>parameters</strong> of the constitutive law (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c_1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_1\)</span>…),</span> and the cells can also <strong>deposit new fibres</strong>.</p>
 </section>
 </section>
 <section id="residual-stresses" class="level2">
@@ -708,7 +708,7 @@ window.Quarto = {
 <p>If part of the tissue <strong>grows</strong>, it is in general no longer compatible with its neighbours and with its boundary conditions. The transformation is then split into two fictitious steps:</p>
 <ul>
 <li><strong>in small transformations</strong>: <span class="math inline">\(\tens{\varepsilon} = \tens{\varepsilon}_g + \tens{\varepsilon}_e\)</span> (growth + elasticity);</li>
-<li><strong>in large transformations</strong>: <span class="math inline">\(\tens{F} = \tens{F}_e\cdot\tens{F}_g\)</span> — first a free growth <span class="math inline">\(\tens{F}_g\)</span>⁠, then an elastic transformation <span class="math inline">\(\tens{F}_e\)</span> that “glues” everything back together. Only <span class="math inline">\(\tens{F}_e\)</span> creates stresses.</li>
+<li><strong>in large transformations</strong>: <span class="math inline">\(\tens{F} = \tens{F}_e\cdot\tens{F}_g\)</span> — first a free growth <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>,</span> then an elastic transformation <span class="math inline">\(\tens{F}_e\)</span> that “glues” everything back together. Only <span class="math inline">\(\tens{F}_e\)</span> creates stresses.</li>
 </ul>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -720,7 +720,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The two steps do not exist in time: the tissue does not “first grow freely” and then “glue itself back”. Only <span class="math inline">\(\tens{F}\)</span> is observable; <span class="math inline">\(\tens{F}_g\)</span> and <span class="math inline">\(\tens{F}_e\)</span> are <strong>modelling</strong> tools that separate what changes the amount of material from what creates stresses. The intermediate state (after <span class="math inline">\(\tens{F}_g\)</span>⁠) is generally not even geometrically achievable: it is precisely this incompatibility that creates the residual stresses.</p>
+<p>The two steps do not exist in time: the tissue does not “first grow freely” and then “glue itself back”. Only <span class="math inline">\(\tens{F}\)</span> is observable; <span class="math inline">\(\tens{F}_g\)</span> and <span class="math inline">\(\tens{F}_e\)</span> are <strong>modelling</strong> tools that separate what changes the amount of material from what creates stresses. The intermediate state (after <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>)</span> is generally not even geometrically achievable: it is precisely this incompatibility that creates the residual stresses.</p>
 </div>
 </div>
 <div class="meca" data-widget="etapes" data-scenario="croissance">
@@ -728,11 +728,11 @@ window.Quarto = {
 </div>
 <section id="a-growth-law-homeostasis" class="level3">
 <h3 class="anchored" data-anchor-id="a-growth-law-homeostasis">A growth law: homeostasis</h3>
-<p>When does the tissue grow? A classical hypothesis is <strong>homeostasis</strong>: there is an “optimal” mechanical state, and the tissue grows (or resorbs) as long as it departs from it. For example, if <span class="math inline">\(g\)</span> measures the accumulated growth (the thickness of an arterial wall, or the growth stretch contained in <span class="math inline">\(\tens{F}_g\)</span>⁠):</p>
+<p>When does the tissue grow? A classical hypothesis is <strong>homeostasis</strong>: there is an “optimal” mechanical state, and the tissue grows (or resorbs) as long as it departs from it. For example, if <span class="math inline">\(g\)</span> measures the accumulated growth (the thickness of an arterial wall, or the growth stretch contained in <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>):</span></p>
 <p><span class="math display">\[
 \dot g = \frac{\mathrm{d}g}{\mathrm{d}t} = A\,(\sigma - \sigma_0),
 \]</span></p>
-<p>where <span class="math inline">\(\sigma\)</span> is a representative stress of the tissue (for the artery, <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠), <span class="math inline">\(\sigma_0\)</span> the “target” stress and <span class="math inline">\(A &gt; 0\)</span> sets the speed of adaptation: the tissue grows (<span class="math inline">\(\dot g &gt; 0\)</span>⁠) when it is overloaded, and resorbs (<span class="math inline">\(\dot g &lt; 0\)</span>⁠) when it is underloaded.</p>
+<p>where <span class="math inline">\(\sigma\)</span> is a representative stress of the tissue (for the artery, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>),</span> <span class="math inline">\(\sigma_0\)</span> the “target” stress and <span class="math inline">\(A &gt; 0\)</span> sets the speed of adaptation: the tissue grows (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dot g &gt; 0\)</span>)</span> when it is overloaded, and resorbs (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dot g &lt; 0\)</span>)</span> when it is underloaded.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -759,11 +759,11 @@ window.Quarto = {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>A rod B is bonded at the centre of a tube A (same modulus <span class="math inline">\(E = 100\)</span> kPa, same cross-section: the symmetry prevents bending). No force is applied. B grows along the axis: <span class="math inline">\(F_g^B = \lambda_g = 1.10\)</span>⁠; A does not grow, <span class="math inline">\(F_g^A = 1\)</span>⁠. Bonded, they have the same final length, hence the same total stretch <span class="math inline">\(\lambda\)</span>⁠.</p>
+<p>A rod B is bonded at the centre of a tube A (same modulus <span class="math inline">\(E = 100\)</span> kPa, same cross-section: the symmetry prevents bending). No force is applied. B grows along the axis: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_g^B = \lambda_g = 1.10\)</span>;</span> A does not grow, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_g^A = 1\)</span>.</span> Bonded, they have the same final length, hence the same total stretch <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda\)</span>.</span></p>
 <ul>
-<li>Decomposition: <span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>⁠, so <span class="math inline">\(F_e^A = \lambda\)</span> and <span class="math inline">\(F_e^B = \lambda/1.10\)</span>⁠.</li>
-<li>Stresses (linear elasticity, small elastic strains): <span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>⁠, <span class="math inline">\(\sigma_B = E\,(\lambda/1.10 - 1)\)</span>⁠.</li>
-<li>No external force, equal cross-sections: <span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>⁠, hence <span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1.10} \approx 1.048\)</span>⁠.</li>
+<li>Decomposition: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>,</span> so <span class="math inline">\(F_e^A = \lambda\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_e^B = \lambda/1.10\)</span>.</span></li>
+<li>Stresses (linear elasticity, small elastic strains): <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_B = E\,(\lambda/1.10 - 1)\)</span>.</span></li>
+<li>No external force, equal cross-sections: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>,</span> hence <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1.10} \approx 1.048\)</span>.</span></li>
 </ul>
 <p>Result: the assembly lengthens by 4.8 % (B would have liked 10 %, A 0 %). A is in <strong>tension</strong>, <span class="math inline">\(\sigma_A \approx +4.8\)</span> kPa; B is in <strong>compression</strong>, <span class="math inline">\(\sigma_B \approx -4.8\)</span> kPa. The total force is zero, yet neither tissue is at rest: these are <strong>residual stresses</strong>, created by <span class="math inline">\(\tens{F}_g\)</span> alone, without any loading.</p>
 <p>If A and B are separated, A returns to its length and B lengthens to 1.10: the stresses disappear. This is the principle of the opening-angle experiment on the artery (above).</p>
@@ -817,13 +817,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Chronic hypertension increases <span class="math inline">\(p\)</span>⁠. According to Laplace’s law and homeostasis, how can the wall react?
+<span class="screen-reader-only">Note</span>Chronic hypertension increases <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p\)</span>.</span> According to Laplace’s law and homeostasis, how can the wall react?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> rises above the “target” value <span class="math inline">\(\sigma_0\)</span>⁠. To bring it back to <span class="math inline">\(\sigma_0\)</span> (homeostasis), the wall can <strong>thicken</strong> (<span class="math inline">\(h\)</span> increases): this is the thickening of the arterial wall observed in hypertension. Conversely, if the wall weakens and the radius increases (aneurysm), the stress increases further: the mechanism becomes unstable.</p>
+<p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> rises above the “target” value <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_0\)</span>.</span> To bring it back to <span class="math inline">\(\sigma_0\)</span> (homeostasis), the wall can <strong>thicken</strong> (<span class="math inline">\(h\)</span> increases): this is the thickening of the arterial wall observed in hypertension. Conversely, if the wall weakens and the radius increases (aneurysm), the stress increases further: the mechanism becomes unstable.</p>
 </div>
 </div>
 </div>
@@ -846,13 +846,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In <span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>⁠, which term enters the constitutive law?
+<span class="screen-reader-only">Note</span>In <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> which term enters the constitutive law?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\tens{F}_e\)</span>⁠: only the elastic part of the transformation creates stresses. <span class="math inline">\(\tens{F}_g\)</span> describes the addition of material, without stress.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_e\)</span>:</span> only the elastic part of the transformation creates stresses. <span class="math inline">\(\tens{F}_g\)</span> describes the addition of material, without stress.</p>
 </div>
 </div>
 </div>

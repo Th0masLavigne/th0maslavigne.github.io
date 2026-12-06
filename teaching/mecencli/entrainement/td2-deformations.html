@@ -644,17 +644,17 @@ window.Quarto = {
 
 </div>
 <div class="td-cas">
-<p><strong>Situation.</strong> Pour étudier comment la peau de l’avant-bras se déforme quand on fléchit le poignet (et choisir l’orientation d’une incision), on dessine trois points sur la peau, avec un repère photographié. Poignet en position neutre (<strong>référence</strong>)&nbsp;: <span class="math inline">\(A = (0, 0)\)</span>⁠, <span class="math inline">\(B = (10, 0)\)</span>⁠, <span class="math inline">\(C = (0, 10)\)</span> en mm. Poignet fléchi (<strong>configuration actuelle</strong>)&nbsp;: <span class="math inline">\(a = (2, 1)\)</span>⁠, <span class="math inline">\(b = (13, 2)\)</span>⁠, <span class="math inline">\(c = (3{,}5\,;\ 10{,}5)\)</span>⁠. On suppose la transformation <strong>homogène</strong> sur ce petit patch.</p>
+<p><strong>Situation.</strong> Pour étudier comment la peau de l’avant-bras se déforme quand on fléchit le poignet (et choisir l’orientation d’une incision), on dessine trois points sur la peau, avec un repère photographié. Poignet en position neutre (<strong>référence</strong>)&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(A = (0, 0)\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(B = (10, 0)\)</span>,</span> <span class="math inline">\(C = (0, 10)\)</span> en mm. Poignet fléchi (<strong>configuration actuelle</strong>)&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(a = (2, 1)\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(b = (13, 2)\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c = (3{,}5\,;\ 10{,}5)\)</span>.</span> On suppose la transformation <strong>homogène</strong> sur ce petit patch.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/td2-marqueurs.svg" class="img-fluid figure-img" alt="Grille en millimètres : les points A (0, 0), B (10, 0) et C (0, 10) reliés en pointillés, les points a (2, 1), b (13, 2) et c (3,5 ; 10,5) reliés en traits pleins, une flèche orange de A vers a, et l'angle en a marqué pi sur 2 moins gamma" width="440"></p>
-<figcaption>Les trois marqueurs&nbsp;: <span class="math inline">\(A\)</span>⁠, <span class="math inline">\(B\)</span>⁠, <span class="math inline">\(C\)</span> poignet neutre (pointillés), <span class="math inline">\(a\)</span>⁠, <span class="math inline">\(b\)</span>⁠, <span class="math inline">\(c\)</span> poignet fléchi (traits pleins). <span class="math inline">\(\vect{u}_A\)</span>⁠&nbsp;: déplacement du point <span class="math inline">\(A\)</span>⁠ ; l’angle droit en <span class="math inline">\(A\)</span> devient <span class="math inline">\(\pi/2 - \gamma\)</span>⁠.</figcaption>
+<figcaption>Les trois marqueurs&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(A\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(B\)</span>,</span> <span class="math inline">\(C\)</span> poignet neutre (pointillés), <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(a\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(b\)</span>,</span> <span class="math inline">\(c\)</span> poignet fléchi (traits pleins). <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{u}_A\)</span>&nbsp;:</span> déplacement du point <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(A\)</span> ;</span> l’angle droit en <span class="math inline">\(A\)</span> devient <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\pi/2 - \gamma\)</span>.</span></figcaption>
 </figure>
 </div>
 <section id="déplacement" class="level2">
 <h2 class="anchored" data-anchor-id="déplacement">1. Déplacement</h2>
-<p>Norme du déplacement du point <span class="math inline">\(A\)</span>⁠&nbsp;: <span class="math inline">\(\lVert\vect{u}_A\rVert =\)</span> <span class="rep" data-v="2.236" data-tol="1%" data-u="mm"></span></p>
+<p>Norme du déplacement du point <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(A\)</span>&nbsp;:</span> <span class="math inline">\(\lVert\vect{u}_A\rVert =\)</span> <span class="rep" data-v="2.236" data-tol="1%" data-u="mm"></span></p>
 <div class="qcm">
 <p>Le patch entier s’est déplacé d’environ 2 mm. Peut-on en déduire que la peau s’est déformée ?</p>
 <ul class="task-list">
@@ -663,13 +663,13 @@ window.Quarto = {
 <li><label><input type="checkbox">Non, car 2 mm est petit devant 10 mm.</label></li>
 </ul>
 <div class="explication">
-<p>Le déplacement contient les mouvements de corps rigide. La déformation se lit sur la façon dont les segments <span class="math inline">\(AB\)</span> et <span class="math inline">\(AC\)</span> changent de longueur et d’angle&nbsp;: c’est le rôle de <span class="math inline">\(\tens{F}\)</span>⁠, puis de <span class="math inline">\(\tens{C}\)</span>⁠.</p>
+<p>Le déplacement contient les mouvements de corps rigide. La déformation se lit sur la façon dont les segments <span class="math inline">\(AB\)</span> et <span class="math inline">\(AC\)</span> changent de longueur et d’angle&nbsp;: c’est le rôle de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> puis de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>.</span></p>
 </div>
 </div>
 </section>
 <section id="le-gradient-de-la-transformation-à-partir-des-mesures" class="level2">
 <h2 class="anchored" data-anchor-id="le-gradient-de-la-transformation-à-partir-des-mesures">2. Le gradient de la transformation à partir des mesures</h2>
-<p>Pour une transformation homogène, <span class="math inline">\(\vect{ab} = \tens{F}\cdot\vect{AB}\)</span> et <span class="math inline">\(\vect{ac} = \tens{F}\cdot\vect{AC}\)</span>⁠. Comme <span class="math inline">\(\vect{AB} = 10\,\vect{E}_x\)</span> et <span class="math inline">\(\vect{AC} = 10\,\vect{E}_y\)</span>⁠, les <strong>colonnes</strong> de <span class="math inline">\(\tens{F}\)</span> sont <span class="math inline">\(\vect{ab}/10\)</span> et <span class="math inline">\(\vect{ac}/10\)</span>⁠.</p>
+<p>Pour une transformation homogène, <span class="math inline">\(\vect{ab} = \tens{F}\cdot\vect{AB}\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{ac} = \tens{F}\cdot\vect{AC}\)</span>.</span> Comme <span class="math inline">\(\vect{AB} = 10\,\vect{E}_x\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{AC} = 10\,\vect{E}_y\)</span>,</span> les <strong>colonnes</strong> de <span class="math inline">\(\tens{F}\)</span> sont <span class="math inline">\(\vect{ab}/10\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{ac}/10\)</span>.</span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -701,7 +701,7 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\vect{ab} = (11, 1)\)</span> et <span class="math inline">\(\vect{ac} = (1{,}5\,;\ 9{,}5)\)</span>⁠, donc</p>
+<p><span class="math inline">\(\vect{ab} = (11, 1)\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{ac} = (1{,}5\,;\ 9{,}5)\)</span>,</span> donc</p>
 <p><span class="math display">\[
 \tens{F} = \begin{bmatrix}1{,}1 &amp; 0{,}15\\ 0{,}1 &amp; 0{,}95\end{bmatrix}.
 \]</span></p>
@@ -712,18 +712,18 @@ window.Quarto = {
 </section>
 <section id="le-tenseur-des-dilatations" class="level2">
 <h2 class="anchored" data-anchor-id="le-tenseur-des-dilatations">3. Le tenseur des dilatations</h2>
-<p>Calculez <span class="math inline">\(\tens{C} = \trans{\tens{F}}\,\tens{F}\)</span>⁠&nbsp;:</p>
+<p>Calculez <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\,\tens{F}\)</span>&nbsp;:</span></p>
 <ul>
 <li><span class="math inline">\(C_{xx} = F_{xx}^2 + F_{yx}^2 =\)</span> <span class="rep" data-v="1.22" data-tol="1%"></span></li>
 <li><span class="math inline">\(C_{yy} = F_{xy}^2 + F_{yy}^2 =\)</span> <span class="rep" data-v="0.925" data-tol="1%"></span></li>
 <li><span class="math inline">\(C_{xy} = F_{xx}F_{xy} + F_{yx}F_{yy} =\)</span> <span class="rep" data-v="0.26" data-tol="1%"></span></li>
 </ul>
-<p>Dilatations des segments initialement selon <span class="math inline">\(\vect{E}_x\)</span> et <span class="math inline">\(\vect{E}_y\)</span>⁠&nbsp;:</p>
+<p>Dilatations des segments initialement selon <span class="math inline">\(\vect{E}_x\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_y\)</span>&nbsp;:</span></p>
 <ul>
 <li><span class="math inline">\(\lambda_x = \sqrt{C_{xx}} =\)</span> <span class="rep" data-v="1.1045" data-tol="0.5%"></span> ; <span class="math inline">\(\lambda_y = \sqrt{C_{yy}} =\)</span> <span class="rep" data-v="0.9618" data-tol="0.5%"></span></li>
 </ul>
 <div class="qcm">
-<p>Que deviennent les segments <span class="math inline">\(AB\)</span> et <span class="math inline">\(AC\)</span>⁠ ?</p>
+<p>Que deviennent les segments <span class="math inline">\(AB\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(AC\)</span> ?</span></p>
 <ul class="task-list">
 <li><label><input type="checkbox" checked=""><span class="math inline">\(AB\)</span> s’allonge d’environ 10 %, <span class="math inline">\(AC\)</span> se raccourcit d’environ 4 %.</label></li>
 <li><label><input type="checkbox">Les deux s’allongent.</label></li>
@@ -737,7 +737,7 @@ window.Quarto = {
 <section id="glissement-et-aire" class="level2">
 <h2 class="anchored" data-anchor-id="glissement-et-aire">4. Glissement et aire</h2>
 <ul>
-<li>Angle de glissement&nbsp;: <span class="math inline">\(\sin\gamma = \dfrac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}\)</span>⁠, soit <span class="math inline">\(\gamma =\)</span> <span class="rep" data-v="14.17" data-tol="2%" data-u="°"></span></li>
+<li>Angle de glissement&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sin\gamma = \dfrac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}\)</span>,</span> soit <span class="math inline">\(\gamma =\)</span> <span class="rep" data-v="14.17" data-tol="2%" data-u="°"></span></li>
 <li>Variation d’aire&nbsp;: <span class="math inline">\(J = \det\tens{F} =\)</span> <span class="rep" data-v="1.03" data-tol="0.5%"></span></li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -752,12 +752,12 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\sin\gamma = 0{,}26/\sqrt{1{,}22 \times 0{,}925} \approx 0{,}245\)</span>⁠, donc <span class="math inline">\(\gamma \approx 14{,}2°\)</span>⁠&nbsp;: l’angle droit <span class="math inline">\(\widehat{BAC}\)</span> devient environ <span class="math inline">\(75{,}8°\)</span>⁠. <span class="math inline">\(J = 1{,}1 \times 0{,}95 - 0{,}15 \times 0{,}1 = 1{,}03\)</span>⁠&nbsp;: l’aire du patch augmente de 3 % (la peau n’est pas incompressible dans son plan&nbsp;: elle peut s’amincir).</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sin\gamma = 0{,}26/\sqrt{1{,}22 \times 0{,}925} \approx 0{,}245\)</span>,</span> donc <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\gamma \approx 14{,}2°\)</span>&nbsp;:</span> l’angle droit <span class="math inline">\(\widehat{BAC}\)</span> devient environ <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(75{,}8°\)</span>.</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = 1{,}1 \times 0{,}95 - 0{,}15 \times 0{,}1 = 1{,}03\)</span>&nbsp;:</span> l’aire du patch augmente de 3 % (la peau n’est pas incompressible dans son plan&nbsp;: elle peut s’amincir).</p>
 </div>
 </div>
 </div>
 <div class="meca" data-widget="pg-transformation" data-f="1.1 ; 0.15 ; 0.1 ; 0.95">
-<p><strong>Vérifiez.</strong> Le labo numérique affiche <span class="math inline">\(\tens{C}\)</span>⁠, <span class="math inline">\(\lambda_x\)</span>⁠, <span class="math inline">\(\lambda_y\)</span>⁠, <span class="math inline">\(\gamma\)</span>⁠, <span class="math inline">\(J\)</span> pour ce <span class="math inline">\(\tens{F}\)</span>⁠, et l’ellipse dont les axes sont les directions principales.</p>
+<p><strong>Vérifiez.</strong> Le labo numérique affiche <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_x\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_y\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\gamma\)</span>,</span> <span class="math inline">\(J\)</span> pour ce <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> et l’ellipse dont les axes sont les directions principales.</p>
 </div>
 </section>
 <section id="green-lagrange-et-interprétation" class="level2">
@@ -768,12 +768,12 @@ window.Quarto = {
 <div class="qcm">
 <p>Le chirurgien veut une incision dont les bords <strong>bâillent le moins possible</strong> quand le poignet est fléchi. Dans quelle direction la tracer, d’après ce patch ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Exactement selon <span class="math inline">\(\vect{E}_x\)</span>⁠, parce que <span class="math inline">\(AB\)</span> est le segment qui s’allonge le plus.</label></li>
+<li><label><input type="checkbox">Exactement selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_x\)</span>,</span> parce que <span class="math inline">\(AB\)</span> est le segment qui s’allonge le plus.</label></li>
 <li><label><input type="checkbox" checked="">Le long de la direction principale de plus grand étirement&nbsp;: ses bords sont alors écartés selon la direction de plus petite dilatation.</label></li>
 <li><label><input type="checkbox">Perpendiculairement à la direction de plus grand étirement.</label></li>
 </ul>
 <div class="explication">
-<p>Une incision bâille sous l’effet de l’étirement <strong>perpendiculaire</strong> à ses bords. Pour qu’elle bâille le moins possible, on la trace <strong>le long</strong> de la direction la plus étirée&nbsp;: la direction perpendiculaire est alors celle de plus petite dilatation. Cette direction n’est pas <span class="math inline">\(\vect{E}_x\)</span> (il y a du glissement, <span class="math inline">\(C_{xy} \neq 0\)</span>⁠)&nbsp;: c’est une direction principale de <span class="math inline">\(\tens{C}\)</span>⁠, à environ 30° de <span class="math inline">\(\vect{E}_x\)</span> (encadré ci-dessous). C’est l’idée des <strong>lignes de tension cutanée</strong> (lignes de Langer), le long desquelles on trace les incisions.</p>
+<p>Une incision bâille sous l’effet de l’étirement <strong>perpendiculaire</strong> à ses bords. Pour qu’elle bâille le moins possible, on la trace <strong>le long</strong> de la direction la plus étirée&nbsp;: la direction perpendiculaire est alors celle de plus petite dilatation. Cette direction n’est pas <span class="math inline">\(\vect{E}_x\)</span> (il y a du glissement, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xy} \neq 0\)</span>)&nbsp;:</span> c’est une direction principale de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> à environ 30° de <span class="math inline">\(\vect{E}_x\)</span> (encadré ci-dessous). C’est l’idée des <strong>lignes de tension cutanée</strong> (lignes de Langer), le long desquelles on trace les incisions.</p>
 <p>C’est une <strong>illustration mécanique simplifiée</strong>, pas une prescription&nbsp;: un seul patch d’un centimètre supposé homogène, un seul mouvement, et l’étirement dû au mouvement, pas la tension de la peau au repos. En pratique, l’orientation d’une incision tient compte de plusieurs mouvements, des plis, de l’anatomie (vaisseaux, nerfs) et de l’expérience clinique.</p>
 </div>
 </div>
@@ -789,11 +789,11 @@ window.Quarto = {
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Les valeurs propres de <span class="math inline">\(\tens{C}\)</span> sont <span class="math inline">\(\lambda_I^2\)</span> et <span class="math inline">\(\lambda_{II}^2\)</span>⁠&nbsp;:</p>
+<p>Les valeurs propres de <span class="math inline">\(\tens{C}\)</span> sont <span class="math inline">\(\lambda_I^2\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_{II}^2\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 \lambda_{I,II}^2 = \frac{C_{xx} + C_{yy}}{2} \pm \sqrt{\left(\frac{C_{xx} - C_{yy}}{2}\right)^2 + C_{xy}^2} \approx 1{,}0725 \pm 0{,}299 ,
 \]</span></p>
-<p>soit <span class="math inline">\(\lambda_I \approx 1{,}171\)</span> et <span class="math inline">\(\lambda_{II} \approx 0{,}880\)</span>⁠ ; on vérifie <span class="math inline">\(\lambda_I\,\lambda_{II} \approx 1{,}03 = J\)</span>⁠. La direction (dans la configuration de référence) de plus grand étirement fait un angle <span class="math inline">\(\tfrac12\arctan\dfrac{2C_{xy}}{C_{xx} - C_{yy}} \approx 30°\)</span> avec <span class="math inline">\(\vect{E}_x\)</span>⁠.</p>
+<p>soit <span class="math inline">\(\lambda_I \approx 1{,}171\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_{II} \approx 0{,}880\)</span> ;</span> on vérifie <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_I\,\lambda_{II} \approx 1{,}03 = J\)</span>.</span> La direction (dans la configuration de référence) de plus grand étirement fait un angle <span class="math inline">\(\tfrac12\arctan\dfrac{2C_{xy}}{C_{xx} - C_{yy}} \approx 30°\)</span> avec <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_x\)</span>.</span></p>
 <ul>
 <li>Plus grande dilatation <span class="math inline">\(\lambda_I =\)</span> <span class="rep" data-v="1.171" data-tol="0.5%"></span> ; plus petite <span class="math inline">\(\lambda_{II} =\)</span> <span class="rep" data-v="0.8795" data-tol="0.5%"></span></li>
 </ul>

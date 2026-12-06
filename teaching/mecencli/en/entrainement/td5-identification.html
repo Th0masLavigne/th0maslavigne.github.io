@@ -736,7 +736,7 @@ window.Quarto = {
 </section>
 <section id="nominal-or-true-stress" class="level2">
 <h2 class="anchored" data-anchor-id="nominal-or-true-stress">3. Nominal or true stress?</h2>
-<p>If the tendon is assumed incompressible (an approximation: a stretched tendon loses some water, see the note in <a href="../../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>), its cross-section decreases as it lengthens: <span class="math inline">\(S = S_0/\lambda\)</span>⁠, with <span class="math inline">\(\lambda = 1 + \varepsilon\)</span>⁠.</p>
+<p>If the tendon is assumed incompressible (an approximation: a stretched tendon loses some water, see the note in <a href="../../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>), its cross-section decreases as it lengthens: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(S = S_0/\lambda\)</span>,</span> with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>.</span></p>
 <p><strong>True</strong> stress at 7 %: <span class="math inline">\(\sigma_{\text{true}} = F/S = \lambda\,\sigma_{\text{nom}} =\)</span> <span class="rep" data-v="70.6" data-tol="1%" data-u="MPa"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -757,7 +757,7 @@ window.Quarto = {
 </section>
 <section id="a-soft-tissue-the-neo-hookean-model" class="level2">
 <h2 class="anchored" data-anchor-id="a-soft-tissue-the-neo-hookean-model">4. A soft tissue: the neo-Hookean model</h2>
-<p>A sample of soft (incompressible) tissue is stretched up to <span class="math inline">\(\lambda = 1.2\)</span>⁠; we measure <span class="math inline">\(\sigma_{\text{nom}} = 6\)</span> kPa. For the incompressible neo-Hookean model, in uniaxial tension (formula derived in <a href="../../../../teaching/mecencli/en/06-comportement.html#hyperelasticite">chapter 6</a>, from the energy <span class="math inline">\(\psi\)</span>⁠):</p>
+<p>A sample of soft (incompressible) tissue is stretched up to <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = 1.2\)</span>;</span> we measure <span class="math inline">\(\sigma_{\text{nom}} = 6\)</span> kPa. For the incompressible neo-Hookean model, in uniaxial tension (formula derived in <a href="../../../../teaching/mecencli/en/06-comportement.html#hyperelasticite">chapter 6</a>, from the energy <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\psi\)</span>):</span></p>
 <p><span class="math display">\[
 \sigma_{\text{nom}} = 2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right).
 \]</span></p>
@@ -777,7 +777,7 @@ window.Quarto = {
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\lambda - 1/\lambda^2 = 1.2 - 0.694 = 0.506\)</span>⁠, so <span class="math inline">\(c_1 = 6/(2 \times 0.506) \approx 5.93\)</span> kPa and <span class="math inline">\(E \approx 35.6\)</span> kPa. (Expanding for small <span class="math inline">\(\lambda = 1 + \varepsilon\)</span>⁠: <span class="math inline">\(\lambda - 1/\lambda^2 \approx 3\varepsilon\)</span>⁠, so <span class="math inline">\(\sigma \approx 6c_1\,\varepsilon\)</span>⁠: this is where <span class="math inline">\(E = 6c_1\)</span> comes from, with <span class="math inline">\(\nu = 0.5\)</span>⁠.)</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda - 1/\lambda^2 = 1.2 - 0.694 = 0.506\)</span>,</span> so <span class="math inline">\(c_1 = 6/(2 \times 0.506) \approx 5.93\)</span> kPa and <span class="math inline">\(E \approx 35.6\)</span> kPa. (Expanding for small <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda - 1/\lambda^2 \approx 3\varepsilon\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma \approx 6c_1\,\varepsilon\)</span>:</span> this is where <span class="math inline">\(E = 6c_1\)</span> comes from, with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = 0.5\)</span>.)</span></p>
 </div>
 </div>
 </div>
@@ -789,14 +789,14 @@ window.Quarto = {
 <li><label><input type="checkbox">Yes, provided the tissue is incompressible.</label></li>
 </ul>
 <div class="explication">
-<p>Fitting is not validating. A connective tissue follows a J-shaped curve that the neo-Hookean model does not reproduce: the same <span class="math inline">\(c_1\)</span> will poorly predict the response at <span class="math inline">\(\lambda = 1.5\)</span>⁠. The model must <strong>predict</strong> tests that were not used to fit it.</p>
+<p>Fitting is not validating. A connective tissue follows a J-shaped curve that the neo-Hookean model does not reproduce: the same <span class="math inline">\(c_1\)</span> will poorly predict the response at <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = 1.5\)</span>.</span> The model must <strong>predict</strong> tests that were not used to fit it.</p>
 </div>
 </div>
 </section>
 <section id="relaxation-and-the-zener-model" class="level2">
 <h2 class="anchored" data-anchor-id="relaxation-and-the-zener-model">5. Relaxation and the Zener model</h2>
 <p>A strain <span class="math inline">\(\varepsilon_0 = 0.1\)</span> is suddenly imposed on a cartilage sample, then held. The stress is 30 kPa just after the step, 22.4 kPa after 20 s, and tends to 18 kPa.</p>
-<p>The Zener model gives <span class="math inline">\(\sigma(t) = \varepsilon_0\left(E_\infty + E_1\,e^{-t/\tau}\right)\)</span>⁠.</p>
+<p>The Zener model gives <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma(t) = \varepsilon_0\left(E_\infty + E_1\,e^{-t/\tau}\right)\)</span>.</span></p>
 <ul>
 <li><span class="math inline">\(E_\infty =\)</span> <span class="rep" data-v="180" data-tol="1%" data-u="kPa"></span>; <span class="math inline">\(E_1 =\)</span> <span class="rep" data-v="120" data-tol="1%" data-u="kPa"></span></li>
 <li>Characteristic time <span class="math inline">\(\tau =\)</span> <span class="rep" data-v="19.93" data-tol="3%" data-u="s"></span></li>
@@ -813,12 +813,12 @@ window.Quarto = {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>As <span class="math inline">\(t \to \infty\)</span>⁠: <span class="math inline">\(\varepsilon_0 E_\infty = 18\)</span> kPa, so <span class="math inline">\(E_\infty = 180\)</span> kPa. At <span class="math inline">\(t = 0^+\)</span>⁠: <span class="math inline">\(\varepsilon_0(E_\infty + E_1) = 30\)</span> kPa, so <span class="math inline">\(E_1 = 120\)</span> kPa. At <span class="math inline">\(t = 20\)</span> s: <span class="math inline">\(e^{-20/\tau} = (22.4 - 18)/12 \approx 0.367\)</span>⁠, so <span class="math inline">\(\tau = -20/\ln 0.367 \approx 20\)</span> s.</p>
+<p>As <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(t \to \infty\)</span>:</span> <span class="math inline">\(\varepsilon_0 E_\infty = 18\)</span> kPa, so <span class="math inline">\(E_\infty = 180\)</span> kPa. At <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(t = 0^+\)</span>:</span> <span class="math inline">\(\varepsilon_0(E_\infty + E_1) = 30\)</span> kPa, so <span class="math inline">\(E_1 = 120\)</span> kPa. At <span class="math inline">\(t = 20\)</span> s: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e^{-20/\tau} = (22.4 - 18)/12 \approx 0.367\)</span>,</span> so <span class="math inline">\(\tau = -20/\ln 0.367 \approx 20\)</span> s.</p>
 </div>
 </div>
 </div>
 <div class="meca" data-widget="viscoelasticite" data-modele="zener" data-essai="relaxation">
-<p>Relaxation of the Zener model: step, decay within a few <span class="math inline">\(\tau\)</span>⁠, plateau <span class="math inline">\(E_\infty\,\varepsilon_0\)</span>⁠.</p>
+<p>Relaxation of the Zener model: step, decay within a few <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau\)</span>,</span> plateau <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E_\infty\,\varepsilon_0\)</span>.</span></p>
 </div>
 <div class="qcm">
 <p>The test is repeated, imposing the same strain <strong>in 1 s</strong> instead of instantaneously, then <strong>in 10 min</strong>. Is the measured stress peak the same?</p>

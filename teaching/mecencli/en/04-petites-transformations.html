@@ -654,7 +654,7 @@ window.Quarto = {
 \qquad\Longleftrightarrow\qquad
 \tens{F} = \Id + \grad\vect{u}.
 \]</span></p>
-<p>In two dimensions (row = component of <span class="math inline">\(\vect{u}\)</span>⁠, column = direction of differentiation):</p>
+<p>In two dimensions (row = component of <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{u}\)</span>,</span> column = direction of differentiation):</p>
 <p><span class="math display">\[
 \grad\vect{u} =
 \begin{bmatrix}
@@ -679,12 +679,12 @@ window.Quarto = {
 </section>
 <section id="the-small-strain-tensor" class="level2">
 <h2 class="anchored" data-anchor-id="the-small-strain-tensor">The small-strain tensor</h2>
-<p>Let us expand <span class="math inline">\(\tens{C}\)</span>⁠:</p>
+<p>Let us expand <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>:</span></p>
 <p><span class="math display">\[
 \tens{C} = \trans{\tens{F}}\,\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u})
 = \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\trans{\grad\vect{u}}\,\grad\vect{u}}_{\text{negligible}} .
 \]</span></p>
-<p>The last term is a product of two small quantities: it is neglected compared with the others. What remains is <span class="math inline">\(\tens{C} \simeq \Id + 2\,\tens{\varepsilon}\)</span>⁠, with the <strong>(small) strain tensor</strong>:</p>
+<p>The last term is a product of two small quantities: it is neglected compared with the others. What remains is <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C} \simeq \Id + 2\,\tens{\varepsilon}\)</span>,</span> with the <strong>(small) strain tensor</strong>:</p>
 <p><span class="math display">\[
 \boxed{\;\tens{\varepsilon} = \tfrac{1}{2}\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)\;}
 \]</span></p>
@@ -692,25 +692,25 @@ window.Quarto = {
 <div class="meca" data-widget="gradient-symetrique">
 
 </div>
-<p>We also have <span class="math inline">\(\tens{\varepsilon} \simeq \tfrac{1}{2}(\tens{C} - \Id) = \tens{e}\)</span>⁠: in small transformations, <span class="math inline">\(\tens{\varepsilon}\)</span> and the Green-Lagrange tensor coincide.</p>
+<p>We also have <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} \simeq \tfrac{1}{2}(\tens{C} - \Id) = \tens{e}\)</span>:</span> in small transformations, <span class="math inline">\(\tens{\varepsilon}\)</span> and the Green-Lagrange tensor coincide.</p>
 </section>
 <section id="interpreting-the-terms-of-tensvarepsilon" class="level2">
 <h2 class="anchored" data-anchor-id="interpreting-the-terms-of-tensvarepsilon">Interpreting the terms of <span class="math inline">\(\tens{\varepsilon}\)</span></h2>
 <section id="diagonal-relative-elongations" class="level3">
 <h3 class="anchored" data-anchor-id="diagonal-relative-elongations">Diagonal: relative elongations</h3>
-<p>A segment of length <span class="math inline">\(L_x\)</span> along <span class="math inline">\(\vect{E}_x\)</span> becomes <span class="math inline">\(\ell_x = L_x + \Delta L_x\)</span> with <span class="math inline">\(\Delta L_x \ll L_x\)</span>⁠:</p>
+<p>A segment of length <span class="math inline">\(L_x\)</span> along <span class="math inline">\(\vect{E}_x\)</span> becomes <span class="math inline">\(\ell_x = L_x + \Delta L_x\)</span> with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\Delta L_x \ll L_x\)</span>:</span></p>
 <p><span class="math display">\[
 C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{negligible}}
 \]</span></p>
-<p>hence, with <span class="math inline">\(C_{xx} \simeq 1 + 2\,\varepsilon_{xx}\)</span>⁠:</p>
+<p>hence, with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xx} \simeq 1 + 2\,\varepsilon_{xx}\)</span>:</span></p>
 <p><span class="math display">\[
 \varepsilon_{xx} \simeq \frac{\Delta L_x}{L_x}.
 \]</span></p>
-<p><span class="math inline">\(\varepsilon_{xx}\)</span> is the <strong>relative elongation</strong> of a segment initially along <span class="math inline">\(\vect{E}_x\)</span> (positive if it lengthens, negative if it shortens). Likewise <span class="math inline">\(\varepsilon_{yy} \simeq \Delta L_y / L_y\)</span>⁠. From the definition of <span class="math inline">\(\tens{\varepsilon}\)</span>⁠, these are also the derivatives <span class="math inline">\(\varepsilon_{xx} = \partial u_x/\partial X\)</span> and <span class="math inline">\(\varepsilon_{yy} = \partial u_y/\partial Y\)</span>⁠.</p>
+<p><span class="math inline">\(\varepsilon_{xx}\)</span> is the <strong>relative elongation</strong> of a segment initially along <span class="math inline">\(\vect{E}_x\)</span> (positive if it lengthens, negative if it shortens). Likewise <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{yy} \simeq \Delta L_y / L_y\)</span>.</span> From the definition of <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> these are also the derivatives <span class="math inline">\(\varepsilon_{xx} = \partial u_x/\partial X\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{yy} = \partial u_y/\partial Y\)</span>.</span></p>
 </section>
 <section id="off-the-diagonal-half-shear-angles" class="level3">
 <h3 class="anchored" data-anchor-id="off-the-diagonal-half-shear-angles">Off the diagonal: half shear angles</h3>
-<p>Two segments initially along <span class="math inline">\(\vect{E}_x\)</span> and <span class="math inline">\(\vect{E}_y\)</span> form, after deformation, an angle <span class="math inline">\(\tfrac{\pi}{2} - \gamma\)</span>⁠, where <span class="math inline">\(\gamma\)</span> is the shear angle of <a href="../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>: <span class="math inline">\(\sin\gamma = C_{xy}/\sqrt{C_{xx}\,C_{yy}}\)</span>⁠. In small transformations, <span class="math inline">\(C_{xy} \simeq 2\,\varepsilon_{xy}\)</span>⁠, <span class="math inline">\(C_{xx} \simeq C_{yy} \simeq 1\)</span> and <span class="math inline">\(\sin\gamma \simeq \gamma\)</span>⁠, hence</p>
+<p>Two segments initially along <span class="math inline">\(\vect{E}_x\)</span> and <span class="math inline">\(\vect{E}_y\)</span> form, after deformation, an angle <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tfrac{\pi}{2} - \gamma\)</span>,</span> where <span class="math inline">\(\gamma\)</span> is the shear angle of <a href="../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sin\gamma = C_{xy}/\sqrt{C_{xx}\,C_{yy}}\)</span>.</span> In small transformations, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xy} \simeq 2\,\varepsilon_{xy}\)</span>,</span> <span class="math inline">\(C_{xx} \simeq C_{yy} \simeq 1\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sin\gamma \simeq \gamma\)</span>,</span> hence</p>
 <p><span class="math display">\[
 2\,\varepsilon_{xy} \simeq \gamma, \qquad\text{with}\qquad \varepsilon_{xy} = \frac12\left(\frac{\partial u_x}{\partial Y} + \frac{\partial u_y}{\partial X}\right).
 \]</span></p>
@@ -723,7 +723,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <p><span class="math display">\[
 \frac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon} = \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz}.
 \]</span></p>
-<p>An incompressible material satisfies <span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>⁠.</p>
+<p>An incompressible material satisfies <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>.</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -734,7 +734,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>What about rigid-body motions? A translation does give <span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>⁠. So does a rotation… <strong>provided it is small</strong>. This is what the next section is about.</p>
+<p>What about rigid-body motions? A translation does give <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>.</span> So does a rotation… <strong>provided it is small</strong>. This is what the next section is about.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -772,10 +772,10 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>In the <a href="../../../teaching/mecencli/en/labo.html#transformation">numerical lab</a>, type <span class="math inline">\(\tens{F}\)</span> (or <span class="math inline">\(\grad\vect{u}\)</span>⁠) and compare the values of <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span>⁠, for example for a rotation of 10° then 45°.</p>
+<p>In the <a href="../../../teaching/mecencli/en/labo.html#transformation">numerical lab</a>, type <span class="math inline">\(\tens{F}\)</span> (or <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\grad\vect{u}\)</span>)</span> and compare the values of <span class="math inline">\(\tens{e}\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> for example for a rotation of 10° then 45°.</p>
 </div>
 </div>
-<p>Let us compare, for a uniaxial stretch <span class="math inline">\(\lambda = \ell/L\)</span>⁠, the linearised measure <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> and the exact measure <span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1)\)</span>⁠:</p>
+<p>Let us compare, for a uniaxial stretch <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = \ell/L\)</span>,</span> the linearised measure <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> and the exact measure <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1)\)</span>:</span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -817,10 +817,10 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </tr>
 </tbody>
 </table>
-<p>The difference is <span class="math inline">\(\tfrac12(\lambda - 1)\)</span>⁠: never zero, it remains negligible for bone, becomes <strong>noticeable</strong> around 10 % stretch (5 % difference) and <strong>questionable</strong> beyond. And it is not only a matter of accuracy: a constitutive law written with <span class="math inline">\(\tens{\varepsilon}\)</span> predicts <strong>wrong</strong> stresses for a mere rotation (see the <a href="../../../teaching/mecencli/en/labo.html#loi-de-comportement">numerical lab</a>).</p>
+<p>The difference is <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tfrac12(\lambda - 1)\)</span>:</span> never zero, it remains negligible for bone, becomes <strong>noticeable</strong> around 10 % stretch (5 % difference) and <strong>questionable</strong> beyond. And it is not only a matter of accuracy: a constitutive law written with <span class="math inline">\(\tens{\varepsilon}\)</span> predicts <strong>wrong</strong> stresses for a mere rotation (see the <a href="../../../teaching/mecencli/en/labo.html#loi-de-comportement">numerical lab</a>).</p>
 <div class="fil-rouge">
 <p>Case study: the artery, small or large transformations?</p>
-<p>Between diastole and systole, the wall of a young subject’s aorta stretches by about 10 % circumferentially; measured from the <strong>unloaded</strong> state (zero pressure, excised artery), the stretch reaches several tens of per cent. For the artery, we therefore keep <span class="math inline">\(\tens{F}\)</span>⁠, <span class="math inline">\(\tens{C}\)</span> and <span class="math inline">\(\tens{e}\)</span> (<a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>). For cortical bone under physiological load (a few thousandths of strain), <span class="math inline">\(\tens{\varepsilon}\)</span> is perfectly suitable.</p>
+<p>Between diastole and systole, the wall of a young subject’s aorta stretches by about 10 % circumferentially; measured from the <strong>unloaded</strong> state (zero pressure, excised artery), the stretch reaches several tens of per cent. For the artery, we therefore keep <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> and <span class="math inline">\(\tens{e}\)</span> (<a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>). For cortical bone under physiological load (a few thousandths of strain), <span class="math inline">\(\tens{\varepsilon}\)</span> is perfectly suitable.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -834,8 +834,8 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Small transformations</strong>: bone, teeth, metallic implants, most stiff structures.</li>
-<li><strong>Grey zone</strong>: tendons and ligaments. They are stiff (<span class="math inline">\(E \approx 1\)</span> GPa) and, in use, stretch by only a few per cent: in the linear region, <span class="math inline">\(\tens{\varepsilon}\)</span> is often adequate (1 to 3 % difference with <span class="math inline">\(\tens{e}\)</span>⁠). But their toe region is strongly nonlinear, the joint can rotate them a lot, and close to failure (around 10 %) large transformations are needed. The choice depends on the question asked.</li>
-<li><strong>Large transformations</strong>: skin, vessels, brain, heart… → we keep <span class="math inline">\(\tens{F}\)</span>⁠, <span class="math inline">\(\tens{C}\)</span> or <span class="math inline">\(\tens{e}\)</span> (<a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>).</li>
+<li><strong>Grey zone</strong>: tendons and ligaments. They are stiff (<span class="math inline">\(E \approx 1\)</span> GPa) and, in use, stretch by only a few per cent: in the linear region, <span class="math inline">\(\tens{\varepsilon}\)</span> is often adequate (1 to 3 % difference with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e}\)</span>).</span> But their toe region is strongly nonlinear, the joint can rotate them a lot, and close to failure (around 10 %) large transformations are needed. The choice depends on the question asked.</li>
+<li><strong>Large transformations</strong>: skin, vessels, brain, heart… → we keep <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> or <span class="math inline">\(\tens{e}\)</span> (<a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>).</li>
 </ul>
 </div>
 </div>
@@ -853,7 +853,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span>⁠; if <span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span>⁠: <span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>⁠.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span>;</span> if <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>.</span></li>
 <li><span class="math inline">\(\varepsilon_{xx}\)</span> = relative elongation; <span class="math inline">\(2\varepsilon_{xy}\)</span> = shear angle; <span class="math inline">\(\tr\tens{\varepsilon}\)</span> = relative change of volume.</li>
 <li>Valid only if the body deforms <strong>and</strong> rotates little.</li>
 </ul>
@@ -897,7 +897,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>A sample lengthens along <span class="math inline">\(x\)</span> and gets thinner along <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> so that <span class="math inline">\(\tr\tens\varepsilon = 0\)</span>⁠. What can be said?
+<span class="screen-reader-only">Note</span>A sample lengthens along <span class="math inline">\(x\)</span> and gets thinner along <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> so that <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens\varepsilon = 0\)</span>.</span> What can be said?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>

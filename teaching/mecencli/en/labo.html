@@ -600,7 +600,7 @@ window.Quarto = {
    
   <ul class="collapse">
   <li><a href="#contraintes" id="toc-contraintes" class="nav-link active" data-scroll-target="#contraintes">1. Stresses: a stress state at a point</a></li>
-  <li><a href="#transformation" id="toc-transformation" class="nav-link" data-scroll-target="#transformation">2. Transformation: from <span class="math inline">\(\tens{F}\)</span> to <span class="math inline">\(\tens{C}\)</span>⁠, <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span></a></li>
+  <li><a href="#transformation" id="toc-transformation" class="nav-link" data-scroll-target="#transformation">2. Transformation: from <span class="math inline">\(\tens{F}\)</span> to <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span></a></li>
   <li><a href="#loi-de-comportement" id="toc-loi-de-comportement" class="nav-link" data-scroll-target="#loi-de-comportement">3. Constitutive law: isotropic linear elasticity</a></li>
   <li><a href="#cartographies" id="toc-cartographies" class="nav-link" data-scroll-target="#cartographies">4. Colour maps with numbers</a></li>
   </ul>
@@ -636,7 +636,7 @@ window.Quarto = {
 
 
 <p>In the chapters, the figures only display symbols. Here, on the contrary, <strong>you type numbers into the matrices</strong> and watch the response: deformed shape, arrows, computed values.</p>
-<p>All the matrices start <strong>at rest</strong>: <span class="math inline">\(\tens{\sigma} = \tens{0}\)</span>⁠, <span class="math inline">\(\tens{F} = \Id\)</span>⁠, <span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>⁠: nothing happens until you change something.</p>
+<p>All the matrices start <strong>at rest</strong>: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma} = \tens{0}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \Id\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>:</span> nothing happens until you change something.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -670,16 +670,16 @@ window.Quarto = {
 <ul>
 <li><strong>Two dimensions</strong>: we look at the plane <span class="math inline">\((x, y)\)</span> of a small element of material; the state is the same at every point (homogeneous).</li>
 <li>Stresses in <strong>kPa</strong> (the order of magnitude of soft tissues).</li>
-<li>For the constitutive law: <strong>linear isotropic elastic</strong> material (two parameters, <span class="math inline">\(E\)</span> and <span class="math inline">\(\nu\)</span>⁠), <strong>small strains</strong>, and a <strong>thin</strong> sample loaded in its plane (<strong>plane stress</strong>: <span class="math inline">\(\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0\)</span>⁠).</li>
+<li>For the constitutive law: <strong>linear isotropic elastic</strong> material (two parameters, <span class="math inline">\(E\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu\)</span>),</span> <strong>small strains</strong>, and a <strong>thin</strong> sample loaded in its plane (<strong>plane stress</strong>: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0\)</span>).</span></li>
 </ul>
 </div>
 </div>
 </div>
 <section id="contraintes" class="level2">
 <h2 class="anchored" data-anchor-id="contraintes">1. Stresses: a stress state at a point</h2>
-<p>We are given <span class="math inline">\(\tens{\sigma}\)</span> (<a href="../../../teaching/mecencli/en/02-contraintes.html">chapter 2</a>). The arrows on the faces of the square represent the stress vectors <span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>⁠: in colour the normal part (tension or compression), in purple the shear. The yellow facet, of angle <span class="math inline">\(\theta\)</span>⁠, is set with the keyboard, the slider or by dragging the yellow dot.</p>
+<p>We are given <span class="math inline">\(\tens{\sigma}\)</span> (<a href="../../../teaching/mecencli/en/02-contraintes.html">chapter 2</a>). The arrows on the faces of the square represent the stress vectors <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>:</span> in colour the normal part (tension or compression), in purple the shear. The yellow facet, of angle <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\theta\)</span>,</span> is set with the keyboard, the slider or by dragging the yellow dot.</p>
 <div class="meca" data-widget="pg-contraintes">
-<p><strong>Try it.</strong> Type <span class="math inline">\(\sigma_{xx} = 10\)</span>⁠: a tension. Rotate the facet and watch <span class="math inline">\(\sigma_n\)</span> and <span class="math inline">\(\tau\)</span> change, then the point move on Mohr’s circle. Add some shear (<span class="math inline">\(\sigma_{xy}\)</span>⁠): the principal directions rotate.</p>
+<p><strong>Try it.</strong> Type <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xx} = 10\)</span>:</span> a tension. Rotate the facet and watch <span class="math inline">\(\sigma_n\)</span> and <span class="math inline">\(\tau\)</span> change, then the point move on Mohr’s circle. Add some shear (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xy}\)</span>):</span> the principal directions rotate.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -693,7 +693,7 @@ window.Quarto = {
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>At <span class="math inline">\(\theta = 45°\)</span> (or <span class="math inline">\(135°\)</span>⁠): <span class="math inline">\(\sigma_n = 5\)</span> kPa and <span class="math inline">\(|\tau| = 5\)</span> kPa, <strong>half</strong> of <span class="math inline">\(\sigma_{xx}\)</span>⁠. This is the result of chapter 2, <span class="math inline">\(\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}\)</span>⁠, and it is also the radius of Mohr’s circle (<span class="math inline">\(\tau_{\max}\)</span>⁠).</p>
+<p>At <span class="math inline">\(\theta = 45°\)</span> (or <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(135°\)</span>):</span> <span class="math inline">\(\sigma_n = 5\)</span> kPa and <span class="math inline">\(|\tau| = 5\)</span> kPa, <strong>half</strong> of <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xx}\)</span>.</span> This is the result of chapter 2, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}\)</span>,</span> and it is also the radius of Mohr’s circle (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau_{\max}\)</span>).</span></p>
 </div>
 </div>
 </div>
@@ -709,7 +709,7 @@ window.Quarto = {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>At <span class="math inline">\(45°\)</span> and <span class="math inline">\(135°\)</span>⁠: <span class="math inline">\(\sigma_I = 10\)</span> kPa (tension) along <span class="math inline">\(\tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)\)</span> and <span class="math inline">\(\sigma_{II} = -10\)</span> kPa (compression) in the perpendicular direction. On the <span class="math inline">\(45°\)</span> facet, <span class="math inline">\(\vect{T}\)</span> is purely normal.</p>
+<p>At <span class="math inline">\(45°\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(135°\)</span>:</span> <span class="math inline">\(\sigma_I = 10\)</span> kPa (tension) along <span class="math inline">\(\tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)\)</span> and <span class="math inline">\(\sigma_{II} = -10\)</span> kPa (compression) in the perpendicular direction. On the <span class="math inline">\(45°\)</span> facet, <span class="math inline">\(\vect{T}\)</span> is purely normal.</p>
 </div>
 </div>
 </div>
@@ -725,7 +725,7 @@ window.Quarto = {
 </div>
 <div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Because this “pressure” only acts <strong>in the plane</strong>: <span class="math inline">\(\sigma_{xx} = \sigma_{yy} = -10\)</span> kPa but <span class="math inline">\(\sigma_{zz} = 0\)</span>⁠. It is not a pure pressure (that would also require <span class="math inline">\(\sigma_{zz} = -10\)</span> kPa). With <span class="math inline">\(\sigma_I = \sigma_{II} = -10\)</span> and <span class="math inline">\(\sigma_{III} = 0\)</span>⁠:</p>
+<p>Because this “pressure” only acts <strong>in the plane</strong>: <span class="math inline">\(\sigma_{xx} = \sigma_{yy} = -10\)</span> kPa but <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{zz} = 0\)</span>.</span> It is not a pure pressure (that would also require <span class="math inline">\(\sigma_{zz} = -10\)</span> kPa). With <span class="math inline">\(\sigma_I = \sigma_{II} = -10\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>:</span></p>
 <p><span class="math display">\[\sigma_{VM} = \sqrt{\tfrac12\left[0^2 + 10^2 + 10^2\right]} = 10 \text{ kPa}.\]</span></p>
 </div>
 </div>
@@ -736,25 +736,25 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>By hand: find <span class="math inline">\(\sigma_I\)</span>⁠, <span class="math inline">\(\sigma_{II}\)</span> and the direction of <span class="math inline">\(\vect{E}_I\)</span> for the “General” state
+<span class="screen-reader-only">Note</span>By hand: find <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> <span class="math inline">\(\sigma_{II}\)</span> and the direction of <span class="math inline">\(\vect{E}_I\)</span> for the “General” state
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>With <span class="math inline">\(\sigma_{xx} = 8\)</span>⁠, <span class="math inline">\(\sigma_{xy} = 4\)</span>⁠, <span class="math inline">\(\sigma_{yy} = -2\)</span> kPa:</p>
+<p>With <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xx} = 8\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xy} = 4\)</span>,</span> <span class="math inline">\(\sigma_{yy} = -2\)</span> kPa:</p>
 <p><span class="math display">\[\sigma_{I,II} = \frac{8 + (-2)}{2} \pm \sqrt{\left(\frac{8 - (-2)}{2}\right)^2 + 4^2} = 3 \pm \sqrt{41} \approx 3 \pm 6.40 ,\]</span></p>
-<p>so <span class="math inline">\(\sigma_I \approx 9.40\)</span> kPa and <span class="math inline">\(\sigma_{II} \approx -3.40\)</span> kPa; <span class="math inline">\(\tan 2\theta_I = \dfrac{2 \times 4}{8 - (-2)} = 0.8\)</span>⁠, hence <span class="math inline">\(\theta_I \approx 19.3°\)</span>⁠.</p>
+<p>so <span class="math inline">\(\sigma_I \approx 9.40\)</span> kPa and <span class="math inline">\(\sigma_{II} \approx -3.40\)</span> kPa; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tan 2\theta_I = \dfrac{2 \times 4}{8 - (-2)} = 0.8\)</span>,</span> hence <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\theta_I \approx 19.3°\)</span>.</span></p>
 </div>
 </div>
 </div>
 </section>
 <section id="transformation" class="level2">
-<h2 class="anchored" data-anchor-id="transformation">2. Transformation: from <span class="math inline">\(\tens{F}\)</span> to <span class="math inline">\(\tens{C}\)</span>⁠, <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span></h2>
+<h2 class="anchored" data-anchor-id="transformation">2. Transformation: from <span class="math inline">\(\tens{F}\)</span> to <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span></h2>
 <p>We are given the deformation gradient <span class="math inline">\(\tens{F}\)</span> (<a href="../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>) — or, if preferred, the displacement gradient <span class="math inline">\(\grad\vect{u} = \tens{F} - \Id\)</span> (<a href="../../../teaching/mecencli/en/04-petites-transformations.html">chapter 4</a>). The <strong>columns</strong> of <span class="math inline">\(\tens{F}\)</span> are the images of the sides of the square: <span class="math inline">\(\vect{a} = \tens{F}\cdot\vect{E}_x\)</span> (green) and <span class="math inline">\(\vect{b} = \tens{F}\cdot\vect{E}_y\)</span> (pink). The circle becomes an ellipse whose axes are the principal directions.</p>
-<p>We then compare the <strong>exact</strong> strain <span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span> and its <strong>linearised</strong> version <span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>⁠.</p>
+<p>We then compare the <strong>exact</strong> strain <span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span> and its <strong>linearised</strong> version <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>.</span></p>
 <div class="meca" data-widget="pg-transformation">
-<p><strong>Try it.</strong> Type <span class="math inline">\(F_{xx} = 1.1\)</span>⁠: the square lengthens by 10 %. Then add an off-diagonal term (<span class="math inline">\(F_{xy} = 0.3\)</span>⁠): the right angle closes, <span class="math inline">\(C_{xy}\)</span> lights up. Finally try the rotations.</p>
+<p><strong>Try it.</strong> Type <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_{xx} = 1.1\)</span>:</span> the square lengthens by 10 %. Then add an off-diagonal term (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_{xy} = 0.3\)</span>):</span> the right angle closes, <span class="math inline">\(C_{xy}\)</span> lights up. Finally try the rotations.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -768,7 +768,7 @@ window.Quarto = {
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>At 10 %: <span class="math inline">\(C_{xx} = 1.1^2 = 1.21\)</span>⁠, <span class="math inline">\(e_{xx} = 0.105\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.1\)</span> — a 5 % difference. At 50 %: <span class="math inline">\(C_{xx} = 2.25\)</span>⁠, <span class="math inline">\(e_{xx} = 0.625\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.5\)</span> — a 25 % difference. With <span class="math inline">\(\lambda = \ell/L\)</span>⁠: <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> and <span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1) = (\lambda - 1) + \tfrac12(\lambda - 1)^2\)</span>⁠; the difference is exactly the term neglected in small transformations.</p>
+<p>At 10 %: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xx} = 1.1^2 = 1.21\)</span>,</span> <span class="math inline">\(e_{xx} = 0.105\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.1\)</span> — a 5 % difference. At 50 %: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xx} = 2.25\)</span>,</span> <span class="math inline">\(e_{xx} = 0.625\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.5\)</span> — a 25 % difference. With <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = \ell/L\)</span>:</span> <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1) = (\lambda - 1) + \tfrac12(\lambda - 1)^2\)</span>;</span> the difference is exactly the term neglected in small transformations.</p>
 </div>
 </div>
 </div>
@@ -778,13 +778,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>“Rotation 10°” then “Rotation 45°”: what are <span class="math inline">\(\tens{C}\)</span>⁠, <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span>⁠?
+<span class="screen-reader-only">Note</span>“Rotation 10°” then “Rotation 45°”: what are <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>In both cases <span class="math inline">\(\tens{C} = \Id\)</span> and <span class="math inline">\(\tens{e} = \tens{0}\)</span>⁠: nothing is deformed. But <span class="math inline">\(\varepsilon_{xx} = \varepsilon_{yy} = \cos\theta - 1\)</span>⁠: about <span class="math inline">\(-0.015\)</span> at 10°, and <span class="math inline">\(-0.29\)</span> at 45°. The linearised version “sees” a strain that does not exist, all the larger as the rotation is large.</p>
+<p>In both cases <span class="math inline">\(\tens{C} = \Id\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e} = \tens{0}\)</span>:</span> nothing is deformed. But <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{xx} = \varepsilon_{yy} = \cos\theta - 1\)</span>:</span> about <span class="math inline">\(-0.015\)</span> at 10°, and <span class="math inline">\(-0.29\)</span> at 45°. The linearised version “sees” a strain that does not exist, all the larger as the rotation is large.</p>
 </div>
 </div>
 </div>
@@ -794,13 +794,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In <span class="math inline">\(\grad\vect{u}\)</span> mode, type <span class="math inline">\(\partial u_x/\partial Y = 0.1\)</span> and <span class="math inline">\(\partial u_y/\partial X = -0.1\)</span>⁠. What is <span class="math inline">\(\tens{\varepsilon}\)</span>⁠? Why?
+<span class="screen-reader-only">Note</span>In <span class="math inline">\(\grad\vect{u}\)</span> mode, type <span class="math inline">\(\partial u_x/\partial Y = 0.1\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\partial u_y/\partial X = -0.1\)</span>.</span> What is <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>?</span> Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>⁠: this <span class="math inline">\(\grad\vect{u}\)</span> is <strong>skew-symmetric</strong>, it describes a (small) rotation and its symmetric part is zero. The exact calculation gives <span class="math inline">\(\tens{C} = 1.01\,\Id\)</span>⁠, so <span class="math inline">\(e_{xx} = e_{yy} = 0.005\)</span>⁠: a small second-order error, because a true rotation is not quite linear.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>:</span> this <span class="math inline">\(\grad\vect{u}\)</span> is <strong>skew-symmetric</strong>, it describes a (small) rotation and its symmetric part is zero. The exact calculation gives <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C} = 1.01\,\Id\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e_{xx} = e_{yy} = 0.005\)</span>:</span> a small second-order error, because a true rotation is not quite linear.</p>
 </div>
 </div>
 </div>
@@ -810,13 +810,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Find an <span class="math inline">\(\tens{F}\)</span> that is not a rotation and does not change the area. And what if we type <span class="math inline">\(F_{xx} = -1\)</span>⁠?
+<span class="screen-reader-only">Note</span>Find an <span class="math inline">\(\tens{F}\)</span> that is not a rotation and does not change the area. And what if we type <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_{xx} = -1\)</span>?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>It suffices that <span class="math inline">\(J = F_{xx}F_{yy} - F_{xy}F_{yx} = 1\)</span>⁠: for example “Area-preserving” (<span class="math inline">\(1.25 \times 0.8 = 1\)</span>⁠) or “Shear” (<span class="math inline">\(F_{xy} = 0.3\)</span>⁠, <span class="math inline">\(J = 1\)</span> although the angle changes). With <span class="math inline">\(F_{xx} = -1\)</span> (the rest unchanged), <span class="math inline">\(J = -1\)</span>⁠: the square is flipped as in a mirror, which is impossible for matter.</p>
+<p>It suffices that <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = F_{xx}F_{yy} - F_{xy}F_{yx} = 1\)</span>:</span> for example “Area-preserving” (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(1.25 \times 0.8 = 1\)</span>)</span> or “Shear” (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_{xy} = 0.3\)</span>,</span> <span class="math inline">\(J = 1\)</span> although the angle changes). With <span class="math inline">\(F_{xx} = -1\)</span> (the rest unchanged), <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = -1\)</span>:</span> the square is flipped as in a mirror, which is impossible for matter.</p>
 </div>
 </div>
 </div>
@@ -830,9 +830,9 @@ window.Quarto = {
 \varepsilon_{xy} = \frac{1 + \nu}{E}\,\sigma_{xy}, \qquad
 \varepsilon_{zz} = -\frac{\nu}{E}\,(\sigma_{xx} + \sigma_{yy}).
 \]</span></p>
-<p>As in <a href="../../../teaching/mecencli/en/05-probleme-mecanique.html">chapter 5</a>, one can impose <strong>either the forces</strong> (type <span class="math inline">\(\tens{\sigma}\)</span>⁠, read <span class="math inline">\(\tens{\varepsilon}\)</span>⁠) <strong>or the displacements</strong> (type <span class="math inline">\(\tens{\varepsilon}\)</span>⁠, read the required <span class="math inline">\(\tens{\sigma}\)</span>⁠). The centre of the sample is fixed and no rotation is added.</p>
+<p>As in <a href="../../../teaching/mecencli/en/05-probleme-mecanique.html">chapter 5</a>, one can impose <strong>either the forces</strong> (type <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> read <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>)</span> <strong>or the displacements</strong> (type <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> read the required <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>).</span> The centre of the sample is fixed and no rotation is added.</p>
 <div class="meca" data-widget="pg-hooke">
-<p><strong>Try it.</strong> Type <span class="math inline">\(\sigma_{xx} = 10\)</span> kPa: the sample lengthens along <span class="math inline">\(x\)</span> and gets thinner along <span class="math inline">\(y\)</span>⁠. Change <span class="math inline">\(E\)</span> (stiffer, less deformed), then <span class="math inline">\(\nu\)</span> (more or less Poisson effect). The displacements are drawn <strong>at true scale</strong>; for a stiff material, amplify them.</p>
+<p><strong>Try it.</strong> Type <span class="math inline">\(\sigma_{xx} = 10\)</span> kPa: the sample lengthens along <span class="math inline">\(x\)</span> and gets thinner along <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(y\)</span>.</span> Change <span class="math inline">\(E\)</span> (stiffer, less deformed), then <span class="math inline">\(\nu\)</span> (more or less Poisson effect). The displacements are drawn <strong>at true scale</strong>; for a stiff material, amplify them.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
@@ -840,13 +840,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>“Tension x” with <span class="math inline">\(E = 100\)</span> kPa and <span class="math inline">\(\nu = 0.3\)</span>⁠: what are the strains? And with <span class="math inline">\(\nu = 0.5\)</span>⁠?
+<span class="screen-reader-only">Note</span>“Tension x” with <span class="math inline">\(E = 100\)</span> kPa and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = 0.3\)</span>:</span> what are the strains? And with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = 0.5\)</span>?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\varepsilon_{xx} = 10/100 = 0.1\)</span>⁠, <span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.3 \times 0.1 = -0.03\)</span>⁠, and <span class="math inline">\(\tr\tens{\varepsilon} = 0.04\)</span>⁠: the volume increases by 4 %. With <span class="math inline">\(\nu = 0.5\)</span>⁠: <span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.05\)</span> and <span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>⁠, the volume does not change (incompressible material).</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{xx} = 10/100 = 0.1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.3 \times 0.1 = -0.03\)</span>,</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0.04\)</span>:</span> the volume increases by 4 %. With <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = 0.5\)</span>:</span> <span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.05\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>,</span> the volume does not change (incompressible material).</p>
 </div>
 </div>
 </div>
@@ -862,7 +862,7 @@ window.Quarto = {
 </div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\varepsilon_{xx} = 10 / (2 \times 10^7) = 5 \times 10^{-7}\)</span>⁠: invisible, even amplified a thousand times. For <span class="math inline">\(\varepsilon_{xx} = 0.001\)</span>⁠, one needs <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 2 \times 10^7 \times 0.001 = 2 \times 10^4\)</span> kPa <span class="math inline">\(= 20\)</span> MPa.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{xx} = 10 / (2 \times 10^7) = 5 \times 10^{-7}\)</span>:</span> invisible, even amplified a thousand times. For <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{xx} = 0.001\)</span>,</span> one needs <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 2 \times 10^7 \times 0.001 = 2 \times 10^4\)</span> kPa <span class="math inline">\(= 20\)</span> MPa.</p>
 </div>
 </div>
 </div>
@@ -872,13 +872,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>“Stretch x, sides blocked”: why is a stress <span class="math inline">\(\sigma_{yy}\)</span> needed although we only stretch along <span class="math inline">\(x\)</span>⁠?
+<span class="screen-reader-only">Note</span>“Stretch x, sides blocked”: why is a stress <span class="math inline">\(\sigma_{yy}\)</span> needed although we only stretch along <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(x\)</span>?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Left free, the sample would get thinner along <span class="math inline">\(y\)</span> (Poisson effect, <span class="math inline">\(\varepsilon_{yy} = -\nu\,\varepsilon_{xx}\)</span>⁠). To keep <span class="math inline">\(\varepsilon_{yy} = 0\)</span>⁠, one must pull along <span class="math inline">\(y\)</span>⁠: <span class="math inline">\(\sigma_{yy} = \nu\,\sigma_{xx} \approx 1.65\)</span> kPa, with <span class="math inline">\(\sigma_{xx} = \dfrac{E\,\varepsilon_{xx}}{1 - \nu^2} \approx 5.49\)</span> kPa. Compare with “sides free”: <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 5\)</span> kPa and <span class="math inline">\(\sigma_{yy} = 0\)</span>⁠. Blocking the sides makes the sample stiffer.</p>
+<p>Left free, the sample would get thinner along <span class="math inline">\(y\)</span> (Poisson effect, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{yy} = -\nu\,\varepsilon_{xx}\)</span>).</span> To keep <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{yy} = 0\)</span>,</span> one must pull along <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(y\)</span>:</span> <span class="math inline">\(\sigma_{yy} = \nu\,\sigma_{xx} \approx 1.65\)</span> kPa, with <span class="math inline">\(\sigma_{xx} = \dfrac{E\,\varepsilon_{xx}}{1 - \nu^2} \approx 5.49\)</span> kPa. Compare with “sides free”: <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 5\)</span> kPa and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{yy} = 0\)</span>.</span> Blocking the sides makes the sample stiffer.</p>
 </div>
 </div>
 </div>
@@ -888,7 +888,7 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Double <span class="math inline">\(\sigma_{xx}\)</span>⁠: how do <span class="math inline">\(\varepsilon_{xx}\)</span> and the energy <span class="math inline">\(\psi\)</span> change?
+<span class="screen-reader-only">Note</span>Double <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xx}\)</span>:</span> how do <span class="math inline">\(\varepsilon_{xx}\)</span> and the energy <span class="math inline">\(\psi\)</span> change?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -910,7 +910,7 @@ window.Quarto = {
 </div>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Hooke’s law predicts a compression of about <span class="math inline">\(-42\)</span> kPa in both directions… for a body that has only <strong>rotated</strong> without deforming. These stresses are wrong: <span class="math inline">\(\tens{\varepsilon}\)</span> is only valid in small transformations (small strains <strong>and</strong> small rotations). In large transformations, the constitutive law must be written with <span class="math inline">\(\tens{C}\)</span> or <span class="math inline">\(\tens{e}\)</span>⁠, which do not see rotations (chapter 6).</p>
+<p>Hooke’s law predicts a compression of about <span class="math inline">\(-42\)</span> kPa in both directions… for a body that has only <strong>rotated</strong> without deforming. These stresses are wrong: <span class="math inline">\(\tens{\varepsilon}\)</span> is only valid in small transformations (small strains <strong>and</strong> small rotations). In large transformations, the constitutive law must be written with <span class="math inline">\(\tens{C}\)</span> or <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e}\)</span>,</span> which do not see rotations (chapter 6).</p>
 </div>
 </div>
 </div>
@@ -932,7 +932,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="cartographies">4. Colour maps with numbers</h2>
 <p>The previous figures describe a <strong>homogeneous</strong> state. In an organ, stresses and strains vary from point to point (<a href="../../../teaching/mecencli/en/02-contraintes.html#cartographies">chapter 2</a>). This figure computes, with your parameters, four exact solutions of linear elasticity: a pressurised artery (Lamé), a plate with a hole — a screw hole in bone (Kirsch) —, a long bone in bending, and a rounded body pressing on a soft tissue (Hertz contact).</p>
 <div class="meca" data-widget="cartographie" data-nombres="oui">
-<p><strong>Try it.</strong> For the artery, type your blood pressure (in mmHg) and compare Laplace’s law with the exact calculation. For the plate with a hole, hover over the edge of the hole: <span class="math inline">\(3\sigma_\infty\)</span>⁠. For the contact, look for the depth of the maximum shear.</p>
+<p><strong>Try it.</strong> For the artery, type your blood pressure (in mmHg) and compare Laplace’s law with the exact calculation. For the plate with a hole, hover over the edge of the hole: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(3\sigma_\infty\)</span>.</span> For the contact, look for the depth of the maximum shear.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
@@ -950,7 +950,7 @@ window.Quarto = {
 <li><strong>Artery</strong>: long, thick, isotropic linear elastic tube, held axially (plane strain); internal pressure, free outer wall.</li>
 <li><strong>Plate with a hole</strong>: thin plate (plane stress), very large compared with the hole; only a window around the hole is shown; uniform tension far from the hole.</li>
 <li><strong>Bending</strong>: beam on two supports, force at mid-span (Euler-Bernoulli beam theory, parabolic shear).</li>
-<li><strong>Contact</strong>: a rigid rounded body presses on a semi-infinite tissue (plane strain); the contact pressure follows the Hertz profile <span class="math inline">\(p(x) = p_0\sqrt{1 - x^2/a^2}\)</span>⁠.</li>
+<li><strong>Contact</strong>: a rigid rounded body presses on a semi-infinite tissue (plane strain); the contact pressure follows the Hertz profile <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p(x) = p_0\sqrt{1 - x^2/a^2}\)</span>.</span></li>
 </ul>
 <p>In all cases, the strains must remain small for the solution to be exact: a warning is displayed otherwise.</p>
 </div>

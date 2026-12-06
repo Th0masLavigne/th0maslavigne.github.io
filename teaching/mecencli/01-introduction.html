@@ -655,7 +655,7 @@ window.Quarto = {
 <li>certains sont <strong>raides</strong> (os, dents), d’autres <strong>mous</strong> (peau, vaisseaux, cerveau, foie) ;</li>
 <li>beaucoup de tissus mous supportent de <strong>grandes déformations sous de faibles forces</strong> avant de rompre (peau, vaisseaux) ; d’autres, comme le tendon, sont très souples au début puis se rigidifient vite — un comportement très différent de celui des matériaux d’ingénieur.</li>
 </ul>
-<p>Pour comparer leur raideur, on utilise le <strong>module d’Young</strong> <span class="math inline">\(E\)</span>⁠, en pascals&nbsp;: quand on tire sur un échantillon, c’est le rapport entre la force par unité de surface et l’allongement relatif. Plus <span class="math inline">\(E\)</span> est grand, plus le matériau est raide&nbsp;: allonger un échantillon de 1 % demande une force par unité de surface égale à <span class="math inline">\(E/100\)</span>⁠.</p>
+<p>Pour comparer leur raideur, on utilise le <strong>module d’Young</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>,</span> en pascals&nbsp;: quand on tire sur un échantillon, c’est le rapport entre la force par unité de surface et l’allongement relatif. Plus <span class="math inline">\(E\)</span> est grand, plus le matériau est raide&nbsp;: allonger un échantillon de 1 % demande une force par unité de surface égale à <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E/100\)</span>.</span></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="images/intro/echelle-raideur.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Des tissus mous aux tissus raides&nbsp;: du cerveau (≈ 1 kPa) à l’émail dentaire (≈ 100 GPa), huit ordres de grandeur."><img src="images/intro/echelle-raideur.svg" class="img-fluid figure-img" loading="lazy" alt="Module d'Young des tissus sur une échelle logarithmique : cerveau, foie, muscle, peau et artère, cartilage, tendon, os spongieux, os cortical, émail dentaire, comparés au caoutchouc, au polyéthylène, au titane et à l'acier" width="440"></a></p>
@@ -704,8 +704,8 @@ window.Quarto = {
 <div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/simulation-maillage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme, coloré selon \sigma_{\theta\theta}⁠."><img src="images/intro/simulation-maillage.svg" class="img-fluid figure-img" loading="lazy" alt="Maillage par éléments finis de la paroi d'un vaisseau dilaté sous pression : la contrainte circonférentielle est la plus forte au niveau de la dilatation"></a></p>
-<figcaption>Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme, coloré selon <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠.</figcaption>
+<p><a href="images/intro/simulation-maillage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme, coloré selon \sigma_{\theta\theta}."><img src="images/intro/simulation-maillage.svg" class="img-fluid figure-img" loading="lazy" alt="Maillage par éléments finis de la paroi d'un vaisseau dilaté sous pression : la contrainte circonférentielle est la plus forte au niveau de la dilatation"></a></p>
+<figcaption>Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme, coloré selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>.</span></figcaption>
 </figure>
 </div>
 </div>
@@ -830,7 +830,7 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <div class="mw-flow">
 <p><span class="box f">Forces appliquées</span> <span class="arr a1">→</span> <span class="box s">Contraintes <span class="math inline">\(\tens{\sigma}\)</span> <small>chap.&nbsp;2</small></span> <span class="law"><span class="arr">⇅</span> <span>loi de comportement <small>chap.&nbsp;6</small></span></span> <span class="box d">Déplacements imposés</span> <span class="arr a2">→</span> <span class="box e">Déformations <span class="math inline">\(\tens{C}, \tens{\varepsilon}\)</span> <small>chap.&nbsp;3–4</small></span></p>
 </div>
-<p><span class="mw-flow-cap">L’idée directrice du cours&nbsp;: comme pour un ressort <span class="math inline">\(F = k\,x\)</span>⁠, mais en trois dimensions.</span></p>
+<p><span class="mw-flow-cap">L’idée directrice du cours&nbsp;: comme pour un ressort <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F = k\,x\)</span>,</span> mais en trois dimensions.</span></p>
 </section>
 <section id="quest-ce-quun-milieu-continu" class="level2">
 <h2 class="anchored" data-anchor-id="quest-ce-quun-milieu-continu">Qu’est-ce qu’un milieu continu ?</h2>
@@ -862,7 +862,7 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <p>Où est la limite entre petit et gros ? C’est la question du <strong>volume élémentaire représentatif</strong> (VER, <em>representative volume element</em>)&nbsp;: le petit cube de matière qui joue le rôle du «&nbsp;point&nbsp;» de la mécanique du point.</p>
 <section id="une-question-déchelles" class="level3">
 <h3 class="anchored" data-anchor-id="une-question-déchelles">Une question d’échelles</h3>
-<p>Prenons l’exemple du <strong>muscle cardiaque</strong> (le myocarde)&nbsp;: on peut le regarder à l’échelle de l’organe (taille <span class="math inline">\(L\)</span>⁠, de l’ordre du centimètre), à l’échelle des faisceaux de fibres (taille <span class="math inline">\(d\)</span>⁠, quelques centaines de micromètres), ou à l’échelle des cellules (taille <span class="math inline">\(\ell\)</span>⁠, de l’ordre de la dizaine de micromètres).</p>
+<p>Prenons l’exemple du <strong>muscle cardiaque</strong> (le myocarde)&nbsp;: on peut le regarder à l’échelle de l’organe (taille <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(L\)</span>,</span> de l’ordre du centimètre), à l’échelle des faisceaux de fibres (taille <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d\)</span>,</span> quelques centaines de micromètres), ou à l’échelle des cellules (taille <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\ell\)</span>,</span> de l’ordre de la dizaine de micromètres).</p>
 <div class="galerie quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
@@ -897,8 +897,8 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 \]</span></p>
 <p>alors&nbsp;:</p>
 <ul>
-<li><span class="math inline">\(d \ll L\)</span>⁠&nbsp;: le cube est trop petit pour être «&nbsp;vu&nbsp;» à l’échelle de l’organe → c’est un <strong>point</strong> ;</li>
-<li><span class="math inline">\(d \gg \ell\)</span>⁠&nbsp;: il contient beaucoup de cellules → il paraît <strong>homogène</strong>.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d \ll L\)</span>&nbsp;:</span> le cube est trop petit pour être «&nbsp;vu&nbsp;» à l’échelle de l’organe → c’est un <strong>point</strong> ;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d \gg \ell\)</span>&nbsp;:</span> il contient beaucoup de cellules → il paraît <strong>homogène</strong>.</li>
 </ul>
 <p>Ce cube est un <strong>VER</strong>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">

@@ -650,7 +650,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="remodelage">Remodelage</h2>
 <section id="en-petites-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="en-petites-transformations">En petites transformations</h3>
-<p>L’exemple typique est l’os&nbsp;: la déformation <span class="math inline">\(\tens{\varepsilon}\)</span> pilote, <strong>lentement</strong> (en semaines ou en mois), l’évolution de la densité <span class="math inline">\(\rho\)</span>⁠, qui modifie la rigidité <span class="math inline">\(E\)</span>⁠, qui modifie à son tour <strong>rapidement</strong> la déformation sous un même chargement&nbsp;:</p>
+<p>L’exemple typique est l’os&nbsp;: la déformation <span class="math inline">\(\tens{\varepsilon}\)</span> pilote, <strong>lentement</strong> (en semaines ou en mois), l’évolution de la densité <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\rho\)</span>,</span> qui modifie la rigidité <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>,</span> qui modifie à son tour <strong>rapidement</strong> la déformation sous un même chargement&nbsp;:</p>
 <p><span class="math display">\[
 \tens{\varepsilon} \;\xrightarrow{\ \text{lent}\ }\; \rho \;\longrightarrow\; E \;\xrightarrow{\ \text{rapide}\ }\; \tens{\varepsilon} .
 \]</span></p>
@@ -681,7 +681,7 @@ window.Quarto = {
 </section>
 <section id="en-grandes-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="en-grandes-transformations">En grandes transformations</h3>
-<p>Dans les tissus mous, la déformation (<span class="math inline">\(\tens{e}\)</span>⁠) fait évoluer lentement les <strong>paramètres</strong> de la loi de comportement (<span class="math inline">\(c_1\)</span>⁠, <span class="math inline">\(k_1\)</span>⁠…), et les cellules peuvent aussi <strong>déposer de nouvelles fibres</strong>.</p>
+<p>Dans les tissus mous, la déformation (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e}\)</span>)</span> fait évoluer lentement les <strong>paramètres</strong> de la loi de comportement (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c_1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_1\)</span>…),</span> et les cellules peuvent aussi <strong>déposer de nouvelles fibres</strong>.</p>
 </section>
 </section>
 <section id="contraintes-résiduelles" class="level2">
@@ -720,7 +720,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les deux étapes n’existent pas dans le temps&nbsp;: le tissu ne grossit pas «&nbsp;d’abord librement&nbsp;» puis «&nbsp;se recolle&nbsp;». Seul <span class="math inline">\(\tens{F}\)</span> est observable ; <span class="math inline">\(\tens{F}_g\)</span> et <span class="math inline">\(\tens{F}_e\)</span> sont des outils de <strong>modélisation</strong> qui séparent ce qui change la quantité de matière de ce qui crée des contraintes. L’état intermédiaire (après <span class="math inline">\(\tens{F}_g\)</span>⁠) n’est en général même pas réalisable géométriquement&nbsp;: c’est précisément cette incompatibilité qui crée les contraintes résiduelles.</p>
+<p>Les deux étapes n’existent pas dans le temps&nbsp;: le tissu ne grossit pas «&nbsp;d’abord librement&nbsp;» puis «&nbsp;se recolle&nbsp;». Seul <span class="math inline">\(\tens{F}\)</span> est observable ; <span class="math inline">\(\tens{F}_g\)</span> et <span class="math inline">\(\tens{F}_e\)</span> sont des outils de <strong>modélisation</strong> qui séparent ce qui change la quantité de matière de ce qui crée des contraintes. L’état intermédiaire (après <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>)</span> n’est en général même pas réalisable géométriquement&nbsp;: c’est précisément cette incompatibilité qui crée les contraintes résiduelles.</p>
 </div>
 </div>
 <div class="meca" data-widget="etapes" data-scenario="croissance">
@@ -728,11 +728,11 @@ window.Quarto = {
 </div>
 <section id="une-loi-de-croissance-lhoméostasie" class="level3">
 <h3 class="anchored" data-anchor-id="une-loi-de-croissance-lhoméostasie">Une loi de croissance&nbsp;: l’homéostasie</h3>
-<p>Quand est-ce que le tissu croît ? Une hypothèse classique est l’<strong>homéostasie</strong>&nbsp;: il existe un état mécanique «&nbsp;optimal&nbsp;», et le tissu croît (ou se résorbe) tant qu’il s’en écarte. Par exemple, si <span class="math inline">\(g\)</span> mesure la croissance accumulée (l’épaisseur d’une paroi artérielle, ou l’étirement de croissance contenu dans <span class="math inline">\(\tens{F}_g\)</span>⁠)&nbsp;:</p>
+<p>Quand est-ce que le tissu croît ? Une hypothèse classique est l’<strong>homéostasie</strong>&nbsp;: il existe un état mécanique «&nbsp;optimal&nbsp;», et le tissu croît (ou se résorbe) tant qu’il s’en écarte. Par exemple, si <span class="math inline">\(g\)</span> mesure la croissance accumulée (l’épaisseur d’une paroi artérielle, ou l’étirement de croissance contenu dans <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>)&nbsp;:</span></p>
 <p><span class="math display">\[
 \dot g = \frac{\mathrm{d}g}{\mathrm{d}t} = A\,(\sigma - \sigma_0),
 \]</span></p>
-<p>où <span class="math inline">\(\sigma\)</span> est une contrainte représentative du tissu (pour l’artère, <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠), <span class="math inline">\(\sigma_0\)</span> la contrainte «&nbsp;cible&nbsp;» et <span class="math inline">\(A &gt; 0\)</span> règle la vitesse d’adaptation&nbsp;: le tissu croît (<span class="math inline">\(\dot g &gt; 0\)</span>⁠) quand il est trop sollicité, et se résorbe (<span class="math inline">\(\dot g &lt; 0\)</span>⁠) quand il ne l’est pas assez.</p>
+<p>où <span class="math inline">\(\sigma\)</span> est une contrainte représentative du tissu (pour l’artère, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>),</span> <span class="math inline">\(\sigma_0\)</span> la contrainte «&nbsp;cible&nbsp;» et <span class="math inline">\(A &gt; 0\)</span> règle la vitesse d’adaptation&nbsp;: le tissu croît (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dot g &gt; 0\)</span>)</span> quand il est trop sollicité, et se résorbe (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dot g &lt; 0\)</span>)</span> quand il ne l’est pas assez.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -759,11 +759,11 @@ window.Quarto = {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Une tige B est collée au centre d’un tube A (même module <span class="math inline">\(E = 100\)</span> kPa, même section&nbsp;: la symétrie évite la flexion). Aucune force n’est appliquée. B croît selon l’axe&nbsp;: <span class="math inline">\(F_g^B = \lambda_g = 1{,}10\)</span>⁠ ; A ne croît pas, <span class="math inline">\(F_g^A = 1\)</span>⁠. Collés, ils ont la même longueur finale, donc le même étirement total <span class="math inline">\(\lambda\)</span>⁠.</p>
+<p>Une tige B est collée au centre d’un tube A (même module <span class="math inline">\(E = 100\)</span> kPa, même section&nbsp;: la symétrie évite la flexion). Aucune force n’est appliquée. B croît selon l’axe&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_g^B = \lambda_g = 1{,}10\)</span> ;</span> A ne croît pas, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_g^A = 1\)</span>.</span> Collés, ils ont la même longueur finale, donc le même étirement total <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda\)</span>.</span></p>
 <ul>
-<li>Décomposition&nbsp;: <span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>⁠, donc <span class="math inline">\(F_e^A = \lambda\)</span> et <span class="math inline">\(F_e^B = \lambda/1{,}10\)</span>⁠.</li>
-<li>Contraintes (élasticité linéaire, petites déformations élastiques)&nbsp;: <span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>⁠, <span class="math inline">\(\sigma_B = E\,(\lambda/1{,}10 - 1)\)</span>⁠.</li>
-<li>Pas de force extérieure, sections égales&nbsp;: <span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>⁠, d’où <span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1{,}10} \approx 1{,}048\)</span>⁠.</li>
+<li>Décomposition&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>,</span> donc <span class="math inline">\(F_e^A = \lambda\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_e^B = \lambda/1{,}10\)</span>.</span></li>
+<li>Contraintes (élasticité linéaire, petites déformations élastiques)&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_B = E\,(\lambda/1{,}10 - 1)\)</span>.</span></li>
+<li>Pas de force extérieure, sections égales&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>,</span> d’où <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1{,}10} \approx 1{,}048\)</span>.</span></li>
 </ul>
 <p>Résultat&nbsp;: l’ensemble s’allonge de 4,8 % (B aurait voulu 10 %, A 0 %). A est <strong>tendu</strong>, <span class="math inline">\(\sigma_A \approx +4{,}8\)</span> kPa ; B est <strong>comprimé</strong>, <span class="math inline">\(\sigma_B \approx -4{,}8\)</span> kPa. La force totale est nulle, mais aucun des deux tissus n’est au repos&nbsp;: ce sont des <strong>contraintes résiduelles</strong>, créées par <span class="math inline">\(\tens{F}_g\)</span> seul, sans aucun chargement.</p>
 <p>Si l’on décolle A et B, A revient à sa longueur et B s’allonge jusqu’à 1,10&nbsp;: les contraintes disparaissent. C’est le principe de l’expérience de l’angle d’ouverture de l’artère (plus haut).</p>
@@ -817,13 +817,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Une hypertension chronique augmente <span class="math inline">\(p\)</span>⁠. D’après la loi de Laplace et l’homéostasie, comment la paroi peut-elle réagir ?
+<span class="screen-reader-only">Note</span>Une hypertension chronique augmente <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p\)</span>.</span> D’après la loi de Laplace et l’homéostasie, comment la paroi peut-elle réagir ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> augmente au-dessus de la valeur «&nbsp;cible&nbsp;» <span class="math inline">\(\sigma_0\)</span>⁠. Pour la ramener à <span class="math inline">\(\sigma_0\)</span> (homéostasie), la paroi peut <strong>s’épaissir</strong> (<span class="math inline">\(h\)</span> augmente)&nbsp;: c’est l’épaississement de la paroi artérielle observé dans l’hypertension. À l’inverse, si la paroi s’affaiblit et que le rayon augmente (anévrisme), la contrainte augmente encore&nbsp;: le mécanisme devient instable.</p>
+<p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> augmente au-dessus de la valeur «&nbsp;cible&nbsp;» <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_0\)</span>.</span> Pour la ramener à <span class="math inline">\(\sigma_0\)</span> (homéostasie), la paroi peut <strong>s’épaissir</strong> (<span class="math inline">\(h\)</span> augmente)&nbsp;: c’est l’épaississement de la paroi artérielle observé dans l’hypertension. À l’inverse, si la paroi s’affaiblit et que le rayon augmente (anévrisme), la contrainte augmente encore&nbsp;: le mécanisme devient instable.</p>
 </div>
 </div>
 </div>
@@ -846,13 +846,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Dans <span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>⁠, quel terme entre dans la loi de comportement ?
+<span class="screen-reader-only">Note</span>Dans <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> quel terme entre dans la loi de comportement ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\tens{F}_e\)</span>⁠&nbsp;: seule la partie élastique de la transformation crée des contraintes. <span class="math inline">\(\tens{F}_g\)</span> décrit l’ajout de matière, sans contrainte.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_e\)</span>&nbsp;:</span> seule la partie élastique de la transformation crée des contraintes. <span class="math inline">\(\tens{F}_g\)</span> décrit l’ajout de matière, sans contrainte.</p>
 </div>
 </div>
 </div>

@@ -652,9 +652,9 @@ window.Quarto = {
 <div class="qcm">
 <p>Which boundary conditions best describe the wall?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Inner wall: <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>⁠; outer wall: <span class="math inline">\(\vect{T} \approx \vect{0}\)</span>⁠; ends: imposed axial stretch.</label></li>
-<li><label><input type="checkbox">Inner wall: <span class="math inline">\(\vect{u} = \vect{0}\)</span>⁠; outer wall: <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>⁠.</label></li>
-<li><label><input type="checkbox">Inner and outer walls: <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>⁠.</label></li>
+<li><label><input type="checkbox" checked="">Inner wall: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>;</span> outer wall: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} \approx \vect{0}\)</span>;</span> ends: imposed axial stretch.</label></li>
+<li><label><input type="checkbox">Inner wall: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{u} = \vect{0}\)</span>;</span> outer wall: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>.</span></label></li>
+<li><label><input type="checkbox">Inner and outer walls: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>.</span></label></li>
 </ul>
 <div class="explication">
 <p>The blood <strong>pushes</strong> on the inner wall (imposed stress vector, normal, pointing away from the centre of the vessel: <span class="math inline">\(\vect{n}\)</span> is the outward normal of the wall, which points into the lumen, hence the minus sign). Outside, the neighbouring tissues hold the aorta little: almost free boundary. The aorta is attached and stretched along its axis: <span class="math inline">\(\lambda_z\)</span> is imposed.</p>
@@ -677,32 +677,32 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><img src="../../images/laplace-equilibre-en.svg" class="img-fluid" alt="Half ring of wall isolated above a cutting plane: pressure p on the inner wall, force sigma theta theta h L pointing down on each of the two cut faces" width="440"></p>
-<p>Isolate a half-tube of length <span class="math inline">\(L\)</span>⁠: the pressure pushes with a resultant <span class="math inline">\(p \times 2r_i \times L\)</span>⁠; the two cut sections hold with <span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>⁠. Hence <span class="math inline">\(\sigma_{\theta\theta} = p\,r_i/h = 16 \times 12/2 = 96\)</span> kPa, <strong>six times</strong> the pressure. Note that this result does <strong>not depend on the material</strong>: it is a pure equilibrium balance.</p>
+<p>Isolate a half-tube of length <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(L\)</span>:</span> the pressure pushes with a resultant <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p \times 2r_i \times L\)</span>;</span> the two cut sections hold with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>.</span> Hence <span class="math inline">\(\sigma_{\theta\theta} = p\,r_i/h = 16 \times 12/2 = 96\)</span> kPa, <strong>six times</strong> the pressure. Note that this result does <strong>not depend on the material</strong>: it is a pure equilibrium balance.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="thick-wall-lamés-solution" class="level2">
 <h2 class="anchored" data-anchor-id="thick-wall-lamés-solution">3. Thick wall: Lamé’s solution</h2>
-<p>For an elastic tube of inner radius <span class="math inline">\(r_i\)</span> and outer radius <span class="math inline">\(r_e = r_i + h\)</span>⁠, the exact solution, at radius <span class="math inline">\(r\)</span> (<span class="math inline">\(r_i \le r \le r_e\)</span>⁠), is</p>
+<p>For an elastic tube of inner radius <span class="math inline">\(r_i\)</span> and outer radius <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r_e = r_i + h\)</span>,</span> the exact solution, at radius <span class="math inline">\(r\)</span> (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r_i \le r \le r_e\)</span>),</span> is</p>
 <p><span class="math display">\[
 \sigma_{rr} = A - \frac{B}{r^2}, \qquad \sigma_{\theta\theta} = A + \frac{B}{r^2}, \qquad A = \frac{p\,r_i^2}{r_e^2 - r_i^2}, \quad B = \frac{p\,r_i^2 r_e^2}{r_e^2 - r_i^2}.
 \]</span></p>
-<p>It satisfies the boundary conditions, <span class="math inline">\(\sigma_{rr}(r_i) = -p\)</span> (the blood pressure) and <span class="math inline">\(\sigma_{rr}(r_e) = 0\)</span> (free edge), and local equilibrium, which reads in polar coordinates (result admitted) <span class="math inline">\(\dfrac{\mathrm{d}\sigma_{rr}}{\mathrm{d}r} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0\)</span>⁠.</p>
+<p>It satisfies the boundary conditions, <span class="math inline">\(\sigma_{rr}(r_i) = -p\)</span> (the blood pressure) and <span class="math inline">\(\sigma_{rr}(r_e) = 0\)</span> (free edge), and local equilibrium, which reads in polar coordinates (result admitted) <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dfrac{\mathrm{d}\sigma_{rr}}{\mathrm{d}r} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0\)</span>.</span></p>
 <ul>
-<li>On the inner wall (<span class="math inline">\(r = r_i\)</span>⁠): <span class="math inline">\(\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="104.6" data-tol="1%" data-u="kPa"></span></li>
-<li>On the outer wall (<span class="math inline">\(r = r_e\)</span>⁠): <span class="math inline">\(\sigma_{\theta\theta} = \dfrac{2\,p\,r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="88.6" data-tol="1%" data-u="kPa"></span></li>
+<li>On the inner wall (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r = r_i\)</span>):</span> <span class="math inline">\(\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="104.6" data-tol="1%" data-u="kPa"></span></li>
+<li>On the outer wall (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r = r_e\)</span>):</span> <span class="math inline">\(\sigma_{\theta\theta} = \dfrac{2\,p\,r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="88.6" data-tol="1%" data-u="kPa"></span></li>
 <li>On the inner wall: <span class="math inline">\(\sigma_{rr} =\)</span> <span class="rep" data-v="-16" data-tol="1%" data-u="kPa"></span></li>
 </ul>
 <div class="meca" data-widget="cartographie" data-cas="artere" data-nombres="oui" data-p="120" data-a="12" data-h="2" data-e="500" data-nu="0.45" data-choix="non">
-<p><strong>Explore.</strong> Display <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠, <span class="math inline">\(\sigma_{rr}\)</span> then <span class="math inline">\(\sigma_{VM}\)</span>⁠; hover over the wall to read the values. Double the thickness <span class="math inline">\(h\)</span>⁠: the difference between Laplace and Lamé increases. Finally look at <span class="math inline">\(\varepsilon_{\theta\theta}\)</span>⁠: about 19 % — outside small strains.</p>
+<p><strong>Explore.</strong> Display <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>,</span> <span class="math inline">\(\sigma_{rr}\)</span> then <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{VM}\)</span>;</span> hover over the wall to read the values. Double the thickness <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(h\)</span>:</span> the difference between Laplace and Lamé increases. Finally look at <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{\theta\theta}\)</span>:</span> about 19 % — outside small strains.</p>
 </div>
 <div class="qcm">
 <p>What should we retain from the comparison?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Laplace slightly underestimates the maximum stress: 96 kPa instead of 104.6 kPa, i.e.&nbsp;8 % below the exact value (which is 9 % above Laplace); the error grows with <span class="math inline">\(h/r_i\)</span>⁠.</label></li>
+<li><label><input type="checkbox" checked="">Laplace slightly underestimates the maximum stress: 96 kPa instead of 104.6 kPa, i.e.&nbsp;8 % below the exact value (which is 9 % above Laplace); the error grows with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(h/r_i\)</span>.</span></label></li>
 <li><label><input type="checkbox">Laplace always overestimates the stress.</label></li>
-<li><label><input type="checkbox"><span class="math inline">\(\sigma_{rr}\)</span> is of the same order as <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠.</label></li>
+<li><label><input type="checkbox"><span class="math inline">\(\sigma_{rr}\)</span> is of the same order as <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>.</span></label></li>
 </ul>
 <div class="explication">
 <p><span class="math inline">\(\sigma_{\theta\theta}\)</span> varies from 105 to 89 kPa across the thickness; Laplace gives the mean (96 kPa). <span class="math inline">\(|\sigma_{rr}|\)</span> varies from 16 kPa to 0: six times smaller. For a thin wall, the stress state is almost a circumferential (and axial) tension: the wall works like a <strong>membrane</strong>.</p>
@@ -711,12 +711,12 @@ window.Quarto = {
 <div class="qcm">
 <p>Does the chosen Young’s modulus (<span class="math inline">\(E = 500\)</span> kPa) change the stresses computed by Lamé?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">No: for a homogeneous, linear elastic tube, the distribution of stresses does not depend on <span class="math inline">\(E\)</span>⁠; <span class="math inline">\(E\)</span> only changes the strains.</label></li>
+<li><label><input type="checkbox" checked="">No: for a homogeneous, linear elastic tube, the distribution of stresses does not depend on <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>;</span> <span class="math inline">\(E\)</span> only changes the strains.</label></li>
 <li><label><input type="checkbox">Yes: a stiffer wall carries more stress.</label></li>
-<li><label><input type="checkbox">Yes, but only <span class="math inline">\(\sigma_{rr}\)</span>⁠.</label></li>
+<li><label><input type="checkbox">Yes, but only <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{rr}\)</span>.</span></label></li>
 </ul>
 <div class="explication">
-<p>Change <span class="math inline">\(E\)</span> in the figure: the stresses do not move, the strains (and the deformed shape) do. Yet equilibrium alone does not set these stresses: the thick tube is <strong>statically indeterminate</strong> (<a href="../../../../teaching/mecencli/en/05-probleme-mecanique.html">chapter 5</a>). Equilibrium only gives one relation between <span class="math inline">\(\sigma_{rr}\)</span> and <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠; their distribution through the thickness depends on the material. It does not depend on <span class="math inline">\(E\)</span> here because the material is <strong>homogeneous and linear</strong>: with two layers of different stiffness, or a nonlinear law, it would change. On the other hand, the <strong>mean</strong> of <span class="math inline">\(\sigma_{\theta\theta}\)</span> through the thickness, <span class="math inline">\(p\,r_i/h\)</span>⁠, is set by equilibrium alone: this is why Laplace’s law works even for a very nonlinear wall. One only needs the <strong>deformed</strong> geometry (radius and thickness under pressure).</p>
+<p>Change <span class="math inline">\(E\)</span> in the figure: the stresses do not move, the strains (and the deformed shape) do. Yet equilibrium alone does not set these stresses: the thick tube is <strong>statically indeterminate</strong> (<a href="../../../../teaching/mecencli/en/05-probleme-mecanique.html">chapter 5</a>). Equilibrium only gives one relation between <span class="math inline">\(\sigma_{rr}\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>;</span> their distribution through the thickness depends on the material. It does not depend on <span class="math inline">\(E\)</span> here because the material is <strong>homogeneous and linear</strong>: with two layers of different stiffness, or a nonlinear law, it would change. On the other hand, the <strong>mean</strong> of <span class="math inline">\(\sigma_{\theta\theta}\)</span> through the thickness, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p\,r_i/h\)</span>,</span> is set by equilibrium alone: this is why Laplace’s law works even for a very nonlinear wall. One only needs the <strong>deformed</strong> geometry (radius and thickness under pressure).</p>
 </div>
 </div>
 </section>
@@ -755,7 +755,7 @@ window.Quarto = {
 <p>In practice, surgery for an abdominal aortic aneurysm is considered from a <strong>diameter</strong> of about 5.5 cm. What does mechanics say about this criterion?</p>
 <ul class="task-list">
 <li><label><input type="checkbox">It is exact: rupture occurs at a given diameter.</label></li>
-<li><label><input type="checkbox" checked="">It is consistent with Laplace (<span class="math inline">\(\sigma_{\theta\theta}\)</span> grows with <span class="math inline">\(r_i\)</span>⁠), but incomplete: thickness, shape of the aneurysm and wall strength vary from one patient to another.</label></li>
+<li><label><input type="checkbox" checked="">It is consistent with Laplace (<span class="math inline">\(\sigma_{\theta\theta}\)</span> grows with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r_i\)</span>),</span> but incomplete: thickness, shape of the aneurysm and wall strength vary from one patient to another.</label></li>
 <li><label><input type="checkbox">It has nothing to do with mechanics.</label></li>
 </ul>
 <div class="explication">

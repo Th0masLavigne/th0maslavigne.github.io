@@ -654,7 +654,7 @@ window.Quarto = {
 \qquad\Longleftrightarrow\qquad
 \tens{F} = \Id + \grad\vect{u}.
 \]</span></p>
-<p>En deux dimensions (ligne = composante de <span class="math inline">\(\vect{u}\)</span>⁠, colonne = direction de dérivation)&nbsp;:</p>
+<p>En deux dimensions (ligne = composante de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{u}\)</span>,</span> colonne = direction de dérivation)&nbsp;:</p>
 <p><span class="math display">\[
 \grad\vect{u} =
 \begin{bmatrix}
@@ -679,12 +679,12 @@ window.Quarto = {
 </section>
 <section id="le-tenseur-des-petites-déformations" class="level2">
 <h2 class="anchored" data-anchor-id="le-tenseur-des-petites-déformations">Le tenseur des petites déformations</h2>
-<p>Développons <span class="math inline">\(\tens{C}\)</span>⁠&nbsp;:</p>
+<p>Développons <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 \tens{C} = \trans{\tens{F}}\,\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u})
 = \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\trans{\grad\vect{u}}\,\grad\vect{u}}_{\text{négligeable}} .
 \]</span></p>
-<p>Le dernier terme est un produit de deux petites quantités&nbsp;: on le néglige devant les autres. Il reste <span class="math inline">\(\tens{C} \simeq \Id + 2\,\tens{\varepsilon}\)</span>⁠, avec le <strong>tenseur des (petites) déformations</strong> (<em>strain tensor</em>)&nbsp;:</p>
+<p>Le dernier terme est un produit de deux petites quantités&nbsp;: on le néglige devant les autres. Il reste <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C} \simeq \Id + 2\,\tens{\varepsilon}\)</span>,</span> avec le <strong>tenseur des (petites) déformations</strong> (<em>strain tensor</em>)&nbsp;:</p>
 <p><span class="math display">\[
 \boxed{\;\tens{\varepsilon} = \tfrac{1}{2}\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)\;}
 \]</span></p>
@@ -692,25 +692,25 @@ window.Quarto = {
 <div class="meca" data-widget="gradient-symetrique">
 
 </div>
-<p>On a aussi <span class="math inline">\(\tens{\varepsilon} \simeq \tfrac{1}{2}(\tens{C} - \Id) = \tens{e}\)</span>⁠&nbsp;: en petites transformations, <span class="math inline">\(\tens{\varepsilon}\)</span> et le tenseur de Green-Lagrange se confondent.</p>
+<p>On a aussi <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} \simeq \tfrac{1}{2}(\tens{C} - \Id) = \tens{e}\)</span>&nbsp;:</span> en petites transformations, <span class="math inline">\(\tens{\varepsilon}\)</span> et le tenseur de Green-Lagrange se confondent.</p>
 </section>
 <section id="interpréter-les-termes-de-tensvarepsilon" class="level2">
 <h2 class="anchored" data-anchor-id="interpréter-les-termes-de-tensvarepsilon">Interpréter les termes de <span class="math inline">\(\tens{\varepsilon}\)</span></h2>
 <section id="diagonale-allongements-relatifs" class="level3">
 <h3 class="anchored" data-anchor-id="diagonale-allongements-relatifs">Diagonale&nbsp;: allongements relatifs</h3>
-<p>Un segment de longueur <span class="math inline">\(L_x\)</span> selon <span class="math inline">\(\vect{E}_x\)</span> devient <span class="math inline">\(\ell_x = L_x + \Delta L_x\)</span> avec <span class="math inline">\(\Delta L_x \ll L_x\)</span>⁠&nbsp;:</p>
+<p>Un segment de longueur <span class="math inline">\(L_x\)</span> selon <span class="math inline">\(\vect{E}_x\)</span> devient <span class="math inline">\(\ell_x = L_x + \Delta L_x\)</span> avec <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\Delta L_x \ll L_x\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{négligeable}}
 \]</span></p>
-<p>d’où, avec <span class="math inline">\(C_{xx} \simeq 1 + 2\,\varepsilon_{xx}\)</span>⁠&nbsp;:</p>
+<p>d’où, avec <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xx} \simeq 1 + 2\,\varepsilon_{xx}\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 \varepsilon_{xx} \simeq \frac{\Delta L_x}{L_x}.
 \]</span></p>
-<p><span class="math inline">\(\varepsilon_{xx}\)</span> est l’<strong>allongement relatif</strong> d’un segment initialement selon <span class="math inline">\(\vect{E}_x\)</span> (positif s’il s’allonge, négatif s’il se raccourcit). De même <span class="math inline">\(\varepsilon_{yy} \simeq \Delta L_y / L_y\)</span>⁠. D’après la définition de <span class="math inline">\(\tens{\varepsilon}\)</span>⁠, ce sont aussi les dérivées <span class="math inline">\(\varepsilon_{xx} = \partial u_x/\partial X\)</span> et <span class="math inline">\(\varepsilon_{yy} = \partial u_y/\partial Y\)</span>⁠.</p>
+<p><span class="math inline">\(\varepsilon_{xx}\)</span> est l’<strong>allongement relatif</strong> d’un segment initialement selon <span class="math inline">\(\vect{E}_x\)</span> (positif s’il s’allonge, négatif s’il se raccourcit). De même <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{yy} \simeq \Delta L_y / L_y\)</span>.</span> D’après la définition de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> ce sont aussi les dérivées <span class="math inline">\(\varepsilon_{xx} = \partial u_x/\partial X\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{yy} = \partial u_y/\partial Y\)</span>.</span></p>
 </section>
 <section id="hors-diagonale-demi-glissements" class="level3">
 <h3 class="anchored" data-anchor-id="hors-diagonale-demi-glissements">Hors diagonale&nbsp;: demi-glissements</h3>
-<p>Deux segments initialement selon <span class="math inline">\(\vect{E}_x\)</span> et <span class="math inline">\(\vect{E}_y\)</span> forment après déformation un angle <span class="math inline">\(\tfrac{\pi}{2} - \gamma\)</span>⁠, où <span class="math inline">\(\gamma\)</span> est l’angle de glissement du <a href="../../teaching/mecencli/03-deformations.html">chapitre 3</a>&nbsp;: <span class="math inline">\(\sin\gamma = C_{xy}/\sqrt{C_{xx}\,C_{yy}}\)</span>⁠. En petites transformations, <span class="math inline">\(C_{xy} \simeq 2\,\varepsilon_{xy}\)</span>⁠, <span class="math inline">\(C_{xx} \simeq C_{yy} \simeq 1\)</span> et <span class="math inline">\(\sin\gamma \simeq \gamma\)</span>⁠, d’où</p>
+<p>Deux segments initialement selon <span class="math inline">\(\vect{E}_x\)</span> et <span class="math inline">\(\vect{E}_y\)</span> forment après déformation un angle <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tfrac{\pi}{2} - \gamma\)</span>,</span> où <span class="math inline">\(\gamma\)</span> est l’angle de glissement du <a href="../../teaching/mecencli/03-deformations.html">chapitre 3</a>&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sin\gamma = C_{xy}/\sqrt{C_{xx}\,C_{yy}}\)</span>.</span> En petites transformations, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xy} \simeq 2\,\varepsilon_{xy}\)</span>,</span> <span class="math inline">\(C_{xx} \simeq C_{yy} \simeq 1\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sin\gamma \simeq \gamma\)</span>,</span> d’où</p>
 <p><span class="math display">\[
 2\,\varepsilon_{xy} \simeq \gamma, \qquad\text{avec}\qquad \varepsilon_{xy} = \frac12\left(\frac{\partial u_x}{\partial Y} + \frac{\partial u_y}{\partial X}\right).
 \]</span></p>
@@ -723,7 +723,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <p><span class="math display">\[
 \frac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon} = \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz}.
 \]</span></p>
-<p>Un matériau incompressible vérifie <span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>⁠.</p>
+<p>Un matériau incompressible vérifie <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>.</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -734,7 +734,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Et les mouvements de corps rigide ? Une translation donne bien <span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>⁠. Une rotation aussi… <strong>à condition qu’elle soit petite</strong>. C’est tout l’enjeu de la section suivante.</p>
+<p>Et les mouvements de corps rigide ? Une translation donne bien <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>.</span> Une rotation aussi… <strong>à condition qu’elle soit petite</strong>. C’est tout l’enjeu de la section suivante.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -772,10 +772,10 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Dans le <a href="../../teaching/mecencli/labo.html#transformation">labo numérique</a>, tapez <span class="math inline">\(\tens{F}\)</span> (ou <span class="math inline">\(\grad\vect{u}\)</span>⁠) et comparez les valeurs de <span class="math inline">\(\tens{e}\)</span> et de <span class="math inline">\(\tens{\varepsilon}\)</span>⁠, par exemple pour une rotation de 10° puis de 45°.</p>
+<p>Dans le <a href="../../teaching/mecencli/labo.html#transformation">labo numérique</a>, tapez <span class="math inline">\(\tens{F}\)</span> (ou <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\grad\vect{u}\)</span>)</span> et comparez les valeurs de <span class="math inline">\(\tens{e}\)</span> et de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> par exemple pour une rotation de 10° puis de 45°.</p>
 </div>
 </div>
-<p>Comparons, pour un étirement uniaxial <span class="math inline">\(\lambda = \ell/L\)</span>⁠, la mesure linéarisée <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> et la mesure exacte <span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1)\)</span>⁠&nbsp;:</p>
+<p>Comparons, pour un étirement uniaxial <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = \ell/L\)</span>,</span> la mesure linéarisée <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> et la mesure exacte <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1)\)</span>&nbsp;:</span></p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -817,10 +817,10 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </tr>
 </tbody>
 </table>
-<p>L’écart vaut <span class="math inline">\(\tfrac12(\lambda - 1)\)</span>⁠&nbsp;: jamais nul, il reste négligeable pour l’os, devient <strong>sensible</strong> vers 10 % d’étirement (5 % d’écart) et <strong>discutable</strong> au-delà. Et ce n’est pas qu’une question de précision&nbsp;: une loi de comportement écrite avec <span class="math inline">\(\tens{\varepsilon}\)</span> prédit des contraintes <strong>fausses</strong> pour une simple rotation (voir le <a href="../../teaching/mecencli/labo.html#loi-de-comportement">labo numérique</a>).</p>
+<p>L’écart vaut <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tfrac12(\lambda - 1)\)</span>&nbsp;:</span> jamais nul, il reste négligeable pour l’os, devient <strong>sensible</strong> vers 10 % d’étirement (5 % d’écart) et <strong>discutable</strong> au-delà. Et ce n’est pas qu’une question de précision&nbsp;: une loi de comportement écrite avec <span class="math inline">\(\tens{\varepsilon}\)</span> prédit des contraintes <strong>fausses</strong> pour une simple rotation (voir le <a href="../../teaching/mecencli/labo.html#loi-de-comportement">labo numérique</a>).</p>
 <div class="fil-rouge">
 <p>Cas d’étude&nbsp;: l’artère, petites ou grandes transformations ?</p>
-<p>Entre diastole et systole, la paroi de l’aorte d’un sujet jeune s’étire d’environ 10 % dans le sens circonférentiel ; mesurée depuis l’état <strong>non chargé</strong> (pression nulle, artère prélevée), l’étirement atteint plusieurs dizaines de pour cent. Pour l’artère, on garde donc <span class="math inline">\(\tens{F}\)</span>⁠, <span class="math inline">\(\tens{C}\)</span> et <span class="math inline">\(\tens{e}\)</span> (<a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a>). Pour l’os cortical sous charge physiologique (quelques millièmes de déformation), <span class="math inline">\(\tens{\varepsilon}\)</span> convient parfaitement.</p>
+<p>Entre diastole et systole, la paroi de l’aorte d’un sujet jeune s’étire d’environ 10 % dans le sens circonférentiel ; mesurée depuis l’état <strong>non chargé</strong> (pression nulle, artère prélevée), l’étirement atteint plusieurs dizaines de pour cent. Pour l’artère, on garde donc <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> et <span class="math inline">\(\tens{e}\)</span> (<a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a>). Pour l’os cortical sous charge physiologique (quelques millièmes de déformation), <span class="math inline">\(\tens{\varepsilon}\)</span> convient parfaitement.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -834,8 +834,8 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Petites transformations</strong>&nbsp;: os, dents, implants métalliques, la plupart des structures rigides.</li>
-<li><strong>Zone de flou</strong>&nbsp;: tendons et ligaments. Ils sont raides (<span class="math inline">\(E \approx 1\)</span> GPa) et, en service, ne s’étirent que de quelques pour cent&nbsp;: dans la zone linéaire, <span class="math inline">\(\tens{\varepsilon}\)</span> convient souvent (écart de 1 à 3 % avec <span class="math inline">\(\tens{e}\)</span>⁠). Mais leur pied de courbe est très non linéaire, l’articulation peut les faire beaucoup tourner, et près de la rupture (vers 10 %) on passe aux grandes transformations. Le choix dépend de la question posée.</li>
-<li><strong>Grandes transformations</strong>&nbsp;: peau, vaisseaux, cerveau, cœur… → on garde <span class="math inline">\(\tens{F}\)</span>⁠, <span class="math inline">\(\tens{C}\)</span> ou <span class="math inline">\(\tens{e}\)</span> (<a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a>).</li>
+<li><strong>Zone de flou</strong>&nbsp;: tendons et ligaments. Ils sont raides (<span class="math inline">\(E \approx 1\)</span> GPa) et, en service, ne s’étirent que de quelques pour cent&nbsp;: dans la zone linéaire, <span class="math inline">\(\tens{\varepsilon}\)</span> convient souvent (écart de 1 à 3 % avec <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e}\)</span>).</span> Mais leur pied de courbe est très non linéaire, l’articulation peut les faire beaucoup tourner, et près de la rupture (vers 10 %) on passe aux grandes transformations. Le choix dépend de la question posée.</li>
+<li><strong>Grandes transformations</strong>&nbsp;: peau, vaisseaux, cerveau, cœur… → on garde <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> ou <span class="math inline">\(\tens{e}\)</span> (<a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a>).</li>
 </ul>
 </div>
 </div>
@@ -853,7 +853,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span>⁠ ; si <span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span>⁠&nbsp;: <span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>⁠.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span> ;</span> si <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span>&nbsp;:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>.</span></li>
 <li><span class="math inline">\(\varepsilon_{xx}\)</span> = allongement relatif ; <span class="math inline">\(2\varepsilon_{xy}\)</span> = glissement ; <span class="math inline">\(\tr\tens{\varepsilon}\)</span> = variation relative de volume.</li>
 <li>Valable seulement si l’objet se déforme <strong>et</strong> tourne peu.</li>
 </ul>
@@ -897,7 +897,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Un échantillon s’allonge selon <span class="math inline">\(x\)</span> et s’amincit selon <span class="math inline">\(y\)</span> et <span class="math inline">\(z\)</span> de sorte que <span class="math inline">\(\tr\tens\varepsilon = 0\)</span>⁠. Que peut-on dire ?
+<span class="screen-reader-only">Note</span>Un échantillon s’allonge selon <span class="math inline">\(x\)</span> et s’amincit selon <span class="math inline">\(y\)</span> et <span class="math inline">\(z\)</span> de sorte que <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens\varepsilon = 0\)</span>.</span> Que peut-on dire ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>

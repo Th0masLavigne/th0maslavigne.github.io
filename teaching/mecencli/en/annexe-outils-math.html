@@ -640,13 +640,13 @@ window.Quarto = {
 
 <section id="vectors" class="level2">
 <h2 class="anchored" data-anchor-id="vectors">Vectors</h2>
-<p>In an orthonormal basis <span class="math inline">\((\vect{e}_x, \vect{e}_y, \vect{e}_z)\)</span>⁠, a vector reads</p>
+<p>In an orthonormal basis <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\((\vect{e}_x, \vect{e}_y, \vect{e}_z)\)</span>,</span> a vector reads</p>
 <p><span class="math display">\[
 \vect{V} = V_x\,\vect{e}_x + V_y\,\vect{e}_y + V_z\,\vect{e}_z = \begin{pmatrix}V_x\\ V_y\\ V_z\end{pmatrix}.
 \]</span></p>
 <ul>
-<li><strong>Norm</strong> (length): <span class="math inline">\(\lVert\vect{V}\rVert = \sqrt{V_x^2 + V_y^2 + V_z^2}\)</span>⁠.</li>
-<li><strong>Unit vector</strong>: <span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>⁠; it only indicates a <strong>direction</strong>.</li>
+<li><strong>Norm</strong> (length): <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lVert\vect{V}\rVert = \sqrt{V_x^2 + V_y^2 + V_z^2}\)</span>.</span></li>
+<li><strong>Unit vector</strong>: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>;</span> it only indicates a <strong>direction</strong>.</li>
 </ul>
 </section>
 <section id="dot-product" class="level2">
@@ -656,15 +656,15 @@ window.Quarto = {
 \]</span></p>
 <p>where <span class="math inline">\(\alpha\)</span> is the angle between the two vectors. Three uses in the course:</p>
 <ul>
-<li><strong>squared length</strong>: <span class="math inline">\(\vect{V}\cdot\vect{V} = \lVert\vect{V}\rVert^2\)</span>⁠;</li>
-<li><strong>perpendicularity</strong>: <span class="math inline">\(\vect{A}\cdot\vect{B} = 0 \iff \vect{A} \perp \vect{B}\)</span>⁠;</li>
-<li><strong>projection</strong>: <span class="math inline">\(\vect{T}\cdot\vect{n}\)</span> is the component of <span class="math inline">\(\vect{T}\)</span> along the unit direction <span class="math inline">\(\vect{n}\)</span>⁠.</li>
+<li><strong>squared length</strong>: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{V}\cdot\vect{V} = \lVert\vect{V}\rVert^2\)</span>;</span></li>
+<li><strong>perpendicularity</strong>: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{A}\cdot\vect{B} = 0 \iff \vect{A} \perp \vect{B}\)</span>;</span></li>
+<li><strong>projection</strong>: <span class="math inline">\(\vect{T}\cdot\vect{n}\)</span> is the component of <span class="math inline">\(\vect{T}\)</span> along the unit direction <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{n}\)</span>.</span></li>
 </ul>
 <p>In matrix form: <span class="math inline">\(\vect{A}\cdot\vect{B} = \trans{\vect{A}}\,\vect{B}\)</span> (a row times a column).</p>
 </section>
 <section id="matrices-and-the-matrix-vector-product" class="level2">
 <h2 class="anchored" data-anchor-id="matrices-and-the-matrix-vector-product">Matrices and the matrix-vector product</h2>
-<p>A <span class="math inline">\(3\times3\)</span> matrix stores nine numbers; <span class="math inline">\(M_{ij}\)</span> is the term in row <span class="math inline">\(i\)</span> and column <span class="math inline">\(j\)</span>⁠. The product by a vector is done “row × column”:</p>
+<p>A <span class="math inline">\(3\times3\)</span> matrix stores nine numbers; <span class="math inline">\(M_{ij}\)</span> is the term in row <span class="math inline">\(i\)</span> and column <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(j\)</span>.</span> The product by a vector is done “row × column”:</p>
 <p><span class="math display">\[
 \begin{bmatrix}M_{11} &amp; M_{12} &amp; M_{13}\\ M_{21} &amp; M_{22} &amp; M_{23}\\ M_{31} &amp; M_{32} &amp; M_{33}\end{bmatrix}
 \begin{pmatrix}V_1\\ V_2\\ V_3\end{pmatrix}
@@ -682,7 +682,7 @@ M_{31}V_1 + M_{32}V_2 + M_{33}V_3
 <div class="meca" data-widget="produit-matrice-vecteur" data-vecteur="e_2">
 
 </div>
-<p>The product of two matrices follows the same rule: term <span class="math inline">\((i,j)\)</span> of <span class="math inline">\(\tens{A}\,\tens{B}\)</span> is row <span class="math inline">\(i\)</span> of <span class="math inline">\(\tens{A}\)</span> “times” column <span class="math inline">\(j\)</span> of <span class="math inline">\(\tens{B}\)</span>⁠. This is how <span class="math inline">\(\tens{C} = \trans{\tens{F}}\,\tens{F}\)</span> is computed.</p>
+<p>The product of two matrices follows the same rule: term <span class="math inline">\((i,j)\)</span> of <span class="math inline">\(\tens{A}\,\tens{B}\)</span> is row <span class="math inline">\(i\)</span> of <span class="math inline">\(\tens{A}\)</span> “times” column <span class="math inline">\(j\)</span> of <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{B}\)</span>.</span> This is how <span class="math inline">\(\tens{C} = \trans{\tens{F}}\,\tens{F}\)</span> is computed.</p>
 <p>The <strong>double contraction</strong>, written “:”, multiplies two matrices term by term and adds everything up; the result is a number:</p>
 <p><span class="math display">\[
 \tens{A} : \tens{B} = \sum_{i,j} A_{ij}\,B_{ij} = A_{xx}B_{xx} + A_{xy}B_{xy} + \dots + A_{zz}B_{zz} .
@@ -697,7 +697,7 @@ M_{31}V_1 + M_{32}V_2 + M_{33}V_3
 \quad\longrightarrow\quad
 \trans{\tens{M}} = \begin{bmatrix}M_{11} &amp; M_{21}\\ M_{12} &amp; M_{22}\end{bmatrix}.
 \]</span></p>
-<p>A matrix is <strong>symmetric</strong> if <span class="math inline">\(\tens{M} = \trans{\tens{M}}\)</span>⁠, that is <span class="math inline">\(M_{12} = M_{21}\)</span> (and in 3D <span class="math inline">\(M_{13} = M_{31}\)</span>⁠, <span class="math inline">\(M_{23} = M_{32}\)</span>⁠). The tensors <span class="math inline">\(\tens{\sigma}\)</span>⁠, <span class="math inline">\(\tens{C}\)</span>⁠, <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span> are symmetric; <span class="math inline">\(\tens{F}\)</span> and <span class="math inline">\(\grad\vect{u}\)</span> are not in general.</p>
+<p>A matrix is <strong>symmetric</strong> if <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{M} = \trans{\tens{M}}\)</span>,</span> that is <span class="math inline">\(M_{12} = M_{21}\)</span> (and in 3D <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(M_{13} = M_{31}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(M_{23} = M_{32}\)</span>).</span> The tensors <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span> are symmetric; <span class="math inline">\(\tens{F}\)</span> and <span class="math inline">\(\grad\vect{u}\)</span> are not in general.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -714,24 +714,24 @@ M_{31}V_1 + M_{32}V_2 + M_{33}V_3
 </section>
 <section id="valeurs-propres" class="level2">
 <h2 class="anchored" data-anchor-id="valeurs-propres">Eigenvalues of a symmetric <span class="math inline">\(2\times2\)</span> matrix</h2>
-<p>An <strong>eigenvector</strong> <span class="math inline">\(\vect{V}\)</span> of a matrix <span class="math inline">\(\tens{M}\)</span> is a direction that <span class="math inline">\(\tens{M}\)</span> does not rotate: it only lengthens or shortens it, <span class="math inline">\(\tens{M}\,\vect{V} = s\,\vect{V}\)</span>⁠. The factor <span class="math inline">\(s\)</span> is the <strong>eigenvalue</strong>. They are found by writing that <span class="math inline">\(\tens{M} - s\,\Id\)</span> “crushes” a direction, i.e.&nbsp;<span class="math inline">\(\det(\tens{M} - s\,\Id) = 0\)</span>⁠:</p>
+<p>An <strong>eigenvector</strong> <span class="math inline">\(\vect{V}\)</span> of a matrix <span class="math inline">\(\tens{M}\)</span> is a direction that <span class="math inline">\(\tens{M}\)</span> does not rotate: it only lengthens or shortens it, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{M}\,\vect{V} = s\,\vect{V}\)</span>.</span> The factor <span class="math inline">\(s\)</span> is the <strong>eigenvalue</strong>. They are found by writing that <span class="math inline">\(\tens{M} - s\,\Id\)</span> “crushes” a direction, i.e.&nbsp;<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\det(\tens{M} - s\,\Id) = 0\)</span>:</span></p>
 <p><span class="math display">\[
 s^2 - (\tr\tens{M})\,s + \det\tens{M} = 0 .
 \]</span></p>
-<p>For a symmetric matrix <span class="math inline">\(\begin{bmatrix}M_{11} &amp; M_{12}\\ M_{12} &amp; M_{22}\end{bmatrix}\)</span>⁠, the two roots and the direction of the first eigenvector are</p>
+<p>For a symmetric matrix <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\begin{bmatrix}M_{11} &amp; M_{12}\\ M_{12} &amp; M_{22}\end{bmatrix}\)</span>,</span> the two roots and the direction of the first eigenvector are</p>
 <p><span class="math display">\[
 s_{1,2} = \frac{M_{11} + M_{22}}{2} \pm \sqrt{\left(\frac{M_{11} - M_{22}}{2}\right)^2 + M_{12}^2},
 \qquad
 \tan 2\alpha_1 = \frac{2\,M_{12}}{M_{11} - M_{22}} ,
 \]</span></p>
-<p>where <span class="math inline">\(\alpha_1\)</span> is the angle of the eigenvector of <span class="math inline">\(s_1\)</span> from <span class="math inline">\(\vect{e}_x\)</span> (the second one is perpendicular to it). Quick checks: <span class="math inline">\(s_1 + s_2 = \tr\tens{M}\)</span> and <span class="math inline">\(s_1\,s_2 = \det\tens{M}\)</span>⁠.</p>
-<p>In the course: the eigenvalues of <span class="math inline">\(\tens{\sigma}\)</span> are the <strong>principal stresses</strong> (<a href="../../../teaching/mecencli/en/02-contraintes.html">chapter 2</a>), those of <span class="math inline">\(\tens{C}\)</span> the <strong>squared principal stretches</strong> <span class="math inline">\(\lambda_I^2\)</span>⁠, <span class="math inline">\(\lambda_{II}^2\)</span> (<a href="../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>, <a href="../../../teaching/mecencli/en/entrainement/td2-deformations.html">Exercise 2</a>).</p>
+<p>where <span class="math inline">\(\alpha_1\)</span> is the angle of the eigenvector of <span class="math inline">\(s_1\)</span> from <span class="math inline">\(\vect{e}_x\)</span> (the second one is perpendicular to it). Quick checks: <span class="math inline">\(s_1 + s_2 = \tr\tens{M}\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(s_1\,s_2 = \det\tens{M}\)</span>.</span></p>
+<p>In the course: the eigenvalues of <span class="math inline">\(\tens{\sigma}\)</span> are the <strong>principal stresses</strong> (<a href="../../../teaching/mecencli/en/02-contraintes.html">chapter 2</a>), those of <span class="math inline">\(\tens{C}\)</span> the <strong>squared principal stretches</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_I^2\)</span>,</span> <span class="math inline">\(\lambda_{II}^2\)</span> (<a href="../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>, <a href="../../../teaching/mecencli/en/entrainement/td2-deformations.html">Exercise 2</a>).</p>
 </section>
 <section id="trace-and-determinant" class="level2">
 <h2 class="anchored" data-anchor-id="trace-and-determinant">Trace and determinant</h2>
 <ul>
-<li><strong>Trace</strong>: sum of the diagonal terms, <span class="math inline">\(\tr\tens{M} = M_{11} + M_{22} + M_{33}\)</span>⁠.</li>
-<li><strong>Determinant</strong>: in 2D, <span class="math inline">\(\det\tens{M} = M_{11}M_{22} - M_{12}M_{21}\)</span>⁠. For <span class="math inline">\(\tens{F}\)</span>⁠, it measures the factor by which volume (area in 2D) changes.</li>
+<li><strong>Trace</strong>: sum of the diagonal terms, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{M} = M_{11} + M_{22} + M_{33}\)</span>.</span></li>
+<li><strong>Determinant</strong>: in 2D, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\det\tens{M} = M_{11}M_{22} - M_{12}M_{21}\)</span>.</span> For <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> it measures the factor by which volume (area in 2D) changes.</li>
 </ul>
 <p>These two quantities do not depend on the chosen basis: they are <strong>invariants</strong>.</p>
 </section>
@@ -741,19 +741,19 @@ s_{1,2} = \frac{M_{11} + M_{22}}{2} \pm \sqrt{\left(\frac{M_{11} - M_{22}}{2}\ri
 <p><span class="math display">\[
 f(x + \mathrm{d}x) \simeq f(x) + f'(x)\,\mathrm{d}x .
 \]</span></p>
-<p>For a vector field <span class="math inline">\(\vect{\phi}(\vect{X})\)</span>⁠, the same idea gives a <strong>matrix of partial derivatives</strong>, the <strong>gradient</strong>:</p>
+<p>For a vector field <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{\phi}(\vect{X})\)</span>,</span> the same idea gives a <strong>matrix of partial derivatives</strong>, the <strong>gradient</strong>:</p>
 <p><span class="math display">\[
 \vect{\phi}(\vect{X} + \Delta\vect{X}) \simeq \vect{\phi}(\vect{X}) + \grad\vect{\phi}\cdot\Delta\vect{X},
 \qquad
 (\grad\vect{\phi})_{ij} = \frac{\partial\phi_i}{\partial X_j}.
 \]</span></p>
-<p>Row <span class="math inline">\(i\)</span>⁠: the component being differentiated; column <span class="math inline">\(j\)</span>⁠: the direction of differentiation.</p>
+<p>Row <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(i\)</span>:</span> the component being differentiated; column <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(j\)</span>:</span> the direction of differentiation.</p>
 <p>The <strong>divergence</strong> of a tensor, used in equilibrium (<a href="../../../teaching/mecencli/en/02-contraintes.html">chapter 2</a>), differentiates each row along the direction of its column and adds up:</p>
 <p><span class="math display">\[
 (\dive\tens{\sigma})_i = \sum_j \frac{\partial\sigma_{ij}}{\partial x_j}, \qquad\text{for example}\quad
 (\dive\tens{\sigma})_x = \frac{\partial\sigma_{xx}}{\partial x} + \frac{\partial\sigma_{xy}}{\partial y} + \frac{\partial\sigma_{xz}}{\partial z} .
 \]</span></p>
-<p>It measures the imbalance of the forces on the opposite faces of a small cube: if <span class="math inline">\(\tens{\sigma}\)</span> is the same everywhere, <span class="math inline">\(\dive\tens{\sigma} = \vect{0}\)</span>⁠.</p>
+<p>It measures the imbalance of the forces on the opposite faces of a small cube: if <span class="math inline">\(\tens{\sigma}\)</span> is the same everywhere, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dive\tens{\sigma} = \vect{0}\)</span>.</span></p>
 
 
 </section>

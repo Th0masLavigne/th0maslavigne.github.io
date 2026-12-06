@@ -649,7 +649,7 @@ window.Quarto = {
 <p>During walking, a tibia of length <span class="math inline">\(L = 36\)</span> cm shortens by about 0.36 mm: <span class="math inline">\(\Delta L = -0.36\)</span> mm.</p>
 <ul>
 <li>Linearised strain <span class="math inline">\(\varepsilon_{xx} = \Delta L / L =\)</span> <span class="rep" data-v="-0.001" data-tol="2%"></span></li>
-<li>Exact measure <span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1)\)</span>⁠, with <span class="math inline">\(\lambda = 1 + \varepsilon_{xx}\)</span>⁠: <span class="math inline">\(e_{xx} =\)</span> <span class="rep" data-v="-0.0009995" data-tol="0.03%"></span></li>
+<li>Exact measure <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1)\)</span>,</span> with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon_{xx}\)</span>:</span> <span class="math inline">\(e_{xx} =\)</span> <span class="rep" data-v="-0.0009995" data-tol="0.03%"></span></li>
 </ul>
 <div class="qcm">
 <p>For the tibia, is the small-transformation assumption reasonable?</p>
@@ -665,7 +665,7 @@ window.Quarto = {
 </section>
 <section id="the-rotating-forearm" class="level2">
 <h2 class="anchored" data-anchor-id="the-rotating-forearm">2. The rotating forearm</h2>
-<p>The forearm rotates by <strong>30°</strong> (pronation) without deforming. For a rotation by an angle <span class="math inline">\(\alpha\)</span>⁠, <span class="math inline">\(\tens{F} = \begin{bmatrix}\cos\alpha &amp; -\sin\alpha\\ \sin\alpha &amp; \cos\alpha\end{bmatrix}\)</span>⁠.</p>
+<p>The forearm rotates by <strong>30°</strong> (pronation) without deforming. For a rotation by an angle <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\alpha\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \begin{bmatrix}\cos\alpha &amp; -\sin\alpha\\ \sin\alpha &amp; \cos\alpha\end{bmatrix}\)</span>.</span></p>
 <ul>
 <li><span class="math inline">\(\varepsilon_{xx} = F_{xx} - 1 = \cos\alpha - 1 =\)</span> <span class="rep" data-v="-0.134" data-tol="1%"></span></li>
 <li><span class="math inline">\(e_{xx} = \tfrac12(C_{xx} - 1) =\)</span> <span class="rep" data-v="0" data-tol="0.001"></span></li>
@@ -678,7 +678,7 @@ window.Quarto = {
 <li><label><input type="checkbox">Shear stresses only.</label></li>
 </ul>
 <div class="explication">
-<p><span class="math inline">\(\varepsilon_{xx} = \varepsilon_{yy} \approx -0.134\)</span>⁠: with <span class="math inline">\(E = 17\)</span> GPa for bone, Hooke’s law would predict stresses of the order of a <strong>gigapascal</strong>, for a bone that has only rotated. <span class="math inline">\(\tens{\varepsilon}\)</span> is valid only if the strain <strong>and the rotation</strong> are small. Software uses a large-transformation (“large displacement”) formulation in this case.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{xx} = \varepsilon_{yy} \approx -0.134\)</span>:</span> with <span class="math inline">\(E = 17\)</span> GPa for bone, Hooke’s law would predict stresses of the order of a <strong>gigapascal</strong>, for a bone that has only rotated. <span class="math inline">\(\tens{\varepsilon}\)</span> is valid only if the strain <strong>and the rotation</strong> are small. Software uses a large-transformation (“large displacement”) formulation in this case.</p>
 </div>
 </div>
 <div class="meca" data-widget="deformations-2d" data-epsilon="oui">
@@ -709,17 +709,17 @@ window.Quarto = {
 <ul>
 <li>Circumferential stretch between diastole and systole: <span class="math inline">\(\lambda = r_s / r_d =\)</span> <span class="rep" data-v="1.1" data-tol="0.5%"></span></li>
 <li>Stretch from the unloaded state: <span class="math inline">\(\lambda_0 = r_s / R_0 =\)</span> <span class="rep" data-v="1.571" data-tol="0.5%"></span></li>
-<li>For <span class="math inline">\(\lambda_0\)</span>⁠: <span class="math inline">\(\varepsilon = \lambda_0 - 1 =\)</span> <span class="rep" data-v="0.571" data-tol="1%"></span> and <span class="math inline">\(e = \tfrac12(\lambda_0^2 - 1) =\)</span> <span class="rep" data-v="0.7347" data-tol="1%"></span></li>
+<li>For <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_0\)</span>:</span> <span class="math inline">\(\varepsilon = \lambda_0 - 1 =\)</span> <span class="rep" data-v="0.571" data-tol="1%"></span> and <span class="math inline">\(e = \tfrac12(\lambda_0^2 - 1) =\)</span> <span class="rep" data-v="0.7347" data-tol="1%"></span></li>
 </ul>
 <div class="qcm">
 <p>What conclusion for modelling the arterial wall?</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Small strains are enough if we start from diastole.</label></li>
-<li><label><input type="checkbox" checked="">A large-transformation description (<span class="math inline">\(\tens{F}\)</span>⁠, <span class="math inline">\(\tens{C}\)</span> or <span class="math inline">\(\tens{e}\)</span>⁠) and a hyperelastic law are needed.</label></li>
+<li><label><input type="checkbox" checked="">A large-transformation description (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> or <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e}\)</span>)</span> and a hyperelastic law are needed.</label></li>
 <li><label><input type="checkbox">It suffices to multiply <span class="math inline">\(\varepsilon\)</span> by a correction factor.</label></li>
 </ul>
 <div class="explication">
-<p>Between <span class="math inline">\(\varepsilon\)</span> and <span class="math inline">\(e\)</span>⁠, the difference reaches nearly 30 % from the unloaded state, which is the natural reference state of constitutive laws. Even starting from diastole (10 %), the difference (5 %) is not negligible, and the constitutive law of the wall is very nonlinear (J-shaped curve, <a href="../../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>).</p>
+<p>Between <span class="math inline">\(\varepsilon\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e\)</span>,</span> the difference reaches nearly 30 % from the unloaded state, which is the natural reference state of constitutive laws. Even starting from diastole (10 %), the difference (5 %) is not negligible, and the constitutive law of the wall is very nonlinear (J-shaped curve, <a href="../../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>).</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -734,7 +734,7 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For a uniaxial stretch, <span class="math inline">\(e = \varepsilon + \tfrac12\varepsilon^2\)</span>⁠, so the relative difference is <span class="math inline">\(\tfrac12\varepsilon\)</span>⁠: 0.05 % for bone, 2 % for a tendon at 4 %, 5 % at 10 %, nearly 30 % for the artery from the unloaded state.</p>
+<p>For a uniaxial stretch, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(e = \varepsilon + \tfrac12\varepsilon^2\)</span>,</span> so the relative difference is <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tfrac12\varepsilon\)</span>:</span> 0.05 % for bone, 2 % for a tendon at 4 %, 5 % at 10 %, nearly 30 % for the artery from the unloaded state.</p>
 </div>
 </div>
 </div>
