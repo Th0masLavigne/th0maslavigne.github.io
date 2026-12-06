@@ -1,5 +1,17 @@
 [
   {
+    "listing": "/projects.html",
+    "items": []
+  },
+  {
+    "listing": "/publications.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
+    "items": []
+  },
+  {
     "listing": "/news.html",
     "items": [
       "/posts/2026/RolfTarrach/index.html",
@@ -16,19 +28,7 @@
     ]
   },
   {
-    "listing": "/index.html",
-    "items": []
-  },
-  {
-    "listing": "/publications.html",
-    "items": []
-  },
-  {
     "listing": "/talks.html",
-    "items": []
-  },
-  {
-    "listing": "/projects.html",
     "items": []
   }
 ]
