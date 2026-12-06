@@ -13,8 +13,8 @@
 
   Maths ($…$) and code are not touched. The punctuation that follows a
   formula (…) , : etc.) is also kept on the same line as the formula
-  (word joiner U+2060). No <span class="text-nowrap"> is created: Safari
-  stretches justified lines that contain nowrap boxes.
+  (inline-block span, see 2). No white-space: nowrap span is created:
+  Safari over-stretches justified lines that contain nowrap boxes.
 ]]
 
 local NBSP  = "\u{00A0}"
@@ -60,19 +60,38 @@ local function french_spaces(inlines)
 end
 
 -- 2) a formula ($…$) is drawn as an unbreakable box, and browsers may break
---    the line right after it: put a WORD JOINER (U+2060, invisible, forbids a
---    line break) between the formula and the punctuation that follows it
---    (…) , : …), instead of a nowrap <span>.
-local WJ = "\u{2060}"
+--    the line right after it (Safari ignores a word joiner there). The
+--    formula and the punctuation that follows it (…) , : …) are put together
+--    in an inline-block <span class="math-punct">: a single box, never split,
+--    like the formula itself. Not white-space: nowrap, which makes Safari
+--    over-stretch justified lines.
 local function glue_math(inlines)
   local out = pandoc.Inlines({})
-  for i, el in ipairs(inlines) do
-    out:insert(el)
-    local n = inlines[i + 1]
-    if el.t == "Math" and el.mathtype == "InlineMath" and n then
-      if (n.t == "Str" and starts_punct(n.text)) or is_glue(n) then
-        out:insert(pandoc.Str(WJ))
+  local i = 1
+  while i <= #inlines do
+    local el = inlines[i]
+    if el.t == "Math" and el.mathtype == "InlineMath" then
+      local group = { el }
+      local j = i + 1
+      while j <= #inlines do
+        local n = inlines[j]
+        if n.t == "Str" and starts_punct(n.text) then
+          table.insert(group, n); j = j + 1
+        elseif is_glue(n) and inlines[j + 1] and inlines[j + 1].t == "Str" and starts_punct(inlines[j + 1].text) then
+          table.insert(group, n); table.insert(group, inlines[j + 1]); j = j + 2
+        else
+          break
+        end
       end
+      if #group > 1 then
+        out:insert(pandoc.Span(group, pandoc.Attr("", { "math-punct" }, { style = "display:inline-block;white-space:nowrap" })))
+      else
+        out:insert(el)
+      end
+      i = j
+    else
+      out:insert(el)
+      i = i + 1
     end
   end
   return out
