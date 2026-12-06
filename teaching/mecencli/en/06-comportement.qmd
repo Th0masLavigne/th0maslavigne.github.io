@@ -133,6 +133,25 @@ Two broad categories are distinguished by the shape of their tensile curve:
 In large strains the cross-section changes a lot. $F/S$ (**current** section) is the "true" stress; $F/S_0$ (**initial** section) is the **nominal** stress, easier to measure. Always state which one is used.
 :::
 
+::: {.callout-note collapse="true"}
+## Going further: stress in the current or the reference configuration
+True stress and nominal stress are the one-dimensional versions of different **tensors**. A force always acts in the **current** configuration; the question is: by which surface do we divide it, and in which configuration do we write the result?
+
+| Tensor | Force… | … per unit surface | Lives in | Used for |
+|:--|:--|:--|:--|:--|
+| Cauchy $\tens{\sigma}$ | current | **current** ($\vect{n}$, $\mathrm{d}S$) | current configuration | equilibrium $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$, displayed maps, comparison with a strength |
+| First Piola–Kirchhoff $\tens{P}$ (nominal) | current | **initial** ($\vect{N}$, $\mathrm{d}S_0$) | in between | what a test measures: $F/S_0$ |
+| Second Piola–Kirchhoff $\tens{S}$ | pulled back to the reference | initial | reference configuration | hyperelastic laws: $\tens{S} = 2\,\dfrac{\partial\psi}{\partial\tens{C}} = \dfrac{\partial\psi}{\partial\tens{e}}$ |
+
+The three are related by $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$ and $\tens{S} = \tens{F}^{-1}\cdot\tens{P}$. In uniaxial tension of an incompressible material: $\sigma = \lambda\,P = \lambda^2\,S$. At $\lambda = 1.5$ (an artery from its unloaded state), $\tens{S}$ is therefore **2.25 times smaller** than the true stress. In small strains ($\tens{F} \approx \Id$), the three coincide: this is why chapters 2 to 5 only need $\tens{\sigma}$.
+
+**In practice, especially in simulation.** When there is no analytical solution, one computes with finite elements. In large strains, the software writes equilibrium either on the **reference** configuration (total Lagrangian formulation, with $\tens{S}$ and $\tens{e}$, integrals over the initial mesh) or on the **current** configuration (updated Lagrangian, with $\tens{\sigma}$). Both give the same mechanical state, but one must know:
+
+- which stress is **exported**: comparing a Piola–Kirchhoff stress with a strength measured as a true stress (or the reverse) distorts the result all the more as $\lambda$ departs from 1;
+- that the hyperelastic law first gives $\tens{S}$ (or $\tens{P}$), to be transported afterwards: $\tens{\sigma} = J^{-1}\,\tens{F}\cdot\tens{S}\cdot\trans{\tens{F}}$;
+- that a **pressure** (blood, air) acts on the current surface and stays normal to the deformed wall: in large strains it is a "follower" load, to be declared as such.
+:::
+
 ## Hyperelasticity {#hyperelasticite}
 
 Writing $\tens{\sigma}(\tens{e})$ directly is complicated. We rather start from the **elastic energy** stored per unit volume (of the reference configuration), $\psi$ — the equivalent of $\tfrac12 k x^2$ for the spring. The stresses are obtained by **differentiating** this energy with respect to the strain (just as $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$). This derivative gives a stress referred to the **reference** configuration — in simple tension, the **nominal** stress $F/S_0$ (see the calculation below) — and not $\tens{\sigma}$ directly.

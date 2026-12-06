@@ -90,6 +90,8 @@ The tensile strength of a tendon is of the order of **100 MPa**.
 ::: {.callout-tip collapse="true"}
 ## Solution
 In uniaxial tension, $\sigma_I = \sigma$, $\sigma_{II} = \sigma_{III} = 0$, so $\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma$. The ratio $100/57 \approx 1.75$ is small: a few harder strikes (sprint, landing from a jump) or a weakened tendon are enough to approach failure. And this ignores **fatigue**: thousands of cycles at high stress accumulate micro-damage.
+
+**Mind what is being compared.** In uniaxial tension, von Mises says nothing more than $\sigma$: we are really comparing the tensile stress **along the fibres** with a strength also measured in tension along the fibres. This is legitimate here because the load is aligned with the fibres, not because von Mises would be a failure criterion for tendon. A tendon is anisotropic: under shear or transverse compression, $\sigma_{VM}$ would not predict its failure (see [chapter 2](../02-contraintes.qmd), "What von Mises says (and does not say)"). This "safety factor" is an order of magnitude, not a criterion.
 :::
 
 ::: {.qcm}

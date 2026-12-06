@@ -65,6 +65,16 @@ $\sigma =$ []{.rep v="57.14" tol="2%" u="MPa"}   ← numeric answer (tol "2%" re
 
 Solutions: ordinary `::: {.callout-tip collapse="true"}` blocks with `## Solution`.
 
+**Check the numeric answers** after any change to a TD (statement, data or `.rep` value):
+
+```bash
+cd teaching/mecencli && python3 tools/check_reps.py
+```
+
+It recomputes every `.rep` value from the data of the statement (one formula list per TD, in order)
+and checks that FR and EN carry the same values, tolerances and units. Update its formulas when
+you change a statement.
+
 ## Lecture slides
 
 `../mecencli-slides/_metadata.yml` holds the template variables (same title-slide partial and `styles.css` as the

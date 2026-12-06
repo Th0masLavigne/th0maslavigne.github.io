@@ -133,6 +133,25 @@ Deux grandes catégories se distinguent par la forme de leur courbe de traction 
 En grandes déformations la section change beaucoup. $F/S$ (section **actuelle**) est la contrainte « vraie » ; $F/S_0$ (section **initiale**) est la contrainte **nominale**, plus facile à mesurer. Il faut toujours préciser laquelle on utilise.
 :::
 
+::: {.callout-note collapse="true"}
+## Pour aller plus loin : contrainte dans la configuration actuelle ou de référence
+Contrainte vraie et contrainte nominale sont les versions à une dimension de **tenseurs** différents. Une force s'exerce toujours dans la configuration **actuelle** ; la question est : par quelle surface la divise-t-on, et dans quelle configuration écrit-on le résultat ?
+
+| Tenseur | Force… | … par unité de surface | Vit dans | Sert à |
+|:--|:--|:--|:--|:--|
+| Cauchy $\tens{\sigma}$ | actuelle | **actuelle** ($\vect{n}$, $\mathrm{d}S$) | configuration actuelle | équilibre $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$, cartes affichées, comparaison à une résistance |
+| Piola–Kirchhoff 1 $\tens{P}$ (nominale) | actuelle | **initiale** ($\vect{N}$, $\mathrm{d}S_0$) | entre les deux | ce que mesure un essai : $F/S_0$ |
+| Piola–Kirchhoff 2 $\tens{S}$ | ramenée dans la référence | initiale | configuration de référence | lois hyperélastiques : $\tens{S} = 2\,\dfrac{\partial\psi}{\partial\tens{C}} = \dfrac{\partial\psi}{\partial\tens{e}}$ |
+
+Les trois sont reliés par $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$ et $\tens{S} = \tens{F}^{-1}\cdot\tens{P}$. En traction simple d'un matériau incompressible : $\sigma = \lambda\,P = \lambda^2\,S$. À $\lambda = 1{,}5$ (une artère depuis l'état non chargé), $\tens{S}$ est donc **2,25 fois plus petite** que la contrainte vraie. En petites transformations ($\tens{F} \approx \Id$), les trois se confondent : c'est pourquoi les chapitres 2 à 5 n'ont besoin que de $\tens{\sigma}$.
+
+**En pratique, notamment en simulation.** Quand il n'y a pas de solution analytique, on calcule par éléments finis. En grandes transformations, le logiciel écrit l'équilibre soit sur la configuration de **référence** (formulation lagrangienne totale, avec $\tens{S}$ et $\tens{e}$, intégrales sur le maillage initial), soit sur la configuration **actuelle** (lagrangienne actualisée, avec $\tens{\sigma}$). Les deux donnent le même état mécanique, mais il faut savoir :
+
+- quelle contrainte est **exportée** : comparer une contrainte de Piola–Kirchhoff à une résistance mesurée en contrainte vraie (ou l'inverse) fausse le résultat d'autant que $\lambda$ s'écarte de 1 ;
+- que la loi hyperélastique donne d'abord $\tens{S}$ (ou $\tens{P}$), à transporter ensuite : $\tens{\sigma} = J^{-1}\,\tens{F}\cdot\tens{S}\cdot\trans{\tens{F}}$ ;
+- qu'une **pression** (sang, air) agit sur la surface actuelle et reste normale à la paroi déformée : en grandes transformations, c'est un chargement « suiveur », à déclarer comme tel.
+:::
+
 ## Hyperélasticité {#hyperelasticite}
 
 Écrire directement $\tens{\sigma}(\tens{e})$ est compliqué. On part plutôt de l'**énergie élastique** stockée par unité de volume (de la configuration de référence), $\psi$ — l'équivalent de $\tfrac12 k x^2$ pour le ressort. Les contraintes s'obtiennent en **dérivant** cette énergie par rapport à la déformation (comme $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$). Cette dérivée donne une contrainte rapportée à la configuration de **référence** — en traction simple, la contrainte **nominale** $F/S_0$ (voir le calcul plus bas) — et non directement $\tens{\sigma}$.

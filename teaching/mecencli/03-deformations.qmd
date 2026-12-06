@@ -146,6 +146,25 @@ $$
 
 Ce sont les **directions principales** ; $\lambda_I$, $\lambda_{II}$, $\lambda_{III}$ sont les **dilatations principales** : un petit cube orienté selon ces directions devient un pavé droit, sans glissement.
 
+::: {.callout-note collapse="true"}
+## Pour aller plus loin : séparer la rotation de l'étirement, $\tens{F} = \tens{R}\cdot\tens{U}$
+Toute transformation locale se décompose en un **étirement** suivi d'une **rotation** (décomposition polaire) :
+
+$$
+\tens{F} = \tens{R}\cdot\tens{U},
+\qquad
+\tens{U} = \begin{bmatrix}\lambda_I & 0 & 0\\ 0 & \lambda_{II} & 0\\ 0 & 0 & \lambda_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})},
+$$
+
+où $\tens{R}$ est une rotation ($\trans{\tens{R}}\cdot\tens{R} = \Id$) et $\tens{U}$ est symétrique : le petit cube orienté selon les directions principales est d'abord étiré de $\lambda_I$, $\lambda_{II}$, $\lambda_{III}$ (il devient un pavé droit), puis tourné en bloc par $\tens{R}$.
+
+On retrouve alors $\tens{C} = \trans{\tens{F}}\cdot\tens{F} = \tens{U}\cdot\trans{\tens{R}}\cdot\tens{R}\cdot\tens{U} = \tens{U}^2$ : **la rotation disparaît** de $\tens{C}$. C'est pour cela que $\tens{C}$ ne voit que les longueurs et les angles.
+
+On peut aussi tourner d'abord et étirer ensuite : $\tens{F} = \tens{V}\cdot\tens{R}$, avec la même rotation. $\tens{V}$ a les mêmes dilatations principales que $\tens{U}$, mais selon les directions **tournées** $\tens{R}\cdot\vect{E}_I$, … : c'est l'étirement vu dans la configuration actuelle.
+
+*Exemple.* Pour le patch de peau du [TD 2](entrainement/td2-deformations.qmd), $\tens{R}$ est une rotation d'environ $-1{,}4°$ seulement : presque tout $\tens{F}$ est de l'étirement. Pour l'avant-bras qui tourne de 30° sans se déformer ([TD 3](entrainement/td3-petites-grandes.qmd)), c'est l'inverse : $\tens{U} = \Id$ et $\tens{F} = \tens{R}$.
+:::
+
 Le changement local de **volume** est donné par
 
 $$

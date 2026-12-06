@@ -1,0 +1,110 @@
+---
+title: "Glossaire français – anglais"
+subtitle: "Les termes du cours dans les deux langues"
+description: "Glossaire bilingue de mécanique des milieux continus : contraintes, déformations, lois de comportement, croissance et remodelage."
+---
+
+Pour lire un article ou un manuel en anglais. Les termes sont rangés par chapitre ; les symboles sont ceux du cours.
+
+::: {.callout-warning}
+## Faux amis
+- **contrainte** = *stress* (et non *constraint*, qui désigne une liaison, une condition imposée) ;
+- **déformation** = *strain* quand on parle de la mesure ($\tens{e}$, $\tens{\varepsilon}$), *deformation* pour la transformation elle-même ;
+- **dilatation** $\lambda$ = *stretch* ; en anglais, *dilatation* désigne un changement de **volume** ;
+- **traction** (essai, état de contrainte) = *tension* ; en anglais, *traction* désigne le **vecteur contrainte** $\vect{T}$.
+:::
+
+## 1. [Introduction](01-introduction.qmd)
+
+| Français | English | Symbole |
+|:--|:--|:-:|
+| milieu continu | *continuum* |  |
+| volume élémentaire représentatif (VER) | *representative volume element (RVE)* |  |
+| homogène / hétérogène | *homogeneous / heterogeneous* |  |
+| isotrope / anisotrope | *isotropic / anisotropic* |  |
+
+## 2. [Contraintes](02-contraintes.qmd)
+
+| Français | English | Symbole |
+|:--|:--|:-:|
+| vecteur contrainte | *traction vector* | $\vect{T}$ |
+| tenseur des contraintes (de Cauchy) | *(Cauchy) stress tensor* | $\tens{\sigma}$ |
+| facette, normale | *facet (surface element), normal* | $\vect{n}$ |
+| contrainte normale | *normal stress* | $\sigma_n$ |
+| cisaillement, contrainte de cisaillement | *shear, shear stress* | $\tau$ |
+| contraintes principales, directions principales | *principal stresses, principal directions* | $\sigma_I, \sigma_{II}, \sigma_{III}$ |
+| cercle de Mohr | *Mohr's circle* |  |
+| contrainte (équivalente) de von Mises | *von Mises (equivalent) stress* | $\sigma_{VM}$ |
+| contraintes planes | *plane stress* |  |
+| traction / compression | *tension / compression* |  |
+| équilibre local | *local equilibrium (balance of linear momentum)* | $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$ |
+| loi de Laplace | *Laplace's law* | $\sigma_{\theta\theta} = p\,r_i/h$ |
+
+## 3. [Déformations](03-deformations.qmd)
+
+| Français | English | Symbole |
+|:--|:--|:-:|
+| configuration de référence / actuelle | *reference / current configuration* |  |
+| transformation | *deformation (mapping), motion* | $\vect{\phi}$ |
+| déplacement | *displacement* | $\vect{u}$ |
+| mouvement de corps rigide | *rigid-body motion* |  |
+| gradient de la transformation | *deformation gradient* | $\tens{F}$ |
+| tenseur des dilatations (de Cauchy-Green droit) | *right Cauchy–Green (deformation) tensor* | $\tens{C}$ |
+| dilatation (étirement) | *stretch (stretch ratio)* | $\lambda$ |
+| glissement, angle de glissement | *shear, shear angle* | $\gamma$ |
+| variation de volume, jacobien | *volume ratio, Jacobian* | $J = \det\tens{F}$ |
+| isochore, incompressible | *isochoric, incompressible* | $J = 1$ |
+| tenseur de Green-Lagrange | *Green–Lagrange strain tensor* | $\tens{e}$ |
+| décomposition polaire | *polar decomposition* | $\tens{F} = \tens{R}\cdot\tens{U}$ |
+
+## 4. [Petites transformations](04-petites-transformations.qmd)
+
+| Français | English | Symbole |
+|:--|:--|:-:|
+| petites transformations | *small (infinitesimal) deformations* |  |
+| tenseur des déformations linéarisé | *infinitesimal (small) strain tensor* | $\tens{\varepsilon}$ |
+| gradient du déplacement | *displacement gradient* | $\grad\vect{u}$ |
+
+## 5. [Le problème mécanique](05-probleme-mecanique.qmd)
+
+| Français | English | Symbole |
+|:--|:--|:-:|
+| conditions aux limites | *boundary conditions* |  |
+| déplacement imposé / effort imposé | *prescribed displacement / prescribed traction* |  |
+| problème isostatique / hyperstatique | *statically determinate / indeterminate problem* |  |
+| module d'Young | *Young's modulus* | $E$ |
+| coefficient de Poisson | *Poisson's ratio* | $\nu$ |
+| module de cisaillement | *shear modulus* | $\mu$ |
+| essai de traction, de compression | *tensile test, compression test* |  |
+| élastographie | *elastography* |  |
+
+## 6. [Lois de comportement](06-comportement.qmd)
+
+| Français | English | Symbole |
+|:--|:--|:-:|
+| loi de comportement | *constitutive law (model)* |  |
+| élasticité linéaire, loi de Hooke | *linear elasticity, Hooke's law* | $\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}$ |
+| isotropie transverse, orthotropie | *transverse isotropy, orthotropy* |  |
+| viscoélasticité | *viscoelasticity* |  |
+| fluage / relaxation | *creep / (stress) relaxation* |  |
+| hystérésis | *hysteresis* |  |
+| courbe en J, pied de courbe | *J-shaped curve, toe region* |  |
+| recrutement des fibres | *fibre recruitment* |  |
+| contrainte nominale / vraie | *nominal (engineering) / true stress* |  |
+| tenseurs de Piola–Kirchhoff | *Piola–Kirchhoff stress tensors* | $\tens{P}$, $\tens{S}$ |
+| hyperélasticité, énergie de déformation | *hyperelasticity, strain-energy function* | $\psi$ |
+| invariants | *invariants* | $I_1, I_2, I_3$ |
+| ajuster / identifier une loi | *fit / identify a constitutive law* |  |
+
+## 7. [Croissance et remodelage](07-croissance-remodelage.qmd)
+
+| Français | English | Symbole |
+|:--|:--|:-:|
+| croissance | *growth* | $\tens{F}_g$ |
+| remodelage | *remodelling* |  |
+| contraintes résiduelles | *residual stresses* |  |
+| angle d'ouverture | *opening angle* |  |
+| homéostasie mécanique | *mechanical homeostasis* |  |
+| loi de Wolff | *Wolff's law* |  |
+| déviation des contraintes | *stress shielding* |  |
+| concentration de contraintes | *stress concentration* |  |

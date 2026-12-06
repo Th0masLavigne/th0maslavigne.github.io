@@ -102,6 +102,8 @@ The surgeon wants an incision whose edges **gape as little as possible** when th
 
 ::: {.explication}
 An incision gapes under the stretch **perpendicular** to its edges. For it to gape as little as possible, it is drawn **along** the most stretched direction: the perpendicular direction is then the one with the smallest stretch. This direction is not $\vect{E}_x$ (there is shear, $C_{xy} \neq 0$): it is a principal direction of $\tens{C}$, at about 30° from $\vect{E}_x$ (box below). This is the idea behind **skin tension lines** (Langer's lines), along which incisions are drawn.
+
+This is a **simplified mechanical illustration**, not a prescription: a single one-centimetre patch assumed homogeneous, a single movement, and the stretch due to that movement, not the resting tension of the skin. In practice, the orientation of an incision takes into account several movements, skin creases, anatomy (vessels, nerves) and clinical experience.
 :::
 :::
 

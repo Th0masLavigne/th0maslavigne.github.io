@@ -94,6 +94,19 @@ In the figure, B grows between two rigid walls that prevent it from expanding: b
 **Residual stresses** proper remain without any external support: they appear when growth is incompatible with the bonding itself. If B grows more than A, to which it is bonded, B is compressed and A stretched along their interface, and these forces balance each other (as in the arterial wall, above). Both mechanisms matter in the development of organs… and in some diseases (a growing tumour is compressed by the neighbouring tissues).
 :::
 
+::: {.callout-note collapse="true"}
+## A worked example: two bonded tissues, no external force
+A rod B is bonded at the centre of a tube A (same modulus $E = 100$ kPa, same cross-section: the symmetry prevents bending). No force is applied. B grows along the axis: $F_g^B = \lambda_g = 1.10$; A does not grow, $F_g^A = 1$. Bonded, they have the same final length, hence the same total stretch $\lambda$.
+
+- Decomposition: $\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B$, so $F_e^A = \lambda$ and $F_e^B = \lambda/1.10$.
+- Stresses (linear elasticity, small elastic strains): $\sigma_A = E\,(\lambda - 1)$, $\sigma_B = E\,(\lambda/1.10 - 1)$.
+- No external force, equal cross-sections: $\sigma_A + \sigma_B = 0$, hence $\lambda = \dfrac{2}{1 + 1/1.10} \approx 1.048$.
+
+Result: the assembly lengthens by 4.8 % (B would have liked 10 %, A 0 %). A is in **tension**, $\sigma_A \approx +4.8$ kPa; B is in **compression**, $\sigma_B \approx -4.8$ kPa. The total force is zero, yet neither tissue is at rest: these are **residual stresses**, created by $\tens{F}_g$ alone, without any loading.
+
+If A and B are separated, A returns to its length and B lengthens to 1.10: the stresses disappear. This is the principle of the opening-angle experiment on the artery (above).
+:::
+
 ## Key points
 
 ::: {.callout-important}

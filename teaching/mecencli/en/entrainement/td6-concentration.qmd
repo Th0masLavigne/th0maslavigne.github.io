@@ -73,6 +73,18 @@ A screw hole locally triples the stress: the risk of **refracture** is higher in
 :::
 :::
 
+::: {.qcm}
+**Model limitations.** Is Kirsch's factor of 3 the actual stress concentration at the edge of a screw hole in the tibia?
+
+- [ ] Yes: it is an exact solution of elasticity.
+- [x] It is an order of magnitude: the solution is exact for an infinite, flat, homogeneous and isotropic plate with an empty hole, which the cortex is not.
+- [ ] No: in bone, the stress concentration is always lower.
+
+::: {.explication}
+Kirsch's solution is exact **for its assumptions**. The cortex, however, is thin (a few millimetres, comparable to the hole diameter) and curved; it is **anisotropic** (osteons aligned with the bone axis), which changes the factor: it exceeds 3 when pulling along the stiffest direction (around 3.5 with typical cortical values); walking also loads it in bending and torsion; and the hole gradually fills in. The model gives the **trend** (the shape of the defect matters, the effect is local) and an order of magnitude, not the refracture risk of a given patient.
+:::
+:::
+
 ## 4. The plate diverts the load
 
 Before removal, the titanium plate ($E_p = 110$ GPa, cross-section $A_p = 50$ mm²) and the bone ($E_b = 17$ GPa, cross-section $A_b = 300$ mm²) work **in parallel**: same elongation, hence same strain $\varepsilon$, and the total force is shared.

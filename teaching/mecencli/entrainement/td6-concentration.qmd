@@ -73,6 +73,18 @@ Un trou de vis triple localement la contrainte : le risque de **refracture** est
 :::
 :::
 
+::: {.qcm}
+**Limites du modèle.** Le facteur 3 de Kirsch est-il la surcontrainte réelle au bord d'un trou de vis dans le tibia ?
+
+- [ ] Oui : c'est une solution exacte de l'élasticité.
+- [x] C'est un ordre de grandeur : la solution est exacte pour une plaque infinie, plane, homogène et isotrope, percée d'un trou vide, ce que la corticale n'est pas.
+- [ ] Non : dans l'os, la concentration de contraintes est toujours plus faible.
+
+::: {.explication}
+La solution de Kirsch est exacte **pour ses hypothèses**. La corticale, elle, est mince (quelques millimètres, comparable au diamètre du trou) et courbe ; elle est **anisotrope** (ostéons alignés avec l'axe de l'os), ce qui change le facteur : il dépasse 3 quand on tire selon la direction la plus raide (de l'ordre de 3,5 avec des valeurs typiques de corticale) ; la marche la charge aussi en flexion et en torsion ; et le trou se comble peu à peu. Le modèle donne la **tendance** (la forme du défaut compte, l'effet est local) et un ordre de grandeur, pas le risque de refracture d'un patient donné.
+:::
+:::
+
 ## 4. La plaque détourne les efforts
 
 Avant l'ablation, la plaque en titane ($E_p = 110$ GPa, section $A_p = 50$ mm²) et l'os ($E_o = 17$ GPa, section $A_o = 300$ mm²) travaillent **en parallèle** : même allongement, donc même déformation $\varepsilon$, et la force totale se partage.

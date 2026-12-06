@@ -53,6 +53,7 @@ From one chapter to the next, we come back to the same object: **an artery**, pr
 | L | [Numerical lab](labo.qmd) | The same objects with numbers: $\tens{\sigma}$, $\tens{F}$, Hooke's law |
 | Ex | [Exercises](entrainement/index.qmd) | Six interactive problem sets, from the Achilles tendon to the screw in bone |
 | A | [Mathematical tools](annexe-outils-math.qmd) | Vectors, matrices, matrix-vector product, gradient |
+| G | [French – English glossary](glossaire.qmd) | The terms of the course in both languages, false friends |
 
 ## Notation
 
@@ -76,3 +77,5 @@ Everything boils down to a few operations: dot product, product of a matrix by a
 ## Credits
 
 This material builds on the MECENCLI course of **Jean-Marc Allain** (Solid Mechanics Laboratory, École polytechnique), from which it takes its outline and the figures of the introduction. Figures redrawn from a publication, or reused under a free licence, give their source in their caption.
+
+**Licence.** Unless otherwise noted, this material (text, original figures, interactive figures, slides) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may reuse and adapt it for non-commercial purposes, giving credit to the author and sharing your adaptations under the same licence. Third-party figures keep their own licence, given in their caption.

@@ -90,6 +90,8 @@ La contrainte de rupture d'un tendon en traction est de l'ordre de **100 MPa**.
 ::: {.callout-tip collapse="true"}
 ## Solution
 En traction simple, $\sigma_I = \sigma$, $\sigma_{II} = \sigma_{III} = 0$, donc $\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma$. Le rapport $100/57 \approx 1{,}75$ est faible : quelques appuis plus violents (sprint, réception de saut) ou un tendon affaibli suffisent à approcher la rupture. Et c'est sans compter la **fatigue** : des milliers de cycles à contrainte élevée accumulent des microlésions.
+
+**Attention à ce que l'on compare.** En traction simple, von Mises ne dit rien de plus que $\sigma$ : on compare en fait la contrainte de traction **le long des fibres** à une résistance mesurée, elle aussi, en traction le long des fibres. C'est légitime ici parce que le chargement est aligné avec les fibres, pas parce que von Mises serait un critère de rupture du tendon. Un tendon est anisotrope : sous un cisaillement ou une compression transverse, $\sigma_{VM}$ ne prédirait pas sa rupture (voir [chapitre 2](../02-contraintes.qmd), « Ce que dit (et ne dit pas) von Mises »). Ce « coefficient de sécurité » est un ordre de grandeur, pas un critère.
 :::
 
 ::: {.qcm}

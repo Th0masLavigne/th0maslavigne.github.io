@@ -146,6 +146,25 @@ $$
 
 These are the **principal directions**; $\lambda_I$, $\lambda_{II}$, $\lambda_{III}$ are the **principal stretches**: a small cube oriented along these directions becomes a rectangular box, without shear.
 
+::: {.callout-note collapse="true"}
+## Going further: separating rotation from stretch, $\tens{F} = \tens{R}\cdot\tens{U}$
+Any local transformation splits into a **stretch** followed by a **rotation** (polar decomposition):
+
+$$
+\tens{F} = \tens{R}\cdot\tens{U},
+\qquad
+\tens{U} = \begin{bmatrix}\lambda_I & 0 & 0\\ 0 & \lambda_{II} & 0\\ 0 & 0 & \lambda_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})},
+$$
+
+where $\tens{R}$ is a rotation ($\trans{\tens{R}}\cdot\tens{R} = \Id$) and $\tens{U}$ is symmetric: the small cube oriented along the principal directions is first stretched by $\lambda_I$, $\lambda_{II}$, $\lambda_{III}$ (it becomes a rectangular box), then rotated as a whole by $\tens{R}$.
+
+We then find $\tens{C} = \trans{\tens{F}}\cdot\tens{F} = \tens{U}\cdot\trans{\tens{R}}\cdot\tens{R}\cdot\tens{U} = \tens{U}^2$: **the rotation disappears** from $\tens{C}$. This is why $\tens{C}$ only sees lengths and angles.
+
+One can also rotate first and stretch afterwards: $\tens{F} = \tens{V}\cdot\tens{R}$, with the same rotation. $\tens{V}$ has the same principal stretches as $\tens{U}$, but along the **rotated** directions $\tens{R}\cdot\vect{E}_I$, …: it is the stretch seen in the current configuration.
+
+*Example.* For the skin patch of [problem set 2](entrainement/td2-deformations.qmd), $\tens{R}$ is a rotation of only about $-1.4°$: almost all of $\tens{F}$ is stretch. For the forearm that rotates by 30° without deforming ([problem set 3](entrainement/td3-petites-grandes.qmd)), it is the opposite: $\tens{U} = \Id$ and $\tens{F} = \tens{R}$.
+:::
+
 The local change of **volume** is given by
 
 $$

@@ -128,3 +128,19 @@ quarto add mcanouil/quarto-iconify
 quarto install extension quarto-ext/fontawesome
 quarto install extension schochastics/academicons
 ```
+
+---
+
+## Licence
+
+Unless otherwise noted, the content of this repository (text, figures, course material, slides, code)
+is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+(full text in `LICENSE`), © Thomas Lavigne.
+
+Exceptions, which keep their own licence or copyright:
+
+- third-party figures, credited in their caption with their licence
+  (list in `teaching/mecencli/images/intro/README.md`);
+- published articles, posters and conference papers under `resources/`, whose rights may belong
+  to the publisher or co-authors;
+- Quarto extensions under `_extensions/`, which keep the licence of their authors.

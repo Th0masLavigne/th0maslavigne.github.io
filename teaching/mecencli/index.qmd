@@ -53,6 +53,7 @@ D'un chapitre à l'autre, on revient sur le même objet : **une artère**, press
 | L | [Labo numérique](labo.qmd) | Les mêmes objets avec des nombres : $\tens{\sigma}$, $\tens{F}$, loi de Hooke |
 | TD | [Je m'entraîne](entrainement/index.qmd) | Six TD interactifs, du tendon d'Achille à la vis dans l'os |
 | A | [Outils mathématiques](annexe-outils-math.qmd) | Vecteurs, matrices, produit matrice-vecteur, gradient |
+| G | [Glossaire français – anglais](glossaire.qmd) | Les termes du cours dans les deux langues, faux amis |
 
 ## Notations
 
@@ -76,3 +77,5 @@ Tout tient en quelques opérations : produit scalaire, produit d'une matrice par
 ## Crédits
 
 Ce support s'appuie sur le cours MECENCLI de **Jean-Marc Allain** (Laboratoire de mécanique des solides, École polytechnique), dont il reprend la trame et les figures de l'introduction. Les figures redessinées d'après une publication, ou reprises sous licence libre, indiquent leur source dans leur légende.
+
+**Licence.** Sauf mention contraire, ce support (textes, figures originales, figures interactives, diaporamas) est sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) : vous pouvez le réutiliser et l'adapter, sans usage commercial, en citant l'auteur et en partageant vos adaptations sous la même licence. Les figures de tiers restent sous leur propre licence, indiquée dans leur légende.

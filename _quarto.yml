@@ -107,6 +107,7 @@ website:
         - section: "Annexes"
           contents:
             - teaching/mecencli/annexe-outils-math.qmd
+            - teaching/mecencli/glossaire.qmd
     - id: mecencli-en
       title: "Continuum mechanics"
       style: docked
@@ -148,10 +149,11 @@ website:
         - section: "Appendix"
           contents:
             - teaching/mecencli/en/annexe-outils-math.qmd
+            - teaching/mecencli/en/glossaire.qmd
   page-footer:
     left: |
       <small>
-        &copy; 2026 Thomas Lavigne — All rights reserved.<br>
+        &copy; 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br>
         <a href="https://quarto.org/">Built with Quarto</a>
       </small>
     center:

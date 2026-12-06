@@ -94,6 +94,19 @@ Dans la figure, B grossit entre deux parois rigides qui l'empêchent de s'étend
 Les **contraintes résiduelles** proprement dites subsistent sans aucun appui extérieur : elles apparaissent quand la croissance est incompatible avec le collage lui-même. Si B grossit davantage que A, auquel il est collé, B est comprimé et A tendu le long de leur interface, et ces efforts s'équilibrent entre eux (comme dans la paroi artérielle, plus haut). Les deux mécanismes comptent dans le développement des organes… et dans certaines pathologies (une tumeur qui croît est comprimée par les tissus voisins).
 :::
 
+::: {.callout-note collapse="true"}
+## Un exemple chiffré : deux tissus collés, aucune force extérieure
+Une tige B est collée au centre d'un tube A (même module $E = 100$ kPa, même section : la symétrie évite la flexion). Aucune force n'est appliquée. B croît selon l'axe : $F_g^B = \lambda_g = 1{,}10$ ; A ne croît pas, $F_g^A = 1$. Collés, ils ont la même longueur finale, donc le même étirement total $\lambda$.
+
+- Décomposition : $\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B$, donc $F_e^A = \lambda$ et $F_e^B = \lambda/1{,}10$.
+- Contraintes (élasticité linéaire, petites déformations élastiques) : $\sigma_A = E\,(\lambda - 1)$, $\sigma_B = E\,(\lambda/1{,}10 - 1)$.
+- Pas de force extérieure, sections égales : $\sigma_A + \sigma_B = 0$, d'où $\lambda = \dfrac{2}{1 + 1/1{,}10} \approx 1{,}048$.
+
+Résultat : l'ensemble s'allonge de 4,8 % (B aurait voulu 10 %, A 0 %). A est **tendu**, $\sigma_A \approx +4{,}8$ kPa ; B est **comprimé**, $\sigma_B \approx -4{,}8$ kPa. La force totale est nulle, mais aucun des deux tissus n'est au repos : ce sont des **contraintes résiduelles**, créées par $\tens{F}_g$ seul, sans aucun chargement.
+
+Si l'on décolle A et B, A revient à sa longueur et B s'allonge jusqu'à 1,10 : les contraintes disparaissent. C'est le principe de l'expérience de l'angle d'ouverture de l'artère (plus haut).
+:::
+
 ## À retenir
 
 ::: {.callout-important}
