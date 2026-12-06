@@ -507,7 +507,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../teaching/mecencli/entrainement/td3-petites-grandes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TD 3 — Petites ou grandes <span class="text-nowrap">transformations ?</span></span></a>
+ <span class="menu-text">TD 3 — Petites ou grandes transformations ?</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -602,7 +602,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#les-données-du-problème" id="toc-les-données-du-problème" class="nav-link active" data-scroll-target="#les-données-du-problème">1. Les données du problème</a></li>
   <li><a href="#la-loi-de-laplace-paroi-mince" id="toc-la-loi-de-laplace-paroi-mince" class="nav-link" data-scroll-target="#la-loi-de-laplace-paroi-mince">2. La loi de Laplace (paroi mince)</a></li>
-  <li><a href="#paroi-épaisse-la-solution-de-lamé" id="toc-paroi-épaisse-la-solution-de-lamé" class="nav-link" data-scroll-target="#paroi-épaisse-la-solution-de-lamé">3. Paroi <span class="text-nowrap">épaisse&nbsp;:</span> la solution de Lamé</a></li>
+  <li><a href="#paroi-épaisse-la-solution-de-lamé" id="toc-paroi-épaisse-la-solution-de-lamé" class="nav-link" data-scroll-target="#paroi-épaisse-la-solution-de-lamé">3. Paroi épaisse&nbsp;: la solution de Lamé</a></li>
   <li><a href="#hypertension-et-remodelage" id="toc-hypertension-et-remodelage" class="nav-link" data-scroll-target="#hypertension-et-remodelage">4. Hypertension et remodelage</a></li>
   <li><a href="#lanévrisme" id="toc-lanévrisme" class="nav-link" data-scroll-target="#lanévrisme">5. L’anévrisme</a></li>
   </ul>
@@ -620,7 +620,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    TD <span class="text-nowrap">interactif&nbsp;:</span> contraintes dans la paroi de l’aorte, loi de Laplace et solution exacte de Lamé, épaississement de la paroi dans l’hypertension, contrainte dans un anévrisme.
+    TD interactif&nbsp;: contraintes dans la paroi de l’aorte, loi de Laplace et solution exacte de Lamé, épaississement de la paroi dans l’hypertension, contrainte dans un anévrisme.
   </div>
 </div>
 
@@ -644,26 +644,26 @@ window.Quarto = {
 
 </div>
 <div class="td-cas">
-<p><strong>Situation.</strong> Aorte thoracique descendante d’un <span class="text-nowrap">adulte&nbsp;:</span> rayon intérieur <span class="math inline">\(r_i = 12\)</span> mm, épaisseur de paroi <span class="math inline">\(h = 2\)</span> mm, pression systolique <span class="math inline">\(p = 120\)</span> mmHg. On s’intéresse à une section droite, loin des branches.</p>
+<p><strong>Situation.</strong> Aorte thoracique descendante d’un adulte&nbsp;: rayon intérieur <span class="math inline">\(r_i = 12\)</span> mm, épaisseur de paroi <span class="math inline">\(h = 2\)</span> mm, pression systolique <span class="math inline">\(p = 120\)</span> mmHg. On s’intéresse à une section droite, loin des branches.</p>
 </div>
 <section id="les-données-du-problème" class="level2">
 <h2 class="anchored" data-anchor-id="les-données-du-problème">1. Les données du problème</h2>
-<p>Pression en kilopascals (1 mmHg ≈ 133,3 <span class="text-nowrap">Pa)&nbsp;:</span> <span class="math inline">\(p =\)</span> <span class="rep" data-v="16.0" data-tol="1%" data-u="kPa"></span></p>
+<p>Pression en kilopascals (1 mmHg ≈ 133,3 Pa)&nbsp;: <span class="math inline">\(p =\)</span> <span class="rep" data-v="16.0" data-tol="1%" data-u="kPa"></span></p>
 <div class="qcm">
-<p>Quelles conditions aux limites décrivent le mieux la <span class="text-nowrap">paroi ?</span></p>
+<p>Quelles conditions aux limites décrivent le mieux la paroi ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Paroi <span class="text-nowrap">interne&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span> ;</span> paroi <span class="text-nowrap">externe&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\vect{T} \approx \vect{0}\)</span> ;</span> <span class="text-nowrap">extrémités&nbsp;:</span> étirement axial imposé.</label></li>
-<li><label><input type="checkbox">Paroi <span class="text-nowrap">interne&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\vect{u} = \vect{0}\)</span> ;</span> paroi <span class="text-nowrap">externe&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>.</span></label></li>
-<li><label><input type="checkbox">Paroi interne et <span class="text-nowrap">externe&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>.</span></label></li>
+<li><label><input type="checkbox" checked="">Paroi interne&nbsp;: <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>⁠ ; paroi externe&nbsp;: <span class="math inline">\(\vect{T} \approx \vect{0}\)</span>⁠ ; extrémités&nbsp;: étirement axial imposé.</label></li>
+<li><label><input type="checkbox">Paroi interne&nbsp;: <span class="math inline">\(\vect{u} = \vect{0}\)</span>⁠ ; paroi externe&nbsp;: <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>⁠.</label></li>
+<li><label><input type="checkbox">Paroi interne et externe&nbsp;: <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>⁠.</label></li>
 </ul>
 <div class="explication">
-<p>Le sang <strong>pousse</strong> sur la paroi interne (vecteur contrainte imposé, normal, dirigé vers l’extérieur du <span class="text-nowrap">vaisseau&nbsp;:</span> <span class="math inline">\(\vect{n}\)</span> est la normale sortante de la paroi, qui pointe vers le lumen, d’où le signe −). À l’extérieur, les tissus voisins retiennent peu <span class="text-nowrap">l’aorte&nbsp;:</span> bord quasi libre. L’aorte est attachée et étirée selon son <span class="text-nowrap">axe&nbsp;:</span> on impose <span class="text-nowrap"><span class="math inline">\(\lambda_z\)</span>.</span></p>
+<p>Le sang <strong>pousse</strong> sur la paroi interne (vecteur contrainte imposé, normal, dirigé vers l’extérieur du vaisseau&nbsp;: <span class="math inline">\(\vect{n}\)</span> est la normale sortante de la paroi, qui pointe vers le lumen, d’où le signe −). À l’extérieur, les tissus voisins retiennent peu l’aorte&nbsp;: bord quasi libre. L’aorte est attachée et étirée selon son axe&nbsp;: on impose <span class="math inline">\(\lambda_z\)</span>⁠.</p>
 </div>
 </div>
 </section>
 <section id="la-loi-de-laplace-paroi-mince" class="level2">
 <h2 class="anchored" data-anchor-id="la-loi-de-laplace-paroi-mince">2. La loi de Laplace (paroi mince)</h2>
-<p>Contrainte <span class="text-nowrap">circonférentielle&nbsp;:</span> <span class="math inline">\(\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h} =\)</span> <span class="rep" data-v="96" data-tol="2%" data-u="kPa"></span></p>
+<p>Contrainte circonférentielle&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h} =\)</span> <span class="rep" data-v="96" data-tol="2%" data-u="kPa"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -677,46 +677,46 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><img src="../images/laplace-equilibre.svg" class="img-fluid" alt="Demi-anneau de paroi isolé au-dessus d'un plan de coupe : pression p sur la paroi interne, force sigma thêta thêta h L vers le bas sur chacune des deux coupes" width="440"></p>
-<p>On isole un demi-tube de longueur <span class="text-nowrap"><span class="math inline">\(L\)</span>&nbsp;:</span> la pression pousse avec une résultante <span class="text-nowrap"><span class="math inline">\(p \times 2r_i \times L\)</span> ;</span> les deux sections coupées retiennent avec <span class="text-nowrap"><span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>.</span> D’où <span class="math inline">\(\sigma_{\theta\theta} = p\,r_i/h = 16 \times 12/2 = 96\)</span> kPa, <strong>six fois</strong> la pression. Remarquez que ce résultat ne dépend <span class="text-nowrap"><strong>pas du matériau</strong>&nbsp;:</span> c’est un pur bilan d’équilibre.</p>
+<p>On isole un demi-tube de longueur <span class="math inline">\(L\)</span>⁠&nbsp;: la pression pousse avec une résultante <span class="math inline">\(p \times 2r_i \times L\)</span>⁠ ; les deux sections coupées retiennent avec <span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>⁠. D’où <span class="math inline">\(\sigma_{\theta\theta} = p\,r_i/h = 16 \times 12/2 = 96\)</span> kPa, <strong>six fois</strong> la pression. Remarquez que ce résultat ne dépend <strong>pas du matériau</strong>&nbsp;: c’est un pur bilan d’équilibre.</p>
 </div>
 </div>
 </div>
 </section>
 <section id="paroi-épaisse-la-solution-de-lamé" class="level2">
-<h2 class="anchored" data-anchor-id="paroi-épaisse-la-solution-de-lamé">3. Paroi <span class="text-nowrap">épaisse&nbsp;:</span> la solution de Lamé</h2>
-<p>Pour un tube élastique de rayon intérieur <span class="math inline">\(r_i\)</span> et de rayon extérieur <span class="text-nowrap"><span class="math inline">\(r_e = r_i + h\)</span>,</span> la solution exacte, au rayon <span class="math inline">\(r\)</span> (<span class="text-nowrap"><span class="math inline">\(r_i \le r \le r_e\)</span>),</span> est</p>
+<h2 class="anchored" data-anchor-id="paroi-épaisse-la-solution-de-lamé">3. Paroi épaisse&nbsp;: la solution de Lamé</h2>
+<p>Pour un tube élastique de rayon intérieur <span class="math inline">\(r_i\)</span> et de rayon extérieur <span class="math inline">\(r_e = r_i + h\)</span>⁠, la solution exacte, au rayon <span class="math inline">\(r\)</span> (<span class="math inline">\(r_i \le r \le r_e\)</span>⁠), est</p>
 <p><span class="math display">\[
 \sigma_{rr} = A - \frac{B}{r^2}, \qquad \sigma_{\theta\theta} = A + \frac{B}{r^2}, \qquad A = \frac{p\,r_i^2}{r_e^2 - r_i^2}, \quad B = \frac{p\,r_i^2 r_e^2}{r_e^2 - r_i^2}.
 \]</span></p>
-<p>Elle respecte les conditions aux limites, <span class="math inline">\(\sigma_{rr}(r_i) = -p\)</span> (la pression du sang) et <span class="math inline">\(\sigma_{rr}(r_e) = 0\)</span> (bord libre), et l’équilibre local, qui s’écrit en coordonnées polaires (résultat admis) <span class="text-nowrap"><span class="math inline">\(\dfrac{\mathrm{d}\sigma_{rr}}{\mathrm{d}r} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0\)</span>.</span></p>
+<p>Elle respecte les conditions aux limites, <span class="math inline">\(\sigma_{rr}(r_i) = -p\)</span> (la pression du sang) et <span class="math inline">\(\sigma_{rr}(r_e) = 0\)</span> (bord libre), et l’équilibre local, qui s’écrit en coordonnées polaires (résultat admis) <span class="math inline">\(\dfrac{\mathrm{d}\sigma_{rr}}{\mathrm{d}r} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0\)</span>⁠.</p>
 <ul>
-<li>Sur la paroi interne (<span class="text-nowrap"><span class="math inline">\(r = r_i\)</span><span class="text-nowrap">)&nbsp;:</span></span> <span class="math inline">\(\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="104.6" data-tol="1%" data-u="kPa"></span></li>
-<li>Sur la paroi externe (<span class="text-nowrap"><span class="math inline">\(r = r_e\)</span><span class="text-nowrap">)&nbsp;:</span></span> <span class="math inline">\(\sigma_{\theta\theta} = \dfrac{2\,p\,r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="88.6" data-tol="1%" data-u="kPa"></span></li>
-<li>Sur la paroi <span class="text-nowrap">interne&nbsp;:</span> <span class="math inline">\(\sigma_{rr} =\)</span> <span class="rep" data-v="-16" data-tol="1%" data-u="kPa"></span></li>
+<li>Sur la paroi interne (<span class="math inline">\(r = r_i\)</span>⁠)&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="104.6" data-tol="1%" data-u="kPa"></span></li>
+<li>Sur la paroi externe (<span class="math inline">\(r = r_e\)</span>⁠)&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} = \dfrac{2\,p\,r_i^2}{r_e^2 - r_i^2} =\)</span> <span class="rep" data-v="88.6" data-tol="1%" data-u="kPa"></span></li>
+<li>Sur la paroi interne&nbsp;: <span class="math inline">\(\sigma_{rr} =\)</span> <span class="rep" data-v="-16" data-tol="1%" data-u="kPa"></span></li>
 </ul>
 <div class="meca" data-widget="cartographie" data-cas="artere" data-nombres="oui" data-p="120" data-a="12" data-h="2" data-e="500" data-nu="0.45" data-choix="non">
-<p><strong>Explorez.</strong> Affichez <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>,</span> <span class="math inline">\(\sigma_{rr}\)</span> puis <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span> ;</span> survolez la paroi pour lire les valeurs. Doublez l’épaisseur <span class="text-nowrap"><span class="math inline">\(h\)</span>&nbsp;:</span> l’écart entre Laplace et Lamé augmente. Regardez enfin <span class="text-nowrap"><span class="math inline">\(\varepsilon_{\theta\theta}\)</span>&nbsp;:</span> environ <span class="text-nowrap">19 %</span> — hors des petites déformations.</p>
+<p><strong>Explorez.</strong> Affichez <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠, <span class="math inline">\(\sigma_{rr}\)</span> puis <span class="math inline">\(\sigma_{VM}\)</span>⁠ ; survolez la paroi pour lire les valeurs. Doublez l’épaisseur <span class="math inline">\(h\)</span>⁠&nbsp;: l’écart entre Laplace et Lamé augmente. Regardez enfin <span class="math inline">\(\varepsilon_{\theta\theta}\)</span>⁠&nbsp;: environ 19 % — hors des petites déformations.</p>
 </div>
 <div class="qcm">
-<p>Que retenir de la <span class="text-nowrap">comparaison ?</span></p>
+<p>Que retenir de la comparaison ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Laplace sous-estime un peu la contrainte <span class="text-nowrap">maximale&nbsp;:</span> 96 kPa au lieu de 104,6 kPa, soit <span class="text-nowrap">8 %</span> de moins que la valeur exacte (qui est <span class="text-nowrap">9 %</span> au-dessus de <span class="text-nowrap">Laplace) ;</span> l’erreur grandit avec <span class="text-nowrap"><span class="math inline">\(h/r_i\)</span>.</span></label></li>
+<li><label><input type="checkbox" checked="">Laplace sous-estime un peu la contrainte maximale&nbsp;: 96 kPa au lieu de 104,6 kPa, soit 8 % de moins que la valeur exacte (qui est 9 % au-dessus de Laplace) ; l’erreur grandit avec <span class="math inline">\(h/r_i\)</span>⁠.</label></li>
 <li><label><input type="checkbox">Laplace surestime toujours la contrainte.</label></li>
-<li><label><input type="checkbox"><span class="math inline">\(\sigma_{rr}\)</span> est du même ordre que <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>.</span></label></li>
+<li><label><input type="checkbox"><span class="math inline">\(\sigma_{rr}\)</span> est du même ordre que <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠.</label></li>
 </ul>
 <div class="explication">
-<p><span class="math inline">\(\sigma_{\theta\theta}\)</span> varie de 105 à 89 kPa dans <span class="text-nowrap">l’épaisseur ;</span> Laplace donne la moyenne (96 kPa). <span class="math inline">\(|\sigma_{rr}|\)</span> varie de 16 kPa à <span class="text-nowrap">0&nbsp;:</span> six fois plus petit. Pour une paroi mince, l’état de contrainte est presque une traction circonférentielle (et <span class="text-nowrap">axiale)&nbsp;:</span> la paroi travaille comme une <strong>membrane</strong>.</p>
+<p><span class="math inline">\(\sigma_{\theta\theta}\)</span> varie de 105 à 89 kPa dans l’épaisseur ; Laplace donne la moyenne (96 kPa). <span class="math inline">\(|\sigma_{rr}|\)</span> varie de 16 kPa à 0&nbsp;: six fois plus petit. Pour une paroi mince, l’état de contrainte est presque une traction circonférentielle (et axiale)&nbsp;: la paroi travaille comme une <strong>membrane</strong>.</p>
 </div>
 </div>
 <div class="qcm">
-<p>Le module d’Young choisi (<span class="math inline">\(E = 500\)</span> kPa) change-t-il les contraintes calculées par <span class="text-nowrap">Lamé ?</span></p>
+<p>Le module d’Young choisi (<span class="math inline">\(E = 500\)</span> kPa) change-t-il les contraintes calculées par Lamé ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked=""><span class="text-nowrap">Non&nbsp;:</span> pour un tube homogène et élastique linéaire, la répartition des contraintes ne dépend pas de <span class="text-nowrap"><span class="math inline">\(E\)</span> ;</span> <span class="math inline">\(E\)</span> ne change que les déformations.</label></li>
-<li><label><input type="checkbox"><span class="text-nowrap">Oui&nbsp;:</span> une paroi plus raide porte plus de contrainte.</label></li>
-<li><label><input type="checkbox">Oui, mais seulement <span class="text-nowrap"><span class="math inline">\(\sigma_{rr}\)</span>.</span></label></li>
+<li><label><input type="checkbox" checked="">Non&nbsp;: pour un tube homogène et élastique linéaire, la répartition des contraintes ne dépend pas de <span class="math inline">\(E\)</span>⁠ ; <span class="math inline">\(E\)</span> ne change que les déformations.</label></li>
+<li><label><input type="checkbox">Oui&nbsp;: une paroi plus raide porte plus de contrainte.</label></li>
+<li><label><input type="checkbox">Oui, mais seulement <span class="math inline">\(\sigma_{rr}\)</span>⁠.</label></li>
 </ul>
 <div class="explication">
-<p>Changez <span class="math inline">\(E\)</span> dans la <span class="text-nowrap">figure&nbsp;:</span> les contraintes ne bougent pas, les déformations (et la déformée) si. Ce n’est pourtant pas l’équilibre seul qui fixe ces <span class="text-nowrap">contraintes&nbsp;:</span> le tube épais est <strong>hyperstatique</strong> (<a href="../../../teaching/mecencli/05-probleme-mecanique.html">chapitre 5</a>). L’équilibre ne donne qu’une relation entre <span class="math inline">\(\sigma_{rr}\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span> ;</span> leur répartition dans l’épaisseur dépend du matériau. Elle ne dépend pas de <span class="math inline">\(E\)</span> ici parce que le matériau est <span class="text-nowrap"><strong>homogène et linéaire</strong>&nbsp;:</span> avec deux couches de raideurs différentes, ou une loi non linéaire, elle changerait. En revanche, la <strong>moyenne</strong> de <span class="math inline">\(\sigma_{\theta\theta}\)</span> dans l’épaisseur, <span class="text-nowrap"><span class="math inline">\(p\,r_i/h\)</span>,</span> est fixée par l’équilibre <span class="text-nowrap">seul&nbsp;:</span> c’est pour cela que la loi de Laplace marche même pour une paroi très non linéaire. Il suffit de connaître la géométrie <strong>déformée</strong> (rayon et épaisseur sous pression).</p>
+<p>Changez <span class="math inline">\(E\)</span> dans la figure&nbsp;: les contraintes ne bougent pas, les déformations (et la déformée) si. Ce n’est pourtant pas l’équilibre seul qui fixe ces contraintes&nbsp;: le tube épais est <strong>hyperstatique</strong> (<a href="../../../teaching/mecencli/05-probleme-mecanique.html">chapitre 5</a>). L’équilibre ne donne qu’une relation entre <span class="math inline">\(\sigma_{rr}\)</span> et <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠ ; leur répartition dans l’épaisseur dépend du matériau. Elle ne dépend pas de <span class="math inline">\(E\)</span> ici parce que le matériau est <strong>homogène et linéaire</strong>&nbsp;: avec deux couches de raideurs différentes, ou une loi non linéaire, elle changerait. En revanche, la <strong>moyenne</strong> de <span class="math inline">\(\sigma_{\theta\theta}\)</span> dans l’épaisseur, <span class="math inline">\(p\,r_i/h\)</span>⁠, est fixée par l’équilibre seul&nbsp;: c’est pour cela que la loi de Laplace marche même pour une paroi très non linéaire. Il suffit de connaître la géométrie <strong>déformée</strong> (rayon et épaisseur sous pression).</p>
 </div>
 </div>
 </section>
@@ -724,8 +724,8 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="hypertension-et-remodelage">4. Hypertension et remodelage</h2>
 <p>La pression systolique passe à 160 mmHg.</p>
 <ul>
-<li>Nouvelle <span class="text-nowrap">pression&nbsp;:</span> <span class="math inline">\(p =\)</span> <span class="text-nowrap"><span class="rep" data-v="21.33" data-tol="1%" data-u="kPa"></span> ;</span> contrainte (Laplace, même <span class="text-nowrap">géométrie)&nbsp;:</span> <span class="math inline">\(\sigma_{\theta\theta} =\)</span> <span class="rep" data-v="128" data-tol="1%" data-u="kPa"></span></li>
-<li>Selon l’<strong>homéostasie</strong>, la paroi s’épaissit jusqu’à retrouver <span class="math inline">\(\sigma_{\theta\theta} = 96\)</span> kPa. Épaisseur <span class="text-nowrap">nécessaire&nbsp;:</span> <span class="math inline">\(h =\)</span> <span class="rep" data-v="2.667" data-tol="1%" data-u="mm"></span></li>
+<li>Nouvelle pression&nbsp;: <span class="math inline">\(p =\)</span> <span class="rep" data-v="21.33" data-tol="1%" data-u="kPa"></span> ; contrainte (Laplace, même géométrie)&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} =\)</span> <span class="rep" data-v="128" data-tol="1%" data-u="kPa"></span></li>
+<li>Selon l’<strong>homéostasie</strong>, la paroi s’épaissit jusqu’à retrouver <span class="math inline">\(\sigma_{\theta\theta} = 96\)</span> kPa. Épaisseur nécessaire&nbsp;: <span class="math inline">\(h =\)</span> <span class="rep" data-v="2.667" data-tol="1%" data-u="mm"></span></li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -739,7 +739,7 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(h = \dfrac{p\,r_i}{\sigma_0} = \dfrac{21{,}33 \times 12}{96} \approx 2{,}67\)</span> <span class="text-nowrap">mm&nbsp;:</span> un épaississement d’un tiers, proportionnel à la pression. C’est ce que l’on observe dans l’hypertension chronique (épaississement de la média), sur des semaines à des mois.</p>
+<p><span class="math inline">\(h = \dfrac{p\,r_i}{\sigma_0} = \dfrac{21{,}33 \times 12}{96} \approx 2{,}67\)</span> mm&nbsp;: un épaississement d’un tiers, proportionnel à la pression. C’est ce que l’on observe dans l’hypertension chronique (épaississement de la média), sur des semaines à des mois.</p>
 </div>
 </div>
 </div>
@@ -747,15 +747,15 @@ window.Quarto = {
 <section id="lanévrisme" class="level2">
 <h2 class="anchored" data-anchor-id="lanévrisme">5. L’anévrisme</h2>
 <p>Un anévrisme de l’aorte abdominale a un rayon <span class="math inline">\(r_i = 25\)</span> mm et une paroi amincie, <span class="math inline">\(h = 1{,}5\)</span> mm, sous la pression de 120 mmHg.</p>
-<p>Contrainte de paroi <span class="text-nowrap">(Laplace)&nbsp;:</span> <span class="math inline">\(\sigma_{\theta\theta} =\)</span> <span class="rep" data-v="266.7" data-tol="1%" data-u="kPa"></span></p>
+<p>Contrainte de paroi (Laplace)&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} =\)</span> <span class="rep" data-v="266.7" data-tol="1%" data-u="kPa"></span></p>
 <div class="meca" data-widget="cartographie" data-cas="artere" data-nombres="oui" data-p="120" data-a="25" data-h="1.5" data-e="500" data-nu="0.45" data-choix="non">
 <p>La même figure pour l’anévrisme.</p>
 </div>
 <div class="qcm">
-<p>En pratique, on décide d’opérer un anévrisme de l’aorte abdominale à partir d’un <strong>diamètre</strong> d’environ 5,5 cm. Que dit la mécanique de ce <span class="text-nowrap">critère ?</span></p>
+<p>En pratique, on décide d’opérer un anévrisme de l’aorte abdominale à partir d’un <strong>diamètre</strong> d’environ 5,5 cm. Que dit la mécanique de ce critère ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Il est <span class="text-nowrap">exact&nbsp;:</span> la rupture se produit à un diamètre donné.</label></li>
-<li><label><input type="checkbox" checked="">Il est cohérent avec Laplace (<span class="math inline">\(\sigma_{\theta\theta}\)</span> croît avec <span class="text-nowrap"><span class="math inline">\(r_i\)</span>),</span> mais <span class="text-nowrap">incomplet&nbsp;:</span> l’épaisseur, la forme de l’anévrisme et la résistance de la paroi varient d’un patient à l’autre.</label></li>
+<li><label><input type="checkbox">Il est exact&nbsp;: la rupture se produit à un diamètre donné.</label></li>
+<li><label><input type="checkbox" checked="">Il est cohérent avec Laplace (<span class="math inline">\(\sigma_{\theta\theta}\)</span> croît avec <span class="math inline">\(r_i\)</span>⁠), mais incomplet&nbsp;: l’épaisseur, la forme de l’anévrisme et la résistance de la paroi varient d’un patient à l’autre.</label></li>
 <li><label><input type="checkbox">Il n’a aucun rapport avec la mécanique.</label></li>
 </ul>
 <div class="explication">
@@ -763,14 +763,14 @@ window.Quarto = {
 </div>
 </div>
 <div class="qcm">
-<p>Dans la figure, <span class="math inline">\(\varepsilon_{\theta\theta}\)</span> dépasse <span class="text-nowrap">10 %.</span> Que faut-il en <span class="text-nowrap">penser ?</span></p>
+<p>Dans la figure, <span class="math inline">\(\varepsilon_{\theta\theta}\)</span> dépasse 10 %. Que faut-il en penser ?</p>
 <ul class="task-list">
 <li><label><input type="checkbox" checked="">Les contraintes (bilan d’équilibre) restent de bons ordres de grandeur, mais les déformations calculées par l’élasticité linéaire ne sont pas fiables.</label></li>
 <li><label><input type="checkbox">Tout le calcul est faux.</label></li>
-<li><label><input type="checkbox"><span class="text-nowrap">Rien&nbsp;:</span> <span class="text-nowrap">10 %</span> reste petit.</label></li>
+<li><label><input type="checkbox">Rien&nbsp;: 10 % reste petit.</label></li>
 </ul>
 <div class="explication">
-<p>Au-delà de quelques pour cent, il faut les grandes transformations et une loi hyperélastique (courbe en J, <span class="text-nowrap">fibres&nbsp;:</span> <a href="../../../teaching/mecencli/06-comportement.html">chapitre 6</a>). Les contraintes dépendent surtout de la géométrie <span class="text-nowrap">déformée ;</span> les déformations, elles, dépendent fortement de la loi de comportement.</p>
+<p>Au-delà de quelques pour cent, il faut les grandes transformations et une loi hyperélastique (courbe en J, fibres&nbsp;: <a href="../../../teaching/mecencli/06-comportement.html">chapitre 6</a>). Les contraintes dépendent surtout de la géométrie déformée ; les déformations, elles, dépendent fortement de la loi de comportement.</p>
 </div>
 </div>
 
@@ -1523,7 +1523,7 @@ window.Quarto = {
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="../../../teaching/mecencli/entrainement/td3-petites-grandes.html" class="pagination-link" aria-label="TD 3 — Petites ou grandes transformations ?">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">TD 3 — Petites ou grandes <span class="text-nowrap">transformations ?</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">TD 3 — Petites ou grandes transformations ?</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

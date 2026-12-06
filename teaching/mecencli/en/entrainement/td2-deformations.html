@@ -644,17 +644,17 @@ window.Quarto = {
 
 </div>
 <div class="td-cas">
-<p><strong>Situation.</strong> To study how the skin of the forearm deforms when the wrist is flexed (and choose the orientation of an incision), three dots are drawn on the skin and photographed with a ruler. Wrist in neutral position (<strong>reference</strong>): <span class="text-nowrap"><span class="math inline">\(A = (0, 0)\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(B = (10, 0)\)</span>,</span> <span class="math inline">\(C = (0, 10)\)</span> in mm. Wrist flexed (<strong>current configuration</strong>): <span class="text-nowrap"><span class="math inline">\(a = (2, 1)\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(b = (13, 2)\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(c = (3.5, 10.5)\)</span>.</span> The transformation is assumed <strong>homogeneous</strong> over this small patch.</p>
+<p><strong>Situation.</strong> To study how the skin of the forearm deforms when the wrist is flexed (and choose the orientation of an incision), three dots are drawn on the skin and photographed with a ruler. Wrist in neutral position (<strong>reference</strong>): <span class="math inline">\(A = (0, 0)\)</span>⁠, <span class="math inline">\(B = (10, 0)\)</span>⁠, <span class="math inline">\(C = (0, 10)\)</span> in mm. Wrist flexed (<strong>current configuration</strong>): <span class="math inline">\(a = (2, 1)\)</span>⁠, <span class="math inline">\(b = (13, 2)\)</span>⁠, <span class="math inline">\(c = (3.5, 10.5)\)</span>⁠. The transformation is assumed <strong>homogeneous</strong> over this small patch.</p>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../../images/td2-marqueurs-en.svg" class="img-fluid figure-img" alt="Millimetre grid: points A (0, 0), B (10, 0) and C (0, 10) joined by dashed lines, points a (2, 1), b (13, 2) and c (3.5, 10.5) joined by solid lines, an orange arrow from A to a, and the angle at a marked pi over 2 minus gamma" width="440"></p>
-<figcaption>The three markers: <span class="text-nowrap"><span class="math inline">\(A\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(B\)</span>,</span> <span class="math inline">\(C\)</span> with the wrist neutral (dashed), <span class="text-nowrap"><span class="math inline">\(a\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(b\)</span>,</span> <span class="math inline">\(c\)</span> with the wrist flexed (solid lines). <span class="text-nowrap"><span class="math inline">\(\vect{u}_A\)</span>:</span> displacement of point <span class="text-nowrap"><span class="math inline">\(A\)</span>;</span> the right angle at <span class="math inline">\(A\)</span> becomes <span class="text-nowrap"><span class="math inline">\(\pi/2 - \gamma\)</span>.</span></figcaption>
+<figcaption>The three markers: <span class="math inline">\(A\)</span>⁠, <span class="math inline">\(B\)</span>⁠, <span class="math inline">\(C\)</span> with the wrist neutral (dashed), <span class="math inline">\(a\)</span>⁠, <span class="math inline">\(b\)</span>⁠, <span class="math inline">\(c\)</span> with the wrist flexed (solid lines). <span class="math inline">\(\vect{u}_A\)</span>⁠: displacement of point <span class="math inline">\(A\)</span>⁠; the right angle at <span class="math inline">\(A\)</span> becomes <span class="math inline">\(\pi/2 - \gamma\)</span>⁠.</figcaption>
 </figure>
 </div>
 <section id="displacement" class="level2">
 <h2 class="anchored" data-anchor-id="displacement">1. Displacement</h2>
-<p>Norm of the displacement of point <span class="text-nowrap"><span class="math inline">\(A\)</span>:</span> <span class="math inline">\(\lVert\vect{u}_A\rVert =\)</span> <span class="rep" data-v="2.236" data-tol="1%" data-u="mm"></span></p>
+<p>Norm of the displacement of point <span class="math inline">\(A\)</span>⁠: <span class="math inline">\(\lVert\vect{u}_A\rVert =\)</span> <span class="rep" data-v="2.236" data-tol="1%" data-u="mm"></span></p>
 <div class="qcm">
 <p>The whole patch has moved by about 2 mm. Can we deduce that the skin has deformed?</p>
 <ul class="task-list">
@@ -663,13 +663,13 @@ window.Quarto = {
 <li><label><input type="checkbox">No, because 2 mm is small compared with 10 mm.</label></li>
 </ul>
 <div class="explication">
-<p>The displacement contains the rigid-body motions. The deformation is read from how the segments <span class="math inline">\(AB\)</span> and <span class="math inline">\(AC\)</span> change in length and angle: this is the role of <span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> then of <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>.</span></p>
+<p>The displacement contains the rigid-body motions. The deformation is read from how the segments <span class="math inline">\(AB\)</span> and <span class="math inline">\(AC\)</span> change in length and angle: this is the role of <span class="math inline">\(\tens{F}\)</span>⁠, then of <span class="math inline">\(\tens{C}\)</span>⁠.</p>
 </div>
 </div>
 </section>
 <section id="the-deformation-gradient-from-the-measurements" class="level2">
 <h2 class="anchored" data-anchor-id="the-deformation-gradient-from-the-measurements">2. The deformation gradient from the measurements</h2>
-<p>For a homogeneous transformation, <span class="math inline">\(\vect{ab} = \tens{F}\cdot\vect{AB}\)</span> and <span class="text-nowrap"><span class="math inline">\(\vect{ac} = \tens{F}\cdot\vect{AC}\)</span>.</span> Since <span class="math inline">\(\vect{AB} = 10\,\vect{E}_x\)</span> and <span class="text-nowrap"><span class="math inline">\(\vect{AC} = 10\,\vect{E}_y\)</span>,</span> the <strong>columns</strong> of <span class="math inline">\(\tens{F}\)</span> are <span class="math inline">\(\vect{ab}/10\)</span> and <span class="text-nowrap"><span class="math inline">\(\vect{ac}/10\)</span>.</span></p>
+<p>For a homogeneous transformation, <span class="math inline">\(\vect{ab} = \tens{F}\cdot\vect{AB}\)</span> and <span class="math inline">\(\vect{ac} = \tens{F}\cdot\vect{AC}\)</span>⁠. Since <span class="math inline">\(\vect{AB} = 10\,\vect{E}_x\)</span> and <span class="math inline">\(\vect{AC} = 10\,\vect{E}_y\)</span>⁠, the <strong>columns</strong> of <span class="math inline">\(\tens{F}\)</span> are <span class="math inline">\(\vect{ab}/10\)</span> and <span class="math inline">\(\vect{ac}/10\)</span>⁠.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -701,7 +701,7 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\vect{ab} = (11, 1)\)</span> and <span class="text-nowrap"><span class="math inline">\(\vect{ac} = (1.5, 9.5)\)</span>,</span> so</p>
+<p><span class="math inline">\(\vect{ab} = (11, 1)\)</span> and <span class="math inline">\(\vect{ac} = (1.5, 9.5)\)</span>⁠, so</p>
 <p><span class="math display">\[
 \tens{F} = \begin{bmatrix}1.1 &amp; 0.15\\ 0.1 &amp; 0.95\end{bmatrix}.
 \]</span></p>
@@ -712,32 +712,32 @@ window.Quarto = {
 </section>
 <section id="the-right-cauchy-green-tensor" class="level2">
 <h2 class="anchored" data-anchor-id="the-right-cauchy-green-tensor">3. The right Cauchy-Green tensor</h2>
-<p>Compute <span class="text-nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\,\tens{F}\)</span>:</span></p>
+<p>Compute <span class="math inline">\(\tens{C} = \trans{\tens{F}}\,\tens{F}\)</span>⁠:</p>
 <ul>
 <li><span class="math inline">\(C_{xx} = F_{xx}^2 + F_{yx}^2 =\)</span> <span class="rep" data-v="1.22" data-tol="1%"></span></li>
 <li><span class="math inline">\(C_{yy} = F_{xy}^2 + F_{yy}^2 =\)</span> <span class="rep" data-v="0.925" data-tol="1%"></span></li>
 <li><span class="math inline">\(C_{xy} = F_{xx}F_{xy} + F_{yx}F_{yy} =\)</span> <span class="rep" data-v="0.26" data-tol="1%"></span></li>
 </ul>
-<p>Stretches of the segments initially along <span class="math inline">\(\vect{E}_x\)</span> and <span class="text-nowrap"><span class="math inline">\(\vect{E}_y\)</span>:</span></p>
+<p>Stretches of the segments initially along <span class="math inline">\(\vect{E}_x\)</span> and <span class="math inline">\(\vect{E}_y\)</span>⁠:</p>
 <ul>
 <li><span class="math inline">\(\lambda_x = \sqrt{C_{xx}} =\)</span> <span class="rep" data-v="1.1045" data-tol="0.5%"></span>; <span class="math inline">\(\lambda_y = \sqrt{C_{yy}} =\)</span> <span class="rep" data-v="0.9618" data-tol="0.5%"></span></li>
 </ul>
 <div class="qcm">
-<p>What happens to the segments <span class="math inline">\(AB\)</span> and <span class="text-nowrap"><span class="math inline">\(AC\)</span>?</span></p>
+<p>What happens to the segments <span class="math inline">\(AB\)</span> and <span class="math inline">\(AC\)</span>⁠?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked=""><span class="math inline">\(AB\)</span> lengthens by about <span class="text-nowrap">10 %,</span> <span class="math inline">\(AC\)</span> shortens by about <span class="text-nowrap">4 %.</span></label></li>
+<li><label><input type="checkbox" checked=""><span class="math inline">\(AB\)</span> lengthens by about 10 %, <span class="math inline">\(AC\)</span> shortens by about 4 %.</label></li>
 <li><label><input type="checkbox">Both lengthen.</label></li>
-<li><label><input type="checkbox"><span class="math inline">\(AB\)</span> lengthens by <span class="text-nowrap">22 %,</span> <span class="math inline">\(AC\)</span> shortens by <span class="text-nowrap">7.5 %.</span></label></li>
+<li><label><input type="checkbox"><span class="math inline">\(AB\)</span> lengthens by 22 %, <span class="math inline">\(AC\)</span> shortens by 7.5 %.</label></li>
 </ul>
 <div class="explication">
-<p><span class="math inline">\(C_{xx}\)</span> is the <strong>square</strong> of the stretch: <span class="math inline">\(\lambda_x \approx 1.10\)</span> <span class="text-nowrap">(+10 %),</span> <span class="math inline">\(\lambda_y \approx 0.96\)</span> <span class="text-nowrap">(−4 %).</span> Reading <span class="math inline">\(C_{xx} - 1 = 0.22\)</span> as a <span class="text-nowrap">22 %</span> elongation is the classic mistake.</p>
+<p><span class="math inline">\(C_{xx}\)</span> is the <strong>square</strong> of the stretch: <span class="math inline">\(\lambda_x \approx 1.10\)</span> (+10 %), <span class="math inline">\(\lambda_y \approx 0.96\)</span> (−4 %). Reading <span class="math inline">\(C_{xx} - 1 = 0.22\)</span> as a 22 % elongation is the classic mistake.</p>
 </div>
 </div>
 </section>
 <section id="shear-and-area" class="level2">
 <h2 class="anchored" data-anchor-id="shear-and-area">4. Shear and area</h2>
 <ul>
-<li>Shear angle: <span class="text-nowrap"><span class="math inline">\(\sin\gamma = \dfrac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}\)</span>,</span> so <span class="math inline">\(\gamma =\)</span> <span class="rep" data-v="14.17" data-tol="2%" data-u="°"></span></li>
+<li>Shear angle: <span class="math inline">\(\sin\gamma = \dfrac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}\)</span>⁠, so <span class="math inline">\(\gamma =\)</span> <span class="rep" data-v="14.17" data-tol="2%" data-u="°"></span></li>
 <li>Change of area: <span class="math inline">\(J = \det\tens{F} =\)</span> <span class="rep" data-v="1.03" data-tol="0.5%"></span></li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -752,12 +752,12 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="text-nowrap"><span class="math inline">\(\sin\gamma = 0.26/\sqrt{1.22 \times 0.925} \approx 0.245\)</span>,</span> so <span class="text-nowrap"><span class="math inline">\(\gamma \approx 14.2°\)</span>:</span> the right angle <span class="math inline">\(\widehat{BAC}\)</span> becomes about <span class="text-nowrap"><span class="math inline">\(75.8°\)</span>.</span> <span class="text-nowrap"><span class="math inline">\(J = 1.1 \times 0.95 - 0.15 \times 0.1 = 1.03\)</span>:</span> the area of the patch increases by <span class="text-nowrap">3 %</span> (skin is not incompressible in its plane: it can get thinner).</p>
+<p><span class="math inline">\(\sin\gamma = 0.26/\sqrt{1.22 \times 0.925} \approx 0.245\)</span>⁠, so <span class="math inline">\(\gamma \approx 14.2°\)</span>⁠: the right angle <span class="math inline">\(\widehat{BAC}\)</span> becomes about <span class="math inline">\(75.8°\)</span>⁠. <span class="math inline">\(J = 1.1 \times 0.95 - 0.15 \times 0.1 = 1.03\)</span>⁠: the area of the patch increases by 3 % (skin is not incompressible in its plane: it can get thinner).</p>
 </div>
 </div>
 </div>
 <div class="meca" data-widget="pg-transformation" data-f="1.1 ; 0.15 ; 0.1 ; 0.95">
-<p><strong>Check.</strong> The numerical lab displays <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\lambda_x\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\lambda_y\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\gamma\)</span>,</span> <span class="math inline">\(J\)</span> for this <span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> and the ellipse whose axes are the principal directions.</p>
+<p><strong>Check.</strong> The numerical lab displays <span class="math inline">\(\tens{C}\)</span>⁠, <span class="math inline">\(\lambda_x\)</span>⁠, <span class="math inline">\(\lambda_y\)</span>⁠, <span class="math inline">\(\gamma\)</span>⁠, <span class="math inline">\(J\)</span> for this <span class="math inline">\(\tens{F}\)</span>⁠, and the ellipse whose axes are the principal directions.</p>
 </div>
 </section>
 <section id="green-lagrange-and-interpretation" class="level2">
@@ -768,12 +768,12 @@ window.Quarto = {
 <div class="qcm">
 <p>The surgeon wants an incision whose edges <strong>gape as little as possible</strong> when the wrist is flexed. In which direction should it be drawn, according to this patch?</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Exactly along <span class="text-nowrap"><span class="math inline">\(\vect{E}_x\)</span>,</span> because <span class="math inline">\(AB\)</span> is the segment that lengthens most.</label></li>
+<li><label><input type="checkbox">Exactly along <span class="math inline">\(\vect{E}_x\)</span>⁠, because <span class="math inline">\(AB\)</span> is the segment that lengthens most.</label></li>
 <li><label><input type="checkbox" checked="">Along the principal direction of largest stretch: its edges are then pulled apart along the direction of smallest stretch.</label></li>
 <li><label><input type="checkbox">Perpendicular to the direction of largest stretch.</label></li>
 </ul>
 <div class="explication">
-<p>An incision gapes under the stretch <strong>perpendicular</strong> to its edges. For it to gape as little as possible, it is drawn <strong>along</strong> the most stretched direction: the perpendicular direction is then the one with the smallest stretch. This direction is not <span class="math inline">\(\vect{E}_x\)</span> (there is shear, <span class="text-nowrap"><span class="math inline">\(C_{xy} \neq 0\)</span>):</span> it is a principal direction of <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> at about 30° from <span class="math inline">\(\vect{E}_x\)</span> (box below). This is the idea behind <strong>skin tension lines</strong> (Langer’s lines), along which incisions are drawn.</p>
+<p>An incision gapes under the stretch <strong>perpendicular</strong> to its edges. For it to gape as little as possible, it is drawn <strong>along</strong> the most stretched direction: the perpendicular direction is then the one with the smallest stretch. This direction is not <span class="math inline">\(\vect{E}_x\)</span> (there is shear, <span class="math inline">\(C_{xy} \neq 0\)</span>⁠): it is a principal direction of <span class="math inline">\(\tens{C}\)</span>⁠, at about 30° from <span class="math inline">\(\vect{E}_x\)</span> (box below). This is the idea behind <strong>skin tension lines</strong> (Langer’s lines), along which incisions are drawn.</p>
 <p>This is a <strong>simplified mechanical illustration</strong>, not a prescription: a single one-centimetre patch assumed homogeneous, a single movement, and the stretch due to that movement, not the resting tension of the skin. In practice, the orientation of an incision takes into account several movements, skin creases, anatomy (vessels, nerves) and clinical experience.</p>
 </div>
 </div>
@@ -789,11 +789,11 @@ window.Quarto = {
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>The eigenvalues of <span class="math inline">\(\tens{C}\)</span> are <span class="math inline">\(\lambda_I^2\)</span> and <span class="text-nowrap"><span class="math inline">\(\lambda_{II}^2\)</span>:</span></p>
+<p>The eigenvalues of <span class="math inline">\(\tens{C}\)</span> are <span class="math inline">\(\lambda_I^2\)</span> and <span class="math inline">\(\lambda_{II}^2\)</span>⁠:</p>
 <p><span class="math display">\[
 \lambda_{I,II}^2 = \frac{C_{xx} + C_{yy}}{2} \pm \sqrt{\left(\frac{C_{xx} - C_{yy}}{2}\right)^2 + C_{xy}^2} \approx 1.0725 \pm 0.299 ,
 \]</span></p>
-<p>so <span class="math inline">\(\lambda_I \approx 1.171\)</span> and <span class="text-nowrap"><span class="math inline">\(\lambda_{II} \approx 0.880\)</span>;</span> check that <span class="text-nowrap"><span class="math inline">\(\lambda_I\,\lambda_{II} \approx 1.03 = J\)</span>.</span> The direction (in the reference configuration) of largest stretch makes an angle <span class="math inline">\(\tfrac12\arctan\dfrac{2C_{xy}}{C_{xx} - C_{yy}} \approx 30°\)</span> with <span class="text-nowrap"><span class="math inline">\(\vect{E}_x\)</span>.</span></p>
+<p>so <span class="math inline">\(\lambda_I \approx 1.171\)</span> and <span class="math inline">\(\lambda_{II} \approx 0.880\)</span>⁠; check that <span class="math inline">\(\lambda_I\,\lambda_{II} \approx 1.03 = J\)</span>⁠. The direction (in the reference configuration) of largest stretch makes an angle <span class="math inline">\(\tfrac12\arctan\dfrac{2C_{xy}}{C_{xx} - C_{yy}} \approx 30°\)</span> with <span class="math inline">\(\vect{E}_x\)</span>⁠.</p>
 <ul>
 <li>Largest stretch <span class="math inline">\(\lambda_I =\)</span> <span class="rep" data-v="1.171" data-tol="0.5%"></span>; smallest <span class="math inline">\(\lambda_{II} =\)</span> <span class="rep" data-v="0.8795" data-tol="0.5%"></span></li>
 </ul>

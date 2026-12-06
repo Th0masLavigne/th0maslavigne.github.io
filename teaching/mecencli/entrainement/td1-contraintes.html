@@ -506,7 +506,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../teaching/mecencli/entrainement/td3-petites-grandes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TD 3 — Petites ou grandes <span class="text-nowrap">transformations ?</span></span></a>
+ <span class="menu-text">TD 3 — Petites ou grandes transformations ?</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -599,10 +599,10 @@ window.Quarto = {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul class="collapse">
-  <li><a href="#force-ou-contrainte" id="toc-force-ou-contrainte" class="nav-link active" data-scroll-target="#force-ou-contrainte">1. Force ou <span class="text-nowrap">contrainte ?</span></a></li>
+  <li><a href="#force-ou-contrainte" id="toc-force-ou-contrainte" class="nav-link active" data-scroll-target="#force-ou-contrainte">1. Force ou contrainte ?</a></li>
   <li><a href="#le-tenseur-des-contraintes" id="toc-le-tenseur-des-contraintes" class="nav-link" data-scroll-target="#le-tenseur-des-contraintes">2. Le tenseur des contraintes</a></li>
   <li><a href="#une-facette-inclinée-à-45" id="toc-une-facette-inclinée-à-45" class="nav-link" data-scroll-target="#une-facette-inclinée-à-45">3. Une facette inclinée à 45°</a></li>
-  <li><a href="#faut-il-sinquiéter" id="toc-faut-il-sinquiéter" class="nav-link" data-scroll-target="#faut-il-sinquiéter">4. Faut-il <span class="text-nowrap">s’inquiéter ?</span></a></li>
+  <li><a href="#faut-il-sinquiéter" id="toc-faut-il-sinquiéter" class="nav-link" data-scroll-target="#faut-il-sinquiéter">4. Faut-il s’inquiéter ?</a></li>
   <li><a href="#un-état-de-contrainte-quelconque" id="toc-un-état-de-contrainte-quelconque" class="nav-link" data-scroll-target="#un-état-de-contrainte-quelconque">5. Un état de contrainte quelconque</a></li>
   </ul>
 </nav>
@@ -619,7 +619,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    TD <span class="text-nowrap">interactif&nbsp;:</span> contrainte dans le tendon d’Achille pendant la course, facette à 45°, cercle de Mohr, contraintes principales et von Mises.
+    TD interactif&nbsp;: contrainte dans le tendon d’Achille pendant la course, facette à 45°, cercle de Mohr, contraintes principales et von Mises.
   </div>
 </div>
 
@@ -643,22 +643,22 @@ window.Quarto = {
 
 </div>
 <div class="td-cas">
-<p><strong>Situation.</strong> Pendant la course, à chaque appui, le tendon d’Achille transmet au calcanéum une force de l’ordre de <strong>six fois le poids du corps</strong>. Pour un coureur de 70 kg, on retient <span class="math inline">\(F = 4\)</span> kN. L’échographie donne une section du tendon <span class="math inline">\(S = 70\)</span> mm². On assimile le tendon à une barre tirée selon son axe <span class="text-nowrap"><span class="math inline">\(x\)</span>.</span></p>
+<p><strong>Situation.</strong> Pendant la course, à chaque appui, le tendon d’Achille transmet au calcanéum une force de l’ordre de <strong>six fois le poids du corps</strong>. Pour un coureur de 70 kg, on retient <span class="math inline">\(F = 4\)</span> kN. L’échographie donne une section du tendon <span class="math inline">\(S = 70\)</span> mm². On assimile le tendon à une barre tirée selon son axe <span class="math inline">\(x\)</span>⁠.</p>
 </div>
 <section id="force-ou-contrainte" class="level2">
-<h2 class="anchored" data-anchor-id="force-ou-contrainte">1. Force ou <span class="text-nowrap">contrainte ?</span></h2>
+<h2 class="anchored" data-anchor-id="force-ou-contrainte">1. Force ou contrainte ?</h2>
 <div class="qcm">
-<p>Le tendon d’un coureur plus lourd transmet une force plus grande. Peut-on en conclure que son tendon est plus <span class="text-nowrap">sollicité ?</span></p>
+<p>Le tendon d’un coureur plus lourd transmet une force plus grande. Peut-on en conclure que son tendon est plus sollicité ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox"><span class="text-nowrap">Oui&nbsp;:</span> la force est plus grande.</label></li>
-<li><label><input type="checkbox" checked="">Pas sans connaître la <span class="text-nowrap">section&nbsp;:</span> c’est la contrainte <span class="math inline">\(F/S\)</span> qui compte.</label></li>
-<li><label><input type="checkbox"><span class="text-nowrap">Non&nbsp;:</span> le tendon d’un coureur plus lourd est toujours plus épais, la contrainte est la même.</label></li>
+<li><label><input type="checkbox">Oui&nbsp;: la force est plus grande.</label></li>
+<li><label><input type="checkbox" checked="">Pas sans connaître la section&nbsp;: c’est la contrainte <span class="math inline">\(F/S\)</span> qui compte.</label></li>
+<li><label><input type="checkbox">Non&nbsp;: le tendon d’un coureur plus lourd est toujours plus épais, la contrainte est la même.</label></li>
 </ul>
 <div class="explication">
-<p>Le matériau <span class="text-nowrap"><span class="text-nowrap">«&nbsp;ressent</span>&nbsp;»</span> la force <strong>par unité de surface</strong>. Un tendon plus épais répartit la force sur plus de fibres. Il n’y a aucune raison pour que la section augmente exactement comme le poids.</p>
+<p>Le matériau «&nbsp;ressent&nbsp;» la force <strong>par unité de surface</strong>. Un tendon plus épais répartit la force sur plus de fibres. Il n’y a aucune raison pour que la section augmente exactement comme le poids.</p>
 </div>
 </div>
-<p>Calculez la contrainte dans le tendon (1 N/mm² = 1 <span class="text-nowrap">MPa)&nbsp;:</span> <span class="math inline">\(\sigma = F/S =\)</span> <span class="rep" data-v="57.14" data-tol="2%" data-u="MPa"></span></p>
+<p>Calculez la contrainte dans le tendon (1 N/mm² = 1 MPa)&nbsp;: <span class="math inline">\(\sigma = F/S =\)</span> <span class="rep" data-v="57.14" data-tol="2%" data-u="MPa"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -671,7 +671,7 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\sigma = \dfrac{4000\ \text{N}}{70\ \text{mm}^2} \approx 57\)</span> MPa. C’est environ <strong>3 500 fois</strong> la pression artérielle (16 <span class="text-nowrap">kPa)&nbsp;:</span> un tendon est un matériau très résistant.</p>
+<p><span class="math inline">\(\sigma = \dfrac{4000\ \text{N}}{70\ \text{mm}^2} \approx 57\)</span> MPa. C’est environ <strong>3 500 fois</strong> la pression artérielle (16 kPa)&nbsp;: un tendon est un matériau très résistant.</p>
 </div>
 </div>
 </div>
@@ -679,7 +679,7 @@ window.Quarto = {
 <section id="le-tenseur-des-contraintes" class="level2">
 <h2 class="anchored" data-anchor-id="le-tenseur-des-contraintes">2. Le tenseur des contraintes</h2>
 <div class="qcm">
-<p>Dans la base <span class="text-nowrap"><span class="math inline">\((\vect{e}_x, \vect{e}_y)\)</span>,</span> avec <span class="math inline">\(\vect{e}_x\)</span> selon l’axe du tendon, quel est le tenseur des contraintes (en deux <span class="text-nowrap">dimensions) ?</span></p>
+<p>Dans la base <span class="math inline">\((\vect{e}_x, \vect{e}_y)\)</span>⁠, avec <span class="math inline">\(\vect{e}_x\)</span> selon l’axe du tendon, quel est le tenseur des contraintes (en deux dimensions) ?</p>
 <ul class="task-list">
 <li><label><input type="checkbox" checked=""><span class="math inline">\(\begin{bmatrix}\sigma &amp; 0\\ 0 &amp; 0\end{bmatrix}\)</span></label></li>
 <li><label><input type="checkbox"><span class="math inline">\(\begin{bmatrix}0 &amp; \sigma\\ \sigma &amp; 0\end{bmatrix}\)</span></label></li>
@@ -687,13 +687,13 @@ window.Quarto = {
 <li><label><input type="checkbox"><span class="math inline">\(\begin{bmatrix}\sigma &amp; \sigma\\ \sigma &amp; \sigma\end{bmatrix}\)</span></label></li>
 </ul>
 <div class="explication">
-<p>Traction simple selon <span class="text-nowrap"><span class="math inline">\(x\)</span>&nbsp;:</span> seule la facette de normale <span class="math inline">\(\vect{e}_x\)</span> est chargée, normalement. Les faces latérales du tendon sont libres (<span class="text-nowrap"><span class="math inline">\(\vect{T}(\vect{e}_y) = \vect{0}\)</span>),</span> donc la deuxième colonne est nulle — et, par symétrie, <span class="text-nowrap"><span class="math inline">\(\sigma_{yx} = 0\)</span>.</span></p>
+<p>Traction simple selon <span class="math inline">\(x\)</span>⁠&nbsp;: seule la facette de normale <span class="math inline">\(\vect{e}_x\)</span> est chargée, normalement. Les faces latérales du tendon sont libres (<span class="math inline">\(\vect{T}(\vect{e}_y) = \vect{0}\)</span>⁠), donc la deuxième colonne est nulle — et, par symétrie, <span class="math inline">\(\sigma_{yx} = 0\)</span>⁠.</p>
 </div>
 </div>
 </section>
 <section id="une-facette-inclinée-à-45" class="level2">
 <h2 class="anchored" data-anchor-id="une-facette-inclinée-à-45">3. Une facette inclinée à 45°</h2>
-<p>Les fibres de collagène peuvent glisser les unes sur les <span class="text-nowrap">autres&nbsp;:</span> le <strong>cisaillement</strong> entre fibres est un mode de lésion. Regardons une facette inclinée à 45°, de normale <span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)\)</span> et de tangente <span class="text-nowrap"><span class="math inline">\(\vect{t} = \tfrac{1}{\sqrt2}(-\vect{e}_x + \vect{e}_y)\)</span>.</span></p>
+<p>Les fibres de collagène peuvent glisser les unes sur les autres&nbsp;: le <strong>cisaillement</strong> entre fibres est un mode de lésion. Regardons une facette inclinée à 45°, de normale <span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)\)</span> et de tangente <span class="math inline">\(\vect{t} = \tfrac{1}{\sqrt2}(-\vect{e}_x + \vect{e}_y)\)</span>⁠.</p>
 <ul>
 <li>Contrainte normale <span class="math inline">\(\sigma_n = \vect{n}\cdot\tens{\sigma}\cdot\vect{n} =\)</span> <span class="rep" data-v="28.57" data-tol="2%" data-u="MPa"></span></li>
 <li>Valeur absolue du cisaillement <span class="math inline">\(|\tau| = |\vect{t}\cdot\tens{\sigma}\cdot\vect{n}| =\)</span> <span class="rep" data-v="28.57" data-tol="2%" data-u="MPa"></span></li>
@@ -710,32 +710,32 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="text-nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n} = \tfrac{\sigma}{\sqrt2}\,\vect{e}_x\)</span>,</span> donc <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n} = \tfrac{\sigma}{2}\)</span> et <span class="text-nowrap"><span class="math inline">\(\tau = \vect{T}\cdot\vect{t} = -\tfrac{\sigma}{2}\)</span>&nbsp;:</span> <span class="math inline">\(|\tau| = \sigma/2 \approx 28{,}6\)</span> MPa.</p>
+<p><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n} = \tfrac{\sigma}{\sqrt2}\,\vect{e}_x\)</span>⁠, donc <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n} = \tfrac{\sigma}{2}\)</span> et <span class="math inline">\(\tau = \vect{T}\cdot\vect{t} = -\tfrac{\sigma}{2}\)</span>⁠&nbsp;: <span class="math inline">\(|\tau| = \sigma/2 \approx 28{,}6\)</span> MPa.</p>
 </div>
 </div>
 </div>
 <div class="qcm">
-<p>Sur quelle facette le cisaillement est-il le plus <span class="text-nowrap">grand ?</span></p>
+<p>Sur quelle facette le cisaillement est-il le plus grand ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Sur la section droite (normale <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>).</span></label></li>
+<li><label><input type="checkbox">Sur la section droite (normale <span class="math inline">\(\vect{e}_x\)</span>⁠).</label></li>
 <li><label><input type="checkbox" checked="">Sur les facettes à 45° de l’axe.</label></li>
-<li><label><input type="checkbox">Sur les facettes parallèles à l’axe (normale <span class="text-nowrap"><span class="math inline">\(\vect{e}_y\)</span>).</span></label></li>
+<li><label><input type="checkbox">Sur les facettes parallèles à l’axe (normale <span class="math inline">\(\vect{e}_y\)</span>⁠).</label></li>
 <li><label><input type="checkbox">Il est le même sur toutes les facettes.</label></li>
 </ul>
 <div class="explication">
-<p>Sur le cercle de Mohr de la traction simple (centre <span class="text-nowrap"><span class="math inline">\(\sigma/2\)</span>,</span> rayon <span class="text-nowrap"><span class="math inline">\(\sigma/2\)</span>),</span> le cisaillement maximal est le rayon, atteint à 45° des directions principales. Sur la section droite et sur les facettes parallèles à l’axe, <span class="text-nowrap"><span class="math inline">\(\tau = 0\)</span>&nbsp;:</span> ce sont les directions principales.</p>
+<p>Sur le cercle de Mohr de la traction simple (centre <span class="math inline">\(\sigma/2\)</span>⁠, rayon <span class="math inline">\(\sigma/2\)</span>⁠), le cisaillement maximal est le rayon, atteint à 45° des directions principales. Sur la section droite et sur les facettes parallèles à l’axe, <span class="math inline">\(\tau = 0\)</span>⁠&nbsp;: ce sont les directions principales.</p>
 </div>
 </div>
 <div class="meca" data-widget="pg-contraintes" data-sigma="57 ; 0 ; 0" data-theta="45" data-unite="MPa">
-<p><strong>Vérifiez.</strong> Tournez la <span class="text-nowrap">facette&nbsp;:</span> <span class="math inline">\(\sigma_n\)</span> et <span class="math inline">\(\tau\)</span> décrivent le cercle de <span class="text-nowrap">Mohr ;</span> le cisaillement est maximal à 45°.</p>
+<p><strong>Vérifiez.</strong> Tournez la facette&nbsp;: <span class="math inline">\(\sigma_n\)</span> et <span class="math inline">\(\tau\)</span> décrivent le cercle de Mohr ; le cisaillement est maximal à 45°.</p>
 </div>
 </section>
 <section id="faut-il-sinquiéter" class="level2">
-<h2 class="anchored" data-anchor-id="faut-il-sinquiéter">4. Faut-il <span class="text-nowrap">s’inquiéter ?</span></h2>
+<h2 class="anchored" data-anchor-id="faut-il-sinquiéter">4. Faut-il s’inquiéter ?</h2>
 <p>La contrainte de rupture d’un tendon en traction est de l’ordre de <strong>100 MPa</strong>.</p>
 <ul>
-<li>Contrainte de von Mises dans le <span class="text-nowrap">tendon&nbsp;:</span> <span class="math inline">\(\sigma_{VM} =\)</span> <span class="rep" data-v="57.14" data-tol="2%" data-u="MPa"></span></li>
-<li><span class="text-nowrap">«&nbsp;Coefficient</span> de <span class="text-nowrap">sécurité&nbsp;»</span> <span class="math inline">\(100 / \sigma =\)</span> <span class="rep" data-v="1.75" data-tol="3%"></span></li>
+<li>Contrainte de von Mises dans le tendon&nbsp;: <span class="math inline">\(\sigma_{VM} =\)</span> <span class="rep" data-v="57.14" data-tol="2%" data-u="MPa"></span></li>
+<li>«&nbsp;Coefficient de sécurité&nbsp;» <span class="math inline">\(100 / \sigma =\)</span> <span class="rep" data-v="1.75" data-tol="3%"></span></li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
@@ -749,32 +749,32 @@ window.Quarto = {
 </div>
 <div id="callout-3" class="callout-3-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>En traction simple, <span class="text-nowrap"><span class="math inline">\(\sigma_I = \sigma\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = \sigma_{III} = 0\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma\)</span>.</span> Le rapport <span class="math inline">\(100/57 \approx 1{,}75\)</span> est <span class="text-nowrap">faible&nbsp;:</span> quelques appuis plus violents (sprint, réception de saut) ou un tendon affaibli suffisent à approcher la rupture. Et c’est sans compter la <span class="text-nowrap"><strong>fatigue</strong>&nbsp;:</span> des milliers de cycles à contrainte élevée accumulent des microlésions.</p>
-<p><strong>Attention à ce que l’on compare.</strong> En traction simple, von Mises ne dit rien de plus que <span class="text-nowrap"><span class="math inline">\(\sigma\)</span>&nbsp;:</span> on compare en fait la contrainte de traction <strong>le long des fibres</strong> à une résistance mesurée, elle aussi, en traction le long des fibres. C’est légitime ici parce que le chargement est aligné avec les fibres, pas parce que von Mises serait un critère de rupture du tendon. Un tendon est <span class="text-nowrap">anisotrope&nbsp;:</span> sous un cisaillement ou une compression transverse, <span class="math inline">\(\sigma_{VM}\)</span> ne prédirait pas sa rupture (voir <a href="../../../teaching/mecencli/02-contraintes.html">chapitre 2</a>, <span class="text-nowrap">«&nbsp;Ce</span> que dit (et ne dit pas) von <span class="text-nowrap">Mises&nbsp;»).</span> Ce <span class="text-nowrap">«&nbsp;coefficient</span> de <span class="text-nowrap">sécurité&nbsp;»</span> est un ordre de grandeur, pas un critère.</p>
+<p>En traction simple, <span class="math inline">\(\sigma_I = \sigma\)</span>⁠, <span class="math inline">\(\sigma_{II} = \sigma_{III} = 0\)</span>⁠, donc <span class="math inline">\(\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma\)</span>⁠. Le rapport <span class="math inline">\(100/57 \approx 1{,}75\)</span> est faible&nbsp;: quelques appuis plus violents (sprint, réception de saut) ou un tendon affaibli suffisent à approcher la rupture. Et c’est sans compter la <strong>fatigue</strong>&nbsp;: des milliers de cycles à contrainte élevée accumulent des microlésions.</p>
+<p><strong>Attention à ce que l’on compare.</strong> En traction simple, von Mises ne dit rien de plus que <span class="math inline">\(\sigma\)</span>⁠&nbsp;: on compare en fait la contrainte de traction <strong>le long des fibres</strong> à une résistance mesurée, elle aussi, en traction le long des fibres. C’est légitime ici parce que le chargement est aligné avec les fibres, pas parce que von Mises serait un critère de rupture du tendon. Un tendon est anisotrope&nbsp;: sous un cisaillement ou une compression transverse, <span class="math inline">\(\sigma_{VM}\)</span> ne prédirait pas sa rupture (voir <a href="../../../teaching/mecencli/02-contraintes.html">chapitre 2</a>, «&nbsp;Ce que dit (et ne dit pas) von Mises&nbsp;»). Ce «&nbsp;coefficient de sécurité&nbsp;» est un ordre de grandeur, pas un critère.</p>
 </div>
 </div>
 </div>
 <div class="qcm">
-<p>Un tendon pathologique (tendinopathie) est <strong>plus épais</strong> (<span class="math inline">\(S = 105\)</span> mm²) mais son collagène est désorganisé. Que peut-on <span class="text-nowrap">dire ?</span></p>
+<p>Un tendon pathologique (tendinopathie) est <strong>plus épais</strong> (<span class="math inline">\(S = 105\)</span> mm²) mais son collagène est désorganisé. Que peut-on dire ?</p>
 <ul class="task-list">
 <li><label><input type="checkbox">La contrainte est plus faible, il est donc moins exposé à la rupture.</label></li>
 <li><label><input type="checkbox" checked="">La contrainte est plus faible (≈ 38 MPa), mais on ne peut conclure sans connaître sa résistance, probablement diminuée.</label></li>
 <li><label><input type="checkbox">La contrainte est la même, puisque la force est la même.</label></li>
 </ul>
 <div class="explication">
-<p><span class="math inline">\(\sigma = 4000/105 \approx 38\)</span> MPa. Mais la contrainte seule ne dit rien du <span class="text-nowrap">risque&nbsp;:</span> il faut la comparer à la <strong>résistance</strong> du matériau, qui dépend de son organisation. Un tissu plus épais et moins bien organisé peut être plus fragile.</p>
+<p><span class="math inline">\(\sigma = 4000/105 \approx 38\)</span> MPa. Mais la contrainte seule ne dit rien du risque&nbsp;: il faut la comparer à la <strong>résistance</strong> du matériau, qui dépend de son organisation. Un tissu plus épais et moins bien organisé peut être plus fragile.</p>
 </div>
 </div>
 </section>
 <section id="un-état-de-contrainte-quelconque" class="level2">
 <h2 class="anchored" data-anchor-id="un-état-de-contrainte-quelconque">5. Un état de contrainte quelconque</h2>
-<p>Dans un échantillon de tissu chargé dans son plan, on mesure (en kPa) <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = 30\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{yy} = 10\)</span>,</span> <span class="math inline">\(\sigma_{xy} = 10\)</span> (contraintes <span class="text-nowrap">planes&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0\)</span>).</span></p>
+<p>Dans un échantillon de tissu chargé dans son plan, on mesure (en kPa) <span class="math inline">\(\sigma_{xx} = 30\)</span>⁠, <span class="math inline">\(\sigma_{yy} = 10\)</span>⁠, <span class="math inline">\(\sigma_{xy} = 10\)</span> (contraintes planes&nbsp;: <span class="math inline">\(\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0\)</span>⁠).</p>
 <ul>
 <li>Contrainte principale maximale <span class="math inline">\(\sigma_I =\)</span> <span class="rep" data-v="34.14" data-tol="1%" data-u="kPa"></span></li>
 <li>Plus petite contrainte principale <strong>dans le plan</strong> <span class="math inline">\(\sigma_{II} =\)</span> <span class="rep" data-v="5.858" data-tol="2%" data-u="kPa"></span></li>
-<li>Angle de <span class="math inline">\(\vect{E}_I\)</span> avec <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>&nbsp;:</span> <span class="math inline">\(\theta_I =\)</span> <span class="rep" data-v="22.5" data-tol="2%" data-u="°"></span></li>
+<li>Angle de <span class="math inline">\(\vect{E}_I\)</span> avec <span class="math inline">\(\vect{e}_x\)</span>⁠&nbsp;: <span class="math inline">\(\theta_I =\)</span> <span class="rep" data-v="22.5" data-tol="2%" data-u="°"></span></li>
 <li>Contrainte de von Mises <span class="math inline">\(\sigma_{VM} =\)</span> <span class="rep" data-v="31.62" data-tol="1%" data-u="kPa"></span></li>
-<li>Plus grand cisaillement, toutes facettes confondues (en <span class="text-nowrap">3D)&nbsp;:</span> <span class="math inline">\(\tau_{\max} =\)</span> <span class="rep" data-v="17.07" data-tol="1%" data-u="kPa"></span></li>
+<li>Plus grand cisaillement, toutes facettes confondues (en 3D)&nbsp;: <span class="math inline">\(\tau_{\max} =\)</span> <span class="rep" data-v="17.07" data-tol="1%" data-u="kPa"></span></li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
@@ -791,28 +791,28 @@ window.Quarto = {
 <p><span class="math display">\[
 \sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2} = 20 \pm \sqrt{100 + 100} = 20 \pm 14{,}14 ,
 \]</span></p>
-<p>soit <span class="math inline">\(\sigma_I \approx 34{,}1\)</span> kPa et <span class="math inline">\(\sigma_{II} \approx 5{,}86\)</span> kPa. <span class="text-nowrap"><span class="math inline">\(\tan 2\theta_I = \dfrac{2\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} = 1\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(\theta_I = 22{,}5°\)</span>.</span> Avec <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>&nbsp;:</span></p>
+<p>soit <span class="math inline">\(\sigma_I \approx 34{,}1\)</span> kPa et <span class="math inline">\(\sigma_{II} \approx 5{,}86\)</span> kPa. <span class="math inline">\(\tan 2\theta_I = \dfrac{2\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} = 1\)</span>⁠, donc <span class="math inline">\(\theta_I = 22{,}5°\)</span>⁠. Avec <span class="math inline">\(\sigma_{III} = 0\)</span>⁠&nbsp;:</p>
 <p><span class="math display">\[
 \sigma_{VM} = \sqrt{\sigma_I^2 - \sigma_I\,\sigma_{II} + \sigma_{II}^2} = \sqrt{1000} \approx 31{,}6 \text{ kPa}.
 \]</span></p>
-<p>Attention au cisaillement <span class="text-nowrap">maximal&nbsp;:</span> en contraintes planes, <span class="math inline">\(\sigma_{zz} = 0\)</span> est aussi une contrainte principale, <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>,</span> et c’est ici <strong>la plus petite</strong> des trois. Le plus grand cercle de Mohr est donc construit sur <span class="math inline">\(\sigma_I\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{III}\)</span>&nbsp;:</span></p>
+<p>Attention au cisaillement maximal&nbsp;: en contraintes planes, <span class="math inline">\(\sigma_{zz} = 0\)</span> est aussi une contrainte principale, <span class="math inline">\(\sigma_{III} = 0\)</span>⁠, et c’est ici <strong>la plus petite</strong> des trois. Le plus grand cercle de Mohr est donc construit sur <span class="math inline">\(\sigma_I\)</span> et <span class="math inline">\(\sigma_{III}\)</span>⁠&nbsp;:</p>
 <p><span class="math display">\[
 \tau_{\max} = \tfrac12\,(\sigma_I - \sigma_{III}) \approx 17{,}1 \text{ kPa},
 \]</span></p>
-<p>atteint sur des facettes inclinées à 45° entre <span class="math inline">\(\vect{E}_I\)</span> et <span class="text-nowrap"><span class="math inline">\(\vect{e}_z\)</span>.</span> Ce n’est pas <span class="math inline">\(\tfrac12\,(\sigma_I - \sigma_{II}) \approx 14{,}1\)</span> kPa, qui est seulement le plus grand cisaillement <strong>dans le plan</strong> <span class="text-nowrap"><span class="math inline">\((x, y)\)</span>.</span></p>
+<p>atteint sur des facettes inclinées à 45° entre <span class="math inline">\(\vect{E}_I\)</span> et <span class="math inline">\(\vect{e}_z\)</span>⁠. Ce n’est pas <span class="math inline">\(\tfrac12\,(\sigma_I - \sigma_{II}) \approx 14{,}1\)</span> kPa, qui est seulement le plus grand cisaillement <strong>dans le plan</strong> <span class="math inline">\((x, y)\)</span>⁠.</p>
 <p>Vérifiez avec le <a href="../../../teaching/mecencli/labo.html#contraintes">labo numérique</a> en tapant ces valeurs.</p>
 </div>
 </div>
 </div>
 <div class="qcm">
-<p>Dans ce même état, existe-t-il une facette sans aucun <span class="text-nowrap">cisaillement ?</span></p>
+<p>Dans ce même état, existe-t-il une facette sans aucun cisaillement ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Oui, deux <span class="text-nowrap">familles&nbsp;:</span> les facettes de normales <span class="math inline">\(\vect{E}_I\)</span> et <span class="text-nowrap"><span class="math inline">\(\vect{E}_{II}\)</span>.</span></label></li>
-<li><label><input type="checkbox">Non, puisque <span class="text-nowrap"><span class="math inline">\(\sigma_{xy} \neq 0\)</span>.</span></label></li>
+<li><label><input type="checkbox" checked="">Oui, deux familles&nbsp;: les facettes de normales <span class="math inline">\(\vect{E}_I\)</span> et <span class="math inline">\(\vect{E}_{II}\)</span>⁠.</label></li>
+<li><label><input type="checkbox">Non, puisque <span class="math inline">\(\sigma_{xy} \neq 0\)</span>⁠.</label></li>
 <li><label><input type="checkbox">Oui, mais seulement si l’on tourne le tissu.</label></li>
 </ul>
 <div class="explication">
-<p><span class="math inline">\(\tens{\sigma}\)</span> est symétrique, donc diagonalisable dans une base <span class="text-nowrap">orthonormée&nbsp;:</span> sur les facettes de normales principales, le vecteur contrainte est purement normal. <span class="math inline">\(\sigma_{xy} \neq 0\)</span> dit seulement que la base <span class="math inline">\((\vect{e}_x, \vect{e}_y)\)</span> n’est pas principale.</p>
+<p><span class="math inline">\(\tens{\sigma}\)</span> est symétrique, donc diagonalisable dans une base orthonormée&nbsp;: sur les facettes de normales principales, le vecteur contrainte est purement normal. <span class="math inline">\(\sigma_{xy} \neq 0\)</span> dit seulement que la base <span class="math inline">\((\vect{e}_x, \vect{e}_y)\)</span> n’est pas principale.</p>
 </div>
 </div>
 

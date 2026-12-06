@@ -655,7 +655,7 @@ window.Quarto = {
 <li>some are <strong>stiff</strong> (bone, teeth), others <strong>soft</strong> (skin, vessels, brain, liver);</li>
 <li>many soft tissues undergo <strong>large strains under small forces</strong> before breaking (skin, vessels); others, like tendon, are very compliant at first and then stiffen quickly — a behaviour very different from that of engineering materials.</li>
 </ul>
-<p>To compare their stiffness, we use <strong>Young’s modulus</strong> <span class="text-nowrap"><span class="math inline">\(E\)</span>,</span> in pascals: when a sample is pulled, it is the ratio of the force per unit area to the relative elongation. The larger <span class="text-nowrap"><span class="math inline">\(E\)</span>,</span> the stiffer the material: stretching a sample by <span class="text-nowrap">1 %</span> requires a force per unit area equal to <span class="text-nowrap"><span class="math inline">\(E/100\)</span>.</span></p>
+<p>To compare their stiffness, we use <strong>Young’s modulus</strong> <span class="math inline">\(E\)</span>⁠, in pascals: when a sample is pulled, it is the ratio of the force per unit area to the relative elongation. The larger <span class="math inline">\(E\)</span>⁠, the stiffer the material: stretching a sample by 1 % requires a force per unit area equal to <span class="math inline">\(E/100\)</span>⁠.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="../images/intro/echelle-raideur-en.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="From soft to stiff tissues: from brain (≈ 1 kPa) to tooth enamel (≈ 100 GPa), eight orders of magnitude."><img src="../images/intro/echelle-raideur-en.svg" class="img-fluid figure-img" loading="lazy" alt="Young's modulus of tissues on a logarithmic scale: brain, liver, muscle, skin and artery, cartilage, tendon, cancellous bone, cortical bone, tooth enamel, compared with rubber, polyethylene, titanium and steel" width="440"></a></p>
@@ -704,8 +704,8 @@ window.Quarto = {
 <div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="../images/intro/simulation-maillage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Treat: simulate before intervening. Mesh of an aneurysm wall, coloured by \sigma_{\theta\theta}."><img src="../images/intro/simulation-maillage.svg" class="img-fluid figure-img" loading="lazy" alt="Finite element mesh of the wall of a dilated vessel under pressure: the hoop stress is largest at the dilatation"></a></p>
-<figcaption>Treat: simulate before intervening. Mesh of an aneurysm wall, coloured by <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>.</span></figcaption>
+<p><a href="../images/intro/simulation-maillage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Treat: simulate before intervening. Mesh of an aneurysm wall, coloured by \sigma_{\theta\theta}⁠."><img src="../images/intro/simulation-maillage.svg" class="img-fluid figure-img" loading="lazy" alt="Finite element mesh of the wall of a dilated vessel under pressure: the hoop stress is largest at the dilatation"></a></p>
+<figcaption>Treat: simulate before intervening. Mesh of an aneurysm wall, coloured by <span class="math inline">\(\sigma_{\theta\theta}\)</span>⁠.</figcaption>
 </figure>
 </div>
 </div>
@@ -828,7 +828,7 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <div class="mw-flow">
 <p><span class="box f">Applied forces</span> <span class="arr a1">→</span> <span class="box s">Stresses <span class="math inline">\(\tens{\sigma}\)</span> <small>chap.&nbsp;2</small></span> <span class="law"><span class="arr">⇅</span> <span>constitutive law <small>chap.&nbsp;6</small></span></span> <span class="box d">Imposed displacements</span> <span class="arr a2">→</span> <span class="box e">Strains <span class="math inline">\(\tens{C}, \tens{\varepsilon}\)</span> <small>chap.&nbsp;3–4</small></span></p>
 </div>
-<p><span class="mw-flow-cap">The guiding idea of the course: like a spring <span class="text-nowrap"><span class="math inline">\(F = k\,x\)</span>,</span> but in three dimensions.</span></p>
+<p><span class="mw-flow-cap">The guiding idea of the course: like a spring <span class="math inline">\(F = k\,x\)</span>⁠, but in three dimensions.</span></p>
 </section>
 <section id="what-is-a-continuum" class="level2">
 <h2 class="anchored" data-anchor-id="what-is-a-continuum">What is a continuum?</h2>
@@ -860,7 +860,7 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <p>Where is the limit between small and large? This is the question of the <strong>representative volume element</strong> (RVE): the small cube of material that plays the role of the “point” of point mechanics.</p>
 <section id="a-matter-of-scales" class="level3">
 <h3 class="anchored" data-anchor-id="a-matter-of-scales">A matter of scales</h3>
-<p>Take <strong>cardiac muscle</strong> (the myocardium) as an example: it can be looked at on the scale of the organ (size <span class="text-nowrap"><span class="math inline">\(L\)</span>,</span> of the order of a centimetre), on the scale of the fibre bundles (size <span class="text-nowrap"><span class="math inline">\(d\)</span>,</span> a few hundred micrometres), or on the scale of the cells (size <span class="text-nowrap"><span class="math inline">\(\ell\)</span>,</span> of the order of ten micrometres).</p>
+<p>Take <strong>cardiac muscle</strong> (the myocardium) as an example: it can be looked at on the scale of the organ (size <span class="math inline">\(L\)</span>⁠, of the order of a centimetre), on the scale of the fibre bundles (size <span class="math inline">\(d\)</span>⁠, a few hundred micrometres), or on the scale of the cells (size <span class="math inline">\(\ell\)</span>⁠, of the order of ten micrometres).</p>
 <div class="galerie quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
@@ -895,8 +895,8 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 \]</span></p>
 <p>then:</p>
 <ul>
-<li><span class="text-nowrap"><span class="math inline">\(d \ll L\)</span>:</span> the cube is too small to be “seen” on the scale of the organ → it is a <strong>point</strong>;</li>
-<li><span class="text-nowrap"><span class="math inline">\(d \gg \ell\)</span>:</span> it contains many cells → it looks <strong>homogeneous</strong>.</li>
+<li><span class="math inline">\(d \ll L\)</span>⁠: the cube is too small to be “seen” on the scale of the organ → it is a <strong>point</strong>;</li>
+<li><span class="math inline">\(d \gg \ell\)</span>⁠: it contains many cells → it looks <strong>homogeneous</strong>.</li>
 </ul>
 <p>This cube is an <strong>RVE</strong>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">

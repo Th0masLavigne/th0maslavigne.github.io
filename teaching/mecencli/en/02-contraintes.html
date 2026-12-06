@@ -656,12 +656,12 @@ window.Quarto = {
 </div>
 <section id="the-stress-vector" class="level2">
 <h2 class="anchored" data-anchor-id="the-stress-vector">The stress vector</h2>
-<p>Let us cut (in thought) a loaded body into two pieces, and isolate one of them. On a small <strong>facet</strong> of the cut, of area <span class="text-nowrap"><span class="math inline">\(\mathrm{d}S\)</span>,</span> the material of the other piece exerts a force <span class="math inline">\(\mathrm{d}\vect{F}\)</span> on the isolated piece. We define the <strong>stress vector</strong>:</p>
+<p>Let us cut (in thought) a loaded body into two pieces, and isolate one of them. On a small <strong>facet</strong> of the cut, of area <span class="math inline">\(\mathrm{d}S\)</span>⁠, the material of the other piece exerts a force <span class="math inline">\(\mathrm{d}\vect{F}\)</span> on the isolated piece. We define the <strong>stress vector</strong>:</p>
 <p><span class="math display">\[
 \vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S}
 \qquad \text{(a force per unit area, in pascals).}
 \]</span></p>
-<p>The facet is identified by its <strong>normal</strong> <span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>:</span> a vector perpendicular to the surface, of <strong>unit</strong> length (<span class="text-nowrap"><span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>)</span> and pointing <strong>out of</strong> the isolated piece (towards the material that exerts the force). With this convention, <span class="math inline">\(\vect{T}\cdot\vect{n} &gt; 0\)</span> is tension (the isolated piece is pulled outwards) and <span class="math inline">\(\vect{T}\cdot\vect{n} &lt; 0\)</span> compression.</p>
+<p>The facet is identified by its <strong>normal</strong> <span class="math inline">\(\vect{n}\)</span>⁠: a vector perpendicular to the surface, of <strong>unit</strong> length (<span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>⁠) and pointing <strong>out of</strong> the isolated piece (towards the material that exerts the force). With this convention, <span class="math inline">\(\vect{T}\cdot\vect{n} &gt; 0\)</span> is tension (the isolated piece is pulled outwards) and <span class="math inline">\(\vect{T}\cdot\vect{n} &lt; 0\)</span> compression.</p>
 <p>A stress is <strong>not a force</strong>: it is a force <strong>per unit area</strong> of the surface on which it acts. The same force on a thin tendon or on a thick one does not produce the same stress; it is the stress, not the force, that the material “feels” and that makes it break.</p>
 <table class="table-striped caption-top table">
 <caption>Orders of magnitude (1 Pa = 1 N/m², 1 MPa = 1 N/mm²).</caption>
@@ -699,7 +699,7 @@ window.Quarto = {
 </div>
 <section id="the-stress-tensor" class="level3">
 <h3 class="anchored" data-anchor-id="the-stress-tensor">The stress tensor</h3>
-<p>The stress vector depends on the orientation of the facet. Cauchy showed that this dependence is <strong>linear</strong>: there is a <span class="math inline">\(3\times 3\)</span> matrix, the <strong>stress tensor</strong> <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> such that</p>
+<p>The stress vector depends on the orientation of the facet. Cauchy showed that this dependence is <strong>linear</strong>: there is a <span class="math inline">\(3\times 3\)</span> matrix, the <strong>stress tensor</strong> <span class="math inline">\(\tens{\sigma}\)</span>⁠, such that</p>
 <p><span class="math display">\[
 \boxed{\;\vect{T} = \tens{\sigma}\cdot\vect{n}\;}
 \qquad
@@ -709,7 +709,7 @@ window.Quarto = {
 \sigma_{zx} &amp; \sigma_{zy} &amp; \sigma_{zz}
 \end{bmatrix}.
 \]</span></p>
-<p>Here <span class="math inline">\(\vect{n}\)</span> only indicates <strong>a direction</strong>: the result must not depend on the “length” of <span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>.</span> This is why we require <span class="text-nowrap"><span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>:</span> with <span class="math inline">\(\vect{n} = 2\vect{e}_x\)</span> we would find a stress vector twice too large.</p>
+<p>Here <span class="math inline">\(\vect{n}\)</span> only indicates <strong>a direction</strong>: the result must not depend on the “length” of <span class="math inline">\(\vect{n}\)</span>⁠. This is why we require <span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>⁠: with <span class="math inline">\(\vect{n} = 2\vect{e}_x\)</span> we would find a stress vector twice too large.</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -733,25 +733,25 @@ window.Quarto = {
 </section>
 <section id="reading-the-matrix-the-faces-of-a-small-cube" class="level2">
 <h2 class="anchored" data-anchor-id="reading-the-matrix-the-faces-of-a-small-cube">Reading the matrix: the faces of a small cube</h2>
-<p>Take a small cube whose faces are normal to the axes. On the face with normal <span class="text-nowrap"><span class="math inline">\(\vect{n} = \vect{e}_x\)</span>,</span> the stress vector is obtained by multiplying <span class="math inline">\(\tens{\sigma}\)</span> by <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>:</span></p>
+<p>Take a small cube whose faces are normal to the axes. On the face with normal <span class="math inline">\(\vect{n} = \vect{e}_x\)</span>⁠, the stress vector is obtained by multiplying <span class="math inline">\(\tens{\sigma}\)</span> by <span class="math inline">\(\vect{e}_x\)</span>⁠:</p>
 <div class="meca" data-widget="produit-matrice-vecteur" data-matrice="σ" data-indices="xyz" data-vecteur="e_x" data-resultat="T" data-schema="cube">
 
 </div>
-<p>Multiplying by <span class="math inline">\(\vect{e}_x\)</span> “extracts” the <strong>first column</strong> of <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>:</span></p>
+<p>Multiplying by <span class="math inline">\(\vect{e}_x\)</span> “extracts” the <strong>first column</strong> of <span class="math inline">\(\tens{\sigma}\)</span>⁠:</p>
 <p><span class="math display">\[
 \vect{T}(\vect{e}_x) = \sigma_{xx}\,\vect{e}_x + \sigma_{yx}\,\vect{e}_y + \sigma_{zx}\,\vect{e}_z .
 \]</span></p>
 <ul>
-<li><span class="math inline">\(\sigma_{xx}\)</span> is the <strong>normal</strong> part (perpendicular to the face): we write it <span class="text-nowrap"><span class="math inline">\(\sigma_n\)</span>;</span></li>
-<li><span class="math inline">\(\sigma_{yx}\)</span> and <span class="math inline">\(\sigma_{zx}\)</span> form the <strong>tangential</strong> part (in the plane of the face): the <strong>shear</strong> <span class="text-nowrap"><span class="math inline">\(\vect{\tau}\)</span>.</span></li>
+<li><span class="math inline">\(\sigma_{xx}\)</span> is the <strong>normal</strong> part (perpendicular to the face): we write it <span class="math inline">\(\sigma_n\)</span>⁠;</li>
+<li><span class="math inline">\(\sigma_{yx}\)</span> and <span class="math inline">\(\sigma_{zx}\)</span> form the <strong>tangential</strong> part (in the plane of the face): the <strong>shear</strong> <span class="math inline">\(\vect{\tau}\)</span>⁠.</li>
 </ul>
-<p>On the opposite face, with normal <span class="text-nowrap"><span class="math inline">\(-\vect{e}_x\)</span>,</span> we find <span class="text-nowrap"><span class="math inline">\(\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)\)</span>:</span> the two faces are pulled in opposite directions and, for a homogeneous state, their forces cancel out. This is the balance of <strong>forces</strong>; the balance of <strong>moments</strong> imposes one more condition (next paragraph).</p>
+<p>On the opposite face, with normal <span class="math inline">\(-\vect{e}_x\)</span>⁠, we find <span class="math inline">\(\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)\)</span>⁠: the two faces are pulled in opposite directions and, for a homogeneous state, their forces cancel out. This is the balance of <strong>forces</strong>; the balance of <strong>moments</strong> imposes one more condition (next paragraph).</p>
 <div class="meca" data-widget="contraintes-2d">
 <p><strong>Try it.</strong> Pull the right arrow to the right: only <span class="math inline">\(\sigma_{xx}\)</span> lights up. Now pull it upwards: <span class="math inline">\(\sigma_{yx}\)</span> appears… and the top and bottom faces get loaded <strong>by themselves</strong>. The balance of moments of the small cube requires it.</p>
 </div>
 <section id="why-the-matrix-is-symmetric" class="level3">
 <h3 class="anchored" data-anchor-id="why-the-matrix-is-symmetric">Why the matrix is symmetric</h3>
-<p>If only the faces <span class="math inline">\(\pm x\)</span> carried vertical shear, these two forces would form a <strong>couple</strong> and make the cube rotate. For an elementary cube (size → 0), the balance of moments therefore requires a “complementary” shear on the faces <span class="text-nowrap"><span class="math inline">\(\pm y\)</span>:</span></p>
+<p>If only the faces <span class="math inline">\(\pm x\)</span> carried vertical shear, these two forces would form a <strong>couple</strong> and make the cube rotate. For an elementary cube (size → 0), the balance of moments therefore requires a “complementary” shear on the faces <span class="math inline">\(\pm y\)</span>⁠:</p>
 <p><span class="math display">\[
 \sigma_{xy} = \sigma_{yx}, \qquad \sigma_{xz} = \sigma_{zx}, \qquad \sigma_{yz} = \sigma_{zy}.
 \]</span></p>
@@ -765,7 +765,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>There are only <strong>6 independent components</strong>: 3 normal stresses (<span class="text-nowrap"><span class="math inline">\(\sigma_{xx}, \sigma_{yy}, \sigma_{zz}\)</span>)</span> and 3 shear stresses (<span class="text-nowrap"><span class="math inline">\(\sigma_{xy}, \sigma_{xz}, \sigma_{yz}\)</span>).</span></p>
+<p>There are only <strong>6 independent components</strong>: 3 normal stresses (<span class="math inline">\(\sigma_{xx}, \sigma_{yy}, \sigma_{zz}\)</span>⁠) and 3 shear stresses (<span class="math inline">\(\sigma_{xy}, \sigma_{xz}, \sigma_{yz}\)</span>⁠).</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -801,12 +801,12 @@ window.Quarto = {
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;"><span class="text-nowrap"><span class="math inline">\(\sigma_{xx}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{yy}\)</span>,</span> <span class="math inline">\(\sigma_{zz}\)</span></td>
-<td style="text-align: left;"><strong>normal</strong> stress on the facet with normal <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\vect{e}_y\)</span>,</span> <span class="math inline">\(\vect{e}_z\)</span> — positive in <strong>tension</strong>, negative in <strong>compression</strong></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{xx}\)</span>⁠, <span class="math inline">\(\sigma_{yy}\)</span>⁠, <span class="math inline">\(\sigma_{zz}\)</span></td>
+<td style="text-align: left;"><strong>normal</strong> stress on the facet with normal <span class="math inline">\(\vect{e}_x\)</span>⁠, <span class="math inline">\(\vect{e}_y\)</span>⁠, <span class="math inline">\(\vect{e}_z\)</span> — positive in <strong>tension</strong>, negative in <strong>compression</strong></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;"><span class="math inline">\(\sigma_{xy} = \sigma_{yx}\)</span></td>
-<td style="text-align: left;"><strong>shear</strong> on the facet with normal <span class="math inline">\(\vect{e}_y\)</span> in the direction <span class="math inline">\(\vect{e}_x\)</span> (or on the facet with normal <span class="math inline">\(\vect{e}_x\)</span> in the direction <span class="text-nowrap"><span class="math inline">\(\vect{e}_y\)</span>)</span></td>
+<td style="text-align: left;"><strong>shear</strong> on the facet with normal <span class="math inline">\(\vect{e}_y\)</span> in the direction <span class="math inline">\(\vect{e}_x\)</span> (or on the facet with normal <span class="math inline">\(\vect{e}_x\)</span> in the direction <span class="math inline">\(\vect{e}_y\)</span>⁠)</td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;"><span class="math inline">\(\sigma_{xz} = \sigma_{zx}\)</span></td>
@@ -835,7 +835,7 @@ window.Quarto = {
 \quad\Rightarrow\quad
 \vect{T}(\vect{e}_x) = \sigma\,\vect{e}_x, \qquad \vect{T}(\vect{e}_y) = \vect{0}.
 \]</span></p>
-<p>We pull along <span class="math inline">\(x\)</span> (<span class="text-nowrap"><span class="math inline">\(\sigma &gt; 0\)</span>)</span> or compress (<span class="text-nowrap"><span class="math inline">\(\sigma &lt; 0\)</span>).</span> The lateral faces are free.</p>
+<p>We pull along <span class="math inline">\(x\)</span> (<span class="math inline">\(\sigma &gt; 0\)</span>⁠) or compress (<span class="math inline">\(\sigma &lt; 0\)</span>⁠). The lateral faces are free.</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p><span class="math display">\[
@@ -867,18 +867,18 @@ window.Quarto = {
 </section>
 <section id="inclined-facet-normal-and-shear-parts-depend-on-the-orientation" class="level2">
 <h2 class="anchored" data-anchor-id="inclined-facet-normal-and-shear-parts-depend-on-the-orientation">Inclined facet: normal and shear parts depend on the orientation</h2>
-<p>In the <span class="math inline">\((x, y)\)</span> plane, a facet is located by the <strong>angle <span class="math inline">\(\theta\)</span></strong> between its normal and <span class="math inline">\(\vect{e}_x\)</span> (measured from <span class="math inline">\(\vect{e}_x\)</span> towards <span class="text-nowrap"><span class="math inline">\(\vect{e}_y\)</span>):</span></p>
+<p>In the <span class="math inline">\((x, y)\)</span> plane, a facet is located by the <strong>angle <span class="math inline">\(\theta\)</span></strong> between its normal and <span class="math inline">\(\vect{e}_x\)</span> (measured from <span class="math inline">\(\vect{e}_x\)</span> towards <span class="math inline">\(\vect{e}_y\)</span>⁠):</p>
 <p><span class="math display">\[
 \vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y,
 \]</span></p>
-<p>where <span class="text-nowrap"><span class="math inline">\(\vect{t}\)</span>,</span> the normal rotated by 90°, is tangent to the facet. On this facet, the <strong>normal stress</strong> is <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n}\)</span> and the <strong>shear stress</strong> <span class="text-nowrap"><span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span>.</span></p>
-<p>Back to <strong>uniaxial tension</strong>, and look at the facet <span class="text-nowrap"><span class="math inline">\(\theta = 45°\)</span>,</span> with normal <span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)\)</span> and tangent vector <span class="text-nowrap"><span class="math inline">\(\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)\)</span>:</span></p>
+<p>where <span class="math inline">\(\vect{t}\)</span>⁠, the normal rotated by 90°, is tangent to the facet. On this facet, the <strong>normal stress</strong> is <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n}\)</span> and the <strong>shear stress</strong> <span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span>⁠.</p>
+<p>Back to <strong>uniaxial tension</strong>, and look at the facet <span class="math inline">\(\theta = 45°\)</span>⁠, with normal <span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)\)</span> and tangent vector <span class="math inline">\(\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)\)</span>⁠:</p>
 <p><span class="math display">\[
 \vect{T} = \tens{\sigma}\cdot\vect{n} = \frac{1}{\sqrt2}\begin{bmatrix}\sigma &amp; 0\\ 0 &amp; 0\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}
 = \frac{\sigma}{\sqrt2}\,\vect{e}_x
 = \frac{\sigma}{2}\,\vect{n} - \frac{\sigma}{2}\,\vect{t}.
 \]</span></p>
-<p>A “pure” tension on the faces of the cube therefore produces <strong>shear</strong> on the inclined facets. Conversely, for the shear <span class="text-nowrap"><span class="math inline">\(\tens{\sigma} = \begin{bmatrix}0&amp;\tau\\\tau&amp;0\end{bmatrix}\)</span>,</span> we find <span class="math inline">\(\vect{T} = \tau\,\vect{n}\)</span> on the 45° facet (purely normal!) and <span class="math inline">\(\vect{T} = -\tau\,\vect{n}\)</span> on the −45° facet.</p>
+<p>A “pure” tension on the faces of the cube therefore produces <strong>shear</strong> on the inclined facets. Conversely, for the shear <span class="math inline">\(\tens{\sigma} = \begin{bmatrix}0&amp;\tau\\\tau&amp;0\end{bmatrix}\)</span>⁠, we find <span class="math inline">\(\vect{T} = \tau\,\vect{n}\)</span> on the 45° facet (purely normal!) and <span class="math inline">\(\vect{T} = -\tau\,\vect{n}\)</span> on the −45° facet.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -905,7 +905,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The <a href="../../../teaching/mecencli/en/labo.html#contraintes">numerical lab</a> repeats this figure with values: type <span class="math inline">\(\tens{\sigma}\)</span> in kPa, rotate the facet, read <span class="text-nowrap"><span class="math inline">\(\sigma_n\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> <span class="math inline">\(\sigma_{II}\)</span> and <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span>.</span></p>
+<p>The <a href="../../../teaching/mecencli/en/labo.html#contraintes">numerical lab</a> repeats this figure with values: type <span class="math inline">\(\tens{\sigma}\)</span> in kPa, rotate the facet, read <span class="math inline">\(\sigma_n\)</span>⁠, <span class="math inline">\(\tau\)</span>⁠, <span class="math inline">\(\sigma_I\)</span>⁠, <span class="math inline">\(\sigma_{II}\)</span> and <span class="math inline">\(\sigma_{VM}\)</span>⁠.</p>
 </div>
 </div>
 </section>
@@ -916,7 +916,7 @@ window.Quarto = {
 \tens{\sigma} = \begin{bmatrix}\sigma_I &amp; 0 &amp; 0\\ 0 &amp; \sigma_{II} &amp; 0\\ 0 &amp; 0 &amp; \sigma_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
 \]</span></p>
 <ul>
-<li>The facets with normals <span class="text-nowrap"><span class="math inline">\(\vect{E}_I\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\vect{E}_{II}\)</span>,</span> <span class="math inline">\(\vect{E}_{III}\)</span> undergo <strong>no shear</strong>: their stress vector is purely normal.</li>
+<li>The facets with normals <span class="math inline">\(\vect{E}_I\)</span>⁠, <span class="math inline">\(\vect{E}_{II}\)</span>⁠, <span class="math inline">\(\vect{E}_{III}\)</span> undergo <strong>no shear</strong>: their stress vector is purely normal.</li>
 <li><span class="math inline">\(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III}\)</span> are the <strong>principal directions</strong> and <span class="math inline">\(\sigma_I, \sigma_{II}, \sigma_{III}\)</span> the <strong>principal stresses</strong>.</li>
 </ul>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -953,7 +953,7 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <td style="text-align: left;">Shear</td>
-<td style="text-align: left;"><span class="text-nowrap"><span class="math inline">\(\vect{E}_I = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\vect{E}_{II} = \tfrac{1}{\sqrt2}(\vect{e}_x - \vect{e}_y)\)</span>,</span> <span class="math inline">\(\vect{e}_z\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\vect{E}_I = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)\)</span>⁠, <span class="math inline">\(\vect{E}_{II} = \tfrac{1}{\sqrt2}(\vect{e}_x - \vect{e}_y)\)</span>⁠, <span class="math inline">\(\vect{e}_z\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\mathrm{diag}(\tau, -\tau, 0)\)</span></td>
 </tr>
 <tr class="odd">
@@ -973,7 +973,7 @@ window.Quarto = {
 <p><span class="math display">\[
 \tan 2\theta_I = \frac{2\,\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} ,
 \]</span></p>
-<p>where <span class="math inline">\(\theta_I\)</span> is the angle of <span class="math inline">\(\vect{E}_I\)</span> from <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>;</span> <span class="math inline">\(\vect{E}_{II}\)</span> is perpendicular to it. The equation in <span class="math inline">\(\tan 2\theta_I\)</span> gives two angles 90° apart, the two principal directions: to know which one carries <span class="text-nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> compute <span class="math inline">\(\sigma_n\)</span> on one of them.</p>
+<p>where <span class="math inline">\(\theta_I\)</span> is the angle of <span class="math inline">\(\vect{E}_I\)</span> from <span class="math inline">\(\vect{e}_x\)</span>⁠; <span class="math inline">\(\vect{E}_{II}\)</span> is perpendicular to it. The equation in <span class="math inline">\(\tan 2\theta_I\)</span> gives two angles 90° apart, the two principal directions: to know which one carries <span class="math inline">\(\sigma_I\)</span>⁠, compute <span class="math inline">\(\sigma_n\)</span> on one of them.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -984,7 +984,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The two principal stresses of the plane are numbered so that <span class="text-nowrap"><span class="math inline">\(\sigma_I \ge \sigma_{II}\)</span>.</span> But a plane stress state (<span class="text-nowrap"><span class="math inline">\(\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0\)</span>)</span> always has a <strong>third</strong> principal stress, <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = \sigma_{zz} = 0\)</span>,</span> along <span class="text-nowrap"><span class="math inline">\(\vect{e}_z\)</span>.</span> It may be the largest, the smallest, or in between. For the maximum shear and for von Mises, all <strong>three</strong> must always be taken into account.</p>
+<p>The two principal stresses of the plane are numbered so that <span class="math inline">\(\sigma_I \ge \sigma_{II}\)</span>⁠. But a plane stress state (<span class="math inline">\(\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0\)</span>⁠) always has a <strong>third</strong> principal stress, <span class="math inline">\(\sigma_{III} = \sigma_{zz} = 0\)</span>⁠, along <span class="math inline">\(\vect{e}_z\)</span>⁠. It may be the largest, the smallest, or in between. For the maximum shear and for von Mises, all <strong>three</strong> must always be taken into account.</p>
 </div>
 </div>
 </section>
@@ -994,14 +994,14 @@ window.Quarto = {
 <p>Mohr’s circle represents, in a <span class="math inline">\((\sigma_n, \tau)\)</span> plane, <strong>all the facets</strong> through a point: each facet gives a point, its normal stress on the horizontal axis, its shear on the vertical axis.</p>
 <section id="why-a-circle" class="level3">
 <h3 class="anchored" data-anchor-id="why-a-circle">Why a circle?</h3>
-<p>For the facet of angle <span class="text-nowrap"><span class="math inline">\(\theta\)</span>,</span> let us expand <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n}\)</span> and <span class="text-nowrap"><span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span>,</span> with <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>:</span></p>
+<p>For the facet of angle <span class="math inline">\(\theta\)</span>⁠, let us expand <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n}\)</span> and <span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span>⁠, with <span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>⁠:</p>
 <p><span class="math display">\[
 \begin{aligned}
 \sigma_n &amp;= \sigma_{xx}\cos^2\theta + \sigma_{yy}\sin^2\theta + 2\,\sigma_{xy}\sin\theta\cos\theta, \\
 \tau &amp;= (\sigma_{yy} - \sigma_{xx})\sin\theta\cos\theta + \sigma_{xy}\left(\cos^2\theta - \sin^2\theta\right).
 \end{aligned}
 \]</span></p>
-<p>The double-angle formulas, <span class="text-nowrap"><span class="math inline">\(\cos^2\theta = \tfrac12(1 + \cos 2\theta)\)</span>,</span> <span class="math inline">\(\sin^2\theta = \tfrac12(1 - \cos 2\theta)\)</span> and <span class="text-nowrap"><span class="math inline">\(2\sin\theta\cos\theta = \sin 2\theta\)</span>,</span> bring out two numbers that do not depend on the facet:</p>
+<p>The double-angle formulas, <span class="math inline">\(\cos^2\theta = \tfrac12(1 + \cos 2\theta)\)</span>⁠, <span class="math inline">\(\sin^2\theta = \tfrac12(1 - \cos 2\theta)\)</span> and <span class="math inline">\(2\sin\theta\cos\theta = \sin 2\theta\)</span>⁠, bring out two numbers that do not depend on the facet:</p>
 <p><span class="math display">\[
 \begin{aligned}
 c &amp;= \frac{\sigma_{xx} + \sigma_{yy}}{2} &amp;&amp;\text{(the mean of the two normal stresses),} \\
@@ -1019,31 +1019,31 @@ c &amp;= \frac{\sigma_{xx} + \sigma_{yy}}{2} &amp;&amp;\text{(the mean of the tw
 <p><span class="math display">\[
 (\sigma_n - c)^2 + \tau^2 = \Delta^2 + \sigma_{xy}^2 = R^2 .
 \]</span></p>
-<p>As the facet rotates, the point <span class="math inline">\((\sigma_n, \tau)\)</span> therefore stays on a <strong>circle</strong> of centre <span class="math inline">\((c, 0)\)</span> and radius <span class="text-nowrap"><span class="math inline">\(R = \sqrt{\Delta^2 + \sigma_{xy}^2}\)</span>:</span> <span class="math inline">\(c\)</span> is the centre, <span class="math inline">\(R\)</span> the radius.</p>
+<p>As the facet rotates, the point <span class="math inline">\((\sigma_n, \tau)\)</span> therefore stays on a <strong>circle</strong> of centre <span class="math inline">\((c, 0)\)</span> and radius <span class="math inline">\(R = \sqrt{\Delta^2 + \sigma_{xy}^2}\)</span>⁠: <span class="math inline">\(c\)</span> is the centre, <span class="math inline">\(R\)</span> the radius.</p>
 </section>
 <section id="drawing-it-by-hand" class="level3">
 <h3 class="anchored" data-anchor-id="drawing-it-by-hand">Drawing it by hand</h3>
 <ol type="1">
-<li>Plot the point <span class="text-nowrap"><span class="math inline">\(X = (\sigma_{xx},\ \sigma_{xy})\)</span>:</span> the facet with normal <span class="math inline">\(\vect{e}_x\)</span> (<span class="text-nowrap"><span class="math inline">\(\theta = 0\)</span>).</span></li>
-<li>Plot the point <span class="text-nowrap"><span class="math inline">\(Y = (\sigma_{yy},\ -\sigma_{xy})\)</span>:</span> the facet with normal <span class="math inline">\(\vect{e}_y\)</span> (<span class="text-nowrap"><span class="math inline">\(\theta = 90°\)</span>,</span> where <span class="text-nowrap"><span class="math inline">\(\vect{t} = -\vect{e}_x\)</span>,</span> hence the minus sign).</li>
-<li>The segment <span class="math inline">\(XY\)</span> is a <strong>diameter</strong>: its midpoint is the centre <span class="text-nowrap"><span class="math inline">\(C = (c, 0)\)</span>,</span> its half-length is the radius <span class="text-nowrap"><span class="math inline">\(R\)</span>.</span></li>
-<li>The circle crosses the <span class="math inline">\(\sigma_n\)</span> axis at <span class="math inline">\(\sigma_I = c + R\)</span> and <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = c - R\)</span>:</span> the two facets without shear, those of the principal directions. The angle between <span class="math inline">\(CX\)</span> and the axis is <span class="text-nowrap"><span class="math inline">\(2\theta_I\)</span>.</span></li>
+<li>Plot the point <span class="math inline">\(X = (\sigma_{xx},\ \sigma_{xy})\)</span>⁠: the facet with normal <span class="math inline">\(\vect{e}_x\)</span> (<span class="math inline">\(\theta = 0\)</span>⁠).</li>
+<li>Plot the point <span class="math inline">\(Y = (\sigma_{yy},\ -\sigma_{xy})\)</span>⁠: the facet with normal <span class="math inline">\(\vect{e}_y\)</span> (<span class="math inline">\(\theta = 90°\)</span>⁠, where <span class="math inline">\(\vect{t} = -\vect{e}_x\)</span>⁠, hence the minus sign).</li>
+<li>The segment <span class="math inline">\(XY\)</span> is a <strong>diameter</strong>: its midpoint is the centre <span class="math inline">\(C = (c, 0)\)</span>⁠, its half-length is the radius <span class="math inline">\(R\)</span>⁠.</li>
+<li>The circle crosses the <span class="math inline">\(\sigma_n\)</span> axis at <span class="math inline">\(\sigma_I = c + R\)</span> and <span class="math inline">\(\sigma_{II} = c - R\)</span>⁠: the two facets without shear, those of the principal directions. The angle between <span class="math inline">\(CX\)</span> and the axis is <span class="math inline">\(2\theta_I\)</span>⁠.</li>
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/mohr-construction-en.svg" class="img-fluid figure-img" alt="Mohr's circle in the (normal stress, shear stress) plane: points X and Y at the ends of a diameter, centre C on the axis, principal stresses where the circle crosses the axis, double angle 2θ_I, maximum shear at the top of the circle" width="560"></p>
-<figcaption>Construction for the state of <a href="../../../teaching/mecencli/en/entrainement/td1-contraintes.html">Exercise 1</a>: <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = 30\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{yy} = 10\)</span>,</span> <span class="math inline">\(\sigma_{xy} = 10\)</span> kPa. Here <span class="math inline">\(c = 20\)</span> kPa, <span class="math inline">\(R \approx 14.1\)</span> kPa, <span class="math inline">\(\sigma_I \approx 34.1\)</span> kPa, <span class="math inline">\(\sigma_{II} \approx 5.9\)</span> kPa and <span class="text-nowrap"><span class="math inline">\(2\theta_I = 45°\)</span>.</span> In orange, a facet rotated by <span class="text-nowrap"><span class="math inline">\(\theta = 30°\)</span>:</span> its point has turned by <span class="text-nowrap"><span class="math inline">\(60°\)</span>,</span> the opposite way.</figcaption>
+<figcaption>Construction for the state of <a href="../../../teaching/mecencli/en/entrainement/td1-contraintes.html">Exercise 1</a>: <span class="math inline">\(\sigma_{xx} = 30\)</span>⁠, <span class="math inline">\(\sigma_{yy} = 10\)</span>⁠, <span class="math inline">\(\sigma_{xy} = 10\)</span> kPa. Here <span class="math inline">\(c = 20\)</span> kPa, <span class="math inline">\(R \approx 14.1\)</span> kPa, <span class="math inline">\(\sigma_I \approx 34.1\)</span> kPa, <span class="math inline">\(\sigma_{II} \approx 5.9\)</span> kPa and <span class="math inline">\(2\theta_I = 45°\)</span>⁠. In orange, a facet rotated by <span class="math inline">\(\theta = 30°\)</span>⁠: its point has turned by <span class="math inline">\(60°\)</span>⁠, the opposite way.</figcaption>
 </figure>
 </div>
 </section>
 <section id="reading-it" class="level3">
 <h3 class="anchored" data-anchor-id="reading-it">Reading it</h3>
 <ul>
-<li><strong>The double angle.</strong> When the normal rotates by <span class="math inline">\(\theta\)</span> (counter-clockwise), the point rotates by <span class="math inline">\(2\theta\)</span> on the circle, in the <strong>opposite direction</strong> (with <span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span> counted upwards). Two perpendicular facets, like <span class="math inline">\(X\)</span> and <span class="text-nowrap"><span class="math inline">\(Y\)</span>,</span> are therefore diametrically opposite.</li>
-<li><strong>The maximum in-plane shear</strong> is at the top and bottom of the circle, <span class="text-nowrap"><span class="math inline">\(\tau = \pm R\)</span>:</span> on the facets at 45° from the principal directions.</li>
-<li><strong>The centre</strong> tells whether the state is rather tension (<span class="text-nowrap"><span class="math inline">\(c &gt; 0\)</span>)</span> or compression (<span class="text-nowrap"><span class="math inline">\(c &lt; 0\)</span>);</span> <strong>the radius</strong> measures the intensity of the shear.</li>
+<li><strong>The double angle.</strong> When the normal rotates by <span class="math inline">\(\theta\)</span> (counter-clockwise), the point rotates by <span class="math inline">\(2\theta\)</span> on the circle, in the <strong>opposite direction</strong> (with <span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span> counted upwards). Two perpendicular facets, like <span class="math inline">\(X\)</span> and <span class="math inline">\(Y\)</span>⁠, are therefore diametrically opposite.</li>
+<li><strong>The maximum in-plane shear</strong> is at the top and bottom of the circle, <span class="math inline">\(\tau = \pm R\)</span>⁠: on the facets at 45° from the principal directions.</li>
+<li><strong>The centre</strong> tells whether the state is rather tension (<span class="math inline">\(c &gt; 0\)</span>⁠) or compression (<span class="math inline">\(c &lt; 0\)</span>⁠); <strong>the radius</strong> measures the intensity of the shear.</li>
 </ul>
-<p>Example, uniaxial tension: <span class="math inline">\(X = (\sigma, 0)\)</span> and <span class="text-nowrap"><span class="math inline">\(Y = (0, 0)\)</span>,</span> hence a circle of centre <span class="math inline">\(\sigma/2\)</span> and radius <span class="text-nowrap"><span class="math inline">\(\sigma/2\)</span>.</span> The 45° facet is at <span class="math inline">\(2\theta = 90°\)</span> from <span class="text-nowrap"><span class="math inline">\(X\)</span>:</span> the point <span class="text-nowrap"><span class="math inline">\((\sigma/2,\ -\sigma/2)\)</span>,</span> that is <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}\)</span>,</span> as computed above.</p>
+<p>Example, uniaxial tension: <span class="math inline">\(X = (\sigma, 0)\)</span> and <span class="math inline">\(Y = (0, 0)\)</span>⁠, hence a circle of centre <span class="math inline">\(\sigma/2\)</span> and radius <span class="math inline">\(\sigma/2\)</span>⁠. The 45° facet is at <span class="math inline">\(2\theta = 90°\)</span> from <span class="math inline">\(X\)</span>⁠: the point <span class="math inline">\((\sigma/2,\ -\sigma/2)\)</span>⁠, that is <span class="math inline">\(\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}\)</span>⁠, as computed above.</p>
 </section>
 <section id="in-3d-three-circles" class="level3">
 <h3 class="anchored" data-anchor-id="in-3d-three-circles">In 3D: three circles</h3>
@@ -1051,11 +1051,11 @@ c &amp;= \frac{\sigma_{xx} + \sigma_{yy}}{2} &amp;&amp;\text{(the mean of the tw
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/mohr-3d-en.svg" class="img-fluid figure-img" alt="Three half circles on the normal-stress axis: a small one between sigma III and sigma II, both negative, a middle one between sigma II and sigma I, a large one between sigma III and sigma I; the region inside the large one and outside the two small ones is coloured yellow; braces: compression for negative sigma n, tension for positive sigma n, shear along the height; top of the large circle marked tau max" width="620"></p>
-<figcaption>The three circles of a state that mixes tension and compression (<span class="text-nowrap"><span class="math inline">\(\sigma_I = 25\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = -5\)</span>,</span> <span class="math inline">\(\sigma_{III} = -20\)</span> kPa). Left of the vertical axis, the compressed facets (<span class="text-nowrap"><span class="math inline">\(\sigma_n &lt; 0\)</span>);</span> on the right, the facets in tension (<span class="text-nowrap"><span class="math inline">\(\sigma_n &gt; 0\)</span>);</span> the height measures the shear, at most <span class="math inline">\(\tau_{\max} = \tfrac12(\sigma_I - \sigma_{III})\)</span> at the top of the large circle.</figcaption>
+<figcaption>The three circles of a state that mixes tension and compression (<span class="math inline">\(\sigma_I = 25\)</span>⁠, <span class="math inline">\(\sigma_{II} = -5\)</span>⁠, <span class="math inline">\(\sigma_{III} = -20\)</span> kPa). Left of the vertical axis, the compressed facets (<span class="math inline">\(\sigma_n &lt; 0\)</span>⁠); on the right, the facets in tension (<span class="math inline">\(\sigma_n &gt; 0\)</span>⁠); the height measures the shear, at most <span class="math inline">\(\tau_{\max} = \tfrac12(\sigma_I - \sigma_{III})\)</span> at the top of the large circle.</figcaption>
 </figure>
 </div>
 <ul>
-<li>The <strong>largest possible shear</strong> is the radius of the largest circle: <span class="text-nowrap"><span class="math inline">\(\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})\)</span>,</span> where <span class="math inline">\(\sigma_{\max}\)</span> and <span class="math inline">\(\sigma_{\min}\)</span> are the largest and smallest of the <strong>three</strong> principal stresses.</li>
+<li>The <strong>largest possible shear</strong> is the radius of the largest circle: <span class="math inline">\(\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})\)</span>⁠, where <span class="math inline">\(\sigma_{\max}\)</span> and <span class="math inline">\(\sigma_{\min}\)</span> are the largest and smallest of the <strong>three</strong> principal stresses.</li>
 <li>In plane stress, if <span class="math inline">\(\sigma_I\)</span> and <span class="math inline">\(\sigma_{II}\)</span> have the same sign, it is <span class="math inline">\(\sigma_{III} = 0\)</span> that sets the large circle. For example, with <span class="math inline">\(\sigma_I = 34\)</span> kPa and <span class="math inline">\(\sigma_{II} = 6\)</span> kPa (<a href="../../../teaching/mecencli/en/entrainement/td1-contraintes.html">Exercise 1</a>), <span class="math inline">\(\tau_{\max} = 17\)</span> kPa, not 14 kPa.</li>
 <li><strong>Failure criteria</strong> compare these quantities with what the material can withstand (maximum shear, maximum tension…).</li>
 </ul>
@@ -1071,7 +1071,7 @@ c &amp;= \frac{\sigma_{xx} + \sigma_{yy}}{2} &amp;&amp;\text{(the mean of the tw
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Sort the three principal stresses, <span class="math inline">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\)</span> (for the state of Exercise 1, in plane stress: <span class="text-nowrap"><span class="math inline">\(\sigma_1 = \sigma_I\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_2 = \sigma_{II}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_3 = \sigma_{III} = 0\)</span>),</span> and write the normal in the corresponding principal basis: <span class="text-nowrap"><span class="math inline">\(\vect{n} = n_1\,\vect{E}_1 + n_2\,\vect{E}_2 + n_3\,\vect{E}_3\)</span>.</span> Then <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n} = \sigma_1 n_1\,\vect{E}_1 + \sigma_2 n_2\,\vect{E}_2 + \sigma_3 n_3\,\vect{E}_3\)</span>.</span> In 3D, the shear is a vector in the plane of the facet: we plot its norm <span class="text-nowrap"><span class="math inline">\(\tau \ge 0\)</span>,</span> hence a half-plane. There are three relations:</p>
+<p>Sort the three principal stresses, <span class="math inline">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\)</span> (for the state of Exercise 1, in plane stress: <span class="math inline">\(\sigma_1 = \sigma_I\)</span>⁠, <span class="math inline">\(\sigma_2 = \sigma_{II}\)</span>⁠, <span class="math inline">\(\sigma_3 = \sigma_{III} = 0\)</span>⁠), and write the normal in the corresponding principal basis: <span class="math inline">\(\vect{n} = n_1\,\vect{E}_1 + n_2\,\vect{E}_2 + n_3\,\vect{E}_3\)</span>⁠. Then <span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n} = \sigma_1 n_1\,\vect{E}_1 + \sigma_2 n_2\,\vect{E}_2 + \sigma_3 n_3\,\vect{E}_3\)</span>⁠. In 3D, the shear is a vector in the plane of the facet: we plot its norm <span class="math inline">\(\tau \ge 0\)</span>⁠, hence a half-plane. There are three relations:</p>
 <p><span class="math display">\[
 \begin{aligned}
 n_1^2 + n_2^2 + n_3^2 &amp;= 1 &amp;&amp; (\vect{n} \text{ unit}), \\
@@ -1079,7 +1079,7 @@ n_1^2 + n_2^2 + n_3^2 &amp;= 1 &amp;&amp; (\vect{n} \text{ unit}), \\
 \sigma_1^2 n_1^2 + \sigma_2^2 n_2^2 + \sigma_3^2 n_3^2 &amp;= \sigma_n^2 + \tau^2 &amp;&amp; (\lVert\vect{T}\rVert^2 = \sigma_n^2 + \tau^2).
 \end{aligned}
 \]</span></p>
-<p>This is a linear system whose unknowns are <span class="text-nowrap"><span class="math inline">\(n_1^2\)</span>,</span> <span class="math inline">\(n_2^2\)</span> and <span class="text-nowrap"><span class="math inline">\(n_3^2\)</span>.</span> Its solution (check it by substitution):</p>
+<p>This is a linear system whose unknowns are <span class="math inline">\(n_1^2\)</span>⁠, <span class="math inline">\(n_2^2\)</span> and <span class="math inline">\(n_3^2\)</span>⁠. Its solution (check it by substitution):</p>
 <p><span class="math display">\[
 \begin{aligned}
 n_1^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_2)(\sigma_n - \sigma_3)}{(\sigma_1 - \sigma_2)(\sigma_1 - \sigma_3)}, \\
@@ -1087,17 +1087,17 @@ n_2^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_3)(\sigma_n - \sigma_1)}{(\sigma_
 n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)}.
 \end{aligned}
 \]</span></p>
-<p>A square is never negative: we need <span class="text-nowrap"><span class="math inline">\(n_1^2 \ge 0\)</span>,</span> <span class="math inline">\(n_2^2 \ge 0\)</span> and <span class="text-nowrap"><span class="math inline">\(n_3^2 \ge 0\)</span>.</span> Now each numerator is the equation of a circle:</p>
+<p>A square is never negative: we need <span class="math inline">\(n_1^2 \ge 0\)</span>⁠, <span class="math inline">\(n_2^2 \ge 0\)</span> and <span class="math inline">\(n_3^2 \ge 0\)</span>⁠. Now each numerator is the equation of a circle:</p>
 <p><span class="math display">\[
 \tau^2 + (\sigma_n - a)(\sigma_n - b) = \Big(\sigma_n - \frac{a + b}{2}\Big)^2 + \tau^2 - \Big(\frac{a - b}{2}\Big)^2 ,
 \]</span></p>
-<p>positive outside the circle of diameter <span class="text-nowrap"><span class="math inline">\([b, a]\)</span>,</span> negative inside. With the sign of the denominators:</p>
+<p>positive outside the circle of diameter <span class="math inline">\([b, a]\)</span>⁠, negative inside. With the sign of the denominators:</p>
 <ul>
-<li><span class="math inline">\(n_1^2 \ge 0\)</span> (positive denominator): the point is <strong>outside</strong> the circle built on <span class="text-nowrap"><span class="math inline">\([\sigma_3, \sigma_2]\)</span>;</span></li>
-<li><span class="math inline">\(n_2^2 \ge 0\)</span> (negative denominator): it is <strong>inside</strong> the large circle, built on <span class="text-nowrap"><span class="math inline">\([\sigma_3, \sigma_1]\)</span>;</span></li>
-<li><span class="math inline">\(n_3^2 \ge 0\)</span> (positive denominator): it is <strong>outside</strong> the circle built on <span class="text-nowrap"><span class="math inline">\([\sigma_2, \sigma_1]\)</span>.</span></li>
+<li><span class="math inline">\(n_1^2 \ge 0\)</span> (positive denominator): the point is <strong>outside</strong> the circle built on <span class="math inline">\([\sigma_3, \sigma_2]\)</span>⁠;</li>
+<li><span class="math inline">\(n_2^2 \ge 0\)</span> (negative denominator): it is <strong>inside</strong> the large circle, built on <span class="math inline">\([\sigma_3, \sigma_1]\)</span>⁠;</li>
+<li><span class="math inline">\(n_3^2 \ge 0\)</span> (positive denominator): it is <strong>outside</strong> the circle built on <span class="math inline">\([\sigma_2, \sigma_1]\)</span>⁠.</li>
 </ul>
-<p>The boundaries correspond to <span class="text-nowrap"><span class="math inline">\(n_1 = 0\)</span>,</span> <span class="math inline">\(n_2 = 0\)</span> or <span class="text-nowrap"><span class="math inline">\(n_3 = 0\)</span>:</span> they are the facets that <strong>contain</strong> a principal direction. For example, the facets that contain <span class="math inline">\(\vect{E}_3 = \vect{e}_z\)</span> (perpendicular to the <span class="math inline">\((x, y)\)</span> plane) describe, in Exercise 1, the circle built on <span class="text-nowrap"><span class="math inline">\([\sigma_2, \sigma_1]\)</span>:</span> it is the Mohr circle of the plane, drawn above. The other facets fill the inside of the region. If two principal stresses are equal, a small circle shrinks to a point; if all three are (pressure), the whole region shrinks to a point: no shear, on any facet.</p>
+<p>The boundaries correspond to <span class="math inline">\(n_1 = 0\)</span>⁠, <span class="math inline">\(n_2 = 0\)</span> or <span class="math inline">\(n_3 = 0\)</span>⁠: they are the facets that <strong>contain</strong> a principal direction. For example, the facets that contain <span class="math inline">\(\vect{E}_3 = \vect{e}_z\)</span> (perpendicular to the <span class="math inline">\((x, y)\)</span> plane) describe, in Exercise 1, the circle built on <span class="math inline">\([\sigma_2, \sigma_1]\)</span>⁠: it is the Mohr circle of the plane, drawn above. The other facets fill the inside of the region. If two principal stresses are equal, a small circle shrinks to a point; if all three are (pressure), the whole region shrinks to a point: no shear, on any facet.</p>
 </div>
 </div>
 </div>
@@ -1109,12 +1109,12 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
 <p><span class="math display">\[
 \sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}.
 \]</span></p>
-<p>It is computed with the <strong>three</strong> principal stresses (in plane stress, <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>).</span> Four elementary states:</p>
+<p>It is computed with the <strong>three</strong> principal stresses (in plane stress, <span class="math inline">\(\sigma_{III} = 0\)</span>⁠). Four elementary states:</p>
 <ul>
-<li><strong>tension</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = \sigma\)</span>:</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I = \sigma\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = \sigma_{III} = 0\)</span>,</span> so <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = \sigma\)</span>;</span></li>
-<li><strong>compression</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = -\sigma\)</span>:</span> the same computation gives <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = \sigma\)</span>.</span> Von Mises does not distinguish tension from compression;</li>
-<li><strong>pure shear</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xy} = \tau\)</span>:</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I = \tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = -\tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>,</span> so <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = \sqrt{\tfrac{1}{2}\left(4\tau^2 + \tau^2 + \tau^2\right)} = \sqrt{3}\,\tau\)</span>;</span></li>
-<li><strong>pressure</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -p\)</span>:</span> the three principal stresses are equal, all the differences vanish, so <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = 0\)</span>.</span> Beware: an equal compression <strong>in the plane only</strong> (<span class="text-nowrap"><span class="math inline">\(\sigma_{zz} = 0\)</span>)</span> gives <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = p\)</span>,</span> not zero.</li>
+<li><strong>tension</strong> <span class="math inline">\(\sigma_{xx} = \sigma\)</span>⁠: <span class="math inline">\(\sigma_I = \sigma\)</span>⁠, <span class="math inline">\(\sigma_{II} = \sigma_{III} = 0\)</span>⁠, so <span class="math inline">\(\sigma_{VM} = \sigma\)</span>⁠;</li>
+<li><strong>compression</strong> <span class="math inline">\(\sigma_{xx} = -\sigma\)</span>⁠: the same computation gives <span class="math inline">\(\sigma_{VM} = \sigma\)</span>⁠. Von Mises does not distinguish tension from compression;</li>
+<li><strong>pure shear</strong> <span class="math inline">\(\sigma_{xy} = \tau\)</span>⁠: <span class="math inline">\(\sigma_I = \tau\)</span>⁠, <span class="math inline">\(\sigma_{II} = -\tau\)</span>⁠, <span class="math inline">\(\sigma_{III} = 0\)</span>⁠, so <span class="math inline">\(\sigma_{VM} = \sqrt{\tfrac{1}{2}\left(4\tau^2 + \tau^2 + \tau^2\right)} = \sqrt{3}\,\tau\)</span>⁠;</li>
+<li><strong>pressure</strong> <span class="math inline">\(\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -p\)</span>⁠: the three principal stresses are equal, all the differences vanish, so <span class="math inline">\(\sigma_{VM} = 0\)</span>⁠. Beware: an equal compression <strong>in the plane only</strong> (<span class="math inline">\(\sigma_{zz} = 0\)</span>⁠) gives <span class="math inline">\(\sigma_{VM} = p\)</span>⁠, not zero.</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1132,34 +1132,34 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\sigma_{VM}\)</span> indicates <strong>where</strong> the (shear) stresses are high, but <strong>not their direction</strong>, nor whether it is tension or compression. It is <strong>zero for a pure pressure</strong> (<span class="text-nowrap"><span class="math inline">\(\sigma_I = \sigma_{II} = \sigma_{III}\)</span>).</span></p>
+<p><span class="math inline">\(\sigma_{VM}\)</span> indicates <strong>where</strong> the (shear) stresses are high, but <strong>not their direction</strong>, nor whether it is tension or compression. It is <strong>zero for a pure pressure</strong> (<span class="math inline">\(\sigma_I = \sigma_{II} = \sigma_{III}\)</span>⁠).</p>
 <p>It is <strong>not a universal failure criterion</strong> for tissues. The von Mises criterion was built for the plasticity of metals, isotropic materials that are insensitive to pressure. A fibrous tissue fails mainly when its <strong>fibres</strong> are overstretched (a particular direction), bone breaks more easily in tension than in compression, a soft tissue can be injured by sustained compression. A von Mises map is a good starting point; it does not replace the principal stresses nor a failure law suited to the tissue.</p>
 </div>
 </div>
 </section>
 <section id="cartographies" class="level2">
 <h2 class="anchored" data-anchor-id="cartographies">When the stress varies from point to point: colour maps</h2>
-<p>So far, the stress state was the same everywhere (homogeneous). In an organ, it varies from point to point: <span class="math inline">\(\tens{\sigma}(\vect{x})\)</span> is a <strong>field</strong>. It is represented by a <strong>colour map</strong>: we choose <strong>one</strong> component (or a quantity such as <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span>)</span> and colour each point according to its value. Choosing what to display is already interpreting.</p>
-<p>For an axisymmetric body (an artery, a hole), the components are often read in the <strong>polar basis</strong>. A point is located by its polar coordinates <span class="text-nowrap"><span class="math inline">\((r, \theta)\)</span>,</span> the angle <span class="math inline">\(\theta\)</span> being measured from <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>;</span> the local basis attached to it is</p>
+<p>So far, the stress state was the same everywhere (homogeneous). In an organ, it varies from point to point: <span class="math inline">\(\tens{\sigma}(\vect{x})\)</span> is a <strong>field</strong>. It is represented by a <strong>colour map</strong>: we choose <strong>one</strong> component (or a quantity such as <span class="math inline">\(\sigma_{VM}\)</span>⁠) and colour each point according to its value. Choosing what to display is already interpreting.</p>
+<p>For an axisymmetric body (an artery, a hole), the components are often read in the <strong>polar basis</strong>. A point is located by its polar coordinates <span class="math inline">\((r, \theta)\)</span>⁠, the angle <span class="math inline">\(\theta\)</span> being measured from <span class="math inline">\(\vect{e}_x\)</span>⁠; the local basis attached to it is</p>
 <p><span class="math display">\[
 \vect{e}_r = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y \;\;\text{(radial)}, \qquad \vect{e}_\theta = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y \;\;\text{(circumferential)},
 \]</span></p>
-<p>and we write <span class="math inline">\(\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r\)</span> for the <strong>radial</strong> stress, <span class="math inline">\(\sigma_{\theta\theta} = \vect{e}_\theta\cdot\tens{\sigma}\cdot\vect{e}_\theta\)</span> for the <strong>circumferential</strong> stress and <span class="math inline">\(\sigma_{r\theta} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_\theta\)</span> for the shear. This is the construction of the inclined facet: <span class="math inline">\(\vect{e}_r\)</span> is the normal of the facet of angle <span class="text-nowrap"><span class="math inline">\(\theta\)</span>.</span> The figure draws this basis at the point under the pointer.</p>
+<p>and we write <span class="math inline">\(\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r\)</span> for the <strong>radial</strong> stress, <span class="math inline">\(\sigma_{\theta\theta} = \vect{e}_\theta\cdot\tens{\sigma}\cdot\vect{e}_\theta\)</span> for the <strong>circumferential</strong> stress and <span class="math inline">\(\sigma_{r\theta} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_\theta\)</span> for the shear. This is the construction of the inclined facet: <span class="math inline">\(\vect{e}_r\)</span> is the normal of the facet of angle <span class="math inline">\(\theta\)</span>⁠. The figure draws this basis at the point under the pointer.</p>
 <div class="meca" data-widget="cartographie" data-cas="artere">
-<p><strong>Try it.</strong> For the artery, compare <span class="math inline">\(\sigma_{\theta\theta}\)</span> and <span class="text-nowrap"><span class="math inline">\(\sigma_{rr}\)</span>:</span> the wall is stretched circumferentially and compressed radially. Then display <span class="text-nowrap"><span class="math inline">\(\sigma_{xx}\)</span>:</span> the map is no longer the same all around, whereas the stress state is. Hover over the wall and compare the two matrices: it is the <strong>components</strong> that depend on the basis. Switch to the plate with a hole: the stress is <strong>tripled</strong> at the edge of the hole.</p>
+<p><strong>Try it.</strong> For the artery, compare <span class="math inline">\(\sigma_{\theta\theta}\)</span> and <span class="math inline">\(\sigma_{rr}\)</span>⁠: the wall is stretched circumferentially and compressed radially. Then display <span class="math inline">\(\sigma_{xx}\)</span>⁠: the map is no longer the same all around, whereas the stress state is. Hover over the wall and compare the two matrices: it is the <strong>components</strong> that depend on the basis. Switch to the plate with a hole: the stress is <strong>tripled</strong> at the edge of the hole.</p>
 </div>
 <div class="fil-rouge">
 <p>Case study: Laplace’s law, from equilibrium</p>
-<p>Let us cut (in thought) a tube of axis <span class="text-nowrap"><span class="math inline">\(z\)</span>,</span> inner radius <span class="text-nowrap"><span class="math inline">\(r_i\)</span>,</span> thickness <span class="math inline">\(h \ll r_i\)</span> and length <span class="math inline">\(L\)</span> by a plane containing its axis, and isolate the upper half (<span class="text-nowrap"><span class="math inline">\(y &gt; 0\)</span>).</span></p>
+<p>Let us cut (in thought) a tube of axis <span class="math inline">\(z\)</span>⁠, inner radius <span class="math inline">\(r_i\)</span>⁠, thickness <span class="math inline">\(h \ll r_i\)</span> and length <span class="math inline">\(L\)</span> by a plane containing its axis, and isolate the upper half (<span class="math inline">\(y &gt; 0\)</span>⁠).</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/laplace-equilibre-en.svg" class="img-fluid figure-img" alt="Half ring of wall above a horizontal cutting plane: green pressure arrows, perpendicular to the inner wall; on each of the two cut faces, a red arrow pointing down, sigma theta theta times h times L; dimensions r_i, h and 2 r_i; local basis e_r, e_θ at a point of the wall located by the angle θ" width="520"></p>
-<figcaption>Equilibrium of the upper half of the tube (the thickness <span class="math inline">\(h\)</span> is exaggerated). In green, the pressure <span class="math inline">\(p\)</span> pushes the inner wall, perpendicular to it. In red, the lower half holds the two cut faces: their outward normal is <span class="text-nowrap"><span class="math inline">\(-\vect{e}_\theta\)</span>,</span> hence downward forces when <span class="math inline">\(\sigma_{\theta\theta} &gt; 0\)</span> (tension).</figcaption>
+<figcaption>Equilibrium of the upper half of the tube (the thickness <span class="math inline">\(h\)</span> is exaggerated). In green, the pressure <span class="math inline">\(p\)</span> pushes the inner wall, perpendicular to it. In red, the lower half holds the two cut faces: their outward normal is <span class="math inline">\(-\vect{e}_\theta\)</span>⁠, hence downward forces when <span class="math inline">\(\sigma_{\theta\theta} &gt; 0\)</span> (tension).</figcaption>
 </figure>
 </div>
 <ul>
-<li>The blood pushes on the inner wall, perpendicular to it. By symmetry, the horizontal components cancel out; the vertical resultant is <span class="math inline">\(\int_0^\pi p\,\sin\theta\;r_i\,\mathrm{d}\theta\;L = p \times (2r_i) \times L\)</span> (the pressure “seen” through the projection of the half-cylinder, of width <span class="text-nowrap"><span class="math inline">\(2r_i\)</span>).</span></li>
-<li>The material of the lower half holds the upper half through the two cut sections, of area <span class="math inline">\(h\,L\)</span> each, with the stress <span class="math inline">\(\sigma_{\theta\theta}\)</span> (assumed uniform if the wall is thin): force <span class="text-nowrap"><span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>.</span></li>
+<li>The blood pushes on the inner wall, perpendicular to it. By symmetry, the horizontal components cancel out; the vertical resultant is <span class="math inline">\(\int_0^\pi p\,\sin\theta\;r_i\,\mathrm{d}\theta\;L = p \times (2r_i) \times L\)</span> (the pressure “seen” through the projection of the half-cylinder, of width <span class="math inline">\(2r_i\)</span>⁠).</li>
+<li>The material of the lower half holds the upper half through the two cut sections, of area <span class="math inline">\(h\,L\)</span> each, with the stress <span class="math inline">\(\sigma_{\theta\theta}\)</span> (assumed uniform if the wall is thin): force <span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>⁠.</li>
 </ul>
 <p>Equilibrium gives <strong>Laplace’s law</strong>:</p>
 <p><span class="math display">\[
@@ -1172,26 +1172,26 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
 </section>
 <section id="local-equilibrium" class="level2">
 <h2 class="anchored" data-anchor-id="local-equilibrium">Local equilibrium</h2>
-<p>For a material point, Newton’s law reads <span class="text-nowrap"><span class="math inline">\(m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{neighbours}}\)</span>.</span> Take a small block of material, with sides <span class="text-nowrap"><span class="math inline">\(\mathrm{d}x\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\mathrm{d}y\)</span>,</span> <span class="math inline">\(\mathrm{d}z\)</span> and volume <span class="text-nowrap"><span class="math inline">\(\mathrm{d}V = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z\)</span>:</span></p>
+<p>For a material point, Newton’s law reads <span class="math inline">\(m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{neighbours}}\)</span>⁠. Take a small block of material, with sides <span class="math inline">\(\mathrm{d}x\)</span>⁠, <span class="math inline">\(\mathrm{d}y\)</span>⁠, <span class="math inline">\(\mathrm{d}z\)</span> and volume <span class="math inline">\(\mathrm{d}V = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z\)</span>⁠:</p>
 <ul>
-<li>forces acting at a distance (weight, for example) are proportional to the volume: <span class="text-nowrap"><span class="math inline">\(\vect{f}_{\text{vol}}\,\mathrm{d}V\)</span>,</span> where <span class="math inline">\(\vect{f}_{\text{vol}}\)</span> is the <strong>body force</strong> per unit volume (in N/m³; for weight, <span class="text-nowrap"><span class="math inline">\(\vect{f}_{\text{vol}} = \rho\,\vect{g}\)</span>,</span> with <span class="math inline">\(\rho\)</span> the mass density);</li>
+<li>forces acting at a distance (weight, for example) are proportional to the volume: <span class="math inline">\(\vect{f}_{\text{vol}}\,\mathrm{d}V\)</span>⁠, where <span class="math inline">\(\vect{f}_{\text{vol}}\)</span> is the <strong>body force</strong> per unit volume (in N/m³; for weight, <span class="math inline">\(\vect{f}_{\text{vol}} = \rho\,\vect{g}\)</span>⁠, with <span class="math inline">\(\rho\)</span> the mass density);</li>
 <li>the forces of the “neighbours” are the stress vectors on its six faces, multiplied by the area of each face.</li>
 </ul>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/equilibre-local-en.svg" class="img-fluid figure-img" alt="A small rectangle with sides dx and dy: arrow to the left sigma xx at x on the left face, to the right sigma xx at x plus dx on the right face, shear stress sigma xy to the right on the top face and to the left on the bottom face, body force f_x at the centre" width="460"></p>
-<figcaption>Forces along <span class="math inline">\(x\)</span> on the block. On the right face (normal <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>),</span> the force is <span class="text-nowrap"><span class="math inline">\(\sigma_{xx}(x + \mathrm{d}x)\,\mathrm{d}y\,\mathrm{d}z\)</span>;</span> on the left one (normal <span class="text-nowrap"><span class="math inline">\(-\vect{e}_x\)</span>),</span> <span class="text-nowrap"><span class="math inline">\(-\sigma_{xx}(x)\,\mathrm{d}y\,\mathrm{d}z\)</span>.</span> Likewise, the top and bottom faces carry the shear stresses <span class="math inline">\(\sigma_{xy}(y + \mathrm{d}y)\)</span> and <span class="text-nowrap"><span class="math inline">\(-\sigma_{xy}(y)\)</span>,</span> multiplied by <span class="text-nowrap"><span class="math inline">\(\mathrm{d}x\,\mathrm{d}z\)</span>.</span></figcaption>
+<figcaption>Forces along <span class="math inline">\(x\)</span> on the block. On the right face (normal <span class="math inline">\(\vect{e}_x\)</span>⁠), the force is <span class="math inline">\(\sigma_{xx}(x + \mathrm{d}x)\,\mathrm{d}y\,\mathrm{d}z\)</span>⁠; on the left one (normal <span class="math inline">\(-\vect{e}_x\)</span>⁠), <span class="math inline">\(-\sigma_{xx}(x)\,\mathrm{d}y\,\mathrm{d}z\)</span>⁠. Likewise, the top and bottom faces carry the shear stresses <span class="math inline">\(\sigma_{xy}(y + \mathrm{d}y)\)</span> and <span class="math inline">\(-\sigma_{xy}(y)\)</span>⁠, multiplied by <span class="math inline">\(\mathrm{d}x\,\mathrm{d}z\)</span>⁠.</figcaption>
 </figure>
 </div>
-<p>Let us write the balance along <span class="text-nowrap"><span class="math inline">\(x\)</span>.</span> The faces <span class="math inline">\(\pm x\)</span> give <span class="text-nowrap"><span class="math inline">\(\big[\sigma_{xx}(x + \mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial \sigma_{xx}}{\partial x}\,\mathrm{d}V\)</span>;</span> likewise, the faces <span class="math inline">\(\pm y\)</span> give <span class="math inline">\(\dfrac{\partial \sigma_{xy}}{\partial y}\,\mathrm{d}V\)</span> and the faces <span class="text-nowrap"><span class="math inline">\(\pm z\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\dfrac{\partial \sigma_{xz}}{\partial z}\,\mathrm{d}V\)</span>.</span> Newton’s law for the block, of mass <span class="math inline">\(\rho\,\mathrm{d}V\)</span> and acceleration <span class="text-nowrap"><span class="math inline">\(\vect{a} = \ddot{\vect{x}}\)</span>,</span> divided by <span class="text-nowrap"><span class="math inline">\(\mathrm{d}V\)</span>:</span></p>
+<p>Let us write the balance along <span class="math inline">\(x\)</span>⁠. The faces <span class="math inline">\(\pm x\)</span> give <span class="math inline">\(\big[\sigma_{xx}(x + \mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial \sigma_{xx}}{\partial x}\,\mathrm{d}V\)</span>⁠; likewise, the faces <span class="math inline">\(\pm y\)</span> give <span class="math inline">\(\dfrac{\partial \sigma_{xy}}{\partial y}\,\mathrm{d}V\)</span> and the faces <span class="math inline">\(\pm z\)</span>⁠, <span class="math inline">\(\dfrac{\partial \sigma_{xz}}{\partial z}\,\mathrm{d}V\)</span>⁠. Newton’s law for the block, of mass <span class="math inline">\(\rho\,\mathrm{d}V\)</span> and acceleration <span class="math inline">\(\vect{a} = \ddot{\vect{x}}\)</span>⁠, divided by <span class="math inline">\(\mathrm{d}V\)</span>⁠:</p>
 <p><span class="math display">\[
 \rho\,a_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z}.
 \]</span></p>
-<p>The same balances along <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> bring in a <strong>spatial derivative</strong> of <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> its divergence <span class="math inline">\(\dive\tens{\sigma}\)</span> (recalled in the <a href="../../../teaching/mecencli/en/annexe-outils-math.html">appendix</a>):</p>
+<p>The same balances along <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> bring in a <strong>spatial derivative</strong> of <span class="math inline">\(\tens{\sigma}\)</span>⁠, its divergence <span class="math inline">\(\dive\tens{\sigma}\)</span> (recalled in the <a href="../../../teaching/mecencli/en/annexe-outils-math.html">appendix</a>):</p>
 <p><span class="math display">\[
 \rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma} .
 \]</span></p>
-<p>In static equilibrium, <span class="text-nowrap"><span class="math inline">\(\vect{a} = \vect{0}\)</span>:</span> <span class="text-nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>.</span> If <span class="math inline">\(\tens{\sigma}\)</span> is the same everywhere (homogeneous state) and there is no body force, equilibrium is automatically satisfied.</p>
+<p>In static equilibrium, <span class="math inline">\(\vect{a} = \vect{0}\)</span>⁠: <span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>⁠. If <span class="math inline">\(\tens{\sigma}\)</span> is the same everywhere (homogeneous state) and there is no body force, equilibrium is automatically satisfied.</p>
 </section>
 <section id="key-points" class="level2">
 <h2 class="anchored" data-anchor-id="key-points">Key points</h2>
@@ -1207,7 +1207,7 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
 <div class="callout-body-container callout-body">
 <ul>
 <li>A stress is a force per unit area (in Pa); it is what the material “feels”.</li>
-<li>On a facet with normal <span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>:</span> <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>;</span> column <span class="math inline">\(j\)</span> of <span class="math inline">\(\tens{\sigma}\)</span> is the stress vector on the facet with normal <span class="text-nowrap"><span class="math inline">\(\vect{e}_j\)</span>.</span></li>
+<li>On a facet with normal <span class="math inline">\(\vect{n}\)</span>⁠: <span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>⁠; column <span class="math inline">\(j\)</span> of <span class="math inline">\(\tens{\sigma}\)</span> is the stress vector on the facet with normal <span class="math inline">\(\vect{e}_j\)</span>⁠.</li>
 <li><span class="math inline">\(\tens{\sigma}\)</span> is <strong>symmetric</strong> (balance of moments): 6 independent components.</li>
 <li>Diagonal = <strong>normal</strong> stresses (tension &gt; 0, compression &lt; 0); off-diagonal = <strong>shear</strong> stresses.</li>
 <li>Normal and shear parts depend on the orientation of the facet; in the <strong>principal basis</strong>, there is no shear.</li>
@@ -1231,7 +1231,7 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>No.&nbsp;An opposite force on the left face is needed (balance of forces) <strong>and</strong> shear stresses on the top and bottom faces (balance of moments): <span class="text-nowrap"><span class="math inline">\(\sigma_{xy} = \sigma_{yx}\)</span>.</span></p>
+<p>No.&nbsp;An opposite force on the left face is needed (balance of forces) <strong>and</strong> shear stresses on the top and bottom faces (balance of moments): <span class="math inline">\(\sigma_{xy} = \sigma_{yx}\)</span>⁠.</p>
 </div>
 </div>
 </div>
@@ -1241,7 +1241,7 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In uniaxial tension along <span class="text-nowrap"><span class="math inline">\(x\)</span>,</span> is there any shear in the material?
+<span class="screen-reader-only">Note</span>In uniaxial tension along <span class="math inline">\(x\)</span>⁠, is there any shear in the material?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
@@ -1292,7 +1292,7 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
 </div>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Zero: the three principal stresses are equal to <span class="text-nowrap"><span class="math inline">\(-p\)</span>.</span> And yet the tissue is compressed — hence the value of looking at the principal stresses as well.</p>
+<p>Zero: the three principal stresses are equal to <span class="math inline">\(-p\)</span>⁠. And yet the tissue is compressed — hence the value of looking at the principal stresses as well.</p>
 </div>
 </div>
 </div>

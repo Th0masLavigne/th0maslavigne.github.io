@@ -725,7 +725,7 @@ window.Quarto = {
 \tens{\varepsilon} = \mathbb{S} : \tens{\sigma},
 \]</span></p>
 <p>where <span class="math inline">\(\mathbb{C}\)</span> (stiffness) and <span class="math inline">\(\mathbb{S}\)</span> (compliance) relate each component of one to all the components of the other. The number of parameters depends on the <strong>symmetries</strong> of the material.</p>
-<p>To see them, the 6 independent components of <span class="math inline">\(\tens{\sigma}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span> are stored in vectors (Voigt notation, with <span class="text-nowrap"><span class="math inline">\(2\varepsilon_{yz}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(2\varepsilon_{xz}\)</span>,</span> <span class="math inline">\(2\varepsilon_{xy}\)</span> for the shears): Hooke’s law becomes a <strong>symmetric <span class="math inline">\(6\times6\)</span> matrix</strong>.</p>
+<p>To see them, the 6 independent components of <span class="math inline">\(\tens{\sigma}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span> are stored in vectors (Voigt notation, with <span class="math inline">\(2\varepsilon_{yz}\)</span>⁠, <span class="math inline">\(2\varepsilon_{xz}\)</span>⁠, <span class="math inline">\(2\varepsilon_{xy}\)</span> for the shears): Hooke’s law becomes a <strong>symmetric <span class="math inline">\(6\times6\)</span> matrix</strong>.</p>
 <div class="meca" data-widget="symetries-materiau">
 <p><strong>Try it.</strong> Go from one class to the next: the coefficients fill in as the material loses its symmetries (2, 5, 9 then 21 parameters). In the first three cases, the off-diagonal blocks that couple tension and shear remain <strong>zero</strong> in the material axes. Switch between compliance and stiffness.</p>
 </div>
@@ -746,7 +746,7 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;">Isotropic</td>
 <td style="text-align: left;">gels, poorly organised matrix, many polymers</td>
-<td style="text-align: center;">2 (<span class="text-nowrap"><span class="math inline">\(E\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\nu\)</span>)</span></td>
+<td style="text-align: center;">2 (<span class="math inline">\(E\)</span>⁠, <span class="math inline">\(\nu\)</span>⁠)</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Transversely isotropic</td>
@@ -770,7 +770,7 @@ window.Quarto = {
 \tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id .
 \]</span></p>
 <p>A tension along <span class="math inline">\(x\)</span> lengthens along <span class="math inline">\(x\)</span> and shortens along <span class="math inline">\(y\)</span> and <span class="math inline">\(z\)</span> (Poisson effect), without shear.</p>
-<p>As for the spring (<span class="text-nowrap"><span class="math inline">\(\tfrac12 k x^2\)</span>),</span> the elastic energy stored per unit volume is <span class="math inline">\(\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}\)</span> (the product “:” is recalled in the <a href="../../../teaching/mecencli/en/annexe-outils-math.html">appendix</a>). This energy is the starting point in large transformations (<a href="#hyperelasticite">below</a>).</p>
+<p>As for the spring (<span class="math inline">\(\tfrac12 k x^2\)</span>⁠), the elastic energy stored per unit volume is <span class="math inline">\(\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}\)</span> (the product “:” is recalled in the <a href="../../../teaching/mecencli/en/annexe-outils-math.html">appendix</a>). This energy is the starting point in large transformations (<a href="#hyperelasticite">below</a>).</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -781,7 +781,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>The <a href="../../../teaching/mecencli/en/labo.html#loi-de-comportement">numerical lab</a> applies this law: choose <span class="math inline">\(E\)</span> and <span class="text-nowrap"><span class="math inline">\(\nu\)</span>,</span> impose <span class="math inline">\(\tens{\sigma}\)</span> or <span class="text-nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> and watch the sample deform (plane stress).</p>
+<p>The <a href="../../../teaching/mecencli/en/labo.html#loi-de-comportement">numerical lab</a> applies this law: choose <span class="math inline">\(E\)</span> and <span class="math inline">\(\nu\)</span>⁠, impose <span class="math inline">\(\tens{\sigma}\)</span> or <span class="math inline">\(\tens{\varepsilon}\)</span>⁠, and watch the sample deform (plane stress).</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -810,7 +810,7 @@ window.Quarto = {
 <p><span class="math display">\[
 \tens{\sigma} = \underbrace{\mathbb{C} : \tens{\varepsilon}}_{\text{elasticity}} + \underbrace{\mathbb{V} : \dot{\tens{\varepsilon}}}_{\text{viscosity}} ,
 \]</span></p>
-<p>where <span class="text-nowrap"><span class="math inline">\(\dot{\tens{\varepsilon}} = \mathrm{d}\tens{\varepsilon}/\mathrm{d}t\)</span>;</span> often, the viscosity boils down to a single number: <span class="text-nowrap"><span class="math inline">\(\mathbb{V} \to \eta\)</span>.</span> In one dimension, one reasons with <strong>springs</strong> (stiffness <span class="text-nowrap"><span class="math inline">\(E\)</span>:</span> <span class="text-nowrap"><span class="math inline">\(\sigma = E\,\varepsilon\)</span>)</span> and <strong>dashpots</strong> (viscosity <span class="text-nowrap"><span class="math inline">\(\eta\)</span>:</span> <span class="text-nowrap"><span class="math inline">\(\sigma = \eta\,\dot\varepsilon\)</span>),</span> combined in parallel or in series:</p>
+<p>where <span class="math inline">\(\dot{\tens{\varepsilon}} = \mathrm{d}\tens{\varepsilon}/\mathrm{d}t\)</span>⁠; often, the viscosity boils down to a single number: <span class="math inline">\(\mathbb{V} \to \eta\)</span>⁠. In one dimension, one reasons with <strong>springs</strong> (stiffness <span class="math inline">\(E\)</span>⁠: <span class="math inline">\(\sigma = E\,\varepsilon\)</span>⁠) and <strong>dashpots</strong> (viscosity <span class="math inline">\(\eta\)</span>⁠: <span class="math inline">\(\sigma = \eta\,\dot\varepsilon\)</span>⁠), combined in parallel or in series:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -841,14 +841,14 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Zener (standard solid)</td>
-<td style="text-align: left;">spring <span class="math inline">\(E_\infty\)</span> ∥ (spring <span class="math inline">\(E_1\)</span> — dashpot <span class="text-nowrap"><span class="math inline">\(\eta\)</span>)</span></td>
+<td style="text-align: left;">spring <span class="math inline">\(E_\infty\)</span> ∥ (spring <span class="math inline">\(E_1\)</span> — dashpot <span class="math inline">\(\eta\)</span>⁠)</td>
 <td style="text-align: left;"><span class="math inline">\(\sigma + \tau\,\dot\sigma = E_\infty\,\varepsilon + (E_\infty + E_1)\,\tau\,\dot\varepsilon\)</span></td>
 <td style="text-align: left;"><span class="math inline">\(\tau = \eta/E_1\)</span></td>
 </tr>
 </tbody>
 </table>
 <div class="meca" data-widget="viscoelasticite">
-<p><strong>Try it.</strong> Compare the creep of the three models: only Maxwell flows endlessly (a fluid). In relaxation, Kelvin–Voigt does not relax, Zener relaxes down to <span class="text-nowrap"><span class="math inline">\(E_\infty\,\varepsilon_0\)</span>.</span> In cycles, vary the rate: for Zener, the loop (dissipated energy) is largest when <span class="text-nowrap"><span class="math inline">\(\omega\,\tau \approx 1\)</span>,</span> i.e.&nbsp;for a period of about <span class="text-nowrap"><span class="math inline">\(2\pi\tau\)</span>;</span> for Kelvin–Voigt, it grows without limit with the rate.</p>
+<p><strong>Try it.</strong> Compare the creep of the three models: only Maxwell flows endlessly (a fluid). In relaxation, Kelvin–Voigt does not relax, Zener relaxes down to <span class="math inline">\(E_\infty\,\varepsilon_0\)</span>⁠. In cycles, vary the rate: for Zener, the loop (dissipated energy) is largest when <span class="math inline">\(\omega\,\tau \approx 1\)</span>⁠, i.e.&nbsp;for a period of about <span class="math inline">\(2\pi\tau\)</span>⁠; for Kelvin–Voigt, it grows without limit with the rate.</p>
 </div>
 <p>The Zener model is the simplest one that reproduces all three observations at once. Real tissues have several characteristic times (from a second to an hour: reorganisation of the network, flow of water); several branches are then combined, or <strong>poroelasticity</strong> is used (a solid skeleton through which a fluid flows), widely used for cartilage.</p>
 <div class="callout callout-style-default callout-note callout-titled">
@@ -863,11 +863,11 @@ window.Quarto = {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>We impose <span class="math inline">\(\sigma(t) = \sigma_0\)</span> for <span class="text-nowrap"><span class="math inline">\(t &gt; 0\)</span>,</span> with <span class="text-nowrap"><span class="math inline">\(\varepsilon(0) = 0\)</span>.</span> The equation <span class="math inline">\(\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0\)</span> is linear and first-order:</p>
+<p>We impose <span class="math inline">\(\sigma(t) = \sigma_0\)</span> for <span class="math inline">\(t &gt; 0\)</span>⁠, with <span class="math inline">\(\varepsilon(0) = 0\)</span>⁠. The equation <span class="math inline">\(\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0\)</span> is linear and first-order:</p>
 <p><span class="math display">\[
 \varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}.
 \]</span></p>
-<p>After <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> <span class="text-nowrap">63 %</span> of the final strain is reached; after <span class="text-nowrap"><span class="math inline">\(3\tau\)</span>,</span> <span class="text-nowrap">95 %.</span></p>
+<p>After <span class="math inline">\(\tau\)</span>⁠, 63 % of the final strain is reached; after <span class="math inline">\(3\tau\)</span>⁠, 95 %.</p>
 </div>
 </div>
 </div>
@@ -929,14 +929,14 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;">Cauchy <span class="math inline">\(\tens{\sigma}\)</span></td>
 <td style="text-align: left;">current</td>
-<td style="text-align: left;"><strong>current</strong> (<span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\mathrm{d}S\)</span>)</span></td>
+<td style="text-align: left;"><strong>current</strong> (<span class="math inline">\(\vect{n}\)</span>⁠, <span class="math inline">\(\mathrm{d}S\)</span>⁠)</td>
 <td style="text-align: left;">current configuration</td>
-<td style="text-align: left;">equilibrium <span class="text-nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>,</span> displayed maps, comparison with a strength</td>
+<td style="text-align: left;">equilibrium <span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>⁠, displayed maps, comparison with a strength</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">First Piola–Kirchhoff <span class="math inline">\(\tens{P}\)</span> (nominal)</td>
 <td style="text-align: left;">current</td>
-<td style="text-align: left;"><strong>initial</strong> (<span class="text-nowrap"><span class="math inline">\(\vect{N}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\mathrm{d}S_0\)</span>)</span></td>
+<td style="text-align: left;"><strong>initial</strong> (<span class="math inline">\(\vect{N}\)</span>⁠, <span class="math inline">\(\mathrm{d}S_0\)</span>⁠)</td>
 <td style="text-align: left;">in between</td>
 <td style="text-align: left;">what a test measures: <span class="math inline">\(F/S_0\)</span></td>
 </tr>
@@ -949,11 +949,11 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The three are related by <span class="math inline">\(\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}\)</span> and <span class="text-nowrap"><span class="math inline">\(\tens{S} = \tens{F}^{-1}\cdot\tens{P}\)</span>.</span> In uniaxial tension of an incompressible material: <span class="text-nowrap"><span class="math inline">\(\sigma = \lambda\,P = \lambda^2\,S\)</span>.</span> At <span class="math inline">\(\lambda = 1.5\)</span> (an artery from its unloaded state), <span class="math inline">\(\tens{S}\)</span> is therefore <strong>2.25 times smaller</strong> than the true stress. In small strains (<span class="text-nowrap"><span class="math inline">\(\tens{F} \approx \Id\)</span>),</span> the three coincide: this is why chapters 2 to 5 only need <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>.</span></p>
-<p><strong>In practice, especially in simulation.</strong> When there is no analytical solution, one computes with finite elements. In large strains, the software writes equilibrium either on the <strong>reference</strong> configuration (total Lagrangian formulation, with <span class="math inline">\(\tens{S}\)</span> and <span class="text-nowrap"><span class="math inline">\(\tens{e}\)</span>,</span> integrals over the initial mesh) or on the <strong>current</strong> configuration (updated Lagrangian, with <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>).</span> Both give the same mechanical state, but one must know:</p>
+<p>The three are related by <span class="math inline">\(\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}\)</span> and <span class="math inline">\(\tens{S} = \tens{F}^{-1}\cdot\tens{P}\)</span>⁠. In uniaxial tension of an incompressible material: <span class="math inline">\(\sigma = \lambda\,P = \lambda^2\,S\)</span>⁠. At <span class="math inline">\(\lambda = 1.5\)</span> (an artery from its unloaded state), <span class="math inline">\(\tens{S}\)</span> is therefore <strong>2.25 times smaller</strong> than the true stress. In small strains (<span class="math inline">\(\tens{F} \approx \Id\)</span>⁠), the three coincide: this is why chapters 2 to 5 only need <span class="math inline">\(\tens{\sigma}\)</span>⁠.</p>
+<p><strong>In practice, especially in simulation.</strong> When there is no analytical solution, one computes with finite elements. In large strains, the software writes equilibrium either on the <strong>reference</strong> configuration (total Lagrangian formulation, with <span class="math inline">\(\tens{S}\)</span> and <span class="math inline">\(\tens{e}\)</span>⁠, integrals over the initial mesh) or on the <strong>current</strong> configuration (updated Lagrangian, with <span class="math inline">\(\tens{\sigma}\)</span>⁠). Both give the same mechanical state, but one must know:</p>
 <ul>
 <li>which stress is <strong>exported</strong>: comparing a Piola–Kirchhoff stress with a strength measured as a true stress (or the reverse) distorts the result all the more as <span class="math inline">\(\lambda\)</span> departs from 1;</li>
-<li>that the hyperelastic law first gives <span class="math inline">\(\tens{S}\)</span> (or <span class="text-nowrap"><span class="math inline">\(\tens{P}\)</span>),</span> to be transported afterwards: <span class="text-nowrap"><span class="math inline">\(\tens{\sigma} = J^{-1}\,\tens{F}\cdot\tens{S}\cdot\trans{\tens{F}}\)</span>;</span></li>
+<li>that the hyperelastic law first gives <span class="math inline">\(\tens{S}\)</span> (or <span class="math inline">\(\tens{P}\)</span>⁠), to be transported afterwards: <span class="math inline">\(\tens{\sigma} = J^{-1}\,\tens{F}\cdot\tens{S}\cdot\trans{\tens{F}}\)</span>⁠;</li>
 <li>that a <strong>pressure</strong> (blood, air) acts on the current surface and stays normal to the deformed wall: in large strains it is a “follower” load, to be declared as such.</li>
 </ul>
 </div>
@@ -962,8 +962,8 @@ window.Quarto = {
 </section>
 <section id="hyperelasticite" class="level2">
 <h2 class="anchored" data-anchor-id="hyperelasticite">Hyperelasticity</h2>
-<p>Writing <span class="math inline">\(\tens{\sigma}(\tens{e})\)</span> directly is complicated. We rather start from the <strong>elastic energy</strong> stored per unit volume (of the reference configuration), <span class="math inline">\(\psi\)</span> — the equivalent of <span class="math inline">\(\tfrac12 k x^2\)</span> for the spring. The stresses are obtained by <strong>differentiating</strong> this energy with respect to the strain (just as <span class="text-nowrap"><span class="math inline">\(F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx\)</span>).</span> This derivative gives a stress referred to the <strong>reference</strong> configuration — in simple tension, the <strong>nominal</strong> stress <span class="math inline">\(F/S_0\)</span> (see the calculation below) — and not <span class="math inline">\(\tens{\sigma}\)</span> directly.</p>
-<p>If the material is <strong>isotropic</strong>, <span class="math inline">\(\psi\)</span> only depends on the <strong>invariants</strong> of <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> combinations that do not change when the frame is rotated:</p>
+<p>Writing <span class="math inline">\(\tens{\sigma}(\tens{e})\)</span> directly is complicated. We rather start from the <strong>elastic energy</strong> stored per unit volume (of the reference configuration), <span class="math inline">\(\psi\)</span> — the equivalent of <span class="math inline">\(\tfrac12 k x^2\)</span> for the spring. The stresses are obtained by <strong>differentiating</strong> this energy with respect to the strain (just as <span class="math inline">\(F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx\)</span>⁠). This derivative gives a stress referred to the <strong>reference</strong> configuration — in simple tension, the <strong>nominal</strong> stress <span class="math inline">\(F/S_0\)</span> (see the calculation below) — and not <span class="math inline">\(\tens{\sigma}\)</span> directly.</p>
+<p>If the material is <strong>isotropic</strong>, <span class="math inline">\(\psi\)</span> only depends on the <strong>invariants</strong> of <span class="math inline">\(\tens{C}\)</span>⁠, combinations that do not change when the frame is rotated:</p>
 <p><span class="math display">\[
 \begin{aligned}
 I_1 &amp;= \tr\tens{C} = \lambda_I^2 + \lambda_{II}^2 + \lambda_{III}^2, \\
@@ -971,14 +971,14 @@ I_2 &amp;= \tfrac12\left[(\tr\tens{C})^2 - \tr(\tens{C}^2)\right], \\
 I_3 &amp;= \det\tens{C} = J^2 .
 \end{aligned}
 \]</span></p>
-<p>At rest, <span class="math inline">\(I_1 = I_2 = 3\)</span> and <span class="text-nowrap"><span class="math inline">\(I_3 = 1\)</span>.</span></p>
+<p>At rest, <span class="math inline">\(I_1 = I_2 = 3\)</span> and <span class="math inline">\(I_3 = 1\)</span>⁠.</p>
 <section id="separating-shape-and-volume" class="level3">
 <h3 class="anchored" data-anchor-id="separating-shape-and-volume">Separating shape and volume</h3>
-<p>Soft tissues are nearly incompressible. We therefore separate the change of <strong>volume</strong>, measured by <span class="text-nowrap"><span class="math inline">\(J\)</span>,</span> from the change of <strong>shape</strong>, measured by the <strong>isochoric</strong> invariants:</p>
+<p>Soft tissues are nearly incompressible. We therefore separate the change of <strong>volume</strong>, measured by <span class="math inline">\(J\)</span>⁠, from the change of <strong>shape</strong>, measured by the <strong>isochoric</strong> invariants:</p>
 <p><span class="math display">\[
 \bar I_1 = J^{-2/3}\,I_1, \qquad \bar I_2 = J^{-4/3}\,I_2 .
 \]</span></p>
-<p>A uniform swelling (<span class="text-nowrap"><span class="math inline">\(\tens{F} = \alpha\,\Id\)</span>)</span> does not change them (they remain equal to 3): they only see the shape. This is not a detail. With <span class="math inline">\(I_1\)</span> instead of <span class="text-nowrap"><span class="math inline">\(\bar I_1\)</span>,</span> the term <span class="math inline">\(c_1\,(I_1 - 3)\)</span> would also react to volume, and the reference state would no longer be stress-free: at rest, this term would produce an equal tension in all directions, of <span class="math inline">\(2\,c_1\)</span> instead of 0.</p>
+<p>A uniform swelling (<span class="math inline">\(\tens{F} = \alpha\,\Id\)</span>⁠) does not change them (they remain equal to 3): they only see the shape. This is not a detail. With <span class="math inline">\(I_1\)</span> instead of <span class="math inline">\(\bar I_1\)</span>⁠, the term <span class="math inline">\(c_1\,(I_1 - 3)\)</span> would also react to volume, and the reference state would no longer be stress-free: at rest, this term would produce an equal tension in all directions, of <span class="math inline">\(2\,c_1\)</span> instead of 0.</p>
 <p>A few classical models:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Neo-Hookean</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mooney-Rivlin</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Connective tissues</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">With fibres</a></li></ul>
@@ -987,7 +987,7 @@ I_3 &amp;= \det\tens{C} = J^2 .
 <p><span class="math display">\[
 \psi = \underbrace{c_1\,(\bar I_1 - 3)}_{\text{shape}} + \underbrace{K\,(J - 1)^2}_{\text{volume}} .
 \]</span></p>
-<p><span class="math inline">\(c_1\)</span> and <span class="math inline">\(K\)</span> are in pascals: <span class="math inline">\(c_1\)</span> sets the shear stiffness (<span class="text-nowrap"><span class="math inline">\(\mu = 2\,c_1\)</span>,</span> see the calculation below), <span class="math inline">\(K\)</span> the cost of a change of volume. With <span class="text-nowrap"><span class="math inline">\(K \gg c_1\)</span>,</span> changing volume is very costly: the material is <strong>quasi-incompressible</strong>. (There are several variants of the volume term.)</p>
+<p><span class="math inline">\(c_1\)</span> and <span class="math inline">\(K\)</span> are in pascals: <span class="math inline">\(c_1\)</span> sets the shear stiffness (<span class="math inline">\(\mu = 2\,c_1\)</span>⁠, see the calculation below), <span class="math inline">\(K\)</span> the cost of a change of volume. With <span class="math inline">\(K \gg c_1\)</span>⁠, changing volume is very costly: the material is <strong>quasi-incompressible</strong>. (There are several variants of the volume term.)</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p><span class="math display">\[
@@ -1000,14 +1000,14 @@ I_3 &amp;= \det\tens{C} = J^2 .
 <p><span class="math display">\[
 \psi = \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_1 - 3)\big) - 1\right] + K\,(J - 1)^2 .
 \]</span></p>
-<p><span class="math inline">\(k_1\)</span> (in pascals) sets the stiffness, <span class="math inline">\(k_2\)</span> (dimensionless) how fast the material stiffens: the larger <span class="text-nowrap"><span class="math inline">\(k_2\)</span>,</span> the more marked the J. There are many variants: <span class="text-nowrap"><span class="math inline">\((\bar I_1 - 3)^2\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\bar I_2\)</span>…</span> inside the exponential.</p>
+<p><span class="math inline">\(k_1\)</span> (in pascals) sets the stiffness, <span class="math inline">\(k_2\)</span> (dimensionless) how fast the material stiffens: the larger <span class="math inline">\(k_2\)</span>⁠, the more marked the J. There are many variants: <span class="math inline">\((\bar I_1 - 3)^2\)</span>⁠, <span class="math inline">\(\bar I_2\)</span>⁠… inside the exponential.</p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
 <p>If the tissue contains fibres oriented along the <strong>unit</strong> vector <span class="math inline">\(\vect{a}_0\)</span> (defined in the reference configuration), it is <strong>anisotropic</strong>. An invariant is added that measures the stretch <span class="math inline">\(\lambda_f\)</span> <strong>in the direction of the fibres</strong>:</p>
 <p><span class="math display">\[
 I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-2/3}\,I_4 \quad (= \lambda_f^2 \text{ if } J = 1),
 \]</span></p>
-<p>then a fibre energy term, often an exponential of <span class="math inline">\((\bar I_4 - 1)^2\)</span> to recover the J-shaped curve. This term acts only in tension (<span class="text-nowrap"><span class="math inline">\(\bar I_4 &gt; 1\)</span>):</span> a compressed fibre buckles and carries almost nothing.</p>
+<p>then a fibre energy term, often an exponential of <span class="math inline">\((\bar I_4 - 1)^2\)</span> to recover the J-shaped curve. This term acts only in tension (<span class="math inline">\(\bar I_4 &gt; 1\)</span>⁠): a compressed fibre buckles and carries almost nothing.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Going further: the HGO and GOH models">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -1025,7 +1025,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 \psi = c_1\,(\bar I_1 - 3) + \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_4 - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
 \]</span></p>
 <p>A variant (Gasser-Ogden-Holzapfel model, or GOH) also accounts for the <strong>dispersion</strong> of the fibre orientations.</p>
-<p><strong><span class="math inline">\(\bar I_4\)</span> or <span class="text-nowrap"><span class="math inline">\(I_4\)</span>?</span></strong> Here the material is nearly incompressible (<span class="text-nowrap"><span class="math inline">\(K \gg c_1\)</span>,</span> hence <span class="text-nowrap"><span class="math inline">\(J \approx 1\)</span>):</span> <span class="math inline">\(\bar I_4 \approx I_4\)</span> and the choice makes almost no difference. But if the volume can really change, the isochoric invariant <span class="math inline">\(\bar I_4\)</span> is a problem: it does not see the stretch of the fibres due to the change of volume. A fibre-reinforced sphere under uniform pressure would then expand like an isotropic material, without the fibres restraining it in their direction. In that case the full invariant <span class="math inline">\(I_4\)</span> is used in the fibre term (Sansour, 2008; Vergori et al., 2013).</p>
+<p><strong><span class="math inline">\(\bar I_4\)</span> or <span class="math inline">\(I_4\)</span>⁠?</strong> Here the material is nearly incompressible (<span class="math inline">\(K \gg c_1\)</span>⁠, hence <span class="math inline">\(J \approx 1\)</span>⁠): <span class="math inline">\(\bar I_4 \approx I_4\)</span> and the choice makes almost no difference. But if the volume can really change, the isochoric invariant <span class="math inline">\(\bar I_4\)</span> is a problem: it does not see the stretch of the fibres due to the change of volume. A fibre-reinforced sphere under uniform pressure would then expand like an isotropic material, without the fibres restraining it in their direction. In that case the full invariant <span class="math inline">\(I_4\)</span> is used in the fibre term (Sansour, 2008; Vergori et al., 2013).</p>
 </div>
 </div>
 </div>
@@ -1044,23 +1044,23 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>In simple tension along <span class="text-nowrap"><span class="math inline">\(x\)</span>,</span> an incompressible material (<span class="text-nowrap"><span class="math inline">\(J = 1\)</span>,</span> hence <span class="text-nowrap"><span class="math inline">\(\bar I_1 = I_1\)</span>)</span> is stretched by <span class="math inline">\(\lambda\)</span> and thins by <span class="math inline">\(1/\sqrt{\lambda}\)</span> in the two other directions:</p>
+<p>In simple tension along <span class="math inline">\(x\)</span>⁠, an incompressible material (<span class="math inline">\(J = 1\)</span>⁠, hence <span class="math inline">\(\bar I_1 = I_1\)</span>⁠) is stretched by <span class="math inline">\(\lambda\)</span> and thins by <span class="math inline">\(1/\sqrt{\lambda}\)</span> in the two other directions:</p>
 <p><span class="math display">\[
 I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 + \frac{2}{\lambda} - 3\right).
 \]</span></p>
-<p>To lengthen the sample (length <span class="text-nowrap"><span class="math inline">\(L_0\)</span>,</span> cross-section <span class="text-nowrap"><span class="math inline">\(S_0\)</span>)</span> by <span class="text-nowrap"><span class="math inline">\(\mathrm{d}\ell = L_0\,\mathrm{d}\lambda\)</span>,</span> the force <span class="math inline">\(F\)</span> does the work <span class="text-nowrap"><span class="math inline">\(F\,L_0\,\mathrm{d}\lambda\)</span>,</span> i.e.&nbsp;<span class="math inline">\((F/S_0)\,\mathrm{d}\lambda\)</span> per unit initial volume. The derivative <span class="math inline">\(\mathrm{d}\psi/\mathrm{d}\lambda\)</span> is therefore the <strong>nominal</strong> stress:</p>
+<p>To lengthen the sample (length <span class="math inline">\(L_0\)</span>⁠, cross-section <span class="math inline">\(S_0\)</span>⁠) by <span class="math inline">\(\mathrm{d}\ell = L_0\,\mathrm{d}\lambda\)</span>⁠, the force <span class="math inline">\(F\)</span> does the work <span class="math inline">\(F\,L_0\,\mathrm{d}\lambda\)</span>⁠, i.e.&nbsp;<span class="math inline">\((F/S_0)\,\mathrm{d}\lambda\)</span> per unit initial volume. The derivative <span class="math inline">\(\mathrm{d}\psi/\mathrm{d}\lambda\)</span> is therefore the <strong>nominal</strong> stress:</p>
 <p><span class="math display">\[
 \sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = 2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right),
 \qquad
 \sigma_{\text{true}} = \lambda\,\sigma_{\text{nom}} = 2\,c_1\left(\lambda^2 - \frac{1}{\lambda}\right).
 \]</span></p>
-<p>For small strains (<span class="text-nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>),</span> <span class="text-nowrap"><span class="math inline">\(\sigma \simeq 6\,c_1\,\varepsilon\)</span>:</span> Young’s modulus is <span class="math inline">\(E = 6\,c_1\)</span> (and the shear modulus <span class="text-nowrap"><span class="math inline">\(\mu = 2\,c_1\)</span>).</span> This is the formula used in <a href="../../../teaching/mecencli/en/entrainement/td5-identification.html">Exercise 5</a>.</p>
+<p>For small strains (<span class="math inline">\(\lambda = 1 + \varepsilon\)</span>⁠), <span class="math inline">\(\sigma \simeq 6\,c_1\,\varepsilon\)</span>⁠: Young’s modulus is <span class="math inline">\(E = 6\,c_1\)</span> (and the shear modulus <span class="math inline">\(\mu = 2\,c_1\)</span>⁠). This is the formula used in <a href="../../../teaching/mecencli/en/entrainement/td5-identification.html">Exercise 5</a>.</p>
 </div>
 </div>
 </div>
 <div class="fil-rouge">
 <p>Case study: the constitutive law of the arterial wall</p>
-<p>The media and the adventitia contain <strong>two families of collagen fibres</strong> wound helically around the axis of the vessel, symmetric about the circumferential direction. In the basis <span class="text-nowrap"><span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span>,</span> their directions are</p>
+<p>The media and the adventitia contain <strong>two families of collagen fibres</strong> wound helically around the axis of the vessel, symmetric about the circumferential direction. In the basis <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span>⁠, their directions are</p>
 <p><span class="math display">\[
 \vect{a}_0 = \cos\beta\,\vect{e}_\theta + \sin\beta\,\vect{e}_z, \qquad \vect{g}_0 = \cos\beta\,\vect{e}_\theta - \sin\beta\,\vect{e}_z,
 \]</span></p>
@@ -1068,7 +1068,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="../images/fibres-artere-en.svg" class="img-fluid figure-img" alt="A tube seen from the side, covered with two families of crossing helical lines; on the right, a square of unrolled wall with the vectors e_θ pointing up, e_z to the right, a_0 and g_0 tilted by plus and minus β from e_θ" width="560"></p>
-<figcaption>The two families of fibres of the arterial wall, at <span class="math inline">\(\pm\beta\)</span> from the circumferential direction <span class="text-nowrap"><span class="math inline">\(\vect{e}_\theta\)</span>.</span> On the right, the “unrolled” wall: <span class="math inline">\(\vect{e}_z\)</span> along the axis of the vessel.</figcaption>
+<figcaption>The two families of fibres of the arterial wall, at <span class="math inline">\(\pm\beta\)</span> from the circumferential direction <span class="math inline">\(\vect{e}_\theta\)</span>⁠. On the right, the “unrolled” wall: <span class="math inline">\(\vect{e}_z\)</span> along the axis of the vessel.</figcaption>
 </figure>
 </div>
 <p>The HGO model accounts for them with one fibre term per family, in addition to the <span class="math inline">\(c_1\)</span> term of the matrix (elastin).</p>
@@ -1084,7 +1084,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>With one invariant per family, <span class="math inline">\(\bar I_4 = J^{-2/3}\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0\)</span> and <span class="text-nowrap"><span class="math inline">\(\bar I_6 = J^{-2/3}\,\vect{g}_0\cdot\tens{C}\,\vect{g}_0\)</span>:</span></p>
+<p>With one invariant per family, <span class="math inline">\(\bar I_4 = J^{-2/3}\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0\)</span> and <span class="math inline">\(\bar I_6 = J^{-2/3}\,\vect{g}_0\cdot\tens{C}\,\vect{g}_0\)</span>⁠:</p>
 <p><span class="math display">\[
 \psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_i - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
 \]</span></p>
@@ -1108,12 +1108,12 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div class="callout-body-container callout-body">
 <ul>
-<li>Small transformations: <span class="text-nowrap"><span class="math inline">\(\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}\)</span>;</span> the number of parameters depends on the symmetries; beware of the basis of the material.</li>
+<li>Small transformations: <span class="math inline">\(\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}\)</span>⁠; the number of parameters depends on the symmetries; beware of the basis of the material.</li>
 <li>Before the models: elasticity, nonlinearity, viscoelasticity, anisotropy, hysteresis can be read on test curves.</li>
 <li>Viscosity adds a dependence on time: creep, relaxation, hysteresis (springs and dashpots: Kelvin–Voigt, Maxwell, Zener).</li>
 <li>Fitting a curve is not enough: an identified law must predict other tests.</li>
 <li>Connective tissues: J-shaped curve (fibre recruitment); state whether the stress is true or nominal.</li>
-<li>Hyperelasticity: an energy <span class="math inline">\(\psi\)</span> of the invariants of <span class="math inline">\(\tens{C}\)</span> is given — in practice <span class="text-nowrap"><span class="math inline">\(\bar I_1\)</span>,</span> <span class="math inline">\(\bar I_2\)</span> (shape), <span class="math inline">\(J\)</span> (volume) and <span class="math inline">\(\bar I_4\)</span> for the fibres; its derivative gives a reference stress (the nominal stress in simple tension).</li>
+<li>Hyperelasticity: an energy <span class="math inline">\(\psi\)</span> of the invariants of <span class="math inline">\(\tens{C}\)</span> is given — in practice <span class="math inline">\(\bar I_1\)</span>⁠, <span class="math inline">\(\bar I_2\)</span> (shape), <span class="math inline">\(J\)</span> (volume) and <span class="math inline">\(\bar I_4\)</span> for the fibres; its derivative gives a reference stress (the nominal stress in simple tension).</li>
 </ul>
 </div>
 </div>

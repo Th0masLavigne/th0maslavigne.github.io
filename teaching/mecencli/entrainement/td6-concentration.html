@@ -506,7 +506,7 @@ window.Quarto = {
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../../teaching/mecencli/entrainement/td3-petites-grandes.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">TD 3 — Petites ou grandes <span class="text-nowrap">transformations ?</span></span></a>
+ <span class="menu-text">TD 3 — Petites ou grandes transformations ?</span></a>
   </div>
 </li>
           <li class="sidebar-item">
@@ -618,7 +618,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    TD <span class="text-nowrap">interactif&nbsp;:</span> concentration de contraintes autour d’un trou de vis (solution de Kirsch), risque de fracture après ablation du matériel, déviation des contraintes par une plaque et remodelage osseux.
+    TD interactif&nbsp;: concentration de contraintes autour d’un trou de vis (solution de Kirsch), risque de fracture après ablation du matériel, déviation des contraintes par une plaque et remodelage osseux.
   </div>
 </div>
 
@@ -642,37 +642,37 @@ window.Quarto = {
 
 </div>
 <div class="td-cas">
-<p><strong>Situation.</strong> Une fracture du tibia a été fixée par une plaque vissée. Après consolidation, on retire la <span class="text-nowrap">plaque&nbsp;:</span> il reste des <strong>trous de vis</strong> de rayon <span class="math inline">\(a = 2\)</span> mm dans la corticale. Lors de la marche, la corticale (loin des trous) est en traction <span class="math inline">\(\sigma_\infty = 20\)</span> MPa selon l’axe de l’os. On modélise localement la corticale par une plaque percée d’un trou circulaire, chargée en traction uniaxiale (solution de Kirsch).</p>
+<p><strong>Situation.</strong> Une fracture du tibia a été fixée par une plaque vissée. Après consolidation, on retire la plaque&nbsp;: il reste des <strong>trous de vis</strong> de rayon <span class="math inline">\(a = 2\)</span> mm dans la corticale. Lors de la marche, la corticale (loin des trous) est en traction <span class="math inline">\(\sigma_\infty = 20\)</span> MPa selon l’axe de l’os. On modélise localement la corticale par une plaque percée d’un trou circulaire, chargée en traction uniaxiale (solution de Kirsch).</p>
 </div>
 <section id="la-contrainte-au-bord-du-trou" class="level2">
 <h2 class="anchored" data-anchor-id="la-contrainte-au-bord-du-trou">1. La contrainte au bord du trou</h2>
-<p>Au bord d’un trou circulaire dans une grande plaque <span class="text-nowrap">tendue&nbsp;:</span></p>
+<p>Au bord d’un trou circulaire dans une grande plaque tendue&nbsp;:</p>
 <p><span class="math display">\[
 \sigma_{\theta\theta}(r = a,\ \theta) = \sigma_\infty\,(1 - 2\cos 2\theta),
 \]</span></p>
-<p>où <span class="math inline">\((r, \theta)\)</span> sont les coordonnées polaires centrées sur le trou, <span class="math inline">\(\theta\)</span> étant mesuré depuis la direction de traction (le bord du trou est en <span class="text-nowrap"><span class="math inline">\(r = a\)</span>).</span></p>
+<p>où <span class="math inline">\((r, \theta)\)</span> sont les coordonnées polaires centrées sur le trou, <span class="math inline">\(\theta\)</span> étant mesuré depuis la direction de traction (le bord du trou est en <span class="math inline">\(r = a\)</span>⁠).</p>
 <ul>
-<li>Contrainte maximale au bord du <span class="text-nowrap">trou&nbsp;:</span> <span class="math inline">\(\sigma_{\max} =\)</span> <span class="rep" data-v="60" data-tol="1%" data-u="MPa"></span></li>
-<li>Contrainte en <span class="math inline">\(\theta = 0\)</span> (dans l’axe de la <span class="text-nowrap">traction)&nbsp;:</span> <span class="rep" data-v="-20" data-tol="1%" data-u="MPa"></span></li>
+<li>Contrainte maximale au bord du trou&nbsp;: <span class="math inline">\(\sigma_{\max} =\)</span> <span class="rep" data-v="60" data-tol="1%" data-u="MPa"></span></li>
+<li>Contrainte en <span class="math inline">\(\theta = 0\)</span> (dans l’axe de la traction)&nbsp;: <span class="rep" data-v="-20" data-tol="1%" data-u="MPa"></span></li>
 </ul>
 <div class="qcm">
-<p>Où se trouve la contrainte <span class="text-nowrap">maximale ?</span></p>
+<p>Où se trouve la contrainte maximale ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Aux points du trou situés dans l’axe de la traction (<span class="math inline">\(\theta = 0\)</span> et <span class="text-nowrap"><span class="math inline">\(180°\)</span>).</span></label></li>
-<li><label><input type="checkbox" checked="">Aux points du trou situés sur la perpendiculaire à la traction (<span class="text-nowrap"><span class="math inline">\(\theta = \pm 90°\)</span>).</span></label></li>
+<li><label><input type="checkbox">Aux points du trou situés dans l’axe de la traction (<span class="math inline">\(\theta = 0\)</span> et <span class="math inline">\(180°\)</span>⁠).</label></li>
+<li><label><input type="checkbox" checked="">Aux points du trou situés sur la perpendiculaire à la traction (<span class="math inline">\(\theta = \pm 90°\)</span>⁠).</label></li>
 <li><label><input type="checkbox">Partout sur le bord du trou.</label></li>
 </ul>
 <div class="explication">
-<p>En <span class="text-nowrap"><span class="math inline">\(\theta = \pm 90°\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\cos 2\theta = -1\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta} = 3\sigma_\infty\)</span>.</span> Les <span class="text-nowrap">«&nbsp;lignes</span> de <span class="text-nowrap">force&nbsp;»</span> de la traction doivent contourner le trou et se resserrent sur ses flancs. En <span class="text-nowrap"><span class="math inline">\(\theta = 0\)</span>,</span> au contraire, <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta} = -\sigma_\infty\)</span>&nbsp;:</span> de la compression.</p>
+<p>En <span class="math inline">\(\theta = \pm 90°\)</span>⁠, <span class="math inline">\(\cos 2\theta = -1\)</span>⁠&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} = 3\sigma_\infty\)</span>⁠. Les «&nbsp;lignes de force&nbsp;» de la traction doivent contourner le trou et se resserrent sur ses flancs. En <span class="math inline">\(\theta = 0\)</span>⁠, au contraire, <span class="math inline">\(\sigma_{\theta\theta} = -\sigma_\infty\)</span>⁠&nbsp;: de la compression.</p>
 </div>
 </div>
 <div class="meca" data-widget="cartographie" data-cas="plaque-trouee" data-nombres="oui" data-s="20" data-a="2" data-e="17000" data-nu="0.3" data-choix="non">
-<p><strong>Explorez.</strong> Affichez <span class="math inline">\(\sigma_{xx}\)</span> (direction de la traction), puis <span class="math inline">\(\sigma_{\theta\theta}\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span> ;</span> survolez le bord du trou. Activez les <span class="text-nowrap"><strong>directions principales</strong>&nbsp;:</span> elles contournent le trou.</p>
+<p><strong>Explorez.</strong> Affichez <span class="math inline">\(\sigma_{xx}\)</span> (direction de la traction), puis <span class="math inline">\(\sigma_{\theta\theta}\)</span> et <span class="math inline">\(\sigma_{VM}\)</span>⁠ ; survolez le bord du trou. Activez les <strong>directions principales</strong>&nbsp;: elles contournent le trou.</p>
 </div>
 </section>
 <section id="une-perturbation-locale" class="level2">
 <h2 class="anchored" data-anchor-id="une-perturbation-locale">2. Une perturbation locale</h2>
-<p>Sur la perpendiculaire à la traction (<span class="text-nowrap"><span class="math inline">\(\theta = 90°\)</span>),</span> à la distance <span class="math inline">\(r = 2a\)</span> du <span class="text-nowrap">centre&nbsp;:</span></p>
+<p>Sur la perpendiculaire à la traction (<span class="math inline">\(\theta = 90°\)</span>⁠), à la distance <span class="math inline">\(r = 2a\)</span> du centre&nbsp;:</p>
 <p><span class="math display">\[
 \sigma_{\theta\theta} = \frac{\sigma_\infty}{2}\left(1 + \frac{a^2}{r^2}\right) + \frac{\sigma_\infty}{2}\left(1 + \frac{3a^4}{r^4}\right) =
 \]</span></p>
@@ -689,7 +689,7 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Avec <span class="text-nowrap"><span class="math inline">\(a/r = 1/2\)</span>&nbsp;:</span> <span class="math inline">\(\sigma_{\theta\theta} = 10 \times 1{,}25 + 10 \times 1{,}1875 \approx 24{,}4\)</span> MPa. À un rayon du bord, la surcontrainte n’est plus que de <span class="text-nowrap"><span class="text-nowrap">22 %</span> ;</span> à quelques rayons, elle a disparu. La concentration de contraintes est <strong>intense mais locale</strong> — et c’est justement là que démarrent les fissures.</p>
+<p>Avec <span class="math inline">\(a/r = 1/2\)</span>⁠&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} = 10 \times 1{,}25 + 10 \times 1{,}1875 \approx 24{,}4\)</span> MPa. À un rayon du bord, la surcontrainte n’est plus que de 22 % ; à quelques rayons, elle a disparu. La concentration de contraintes est <strong>intense mais locale</strong> — et c’est justement là que démarrent les fissures.</p>
 </div>
 </div>
 </div>
@@ -698,36 +698,36 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="conséquences-cliniques">3. Conséquences cliniques</h2>
 <p>La contrainte de rupture de l’os cortical en traction est de l’ordre de 100 MPa, et l’os se fatigue sous des milliers de cycles bien en dessous de cette valeur.</p>
 <ul>
-<li>Rapport <span class="text-nowrap">«&nbsp;résistance</span> / <span class="text-nowrap">contrainte&nbsp;»</span> loin des <span class="text-nowrap">trous&nbsp;:</span> <span class="text-nowrap"><span class="rep" data-v="5" data-tol="1%"></span> ;</span> au bord d’un <span class="text-nowrap">trou&nbsp;:</span> <span class="rep" data-v="1.667" data-tol="2%"></span></li>
+<li>Rapport «&nbsp;résistance / contrainte&nbsp;» loin des trous&nbsp;: <span class="rep" data-v="5" data-tol="1%"></span> ; au bord d’un trou&nbsp;: <span class="rep" data-v="1.667" data-tol="2%"></span></li>
 </ul>
 <div class="qcm">
-<p>Que recommande-t-on en général après l’ablation d’une plaque vissée, et <span class="text-nowrap">pourquoi ?</span></p>
+<p>Que recommande-t-on en général après l’ablation d’une plaque vissée, et pourquoi ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Protéger le membre (limiter les sports à risque) quelques <span class="text-nowrap">semaines&nbsp;:</span> les trous concentrent les contraintes tant que l’os ne les a pas comblés.</label></li>
-<li><label><input type="checkbox"><span class="text-nowrap">Rien&nbsp;:</span> l’os est consolidé, les trous sont trop petits pour compter.</label></li>
-<li><label><input type="checkbox">Remettre la <span class="text-nowrap">plaque&nbsp;:</span> sans elle l’os est toujours trop faible.</label></li>
+<li><label><input type="checkbox" checked="">Protéger le membre (limiter les sports à risque) quelques semaines&nbsp;: les trous concentrent les contraintes tant que l’os ne les a pas comblés.</label></li>
+<li><label><input type="checkbox">Rien&nbsp;: l’os est consolidé, les trous sont trop petits pour compter.</label></li>
+<li><label><input type="checkbox">Remettre la plaque&nbsp;: sans elle l’os est toujours trop faible.</label></li>
 </ul>
 <div class="explication">
-<p>Un trou de vis triple localement la <span class="text-nowrap">contrainte&nbsp;:</span> le risque de <strong>refracture</strong> est plus élevé dans les semaines qui suivent l’ablation, le temps que l’os remodèle et comble les trous. La perte de matière est <span class="text-nowrap">minime ;</span> c’est la <strong>forme</strong> du défaut qui compte.</p>
+<p>Un trou de vis triple localement la contrainte&nbsp;: le risque de <strong>refracture</strong> est plus élevé dans les semaines qui suivent l’ablation, le temps que l’os remodèle et comble les trous. La perte de matière est minime ; c’est la <strong>forme</strong> du défaut qui compte.</p>
 </div>
 </div>
 <div class="qcm">
-<p><strong>Limites du modèle.</strong> Le facteur 3 de Kirsch est-il la surcontrainte réelle au bord d’un trou de vis dans le <span class="text-nowrap">tibia ?</span></p>
+<p><strong>Limites du modèle.</strong> Le facteur 3 de Kirsch est-il la surcontrainte réelle au bord d’un trou de vis dans le tibia ?</p>
 <ul class="task-list">
-<li><label><input type="checkbox"><span class="text-nowrap">Oui&nbsp;:</span> c’est une solution exacte de l’élasticité.</label></li>
-<li><label><input type="checkbox" checked="">C’est un ordre de <span class="text-nowrap">grandeur&nbsp;:</span> la solution est exacte pour une plaque infinie, plane, homogène et isotrope, percée d’un trou vide, ce que la corticale n’est pas.</label></li>
-<li><label><input type="checkbox"><span class="text-nowrap">Non&nbsp;:</span> dans l’os, la concentration de contraintes est toujours plus faible.</label></li>
+<li><label><input type="checkbox">Oui&nbsp;: c’est une solution exacte de l’élasticité.</label></li>
+<li><label><input type="checkbox" checked="">C’est un ordre de grandeur&nbsp;: la solution est exacte pour une plaque infinie, plane, homogène et isotrope, percée d’un trou vide, ce que la corticale n’est pas.</label></li>
+<li><label><input type="checkbox">Non&nbsp;: dans l’os, la concentration de contraintes est toujours plus faible.</label></li>
 </ul>
 <div class="explication">
-<p>La solution de Kirsch est exacte <strong>pour ses hypothèses</strong>. La corticale, elle, est mince (quelques millimètres, comparable au diamètre du trou) et <span class="text-nowrap">courbe ;</span> elle est <strong>anisotrope</strong> (ostéons alignés avec l’axe de l’os), ce qui change le <span class="text-nowrap">facteur&nbsp;:</span> il dépasse 3 quand on tire selon la direction la plus raide (de l’ordre de 3,5 avec des valeurs typiques de <span class="text-nowrap">corticale) ;</span> la marche la charge aussi en flexion et en <span class="text-nowrap">torsion ;</span> et le trou se comble peu à peu. Le modèle donne la <strong>tendance</strong> (la forme du défaut compte, l’effet est local) et un ordre de grandeur, pas le risque de refracture d’un patient donné.</p>
+<p>La solution de Kirsch est exacte <strong>pour ses hypothèses</strong>. La corticale, elle, est mince (quelques millimètres, comparable au diamètre du trou) et courbe ; elle est <strong>anisotrope</strong> (ostéons alignés avec l’axe de l’os), ce qui change le facteur&nbsp;: il dépasse 3 quand on tire selon la direction la plus raide (de l’ordre de 3,5 avec des valeurs typiques de corticale) ; la marche la charge aussi en flexion et en torsion ; et le trou se comble peu à peu. Le modèle donne la <strong>tendance</strong> (la forme du défaut compte, l’effet est local) et un ordre de grandeur, pas le risque de refracture d’un patient donné.</p>
 </div>
 </div>
 </section>
 <section id="la-plaque-détourne-les-efforts" class="level2">
 <h2 class="anchored" data-anchor-id="la-plaque-détourne-les-efforts">4. La plaque détourne les efforts</h2>
-<p>Avant l’ablation, la plaque en titane (<span class="math inline">\(E_p = 110\)</span> GPa, section <span class="math inline">\(A_p = 50\)</span> mm²) et l’os (<span class="math inline">\(E_o = 17\)</span> GPa, section <span class="math inline">\(A_o = 300\)</span> mm²) travaillent <span class="text-nowrap"><strong>en parallèle</strong>&nbsp;:</span> même allongement, donc même déformation <span class="text-nowrap"><span class="math inline">\(\varepsilon\)</span>,</span> et la force totale se partage.</p>
+<p>Avant l’ablation, la plaque en titane (<span class="math inline">\(E_p = 110\)</span> GPa, section <span class="math inline">\(A_p = 50\)</span> mm²) et l’os (<span class="math inline">\(E_o = 17\)</span> GPa, section <span class="math inline">\(A_o = 300\)</span> mm²) travaillent <strong>en parallèle</strong>&nbsp;: même allongement, donc même déformation <span class="math inline">\(\varepsilon\)</span>⁠, et la force totale se partage.</p>
 <ul>
-<li>Part de la force portée par <span class="text-nowrap">l’os&nbsp;:</span> <span class="math inline">\(\dfrac{E_o A_o}{E_o A_o + E_p A_p} =\)</span> <span class="rep" data-v="48.1" data-tol="2%" data-u="%"></span></li>
+<li>Part de la force portée par l’os&nbsp;: <span class="math inline">\(\dfrac{E_o A_o}{E_o A_o + E_p A_p} =\)</span> <span class="rep" data-v="48.1" data-tol="2%" data-u="%"></span></li>
 </ul>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
@@ -741,19 +741,19 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(E_o A_o = 17\,000 \times 300 = 5{,}1 \times 10^6\)</span> N et <span class="math inline">\(E_p A_p = 110\,000 \times 50 = 5{,}5 \times 10^6\)</span> N (en N/mm² × mm²). L’os ne porte que <span class="math inline">\(5{,}1/10{,}6 \approx 48\)</span> % de la <span class="text-nowrap">force&nbsp;:</span> sa contrainte est divisée par deux environ.</p>
+<p><span class="math inline">\(E_o A_o = 17\,000 \times 300 = 5{,}1 \times 10^6\)</span> N et <span class="math inline">\(E_p A_p = 110\,000 \times 50 = 5{,}5 \times 10^6\)</span> N (en N/mm² × mm²). L’os ne porte que <span class="math inline">\(5{,}1/10{,}6 \approx 48\)</span> % de la force&nbsp;: sa contrainte est divisée par deux environ.</p>
 </div>
 </div>
 </div>
 <div class="qcm">
-<p>D’après une loi de remodelage du type <span class="text-nowrap"><span class="math inline">\(\dot g = A\,(\sigma - \sigma_0)\)</span>,</span> que devient l’os sous la plaque si celle-ci reste longtemps en <span class="text-nowrap">place ?</span></p>
+<p>D’après une loi de remodelage du type <span class="math inline">\(\dot g = A\,(\sigma - \sigma_0)\)</span>⁠, que devient l’os sous la plaque si celle-ci reste longtemps en place ?</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Il s’épaissit, car il est protégé.</label></li>
-<li><label><input type="checkbox" checked="">Il se résorbe (perte de <span class="text-nowrap">densité)&nbsp;:</span> sa contrainte est inférieure à la contrainte <span class="text-nowrap"><span class="text-nowrap">«&nbsp;cible</span>&nbsp;»</span> <span class="text-nowrap"><span class="math inline">\(\sigma_0\)</span>.</span></label></li>
-<li><label><input type="checkbox"><span class="text-nowrap">Rien&nbsp;:</span> l’os ne réagit qu’aux surcharges.</label></li>
+<li><label><input type="checkbox" checked="">Il se résorbe (perte de densité)&nbsp;: sa contrainte est inférieure à la contrainte «&nbsp;cible&nbsp;» <span class="math inline">\(\sigma_0\)</span>⁠.</label></li>
+<li><label><input type="checkbox">Rien&nbsp;: l’os ne réagit qu’aux surcharges.</label></li>
 </ul>
 <div class="explication">
-<p>C’est la <strong>déviation des contraintes</strong> (<em>stress shielding</em><span class="text-nowrap">)&nbsp;:</span> un implant trop raide <span class="text-nowrap"><span class="text-nowrap">«&nbsp;décharge</span>&nbsp;»</span> l’os, qui perd de la densité — autour des prothèses de hanche, par exemple. D’où la recherche d’implants moins raides, ou poreux, plus proches de la rigidité de l’os.</p>
+<p>C’est la <strong>déviation des contraintes</strong> (<em>stress shielding</em>)&nbsp;: un implant trop raide «&nbsp;décharge&nbsp;» l’os, qui perd de la densité — autour des prothèses de hanche, par exemple. D’où la recherche d’implants moins raides, ou poreux, plus proches de la rigidité de l’os.</p>
 </div>
 </div>
 
