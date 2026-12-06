@@ -584,6 +584,12 @@ window.Quarto = {
  <span class="menu-text">Annexe — Outils mathématiques</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/glossaire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossaire français – anglais</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -743,6 +749,29 @@ window.Quarto = {
 <p>Les <strong>contraintes résiduelles</strong> proprement dites subsistent sans aucun appui extérieur&nbsp;: elles apparaissent quand la croissance est incompatible avec le collage lui-même. Si B grossit davantage que A, auquel il est collé, B est comprimé et A tendu le long de leur interface, et ces efforts s’équilibrent entre eux (comme dans la paroi artérielle, plus haut). Les deux mécanismes comptent dans le développement des organes… et dans certaines pathologies (une tumeur qui croît est comprimée par les tissus voisins).</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Un exemple chiffré&nbsp;: deux tissus collés, aucune force extérieure
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Une tige B est collée au centre d’un tube A (même module <span class="math inline">\(E = 100\)</span> kPa, même section&nbsp;: la symétrie évite la flexion). Aucune force n’est appliquée. B croît selon l’axe&nbsp;: <span class="text-nowrap"><span class="math inline">\(F_g^B = \lambda_g = 1{,}10\)</span> ;</span> A ne croît pas, <span class="text-nowrap"><span class="math inline">\(F_g^A = 1\)</span>.</span> Collés, ils ont la même longueur finale, donc le même étirement total <span class="text-nowrap"><span class="math inline">\(\lambda\)</span>.</span></p>
+<ul>
+<li>Décomposition&nbsp;: <span class="text-nowrap"><span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>,</span> donc <span class="math inline">\(F_e^A = \lambda\)</span> et <span class="text-nowrap"><span class="math inline">\(F_e^B = \lambda/1{,}10\)</span>.</span></li>
+<li>Contraintes (élasticité linéaire, petites déformations élastiques)&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_B = E\,(\lambda/1{,}10 - 1)\)</span>.</span></li>
+<li>Pas de force extérieure, sections égales&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>,</span> d’où <span class="text-nowrap"><span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1{,}10} \approx 1{,}048\)</span>.</span></li>
+</ul>
+<p>Résultat&nbsp;: l’ensemble s’allonge de 4,8 % (B aurait voulu 10 %, A 0 %). A est <strong>tendu</strong>, <span class="math inline">\(\sigma_A \approx +4{,}8\)</span> kPa ; B est <strong>comprimé</strong>, <span class="math inline">\(\sigma_B \approx -4{,}8\)</span> kPa. La force totale est nulle, mais aucun des deux tissus n’est au repos&nbsp;: ce sont des <strong>contraintes résiduelles</strong>, créées par <span class="math inline">\(\tens{F}_g\)</span> seul, sans aucun chargement.</p>
+<p>Si l’on décolle A et B, A revient à sa longueur et B s’allonge jusqu’à 1,10&nbsp;: les contraintes disparaissent. C’est le principe de l’expérience de l’angle d’ouverture de l’artère (plus haut).</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="à-retenir" class="level2">
@@ -769,7 +798,7 @@ window.Quarto = {
 <section id="pour-vérifier" class="level2">
 <h2 class="anchored" data-anchor-id="pour-vérifier">Pour vérifier</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -778,14 +807,14 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Oui&nbsp;: s’il contient des contraintes résiduelles. Les parties tendues et comprimées s’équilibrent entre elles, la résultante est nulle.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -794,7 +823,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> augmente au-dessus de la valeur «&nbsp;cible&nbsp;» <span class="text-nowrap"><span class="math inline">\(\sigma_0\)</span>.</span> Pour la ramener à <span class="math inline">\(\sigma_0\)</span> (homéostasie), la paroi peut <strong>s’épaissir</strong> (<span class="math inline">\(h\)</span> augmente)&nbsp;: c’est l’épaississement de la paroi artérielle observé dans l’hypertension. À l’inverse, si la paroi s’affaiblit et que le rayon augmente (anévrisme), la contrainte augmente encore&nbsp;: le mécanisme devient instable.</p>
 </div>
@@ -814,7 +843,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -823,7 +852,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="text-nowrap"><span class="math inline">\(\tens{F}_e\)</span>&nbsp;:</span> seule la partie élastique de la transformation crée des contraintes. <span class="math inline">\(\tens{F}_g\)</span> décrit l’ajout de matière, sans contrainte.</p>
 </div>
@@ -1722,7 +1751,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">

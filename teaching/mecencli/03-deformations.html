@@ -584,6 +584,12 @@ window.Quarto = {
  <span class="menu-text">Annexe — Outils mathématiques</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/glossaire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossaire français – anglais</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -793,6 +799,31 @@ C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
 \tens{C} = \begin{bmatrix}\lambda_I^2 &amp; 0 &amp; 0\\ 0 &amp; \lambda_{II}^2 &amp; 0\\ 0 &amp; 0 &amp; \lambda_{III}^2\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
 \]</span></p>
 <p>Ce sont les <strong>directions principales</strong> ; <span class="text-nowrap"><span class="math inline">\(\lambda_I\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\lambda_{II}\)</span>,</span> <span class="math inline">\(\lambda_{III}\)</span> sont les <strong>dilatations principales</strong>&nbsp;: un petit cube orienté selon ces directions devient un pavé droit, sans glissement.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pour aller plus loin&nbsp;: séparer la rotation de l’étirement, <span class="math inline">\(\tens{F} = \tens{R}\cdot\tens{U}\)</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Toute transformation locale se décompose en un <strong>étirement</strong> suivi d’une <strong>rotation</strong> (décomposition polaire)&nbsp;:</p>
+<p><span class="math display">\[
+\tens{F} = \tens{R}\cdot\tens{U},
+\qquad
+\tens{U} = \begin{bmatrix}\lambda_I &amp; 0 &amp; 0\\ 0 &amp; \lambda_{II} &amp; 0\\ 0 &amp; 0 &amp; \lambda_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})},
+\]</span></p>
+<p>où <span class="math inline">\(\tens{R}\)</span> est une rotation (<span class="text-nowrap"><span class="math inline">\(\trans{\tens{R}}\cdot\tens{R} = \Id\)</span>)</span> et <span class="math inline">\(\tens{U}\)</span> est symétrique&nbsp;: le petit cube orienté selon les directions principales est d’abord étiré de <span class="text-nowrap"><span class="math inline">\(\lambda_I\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\lambda_{II}\)</span>,</span> <span class="math inline">\(\lambda_{III}\)</span> (il devient un pavé droit), puis tourné en bloc par <span class="text-nowrap"><span class="math inline">\(\tens{R}\)</span>.</span></p>
+<p>On retrouve alors <span class="text-nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\cdot\tens{F} = \tens{U}\cdot\trans{\tens{R}}\cdot\tens{R}\cdot\tens{U} = \tens{U}^2\)</span>&nbsp;:</span> <strong>la rotation disparaît</strong> de <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>.</span> C’est pour cela que <span class="math inline">\(\tens{C}\)</span> ne voit que les longueurs et les angles.</p>
+<p>On peut aussi tourner d’abord et étirer ensuite&nbsp;: <span class="text-nowrap"><span class="math inline">\(\tens{F} = \tens{V}\cdot\tens{R}\)</span>,</span> avec la même rotation. <span class="math inline">\(\tens{V}\)</span> a les mêmes dilatations principales que <span class="text-nowrap"><span class="math inline">\(\tens{U}\)</span>,</span> mais selon les directions <strong>tournées</strong> <span class="text-nowrap"><span class="math inline">\(\tens{R}\cdot\vect{E}_I\)</span>,</span> …&nbsp;: c’est l’étirement vu dans la configuration actuelle.</p>
+<p><em>Exemple.</em> Pour le patch de peau du <a href="../../teaching/mecencli/entrainement/td2-deformations.html">TD 2</a>, <span class="math inline">\(\tens{R}\)</span> est une rotation d’environ <span class="math inline">\(-1{,}4°\)</span> seulement&nbsp;: presque tout <span class="math inline">\(\tens{F}\)</span> est de l’étirement. Pour l’avant-bras qui tourne de 30° sans se déformer (<a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html">TD 3</a>), c’est l’inverse&nbsp;: <span class="math inline">\(\tens{U} = \Id\)</span> et <span class="text-nowrap"><span class="math inline">\(\tens{F} = \tens{R}\)</span>.</span></p>
+</div>
+</div>
+</div>
 <p>Le changement local de <strong>volume</strong> est donné par</p>
 <p><span class="math display">\[
 J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}} .
@@ -874,7 +905,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <section id="pour-vérifier" class="level2">
 <h2 class="anchored" data-anchor-id="pour-vérifier">Pour vérifier</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -883,25 +914,9 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><span class="math inline">\(\tens{F}\)</span> est la matrice de rotation (différente de <span class="text-nowrap"><span class="math inline">\(\Id\)</span>),</span> mais <span class="text-nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F} = \Id\)</span>&nbsp;:</span> aucune déformation. Essayez le bouton «&nbsp;Rotation&nbsp;» de la figure.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><span class="math inline">\(C_{xx} = 1\)</span> en un point. Le segment selon <span class="math inline">\(\vect{E}_x\)</span> est-il resté horizontal ?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
 <div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Pas forcément&nbsp;: <span class="math inline">\(C_{xx} = 1\)</span> dit seulement que sa <strong>longueur</strong> n’a pas changé. Il a pu tourner, et former un autre angle avec ses voisins (<span class="text-nowrap"><span class="math inline">\(C_{xy} \neq 0\)</span>).</span></p>
+<p><span class="math inline">\(\tens{F}\)</span> est la matrice de rotation (différente de <span class="text-nowrap"><span class="math inline">\(\Id\)</span>),</span> mais <span class="text-nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F} = \Id\)</span>&nbsp;:</span> aucune déformation. Essayez le bouton «&nbsp;Rotation&nbsp;» de la figure.</p>
 </div>
 </div>
 </div>
@@ -911,11 +926,27 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Une artère de rayon intérieur 10 mm passe à 11 mm sous pression, sans s’allonger. Que valent <span class="math inline">\(\lambda_\theta\)</span> sur la paroi interne et, si la paroi est incompressible, <span class="text-nowrap"><span class="math inline">\(\lambda_r\)</span> ?</span>
+<span class="screen-reader-only">Note</span><span class="math inline">\(C_{xx} = 1\)</span> en un point. Le segment selon <span class="math inline">\(\vect{E}_x\)</span> est-il resté horizontal ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Pas forcément&nbsp;: <span class="math inline">\(C_{xx} = 1\)</span> dit seulement que sa <strong>longueur</strong> n’a pas changé. Il a pu tourner, et former un autre angle avec ses voisins (<span class="text-nowrap"><span class="math inline">\(C_{xy} \neq 0\)</span>).</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Une artère de rayon intérieur 10 mm passe à 11 mm sous pression, sans s’allonger. Que valent <span class="math inline">\(\lambda_\theta\)</span> sur la paroi interne et, si la paroi est incompressible, <span class="text-nowrap"><span class="math inline">\(\lambda_r\)</span> ?</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="text-nowrap"><span class="math inline">\(\lambda_\theta = 11/10 = 1{,}1\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\lambda_z = 1\)</span>,</span> donc, sur la paroi interne, <span class="text-nowrap"><span class="math inline">\(\lambda_r \approx 1/1{,}1 \approx 0{,}91\)</span>&nbsp;:</span> la paroi s’y amincit d’environ 9 %. Le carré de l’étirement circonférentiel, <span class="text-nowrap"><span class="math inline">\(C_{\theta\theta} = 1{,}21\)</span>.</span></p>
 </div>
@@ -935,7 +966,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -944,7 +975,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(J &lt; 0\)</span> voudrait dire qu’un petit volume a été «&nbsp;retourné&nbsp;» (traversé par lui-même), ce qui est physiquement impossible. <span class="math inline">\(J = 0\)</span> voudrait dire qu’il a été écrasé à volume nul.</p>
 </div>
@@ -1843,7 +1874,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">

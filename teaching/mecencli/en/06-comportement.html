@@ -584,6 +584,12 @@ window.Quarto = {
  <span class="menu-text">Appendix — Mathematical tools</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/glossaire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary French – English</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -891,6 +897,70 @@ window.Quarto = {
 <p>In large strains the cross-section changes a lot. <span class="math inline">\(F/S\)</span> (<strong>current</strong> section) is the “true” stress; <span class="math inline">\(F/S_0\)</span> (<strong>initial</strong> section) is the <strong>nominal</strong> stress, easier to measure. Always state which one is used.</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Going further: stress in the current or the reference configuration
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>True stress and nominal stress are the one-dimensional versions of different <strong>tensors</strong>. A force always acts in the <strong>current</strong> configuration; the question is: by which surface do we divide it, and in which configuration do we write the result?</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Tensor</th>
+<th style="text-align: left;">Force…</th>
+<th style="text-align: left;">… per unit surface</th>
+<th style="text-align: left;">Lives in</th>
+<th style="text-align: left;">Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Cauchy <span class="math inline">\(\tens{\sigma}\)</span></td>
+<td style="text-align: left;">current</td>
+<td style="text-align: left;"><strong>current</strong> (<span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\mathrm{d}S\)</span>)</span></td>
+<td style="text-align: left;">current configuration</td>
+<td style="text-align: left;">equilibrium <span class="text-nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>,</span> displayed maps, comparison with a strength</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">First Piola–Kirchhoff <span class="math inline">\(\tens{P}\)</span> (nominal)</td>
+<td style="text-align: left;">current</td>
+<td style="text-align: left;"><strong>initial</strong> (<span class="text-nowrap"><span class="math inline">\(\vect{N}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\mathrm{d}S_0\)</span>)</span></td>
+<td style="text-align: left;">in between</td>
+<td style="text-align: left;">what a test measures: <span class="math inline">\(F/S_0\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Second Piola–Kirchhoff <span class="math inline">\(\tens{S}\)</span></td>
+<td style="text-align: left;">pulled back to the reference</td>
+<td style="text-align: left;">initial</td>
+<td style="text-align: left;">reference configuration</td>
+<td style="text-align: left;">hyperelastic laws: <span class="math inline">\(\tens{S} = 2\,\dfrac{\partial\psi}{\partial\tens{C}} = \dfrac{\partial\psi}{\partial\tens{e}}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The three are related by <span class="math inline">\(\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}\)</span> and <span class="text-nowrap"><span class="math inline">\(\tens{S} = \tens{F}^{-1}\cdot\tens{P}\)</span>.</span> In uniaxial tension of an incompressible material: <span class="text-nowrap"><span class="math inline">\(\sigma = \lambda\,P = \lambda^2\,S\)</span>.</span> At <span class="math inline">\(\lambda = 1.5\)</span> (an artery from its unloaded state), <span class="math inline">\(\tens{S}\)</span> is therefore <strong>2.25 times smaller</strong> than the true stress. In small strains (<span class="text-nowrap"><span class="math inline">\(\tens{F} \approx \Id\)</span>),</span> the three coincide: this is why chapters 2 to 5 only need <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>.</span></p>
+<p><strong>In practice, especially in simulation.</strong> When there is no analytical solution, one computes with finite elements. In large strains, the software writes equilibrium either on the <strong>reference</strong> configuration (total Lagrangian formulation, with <span class="math inline">\(\tens{S}\)</span> and <span class="text-nowrap"><span class="math inline">\(\tens{e}\)</span>,</span> integrals over the initial mesh) or on the <strong>current</strong> configuration (updated Lagrangian, with <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>).</span> Both give the same mechanical state, but one must know:</p>
+<ul>
+<li>which stress is <strong>exported</strong>: comparing a Piola–Kirchhoff stress with a strength measured as a true stress (or the reverse) distorts the result all the more as <span class="math inline">\(\lambda\)</span> departs from 1;</li>
+<li>that the hyperelastic law first gives <span class="math inline">\(\tens{S}\)</span> (or <span class="text-nowrap"><span class="math inline">\(\tens{P}\)</span>),</span> to be transported afterwards: <span class="text-nowrap"><span class="math inline">\(\tens{\sigma} = J^{-1}\,\tens{F}\cdot\tens{S}\cdot\trans{\tens{F}}\)</span>;</span></li>
+<li>that a <strong>pressure</strong> (blood, air) acts on the current surface and stays normal to the deformed wall: in large strains it is a “follower” load, to be declared as such.</li>
+</ul>
+</div>
+</div>
+</div>
 </section>
 <section id="hyperelasticite" class="level2">
 <h2 class="anchored" data-anchor-id="hyperelasticite">Hyperelasticity</h2>
@@ -941,7 +1011,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 \]</span></p>
 <p>then a fibre energy term, often an exponential of <span class="math inline">\((\bar I_4 - 1)^2\)</span> to recover the J-shaped curve. This term acts only in tension (<span class="text-nowrap"><span class="math inline">\(\bar I_4 &gt; 1\)</span>):</span> a compressed fibre buckles and carries almost nothing.</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -950,7 +1020,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>The Holzapfel-Gasser-Ogden (HGO) model reads, for example,</p>
 <p><span class="math display">\[
@@ -965,7 +1035,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -974,7 +1044,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>In simple tension along <span class="text-nowrap"><span class="math inline">\(x\)</span>,</span> an incompressible material (<span class="text-nowrap"><span class="math inline">\(J = 1\)</span>,</span> hence <span class="text-nowrap"><span class="math inline">\(\bar I_1 = I_1\)</span>)</span> is stretched by <span class="math inline">\(\lambda\)</span> and thins by <span class="math inline">\(1/\sqrt{\lambda}\)</span> in the two other directions:</p>
 <p><span class="math display">\[
@@ -1005,7 +1075,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <p>The HGO model accounts for them with one fibre term per family, in addition to the <span class="math inline">\(c_1\)</span> term of the matrix (elastin).</p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1014,7 +1084,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>With one invariant per family, <span class="math inline">\(\bar I_4 = J^{-2/3}\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0\)</span> and <span class="text-nowrap"><span class="math inline">\(\bar I_6 = J^{-2/3}\,\vect{g}_0\cdot\tens{C}\,\vect{g}_0\)</span>:</span></p>
 <p><span class="math display">\[
@@ -1053,7 +1123,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1062,14 +1132,14 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Because the collagen fibres are initially <strong>crimped</strong>: they are first uncrimped, which requires almost no effort. The stiffness increases as they become straight and stretch.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1078,7 +1148,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>At each step, the force rises then <strong>decreases</strong> (relaxation) before levelling off: the “staircase” force–elongation curve depends on the waiting time. A curve obtained at constant rate depends on that rate: it must always be stated.</p>
 </div>
@@ -1098,7 +1168,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-14-contents" aria-controls="callout-14" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1107,7 +1177,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>One measures a mixture of the response of the matrix and of the fibres, which depends on the angle: the parameters obtained are not those of the material in its natural basis.</p>
 </div>
@@ -2006,7 +2076,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">

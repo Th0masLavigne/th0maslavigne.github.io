@@ -585,6 +585,12 @@ window.Quarto = {
  <span class="menu-text">Appendix — Mathematical tools</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../../teaching/mecencli/en/glossaire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary French – English</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -707,6 +713,17 @@ window.Quarto = {
 </ul>
 <div class="explication">
 <p>A screw hole locally triples the stress: the risk of <strong>refracture</strong> is higher in the weeks following removal, while the bone remodels and fills the holes. The loss of material is minimal; it is the <strong>shape</strong> of the defect that matters.</p>
+</div>
+</div>
+<div class="qcm">
+<p><strong>Model limitations.</strong> Is Kirsch’s factor of 3 the actual stress concentration at the edge of a screw hole in the tibia?</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Yes: it is an exact solution of elasticity.</label></li>
+<li><label><input type="checkbox" checked="">It is an order of magnitude: the solution is exact for an infinite, flat, homogeneous and isotropic plate with an empty hole, which the cortex is not.</label></li>
+<li><label><input type="checkbox">No: in bone, the stress concentration is always lower.</label></li>
+</ul>
+<div class="explication">
+<p>Kirsch’s solution is exact <strong>for its assumptions</strong>. The cortex, however, is thin (a few millimetres, comparable to the hole diameter) and curved; it is <strong>anisotropic</strong> (osteons aligned with the bone axis), which changes the factor: it exceeds 3 when pulling along the stiffest direction (around 3.5 with typical cortical values); walking also loads it in bending and torsion; and the hole gradually fills in. The model gives the <strong>trend</strong> (the shape of the defect matters, the effect is local) and an order of magnitude, not the refracture risk of a given patient.</p>
 </div>
 </div>
 </section>
@@ -1636,7 +1653,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">

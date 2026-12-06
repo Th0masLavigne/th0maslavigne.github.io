@@ -585,6 +585,12 @@ window.Quarto = {
  <span class="menu-text">Annexe — Outils mathématiques</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/glossaire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossaire français – anglais</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -707,6 +713,17 @@ window.Quarto = {
 </ul>
 <div class="explication">
 <p>Un trou de vis triple localement la contrainte&nbsp;: le risque de <strong>refracture</strong> est plus élevé dans les semaines qui suivent l’ablation, le temps que l’os remodèle et comble les trous. La perte de matière est minime ; c’est la <strong>forme</strong> du défaut qui compte.</p>
+</div>
+</div>
+<div class="qcm">
+<p><strong>Limites du modèle.</strong> Le facteur 3 de Kirsch est-il la surcontrainte réelle au bord d’un trou de vis dans le tibia ?</p>
+<ul class="task-list">
+<li><label><input type="checkbox">Oui&nbsp;: c’est une solution exacte de l’élasticité.</label></li>
+<li><label><input type="checkbox" checked="">C’est un ordre de grandeur&nbsp;: la solution est exacte pour une plaque infinie, plane, homogène et isotrope, percée d’un trou vide, ce que la corticale n’est pas.</label></li>
+<li><label><input type="checkbox">Non&nbsp;: dans l’os, la concentration de contraintes est toujours plus faible.</label></li>
+</ul>
+<div class="explication">
+<p>La solution de Kirsch est exacte <strong>pour ses hypothèses</strong>. La corticale, elle, est mince (quelques millimètres, comparable au diamètre du trou) et courbe ; elle est <strong>anisotrope</strong> (ostéons alignés avec l’axe de l’os), ce qui change le facteur&nbsp;: il dépasse 3 quand on tire selon la direction la plus raide (de l’ordre de 3,5 avec des valeurs typiques de corticale) ; la marche la charge aussi en flexion et en torsion ; et le trou se comble peu à peu. Le modèle donne la <strong>tendance</strong> (la forme du défaut compte, l’effet est local) et un ordre de grandeur, pas le risque de refracture d’un patient donné.</p>
 </div>
 </div>
 </section>
@@ -1636,7 +1653,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">

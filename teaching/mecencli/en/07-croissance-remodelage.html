@@ -584,6 +584,12 @@ window.Quarto = {
  <span class="menu-text">Appendix — Mathematical tools</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/glossaire.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Glossary French – English</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -743,6 +749,29 @@ window.Quarto = {
 <p><strong>Residual stresses</strong> proper remain without any external support: they appear when growth is incompatible with the bonding itself. If B grows more than A, to which it is bonded, B is compressed and A stretched along their interface, and these forces balance each other (as in the arterial wall, above). Both mechanisms matter in the development of organs… and in some diseases (a growing tumour is compressed by the neighbouring tissues).</p>
 </div>
 </div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A worked example: two bonded tissues, no external force
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>A rod B is bonded at the centre of a tube A (same modulus <span class="math inline">\(E = 100\)</span> kPa, same cross-section: the symmetry prevents bending). No force is applied. B grows along the axis: <span class="text-nowrap"><span class="math inline">\(F_g^B = \lambda_g = 1.10\)</span>;</span> A does not grow, <span class="text-nowrap"><span class="math inline">\(F_g^A = 1\)</span>.</span> Bonded, they have the same final length, hence the same total stretch <span class="text-nowrap"><span class="math inline">\(\lambda\)</span>.</span></p>
+<ul>
+<li>Decomposition: <span class="text-nowrap"><span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>,</span> so <span class="math inline">\(F_e^A = \lambda\)</span> and <span class="text-nowrap"><span class="math inline">\(F_e^B = \lambda/1.10\)</span>.</span></li>
+<li>Stresses (linear elasticity, small elastic strains): <span class="text-nowrap"><span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_B = E\,(\lambda/1.10 - 1)\)</span>.</span></li>
+<li>No external force, equal cross-sections: <span class="text-nowrap"><span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>,</span> hence <span class="text-nowrap"><span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1.10} \approx 1.048\)</span>.</span></li>
+</ul>
+<p>Result: the assembly lengthens by 4.8 % (B would have liked 10 %, A 0 %). A is in <strong>tension</strong>, <span class="math inline">\(\sigma_A \approx +4.8\)</span> kPa; B is in <strong>compression</strong>, <span class="math inline">\(\sigma_B \approx -4.8\)</span> kPa. The total force is zero, yet neither tissue is at rest: these are <strong>residual stresses</strong>, created by <span class="math inline">\(\tens{F}_g\)</span> alone, without any loading.</p>
+<p>If A and B are separated, A returns to its length and B lengthens to 1.10: the stresses disappear. This is the principle of the opening-angle experiment on the artery (above).</p>
+</div>
+</div>
+</div>
 </section>
 </section>
 <section id="key-points" class="level2">
@@ -769,7 +798,7 @@ window.Quarto = {
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -778,14 +807,14 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Yes: if it contains residual stresses. The stretched and compressed parts balance each other, the resultant is zero.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -794,7 +823,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> rises above the “target” value <span class="text-nowrap"><span class="math inline">\(\sigma_0\)</span>.</span> To bring it back to <span class="math inline">\(\sigma_0\)</span> (homeostasis), the wall can <strong>thicken</strong> (<span class="math inline">\(h\)</span> increases): this is the thickening of the arterial wall observed in hypertension. Conversely, if the wall weakens and the radius increases (aneurysm), the stress increases further: the mechanism becomes unstable.</p>
 </div>
@@ -814,7 +843,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -823,7 +852,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="text-nowrap"><span class="math inline">\(\tens{F}_e\)</span>:</span> only the elastic part of the transformation creates stresses. <span class="math inline">\(\tens{F}_g\)</span> describes the addition of material, without stress.</p>
 </div>
@@ -1722,7 +1751,7 @@ window.Quarto = {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+<p><small> © 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
 </div>   
     <div class="nav-footer-center">
       <ul class="footer-items list-unstyled">
