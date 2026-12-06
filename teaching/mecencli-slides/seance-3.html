@@ -839,7 +839,7 @@
 </div>
 <div class="qr-bloc mt-20">
 <p><img data-src="resources/images/qr-td.png"></p>
-<p><span class="font-bold">Pour s’entraîner&nbsp;: TD 3 (petites ou grandes transformations ?), TD 4 (l’artère sous pression)</span><br><span class="petit muted">Chapitres 4 et 5 du support en ligne</span></p>
+<p><span class="font-bold">Pour s’entraîner&nbsp;: <a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html">TD 3</a> (petites ou grandes transformations ?), <a href="../../teaching/mecencli/entrainement/td4-artere.html">TD 4</a> (l’artère sous pression)</span><br><span class="petit muted"><a href="../../teaching/mecencli/04-petites-transformations.html">Chapitre 4</a> et <a href="../../teaching/mecencli/05-probleme-mecanique.html">chapitre 5</a> du support en ligne</span></p>
 </div>
 
 
@@ -1357,6 +1357,25 @@
         go();
       }
       start();
+    })();
+    </script>
+    <script>
+    // "Back to the course" button, on every slide: back to the course page the deck was opened from,
+    // otherwise to the chapter of the session.
+    (function () {
+      var chap = { "seance-1": "01-introduction", "seance-2": "03-deformations",
+                   "seance-3": "04-petites-transformations", "seance-4": "06-comportement" };
+      var deck = (location.pathname.match(/(seance-\d)/) || [])[1];
+      var href = "../mecencli/" + (chap[deck] || "index") + ".html";
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.origin === location.origin && /\/teaching\/mecencli\//.test(r.pathname)) href = r.href;
+      } catch (e) { /* keep the chapter */ }
+      var a = document.createElement("a");
+      a.className = "retour-cours"; a.href = href;
+      a.title = "Revenir au support de cours en ligne";
+      a.innerHTML = '<iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon> Retour au cours';
+      (document.querySelector(".reveal") || document.body).appendChild(a);
     })();
     </script>
     
