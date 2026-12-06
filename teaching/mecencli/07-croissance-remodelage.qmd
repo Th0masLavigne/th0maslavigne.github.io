@@ -1,8 +1,16 @@
 ---
 title: "7. Croissance et remodelage"
 subtitle: "Quand la matière vivante change sous l'effet des contraintes"
-description: "Remodelage en petites et grandes transformations, contraintes résiduelles, croissance volumique, décomposition F = Fe·Fg, homéostasie."
+description: "Remodelage en petites et grandes transformations, contraintes résiduelles, croissance volumique, décomposition F = Fe·Fg, homéostasie, angle d'ouverture des artères, loi de Wolff."
 ---
+
+::: {.objectifs}
+À la fin de ce chapitre, vous savez :
+
+- expliquer comment la mécanique modifie les tissus vivants (remodelage) et pourquoi un tissu au repos peut être sous contrainte ;
+- interpréter l'ouverture d'une artère coupée ;
+- utiliser la décomposition $\tens{F} = \tens{F}_e\,\tens{F}_g$ et une loi de croissance de type homéostasie — en sachant que c'est un **cadre de modélisation**.
+:::
 
 Un tissu vivant n'est pas un matériau figé : ses cellules **perçoivent** leur environnement mécanique et le **modifient**. Deux phénomènes en découlent : le **remodelage** (les propriétés changent) et la **croissance** (la quantité de matière change).
 
@@ -21,6 +29,16 @@ $$
 Le remodelage se fait selon les directions les plus sollicitées : un matériau initialement isotrope peut développer des directions privilégiées.
 :::
 
+C'est l'idée de la **loi de Wolff** (fin du XIX^e^ siècle) : l'architecture de l'os spongieux suit les **directions principales des contraintes**. L'ingénieur Culmann avait remarqué que les travées de l'extrémité supérieure du fémur dessinent des courbes semblables aux trajectoires des contraintes principales d'une grue, c'est-à-dire d'une poutre **en console**. Le col du fémur est lui aussi en porte-à-faux sous le poids du corps.
+
+![Extrémité supérieure du fémur : les travées de compression (bleu) descendent de la tête vers la corticale interne, les travées de traction (rouge) partent de la corticale externe et passent en arche au-dessus du col. Les deux familles se croisent à angle droit.](images/femur-travees.svg){fig-alt="Schéma de l'extrémité supérieure du fémur avec deux familles de travées, compression en bleu et traction en rouge, qui se croisent à angle droit" width="520"}
+
+Comparez avec les directions principales d'une console :
+
+::: {.meca widget="cartographie" cas="console" encastrement="droite" champ="sxx" directions="oui" choix="non"}
+**À essayer.** Les petits segments donnent, en chaque point, les directions principales : rouge = traction, bleu = compression. Les deux familles se croisent à angle droit, comme les travées de traction et de compression de l'os spongieux. La ressemblance reste qualitative : la « loi » de Wolff est une idée directrice, pas une correspondance exacte.
+:::
+
 ### En grandes transformations
 
 Dans les tissus mous, la déformation ($\tens{e}$) fait évoluer lentement les **paramètres** de la loi de comportement ($c_1$, $k_1$…), et les cellules peuvent aussi **déposer de nouvelles fibres**.
@@ -34,29 +52,46 @@ Ce dépôt de fibres sous charge a une conséquence étonnante : une fois la cha
 
 Il reste des **forces intérieures qui s'auto-équilibrent** : ce sont les **contraintes résiduelles** (ou précontraintes). Elles sont invisibles tant que le tissu est intact ; on les **révèle en coupant** — une artère coupée selon sa longueur s'ouvre, une incision cutanée bâille.
 
+::: {.fil-rouge}
+Cas d'étude : l'angle d'ouverture d'une artère
+
+Prélevons un anneau d'artère (aucune pression, aucun étirement) et coupons-le radialement : il **s'ouvre** en un secteur. L'**angle d'ouverture** $\alpha$ est l'angle du secteur « manquant », mesuré au centre de l'arc que forme le secteur ouvert ; il peut dépasser une centaine de degrés selon l'artère et l'espèce. Dans l'anneau fermé, la paroi interne était donc **comprimée** et la paroi externe **tendue** (dans le sens circonférentiel), sans aucune charge extérieure.
+
+![Un anneau fermé et sans charge n'est pas libre de contraintes : sa paroi interne est comprimée (bleu), sa paroi externe tendue (rouge). Coupé radialement, il s'ouvre en un secteur presque libre de contraintes. Un angle $\alpha = 0$ voudrait dire qu'il n'y avait pas de contraintes résiduelles.](images/angle-ouverture.svg){fig-alt="À gauche, un anneau fermé coloré du bleu (paroi interne, comprimée) au rouge (paroi externe, tendue), avec un trait de coupe radial ; à droite, l'anneau coupé s'est ouvert en un secteur, et l'angle α du secteur manquant est mesuré au centre de l'arc" width="560"}
+
+Conséquence remarquable : sous la pression physiologique, la contrainte $\sigma_{\theta\theta}$ du chargement (plus forte sur la paroi interne, voir le [chapitre 2](02-contraintes.qmd)) s'ajoute à ces contraintes résiduelles (négatives sur la paroi interne) : la contrainte totale est **beaucoup plus uniforme** dans l'épaisseur. Tout se passe comme si la paroi avait « appris » à répartir l'effort ; l'angle d'ouverture change d'ailleurs en quelques jours lors d'une hypertension, signe d'un remodelage.
+:::
+
 ## Croissance volumique
 
 Si une partie du tissu **grossit**, elle n'est en général plus compatible avec ses voisins et avec ses conditions aux limites. On décompose alors la transformation en deux étapes fictives :
 
-- **en petites transformations** : $\tens{\varepsilon} = \tens{\varepsilon}_c + \tens{\varepsilon}_e$ (croissance + élasticité) ;
+- **en petites transformations** : $\tens{\varepsilon} = \tens{\varepsilon}_g + \tens{\varepsilon}_e$ (croissance, *growth*, + élasticité) ;
 - **en grandes transformations** : $\tens{F} = \tens{F}_e\cdot\tens{F}_g$ — d'abord une croissance libre $\tens{F}_g$ (*growth*), puis une transformation élastique $\tens{F}_e$ qui « recolle » le tout. Seule $\tens{F}_e$ crée des contraintes.
+
+::: {.callout-warning}
+## Une décomposition fictive
+Les deux étapes n'existent pas dans le temps : le tissu ne grossit pas « d'abord librement » puis « se recolle ». Seul $\tens{F}$ est observable ; $\tens{F}_g$ et $\tens{F}_e$ sont des outils de **modélisation** qui séparent ce qui change la quantité de matière de ce qui crée des contraintes. L'état intermédiaire (après $\tens{F}_g$) n'est en général même pas réalisable géométriquement : c'est précisément cette incompatibilité qui crée les contraintes résiduelles.
+:::
 
 ::: {.meca widget="etapes" scenario="croissance"}
 :::
 
 ### Une loi de croissance : l'homéostasie
 
-Quand est-ce que le tissu croît ? Une hypothèse classique est l'**homéostasie** : il existe un état mécanique « optimal », et le tissu croît (ou se résorbe) tant qu'il s'en écarte. Par exemple, pour un taux de croissance $g$ :
+Quand est-ce que le tissu croît ? Une hypothèse classique est l'**homéostasie** : il existe un état mécanique « optimal », et le tissu croît (ou se résorbe) tant qu'il s'en écarte. Par exemple, si $g$ mesure la croissance accumulée (l'épaisseur d'une paroi artérielle, ou l'étirement de croissance contenu dans $\tens{F}_g$) :
 
 $$
-\dot g = A\,(\sigma - \sigma_0),
+\dot g = \frac{\mathrm{d}g}{\mathrm{d}t} = A\,(\sigma - \sigma_0),
 $$
 
-où $\sigma_0$ est la contrainte « cible » et $A$ règle la vitesse d'adaptation.
+où $\sigma$ est une contrainte représentative du tissu (pour l'artère, $\sigma_{\theta\theta}$), $\sigma_0$ la contrainte « cible » et $A > 0$ règle la vitesse d'adaptation : le tissu croît ($\dot g > 0$) quand il est trop sollicité, et se résorbe ($\dot g < 0$) quand il ne l'est pas assez.
 
 ::: {.callout-note}
-## Croissance de deux tissus voisins
-Si un seul de deux tissus collés grossit (figure ci-dessus), les deux se retrouvent comprimés : la croissance **génère des contraintes résiduelles**. C'est un mécanisme important du développement des organes… et de certaines pathologies (tumeurs).
+## Croissance de deux tissus voisins : confinement ou contraintes résiduelles ?
+Dans la figure, B grossit entre deux parois rigides qui l'empêchent de s'étendre : les deux tissus se retrouvent **comprimés**. Ce sont des contraintes de **confinement** : elles viennent des appuis (les parois poussent), comme pour une barre chauffée coincée entre deux murs, et elles disparaîtraient en grande partie si l'on retirait les parois.
+
+Les **contraintes résiduelles** proprement dites subsistent sans aucun appui extérieur : elles apparaissent quand la croissance est incompatible avec le collage lui-même. Si B grossit davantage que A, auquel il est collé, B est comprimé et A tendu le long de leur interface, et ces efforts s'équilibrent entre eux (comme dans la paroi artérielle, plus haut). Les deux mécanismes comptent dans le développement des organes… et dans certaines pathologies (une tumeur qui croît est comprimée par les tissus voisins).
 :::
 
 ## À retenir
@@ -65,7 +100,8 @@ Si un seul de deux tissus collés grossit (figure ci-dessus), les deux se retrou
 ## L'essentiel
 - Remodelage : la mécanique modifie lentement les propriétés (densité, rigidité, fibres), qui modifient à leur tour la réponse mécanique.
 - Contraintes résiduelles : efforts internes auto-équilibrés, révélés quand on coupe.
-- Croissance : $\tens{F} = \tens{F}_e\,\tens{F}_g$ ; l'incompatibilité de la croissance crée des contraintes.
+- Croissance : $\tens{F} = \tens{F}_e\,\tens{F}_g$ (cadre de modélisation, pas deux étapes réelles) ; l'incompatibilité de la croissance crée des contraintes.
+- Artère : l'angle d'ouverture révèle des contraintes résiduelles qui rendent la contrainte plus uniforme dans la paroi.
 :::
 
 ## Pour vérifier
@@ -73,6 +109,16 @@ Si un seul de deux tissus collés grossit (figure ci-dessus), les deux se retrou
 ::: {.callout-note collapse="true"}
 ## Un tissu au repos (aucune force extérieure) peut-il être sous contrainte ?
 Oui : s'il contient des contraintes résiduelles. Les parties tendues et comprimées s'équilibrent entre elles, la résultante est nulle.
+:::
+
+::: {.callout-note collapse="true"}
+## Une hypertension chronique augmente $p$. D'après la loi de Laplace et l'homéostasie, comment la paroi peut-elle réagir ?
+$\sigma_{\theta\theta} \approx p\,r_i/h$ augmente au-dessus de la valeur « cible » $\sigma_0$. Pour la ramener à $\sigma_0$ (homéostasie), la paroi peut **s'épaissir** ($h$ augmente) : c'est l'épaississement de la paroi artérielle observé dans l'hypertension. À l'inverse, si la paroi s'affaiblit et que le rayon augmente (anévrisme), la contrainte augmente encore : le mécanisme devient instable.
+:::
+
+::: {.callout-tip}
+## Pour s'entraîner
+[TD 6 — la vis dans l'os : concentration de contraintes et remodelage](entrainement/td6-concentration.qmd).
 :::
 
 ::: {.callout-note collapse="true"}

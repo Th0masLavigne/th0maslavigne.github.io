@@ -4,9 +4,18 @@ subtitle: "Décrire un changement de forme"
 description: "Configurations, transformation, déplacement, gradient de la transformation F, tenseur des dilatations C, interprétation, volume, Green-Lagrange."
 ---
 
+::: {.objectifs}
+À la fin de ce chapitre, vous savez :
+
+- décrire un changement de forme par la transformation $\vect{\phi}$, le déplacement $\vect{u}$ et le gradient $\tens{F}$ ;
+- expliquer pourquoi $\tens{F}$ contient les rotations et $\tens{C} = \trans{\tens{F}}\tens{F}$ non ;
+- interpréter chaque terme de $\tens{C}$ (dilatations, glissements) et calculer la variation de volume $J$ ;
+- calculer les dilatations d'une paroi artérielle qui se gonfle.
+:::
+
 ## Rappel : du ressort au solide
 
-Pour un ressort, $\vect{F} = k\,(\vect{x} - \vect{x}_0)$ : la force est proportionnelle à l'**écart à la position d'équilibre**. Pour un solide :
+Pour un ressort, la force qu'il faut exercer pour le maintenir allongé est $\vect{F} = k\,(\vect{x} - \vect{x}_0)$ (le ressort, lui, tire en sens inverse) : elle est proportionnelle à l'**écart à la position d'équilibre**. Pour un solide :
 
 - la force devient la **contrainte** : $\vect{F} \;\to\; \tens{\sigma}$, avec $\vect{T} = \tens{\sigma}\cdot\vect{n}$ et $\vect{F} = \iint \tens{\sigma}\cdot\vect{n}\,\mathrm{d}S$ ([chapitre 2](02-contraintes.qmd)) ;
 - l'allongement devient la **déformation** : $\vect{x} - \vect{x}_0 \;\to\; \tens{C}$ ou $\tens{\varepsilon}$ (ce chapitre et le suivant).
@@ -18,7 +27,7 @@ On compare deux états de l'objet :
 - la **configuration de référence** (non déformée) : un point matériel y est repéré par $\vect{X}$, dans la base $(\vect{E}_x, \vect{E}_y, \vect{E}_z)$ ;
 - la **configuration actuelle** (déformée) : le même point est en $\vect{x}$, dans la base $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$.
 
-La **transformation** $\phi$ envoie chaque point de la référence sur sa position actuelle :
+La **transformation** $\vect{\phi}$ envoie chaque point de la référence sur sa position actuelle :
 
 $$
 \vect{x} = \vect{\phi}(\vect{X}, t).
@@ -111,10 +120,10 @@ $$
 \qquad\text{peut être}\neq 0.
 $$
 
-Si l'angle entre $\vect{a}$ et $\vect{b}$ vaut $\tfrac{\pi}{2} - \theta$ ($\theta$ : **angle de glissement**), alors $\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\,\lVert\vect{b}\rVert\,\sin\theta$ avec $\lVert\vect{a}\rVert = \lambda_y L_y$ et $\lVert\vect{b}\rVert = \lambda_x L_x$ :
+Si l'angle entre $\vect{a}$ et $\vect{b}$ vaut $\tfrac{\pi}{2} - \gamma$ ($\gamma$ : **angle de glissement**), alors $\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\,\lVert\vect{b}\rVert\,\sin\gamma$ avec $\lVert\vect{a}\rVert = \lambda_y L_y$ et $\lVert\vect{b}\rVert = \lambda_x L_x$ :
 
 $$
-\sin\theta = \frac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}.
+\sin\gamma = \frac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}.
 $$
 
 | Terme | Signification |
@@ -145,6 +154,34 @@ $$
 
 $J > 1$ : le volume augmente ; $J < 1$ : il diminue ; $J = 1$ : transformation **isochore** (matériau incompressible, comme beaucoup de tissus mous gorgés d'eau).
 
+::: {.callout-note}
+## Incompressible… aux temps courts
+Un tissu mou est surtout fait d'eau, presque incompressible : sous une charge rapide, son volume change très peu ($J \approx 1$). Mais cette eau peut **s'écouler** à travers le réseau solide (collagène, protéoglycanes). Sous une charge maintenue, le tissu perd du fluide et son volume diminue lentement : le cartilage s'amincit au cours de la journée, un tendon étiré s'amincit plus que ne le voudrait l'incompressibilité. L'hypothèse $J = 1$ est donc une approximation, valable aux temps courts. Des modèles **poroélastiques** (un squelette solide déformable traversé par un fluide) captent cet écoulement, et le comportement apparent qui en résulte dépend du temps : le tissu continue de se déformer sous une charge constante, et sa contrainte diminue sous une déformation constante.
+:::
+
+::: {.fil-rouge}
+Cas d'étude : l'artère qui se gonfle
+
+Dans la paroi, on travaille en coordonnées cylindriques $(r, \theta, z)$, avec la base locale $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$ du [chapitre 2](02-contraintes.qmd#cartographies). Un point au rayon $R$ (au repos) passe au rayon $r$ sous pression ; le vaisseau peut aussi être allongé selon son axe : un segment de longueur $L$ au repos mesure $\ell$ dans le corps.
+
+![Un anneau mince de matière, de rayon $R$ et d'épaisseur $\mathrm{d}R$ au repos, passe au rayon $r$ et à l'épaisseur $\mathrm{d}r$ sous pression ; un segment de longueur $L$ devient $\ell$. Même volume de matière, plus grand rayon et plus long : la paroi s'amincit.](images/artere-gonflement.svg){fig-alt="Deux coupes d'artère : au repos, un anneau mince de rayon R et d'épaisseur dR est surligné dans la paroi ; sous pression, la paroi est plus grande et plus mince, l'anneau a le rayon r et l'épaisseur dr. En dessous, un segment de longueur L devient un segment plus long de longueur ℓ." width="560"}
+
+Dans la base $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$, sans torsion, la transformation est diagonale :
+
+$$
+\tens{F} = \begin{bmatrix}\lambda_r & 0 & 0\\ 0 & \lambda_\theta & 0\\ 0 & 0 & \lambda_z\end{bmatrix},
+\qquad
+\lambda_\theta = \frac{r}{R}, \qquad \lambda_z = \frac{\ell}{L}, \qquad \lambda_r = \frac{\mathrm{d}r}{\mathrm{d}R}.
+$$
+
+- $\lambda_\theta = r/R$ : le cercle de rayon $R$ devient un cercle de rayon $r$, son périmètre est multiplié par $r/R$.
+- $\lambda_r = \mathrm{d}r/\mathrm{d}R$ : l'épaisseur d'un anneau mince de matière est multipliée par $\mathrm{d}r/\mathrm{d}R$.
+- Les artères sont **étirées selon leur axe** dans le corps ($\lambda_z = \ell/L$ souvent entre 1,1 et 1,5) : une artère prélevée se **rétracte** ; c'est déjà une précontrainte (chapitre 7).
+- La paroi est quasi incompressible : $J = \lambda_r\,\lambda_\theta\,\lambda_z \approx 1$. Si le rayon augmente, la paroi **s'amincit** : $\lambda_r \approx 1/(\lambda_\theta\,\lambda_z) < 1$.
+
+Les directions $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$ sont ici les **directions principales** de $\tens{C}$ : pas de glissement entre elles.
+:::
+
 ## Le tenseur de Green-Lagrange
 
 On rencontre souvent
@@ -156,7 +193,7 @@ $$
 par exemple :
 
 $$
-e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\frac{\ell_x^2}{L_x^2} - 1\right).
+e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1\right).
 $$
 
 - **Avantage** : $\tens{e} = \tens{0}$ quand il ne se passe rien (alors que $\tens{C} = \Id$).
@@ -182,6 +219,16 @@ $\tens{F}$ est la matrice de rotation (différente de $\Id$), mais $\tens{C} = \
 ::: {.callout-note collapse="true"}
 ## $C_{xx} = 1$ en un point. Le segment selon $\vect{E}_x$ est-il resté horizontal ?
 Pas forcément : $C_{xx} = 1$ dit seulement que sa **longueur** n'a pas changé. Il a pu tourner, et former un autre angle avec ses voisins ($C_{xy} \neq 0$).
+:::
+
+::: {.callout-note collapse="true"}
+## Une artère de rayon intérieur 10 mm passe à 11 mm sous pression, sans s'allonger. Que valent $\lambda_\theta$ sur la paroi interne et, si la paroi est incompressible, $\lambda_r$ ?
+$\lambda_\theta = 11/10 = 1{,}1$, $\lambda_z = 1$, donc, sur la paroi interne, $\lambda_r \approx 1/1{,}1 \approx 0{,}91$ : la paroi s'y amincit d'environ 9 %. Le carré de l'étirement circonférentiel, $C_{\theta\theta} = 1{,}21$.
+:::
+
+::: {.callout-tip}
+## Pour s'entraîner
+[TD 2 — un patch de peau suivi par trois marqueurs](entrainement/td2-deformations.qmd).
 :::
 
 ::: {.callout-note collapse="true"}

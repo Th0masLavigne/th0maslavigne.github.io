@@ -22,25 +22,25 @@
   let uid = 0;
 
   const STEPS = [
-    { name: "Objet chargé", g: { cut: 0, sep: 0, inner: 0, zoom: 0, nrm: 0, force: 0 },
-      text: function (U) { return "Un objet (organe, échantillon de tissu…) soumis à des <b>efforts extérieurs</b> " + U.fm("\\vec{F}_1") + ", " + U.fm("\\vec{F}_2") + "…"; } },
-    { name: "Coupure", g: { cut: 1, sep: 1, inner: 0, zoom: 0, nrm: 0, force: 0 },
-      text: function () { return "On le <b>coupe par la pensée</b> en deux parties. Pour que la partie I reste en équilibre, la partie II doit agir sur elle à travers la coupure."; } },
-    { name: "Efforts intérieurs", g: { cut: 1, sep: 1, inner: 1, zoom: 0, nrm: 0, force: 0 },
-      text: function () { return "Ces actions sont <b>réparties sur toute la surface de coupure</b> : ce sont les efforts intérieurs."; } },
-    { name: "Zoom", g: { cut: 1, sep: 1, inner: 0.35, zoom: 1, nrm: 0, force: 0 },
-      text: function (U) { return "Zoomons sur une <b>petite facette</b> de la coupure, de surface " + U.fm("dS") + "."; } },
-    { name: "Normale", g: { cut: 1, sep: 1, inner: 0.35, zoom: 1, nrm: 1, force: 0 },
-      text: function (U) { return "La facette est repérée par sa <b style='color:var(--mw-n)'>normale</b> " + U.fm("\\vec{n}") +
-        " : perpendiculaire à la facette, <b>unitaire</b> (" + U.fm("‖\\vec{n}‖ = 1") + "), orientée vers l'extérieur de la partie I."; } },
-    { name: "Vecteur contrainte", g: { cut: 1, sep: 1, inner: 0.35, zoom: 1, nrm: 1, force: 1 },
-      text: function (U) { return "La matière de l'autre côté exerce sur la facette une petite force <b style='color:var(--mw-T)'>" + U.fm("d\\vec{F}") + "</b>. " +
-        "Le <b>vecteur contrainte</b> est cette force par unité de surface : <b>" + U.fm("\\vec{T} = d\\vec{F} / dS") + "</b>."; } }
+    { name: MW.T("Objet chargé"), g: { cut: 0, sep: 0, inner: 0, zoom: 0, nrm: 0, force: 0 },
+      text: function (U) { return MW.T("Un objet (organe, échantillon de tissu…) soumis à des <b>efforts extérieurs</b> ") + U.fm("\\vec{F}_1") + ", " + U.fm("\\vec{F}_2") + "…"; } },
+    { name: MW.T("Coupure"), g: { cut: 1, sep: 1, inner: 0, zoom: 0, nrm: 0, force: 0 },
+      text: function () { return MW.T("On le <b>coupe par la pensée</b> en deux parties. Pour que la partie I reste en équilibre, la partie II doit agir sur elle à travers la coupure."); } },
+    { name: MW.T("Efforts intérieurs"), g: { cut: 1, sep: 1, inner: 1, zoom: 0, nrm: 0, force: 0 },
+      text: function () { return MW.T("Ces actions sont <b>réparties sur toute la surface de coupure</b> : ce sont les efforts intérieurs."); } },
+    { name: MW.T("Zoom"), g: { cut: 1, sep: 1, inner: 0.35, zoom: 1, nrm: 0, force: 0 },
+      text: function (U) { return MW.T("Zoomons sur une <b>petite facette</b> de la coupure, de surface ") + U.fm("dS") + "."; } },
+    { name: MW.T("Normale"), g: { cut: 1, sep: 1, inner: 0.35, zoom: 1, nrm: 1, force: 0 },
+      text: function (U) { return MW.T("La facette est repérée par sa <b style='color:var(--mw-n)'>normale</b> ") + U.fm("\\vec{n}") +
+        MW.T(" : perpendiculaire à la facette, <b>unitaire</b> (") + U.fm("‖\\vec{n}‖ = 1") + MW.T("), orientée vers l'extérieur de la partie I."); } },
+    { name: MW.T("Vecteur contrainte"), g: { cut: 1, sep: 1, inner: 0.35, zoom: 1, nrm: 1, force: 1 },
+      text: function (U) { return MW.T("La matière de l'autre côté exerce sur la facette une petite force <b style='color:var(--mw-T)'>") + U.fm("d\\vec{F}") + "</b>. " +
+        MW.T("Le <b>vecteur contrainte</b> est cette force par unité de surface : <b>") + U.fm("\\vec{T} = d\\vec{F} / dS") + "</b>."; } }
   ];
 
   MW.register("coupure", function (root, opts, U) {
     const id = "mwcut" + (uid++);
-    const F = U.frame(root, "Coupons (par la pensée) un objet chargé", "◂ ▸ pour avancer pas à pas");
+    const F = U.frame(root, MW.T("Coupons (par la pensée) un objet chargé"), MW.T("◂ ▸ pour avancer pas à pas"));
     F.body.removeChild(F.panel);
     F.draw.style.maxWidth = "680px"; F.draw.style.flexBasis = "100%";
     const W = 640, Hh = 360;
@@ -228,10 +228,10 @@
       };
       timer = setTimeout(step, 900);
     }
-    const prev = { label: "◂ Précédent", click: function () { stopAuto(); go(k - 1); } };
-    const next = { label: "Suivant ▸", click: function () { stopAuto(); go(k + 1); } };
-    const play = { label: "▶ Animer", click: function () { if (timer) stopAuto(); else autoplay(); } };
-    F.buttons(F.foot, [prev, next, play, { label: "↺", title: "Recommencer", click: function () { stopAuto(); go(0, 500); } }]);
+    const prev = { label: MW.T("◂ Précédent"), click: function () { stopAuto(); go(k - 1); } };
+    const next = { label: MW.T("Suivant ▸"), click: function () { stopAuto(); go(k + 1); } };
+    const play = { label: MW.T("▶ Animer"), click: function () { if (timer) stopAuto(); else autoplay(); } };
+    F.buttons(F.foot, [prev, next, play, { label: "↺", title: MW.T("Recommencer"), click: function () { stopAuto(); go(0, 500); } }]);
     draw(cur); go(0, 1);
 
     // play once automatically the first time the figure is seen

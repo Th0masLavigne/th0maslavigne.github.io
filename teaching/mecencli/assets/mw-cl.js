@@ -17,7 +17,7 @@
   const MW = window.MW;
 
   MW.register("conditions-limites", function (root, opts, U) {
-    const F = U.frame(root, "Conditions aux limites : que se passe-t-il sur chaque bord ?", "Survolez une zone du bord");
+    const F = U.frame(root, MW.T("Conditions aux limites : que se passe-t-il sur chaque bord ?"), MW.T("Survolez une zone du bord"));
     F.body.removeChild(F.panel);
     F.draw.style.maxWidth = "560px"; F.draw.style.flexBasis = "100%";
     const svg = F.svg(520, 330);
@@ -93,26 +93,26 @@
     tag(A[0] - 36, A[1] + 8, "1", "var(--mw-u)");
     tag(wallX + 52, (C[1] + D[1]) / 2, "3", "var(--mw-shear)");
     tag(Fp[0] - 34, Fp[1] - 16, "2", "var(--mw-T)");
-    U.svgText(svg, 52, 160, "bord", { cls: "ui", anchor: "middle" });
-    U.svgText(svg, 52, 174, "libre", { cls: "ui", anchor: "middle" });
-    U.svgText(svg, 236, 180, "solide", { cls: "ui" }).style.fontSize = "13px";
+    U.svgText(svg, 52, 160, MW.T("bord", "free"), { cls: "ui", anchor: "middle" });
+    U.svgText(svg, 52, 174, MW.T("libre", "edge"), { cls: "ui", anchor: "middle" });
+    U.svgText(svg, 236, 180, MW.T("solide"), { cls: "ui" }).style.fontSize = "13px";
 
     /* ---------- texts ---------- */
     const TXT = {
-      "1": function () { return "<b style='color:var(--mw-u)'>① Encastrement</b> : le bord est collé à un support fixe. " +
-        "On impose le <b>déplacement</b> dans toutes les directions : " + U.fm("\\vec{u} = \\vec{0}") + ". L'effort exercé par le support est une inconnue."; },
-      "2": function () { return "<b style='color:var(--mw-T)'>② Pression d'un fluide</b> : on impose le <b>vecteur contrainte</b> " +
-        U.fm("\\vec{T} = −p \\vec{n}") + ", perpendiculaire au bord et dirigé vers l'intérieur (" + U.fm("\\vec{n}") + " est sortante, d'où le signe −). Le déplacement de ce bord est une inconnue."; },
-      "3": function () { return "<b style='color:var(--mw-shear)'>③ Appui glissant</b> : le bord ne peut pas traverser le mur, " + U.fm("u_n = \\vec{u}·\\vec{n} = 0") +
-        " (déplacement imposé selon " + U.fm("\\vec{n}") + "), mais il glisse librement le long, sans frottement (effort tangentiel nul, imposé selon " + U.fm("\\vec{t}") + ")."; },
-      "0": function () { return "<b>Bord libre</b> : rien n'est imposé, aucun contact : " + U.fm("\\vec{T} = \\tens{σ}·\\vec{n} = \\vec{0}") + "."; }
+      "1": function () { return MW.T("<b style='color:var(--mw-u)'>① Encastrement</b> : le bord est collé à un support fixe. ") +
+        MW.T("On impose le <b>déplacement</b> dans toutes les directions : ") + U.fm("\\vec{u} = \\vec{0}") + MW.T(". L'effort exercé par le support est une inconnue."); },
+      "2": function () { return MW.T("<b style='color:var(--mw-T)'>② Pression d'un fluide</b> : on impose le <b>vecteur contrainte</b> ") +
+        U.fm("\\vec{T} = −p \\vec{n}") + MW.T(", perpendiculaire au bord et dirigé vers l'intérieur (") + U.fm("\\vec{n}") + MW.T(" est sortante, d'où le signe −). Le déplacement de ce bord est une inconnue."); },
+      "3": function () { return MW.T("<b style='color:var(--mw-shear)'>③ Appui glissant</b> : le bord ne peut pas traverser le mur, ") + U.fm("u_n = \\vec{u}·\\vec{n} = 0") +
+        MW.T(" (déplacement imposé selon ") + U.fm("\\vec{n}") + MW.T("), mais il glisse librement le long, sans frottement (effort tangentiel nul, imposé selon ") + U.fm("\\vec{t}") + ")."; },
+      "0": function () { return MW.T("<b>Bord libre</b> : rien n'est imposé, aucun contact : ") + U.fm("\\vec{T} = \\tens{σ}·\\vec{n} = \\vec{0}") + "."; }
     };
     const status = F.status(F.foot);
     const row = F.buttons(F.foot, [
-      { label: "① Encastrement", click: function () { show("1"); } },
-      { label: "② Pression", click: function () { show("2"); } },
-      { label: "③ Appui glissant", click: function () { show("3"); } },
-      { label: "Bord libre", click: function () { show("0"); } }
+      { label: MW.T("① Encastrement"), click: function () { show("1"); } },
+      { label: MW.T("② Pression"), click: function () { show("2"); } },
+      { label: MW.T("③ Appui glissant"), click: function () { show("3"); } },
+      { label: MW.T("Bord libre"), click: function () { show("0"); } }
     ]);
     const order = ["1", "2", "3", "0"];
     function show(k) {
@@ -131,7 +131,7 @@
       press.forEach(function (a) { a.g.style.opacity = 1; }); nArr.g.style.opacity = 1; nLab.style.opacity = 1;
       [slideA, slideB].forEach(function (a) { a.g.style.opacity = 1; });
       Array.prototype.forEach.call(row.children, function (b) { b.classList.remove("active"); });
-      status.innerHTML = "Pour chaque morceau du bord et <b>chaque direction</b>, on impose <b>soit</b> un déplacement, <b>soit</b> un vecteur contrainte. Survolez une zone.";
+      status.innerHTML = MW.T("Pour chaque morceau du bord et <b>chaque direction</b>, on impose <b>soit</b> un déplacement, <b>soit</b> un vecteur contrainte. Survolez une zone.");
     }
     svg.addEventListener("pointerleave", reset);
     reset();

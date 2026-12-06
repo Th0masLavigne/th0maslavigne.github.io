@@ -33,8 +33,28 @@
   const MW = (window.MW = window.MW || {});
   MW.register = function (name, fn) { registry[name] = fn; };
 
+  /* ---------- language ----------
+     The figures are written in French. On English pages (<html lang="en">),
+     MW.T("texte") returns the English text found in mw-i18n.js (MW.EN);
+     MW.T("texte", "text") gives the English text directly.            */
+  MW.LANG = /^en/i.test(document.documentElement.lang || "") ? "en" : "fr";
+  MW.EN = MW.EN || {};
+  const missing = new Set();
+  MW.T = function (fr, en) {
+    if (MW.LANG !== "en") return fr;
+    if (en !== undefined) return en;
+    const t = MW.EN[fr];
+    if (t === undefined) {
+      if (!missing.has(fr)) { missing.add(fr); console.warn("[meca-widgets] missing English text:", JSON.stringify(fr)); }
+      return fr;
+    }
+    return t;
+  };
+  MW.DEC = MW.LANG === "en" ? "." : ",";     // decimal separator of displayed numbers
+
   const SVGNS = "http://www.w3.org/2000/svg";
   const U = (MW.U = {});
+  U.T = MW.T; U.LANG = MW.LANG;
 
   /* ---------- DOM helpers ---------- */
   U.h = function (tag, attrs, children) {
@@ -123,9 +143,9 @@
         U.s("tspan", { "baseline-shift": "super", "font-size": "70%" }, t).textContent = p.slice(1);
       } else {
         // single letters (variables) in italics, words and symbols upright
-        p.split(/([A-Za-zα-ωΑ-Ωℓ]+)/).forEach(function (q) {
+        p.split(/([A-Za-zα-ωΑ-Ωϕℓ]+)/).forEach(function (q) {
           if (!q) return;
-          const it = /^[A-Za-zα-ωΑ-Ωℓ]$/.test(q);
+          const it = /^[A-Za-zα-ωΑ-Ωϕℓ]$/.test(q);
           U.s("tspan", { "font-style": it ? "italic" : "normal" }, t).textContent = q;
         });
       }
@@ -235,11 +255,34 @@
       el.addEventListener("pointerup", up);
       el.addEventListener("pointercancel", up);
     });
+    /* Keyboard: the same element can be moved with the arrow keys (Shift: larger
+       steps), so that every figure can be used without a mouse. The move is fed to
+       the same callbacks as a drag, from the current centre of the element. */
+    if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "0");
+    if (!el.hasAttribute("aria-label")) {
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", MW.T("Élément déplaçable : flèches du clavier pour le déplacer (Maj : pas plus grand)",
+        "Movable element: use the arrow keys to move it (Shift: larger steps)"));
+    }
+    const KEYS = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    el.addEventListener("keydown", function (e) {
+      const k = KEYS[e.key];
+      if (!k) return;
+      e.preventDefault();
+      const r = el.getBoundingClientRect(), step = e.shiftKey ? 16 : 4;
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const fake = function (cx, cy) { return { clientX: cx, clientY: cy, shiftKey: e.shiftKey, keyboard: true, preventDefault: function () {} }; };
+      const a = fake(x, y), b = fake(x + k[0] * step, y + k[1] * step);
+      if (onStart) onStart(U.svgPoint(svg, a), a);
+      onMove(U.svgPoint(svg, b), b);
+      if (onEnd) onEnd(U.svgPoint(svg, b), b);
+    });
   };
 
   /* ---------- animation ---------- */
   U.ease = function (t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; };
   U.tween = function (ms, step, done, linear) {   // linear = true: no easing (e.g. a time axis)
+    if (U.reduceMotion()) ms = 1;                  // "reduce motion" setting of the system: jump to the end
     const t0 = performance.now();
     let stop = false;
     function f(now) {
@@ -372,6 +415,60 @@
     return F;
   };
 
+  /* ---------- colour maps (fields of stress / strain) ----------
+     U.cmap("div")(t)  t ∈ [−1, 1] → colour: blue (compression, < 0) →
+                       light grey (0) → red (tension, > 0)
+     U.cmap("seq")(t)  t ∈ [0, 1]  → light → dark purple (σ_VM, τ_max…)
+     Interpolated in OKLab (perceptually even); same ramps in dark mode,
+     a map is read like a picture. U.colorbar(kind) → gradient element.  */
+  function hex2lin(h) {
+    const n = parseInt(h.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) {
+      v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return c;
+  }
+  function lin2oklab(c) {
+    const l = Math.cbrt(0.4122214708 * c[0] + 0.5363325363 * c[1] + 0.0514459929 * c[2]);
+    const m = Math.cbrt(0.2119034982 * c[0] + 0.6806995451 * c[1] + 0.1073969566 * c[2]);
+    const s = Math.cbrt(0.0883024619 * c[0] + 0.2817188376 * c[1] + 0.6299787005 * c[2]);
+    return [0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s,
+            1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s,
+            0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s];
+  }
+  function oklab2css(L) {
+    const l = Math.pow(L[0] + 0.3963377774 * L[1] + 0.2158037573 * L[2], 3);
+    const m = Math.pow(L[0] - 0.1055613458 * L[1] - 0.0638541728 * L[2], 3);
+    const s = Math.pow(L[0] - 0.0894841775 * L[1] - 1.2914855480 * L[2], 3);
+    const c = [4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+              -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+              -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s].map(function (v) {
+      v = Math.max(0, Math.min(1, v));
+      return Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055)); });
+    return "rgb(" + c.join(",") + ")";
+  }
+  const RAMPS = {
+    div: [[-1, "#0b3c6e"], [-0.5, "#3d93cf"], [0, "#ececea"], [0.5, "#e3826a"], [1, "#8c2512"]],
+    seq: [[0, "#f3eef7"], [0.5, "#b07cc6"], [1, "#4b1665"]]
+  };
+  const rampCache = {};
+  U.cmap = function (kind) {
+    if (rampCache[kind]) return rampCache[kind];
+    const st = RAMPS[kind].map(function (p) { return [p[0], lin2oklab(hex2lin(p[1]))]; });
+    const lo = st[0][0], hi = st[st.length - 1][0];
+    const f = function (t) {
+      t = Math.max(lo, Math.min(hi, isFinite(t) ? t : 0));
+      let k = 1; while (k < st.length - 1 && t > st[k][0]) k++;
+      const a = st[k - 1], b = st[k], w = (t - a[0]) / (b[0] - a[0]);
+      return oklab2css([0, 1, 2].map(function (i) { return a[1][i] + w * (b[1][i] - a[1][i]); }));
+    };
+    rampCache[kind] = f;
+    return f;
+  };
+  U.colorbar = function (kind) {
+    const f = U.cmap(kind), lo = kind === "seq" ? 0 : -1, stops = [];
+    for (let i = 0; i <= 16; i++) { const t = lo + (1 - lo) * i / 16; stops.push(f(t) + " " + (100 * i / 16).toFixed(1) + "%"); }
+    return "linear-gradient(90deg, " + stops.join(", ") + ")";
+  };
+
   /* Display helpers for a scalar component (no numbers shown!)
      state(v, kind): kind "normal" → pos/neg, "shear" → shear, otherwise "on" */
   U.EPS = 0.04;
@@ -392,13 +489,30 @@
       for (let c = node.firstChild; c; c = c.nextSibling) frenchText(c);
     }
   }
+  /* English pages: the French spacing kept in some texts (" : ", « … »)
+     is turned into English punctuation; formulas (.mw-m) are left alone
+     (σ : ε is a double contraction).                                     */
+  const ENGLISH = MW.LANG === "en";
+  function englishText(node) {
+    if (node.nodeType === 3) {
+      const p = node.parentNode;
+      if (p && p.closest && p.closest(".mw-m")) return;
+      const v = node.nodeValue;
+      const w = v.replace(/[ \u00A0\u202F]+([:;!?])(?=\s|$|<)/g, "$1").replace(/«[ \u00A0]?/g, "“").replace(/[ \u00A0]?»/g, "”");
+      if (w !== v) node.nodeValue = w;
+    } else if (node.nodeType === 1) {
+      if (node.classList && node.classList.contains("mw-m")) return;
+      for (let c = node.firstChild; c; c = c.nextSibling) englishText(c);
+    }
+  }
   U.frenchTypo = function (root) {
-    if (!FRENCH || !("MutationObserver" in window)) return;
-    frenchText(root);
+    if ((!FRENCH && !ENGLISH) || !("MutationObserver" in window)) return;
+    const fix = FRENCH ? frenchText : englishText;
+    fix(root);
     new MutationObserver(function (records) {
       records.forEach(function (r) {
-        if (r.type === "characterData") frenchText(r.target);
-        else r.addedNodes.forEach(frenchText);
+        if (r.type === "characterData") fix(r.target);
+        else r.addedNodes.forEach(fix);
       });
     }).observe(root, { subtree: true, childList: true, characterData: true });
   };
@@ -410,7 +524,7 @@
       const name = U.attr(root, "widget", "");
       const fn = registry[name];
       if (!fn) {
-        root.insertAdjacentHTML("afterbegin", '<p class="mw-noscript">Figure interactive « ' + name + " » introuvable.</p>");
+        root.insertAdjacentHTML("afterbegin", MW.T('<p class="mw-noscript">Figure interactive « ' + name + " » introuvable.</p>", '<p class="mw-noscript">Interactive figure “' + name + '” not found.</p>'));
         return;
       }
       root._mwDone = true;
@@ -418,11 +532,14 @@
       Array.prototype.forEach.call(root.attributes, function (a) { opts[a.name.replace(/^data-/, "")] = a.value; });
       try { fn(root, opts, U); U.frenchTypo(root); } catch (err) {
         console.error("[meca-widgets] " + name, err);
-        root.insertAdjacentHTML("beforeend", '<p class="mw-noscript">Erreur dans la figure « ' + name + " ».</p>");
+        root.insertAdjacentHTML("beforeend", MW.T('<p class="mw-noscript">Erreur dans la figure « ' + name + " ».</p>", '<p class="mw-noscript">Error in the figure “' + name + '”.</p>'));
       }
     });
   }
   MW.start = start;
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
-  else setTimeout(start, 0);
+  // pages that load the scripts one by one (loader in _metadata.yml) call MW.start() at the end
+  if (!window.MW_DEFER_START) {
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
+    else setTimeout(start, 0);
+  }
 })();

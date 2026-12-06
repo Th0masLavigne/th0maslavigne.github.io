@@ -1,0 +1,128 @@
+---
+title: "Exercise 5 — Identifying a constitutive law"
+subtitle: "J-shaped curve of a tendon, true stress, neo-Hookean, relaxation"
+description: "Interactive problem set: read a tendon tensile curve (toe region, modulus), nominal and true stress, identify a neo-Hookean parameter and the parameters of a Zener model from a relaxation test."
+---
+
+::: {.td-meta}
+[≈ 1 h]{} [Chapter 6](../06-comportement.qmd) [J-shaped curve · modulus · true stress · hyperelasticity · viscoelasticity]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** A tendon sample was excised (gauge length $L_0 = 50$ mm, initial cross-section $S_0 = 10$ mm²) and a slow tensile test was performed. The measurements (exercise data, representative of a tendon):
+
+| Elongation $\Delta L$ (mm) | 0 | 0.5 | 1.0 | 1.5 | 2.0 | 2.5 | 3.0 | 3.5 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Force $F$ (N) | 0 | 20 | 70 | 180 | 300 | 420 | 540 | 660 |
+:::
+
+## 1. From force to stress
+
+For $\Delta L = 2.5$ mm:
+
+- strain $\varepsilon = \Delta L / L_0 =$ []{.rep v="0.05" tol="1%"}
+- **nominal** stress $\sigma_{\text{nom}} = F / S_0 =$ []{.rep v="42" tol="1%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\varepsilon = 2.5/50 = 0.05$ (5 %) and $\sigma_{\text{nom}} = 420/10 = 42$ MPa (N/mm²). Plotting $\sigma_{\text{nom}}$ against $\varepsilon$ for all points: 0; 2; 7; 18; 30; 42; 54; 66 MPa for 0 to 7 %.
+:::
+
+## 2. Reading the J-shaped curve
+
+::: {.qcm}
+Up to about which strain does the **toe region** (where the stiffness increases) extend?
+
+- [ ] Up to 0.5 %.
+- [x] Up to 2 % to 3 %.
+- [ ] Up to 7 %: the whole curve is nonlinear.
+
+::: {.explication}
+The stress increments between successive points are 2, 5, 11, 12, 12, 12, 12 MPa: the slope increases up to 2–3 %, then stays constant. Beyond that, all the fibres are recruited.
+:::
+:::
+
+Young's modulus in the linear region (between 4 % and 6 %): $E = \dfrac{\Delta\sigma}{\Delta\varepsilon} =$ []{.rep v="1200" tol="3%" u="MPa"}
+
+::: {.qcm}
+A colleague computes "the modulus" as $\sigma/\varepsilon$ at the 2 % point. What do they get, and what should we think?
+
+- [x] 350 MPa: far too low, because the toe region is not representative of the stiffness of the fibres.
+- [ ] 1,200 MPa: it is the same thing.
+- [ ] 7,000 MPa: they forgot to divide by the cross-section.
+
+::: {.explication}
+$7/0.02 = 350$ MPa. For a J-shaped curve, there is no single "modulus": the region (toe or linear) and the method must be stated. Two studies that do not state them cannot be compared.
+:::
+:::
+
+## 3. Nominal or true stress?
+
+If the tendon is assumed incompressible (an approximation: a stretched tendon loses some water, see the note in [chapter 3](../03-deformations.qmd)), its cross-section decreases as it lengthens: $S = S_0/\lambda$, with $\lambda = 1 + \varepsilon$.
+
+**True** stress at 7 %: $\sigma_{\text{true}} = F/S = \lambda\,\sigma_{\text{nom}} =$ []{.rep v="70.6" tol="1%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\sigma_{\text{true}} = 1.07 \times 66 \approx 70.6$ MPa: a 7 % difference. For a tendon, the difference remains moderate; for skin or a vessel stretched by 50 %, it reaches 50 %. Always state which one is plotted.
+:::
+
+## 4. A soft tissue: the neo-Hookean model
+
+A sample of soft (incompressible) tissue is stretched up to $\lambda = 1.2$; we measure $\sigma_{\text{nom}} = 6$ kPa. For the incompressible neo-Hookean model, in uniaxial tension (formula derived in [chapter 6](../06-comportement.qmd#hyperelasticite), from the energy $\psi$):
+$$
+\sigma_{\text{nom}} = 2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right).
+$$
+
+- Parameter $c_1 =$ []{.rep v="5.934" tol="2%" u="kPa"}
+- In small strains, $E = 6\,c_1 =$ []{.rep v="35.6" tol="2%" u="kPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\lambda - 1/\lambda^2 = 1.2 - 0.694 = 0.506$, so $c_1 = 6/(2 \times 0.506) \approx 5.93$ kPa and $E \approx 35.6$ kPa. (Expanding for small $\lambda = 1 + \varepsilon$: $\lambda - 1/\lambda^2 \approx 3\varepsilon$, so $\sigma \approx 6c_1\,\varepsilon$: this is where $E = 6c_1$ comes from, with $\nu = 0.5$.)
+:::
+
+::: {.qcm}
+With this single measurement, have we "identified" the constitutive law of the tissue?
+
+- [ ] Yes: the parameter is uniquely determined.
+- [x] No: one point is enough to fit one parameter, not to check that the model is the right one; other tests are needed (other stretches, biaxial, shear).
+- [ ] Yes, provided the tissue is incompressible.
+
+::: {.explication}
+Fitting is not validating. A connective tissue follows a J-shaped curve that the neo-Hookean model does not reproduce: the same $c_1$ will poorly predict the response at $\lambda = 1.5$. The model must **predict** tests that were not used to fit it.
+:::
+:::
+
+## 5. Relaxation and the Zener model
+
+A strain $\varepsilon_0 = 0.1$ is suddenly imposed on a cartilage sample, then held. The stress is 30 kPa just after the step, 22.4 kPa after 20 s, and tends to 18 kPa.
+
+The Zener model gives $\sigma(t) = \varepsilon_0\left(E_\infty + E_1\,e^{-t/\tau}\right)$.
+
+- $E_\infty =$ []{.rep v="180" tol="1%" u="kPa"}; $E_1 =$ []{.rep v="120" tol="1%" u="kPa"}
+- Characteristic time $\tau =$ []{.rep v="19.93" tol="3%" u="s"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+As $t \to \infty$: $\varepsilon_0 E_\infty = 18$ kPa, so $E_\infty = 180$ kPa. At $t = 0^+$: $\varepsilon_0(E_\infty + E_1) = 30$ kPa, so $E_1 = 120$ kPa. At $t = 20$ s: $e^{-20/\tau} = (22.4 - 18)/12 \approx 0.367$, so $\tau = -20/\ln 0.367 \approx 20$ s.
+:::
+
+::: {.meca widget="viscoelasticite" modele="zener" essai="relaxation"}
+Relaxation of the Zener model: step, decay within a few $\tau$, plateau $E_\infty\,\varepsilon_0$.
+:::
+
+::: {.qcm}
+The test is repeated, imposing the same strain **in 1 s** instead of instantaneously, then **in 10 min**. Is the measured stress peak the same?
+
+- [ ] Yes, the final strain is the same.
+- [x] No: loaded in 1 s (≪ τ), the peak is close to 30 kPa; loaded in 10 min (≫ τ), the tissue has time to relax and the peak stays close to 18 kPa.
+- [ ] No: the peak is larger when loading slowly.
+
+::: {.explication}
+For a viscoelastic material, the response depends on the rate: a test curve without the loading rate is incomplete. This is also why cartilage protects the joint during an impact (it is stiff) while deforming under a sustained load.
+:::
+:::

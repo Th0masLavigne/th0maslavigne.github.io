@@ -1,0 +1,134 @@
+---
+title: "Appendix — Mathematical tools"
+subtitle: "The bare minimum, with symbolic examples"
+description: "Vectors, norm, dot product, matrices, matrix-vector product, double contraction, transpose, symmetry, eigenvalues, trace, determinant, derivative, gradient and divergence."
+---
+
+## Vectors
+
+In an orthonormal basis $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$, a vector reads
+
+$$
+\vect{V} = V_x\,\vect{e}_x + V_y\,\vect{e}_y + V_z\,\vect{e}_z = \begin{pmatrix}V_x\\ V_y\\ V_z\end{pmatrix}.
+$$
+
+- **Norm** (length): $\lVert\vect{V}\rVert = \sqrt{V_x^2 + V_y^2 + V_z^2}$.
+- **Unit vector**: $\lVert\vect{n}\rVert = 1$; it only indicates a **direction**.
+
+## Dot product
+
+$$
+\vect{A}\cdot\vect{B} = A_x B_x + A_y B_y + A_z B_z = \lVert\vect{A}\rVert\,\lVert\vect{B}\rVert\cos\alpha ,
+$$
+
+where $\alpha$ is the angle between the two vectors. Three uses in the course:
+
+- **squared length**: $\vect{V}\cdot\vect{V} = \lVert\vect{V}\rVert^2$;
+- **perpendicularity**: $\vect{A}\cdot\vect{B} = 0 \iff \vect{A} \perp \vect{B}$;
+- **projection**: $\vect{T}\cdot\vect{n}$ is the component of $\vect{T}$ along the unit direction $\vect{n}$.
+
+In matrix form: $\vect{A}\cdot\vect{B} = \trans{\vect{A}}\,\vect{B}$ (a row times a column).
+
+## Matrices and the matrix-vector product
+
+A $3\times3$ matrix stores nine numbers; $M_{ij}$ is the term in row $i$ and column $j$. The product by a vector is done "row × column":
+
+$$
+\begin{bmatrix}M_{11} & M_{12} & M_{13}\\ M_{21} & M_{22} & M_{23}\\ M_{31} & M_{32} & M_{33}\end{bmatrix}
+\begin{pmatrix}V_1\\ V_2\\ V_3\end{pmatrix}
+=
+\begin{pmatrix}
+M_{11}V_1 + M_{12}V_2 + M_{13}V_3\\
+M_{21}V_1 + M_{22}V_2 + M_{23}V_3\\
+M_{31}V_1 + M_{32}V_2 + M_{33}V_3
+\end{pmatrix}.
+$$
+
+::: {.meca widget="produit-matrice-vecteur"}
+:::
+
+A very useful special case: multiplying by a **basis vector** extracts a **column** of the matrix.
+
+::: {.meca widget="produit-matrice-vecteur" vecteur="e_2"}
+:::
+
+The product of two matrices follows the same rule: term $(i,j)$ of $\tens{A}\,\tens{B}$ is row $i$ of $\tens{A}$ "times" column $j$ of $\tens{B}$. This is how $\tens{C} = \trans{\tens{F}}\,\tens{F}$ is computed.
+
+The **double contraction**, written ":", multiplies two matrices term by term and adds everything up; the result is a number:
+
+$$
+\tens{A} : \tens{B} = \sum_{i,j} A_{ij}\,B_{ij} = A_{xx}B_{xx} + A_{xy}B_{xy} + \dots + A_{zz}B_{zz} .
+$$
+
+Example: the elastic energy $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$ ([chapter 6](06-comportement.qmd)). Hooke's law $\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}$ follows the same idea: each component of $\tens{\sigma}$ is a sum of terms "coefficient × component of $\tens{\varepsilon}$".
+
+## Transpose and symmetry
+
+The **transpose** swaps rows and columns:
+
+$$
+\tens{M} = \begin{bmatrix}M_{11} & M_{12}\\ M_{21} & M_{22}\end{bmatrix}
+\quad\longrightarrow\quad
+\trans{\tens{M}} = \begin{bmatrix}M_{11} & M_{21}\\ M_{12} & M_{22}\end{bmatrix}.
+$$
+
+A matrix is **symmetric** if $\tens{M} = \trans{\tens{M}}$, that is $M_{12} = M_{21}$ (and in 3D $M_{13} = M_{31}$, $M_{23} = M_{32}$). The tensors $\tens{\sigma}$, $\tens{C}$, $\tens{e}$ and $\tens{\varepsilon}$ are symmetric; $\tens{F}$ and $\grad\vect{u}$ are not in general.
+
+::: {.callout-tip}
+## Every symmetric matrix is diagonalisable
+There is an orthonormal basis (the **principal directions**) in which it is diagonal. This is what allows us to speak of principal stresses and principal stretches.
+:::
+
+## Eigenvalues of a symmetric $2\times2$ matrix {#valeurs-propres}
+
+An **eigenvector** $\vect{V}$ of a matrix $\tens{M}$ is a direction that $\tens{M}$ does not rotate: it only lengthens or shortens it, $\tens{M}\,\vect{V} = s\,\vect{V}$. The factor $s$ is the **eigenvalue**. They are found by writing that $\tens{M} - s\,\Id$ "crushes" a direction, i.e. $\det(\tens{M} - s\,\Id) = 0$:
+
+$$
+s^2 - (\tr\tens{M})\,s + \det\tens{M} = 0 .
+$$
+
+For a symmetric matrix $\begin{bmatrix}M_{11} & M_{12}\\ M_{12} & M_{22}\end{bmatrix}$, the two roots and the direction of the first eigenvector are
+
+$$
+s_{1,2} = \frac{M_{11} + M_{22}}{2} \pm \sqrt{\left(\frac{M_{11} - M_{22}}{2}\right)^2 + M_{12}^2},
+\qquad
+\tan 2\alpha_1 = \frac{2\,M_{12}}{M_{11} - M_{22}} ,
+$$
+
+where $\alpha_1$ is the angle of the eigenvector of $s_1$ from $\vect{e}_x$ (the second one is perpendicular to it). Quick checks: $s_1 + s_2 = \tr\tens{M}$ and $s_1\,s_2 = \det\tens{M}$.
+
+In the course: the eigenvalues of $\tens{\sigma}$ are the **principal stresses** ([chapter 2](02-contraintes.qmd)), those of $\tens{C}$ the **squared principal stretches** $\lambda_I^2$, $\lambda_{II}^2$ ([chapter 3](03-deformations.qmd), [Exercise 2](entrainement/td2-deformations.qmd)).
+
+## Trace and determinant
+
+- **Trace**: sum of the diagonal terms, $\tr\tens{M} = M_{11} + M_{22} + M_{33}$.
+- **Determinant**: in 2D, $\det\tens{M} = M_{11}M_{22} - M_{12}M_{21}$. For $\tens{F}$, it measures the factor by which volume (area in 2D) changes.
+
+These two quantities do not depend on the chosen basis: they are **invariants**.
+
+## Derivative and gradient
+
+For a function of one variable, the derivative describes the local variation:
+
+$$
+f(x + \mathrm{d}x) \simeq f(x) + f'(x)\,\mathrm{d}x .
+$$
+
+For a vector field $\vect{\phi}(\vect{X})$, the same idea gives a **matrix of partial derivatives**, the **gradient**:
+
+$$
+\vect{\phi}(\vect{X} + \Delta\vect{X}) \simeq \vect{\phi}(\vect{X}) + \grad\vect{\phi}\cdot\Delta\vect{X},
+\qquad
+(\grad\vect{\phi})_{ij} = \frac{\partial\phi_i}{\partial X_j}.
+$$
+
+Row $i$: the component being differentiated; column $j$: the direction of differentiation.
+
+The **divergence** of a tensor, used in equilibrium ([chapter 2](02-contraintes.qmd)), differentiates each row along the direction of its column and adds up:
+
+$$
+(\dive\tens{\sigma})_i = \sum_j \frac{\partial\sigma_{ij}}{\partial x_j}, \qquad\text{for example}\quad
+(\dive\tens{\sigma})_x = \frac{\partial\sigma_{xx}}{\partial x} + \frac{\partial\sigma_{xy}}{\partial y} + \frac{\partial\sigma_{xz}}{\partial z} .
+$$
+
+It measures the imbalance of the forces on the opposite faces of a small cube: if $\tens{\sigma}$ is the same everywhere, $\dive\tens{\sigma} = \vect{0}$.

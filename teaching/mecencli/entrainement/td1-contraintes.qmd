@@ -1,0 +1,145 @@
+---
+title: "TD 1 — Le tendon d'Achille"
+subtitle: "Contrainte, facette inclinée, contraintes principales"
+description: "TD interactif : contrainte dans le tendon d'Achille pendant la course, facette à 45°, cercle de Mohr, contraintes principales et von Mises."
+---
+
+::: {.td-meta}
+[≈ 45 min]{} [Chapitre 2](../02-contraintes.qmd){} [contrainte · facette · Mohr · von Mises]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** Pendant la course, à chaque appui, le tendon d'Achille transmet au calcanéum une force de l'ordre de **six fois le poids du corps**. Pour un coureur de 70 kg, on retient $F = 4$ kN. L'échographie donne une section du tendon $S = 70$ mm². On assimile le tendon à une barre tirée selon son axe $x$.
+:::
+
+## 1. Force ou contrainte ?
+
+::: {.qcm}
+Le tendon d'un coureur plus lourd transmet une force plus grande. Peut-on en conclure que son tendon est plus sollicité ?
+
+- [ ] Oui : la force est plus grande.
+- [x] Pas sans connaître la section : c'est la contrainte $F/S$ qui compte.
+- [ ] Non : le tendon d'un coureur plus lourd est toujours plus épais, la contrainte est la même.
+
+::: {.explication}
+Le matériau « ressent » la force **par unité de surface**. Un tendon plus épais répartit la force sur plus de fibres. Il n'y a aucune raison pour que la section augmente exactement comme le poids.
+:::
+:::
+
+Calculez la contrainte dans le tendon (1 N/mm² = 1 MPa) : $\sigma = F/S =$ []{.rep v="57.14" tol="2%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\sigma = \dfrac{4000\ \text{N}}{70\ \text{mm}^2} \approx 57$ MPa. C'est environ **3 500 fois** la pression artérielle (16 kPa) : un tendon est un matériau très résistant.
+:::
+
+## 2. Le tenseur des contraintes
+
+::: {.qcm}
+Dans la base $(\vect{e}_x, \vect{e}_y)$, avec $\vect{e}_x$ selon l'axe du tendon, quel est le tenseur des contraintes (en deux dimensions) ?
+
+- [x] $\begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+- [ ] $\begin{bmatrix}0 & \sigma\\ \sigma & 0\end{bmatrix}$
+- [ ] $\begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+- [ ] $\begin{bmatrix}\sigma & \sigma\\ \sigma & \sigma\end{bmatrix}$
+
+::: {.explication}
+Traction simple selon $x$ : seule la facette de normale $\vect{e}_x$ est chargée, normalement. Les faces latérales du tendon sont libres ($\vect{T}(\vect{e}_y) = \vect{0}$), donc la deuxième colonne est nulle — et, par symétrie, $\sigma_{yx} = 0$.
+:::
+:::
+
+## 3. Une facette inclinée à 45°
+
+Les fibres de collagène peuvent glisser les unes sur les autres : le **cisaillement** entre fibres est un mode de lésion. Regardons une facette inclinée à 45°, de normale $\vect{n} = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$ et de tangente $\vect{t} = \tfrac{1}{\sqrt2}(-\vect{e}_x + \vect{e}_y)$.
+
+- Contrainte normale $\sigma_n = \vect{n}\cdot\tens{\sigma}\cdot\vect{n} =$ []{.rep v="28.57" tol="2%" u="MPa"}
+- Valeur absolue du cisaillement $|\tau| = |\vect{t}\cdot\tens{\sigma}\cdot\vect{n}| =$ []{.rep v="28.57" tol="2%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\vect{T} = \tens{\sigma}\cdot\vect{n} = \tfrac{\sigma}{\sqrt2}\,\vect{e}_x$, donc $\sigma_n = \vect{T}\cdot\vect{n} = \tfrac{\sigma}{2}$ et $\tau = \vect{T}\cdot\vect{t} = -\tfrac{\sigma}{2}$ : $|\tau| = \sigma/2 \approx 28{,}6$ MPa.
+:::
+
+::: {.qcm}
+Sur quelle facette le cisaillement est-il le plus grand ?
+
+- [ ] Sur la section droite (normale $\vect{e}_x$).
+- [x] Sur les facettes à 45° de l'axe.
+- [ ] Sur les facettes parallèles à l'axe (normale $\vect{e}_y$).
+- [ ] Il est le même sur toutes les facettes.
+
+::: {.explication}
+Sur le cercle de Mohr de la traction simple (centre $\sigma/2$, rayon $\sigma/2$), le cisaillement maximal est le rayon, atteint à 45° des directions principales. Sur la section droite et sur les facettes parallèles à l'axe, $\tau = 0$ : ce sont les directions principales.
+:::
+:::
+
+::: {.meca widget="pg-contraintes" sigma="57 ; 0 ; 0" theta="45" unite="MPa"}
+**Vérifiez.** Tournez la facette : $\sigma_n$ et $\tau$ décrivent le cercle de Mohr ; le cisaillement est maximal à 45°.
+:::
+
+## 4. Faut-il s'inquiéter ?
+
+La contrainte de rupture d'un tendon en traction est de l'ordre de **100 MPa**.
+
+- Contrainte de von Mises dans le tendon : $\sigma_{VM} =$ []{.rep v="57.14" tol="2%" u="MPa"}
+- « Coefficient de sécurité » $100 / \sigma =$ []{.rep v="1.75" tol="3%"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+En traction simple, $\sigma_I = \sigma$, $\sigma_{II} = \sigma_{III} = 0$, donc $\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma$. Le rapport $100/57 \approx 1{,}75$ est faible : quelques appuis plus violents (sprint, réception de saut) ou un tendon affaibli suffisent à approcher la rupture. Et c'est sans compter la **fatigue** : des milliers de cycles à contrainte élevée accumulent des microlésions.
+:::
+
+::: {.qcm}
+Un tendon pathologique (tendinopathie) est **plus épais** ($S = 105$ mm²) mais son collagène est désorganisé. Que peut-on dire ?
+
+- [ ] La contrainte est plus faible, il est donc moins exposé à la rupture.
+- [x] La contrainte est plus faible (≈ 38 MPa), mais on ne peut conclure sans connaître sa résistance, probablement diminuée.
+- [ ] La contrainte est la même, puisque la force est la même.
+
+::: {.explication}
+$\sigma = 4000/105 \approx 38$ MPa. Mais la contrainte seule ne dit rien du risque : il faut la comparer à la **résistance** du matériau, qui dépend de son organisation. Un tissu plus épais et moins bien organisé peut être plus fragile.
+:::
+:::
+
+## 5. Un état de contrainte quelconque
+
+Dans un échantillon de tissu chargé dans son plan, on mesure (en kPa) $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$ (contraintes planes : $\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$).
+
+- Contrainte principale maximale $\sigma_I =$ []{.rep v="34.14" tol="1%" u="kPa"}
+- Plus petite contrainte principale **dans le plan** $\sigma_{II} =$ []{.rep v="5.858" tol="2%" u="kPa"}
+- Angle de $\vect{E}_I$ avec $\vect{e}_x$ : $\theta_I =$ []{.rep v="22.5" tol="2%" u="°"}
+- Contrainte de von Mises $\sigma_{VM} =$ []{.rep v="31.62" tol="1%" u="kPa"}
+- Plus grand cisaillement, toutes facettes confondues (en 3D) : $\tau_{\max} =$ []{.rep v="17.07" tol="1%" u="kPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$$
+\sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2} = 20 \pm \sqrt{100 + 100} = 20 \pm 14{,}14 ,
+$$
+soit $\sigma_I \approx 34{,}1$ kPa et $\sigma_{II} \approx 5{,}86$ kPa. $\tan 2\theta_I = \dfrac{2\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} = 1$, donc $\theta_I = 22{,}5°$. Avec $\sigma_{III} = 0$ :
+$$
+\sigma_{VM} = \sqrt{\sigma_I^2 - \sigma_I\,\sigma_{II} + \sigma_{II}^2} = \sqrt{1000} \approx 31{,}6 \text{ kPa}.
+$$
+Attention au cisaillement maximal : en contraintes planes, $\sigma_{zz} = 0$ est aussi une contrainte principale, $\sigma_{III} = 0$, et c'est ici **la plus petite** des trois. Le plus grand cercle de Mohr est donc construit sur $\sigma_I$ et $\sigma_{III}$ :
+$$
+\tau_{\max} = \tfrac12\,(\sigma_I - \sigma_{III}) \approx 17{,}1 \text{ kPa},
+$$
+atteint sur des facettes inclinées à 45° entre $\vect{E}_I$ et $\vect{e}_z$. Ce n'est pas $\tfrac12\,(\sigma_I - \sigma_{II}) \approx 14{,}1$ kPa, qui est seulement le plus grand cisaillement **dans le plan** $(x, y)$.
+
+Vérifiez avec le [labo numérique](../labo.qmd#contraintes) en tapant ces valeurs.
+:::
+
+::: {.qcm}
+Dans ce même état, existe-t-il une facette sans aucun cisaillement ?
+
+- [x] Oui, deux familles : les facettes de normales $\vect{E}_I$ et $\vect{E}_{II}$.
+- [ ] Non, puisque $\sigma_{xy} \neq 0$.
+- [ ] Oui, mais seulement si l'on tourne le tissu.
+
+::: {.explication}
+$\tens{\sigma}$ est symétrique, donc diagonalisable dans une base orthonormée : sur les facettes de normales principales, le vecteur contrainte est purement normal. $\sigma_{xy} \neq 0$ dit seulement que la base $(\vect{e}_x, \vect{e}_y)$ n'est pas principale.
+:::
+:::

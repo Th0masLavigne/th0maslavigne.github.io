@@ -1,0 +1,100 @@
+---
+title: "TD 3 — Petites ou grandes transformations ?"
+subtitle: "L'os, l'avant-bras qui tourne, le cartilage et l'artère"
+description: "TD interactif : quand peut-on utiliser le tenseur des petites déformations ? Comparaison de ε et e pour l'os et l'artère, piège de la rotation, petits déplacements et grandes déformations."
+---
+
+::: {.td-meta}
+[≈ 40 min]{} [Chapitre 4](../04-petites-transformations.qmd) [ε · e · rotation · domaine de validité]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Question de fond.** Le tenseur $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$ est simple et linéaire : c'est lui qu'utilisent la plupart des logiciels « par défaut ». Quand a-t-on le droit de s'en servir ?
+:::
+
+## 1. Le tibia en appui
+
+Lors de la marche, un tibia de longueur $L = 36$ cm se raccourcit d'environ 0,36 mm : $\Delta L = -0{,}36$ mm.
+
+- Déformation linéarisée $\varepsilon_{xx} = \Delta L / L =$ []{.rep v="-0.001" tol="2%"}
+- Mesure exacte $e_{xx} = \tfrac12(\lambda^2 - 1)$, avec $\lambda = 1 + \varepsilon_{xx}$ : $e_{xx} =$ []{.rep v="-0.0009995" tol="0.03%"}
+
+::: {.qcm}
+Pour le tibia, l'hypothèse des petites transformations est-elle raisonnable ?
+
+- [x] Oui : les deux mesures diffèrent de 0,05 %, bien moins que l'incertitude sur les propriétés de l'os.
+- [ ] Non : il faut toujours utiliser $\tens{e}$.
+- [ ] On ne peut pas savoir sans connaître la force.
+
+::: {.explication}
+L'écart relatif entre $\varepsilon$ et $e$ vaut environ $\tfrac12|\lambda - 1| = 0{,}05$ %. L'os cortical se déforme de quelques millièmes au plus avant de casser : les petites transformations lui conviennent très bien (à condition que la **rotation** reste petite, voir la suite).
+:::
+:::
+
+## 2. L'avant-bras qui tourne
+
+L'avant-bras tourne de **30°** (pronation) sans se déformer. Pour une rotation d'angle $\alpha$, $\tens{F} = \begin{bmatrix}\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha\end{bmatrix}$.
+
+- $\varepsilon_{xx} = F_{xx} - 1 = \cos\alpha - 1 =$ []{.rep v="-0.134" tol="1%"}
+- $e_{xx} = \tfrac12(C_{xx} - 1) =$ []{.rep v="0" tol="0.001"}
+
+::: {.qcm}
+Un logiciel en petites transformations calcule les contraintes dans les os de l'avant-bras avec $\tens{\varepsilon}$ et la loi de Hooke. Qu'obtient-il pour cette rotation ?
+
+- [ ] Rien : une rotation ne crée pas de contrainte.
+- [x] Des contraintes de compression importantes… et fausses.
+- [ ] Des contraintes de cisaillement seulement.
+
+::: {.explication}
+$\varepsilon_{xx} = \varepsilon_{yy} \approx -0{,}134$ : avec $E = 17$ GPa pour l'os, la loi de Hooke prédirait des contraintes de l'ordre du **gigapascal**, pour un os qui n'a fait que tourner. $\tens{\varepsilon}$ n'est valable que si la déformation **et la rotation** sont petites. Les logiciels utilisent une formulation en grandes transformations (« grands déplacements ») dans ce cas.
+:::
+:::
+
+::: {.meca widget="deformations-2d" epsilon="oui"}
+**Vérifiez.** Cliquez « Rotation » : $\tens{e} = \tens{0}$ mais $\tens{\varepsilon}$ s'allume.
+:::
+
+## 3. Petits déplacements, grandes déformations
+
+- Un tendon de 15 cm s'allonge de 4 % : déplacement de son extrémité $=$ []{.rep v="6" tol="1%" u="mm"}
+- Le cartilage du genou (épaisseur 2 mm) s'écrase de 0,3 mm : déformation $|\varepsilon| =$ []{.rep v="0.15" tol="1%"}
+
+::: {.qcm}
+Lequel des deux sort du domaine des petites déformations ?
+
+- [ ] Le tendon, car son déplacement est vingt fois plus grand.
+- [x] Le cartilage : 0,3 mm de déplacement seulement, mais 15 % de déformation.
+- [ ] Aucun des deux : les déplacements sont millimétriques.
+
+::: {.explication}
+C'est le **gradient** du déplacement qui compte, pas le déplacement : 0,3 mm sur 2 mm d'épaisseur, c'est 15 %. Le tendon (4 %) est à la limite haute de ce que l'on accepte en petites déformations.
+:::
+:::
+
+## 4. L'artère
+
+Rayon intérieur d'une artère : $R_0 = 7$ mm à pression nulle (artère prélevée), $r_d = 10$ mm en diastole, $r_s = 11$ mm en systole.
+
+- Étirement circonférentiel entre diastole et systole : $\lambda = r_s / r_d =$ []{.rep v="1.1" tol="0.5%"}
+- Étirement depuis l'état non chargé : $\lambda_0 = r_s / R_0 =$ []{.rep v="1.571" tol="0.5%"}
+- Pour $\lambda_0$ : $\varepsilon = \lambda_0 - 1 =$ []{.rep v="0.571" tol="1%"} et $e = \tfrac12(\lambda_0^2 - 1) =$ []{.rep v="0.7347" tol="1%"}
+
+::: {.qcm}
+Quelle conclusion pour modéliser la paroi artérielle ?
+
+- [ ] Les petites déformations suffisent si l'on part de la diastole.
+- [x] Il faut une description en grandes transformations ($\tens{F}$, $\tens{C}$ ou $\tens{e}$) et une loi hyperélastique.
+- [ ] Il suffit de multiplier $\varepsilon$ par un facteur correctif.
+
+::: {.explication}
+Entre $\varepsilon$ et $e$, l'écart atteint près de 30 % depuis l'état non chargé, qui est l'état de référence naturel des lois de comportement. Même en partant de la diastole (10 %), l'écart (5 %) n'est pas négligeable, et la loi de comportement de la paroi est très non linéaire (courbe en J, [chapitre 6](../06-comportement.qmd)).
+:::
+:::
+
+::: {.callout-tip collapse="true"}
+## Pour retenir : l'écart entre les deux mesures
+Pour un étirement uniaxial, $e = \varepsilon + \tfrac12\varepsilon^2$, donc l'écart relatif vaut $\tfrac12\varepsilon$ : 0,05 % pour l'os, 2 % pour un tendon à 4 %, 5 % à 10 %, près de 30 % pour l'artère depuis l'état non chargé.
+:::

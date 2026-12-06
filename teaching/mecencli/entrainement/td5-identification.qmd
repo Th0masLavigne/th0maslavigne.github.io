@@ -1,0 +1,128 @@
+---
+title: "TD 5 — Identifier une loi de comportement"
+subtitle: "Courbe en J d'un tendon, contrainte vraie, néo-hookéen, relaxation"
+description: "TD interactif : lire une courbe de traction de tendon (pied de courbe, module), contrainte nominale et vraie, identifier un paramètre néo-hookéen et les paramètres d'un modèle de Zener à partir d'une relaxation."
+---
+
+::: {.td-meta}
+[≈ 1 h]{} [Chapitre 6](../06-comportement.qmd) [courbe en J · module · contrainte vraie · hyperélasticité · viscoélasticité]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** On a prélevé un échantillon de tendon (longueur utile $L_0 = 50$ mm, section initiale $S_0 = 10$ mm²) et réalisé un essai de traction lent. Les mesures (données d'exercice, représentatives d'un tendon) :
+
+| Allongement $\Delta L$ (mm) | 0 | 0,5 | 1,0 | 1,5 | 2,0 | 2,5 | 3,0 | 3,5 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| Force $F$ (N) | 0 | 20 | 70 | 180 | 300 | 420 | 540 | 660 |
+:::
+
+## 1. De la force à la contrainte
+
+Pour $\Delta L = 2{,}5$ mm :
+
+- déformation $\varepsilon = \Delta L / L_0 =$ []{.rep v="0.05" tol="1%"}
+- contrainte **nominale** $\sigma_{\text{nom}} = F / S_0 =$ []{.rep v="42" tol="1%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\varepsilon = 2{,}5/50 = 0{,}05$ (5 %) et $\sigma_{\text{nom}} = 420/10 = 42$ MPa (N/mm²). En traçant $\sigma_{\text{nom}}$ en fonction de $\varepsilon$ pour tous les points : 0 ; 2 ; 7 ; 18 ; 30 ; 42 ; 54 ; 66 MPa pour 0 à 7 %.
+:::
+
+## 2. Lire la courbe en J
+
+::: {.qcm}
+Jusqu'à quelle déformation environ s'étend le **pied de courbe** (zone où la raideur augmente) ?
+
+- [ ] Jusqu'à 0,5 %.
+- [x] Jusqu'à 2 % à 3 %.
+- [ ] Jusqu'à 7 % : toute la courbe est non linéaire.
+
+::: {.explication}
+Les accroissements de contrainte entre deux points successifs sont 2, 5, 11, 12, 12, 12, 12 MPa : la pente augmente jusqu'à 2–3 %, puis reste constante. Au-delà, toutes les fibres sont recrutées.
+:::
+:::
+
+Module d'Young dans la zone linéaire (entre 4 % et 6 %) : $E = \dfrac{\Delta\sigma}{\Delta\varepsilon} =$ []{.rep v="1200" tol="3%" u="MPa"}
+
+::: {.qcm}
+Un collègue calcule « le module » comme $\sigma/\varepsilon$ au point à 2 %. Qu'obtient-il, et qu'en penser ?
+
+- [x] 350 MPa : beaucoup trop faible, car le pied de courbe n'est pas représentatif de la raideur des fibres.
+- [ ] 1 200 MPa : c'est la même chose.
+- [ ] 7 000 MPa : il a oublié de diviser par la section.
+
+::: {.explication}
+$7/0{,}02 = 350$ MPa. Pour une courbe en J, il n'y a pas « un » module : il faut préciser la zone (pied de courbe ou zone linéaire) et la méthode. Deux études qui ne le précisent pas ne sont pas comparables.
+:::
+:::
+
+## 3. Contrainte nominale ou contrainte vraie ?
+
+Si l'on suppose le tendon incompressible (une approximation : un tendon étiré perd un peu d'eau, voir la note du [chapitre 3](../03-deformations.qmd)), sa section diminue quand il s'allonge : $S = S_0/\lambda$, avec $\lambda = 1 + \varepsilon$.
+
+Contrainte **vraie** à 7 % : $\sigma_{\text{vraie}} = F/S = \lambda\,\sigma_{\text{nom}} =$ []{.rep v="70.6" tol="1%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\sigma_{\text{vraie}} = 1{,}07 \times 66 \approx 70{,}6$ MPa : 7 % d'écart. Pour un tendon, la différence reste modérée ; pour la peau ou un vaisseau étirés de 50 %, elle atteint 50 %. Toujours préciser laquelle on trace.
+:::
+
+## 4. Un tissu mou : le modèle néo-hookéen
+
+On étire un échantillon de tissu mou (incompressible) jusqu'à $\lambda = 1{,}2$ ; on mesure $\sigma_{\text{nom}} = 6$ kPa. Pour le modèle néo-hookéen incompressible, en traction uniaxiale (formule démontrée au [chapitre 6](../06-comportement.qmd#hyperelasticite), à partir de l'énergie $\psi$) :
+$$
+\sigma_{\text{nom}} = 2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right).
+$$
+
+- Paramètre $c_1 =$ []{.rep v="5.934" tol="2%" u="kPa"}
+- En petites déformations, $E = 6\,c_1 =$ []{.rep v="35.6" tol="2%" u="kPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\lambda - 1/\lambda^2 = 1{,}2 - 0{,}694 = 0{,}506$, donc $c_1 = 6/(2 \times 0{,}506) \approx 5{,}93$ kPa et $E \approx 35{,}6$ kPa. (En développant pour $\lambda = 1 + \varepsilon$ petit : $\lambda - 1/\lambda^2 \approx 3\varepsilon$, donc $\sigma \approx 6c_1\,\varepsilon$ : c'est l'origine de $E = 6c_1$, avec $\nu = 0{,}5$.)
+:::
+
+::: {.qcm}
+Avec ce seul point de mesure, a-t-on « identifié » la loi de comportement du tissu ?
+
+- [ ] Oui : le paramètre est déterminé de façon unique.
+- [x] Non : un point suffit à ajuster un paramètre, pas à vérifier que le modèle est le bon ; il faut d'autres essais (autres étirements, biaxial, cisaillement).
+- [ ] Oui, à condition que le tissu soit incompressible.
+
+::: {.explication}
+Ajuster n'est pas valider. Un tissu conjonctif suit une courbe en J que le néo-hookéen ne reproduit pas : le même $c_1$ prédira mal la réponse à $\lambda = 1{,}5$. Il faut que le modèle **prédise** des essais qui n'ont pas servi à l'ajuster.
+:::
+:::
+
+## 5. Relaxation et modèle de Zener
+
+On impose brusquement $\varepsilon_0 = 0{,}1$ à un échantillon de cartilage, puis on maintient la déformation. La contrainte vaut 30 kPa juste après le saut, 22,4 kPa au bout de 20 s, et tend vers 18 kPa.
+
+Le modèle de Zener donne $\sigma(t) = \varepsilon_0\left(E_\infty + E_1\,e^{-t/\tau}\right)$.
+
+- $E_\infty =$ []{.rep v="180" tol="1%" u="kPa"} ; $E_1 =$ []{.rep v="120" tol="1%" u="kPa"}
+- Temps caractéristique $\tau =$ []{.rep v="19.93" tol="3%" u="s"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+À $t \to \infty$ : $\varepsilon_0 E_\infty = 18$ kPa, donc $E_\infty = 180$ kPa. À $t = 0^+$ : $\varepsilon_0(E_\infty + E_1) = 30$ kPa, donc $E_1 = 120$ kPa. À $t = 20$ s : $e^{-20/\tau} = (22{,}4 - 18)/12 \approx 0{,}367$, donc $\tau = -20/\ln 0{,}367 \approx 20$ s.
+:::
+
+::: {.meca widget="viscoelasticite" modele="zener" essai="relaxation"}
+La relaxation du modèle de Zener : saut, décroissance en quelques $\tau$, palier $E_\infty\,\varepsilon_0$.
+:::
+
+::: {.qcm}
+On refait l'essai en imposant la même déformation **en 1 s** au lieu d'instantanément, puis en **10 min**. Le pic de contrainte mesuré est-il le même ?
+
+- [ ] Oui, la déformation finale est la même.
+- [x] Non : chargé en 1 s (≪ τ), le pic est proche de 30 kPa ; chargé en 10 min (≫ τ), le tissu a le temps de relaxer et le pic reste proche de 18 kPa.
+- [ ] Non : le pic est plus grand quand on charge lentement.
+
+::: {.explication}
+Pour un matériau viscoélastique, la réponse dépend de la vitesse : une courbe d'essai sans la vitesse de chargement est incomplète. C'est aussi pour cela que le cartilage protège l'articulation lors d'un choc (il est raide) tout en se déformant sous une charge prolongée.
+:::
+:::

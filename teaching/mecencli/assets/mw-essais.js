@@ -25,11 +25,12 @@
   const NU = 0.3;            // Poisson's ratio used for the drawing only
 
   MW.register("essais", function (root, opts, U) {
-    const F = U.frame(root, "Essais classiques : conditions aux limites, contraintes et déplacements",
-      "↔ Tirez ou poussez les flèches vertes (forces imposées)");
+    const F = U.frame(root, MW.T("Essais classiques : conditions aux limites, contraintes et déplacements"),
+      MW.T("↔ Tirez ou poussez les flèches vertes (forces imposées)"));
     const W = 440, Hh = 330;
     const svg = F.svg(W, Hh);
     const gRef = U.s("g", {}, svg);       // reference configuration (wire frame)
+    const gMap = U.s("g", {}, svg);       // colour map of a stress component (option)
     const gDef = U.s("g", {}, svg);       // deformed body + grid
     const gU = U.s("g", {}, svg);         // displacement arrows
     const gDeco = U.s("g", {}, svg);      // supports, labels, forces
@@ -41,8 +42,21 @@
     F.panel.appendChild(uBox);
     const status = F.status();
     const legend = U.h("div", { class: "mw-legend", html:
-      "<span style='--c:var(--mw-muted)'>configuration de référence (pointillés)</span><span style='--c:var(--mw-u)'>déplacement " + U.fm("\\vec{u}") + " de quelques points (○ : position initiale)</span>" });
+      MW.T("<span style='--c:var(--mw-muted)'>configuration de référence (pointillés)</span><span style='--c:var(--mw-u)'>déplacement ") + U.fm("\\vec{u}") + MW.T(" de quelques points (○ : position initiale)</span>") });
     F.panel.appendChild(legend);
+    // colour map: which component is painted on the sample
+    let mapField = U.attr(root, "carte", "aucune");
+    const mapRow = U.h("div", { class: "mw-map-sel" }, [U.h("span", { class: "pg-rowlab", text: MW.T("Carte de couleur :", "Colour map:") })]);
+    const MAPS = [["aucune", MW.T("aucune", "none")], ["sxx", U.fm("σ_xx")], ["syy", U.fm("σ_yy")], ["sxy", U.fm("σ_xy")], ["vm", U.fm("σ_VM")]];
+    MAPS.forEach(function (m) {
+      const b = U.h("button", { class: "mw-btn cm-fbtn", type: "button", html: m[1] });
+      b.dataset.k = m[0];
+      b.addEventListener("click", function () { mapField = m[0]; update(); });
+      mapRow.appendChild(b);
+    });
+    const mapBar = U.h("div", { class: "cm-barwrap" }, [U.h("div", { class: "cm-bar" }), U.h("div", { class: "cm-barlab" })]);
+    F.panel.appendChild(mapRow);
+    F.panel.appendChild(mapBar);
 
     let test = U.attr(root, "essai", "traction");
     const v = { a: 0.8, b: 0.6 };     // signed magnitudes of the dragged forces
@@ -61,7 +75,7 @@
     };
     const li = function (where, what, kind) {
       const col = kind === "u" ? "var(--mw-u)" : (kind === "T" ? "var(--mw-T)" : "var(--mw-muted)");
-      return "<div><span class='mw-pill' style='color:" + col + "'>" + (kind === "u" ? "déplacement imposé" : (kind === "T" ? "force imposée" : "bord libre")) + "</span> " + where + " : " + what + "</div>";
+      return "<div><span class='mw-pill' style='color:" + col + "'>" + (kind === "u" ? MW.T("déplacement imposé") : (kind === "T" ? MW.T("force imposée") : MW.T("bord libre"))) + "</span> " + where + " : " + what + "</div>";
     };
 
     /* ---------- the sample: reference wire frame, deformed shape, u arrows ---------- */
@@ -100,7 +114,31 @@
     }
     const mapPt = function (p) { const d = geo.field(p[0], p[1]); return [p[0] + d[0], p[1] + d[1]]; };
     const poly = function (pts, close) { return "M" + pts.map(function (p) { const q = mapPt(p); return q[0].toFixed(1) + "," + q[1].toFixed(1); }).join(" L") + (close ? " Z" : ""); };
+    /* colour map on a fine grid of the sample (stress given by the test, |σ| ≤ 1) */
+    function renderMap() {
+      gMap.innerHTML = "";
+      Array.prototype.forEach.call(mapRow.querySelectorAll("button"), function (b) { b.classList.toggle("active", b.dataset.k === mapField); });
+      mapBar.style.display = mapField === "aucune" ? "none" : "";
+      geo.bodyEl.style.fill = mapField === "aucune" ? "" : "none";
+      if (mapField === "aucune" || !TESTS[test].stress) return;
+      const seq = mapField === "vm", cm = U.cmap(seq ? "seq" : "div");
+      mapBar.firstChild.style.background = U.colorbar(seq ? "seq" : "div");
+      mapBar.lastChild.innerHTML = seq ? "<span>0</span><span></span><span>max</span>"
+        : "<span>− max<small>" + MW.T(" compression", " compression") + "</small></span><span>0</span><span>+ max<small>" + MW.T(" traction", " tension") + "</small></span>";
+      const nx = geo.nx * 3, ny = geo.ny * 3;
+      for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+        const x0 = geo.x + geo.w * i / nx, x1 = geo.x + geo.w * (i + 1) / nx, y0 = geo.y + geo.h * j / ny, y1 = geo.y + geo.h * (j + 1) / ny;
+        const sg = TESTS[test].stress((x0 + x1) / 2, (y0 + y1) / 2);
+        const val = mapField === "sxx" ? sg[0] : mapField === "syy" ? sg[1] : mapField === "sxy" ? sg[2]
+          : Math.sqrt(sg[0] * sg[0] - sg[0] * sg[1] + sg[1] * sg[1] + 3 * sg[2] * sg[2]);
+        const col = cm(seq ? val / 1.2 : val);
+        const q = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(mapPt);
+        const e = U.s("path", { d: "M" + q.map(function (p) { return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" L") + " Z", "stroke-width": 0.6 }, gMap);
+        e.style.fill = col; e.style.stroke = col;
+      }
+    }
     function renderField() {
+      renderMap();
       geo.bodyEl.setAttribute("d", poly(geo.border, true));
       geo.lines.forEach(function (l, k) { geo.lineEls[k].setAttribute("d", poly(l, false)); });
       let best = null, bl = 0;
@@ -157,7 +195,8 @@
     let forces = [];
     const TESTS = {
       traction: {
-        label: "Traction / compression",
+        label: MW.T("Traction / compression"),
+        stress: function () { return [v.a, 0, 0]; },
         build: function () {
           // x from the clamped edge, y from the axis; σ = F/S, ε = σ/E (exaggerated)
           const x0 = 82, yc = 170;
@@ -166,22 +205,23 @@
             const e = 0.22 * v.a; return [e * (x - x0), -NU * e * (y - yc)];
           } });
           wall(60, 105, 22, 130);
-          label(197, 120, "bord libre"); label(197, 226, "bord libre");
+          label(197, 120, MW.T("bord libre")); label(197, 226, MW.T("bord libre"));
           forces = [force([312, 170], [1, 0], "a", 80)];
           forces[0].handle.ring();
         },
         update: function () {
-          bcBox.innerHTML = li("bord gauche", U.fm("u_x = 0"), "u") + li("bord droit", U.fm("\\vec{T} = (F/S) \\vec{e}_x"), "T") + li("haut et bas", U.fm("\\vec{T} = \\vec{0}"), "0");
+          bcBox.innerHTML = li(MW.T("bord gauche"), U.fm("u_x = 0"), "u") + li(MW.T("bord droit"), U.fm("\\vec{T} = (F/S) \\vec{e}_x"), "T") + li(MW.T("haut et bas"), U.fm("\\vec{T} = \\vec{0}"), "0");
           cell(0, 0, v.a, "n", "σ_xx"); cell(0, 1, 0, "s"); cell(1, 0, 0, "s"); cell(1, 1, 0, "n");
           uBox.innerHTML = "<div>" + U.fm("u_x = \\frac{σ}{E} x") + " &nbsp; " + U.fm("u_y = −ν \\frac{σ}{E} y") + "</div>" +
-            "<div class='mw-hint'>" + U.fm("σ = F/S") + ", x depuis le bord encastré, y depuis l'axe</div>";
-          status.innerHTML = v.a === 0 ? "Pas de force : " + U.fm("\\tens{σ} = 0") + ", pas de déplacement." :
-            (v.a > 0 ? "<b>Traction uniaxiale</b> : l'échantillon s'allonge selon x et s'amincit selon y (effet Poisson). Seul " + U.fm("σ_xx") + " est non nul, partout."
-                     : "<b>Compression uniaxiale</b> : l'échantillon raccourcit selon x et s'élargit selon y. " + U.fm("σ_xx < 0") + ".");
+            "<div class='mw-hint'>" + U.fm("σ = F/S") + MW.T(", x depuis le bord encastré, y depuis l'axe</div>");
+          status.innerHTML = v.a === 0 ? MW.T("Pas de force : ") + U.fm("\\tens{σ} = 0") + MW.T(", pas de déplacement.") :
+            (v.a > 0 ? MW.T("<b>Traction uniaxiale</b> : l'échantillon s'allonge selon x et s'amincit selon y (effet Poisson). Seul ") + U.fm("σ_xx") + MW.T(" est non nul, partout.")
+                     : MW.T("<b>Compression uniaxiale</b> : l'échantillon raccourcit selon x et s'élargit selon y. ") + U.fm("σ_xx < 0") + ".");
         }
       },
       biaxial: {
-        label: "Biaxial",
+        label: MW.T("Biaxial"),
+        stress: function () { return [v.a, v.b, 0]; },
         build: function () {
           const x0 = 130, yb = 235;
           buildSample({ x: x0, y: 85, w: 150, h: 150, nx: 5, ny: 5,
@@ -194,18 +234,19 @@
           forces[0].handle.ring();
         },
         update: function () {
-          bcBox.innerHTML = li("bord gauche", U.fm("u_x = 0"), "u") + li("bord bas", U.fm("u_y = 0"), "u") +
-            li("bord droit", U.fm("\\vec{T} = (F_x/S) \\vec{e}_x"), "T") + li("bord haut", U.fm("\\vec{T} = (F_y/S) \\vec{e}_y"), "T");
+          bcBox.innerHTML = li(MW.T("bord gauche"), U.fm("u_x = 0"), "u") + li(MW.T("bord bas"), U.fm("u_y = 0"), "u") +
+            li(MW.T("bord droit"), U.fm("\\vec{T} = (F_x/S) \\vec{e}_x"), "T") + li(MW.T("bord haut"), U.fm("\\vec{T} = (F_y/S) \\vec{e}_y"), "T");
           cell(0, 0, v.a, "n", "σ_xx"); cell(0, 1, 0, "s"); cell(1, 0, 0, "s"); cell(1, 1, v.b, "n", "σ_yy");
           uBox.innerHTML = "<div>" + U.fm("u_x = \\frac{σ_xx − ν σ_yy}{E} x") + " &nbsp; " + U.fm("u_y = \\frac{σ_yy − ν σ_xx}{E} y") + "</div>";
           const eq = Math.abs(v.a - v.b) < 0.08 && v.a !== 0;
-          status.innerHTML = (v.a === 0 && v.b === 0) ? "Tirez sur les deux flèches." :
-            (eq ? "<b>Équibiaxial</b> : " + U.fm("σ_xx = σ_yy") + ", le carré reste un carré, agrandi (ou réduit) de la même façon dans les deux directions."
-                : "<b>Biaxial</b> : chaque direction s'allonge sous sa propre contrainte et raccourcit sous l'effet Poisson de l'autre. Pas de cisaillement : les angles restent droits.");
+          status.innerHTML = (v.a === 0 && v.b === 0) ? MW.T("Tirez sur les deux flèches.") :
+            (eq ? MW.T("<b>Équibiaxial</b> : ") + U.fm("σ_xx = σ_yy") + MW.T(", le carré reste un carré, agrandi (ou réduit) de la même façon dans les deux directions.")
+                : MW.T("<b>Biaxial</b> : chaque direction s'allonge sous sa propre contrainte et raccourcit sous l'effet Poisson de l'autre. Pas de cisaillement : les angles restent droits."));
         }
       },
       cisaillement: {
-        label: "Cisaillement",
+        label: MW.T("Cisaillement"),
+        stress: function () { return [0, 0, v.a]; },
         build: function () {
           const yb = 230;
           buildSample({ x: 125, y: 140, w: 160, h: 90, nx: 6, ny: 3,
@@ -214,22 +255,28 @@
           } });
           wall(95, 230, 220, 18);
           TESTS.cisaillement.plate = U.s("rect", { y: 122, width: 160, height: 18, class: "wall" }, gDeco);
-          label(108, 185, "libre", "end"); label(300, 185, "libre", "start");
+          label(108, 185, MW.T("libre"), "end"); label(300, 185, MW.T("libre"), "start");
           forces = [force([205, 140], [1, 0], "a", 80, { offsetY: -18 })];
           forces[0].handle.ring();
         },
         update: function () {
           TESTS.cisaillement.plate.setAttribute("x", 125 + 0.5 * v.a * 90);
-          bcBox.innerHTML = li("bord bas", U.fm("\\vec{u} = \\vec{0}"), "u") + li("bord haut (plaque collée)", U.fm("\\vec{T} = (F/S) \\vec{e}_x") + ", " + U.fm("u_y = 0"), "T") + li("côtés", U.fm("\\vec{T} = \\vec{0}"), "0");
+          bcBox.innerHTML = li(MW.T("bord bas"), U.fm("\\vec{u} = \\vec{0}"), "u") + li(MW.T("bord haut (plaque collée)"), U.fm("\\vec{T} = (F/S) \\vec{e}_x") + ", " + U.fm("u_y = 0"), "T") + li(MW.T("côtés"), U.fm("\\vec{T} = \\vec{0}"), "0");
           cell(0, 0, 0, "n"); cell(0, 1, v.a, "s", "σ_xy"); cell(1, 0, v.a, "s", "σ_yx"); cell(1, 1, 0, "n");
           uBox.innerHTML = "<div>" + U.fm("u_x = \\frac{τ}{μ} y") + " &nbsp; " + U.fm("u_y = 0") + "</div>" +
-            "<div class='mw-hint'>" + U.fm("τ = F/S") + ", μ : module de cisaillement, y depuis le bord bas</div>";
-          status.innerHTML = v.a === 0 ? "Tirez sur la plaque du haut." :
-            "<b>Cisaillement</b> : les lignes verticales s'inclinent, le rectangle devient un parallélogramme (approximation au centre de l'échantillon ; près des bords libres l'état n'est plus homogène).";
+            "<div class='mw-hint'>" + U.fm("τ = F/S") + MW.T(", μ : module de cisaillement, y depuis le bord bas</div>");
+          status.innerHTML = v.a === 0 ? MW.T("Tirez sur la plaque du haut.") :
+            MW.T("<b>Cisaillement</b> : les lignes verticales s'inclinent, le rectangle devient un parallélogramme (approximation au centre de l'échantillon ; près des bords libres l'état n'est plus homogène).");
         }
       },
       flexion: {
-        label: "Flexion 3 points",
+        label: MW.T("Flexion 3 points"),
+        // beam theory: σ_xx = −M y / I (linear across the depth), σ_xy parabolic, ratio ~ h/L
+        stress: function (x, y) {
+          const xs1 = 90, xs2 = 350, L = xs2 - xs1, ym = 167, hh = 17, a = -v.a;
+          const m = Math.max(0, Math.min(x - xs1, xs2 - x)) / (L / 2), eta = (ym - y) / hh;
+          return [-a * m * eta, 0, a * 0.5 * (eta * eta - 1) * (2 * hh / L) * (x < 220 ? 1 : -1)];
+        },
         build: function () {
           // Euler–Bernoulli beam on two supports, load F at mid-span
           const xs1 = 90, xs2 = 350, xc = 220, L = xs2 - xs1, ym = 167;
@@ -243,31 +290,50 @@
             return [(ym - y) * dv, defl];                          // sections stay straight and rotate
           } });
           roller(xs1, 184); roller(xs2, 184);
-          label(120, 138, "haut"); label(120, 202, "bas");
+          // reactions of the two supports: F/2 each, upwards (equilibrium of the beam)
+          TESTS.flexion.reac = [xs1, xs2].map(function (x) {
+            return { x: x, ar: U.arrow(gDeco, "", "var(--mw-T)"), lab: U.svgText(gDeco, x + 12, 236, "F/2", { color: "var(--mw-T)", anchor: "start" }) };
+          });
+          label(120, 138, MW.T("haut")); label(120, 202, MW.T("bas"));
           forces = [force([220, 150], [0, 1], "a", 70, { push: true })];
           forces[0].handle.ring();
         },
         update: function () {
-          bcBox.innerHTML = li("deux appuis", U.fm("u_y = 0"), "u") + li("au milieu, en haut", U.fm("\\vec{F}") + " vers le bas", "T") + li("ailleurs", U.fm("\\vec{T} = \\vec{0}"), "0");
+          bcBox.innerHTML = li(MW.T("deux appuis"), U.fm("u_y = 0") + MW.T(" (réaction ") + U.fm("F/2") + MW.T(" chacun)"), "u") + li(MW.T("au milieu, en haut"), U.fm("\\vec{F}") + MW.T(" vers le bas"), "T") + li(MW.T("ailleurs"), U.fm("\\vec{T} = \\vec{0}"), "0");
           const a = -v.a;
+          // reaction arrows: length ∝ F/2, hidden without load
+          (TESTS.flexion.reac || []).forEach(function (r) {
+            const L = Math.abs(v.a) * 35;
+            r.ar.set(r.x, 210 + 8 + L, r.x, 210, { head: 8 });
+            r.lab.style.display = L < 3 ? "none" : "";
+          });
           cell(0, 0, 0, "n"); cell(0, 1, 0, "s"); cell(1, 0, 0, "s"); cell(1, 1, 0, "n");
-          M.set(0, 0, { html: a === 0 ? "0" : U.fm("σ_xx(x, y)"), state: a === 0 ? "zero" : "on", badge: a === 0 ? "" : "varie" });
+          M.set(0, 0, { html: a === 0 ? "0" : U.fm("σ_xx(x, y)"), state: a === 0 ? "zero" : "on", badge: a === 0 ? "" : MW.T("varie") });
           uBox.innerHTML = "<div>" + U.fm("u_y = −v(x)") + " &nbsp; " + U.fm("u_x = y v'(x)") + "</div>" +
             "<div>" + U.fm("v(x) = \\frac{F x (3L^2 − 4x^2)}{48 E I}") + " &nbsp;(0 ≤ x ≤ L/2)</div>" +
-            "<div class='mw-hint'>flèche v, I : moment quadratique de la section, y depuis la fibre neutre</div>";
-          status.innerHTML = a === 0 ? "Appuyez sur la flèche du milieu." :
-            "Le haut est <b style='color:var(--mw-neg)'>comprimé</b>, le bas <b style='color:var(--mw-pos)'>tendu</b> : les sections restent droites mais tournent. " +
-            U.fm("σ_xx") + " change de signe dans l'épaisseur : l'état n'est <b>pas homogène</b>, il faut un modèle pour remonter au matériau.";
+            MW.T("<div class='mw-hint'>flèche v, I : moment quadratique de la section, y depuis la fibre neutre</div>");
+          status.innerHTML = a === 0 ? MW.T("Appuyez sur la flèche du milieu.") :
+            MW.T("Le haut est <b style='color:var(--mw-neg)'>comprimé</b>, le bas <b style='color:var(--mw-pos)'>tendu</b> : les sections restent droites mais tournent. ") +
+            U.fm("σ_xx") + MW.T(" change de signe dans l'épaisseur : l'état n'est <b>pas homogène</b>, il faut un modèle pour remonter au matériau.");
         }
       }
     };
 
+    /* axes of the drawing (x to the right, y up), bottom-left corner */
+    function drawAxes() {
+      const g = U.s("g", { class: "ess-axes" }, gDeco), x0 = 22, y0 = Hh - 16, L = 38;
+      U.arrow(g, "", "var(--mw-ink)").set(x0, y0, x0 + L, y0, { head: 7 });
+      U.arrow(g, "", "var(--mw-ink)").set(x0, y0, x0, y0 - L, { head: 7 });
+      U.svgText(g, x0 + L + 7, y0, "x", { anchor: "start" });
+      U.svgText(g, x0, y0 - L - 10, "y");
+    }
     function update() { TESTS[test].update(); renderField(); forces.forEach(function (f) { f.place(); }); }
     function load(name) {
       test = name;
       gDeco.innerHTML = "";
       v.a = name === "flexion" ? -0.6 : 0.8; v.b = 0.6;
       TESTS[name].build();
+      drawAxes();
       update();
       Array.prototype.forEach.call(row.children, function (b) { b.classList.toggle("active", b.dataset.k === name); });
     }

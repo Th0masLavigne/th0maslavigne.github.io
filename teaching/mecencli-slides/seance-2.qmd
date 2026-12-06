@@ -1,0 +1,486 @@
+---
+title: "Introduction à la mécanique des milieux continus"
+subtitle: "Séance 2 · Déformations"
+title-image: "resources/images/titre-seance-2.png"
+description: "Diaporama de la séance 2 du cours MECENCLI : configurations, transformation, gradient F, tenseur des dilatations C, interprétation, volume, Green-Lagrange."
+format:
+  revealjs:
+    footer: "MECENCLI · Séance 2 · Déformations"
+---
+
+## Objectifs de la séance {data-menu-title="Objectifs"}
+
+::: {.columns .v-center}
+::: {.column width="62%"}
+::: {.objectifs-slide}
+À la fin de la séance, vous savez :
+
+- décrire un changement de forme : $\vect{\phi}$, $\vect{u}$, $\tens{F}$ ;
+- expliquer pourquoi $\tens{F}$ contient les rotations et $\tens{C} = \trans{\tens{F}}\tens{F}$ non ;
+- interpréter chaque terme de $\tens{C}$ : **dilatations**, **glissements** ;
+- calculer la variation de volume $J$ ;
+- décrire une **artère qui se gonfle**.
+:::
+:::
+::: {.column width="34%"}
+::: {.qr-bloc}
+![](resources/images/qr-ch3.png)
+
+[Chapitre 3 en ligne]{.font-bold}<br>[déformations, figures interactives]{.petit .muted}
+:::
+:::
+:::
+
+## Plan {data-menu-title="Plan"}
+
+::: {.section-toc}
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Du ressort au solide
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Configurations, transformation, gradient $\tens{F}$
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Le tenseur des dilatations $\tens{C}$
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Volume, directions principales, l'artère
+:::
+:::
+
+## Rappel : du ressort au solide {data-menu-title="1 · Rappel"}
+
+::: {.columns}
+::: {.column width="52%"}
+| Ressort (1D) | Solide (3D) |
+|:--|:--|
+| force $\vect{F}$ | contrainte $\tens{\sigma}$, $\;\vect{T} = \tens{\sigma}\cdot\vect{n}$ |
+| écart à l'équilibre $\vect{x} - \vect{x}_0$ | **déformation** $\tens{C}$ ou $\tens{\varepsilon}$ |
+| $\vect{F} = k\,(\vect{x} - \vect{x}_0)$ | loi de comportement (séance 4) |
+:::
+::: {.column width="43%"}
+::: {.fil}
+[Séance 1]{.fil-titre}
+On sait décrire les **efforts intérieurs** : $\tens{\sigma}$, symétrique, composantes normales et de cisaillement, directions principales.
+
+**Aujourd'hui** : décrire le **changement de forme**, sans parler encore des efforts.
+:::
+:::
+:::
+
+## Configurations et transformation {.tableau background-color="#17352a" data-menu-title="2 · Au tableau : configurations"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 680 520" width="100%">
+  <g>
+    <path class="axe" d="M40,490 L120,490 M40,490 L40,410"/>
+    <path class="axe-f" d="M134,490 l-18,-8 l0,16 z M40,396 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="500"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">x</tspan></text>
+    <text class="axe-t" x="30" y="386"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">y</tspan></text>
+    <text class="axe-t" x="12" y="514">O</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M70,260 C50,170 120,110 200,130 C270,150 300,210 290,280 C280,360 200,400 130,370 C90,350 75,310 70,260 Z"/>
+    <text x="150" y="440">référence Ω₀</text>
+    <path class="trait-v" d="M40,490 L170,267" style="stroke-width:2.4"/><path class="plein-v" d="M175.5,257.8 L173.3,277.4 L159.5,269.4 Z"/>
+    <circle class="plein-v" cx="180" cy="250" r="7"/><text x="150" y="235" class="v math"><tspan class="vec">X</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait" d="M400,230 C390,120 480,60 570,90 C650,120 660,210 630,290 C600,370 520,410 460,370 C420,340 405,290 400,230 Z"/>
+    <text x="470" y="440">actuelle Ω</text>
+    <path class="trait-r" d="M40,490 L512,229" style="stroke-width:2.4"/><path class="plein-r" d="M522.1,224.3 L510.2,240 L502.4,226 Z"/>
+    <circle class="plein-r" cx="530" cy="220" r="7"/><text x="545" y="205" class="r math"><tspan class="vec">x</tspan></text>
+    <path class="trait-j" d="M190,245 C300,140 420,150 520,215"/><path class="plein-j" d="M524,220 l-20,-2 l9,-15 z"/>
+    <text x="330" y="140" class="j math">ϕ</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-b pointille" d="M180,250 L520,222"/>
+    <text x="330" y="270" class="b math"><tspan class="vec">u</tspan> = <tspan class="vec">x</tspan> − <tspan class="vec">X</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+**Référence** (non déformée) : un point matériel en $\vect{X}$, base $(\vect{E}_x, \vect{E}_y, \vect{E}_z)$.
+:::
+
+::: {.fragment fragment-index=2}
+**Actuelle** (déformée) : le même point en $\vect{x}$.
+
+[$$\vect{x} = \vect{\phi}(\vect{X}, t)$$]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=3}
+**Déplacement** : [$\vect{u} = \vect{x} - \vect{X}$]{.craie-bleue}
+
+⚠ $\vect{u}$ contient les **mouvements de corps rigide** (translation, rotation) : il ne mesure pas la déformation.
+:::
+:::
+:::
+
+::: {.notes}
+Dessiner les deux patates, un point X qui va en x. Faire remarquer que si tout le corps se translate, u ≠ 0 mais rien n'est déformé : il faut un outil qui ne voie que les longueurs et les angles.
+:::
+
+## Translation, rotation, déformation {.figure data-menu-title="2 · Figure : configurations"}
+
+::: {.meca widget="configurations"}
+:::
+
+## Comment s'écartent deux points voisins ? {.tableau background-color="#17352a" data-menu-title="2 · Au tableau : F"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 640 500" width="100%">
+  <g>
+    <path class="axe" d="M30,480 L110,480 M30,480 L30,400"/>
+    <path class="axe-f" d="M124,480 l-18,-8 l0,16 z M30,386 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="490"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">x</tspan></text>
+    <text class="axe-t" x="22" y="376"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">y</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-v" d="M60,380 L180,300"/><path class="plein-v" d="M188,295 l-20,2 l9,15 z"/>
+    <text x="80" y="300" class="v math">Δ<tspan class="vec">X</tspan></text>
+    <circle class="plein" cx="60" cy="380" r="6"/><circle class="plein" cx="190" cy="294" r="6"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-r" d="M360,330 L560,250"/><path class="plein-r" d="M570,246 l-20,-3 l7,17 z"/>
+    <text x="440" y="270" class="r math">Δ<tspan class="vec">x</tspan></text>
+    <circle class="plein" cx="360" cy="330" r="6"/><circle class="plein" cx="572" cy="245" r="6"/>
+    <path class="trait-j" d="M120,330 C220,420 320,410 420,300"/><text x="230" y="440" class="j math">ϕ</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait" d="M60,180 L60,20 M60,180 L330,180"/>
+    <path class="trait-b" d="M70,160 C130,150 200,110 320,40"/>
+    <path class="trait-j" d="M140,140 L260,72"/>
+    <text x="270" y="210" class="math">x</text><text x="20" y="40" class="math">f</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=2}
+$$\Delta\vect{x} = \vect{\phi}(\vect{X} + \Delta\vect{X}) - \vect{\phi}(\vect{X})$$
+:::
+
+::: {.fragment fragment-index=3}
+Comme la dérivée : $f'(x) = \lim\limits_{\mathrm{d}x\to0}\dfrac{f(x+\mathrm{d}x) - f(x)}{\mathrm{d}x}$
+:::
+
+::: {.fragment fragment-index=4}
+[$$\Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}, \qquad \tens{F} = \grad\vect{\phi} = \begin{bmatrix}\frac{\partial\phi_x}{\partial X} & \frac{\partial\phi_x}{\partial Y}\\[1mm] \frac{\partial\phi_y}{\partial X} & \frac{\partial\phi_y}{\partial Y}\end{bmatrix}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=5}
+$\tens{F}$ ne voit plus les **translations**… mais voit encore les **rotations**.
+:::
+:::
+:::
+
+## Le tenseur des dilatations {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : C"}
+
+::: {.etapes .une-colonne}
+::: {}
+::: {.fragment}
+On mesure les **longueurs au carré** avec le produit scalaire :
+$$L^2 = \Delta\vect{X}\cdot\Delta\vect{X}, \qquad \ell^2 = \Delta\vect{x}\cdot\Delta\vect{x}$$
+:::
+
+::: {.fragment}
+$$\ell^2 = \trans{(\tens{F}\,\Delta\vect{X})}\,(\tens{F}\,\Delta\vect{X}) = \trans{\Delta\vect{X}}\;\underbrace{\color{#ffe680}{\trans{\tens{F}}\,\tens{F}}}_{\tens{C}}\;\Delta\vect{X}$$
+:::
+
+::: {.fragment}
+[$$\tens{C} = \trans{\tens{F}}\,\tens{F}$$]{.encadre} &nbsp; tenseur des dilatations (de Cauchy-Green droit)
+:::
+
+::: {.fragment}
+- [**symétrique**]{.craie-bleue} : $C_{xy} = C_{yx}$, comme $\tens{\sigma}$ ;
+- [ne voit **pas** les rotations]{.craie-verte} : une rotation ne change ni les longueurs ni les angles, $\trans{\tens{R}}\tens{R} = \Id$.
+:::
+
+::: {.fragment}
+[On rencontre aussi $\tens{e} = \tfrac12(\tens{C} - \Id)$ (Green-Lagrange) : nul quand rien ne bouge, mais d'interprétation moins directe.]{.note-craie}
+:::
+:::
+:::
+
+::: {.notes}
+Rappeler la transposée d'un produit : ᵗ(F ΔX) = ᵗΔX ᵗF. Montrer ensuite la figure : une rotation change F mais pas C.
+:::
+
+## Déformer le carré {.figure data-menu-title="3 · Figure : F et C"}
+
+::: {.meca widget="deformations-2d"}
+:::
+
+## Interpréter la diagonale : des dilatations {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : dilatations"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 460" width="100%">
+  <g>
+    <path class="axe" d="M40,440 L120,440 M40,440 L40,360"/>
+    <path class="axe-f" d="M134,440 l-18,-8 l0,16 z M40,346 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="450"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">x</tspan></text>
+    <text class="axe-t" x="30" y="336"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">y</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-v" d="M90,290 L270,290"/><path class="plein-v" d="M280,290 l-18,-9 l0,18 z"/>
+    <text x="140" y="270" class="v math">L <tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">x</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-r" d="M340,330 L560,180"/><path class="plein-r" d="M569,174 l-20,1 l9,16 z"/>
+    <text x="470" y="300" class="r math">ℓ</text>
+    <text x="300" y="140" class="j">a pu tourner !</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Un petit segment selon $\vect{E}_x$ : $\Delta\vect{X} = L\,\vect{E}_x$
+:::
+
+::: {.fragment fragment-index=2}
+$$\ell^2 = \trans{\Delta\vect{X}}\,\tens{C}\,\Delta\vect{X} = C_{xx}\,L^2$$
+[$$C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=3}
+$\lambda_x = \ell/L$ : **dilatation** (étirement), toujours $> 0$.
+
+[$C_{xx} = 1$ : longueur inchangée… mais le segment a pu **tourner**.]{.craie-jaune}
+
+[Piège : $C_{xx} = 1{,}21$ ⇒ $\lambda_x = 1{,}1$, soit **+10 %**, pas +21 %.]{.note-craie}
+:::
+:::
+:::
+
+## Interpréter les termes croisés : des glissements {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : glissements"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 640 520" width="100%">
+  <g>
+    <path class="axe" d="M30,500 L110,500 M30,500 L30,420"/>
+    <path class="axe-f" d="M124,500 l-18,-8 l0,16 z M30,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="510"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">x</tspan></text>
+    <text class="axe-t" x="20" y="396"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">y</tspan></text>
+  </g>
+  <g transform="translate(50,-30)">
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-v" d="M60,380 L220,380"/><path class="plein-v" d="M230,380 l-18,-9 l0,18 z"/>
+    <path class="trait-r" d="M60,380 L60,220"/><path class="plein-r" d="M60,210 l-9,18 l18,0 z"/>
+    <text x="100" y="425" class="v math"><tspan class="vec">B</tspan> = L<tspan baseline-shift="sub" font-size="20">x</tspan> <tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">x</tspan></text><text x="70" y="300" class="r math"><tspan class="vec">A</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-v" d="M340,380 L560,330"/><path class="plein-v" d="M570,328 l-19,-6 l4,18 z"/>
+    <path class="trait-r" d="M340,380 L420,190"/><path class="plein-r" d="M424,181 l-15,13 l17,6 z"/>
+    <text x="480" y="390" class="v math"><tspan class="vec">b</tspan></text><text x="360" y="250" class="r math"><tspan class="vec">a</tspan></text>
+    <path class="trait-j" d="M385,280 A70,70 0 0 1 408,368"/>
+    <text x="440" y="290" class="j">π/2 − γ</text>
+  </g>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Deux segments **perpendiculaires** : $\vect{A} = L_y\,\vect{E}_y$, $\vect{B} = L_x\,\vect{E}_x$, $\vect{A}\cdot\vect{B} = 0$.
+:::
+
+::: {.fragment fragment-index=2}
+$$\vect{a}\cdot\vect{b} = \trans{\vect{A}}\,\tens{C}\,\vect{B} = L_x L_y\,C_{xy} \;\neq 0 \;?$$
+:::
+
+::: {.fragment fragment-index=3}
+Avec $\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\lVert\vect{b}\rVert\sin\gamma$, $\;\lVert\vect{a}\rVert = \lambda_y L_y$, $\;\lVert\vect{b}\rVert = \lambda_x L_x$ :
+
+[$$\sin\gamma = \frac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=4}
+[Sans déformation : $\tens{C} = \Id$ (longueurs et angles droits conservés).]{.craie-verte}
+:::
+:::
+:::
+
+## Directions principales et volume {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : volume"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 520" width="100%">
+  <g>
+    <path class="axe" d="M40,500 L120,500 M40,500 L40,420"/>
+    <path class="axe-f" d="M134,500 l-18,-8 l0,16 z M40,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="510"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">x</tspan></text>
+    <text class="axe-t" x="30" y="396"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">y</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-j pointille" d="M74.7,315 L265.3,205 M225,355.3 L115,164.7"/>
+    <text x="272" y="200" class="j math"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">I</tspan></text>
+    <text x="84" y="152" class="j math"><tspan class="vec">E</tspan><tspan baseline-shift="sub" font-size="20">II</tspan></text>
+    <rect class="trait" x="105" y="195" width="130" height="130" transform="rotate(-30 170 260)"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M250,120 C300,90 360,90 400,118"/><path class="plein-j" d="M410,126 l-20,-3 l9,-14 z"/>
+    <text x="318" y="82" class="j math"><tspan class="tens">F</tspan></text>
+    <rect class="trait-r" x="332.5" y="211.25" width="195" height="97.5" transform="rotate(-30 430 260)"/>
+    <text x="440" y="340" class="r math">λ<tspan baseline-shift="sub" font-size="20">I</tspan></text>
+    <text x="536" y="196" class="r math">λ<tspan baseline-shift="sub" font-size="20">II</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+$\tens{C}$ symétrique ⇒ en chaque point, une base $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ où il est **diagonal** : $\tens{C} = \mathrm{diag}\left(\lambda_I^2, \lambda_{II}^2, \lambda_{III}^2\right)$.
+:::
+
+::: {.fragment fragment-index=2}
+Un petit cube orienté selon ces directions devient un [**pavé droit**, sans glissement]{.craie-rose}.
+:::
+
+::: {.fragment fragment-index=3}
+Variation locale de **volume** :
+
+[$$J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=4}
+- $J > 1$ : le volume augmente ; $J < 1$ : il diminue ;
+- [$J = 1$ : isochore, comme les tissus mous gorgés d'eau ;]{.craie-verte}
+- [$J \le 0$ : impossible (matière retournée).]{.craie-rose}
+:::
+:::
+:::
+
+## L'artère qui se gonfle {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : artère"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 500" width="100%">
+  <g>
+    <path class="axe" d="M30,480 L110,480 M30,480 L30,400"/>
+    <path class="axe-f" d="M124,480 l-18,-8 l0,16 z M30,386 l-8,18 l16,0 z"/>
+    <circle class="axe" cx="30" cy="480" r="9"/><circle class="axe-f" cx="30" cy="480" r="3"/>
+    <text class="axe-t" x="130" y="490">x</text><text class="axe-t" x="22" y="376">y</text><text class="axe-t" x="44" y="466">z</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <circle class="trait" cx="280" cy="240" r="120"/><circle class="trait" cx="280" cy="240" r="90"/>
+    <path class="trait" d="M280,240 L370,240"/><text x="300" y="228" class="math">R</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <circle class="trait-r" cx="280" cy="240" r="190"/><circle class="trait-r" cx="280" cy="240" r="170"/>
+    <path class="trait-r" d="M280,240 L400,108"/><text x="345" y="150" class="r math">r</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-j" d="M280,240 L280,170"/><path class="plein-j" d="M280,160 l-9,18 l18,0 z"/>
+    <path class="trait-j" d="M280,240 L210,240"/><path class="plein-j" d="M200,240 l18,-9 l0,18 z"/>
+    <text x="290" y="190" class="j">p</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <circle class="plein-b" cx="435.9" cy="330" r="6"/>
+    <path class="trait-b" d="M435.9,330 L472,350.8"/><path class="plein-b" d="M484.2,357.8 L464.5,357.9 L472.5,344 Z"/>
+    <path class="trait-b" d="M435.9,330 L456.7,293.9"/><path class="plein-b" d="M463.7,281.8 L463.8,301.5 L449.9,293.5 Z"/>
+    <text x="488" y="386" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">r</tspan></text>
+    <text x="470" y="282" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">θ</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Coordonnées cylindriques $(r, \theta, z)$ ; au repos, rayon $R$.
+:::
+
+::: {.fragment fragment-index=2}
+Sous pression : rayon $r$. Sans torsion, dans $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$ :
+$$\tens{F} = \mathrm{diag}(\lambda_r, \lambda_\theta, \lambda_z), \qquad \color{#ffb3c7}{\lambda_\theta = \frac{r}{R}}$$
+:::
+
+::: {.fragment fragment-index=3}
+- étirée **axialement** dans le corps : $\lambda_z = \ell/L \approx 1{,}1$ à $1{,}5$ (longueur $L$ au repos, $\ell$ dans le corps ; une artère prélevée se rétracte) ;
+- quasi incompressible : $J = \lambda_r\lambda_\theta\lambda_z \approx 1$, avec $\lambda_r = \mathrm{d}r/\mathrm{d}R$ ⇒ [la paroi **s'amincit**]{.craie-jaune} ;
+- $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$ : directions **principales**.
+:::
+
+::: {.fragment fragment-index=4}
+[Ex. : $R = 10 \to r = 11$ mm, $\lambda_z = 1$ ⇒ $\lambda_\theta = 1{,}1$, $\lambda_r \approx 0{,}91$.]{.note-craie}
+:::
+:::
+:::
+
+## Question {data-menu-title="Question 1"}
+
+::: {.qcm}
+Un tissu tourne de 30° sans se déformer. Que valent $\tens{F}$ et $\tens{C}$ ?
+
+- [ ] $\tens{F} = \Id$ et $\tens{C} = \Id$
+- [x] $\tens{F}$ = la matrice de rotation, $\tens{C} = \Id$
+- [ ] $\tens{F}$ = la matrice de rotation, $\tens{C} \neq \Id$
+- [ ] $\tens{F} = \Id$, $\tens{C}$ = la matrice de rotation
+
+::: {.explication}
+$\tens{F}$ contient la rotation ; $\tens{C} = \trans{\tens{R}}\tens{R} = \Id$ : aucune déformation.
+:::
+:::
+
+## Question {data-menu-title="Question 2"}
+
+::: {.qcm}
+Sur un patch de peau, on mesure $C_{xx} = 1{,}21$. De combien s'est allongé un segment initialement selon $\vect{E}_x$ ?
+
+- [ ] de 21 %
+- [x] de 10 %
+- [ ] de 1,21 %
+- [ ] on ne peut pas savoir sans $C_{xy}$
+
+::: {.explication}
+$\lambda_x = \sqrt{C_{xx}} = 1{,}1$ : +10 %. $C_{xy}$ renseigne sur l'angle, pas sur la longueur.
+:::
+:::
+
+## À retenir {data-menu-title="À retenir"}
+
+::: {.recap}
+::: {}
+Transformation
+
+- $\vect{x} = \vect{\phi}(\vect{X})$, $\vect{u} = \vect{x} - \vect{X}$ (contient le corps rigide)
+- $\Delta\vect{x} = \tens{F}\,\Delta\vect{X}$, $\tens{F} = \grad\vect{\phi}$ : voit les rotations
+:::
+::: {.r}
+Dilatations
+
+- $\tens{C} = \trans{\tens{F}}\tens{F}$ : symétrique, ignore les rotations
+- diagonale : $\lambda^2$ ; hors diagonale : glissements
+:::
+::: {.r}
+Volume
+
+- $J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}$ ; $J = 1$ : incompressible
+- $\tens{e} = \tfrac12(\tens{C} - \Id)$ : Green-Lagrange
+:::
+::: {}
+Artère
+
+- $\lambda_\theta = r/R$, étirement axial $\lambda_z$, $J \approx 1$
+- la paroi s'amincit quand le rayon augmente
+:::
+:::
+
+::: {.qr-bloc .mt-20}
+![](resources/images/qr-td.png)
+
+[Pour s'entraîner : TD 2 (un patch de peau suivi par trois marqueurs)]{.font-bold}<br>[Chapitre 3 du support en ligne · labo numérique « transformation »]{.petit .muted}
+:::

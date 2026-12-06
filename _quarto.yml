@@ -5,6 +5,13 @@ project:
   # Pictures used inside posts/*.qmd are copied automatically.
   resources:
     - "resources"
+    # scripts of the MECENCLI course figures (loaded by a small loader, see teaching/mecencli/_metadata.yml)
+    - "teaching/mecencli/assets/*.js"
+    # published figures of the course (introduction), used by the pages and the slides
+    - "teaching/mecencli/images/**/*.jpg"
+    - "teaching/mecencli/images/**/*.png"
+    - "teaching/mecencli/images/**/*.gif"
+    - "teaching/mecencli/images/**/*.svg"
 
 # Icons: https://icon-sets.iconify.design  (e.g. {{< iconify fa6-solid:book >}})
 website:
@@ -55,11 +62,12 @@ website:
       - text: "{{< iconify ion:flame-sharp >}}"
         href: https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html
         aria-label: FEniCSx & GMSH tutorials
-  # Sidebar of the MECENCLI course: shown only on the pages listed here.
-  # New chapter → add its file to the list below (order = order of the menu).
+  # Sidebars of the MECENCLI course (French, and English under en/): each is
+  # shown only on the pages it lists. New chapter → add its file to both lists
+  # (order = order of the menu and of the « previous / next » links).
   sidebar:
     - id: mecencli
-      title: "Mécanique · cliniciens"
+      title: "Milieux continus"
       style: docked
       contents:
         - href: teaching/mecencli/index.qmd
@@ -73,11 +81,73 @@ website:
             - teaching/mecencli/05-probleme-mecanique.qmd
             - teaching/mecencli/06-comportement.qmd
             - teaching/mecencli/07-croissance-remodelage.qmd
-        - href: teaching/mecencli/playground.qmd
-          text: "Playground (avec des nombres)"
+        - section: "S'exercer"
+          contents:
+            - href: teaching/mecencli/labo.qmd
+              text: "Labo numérique"
+            - section: "Je m'entraîne (TD)"
+              href: teaching/mecencli/entrainement/index.qmd
+              contents:
+                - teaching/mecencli/entrainement/td1-contraintes.qmd
+                - teaching/mecencli/entrainement/td2-deformations.qmd
+                - teaching/mecencli/entrainement/td3-petites-grandes.qmd
+                - teaching/mecencli/entrainement/td4-artere.qmd
+                - teaching/mecencli/entrainement/td5-identification.qmd
+                - teaching/mecencli/entrainement/td6-concentration.qmd
+        - section: "Diaporamas des séances"
+          contents:
+            - href: teaching/mecencli-slides/seance-1.qmd
+              text: "Séance 1 · Contraintes"
+            - href: teaching/mecencli-slides/seance-2.qmd
+              text: "Séance 2 · Déformations"
+            - href: teaching/mecencli-slides/seance-3.qmd
+              text: "Séance 3 · Petites transformations, problème"
+            - href: teaching/mecencli-slides/seance-4.qmd
+              text: "Séance 4 · Comportement, croissance"
         - section: "Annexes"
           contents:
             - teaching/mecencli/annexe-outils-math.qmd
+    - id: mecencli-en
+      title: "Continuum mechanics"
+      style: docked
+      contents:
+        - href: teaching/mecencli/en/index.qmd
+          text: "Course home"
+        - section: "Chapters"
+          contents:
+            - teaching/mecencli/en/01-introduction.qmd
+            - teaching/mecencli/en/02-contraintes.qmd
+            - teaching/mecencli/en/03-deformations.qmd
+            - teaching/mecencli/en/04-petites-transformations.qmd
+            - teaching/mecencli/en/05-probleme-mecanique.qmd
+            - teaching/mecencli/en/06-comportement.qmd
+            - teaching/mecencli/en/07-croissance-remodelage.qmd
+        - section: "Practice"
+          contents:
+            - href: teaching/mecencli/en/labo.qmd
+              text: "Numerical lab"
+            - section: "Exercises"
+              href: teaching/mecencli/en/entrainement/index.qmd
+              contents:
+                - teaching/mecencli/en/entrainement/td1-contraintes.qmd
+                - teaching/mecencli/en/entrainement/td2-deformations.qmd
+                - teaching/mecencli/en/entrainement/td3-petites-grandes.qmd
+                - teaching/mecencli/en/entrainement/td4-artere.qmd
+                - teaching/mecencli/en/entrainement/td5-identification.qmd
+                - teaching/mecencli/en/entrainement/td6-concentration.qmd
+        - section: "Lecture slides (French)"
+          contents:
+            - href: teaching/mecencli-slides/seance-1.qmd
+              text: "Session 1 · Stresses"
+            - href: teaching/mecencli-slides/seance-2.qmd
+              text: "Session 2 · Strains"
+            - href: teaching/mecencli-slides/seance-3.qmd
+              text: "Session 3 · Small strains, the problem"
+            - href: teaching/mecencli-slides/seance-4.qmd
+              text: "Session 4 · Constitutive laws, growth"
+        - section: "Appendix"
+          contents:
+            - teaching/mecencli/en/annexe-outils-math.qmd
   page-footer:
     left: |
       <small>

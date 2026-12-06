@@ -1,0 +1,100 @@
+---
+title: "Exercise 3 — Small or large transformations?"
+subtitle: "Bone, the rotating forearm, cartilage and the artery"
+description: "Interactive problem set: when can the small-strain tensor be used? Comparison of ε and e for bone and artery, the rotation trap, small displacements and large strains."
+---
+
+::: {.td-meta}
+[≈ 40 min]{} [Chapter 4](../04-petites-transformations.qmd) [ε · e · rotation · range of validity]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**The underlying question.** The tensor $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$ is simple and linear: it is the one most software uses "by default". When are we allowed to use it?
+:::
+
+## 1. The loaded tibia
+
+During walking, a tibia of length $L = 36$ cm shortens by about 0.36 mm: $\Delta L = -0.36$ mm.
+
+- Linearised strain $\varepsilon_{xx} = \Delta L / L =$ []{.rep v="-0.001" tol="2%"}
+- Exact measure $e_{xx} = \tfrac12(\lambda^2 - 1)$, with $\lambda = 1 + \varepsilon_{xx}$: $e_{xx} =$ []{.rep v="-0.0009995" tol="0.03%"}
+
+::: {.qcm}
+For the tibia, is the small-transformation assumption reasonable?
+
+- [x] Yes: the two measures differ by 0.05 %, much less than the uncertainty on the properties of bone.
+- [ ] No: $\tens{e}$ must always be used.
+- [ ] We cannot tell without knowing the force.
+
+::: {.explication}
+The relative difference between $\varepsilon$ and $e$ is about $\tfrac12|\lambda - 1| = 0.05$ %. Cortical bone deforms by a few thousandths at most before breaking: small transformations suit it very well (provided the **rotation** remains small, see below).
+:::
+:::
+
+## 2. The rotating forearm
+
+The forearm rotates by **30°** (pronation) without deforming. For a rotation by an angle $\alpha$, $\tens{F} = \begin{bmatrix}\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha\end{bmatrix}$.
+
+- $\varepsilon_{xx} = F_{xx} - 1 = \cos\alpha - 1 =$ []{.rep v="-0.134" tol="1%"}
+- $e_{xx} = \tfrac12(C_{xx} - 1) =$ []{.rep v="0" tol="0.001"}
+
+::: {.qcm}
+A small-transformation software computes the stresses in the forearm bones with $\tens{\varepsilon}$ and Hooke's law. What does it get for this rotation?
+
+- [ ] Nothing: a rotation creates no stress.
+- [x] Large compressive stresses… which are wrong.
+- [ ] Shear stresses only.
+
+::: {.explication}
+$\varepsilon_{xx} = \varepsilon_{yy} \approx -0.134$: with $E = 17$ GPa for bone, Hooke's law would predict stresses of the order of a **gigapascal**, for a bone that has only rotated. $\tens{\varepsilon}$ is valid only if the strain **and the rotation** are small. Software uses a large-transformation ("large displacement") formulation in this case.
+:::
+:::
+
+::: {.meca widget="deformations-2d" epsilon="oui"}
+**Check.** Click "Rotation": $\tens{e} = \tens{0}$ but $\tens{\varepsilon}$ lights up.
+:::
+
+## 3. Small displacements, large strains
+
+- A 15 cm tendon lengthens by 4 %: displacement of its end $=$ []{.rep v="6" tol="1%" u="mm"}
+- The knee cartilage (2 mm thick) is compressed by 0.3 mm: strain $|\varepsilon| =$ []{.rep v="0.15" tol="1%"}
+
+::: {.qcm}
+Which of the two leaves the range of small strains?
+
+- [ ] The tendon, because its displacement is twenty times larger.
+- [x] The cartilage: only 0.3 mm of displacement, but 15 % of strain.
+- [ ] Neither: the displacements are millimetric.
+
+::: {.explication}
+It is the **gradient** of the displacement that matters, not the displacement: 0.3 mm over a 2 mm thickness is 15 %. The tendon (4 %) is at the upper limit of what is accepted in small strains.
+:::
+:::
+
+## 4. The artery
+
+Inner radius of an artery: $R_0 = 7$ mm at zero pressure (excised artery), $r_d = 10$ mm in diastole, $r_s = 11$ mm in systole.
+
+- Circumferential stretch between diastole and systole: $\lambda = r_s / r_d =$ []{.rep v="1.1" tol="0.5%"}
+- Stretch from the unloaded state: $\lambda_0 = r_s / R_0 =$ []{.rep v="1.571" tol="0.5%"}
+- For $\lambda_0$: $\varepsilon = \lambda_0 - 1 =$ []{.rep v="0.571" tol="1%"} and $e = \tfrac12(\lambda_0^2 - 1) =$ []{.rep v="0.7347" tol="1%"}
+
+::: {.qcm}
+What conclusion for modelling the arterial wall?
+
+- [ ] Small strains are enough if we start from diastole.
+- [x] A large-transformation description ($\tens{F}$, $\tens{C}$ or $\tens{e}$) and a hyperelastic law are needed.
+- [ ] It suffices to multiply $\varepsilon$ by a correction factor.
+
+::: {.explication}
+Between $\varepsilon$ and $e$, the difference reaches nearly 30 % from the unloaded state, which is the natural reference state of constitutive laws. Even starting from diastole (10 %), the difference (5 %) is not negligible, and the constitutive law of the wall is very nonlinear (J-shaped curve, [chapter 6](../06-comportement.qmd)).
+:::
+:::
+
+::: {.callout-tip collapse="true"}
+## To remember: the difference between the two measures
+For a uniaxial stretch, $e = \varepsilon + \tfrac12\varepsilon^2$, so the relative difference is $\tfrac12\varepsilon$: 0.05 % for bone, 2 % for a tendon at 4 %, 5 % at 10 %, nearly 30 % for the artery from the unloaded state.
+:::

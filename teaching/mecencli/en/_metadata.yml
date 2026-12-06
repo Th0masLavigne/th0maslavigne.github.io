@@ -1,0 +1,6 @@
+# English version of the MECENCLI course: same file names as the French pages
+# (the FR ⇄ EN switch relies on it). Everything else comes from ../_metadata.yml.
+lang: en
+toc-title: "On this page"
+crossref:
+  eq-prefix: "eq."

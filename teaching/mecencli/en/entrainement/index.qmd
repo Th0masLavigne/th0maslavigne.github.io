@@ -1,0 +1,35 @@
+---
+title: "Exercises"
+subtitle: "Six interactive problem sets, to do alone or together in class"
+description: "Interactive problem sets in continuum mechanics for clinicians: multiple-choice questions, calculations with checked answers, colour maps, clinical cases."
+toc: false
+---
+
+::: {.page-intro}
+Each problem set starts from a **clinical situation** and works it out with the tools of the course. You will find **multiple-choice questions**, **calculations to fill in** (the answer is checked), **colour maps** to explore and **detailed solutions** to unfold.
+:::
+
+## How it works
+
+- **Multiple choice**: tick, then click "Check"; "Show the answer" displays the right answer and the explanation.
+- **Calculations**: type your result in the box (decimal point or comma, `2e-3` accepted), then **Enter** or ✓. The tolerance is a few per cent; a message flags a sign error or a power of 10 (often a unit). "?" shows the expected value.
+- **Solutions**: the "Solution" boxes unfold; try first!
+- **In class**: the bar at the top of each problem set lets you check everything, **show all the answers** at once (for a collective correction on the board) or start again.
+
+The data are realistic **orders of magnitude**, rounded for the calculations; they do not replace values measured in a patient.
+
+## The problem sets
+
+| # | Situation | Concepts | Chapters |
+|:-:|:--|:--|:-:|
+| [1](td1-contraintes.qmd) | The Achilles tendon while running | stress, inclined facet, principal stresses, von Mises | 2 |
+| [2](td2-deformations.qmd) | A patch of skin tracked by three markers | $\tens{F}$ from measurements, $\tens{C}$, stretches, shear, $J$ | 3 |
+| [3](td3-petites-grandes.qmd) | Bone, the rotating forearm, cartilage and the artery | $\tens{\varepsilon}$ or $\tens{e}$? small displacements ≠ small strains | 4 |
+| [4](td4-artere.qmd) | The pressurised artery, hypertension and aneurysm | boundary conditions, Laplace's law, Lamé's solution, homeostasis | 2, 5, 7 |
+| [5](td5-identification.qmd) | A tensile test on a tendon, a relaxation | J-shaped curve, modulus, true stress, neo-Hookean, Zener | 6 |
+| [6](td6-concentration.qmd) | The screw in bone | stress concentration, stress shielding, remodelling | 2, 7 |
+
+::: {.callout-tip}
+## With numbers, freely
+The [numerical lab](../labo.qmd) lets you check any calculation of stresses, transformation or Hooke's law, and explore the colour maps with your own values.
+:::

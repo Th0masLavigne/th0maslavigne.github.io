@@ -1,0 +1,150 @@
+---
+title: "Numerical lab"
+subtitle: "The objects of the course, this time with numbers"
+description: "Stresses, transformation and Hooke's law: type values into the matrices and read the response."
+---
+
+In the chapters, the figures only display symbols. Here, on the contrary, **you type numbers into the matrices** and watch the response: deformed shape, arrows, computed values.
+
+All the matrices start **at rest**: $\tens{\sigma} = \tens{0}$, $\tens{F} = \Id$, $\tens{\varepsilon} = \tens{0}$: nothing happens until you change something.
+
+::: {.callout-tip}
+## How to use it
+- Click in a cell and type a value (decimal point or comma). The **↑ ↓** keys change it step by step (**Shift + ↑ ↓**: a ten times larger step).
+- The buttons under each figure load typical cases; "Rest" resets everything.
+- **Hover over** (or touch) a computed value: the detailed calculation is shown, with your numbers.
+- The "Send…" buttons pass $\tens{\sigma}$ or $\tens{\varepsilon}$ from one figure to another.
+:::
+
+::: {.callout-note collapse="true"}
+## Assumptions shared by the three figures
+- **Two dimensions**: we look at the plane $(x, y)$ of a small element of material; the state is the same at every point (homogeneous).
+- Stresses in **kPa** (the order of magnitude of soft tissues).
+- For the constitutive law: **linear isotropic elastic** material (two parameters, $E$ and $\nu$), **small strains**, and a **thin** sample loaded in its plane (**plane stress**: $\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$).
+:::
+
+## 1. Stresses: a stress state at a point {#contraintes}
+
+We are given $\tens{\sigma}$ ([chapter 2](02-contraintes.qmd)). The arrows on the faces of the square represent the stress vectors $\vect{T} = \tens{\sigma}\cdot\vect{n}$: in colour the normal part (tension or compression), in purple the shear. The yellow facet, of angle $\theta$, is set with the keyboard, the slider or by dragging the yellow dot.
+
+::: {.meca widget="pg-contraintes"}
+**Try it.** Type $\sigma_{xx} = 10$: a tension. Rotate the facet and watch $\sigma_n$ and $\tau$ change, then the point move on Mohr's circle. Add some shear ($\sigma_{xy}$): the principal directions rotate.
+:::
+
+::: {.callout-note collapse="true"}
+## "Tension x": on which facet is the shear largest? How large is it?
+At $\theta = 45°$ (or $135°$): $\sigma_n = 5$ kPa and $|\tau| = 5$ kPa, **half** of $\sigma_{xx}$. This is the result of chapter 2, $\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}$, and it is also the radius of Mohr's circle ($\tau_{\max}$).
+:::
+
+::: {.callout-note collapse="true"}
+## "Pure shear": where are the principal directions?
+At $45°$ and $135°$: $\sigma_I = 10$ kPa (tension) along $\tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$ and $\sigma_{II} = -10$ kPa (compression) in the perpendicular direction. On the $45°$ facet, $\vect{T}$ is purely normal.
+:::
+
+::: {.callout-note collapse="true"}
+## "Pressure": chapter 2 says that $\sigma_{VM}$ is zero for a pure pressure. Why do we read $\sigma_{VM} = 10$ kPa here?
+Because this "pressure" only acts **in the plane**: $\sigma_{xx} = \sigma_{yy} = -10$ kPa but $\sigma_{zz} = 0$. It is not a pure pressure (that would also require $\sigma_{zz} = -10$ kPa). With $\sigma_I = \sigma_{II} = -10$ and $\sigma_{III} = 0$:
+$$\sigma_{VM} = \sqrt{\tfrac12\left[0^2 + 10^2 + 10^2\right]} = 10 \text{ kPa}.$$
+:::
+
+::: {.callout-note collapse="true"}
+## By hand: find $\sigma_I$, $\sigma_{II}$ and the direction of $\vect{E}_I$ for the "General" state
+With $\sigma_{xx} = 8$, $\sigma_{xy} = 4$, $\sigma_{yy} = -2$ kPa:
+$$\sigma_{I,II} = \frac{8 + (-2)}{2} \pm \sqrt{\left(\frac{8 - (-2)}{2}\right)^2 + 4^2} = 3 \pm \sqrt{41} \approx 3 \pm 6.40 ,$$
+so $\sigma_I \approx 9.40$ kPa and $\sigma_{II} \approx -3.40$ kPa; $\tan 2\theta_I = \dfrac{2 \times 4}{8 - (-2)} = 0.8$, hence $\theta_I \approx 19.3°$.
+:::
+
+## 2. Transformation: from $\tens{F}$ to $\tens{C}$, $\tens{e}$ and $\tens{\varepsilon}$ {#transformation}
+
+We are given the deformation gradient $\tens{F}$ ([chapter 3](03-deformations.qmd)) — or, if preferred, the displacement gradient $\grad\vect{u} = \tens{F} - \Id$ ([chapter 4](04-petites-transformations.qmd)). The **columns** of $\tens{F}$ are the images of the sides of the square: $\vect{a} = \tens{F}\cdot\vect{E}_x$ (green) and $\vect{b} = \tens{F}\cdot\vect{E}_y$ (pink). The circle becomes an ellipse whose axes are the principal directions.
+
+We then compare the **exact** strain $\tens{e} = \tfrac12(\tens{C} - \Id)$ and its **linearised** version $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$.
+
+::: {.meca widget="pg-transformation"}
+**Try it.** Type $F_{xx} = 1.1$: the square lengthens by 10 %. Then add an off-diagonal term ($F_{xy} = 0.3$): the right angle closes, $C_{xy}$ lights up. Finally try the rotations.
+:::
+
+::: {.callout-note collapse="true"}
+## "Stretch 10 %" then "50 %": compare $e_{xx}$ and $\varepsilon_{xx}$
+At 10 %: $C_{xx} = 1.1^2 = 1.21$, $e_{xx} = 0.105$ and $\varepsilon_{xx} = 0.1$ — a 5 % difference. At 50 %: $C_{xx} = 2.25$, $e_{xx} = 0.625$ and $\varepsilon_{xx} = 0.5$ — a 25 % difference. With $\lambda = \ell/L$: $\varepsilon_{xx} = \lambda - 1$ and $e_{xx} = \tfrac12(\lambda^2 - 1) = (\lambda - 1) + \tfrac12(\lambda - 1)^2$; the difference is exactly the term neglected in small transformations.
+:::
+
+::: {.callout-note collapse="true"}
+## "Rotation 10°" then "Rotation 45°": what are $\tens{C}$, $\tens{e}$ and $\tens{\varepsilon}$?
+In both cases $\tens{C} = \Id$ and $\tens{e} = \tens{0}$: nothing is deformed. But $\varepsilon_{xx} = \varepsilon_{yy} = \cos\theta - 1$: about $-0.015$ at 10°, and $-0.29$ at 45°. The linearised version "sees" a strain that does not exist, all the larger as the rotation is large.
+:::
+
+::: {.callout-note collapse="true"}
+## In $\grad\vect{u}$ mode, type $\partial u_x/\partial Y = 0.1$ and $\partial u_y/\partial X = -0.1$. What is $\tens{\varepsilon}$? Why?
+$\tens{\varepsilon} = \tens{0}$: this $\grad\vect{u}$ is **skew-symmetric**, it describes a (small) rotation and its symmetric part is zero. The exact calculation gives $\tens{C} = 1.01\,\Id$, so $e_{xx} = e_{yy} = 0.005$: a small second-order error, because a true rotation is not quite linear.
+:::
+
+::: {.callout-note collapse="true"}
+## Find an $\tens{F}$ that is not a rotation and does not change the area. And what if we type $F_{xx} = -1$?
+It suffices that $J = F_{xx}F_{yy} - F_{xy}F_{yx} = 1$: for example "Area-preserving" ($1.25 \times 0.8 = 1$) or "Shear" ($F_{xy} = 0.3$, $J = 1$ although the angle changes). With $F_{xx} = -1$ (the rest unchanged), $J = -1$: the square is flipped as in a mirror, which is impossible for matter.
+:::
+
+## 3. Constitutive law: isotropic linear elasticity {#loi-de-comportement}
+
+We now relate the two ([chapter 6](06-comportement.qmd)). For an isotropic linear elastic material, in plane stress, Hooke's law reads:
+
+$$
+\varepsilon_{xx} = \frac{\sigma_{xx} - \nu\,\sigma_{yy}}{E}, \qquad
+\varepsilon_{yy} = \frac{\sigma_{yy} - \nu\,\sigma_{xx}}{E}, \qquad
+\varepsilon_{xy} = \frac{1 + \nu}{E}\,\sigma_{xy}, \qquad
+\varepsilon_{zz} = -\frac{\nu}{E}\,(\sigma_{xx} + \sigma_{yy}).
+$$
+
+As in [chapter 5](05-probleme-mecanique.qmd), one can impose **either the forces** (type $\tens{\sigma}$, read $\tens{\varepsilon}$) **or the displacements** (type $\tens{\varepsilon}$, read the required $\tens{\sigma}$). The centre of the sample is fixed and no rotation is added.
+
+::: {.meca widget="pg-hooke"}
+**Try it.** Type $\sigma_{xx} = 10$ kPa: the sample lengthens along $x$ and gets thinner along $y$. Change $E$ (stiffer, less deformed), then $\nu$ (more or less Poisson effect). The displacements are drawn **at true scale**; for a stiff material, amplify them.
+:::
+
+::: {.callout-note collapse="true"}
+## "Tension x" with $E = 100$ kPa and $\nu = 0.3$: what are the strains? And with $\nu = 0.5$?
+$\varepsilon_{xx} = 10/100 = 0.1$, $\varepsilon_{yy} = \varepsilon_{zz} = -0.3 \times 0.1 = -0.03$, and $\tr\tens{\varepsilon} = 0.04$: the volume increases by 4 %. With $\nu = 0.5$: $\varepsilon_{yy} = \varepsilon_{zz} = -0.05$ and $\tr\tens{\varepsilon} = 0$, the volume does not change (incompressible material).
+:::
+
+::: {.callout-note collapse="true"}
+## Same 10 kPa tension on cortical bone ($E \approx 20$ GPa). Which stress is needed to lengthen it by 0.1 %?
+$\varepsilon_{xx} = 10 / (2 \times 10^7) = 5 \times 10^{-7}$: invisible, even amplified a thousand times. For $\varepsilon_{xx} = 0.001$, one needs $\sigma_{xx} = E\,\varepsilon_{xx} = 2 \times 10^7 \times 0.001 = 2 \times 10^4$ kPa $= 20$ MPa.
+:::
+
+::: {.callout-note collapse="true"}
+## "Stretch x, sides blocked": why is a stress $\sigma_{yy}$ needed although we only stretch along $x$?
+Left free, the sample would get thinner along $y$ (Poisson effect, $\varepsilon_{yy} = -\nu\,\varepsilon_{xx}$). To keep $\varepsilon_{yy} = 0$, one must pull along $y$: $\sigma_{yy} = \nu\,\sigma_{xx} \approx 1.65$ kPa, with $\sigma_{xx} = \dfrac{E\,\varepsilon_{xx}}{1 - \nu^2} \approx 5.49$ kPa. Compare with "sides free": $\sigma_{xx} = E\,\varepsilon_{xx} = 5$ kPa and $\sigma_{yy} = 0$. Blocking the sides makes the sample stiffer.
+:::
+
+::: {.callout-note collapse="true"}
+## Double $\sigma_{xx}$: how do $\varepsilon_{xx}$ and the energy $\psi$ change?
+$\varepsilon_{xx}$ doubles (the law is linear) and $\psi = \tfrac12\,\tens{\sigma}:\tens{\varepsilon}$ is multiplied by 4, like the energy $\tfrac12 k x^2$ of a spring.
+:::
+
+::: {.callout-note collapse="true"}
+## In figure 2, choose "Rotation 45°" then "Send ε to the constitutive law". What is wrong?
+Hooke's law predicts a compression of about $-42$ kPa in both directions… for a body that has only **rotated** without deforming. These stresses are wrong: $\tens{\varepsilon}$ is only valid in small transformations (small strains **and** small rotations). In large transformations, the constitutive law must be written with $\tens{C}$ or $\tens{e}$, which do not see rotations (chapter 6).
+:::
+
+::: {.callout-tip}
+## Going further
+An **anisotropic** material (tendon, bone) has more parameters: see the Hooke matrix according to the symmetries in [chapter 6](06-comportement.qmd). The **large strains** of soft tissues require hyperelastic laws (same chapter).
+:::
+
+## 4. Colour maps with numbers {#cartographies}
+
+The previous figures describe a **homogeneous** state. In an organ, stresses and strains vary from point to point ([chapter 2](02-contraintes.qmd#cartographies)). This figure computes, with your parameters, four exact solutions of linear elasticity: a pressurised artery (Lamé), a plate with a hole — a screw hole in bone (Kirsch) —, a long bone in bending, and a rounded body pressing on a soft tissue (Hertz contact).
+
+::: {.meca widget="cartographie" nombres="oui"}
+**Try it.** For the artery, type your blood pressure (in mmHg) and compare Laplace's law with the exact calculation. For the plate with a hole, hover over the edge of the hole: $3\sigma_\infty$. For the contact, look for the depth of the maximum shear.
+:::
+
+::: {.callout-note collapse="true"}
+## Assumptions of the four cases
+- **Artery**: long, thick, isotropic linear elastic tube, held axially (plane strain); internal pressure, free outer wall.
+- **Plate with a hole**: thin plate (plane stress), very large compared with the hole; only a window around the hole is shown; uniform tension far from the hole.
+- **Bending**: beam on two supports, force at mid-span (Euler-Bernoulli beam theory, parabolic shear).
+- **Contact**: a rigid rounded body presses on a semi-infinite tissue (plane strain); the contact pressure follows the Hertz profile $p(x) = p_0\sqrt{1 - x^2/a^2}$.
+
+In all cases, the strains must remain small for the solution to be exact: a warning is displayed otherwise.
+:::

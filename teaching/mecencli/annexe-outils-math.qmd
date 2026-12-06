@@ -1,7 +1,7 @@
 ---
 title: "Annexe — Outils mathématiques"
 subtitle: "Le minimum nécessaire, avec des exemples symboliques"
-description: "Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, transposée, symétrie, trace, déterminant, dérivée et gradient."
+description: "Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, produit doublement contracté, transposée, symétrie, valeurs propres, trace, déterminant, dérivée, gradient et divergence."
 ---
 
 ## Vecteurs
@@ -54,6 +54,14 @@ Cas particulier très utile : multiplier par un **vecteur de base** extrait une 
 
 Le produit de deux matrices suit la même règle : le terme $(i,j)$ de $\tens{A}\,\tens{B}$ est la ligne $i$ de $\tens{A}$ « fois » la colonne $j$ de $\tens{B}$. C'est ainsi que l'on calcule $\tens{C} = \trans{\tens{F}}\,\tens{F}$.
 
+Le **produit doublement contracté**, noté « : », multiplie deux matrices terme à terme et additionne tout ; le résultat est un nombre :
+
+$$
+\tens{A} : \tens{B} = \sum_{i,j} A_{ij}\,B_{ij} = A_{xx}B_{xx} + A_{xy}B_{xy} + \dots + A_{zz}B_{zz} .
+$$
+
+Exemple : l'énergie élastique $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$ ([chapitre 6](06-comportement.qmd)). La loi de Hooke $\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}$ suit la même idée : chaque composante de $\tens{\sigma}$ est une somme de termes « coefficient × composante de $\tens{\varepsilon}$ ».
+
 ## Transposée et symétrie
 
 La **transposée** échange lignes et colonnes :
@@ -70,6 +78,26 @@ Une matrice est **symétrique** si $\tens{M} = \trans{\tens{M}}$, c'est-à-dire 
 ## Toute matrice symétrique est diagonalisable
 Il existe une base orthonormée (les **directions principales**) dans laquelle elle est diagonale. C'est ce qui permet de parler de contraintes principales et de dilatations principales.
 :::
+
+## Valeurs propres d'une matrice symétrique $2\times2$ {#valeurs-propres}
+
+Un **vecteur propre** $\vect{V}$ d'une matrice $\tens{M}$ est une direction que $\tens{M}$ ne fait pas tourner : elle l'allonge ou la raccourcit seulement, $\tens{M}\,\vect{V} = s\,\vect{V}$. Le facteur $s$ est la **valeur propre**. On les trouve en écrivant que $\tens{M} - s\,\Id$ « écrase » une direction, c'est-à-dire $\det(\tens{M} - s\,\Id) = 0$ :
+
+$$
+s^2 - (\tr\tens{M})\,s + \det\tens{M} = 0 .
+$$
+
+Pour une matrice symétrique $\begin{bmatrix}M_{11} & M_{12}\\ M_{12} & M_{22}\end{bmatrix}$, les deux racines et la direction du premier vecteur propre sont
+
+$$
+s_{1,2} = \frac{M_{11} + M_{22}}{2} \pm \sqrt{\left(\frac{M_{11} - M_{22}}{2}\right)^2 + M_{12}^2},
+\qquad
+\tan 2\alpha_1 = \frac{2\,M_{12}}{M_{11} - M_{22}} ,
+$$
+
+où $\alpha_1$ est l'angle du vecteur propre de $s_1$ avec $\vect{e}_x$ (le second lui est perpendiculaire). Vérifications rapides : $s_1 + s_2 = \tr\tens{M}$ et $s_1\,s_2 = \det\tens{M}$.
+
+Dans le cours : les valeurs propres de $\tens{\sigma}$ sont les **contraintes principales** ([chapitre 2](02-contraintes.qmd)), celles de $\tens{C}$ les **dilatations principales au carré** $\lambda_I^2$, $\lambda_{II}^2$ ([chapitre 3](03-deformations.qmd), [TD 2](entrainement/td2-deformations.qmd)).
 
 ## Trace et déterminant
 
@@ -95,3 +123,12 @@ $$
 $$
 
 Ligne $i$ : la composante dérivée ; colonne $j$ : la direction dans laquelle on dérive.
+
+La **divergence** d'un tenseur, utilisée dans l'équilibre ([chapitre 2](02-contraintes.qmd)), dérive chaque ligne selon la direction de sa colonne et additionne :
+
+$$
+(\dive\tens{\sigma})_i = \sum_j \frac{\partial\sigma_{ij}}{\partial x_j}, \qquad\text{par exemple}\quad
+(\dive\tens{\sigma})_x = \frac{\partial\sigma_{xx}}{\partial x} + \frac{\partial\sigma_{xy}}{\partial y} + \frac{\partial\sigma_{xz}}{\partial z} .
+$$
+
+Elle mesure le déséquilibre des efforts sur les faces opposées d'un petit cube : si $\tens{\sigma}$ est le même partout, $\dive\tens{\sigma} = \vect{0}$.

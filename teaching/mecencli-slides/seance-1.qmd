@@ -1,0 +1,1276 @@
+---
+title: "Introduction à la mécanique des milieux continus"
+subtitle: "Séance 1 · Introduction et contraintes"
+title-image: "resources/images/titre-seance-1.png"
+description: "Diaporama de la séance 1 du cours MECENCLI : pourquoi la biomécanique, milieu continu, vecteur et tenseur des contraintes, directions principales, cartographies, loi de Laplace."
+format:
+  revealjs:
+    footer: "MECENCLI · Séance 1 · Introduction et contraintes"
+---
+
+## Objectifs de la séance {data-menu-title="Objectifs"}
+
+::: {.columns .v-center}
+::: {.column width="62%"}
+::: {.objectifs-slide}
+À la fin de la séance, vous savez :
+
+- identifier à quoi sert la biomécanique ;
+- expliquer ce qu'est un **milieu continu** et un **VER** ;
+- distinguer **force** et **contrainte**, lire le tenseur $\tens{\sigma}$ ;
+- calculer le vecteur contrainte sur une **facette quelconque** ;
+- trouver les **directions principales**, lire une **cartographie** ;
+- retrouver la **loi de Laplace** pour une artère.
+:::
+:::
+::: {.column width="34%"}
+::: {.qr-bloc}
+![](resources/images/qr-cours.png)
+
+[Le support en ligne]{.font-bold}<br>[figures interactives, labo numérique, TD]{.petit .muted}
+:::
+:::
+:::
+
+::: {.notes}
+Le support en ligne reprend tout ce qui est dit ici, avec des figures interactives. Les diapositives « au tableau » sont faites à la craie pendant la séance ; les animations servent de récapitulatif.
+:::
+
+## Plan {data-menu-title="Plan"}
+
+::: {.section-toc}
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Pourquoi la biomécanique ?
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Le milieu continu
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Vecteur et tenseur des contraintes
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facettes, directions principales, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, loi de Laplace, cartographies
+:::
+:::
+
+<!-- =====================================================================
+     1. POURQUOI LA BIOMÉCANIQUE ?
+     Figures : schémas originaux (images/intro/*.svg, voir
+     images/intro/README.md) et figures sous licence libre (CC BY), avec leur
+     source. Aucune figure sous droits réservés : le site est public.
+     ===================================================================== -->
+
+## Les tissus sont des matériaux {data-menu-title="1 · Tissus"}
+
+::: {.trio}
+::: {.data-card .blue-card}
+[Raides]{.card-big-text}
+
+os · dents · cartilage calcifié
+
+[petites déformations, grandes forces]{.muted}
+:::
+
+```{=html}
+<figure class="photo">
+  <img src="../mecencli/images/intro/corps-tissus.svg" alt="Le corps humain : en bleu les tissus raides (os, dents), en rouge les tissus mous (cerveau, foie, vaisseaux, muscle, tendon, peau)">
+</figure>
+```
+
+::: {.data-card .red-card}
+[Mous]{.card-big-text}
+
+peau · vaisseaux · cerveau · foie · muscle
+
+**grandes déformations sous de faibles forces**
+:::
+:::
+
+::: {.fragment .thread}
+Entre les deux, le **tendon** : mou par sa composition (collagène, eau), mais raide ($E \approx 1$ GPa) et peu déformable (rupture vers 10&nbsp;%). Un comportement très différent des matériaux d'ingénieur : il faut une mécanique adaptée — et les **plantes** aussi !
+:::
+
+## Grandes déformations, faibles forces {data-menu-title="1 · Courbes en J"}
+
+```{=html}
+<div class="photos c2 haut">
+  <figure class="photo">
+    <span class="photo-titre">Peau</span>
+    <img src="../mecencli/images/intro/courbe-peau.svg" alt="Contrainte en fonction de l'étirement pour la peau : courbe en J jusqu'à la rupture">
+    <figcaption><span class="source">schéma d'après Veronda &amp; Westmann, <em>J. Biomech.</em>, 1970</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <span class="photo-titre">Tendon</span>
+    <img src="../mecencli/images/intro/courbe-tendon.svg" alt="Contrainte en fonction de la déformation pour le tendon : pied de courbe, zone linéaire, endommagement">
+    <figcaption><span class="source">schéma d'après Abrahams, <em>Med. Biol. Eng.</em>, 1967</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.fragment .thread}
+Une courbe **en J** : très souple au départ, de plus en plus raide ensuite, jusqu'à la rupture. On la modélisera à la séance 4.
+:::
+
+## Pourquoi étudier la biomécanique ? {data-menu-title="1 · Pourquoi"}
+
+```{=html}
+<div class="cartes-photo">
+  <div class="carte-photo">
+    <div class="visuel"><img src="../mecencli/images/intro/aorte-anevrisme.svg" alt="Aorte normale et aorte avec un anévrisme abdominal"></div>
+    <div class="texte"><span class="carte-titre">Diagnostiquer</span><span class="carte-ligne">une pathologie change la forme et la rigidité : anévrisme, fibrose, palpation, élastographie</span></div>
+  </div>
+  <div class="carte-photo r">
+    <div class="visuel"><img src="../mecencli/images/intro/simulation-maillage.svg" alt="Maillage par éléments finis de la paroi d'un anévrisme, coloré selon la contrainte circonférentielle"></div>
+    <div class="texte"><span class="carte-titre">Soigner</span><span class="carte-ligne">planifier une intervention, simuler, concevoir stents, prothèses et implants</span></div>
+  </div>
+  <div class="carte-photo">
+    <div class="visuel"><img src="../mecencli/images/intro/fracture-flexion.svg" alt="Os long en flexion : comprimé en haut, tendu en bas, la fissure part du côté tendu"></div>
+    <div class="texte"><span class="carte-titre">Comprendre les blessures</span><span class="carte-ligne">fractures, ruptures, chocs, escarres : mécanismes et prévention</span></div>
+  </div>
+  <div class="carte-photo r">
+    <div class="visuel">
+      <img src="../mecencli/images/intro/greffe.jpg" alt="Greffon dans un bioréacteur">
+      <img src="../mecencli/images/intro/ingenierie-tissulaire.svg" alt="Principe de l'ingénierie tissulaire : des cellules sur un support fibreux, étirées en bioréacteur">
+    </div>
+    <div class="texte"><span class="carte-titre">Remplacer</span><span class="carte-ligne">tissus de remplacement, greffes, ingénierie tissulaire</span><span class="source">Aoki et al., <em>Sci. Rep.</em>, 2019 (CC BY 4.0)</span></div>
+  </div>
+  <div class="carte-photo">
+    <!-- photo du domaine public à déposer sous ce nom (voir images/intro/README.md) ; sans elle, l'icône s'affiche -->
+    <div class="visuel"><img src="../mecencli/images/intro/former-simulation.jpg" alt="Entraînement à la réanimation sur un mannequin de simulation haute fidélité"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.closest('.carte-photo').querySelector('.source').style.display='none';"><span class="icone" style="display:none"><iconify-icon icon="mdi:human-male-board"></iconify-icon></span></div>
+    <div class="texte"><span class="carte-titre">Former</span><span class="carte-ligne">des simulateurs réalistes pour apprendre les gestes médicaux</span><span class="source">U.S. Air Force, S. Sgt. C. Hubenthal, 2013 (domaine public)</span></div>
+  </div>
+  <div class="carte-photo r">
+    <div class="visuel"><img src="../mecencli/images/intro/remodelage.svg" alt="Remodelage : sous charge, les cellules alignent les fibres de collagène avec l'effort"></div>
+    <div class="texte"><span class="carte-titre">Comprendre la biologie</span><span class="carte-ligne">les cellules sentent les efforts et remodèlent leur environnement</span></div>
+  </div>
+</div>
+```
+
+## La peau : des fibres qui se réorientent {data-menu-title="1 · Peau"}
+
+```{=html}
+<div class="photos c3">
+  <figure class="photo">
+    <span class="photo-titre">Au repos</span>
+    <div class="duo">
+      <img src="../mecencli/images/intro/collagene-faisceaux.svg" alt="Faisceaux de fibrilles de collagène ondulées">
+      <img src="../mecencli/images/intro/collagene-repos.svg" alt="Fibres de collagène ondulées, dans toutes les directions">
+    </div>
+    <figcaption><span class="photo-texte">fibres de collagène ondulées, dans toutes les directions</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <span class="photo-titre">Pendant l'étirement</span>
+    <img src="../mecencli/images/intro/peau-shg-etirement.gif" alt="Peau étirée observée en microscopie multiphoton : les fibres se tendent">
+    <figcaption><span class="photo-texte">les fibres se tendent (microscopie multiphoton)</span><span class="source">Bancelin et al., <em>Sci. Rep.</em>, 2015 (CC BY 4.0)</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <span class="photo-titre">Plus on étire…</span>
+    <img src="../mecencli/images/intro/peau-distribution-orientation.png" alt="Distribution des orientations des fibres pour des étirements de 1 à 1,6">
+    <figcaption><span class="photo-texte">… plus elles s'alignent avec la traction</span><span class="source">Bancelin et al., <em>Sci. Rep.</em>, 2015 (CC BY 4.0)</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.fragment .thread}
+Des fibres qui se déplient puis travaillent : d'où la courbe en J… et un comportement qui **dépend de la direction**.
+:::
+
+## Le myocarde : des fibres orientées {data-menu-title="1 · Myocarde"}
+
+```{=html}
+<div class="photos c3 bas">
+  <figure class="photo">
+    <img src="../mecencli/images/intro/myocarde-echantillon.jpg" alt="Échantillon de myocarde : direction des fibres à 34°">
+    <figcaption><span class="photo-texte">un échantillon : les fibres font 34° avec la traction</span><span class="source">Tueni et al., <em>Sci. Rep.</em>, 2020 (CC BY 4.0)</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="../mecencli/images/intro/myocarde-orientation.jpg" alt="Carte d'orientation des fibres du myocarde">
+    <figcaption><span class="photo-texte">carte de l'orientation des fibres</span><span class="source">Tueni et al., <em>Sci. Rep.</em>, 2020 (CC BY 4.0)</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="../mecencli/images/intro/myocarde-distribution.png" alt="Distribution des orientations pour des déformations de 0 à 44 %">
+    <figcaption><span class="photo-texte">leur distribution change avec la déformation</span><span class="source">Tueni et al., <em>Sci. Rep.</em>, 2020 (CC BY 4.0)</span></figcaption>
+  </figure>
+</div>
+```
+
+[Tueni et al., *Sci. Rep.*, 2020]{.source}
+
+::: {.fil .fragment}
+[Ce que la mécanique en fait]{.fil-titre}
+On ne décrit pas chaque fibre : on les **moyenne** dans les propriétés d'un **milieu continu** — qui devient non linéaire (courbe en J) et **anisotrope** (il dépend de la direction).
+:::
+
+<!-- =====================================================================
+     2. LE MILIEU CONTINU
+     ===================================================================== -->
+
+## Plan {data-menu-title="2 · Milieu continu"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Pourquoi la biomécanique ?
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Le milieu continu
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Vecteur et tenseur des contraintes
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facettes, directions principales, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, loi de Laplace, cartographies
+:::
+:::
+
+## Quelle différence avec la mécanique du point ? {data-menu-title="2 · Point / continu"}
+
+```{=html}
+<div class="nc" id="nc-carte">
+  <svg class="nc-dessin" viewBox="0 0 1800 840" aria-hidden="true">
+    <defs>
+      <marker id="nc-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker>
+      <marker id="nc-mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b63c4"/></marker>
+      <marker id="nc-mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d63a2f"/></marker>
+    </defs>
+    <!-- a material point and its trajectory -->
+    <circle cx="470" cy="94" r="13" fill="#111"/>
+    <path d="M492,82 C560,22 660,22 732,72" fill="none" stroke="#1f2a44" stroke-width="3" marker-end="url(#nc-m)"/>
+    <!-- equivalences: circles and arrows placed by the script below, on the terms of the equation -->
+    <g class="fragment" data-fragment-index="1">
+      <ellipse id="nc-ef" fill="none" stroke="#3b63c4" stroke-width="3.5"/>
+      <path id="nc-ff" fill="none" stroke="#3b63c4" stroke-width="3.5" marker-end="url(#nc-mb)"/>
+    </g>
+    <g class="fragment" data-fragment-index="2">
+      <ellipse id="nc-ex" fill="none" stroke="#d63a2f" stroke-width="3.5"/>
+      <path id="nc-fx" fill="none" stroke="#d63a2f" stroke-width="3.5" marker-end="url(#nc-mr)"/>
+    </g>
+    <!-- a body that deforms: the small cube (the future « point ») is carried and distorted -->
+    <g class="fragment" data-fragment-index="3">
+      <path d="M95,560 C150,535 300,528 330,548 C352,566 300,630 292,668 C285,710 330,770 300,805 C270,835 140,845 95,825 C50,805 50,760 85,722 C115,690 160,690 160,650 C160,612 60,590 95,560 Z" fill="#dcdcdc" stroke="#111" stroke-width="4"/>
+      <path d="M212,642 h20 v20 h-20 z M212,642 l8,-8 h20 l-8,8 M232,642 l8,-8 v20 l-8,8" fill="#c9d3ea" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M362,578 C430,515 505,515 565,582" fill="none" stroke="#1f2a44" stroke-width="3" marker-end="url(#nc-m)"/>
+      <path d="M560,625 C590,600 690,575 742,585 C770,592 755,650 748,690 C742,725 780,760 770,785 C760,805 660,805 615,803 C575,800 530,770 518,745 C505,718 540,700 580,695 C615,690 600,650 560,625 Z" fill="#dcdcdc" stroke="#111" stroke-width="4"/>
+      <path d="M684,650 l22,6 l-4,19 l-22,-6 z M684,650 l9,-7 l22,6 l-9,7 M706,656 l9,-7 l-4,19 l-9,7" fill="#c9d3ea" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+  </svg>
+
+  <div class="t titre" style="left:30px; top:30px">Mécanique du point</div>
+  <div class="t" style="left:860px; top:56px">Position d'un <span class="objet">objet ponctuel</span> en fonction du temps</div>
+
+  <div class="t" style="left:290px; top:246px">Newton&nbsp;:</div>
+  <div class="eq" style="left:470px; top:208px">\(M\,\cssId{nc-x}{\color{#d63a2f}{\dfrac{\mathrm{d}^2\vec{x}}{\mathrm{d}t^2}}} = \sum \cssId{nc-f}{\color{#3b63c4}{\vec{F}_{\text{ext}}}}\)</div>
+
+  <div class="t fragment" data-fragment-index="1" id="nc-t1" style="left:1190px; top:170px">Force ⇨ <span class="bleu">Contraintes</span>&nbsp;&nbsp;(<em>stress</em>)</div>
+  <div class="t fragment" data-fragment-index="1" style="left:1330px; top:232px">⇨ <span class="bleu">Forces extérieures</span></div>
+  <div class="t fragment" data-fragment-index="2" id="nc-t2" style="left:1090px; top:356px">Position ⇨ <span class="rouge">Déformation</span>&nbsp;&nbsp;(<em>strain</em>)</div>
+
+  <div class="t titre fragment" data-fragment-index="3" style="left:30px; top:466px">Mécanique des milieux continus</div>
+  <div class="t fragment" data-fragment-index="3" style="left:860px; top:560px">Déformations d'un <span class="objet">objet volumique</span> en fonction du temps</div>
+
+  <div class="t fragment" data-fragment-index="4" style="left:860px; top:648px">Que devient l'équation de Newton&nbsp;?</div>
+  <div class="t fragment" data-fragment-index="4" style="left:930px; top:716px">➥ Qu'est-ce que l'équivalent d'un <b>point</b>&nbsp;?</div>
+  <div class="t fragment" data-fragment-index="4" style="left:930px; top:784px">➥ Comment transformer \(\vec{x}\) et \(\vec{F}\) pour un <b>volume</b>&nbsp;?</div>
+</div>
+<script>
+/* Circles around the two terms of Newton's law and arrows to their continuum equivalents,
+   placed once MathJax has drawn the equation (and again when the slide is shown or resized). */
+(function () {
+  function draw() {
+    var box = document.getElementById("nc-carte");
+    var x = document.getElementById("nc-x"), f = document.getElementById("nc-f");
+    var t1 = document.getElementById("nc-t1"), t2 = document.getElementById("nc-t2");
+    if (!box || !x || !f || !box.offsetWidth) return false;
+    var R = box.getBoundingClientRect(), s = R.width / 1800;
+    if (!s) return false;
+    function rel(el) { var r = el.getBoundingClientRect(); return { x: (r.left - R.left) / s, y: (r.top - R.top) / s, w: r.width / s, h: r.height / s }; }
+    var a = rel(x), b = rel(f), c = rel(t1), d = rel(t2);
+    if (!a.w || !b.w) return false;
+    function ell(id, r) {
+      var e = document.getElementById(id);
+      e.setAttribute("cx", r.x + r.w / 2); e.setAttribute("cy", r.y + r.h / 2);
+      e.setAttribute("rx", r.w / 2 + 18); e.setAttribute("ry", r.h / 2 + 14);
+    }
+    ell("nc-ef", b); ell("nc-ex", a);
+    var bx = b.x + b.w / 2 + (b.w / 2 + 18) * 0.72, by = b.y + b.h / 2 - (b.h / 2 + 14) * 0.7, tx = c.x - 16, ty = c.y + c.h / 2;
+    document.getElementById("nc-ff").setAttribute("d", "M" + bx + "," + by + " C" + (bx + 50) + "," + (by - 80) + " " + (tx - 90) + "," + (ty - 50) + " " + tx + "," + ty);
+    var rx = a.x + a.w / 2 + 14, ry = a.y + a.h + 14, ux = d.x - 16, uy = d.y + d.h / 2;
+    document.getElementById("nc-fx").setAttribute("d", "M" + rx + "," + ry + " C" + (rx + 20) + "," + (uy - 10) + " " + (ux - 220) + "," + uy + " " + ux + "," + uy);
+    return true;
+  }
+  function soon() { setTimeout(draw, 80); }
+  var tries = 0, timer = setInterval(function () {
+    tries++;
+    if ((window.MathJax && document.getElementById("nc-x") && draw()) || tries > 100) clearInterval(timer);
+  }, 150);
+  window.addEventListener("load", function () {
+    if (window.Reveal && Reveal.on) { Reveal.on("ready", soon); Reveal.on("slidechanged", soon); Reveal.on("resize", soon); }
+  });
+})();
+</script>
+```
+
+## Que faire des trous ? {data-menu-title="2 · Trous"}
+
+```{=html}
+<div class="photos c2">
+  <figure class="photo">
+    <img src="../mecencli/images/intro/poumon-coupe.svg" alt="Coupe de poumon : bronches et vaisseaux">
+    <figcaption><span class="photo-texte">poumon en coupe : bronches et vaisseaux, de quelques millimètres</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="../mecencli/images/intro/os-pores.svg" alt="Coupes d'os cortical d'un adulte jeune et d'une personne âgée : les pores s'agrandissent">
+    <figcaption><span class="photo-texte">os cortical : des pores microscopiques, qui s'agrandissent avec l'âge</span><span class="source">schéma d'après Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.fragment .thread}
+Faut-il décrire chaque trou ? Où est la limite entre un « petit » et un « gros » trou ?
+:::
+
+## Qu'est-ce qu'un milieu continu ? {.tableau background-color="#17352a" data-menu-title="2 · Au tableau : VER"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 780 540" width="100%">
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,250 C40,140 150,60 280,80 C410,95 540,120 550,240 C560,370 450,470 300,455 C150,445 75,380 60,250 Z"/>
+    <ellipse class="trait-b" cx="220" cy="250" rx="60" ry="42"/>
+    <text x="150" y="330" class="b">gros trou → bord</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <circle class="plein" cx="380" cy="170" r="4"/><circle class="plein" cx="410" cy="210" r="3"/><circle class="plein" cx="360" cy="230" r="3"/>
+    <circle class="plein" cx="450" cy="260" r="4"/><circle class="plein" cx="400" cy="300" r="3"/><circle class="plein" cx="362" cy="356" r="4"/>
+    <circle class="plein" cx="280" cy="380" r="3"/><circle class="plein" cx="460" cy="350" r="3"/><circle class="plein" cx="130" cy="190" r="3"/>
+    <text x="300" y="130" class="v">petits trous → moyennés</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <rect class="trait-j" x="410" y="380" width="26" height="26"/>
+    <path class="trait-j" d="M436,380 L620,200 M436,406 L620,380"/>
+    <rect class="trait-j" x="620" y="200" width="150" height="180"/>
+    <circle class="plein" cx="648" cy="228" r="10"/><circle class="plein" cx="700" cy="236" r="10"/><circle class="plein" cx="748" cy="226" r="10"/>
+    <circle class="plein" cx="652" cy="290" r="10"/><circle class="plein" cx="700" cy="286" r="10"/><circle class="plein" cx="748" cy="300" r="10"/>
+    <circle class="plein" cx="650" cy="352" r="10"/><circle class="plein" cx="706" cy="356" r="10"/><circle class="plein" cx="752" cy="358" r="10"/>
+    <path class="trait-j" d="M620,170 L620,192 M770,170 L770,192 M634,181 L756,181"/>
+    <path class="plein-j" d="M622,181 l14,-6 l0,12 z M768,181 l-14,-6 l0,12 z"/>
+    <text x="695" y="164" class="j math" font-size="34" text-anchor="middle">d</text>
+    <text x="695" y="418" class="j" text-anchor="middle">VER</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait" d="M54,474 L54,502 M553,474 L553,502 M68,488 L539,488"/>
+    <path class="plein" d="M56,488 l14,-6 l0,12 z M551,488 l-14,-6 l0,12 z"/>
+    <text x="303" y="530" class="math" font-size="34" text-anchor="middle">L</text>
+    <path class="trait-v" d="M690,301 L690,317 M710,301 L710,317 M690,309 L710,309"/>
+    <text x="715" y="324" class="v math" font-size="32">ℓ</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+**Milieu continu** : la matière remplit tout l'espace qu'elle occupe.
+
+::: {.fragment fragment-index=1}
+Les trous **gros et visibles** : on les traite comme tels, ce sont des **bords** (lumen d'un vaisseau, bronche, cavité).
+:::
+
+::: {.fragment fragment-index=2}
+Les trous **petits et invisibles** : ils font partie de la matière, « moyennés » dans ses propriétés (pores, cellules).
+:::
+
+::: {.fragment fragment-index=3}
+Le « point » devient un petit cube de taille [$d$]{.craie-jaune} : le **volume élémentaire représentatif** (VER).
+:::
+
+::: {.fragment fragment-index=4}
+::: {style="text-align: center;"}
+[$$\Large \color{#a6eda6}{\ell} \;\ll\; \color{#ffe680}{d} \;\ll\; L$$]{.encadre}
+:::
+
+[$\ell$ : taille des petits trous (cellules, pores)]{.craie-verte} ; $L$ : taille de l'organe.
+
+[$d \ll L$ : un point à l'échelle de l'organe ; $d \gg \ell$ : il paraît homogène.]{.note-craie}
+:::
+:::
+:::
+
+::: {.notes}
+Au tableau : dessiner un organe (« patate ») avec une cavité (bord) et des pores (moyennés). Puis le petit cube et son zoom : beaucoup de petits trous dedans. Coter les trois tailles : $L$ l'organe, $d$ le cube, $\ell$ un trou, et écrire $\ell \ll d \ll L$ en grand. Revenir sur les deux photos : la bronche est un bord, les pores de l'os sont moyennés (et leur taille change la rigidité apparente de l'os). Diapo suivante : le cœur, $L \sim$ cm, $d \sim 200$ µm (un faisceau), $\ell \sim 10$ µm (une cellule).
+:::
+
+## Une question d'échelles : le muscle cardiaque {data-menu-title="2 · Échelles"}
+
+```{=html}
+<div class="zoom">
+  <figure class="photo">
+    <span class="echelle">organe : L ~ cm</span>
+    <img src="../mecencli/images/intro/coeur-paroi.jpg" alt="Illustration de la paroi cardiaque : péricarde, myocarde, endocarde">
+    <figcaption><span class="photo-texte">la paroi du cœur</span><span class="source">Blausen.com staff, 2014 (CC BY 3.0)</span></figcaption>
+  </figure>
+  <div class="fleche">→</div>
+  <figure class="photo">
+    <span class="echelle">faisceaux : d ~ 200 µm</span>
+    <img src="../mecencli/images/intro/coeur-faisceaux.svg" alt="Coupe du myocarde : des cellules regroupées en faisceaux">
+    <figcaption><span class="photo-texte">des faisceaux de fibres</span><span class="source">schéma d'après Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+  </figure>
+  <div class="fleche">→</div>
+  <figure class="photo">
+    <span class="echelle">cellules : ℓ ~ 10 µm</span>
+    <img src="../mecencli/images/intro/coeur-cardiomyocytes.svg" alt="Cardiomyocytes allongés, reliés par des disques intercalaires">
+    <figcaption><span class="photo-texte">les cardiomyocytes</span><span class="source">schéma d'après Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.columns .mt-20}
+::: {.column width="50%"}
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+Dans les tissus, les échelles sont rarement bien séparées : **on fait avec**, mais on le garde à l'esprit en interprétant un modèle.
+:::
+:::
+:::
+::: {.column width="45%"}
+::: {.fil .fragment}
+[Cas d'étude : l'artère]{.fil-titre}
+La **paroi** (intima, média, adventice, ~1 mm) : un milieu continu… ou trois, si l'on veut savoir comment les couches se partagent l'effort.
+:::
+:::
+:::
+
+## Question {data-menu-title="2 · Question"}
+
+::: {.qcm}
+Dans un modèle du rein, une cavité de la taille de l'organe (le bassinet) doit-elle être « moyennée » dans le matériau ?
+
+- [ ] Oui, comme tous les vides du tissu.
+- [x] Non : un vide visible à l'échelle de l'objet est un **bord**, avec ses conditions aux limites.
+- [ ] Cela dépend de la loi de comportement.
+
+::: {.explication}
+On ne moyenne que ce qui est petit devant le VER. Une cavité, un lumen vasculaire, un canal sont des bords du domaine (chapitre 5 : conditions aux limites).
+:::
+:::
+
+<!-- =====================================================================
+     3. VECTEUR ET TENSEUR DES CONTRAINTES
+     ===================================================================== -->
+
+## Plan {data-menu-title="3 · Contraintes"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Pourquoi la biomécanique ?
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Le milieu continu
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Vecteur et tenseur des contraintes
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facettes, directions principales, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, loi de Laplace, cartographies
+:::
+:::
+
+## Le vecteur contrainte {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : T"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 520" width="100%">
+  <g>
+    <path class="axe" d="M30,500 L110,500 M30,500 L30,420"/>
+    <path class="axe-f" d="M124,500 l-18,-8 l0,16 z M30,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="510">x</text><text class="axe-t" x="22" y="396">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,240 C50,120 170,70 280,90 L300,420 C180,440 70,370 60,240 Z"/>
+    <path class="trait-j" d="M280,90 L300,420"/>
+    <text x="120" y="250">I</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M286,215 L292,285" style="stroke-width:8"/>
+    <path class="trait-j" d="M289,250 L410,242"/><path class="plein-j" d="M410,242 l-16,-8 l2,17 z"/>
+    <text x="420" y="248" class="j math"><tspan class="vec">n</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M289,250 L400,330"/><path class="plein-v" d="M400,330 l-9,-16 l-8,13 z"/>
+    <text x="405" y="360" class="v math">d<tspan class="vec">F</tspan></text>
+    <text x="220" y="300" class="j">dS</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+On isole la partie I : la partie II agit sur elle à travers la coupure.
+:::
+
+::: {.fragment fragment-index=2}
+Une petite **facette** $\mathrm{d}S$, repérée par sa **normale** $\vect{n}$ : [perpendiculaire, sortante, **unitaire** $\lVert\vect{n}\rVert = 1$]{.craie-jaune}.
+:::
+
+::: {.fragment fragment-index=3}
+[$$\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad \text{(en Pa = N/m²)}$$]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+Cauchy : $\vect{T}$ dépend **linéairement** de $\vect{n}$
+
+[$$\vect{T} = \tens{\sigma}\cdot\vect{n}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=5}
+[Une contrainte n'est pas une force : 4 kN sur un tendon de 70 mm² = 57 MPa.]{.note-craie}
+:::
+:::
+:::
+
+::: {.notes}
+Au tableau : poser les axes, la patate coupée, la facette dS, la normale n (unitaire : sinon T dépendrait de la « longueur » de n), dF, puis T = dF/dS et T = σ·n. Insister : c'est la contrainte, pas la force, que ressent le matériau.
+:::
+
+## Lire la matrice : les faces d'un cube {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : colonnes"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 620 520" width="100%">
+  <g>
+    <path class="axe" d="M90,140 L90,62 M90,140 L168,140 M90,140 L46,184"/>
+    <path class="axe-f" d="M90,48 l-8,18 l16,0 z M182,140 l-18,-8 l0,16 z M36,194 l7,-19 l12,12 z"/>
+    <text class="axe-t" x="82" y="38">z</text><text class="axe-t" x="190" y="150">y</text><text class="axe-t" x="14" y="218">x</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M250,110 L470,110 L470,330 M250,110 L160,200 M470,110 L380,200 M470,330 L380,420"/>
+    <path class="trait pointille" d="M250,330 L250,110 M250,330 L470,330 M250,330 L160,420"/>
+    <path class="hachure" d="M160,200 L380,200 L380,420 L160,420 Z"/>
+    <path class="trait-j" d="M160,200 L380,200 L380,420 L160,420 Z"/>
+    <text x="150" y="470" class="j">face de normale <tspan class="math vec">e</tspan><tspan class="math" baseline-shift="sub" font-size="20">x</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M270,310 L203,377" style="stroke-width:4.5"/><path class="plein-j" d="M192,388 L210.4,381 L199.1,369.6 Z"/>
+    <text x="96" y="372" class="j math">σxx</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-r" d="M270,310 L348,310"/><path class="plein-r" d="M362,310 l-18,-8 l0,16 z"/>
+    <path class="trait-r" d="M270,310 L270,242"/><path class="plein-r" d="M270,228 l-8,18 l16,0 z"/>
+    <text x="306" y="296" class="r math">σyx</text><text x="282" y="252" class="r math">σzx</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Sur la face de normale $\vect{e}_x$ :
+
+$$
+\vect{T}(\vect{e}_x) = \begin{bmatrix}\sigma_{xx} & \sigma_{xy} & \sigma_{xz}\\ \sigma_{yx} & \sigma_{yy} & \sigma_{yz}\\ \sigma_{zx} & \sigma_{zy} & \sigma_{zz}\end{bmatrix}\begin{pmatrix}1\\0\\0\end{pmatrix}
+= \begin{pmatrix}\color{#ffe680}{\sigma_{xx}}\\ \color{#ffb3c7}{\sigma_{yx}}\\ \color{#ffb3c7}{\sigma_{zx}}\end{pmatrix}
+$$
+:::
+
+::: {.fragment fragment-index=2}
+On **extrait la première colonne** : [$\sigma_{xx}$ = partie **normale**]{.craie-jaune},
+:::
+
+::: {.fragment fragment-index=3}
+[$\sigma_{yx}, \sigma_{zx}$ = **cisaillement**, dans le plan de la face]{.craie-rose}.
+:::
+
+::: {.fragment fragment-index=4}
+[$\sigma_{ij}$ : composante **selon** $\vect{e}_i$ sur la facette **de normale** $\vect{e}_j$ — ligne = direction de la force, colonne = orientation de la facette.]{.encadre}
+:::
+
+::: {.fragment fragment-index=5}
+[Face opposée : $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$, le cube est tiré des deux côtés.]{.note-craie}
+:::
+:::
+:::
+
+## Charger le carré {.figure data-menu-title="3 · Figure : charger le carré"}
+
+::: {.meca widget="contraintes-2d"}
+Tirez la flèche de droite vers la droite : seul $\sigma_{xx}$ s'allume. Vers le haut : $\sigma_{yx}$… et les faces du haut et du bas se chargent **toutes seules**.
+:::
+
+## Pourquoi le tenseur des contraintes est symétrique {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : symétrie"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 540" width="100%">
+  <g>
+    <path class="axe" d="M40,510 L120,510 M40,510 L40,430"/>
+    <path class="axe-f" d="M134,510 l-18,-8 l0,16 z M40,416 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="520">x</text><text class="axe-t" x="32" y="406">y</text>
+  </g>
+  <rect class="trait" x="170" y="150" width="220" height="220"/>
+  <text x="266" y="418" class="math">dx</text><text x="104" y="270" class="math">dy</text>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-r" d="M410,330 L410,190"/><path class="plein-r" d="M410,180 l-10,20 l20,0 z"/>
+    <path class="trait-r" d="M150,190 L150,330"/><path class="plein-r" d="M150,340 l-10,-20 l20,0 z"/>
+    <text x="425" y="260" class="r math">σyx</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M330,95 A110,110 0 0 1 455,200"/><path class="plein-j" d="M460,212 l-20,-6 l14,-14 z"/>
+    <text x="440" y="110" class="j">ça tourne !</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M200,130 L350,130"/><path class="plein-v" d="M362,130 l-20,-10 l0,20 z"/>
+    <path class="trait-v" d="M360,390 L210,390"/><path class="plein-v" d="M198,390 l20,-10 l0,20 z"/>
+    <text x="250" y="115" class="v math">σxy</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Cisaillement sur les faces $\pm x$ seulement : deux forces opposées, **décalées**…
+:::
+
+::: {.fragment fragment-index=2}
+… elles forment un **couple** : le petit cube tournerait.
+:::
+
+::: {.fragment fragment-index=3}
+Équilibre des moments (autour du centre) :
+
+$$(\sigma_{yx}\,\mathrm{d}y)\,\mathrm{d}x - (\sigma_{xy}\,\mathrm{d}x)\,\mathrm{d}y = 0$$
+
+[$$\sigma_{xy} = \sigma_{yx},\quad \sigma_{xz} = \sigma_{zx},\quad \sigma_{yz} = \sigma_{zy}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=4}
+**6 composantes** indépendantes. [Hypothèse : pas de « couples de contrainte » (milieu de Cauchy).]{.note-craie}
+:::
+:::
+:::
+
+## Quatre états de contrainte {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : états"}
+
+```{=html}
+<svg viewBox="0 0 1760 420" width="100%">
+  <g>
+    <path class="axe" d="M30,400 L100,400 M30,400 L30,330"/>
+    <path class="axe-f" d="M114,400 l-18,-8 l0,16 z M30,316 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="120" y="410">x</text><text class="axe-t" x="22" y="306">y</text>
+  </g>
+  <g transform="translate(60,-40)">
+    <g class="fragment custom trace" data-fragment-index="1">
+      <rect class="trait" x="130" y="170" width="160" height="160"/>
+      <path class="trait-r" d="M300,250 L390,250"/><path class="plein-r" d="M400,250 l-18,-9 l0,18 z"/>
+      <path class="trait-r" d="M120,250 L30,250"/><path class="plein-r" d="M20,250 l18,-9 l0,18 z"/>
+    </g>
+    <g class="fragment custom trace" data-fragment-index="2">
+      <rect class="trait" x="560" y="170" width="160" height="160"/>
+      <path class="trait-r" d="M735,300 L735,200"/><path class="plein-r" d="M735,190 l-9,18 l18,0 z"/>
+      <path class="trait-r" d="M545,200 L545,300"/><path class="plein-r" d="M545,310 l-9,-18 l18,0 z"/>
+      <path class="trait-r" d="M590,155 L690,155"/><path class="plein-r" d="M700,155 l-18,-9 l0,18 z"/>
+      <path class="trait-r" d="M690,345 L590,345"/><path class="plein-r" d="M580,345 l18,-9 l0,18 z"/>
+    </g>
+    <g class="fragment custom trace" data-fragment-index="3">
+      <rect class="trait" x="990" y="170" width="160" height="160"/>
+      <path class="trait-r" d="M1160,250 L1240,250"/><path class="plein-r" d="M1250,250 l-18,-9 l0,18 z"/>
+      <path class="trait-r" d="M980,250 L900,250"/><path class="plein-r" d="M890,250 l18,-9 l0,18 z"/>
+      <path class="trait-r" d="M1070,160 L1070,80"/><path class="plein-r" d="M1070,70 l-9,18 l18,0 z"/>
+      <path class="trait-r" d="M1070,340 L1070,420"/><path class="plein-r" d="M1070,430 l-9,-18 l18,0 z"/>
+    </g>
+    <g class="fragment custom trace" data-fragment-index="4">
+      <rect class="trait" x="1420" y="170" width="160" height="160"/>
+      <path class="trait-b" d="M1680,250 L1600,250"/><path class="plein-b" d="M1590,250 l18,-9 l0,18 z"/>
+      <path class="trait-b" d="M1320,250 L1400,250"/><path class="plein-b" d="M1410,250 l-18,-9 l0,18 z"/>
+      <path class="trait-b" d="M1500,70 L1500,150"/><path class="plein-b" d="M1500,160 l-9,-18 l18,0 z"/>
+      <path class="trait-b" d="M1500,430 L1500,350"/><path class="plein-b" d="M1500,340 l-9,18 l18,0 z"/>
+    </g>
+  </g>
+</svg>
+```
+
+::: {.sous-dessin style="margin-left: 3%"}
+::: {.fragment fragment-index=1}
+traction simple
+
+$\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+:::
+::: {.fragment fragment-index=2}
+cisaillement pur
+
+$\tens{\sigma} = \begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}$
+:::
+::: {.fragment fragment-index=3}
+biaxial égal (peau)
+
+$\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+:::
+::: {.fragment fragment-index=4}
+[pression d'un fluide]{.craie-bleue}
+
+$\tens{\sigma} = -p\,\Id$
+:::
+:::
+
+::: {.notes}
+Pour chacun : écrire σ, calculer T(e_x) et T(e_y). Traction : T(e_y) = 0, faces latérales libres. Cisaillement : vecteurs contrainte dans le plan des faces. Biaxial : membranes (peau, péricarde). Pression : T = −p n pour toute facette (fluide au repos).
+:::
+
+<!-- =====================================================================
+     4. FACETTES, DIRECTIONS PRINCIPALES, MOHR
+     ===================================================================== -->
+
+## Plan {data-menu-title="4 · Facettes"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Pourquoi la biomécanique ?
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Le milieu continu
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Vecteur et tenseur des contraintes
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facettes, directions principales, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, loi de Laplace, cartographies
+:::
+:::
+
+## Une facette à 45° en traction simple {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : 45°"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 520" width="100%">
+  <g>
+    <path class="axe" d="M40,500 L120,500 M40,500 L40,420"/>
+    <path class="axe-f" d="M134,500 l-18,-8 l0,16 z M40,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="510">x</text><text class="axe-t" x="32" y="396">y</text>
+  </g>
+  <rect class="trait" x="140" y="120" width="260" height="260"/>
+  <path class="trait-r" d="M410,250 L520,250"/><path class="plein-r" d="M530,250 l-18,-9 l0,18 z"/>
+  <path class="trait-r" d="M130,250 L30,250"/><path class="plein-r" d="M20,250 l18,-9 l0,18 z"/>
+  <text x="450" y="230" class="r math">σ</text>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-j" d="M140,120 L400,380"/>
+    <path class="trait-j pointille" d="M270,250 L330,250"/>
+    <path class="trait-j" d="M310,250 A40,40 0 0 0 298.3,221.7"/>
+    <text x="316" y="226" class="j math">θ</text>
+    <path class="trait-j" d="M270,250 L330.1,189.9"/><path class="plein-j" d="M340.7,179.3 L333.7,197.7 L322.3,186.3 Z"/>
+    <text x="348" y="176" class="j math"><tspan class="vec">n</tspan></text>
+    <path class="trait-b" d="M270,250 L209.9,189.9"/><path class="plein-b" d="M199.3,179.3 L217.7,186.3 L206.3,197.7 Z"/>
+    <text x="214" y="166" class="b math"><tspan class="vec">t</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M270,250 L380,250" style="stroke-width:5"/><path class="plein-v" d="M392,250 l-20,-10 l0,20 z"/>
+    <text x="350" y="285" class="v math"><tspan class="vec">T</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Une facette est repérée par l'angle $\theta$ de sa normale avec $\vect{e}_x$ :
+$$\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y$$
+[Ici $\theta = 45°$ : $\vect{n} = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$, $\;\vect{t} = \tfrac{1}{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix}$]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=2}
+$$\vect{T} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix} = \frac{\sigma}{\sqrt2}\,\vect{e}_x$$
+:::
+
+::: {.fragment fragment-index=3}
+$$\vect{T} = \underbrace{\color{#ffe680}{\frac{\sigma}{2}}}_{\sigma_n}\,\vect{n} \;\underbrace{-\;\color{#9fd3ff}{\frac{\sigma}{2}}}_{\tau}\,\vect{t}$$
+:::
+
+::: {.fragment fragment-index=4}
+Une traction « pure » donne **du cisaillement** sur les facettes inclinées — maximal à 45°, égal à $\sigma/2$.
+
+[Normal ou cisaillement ? **Ça dépend de la facette.**]{.encadre}
+:::
+:::
+:::
+
+::: {.notes}
+Faire le calcul en entier. Puis le cas réciproque : en cisaillement pur, sur la facette à 45°, T = τ n (purement normal !). La figure suivante fait tourner θ.
+:::
+
+## Tourner la facette {.figure .scrollable data-menu-title="4 · Figure : facette et Mohr"}
+
+::: {.meca widget="contraintes-2d" facette="oui" mohr="oui"}
+Faites tourner la normale (point jaune) : $\tens{\sigma}\cdot\vect{n}$ se met à jour, le point $(\sigma_n, \tau)$ parcourt le **cercle de Mohr**. « Directions principales » : une facette sans cisaillement.
+:::
+
+## Directions principales, cercle de Mohr {data-menu-title="4 · Principales"}
+
+::: {.columns}
+::: {.column width="55%"}
+$\tens{\sigma}$ symétrique ⇒ il existe une base orthonormée où il est **diagonal** :
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma_I & 0 & 0\\ 0 & \sigma_{II} & 0\\ 0 & 0 & \sigma_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}
+$$
+
+- sur ces facettes : **aucun cisaillement** ;
+- la base dépend de $\tens{\sigma}$ : elle change d'un point à l'autre ;
+- en 2D : $\displaystyle \sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2}$
+:::
+::: {.column width="40%"}
+| État | Base principale | $\tens{\sigma}$ |
+|:--|:--|:--|
+| traction | $(\vect{e}_x, \vect{e}_y)$ | $\mathrm{diag}(\sigma, 0)$ |
+| cisaillement | à 45° | $\mathrm{diag}(\tau, -\tau)$ |
+| biaxial égal | **toute** base | $\mathrm{diag}(\sigma, \sigma)$ |
+
+::: {.fil .fragment}
+[Cercle de Mohr]{.fil-titre}
+Toutes les paires $(\sigma_n, \tau)$ d'un point sur des cercles construits sur $\sigma_I, \sigma_{II}, \sigma_{III}$ ; **cisaillement maximal** $\tau_{\max} = \tfrac12(\sigma_{\max} - \sigma_{\min})$.
+:::
+:::
+:::
+
+## Construire le cercle de Mohr {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : Mohr"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 540" width="100%">
+  <g>
+    <path class="axe" d="M30,290 L530,290 M50,520 L50,50"/>
+    <path class="axe-f" d="M546,290 l-18,-8 l0,16 z M50,34 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="534" y="272">σ<tspan font-size="20" dy="6">n</tspan></text>
+    <text class="axe-t" x="64" y="44">τ</text>
+    <text x="40" y="318" font-size="22" text-anchor="end">0</text>
+    <rect class="trait" x="450" y="50" width="60" height="60"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-j" d="M510,80 L536,80"/><path class="plein-j" d="M548,80 l-16,-8 l0,16 z"/>
+    <text x="518" y="112" class="j math" font-size="26"><tspan class="vec">e</tspan><tspan font-size="17" dy="6">x</tspan></text>
+    <path class="trait-j pointille" d="M410,170 L410,290 M410,170 L50,170"/>
+    <circle class="plein-j" cx="410" cy="170" r="9"/>
+    <text x="422" y="160" class="j">X</text>
+    <text x="410" y="326" class="j math" font-size="24" text-anchor="middle">σ<tspan font-size="16" dy="5">xx</tspan></text>
+    <text x="58" y="160" class="j math" font-size="24">σ<tspan font-size="16" dy="5">xy</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-b" d="M480,50 L480,26"/><path class="plein-b" d="M480,12 l-8,16 l16,0 z"/>
+    <text x="494" y="24" class="b math" font-size="26"><tspan class="vec">e</tspan><tspan font-size="17" dy="6">y</tspan></text>
+    <path class="trait-b pointille" d="M170,410 L170,290 M170,410 L50,410"/>
+    <circle class="plein-b" cx="170" cy="410" r="9"/>
+    <text x="152" y="444" class="b" text-anchor="end">Y</text>
+    <text x="170" y="278" class="b math" font-size="24" text-anchor="middle">σ<tspan font-size="16" dy="5">yy</tspan></text>
+    <text x="58" y="400" class="b math" font-size="24">−σ<tspan font-size="16" dy="5">xy</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait" d="M410,170 L170,410"/>
+    <circle class="trait" cx="290" cy="290" r="169.7"/>
+    <circle class="plein" cx="290" cy="290" r="7"/>
+    <text x="276" y="276" text-anchor="end">C</text>
+    <text x="290" y="326" class="math" font-size="26" text-anchor="middle">c</text>
+    <text x="336" y="222" class="math" text-anchor="end">R</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <circle class="plein-r" cx="459.7" cy="290" r="9"/>
+    <circle class="plein-r" cx="120.3" cy="290" r="9"/>
+    <text x="472" y="276" class="r math" font-size="28">σ<tspan font-size="18" dy="6">I</tspan></text>
+    <text x="112" y="276" class="r math" font-size="28" text-anchor="end">σ<tspan font-size="18" dy="6">II</tspan></text>
+    <path class="trait-v" d="M344,290 A54,54 0 0 0 328.2,251.8"/>
+    <text x="352" y="270" class="v math" font-size="26">2θ<tspan font-size="17" dy="6">I</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="5">
+    <path class="trait-o pointille" d="M290,290 L290,122"/>
+    <circle class="plein-o" cx="290" cy="120.3" r="9"/>
+    <text x="304" y="108" class="o math" font-size="26">τ = R</text>
+    <path class="trait-o" d="M458.5,148.6 A220,220 0 0 1 507.3,324.4"/>
+    <path class="plein-o" d="M504.4,339.5 L514.4,327.5 L500.8,324.3 Z"/>
+    <text x="516" y="206" class="o math" font-size="26">2θ</text>
+    <circle class="plein-o" cx="454.2" cy="334" r="8"/>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Chaque facette ↦ un point $(\sigma_n, \tau)$, avec $\tau = \vect{T}\cdot\vect{t}$ compté vers le haut.
+
+[Face de normale $\vect{e}_x$ : $X = (\sigma_{xx},\ \sigma_{xy})$]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=2}
+[Face de normale $\vect{e}_y$ : $Y = (\sigma_{yy},\ -\sigma_{xy})$]{.craie-bleue} [car $\vect{t} = -\vect{e}_x$ sur cette face]{.note-craie}
+:::
+
+::: {.fragment fragment-index=3}
+$XY$ est un **diamètre** : centre $c = \dfrac{\sigma_{xx} + \sigma_{yy}}{2}$, rayon $R = \sqrt{\Big(\dfrac{\sigma_{xx} - \sigma_{yy}}{2}\Big)^2 + \sigma_{xy}^2}$
+:::
+
+::: {.fragment fragment-index=4}
+[Sur l'axe, $\tau = 0$ : $\sigma_{I,II} = c \pm R$]{.craie-rose}, les directions principales ; l'angle $2\theta_I$ donne celle de $\vect{E}_I$.
+:::
+
+::: {.fragment fragment-index=5}
+[Facette tournée de $\theta$ ⇒ point tourné de $2\theta$, **en sens inverse**.]{.craie-orange} En haut : le plus grand cisaillement **dans le plan**, $\tau = R$, sur les facettes à 45° des directions principales.
+:::
+:::
+:::
+
+::: {.notes}
+Dessin à l'échelle pour l'état du TD 1 : σxx = 30, σyy = 10, σxy = 10 kPa, d'où c = 20 kPa, R ≈ 14,1 kPa, σI ≈ 34,1 kPa, σII ≈ 5,9 kPa, 2θI = 45° (θI = 22,5°). Le point orange : une facette tournée de θ = 30°, son point a tourné de 60° dans l'autre sens. Rappeler qu'en contraintes planes σIII = σzz = 0 est aussi principale : ici le vrai τmax vaut ½(σI − 0) ≈ 17 kPa, pas R.
+:::
+
+## En 3D : trois cercles {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : Mohr 3D"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 720 520" width="100%">
+  <g>
+    <path class="axe" d="M20,380 L560,380 M250,400 L250,110"/>
+    <path class="axe-f" d="M576,380 l-18,-8 l0,16 z M250,94 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="580" y="362">σ<tspan font-size="20" dy="6">n</tspan></text>
+    <text class="axe-t" x="236" y="104" text-anchor="end">τ ≥ 0</text>
+    <text x="244" y="404" font-size="20" text-anchor="end">0</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M500,380 A150,150 0 0 0 200,380"/>
+    <circle class="plein-r" cx="50" cy="380" r="8"/><circle class="plein-r" cx="200" cy="380" r="8"/><circle class="plein-r" cx="500" cy="380" r="8"/>
+    <text x="44" y="368" class="r math" font-size="26" text-anchor="end">σ<tspan font-size="17" dy="6">3</tspan></text>
+    <text x="206" y="368" class="r math" font-size="26">σ<tspan font-size="17" dy="6">2</tspan></text>
+    <text x="506" y="368" class="r math" font-size="26">σ<tspan font-size="17" dy="6">1</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait" d="M500,380 A225,225 0 0 0 50,380"/>
+    <path class="trait" d="M200,380 A75,75 0 0 0 50,380"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="plein-j" style="opacity:.32" d="M500,380 A225,225 0 0 0 50,380 A75,75 0 0 1 200,380 A150,150 0 0 1 500,380 Z"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait-v" d="M50,420 Q50,430 60,430 L137,430 Q147,430 147,440 Q147,430 157,430 L234,430 Q244,430 244,420"/>
+    <path class="trait-v" d="M256,420 Q256,430 266,430 L368,430 Q378,430 378,440 Q378,430 388,430 L490,430 Q500,430 500,420"/>
+    <path class="trait-v" d="M560,155 Q570,155 570,165 L570,255.5 Q570,265.5 580,265.5 Q570,265.5 570,275.5 L570,366 Q570,376 560,376"/>
+    <text x="147" y="478" class="v" text-anchor="middle">compression</text>
+    <text x="378" y="478" class="v" text-anchor="middle">traction</text>
+    <text x="592" y="274" class="v">cisaillement</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="5">
+    <path class="trait-o pointille" d="M275,380 L275,158"/>
+    <circle class="plein-o" cx="275" cy="155" r="9"/>
+    <text x="290" y="140" class="o math" font-size="26">τ<tspan font-size="17" dy="6">max</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+$\sigma_1 \ge \sigma_2 \ge \sigma_3$, facette $\vect{n} = \sum_i n_i\,\vect{E}_i$, cisaillement $\tau = \lVert\vect{\tau}\rVert \ge 0$ :
+
+[$$\sum_i n_i^2 = 1, \qquad \sum_i \sigma_i\,n_i^2 = \sigma_n, \qquad \sum_i \sigma_i^2\,n_i^2 = \sigma_n^2 + \tau^2$$]{.craie-bleue}
+:::
+
+::: {.fragment fragment-index=2}
+$$n_3^2 = \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)} \;\ge 0$$
+
+[⇒ **extérieur** de $[\sigma_2, \sigma_1]$ ; de même, extérieur de $[\sigma_3, \sigma_2]$ et **intérieur** du grand.]{.note-craie}
+:::
+
+::: {.fragment fragment-index=3}
+[**Zone jaune** : toutes les facettes ; bords : facettes contenant un $\vect{E}_i$.]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=4}
+[Gauche : **compression** ; droite : **traction** ; hauteur : **cisaillement**.]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=5}
+[$$\tau_{\max} = \tfrac12\,(\sigma_1 - \sigma_3)$$]{.encadre} [sommet du grand cercle]{.craie-orange}
+:::
+:::
+:::
+
+::: {.notes}
+Exemple dessiné à l'échelle : σ1 = 25, σ2 = −5, σ3 = −20 kPa (traction et compression mêlées). τmax = 22,5 kPa, au sommet du grand cercle. Pour le TD 1 (contraintes planes, σ3 = σzz = 0), le grand cercle est construit sur [0, σI] : τmax ≈ 17,1 kPa, et non R ≈ 14,1 kPa (cercle du plan du tableau précédent). Astuce pour le numérateur : τ² + (σn − a)(σn − b) = (σn − (a+b)/2)² + τ² − ((a−b)/2)², positif hors du cercle de diamètre [b, a]. Si deux contraintes principales sont égales, un petit cercle se réduit à un point ; pression pure : un seul point, aucun cisaillement. Les critères de rupture comparent ces grandeurs à ce que le matériau supporte.
+:::
+
+<!-- =====================================================================
+     5. CARTOGRAPHIES, VON MISES, LAPLACE
+     ===================================================================== -->
+
+## Plan {data-menu-title="5 · Cartographies"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Pourquoi la biomécanique ?
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Le milieu continu
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Vecteur et tenseur des contraintes
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facettes, directions principales, Mohr
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, loi de Laplace, cartographies
+:::
+:::
+
+## La contrainte de von Mises {data-menu-title="5 · von Mises"}
+
+La « carte de contrainte » des logiciels : **une** valeur positive par point, calculée avec les trois contraintes principales.
+
+$$
+\sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}
+$$
+
+```{=html}
+<div class="vm-etats">
+  <div class="vm-etat fragment" data-fragment-index="1">
+    <span class="vm-titre">Traction</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Carré tiré selon x"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M224,125 L270.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M286.0,125.0 L270.0,132.2 L270.0,117.8 Z" fill="var(--card-red)"/><path d="M116,125 L70.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54.0,125.0 L70.0,117.8 L70.0,132.2 Z" fill="var(--card-red)"/><text x="270" y="108" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">σ</text></svg>
+    <span class="vm-ligne">\(\sigma_{xx} = \sigma\)</span>
+    <span class="vm-val">\(\sigma_{VM} = \sigma\)</span>
+  </div>
+  <div class="vm-etat fragment" data-fragment-index="1">
+    <span class="vm-titre">Compression</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Carré comprimé selon x"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M292,125 L242.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M226.0,125.0 L242.0,117.8 L242.0,132.2 Z" fill="var(--card-red)"/><path d="M48,125 L98.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M114.0,125.0 L98.0,132.2 L98.0,117.8 Z" fill="var(--card-red)"/><text x="270" y="108" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">σ</text></svg>
+    <span class="vm-ligne">\(\sigma_{xx} = -\sigma\)</span>
+    <span class="vm-val">\(\sigma_{VM} = \sigma\)</span>
+  </div>
+  <div class="vm-etat fragment" data-fragment-index="2">
+    <span class="vm-titre">Cisaillement</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Carré cisaillé : flèches tangentes aux quatre faces"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M236,165 L236.0,101.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M236.0,85.0 L243.2,101.0 L228.8,101.0 Z" fill="var(--card-red)"/><path d="M104,85 L104.0,149.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104.0,165.0 L96.8,149.0 L111.2,149.0 Z" fill="var(--card-red)"/><path d="M130,60 L194.0,60.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M210.0,60.0 L194.0,67.2 L194.0,52.8 Z" fill="var(--card-red)"/><path d="M210,190 L146.0,190.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M130.0,190.0 L146.0,182.8 L146.0,197.2 Z" fill="var(--card-red)"/><text x="262" y="132" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">τ</text></svg>
+    <span class="vm-ligne">\(\sigma_{xy} = \tau\)</span>
+    <span class="vm-val">\(\sigma_{VM} = \sqrt{3}\,\tau\)</span>
+  </div>
+  <div class="vm-etat nul fragment" data-fragment-index="3">
+    <span class="vm-titre">Pression</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Carré comprimé de la même façon sur ses quatre faces"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M290,125 L244.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M228.0,125.0 L244.0,117.8 L244.0,132.2 Z" fill="var(--card-red)"/><path d="M50,125 L96.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M112.0,125.0 L96.0,132.2 L96.0,117.8 Z" fill="var(--card-red)"/><path d="M170,18 L170.0,53.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M170.0,69.0 L162.8,53.0 L177.2,53.0 Z" fill="var(--card-red)"/><path d="M170,232 L170.0,197.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M170.0,181.0 L177.2,197.0 L162.8,197.0 Z" fill="var(--card-red)"/><text x="272" y="108" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">p</text></svg>
+    <span class="vm-ligne">\(\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -p\)</span>
+    <span class="vm-val">\(\sigma_{VM} = 0\)</span>
+  </div>
+</div>
+```
+
+::: {.fragment .thread fragment-index=4}
+Même valeur en traction et en compression, zéro sous pression pure : $\sigma_{VM}$ mesure le **cisaillement**, *sans direction ni signe*.
+:::
+
+::: {.warning-box .fragment fragment-index=5}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+Ce n'est **pas** un critère de rupture des tissus : fibres trop étirées, os plus fragile en traction, lésions par compression prolongée.
+:::
+:::
+
+::: {.notes}
+Calculer avec eux les trois valeurs. Traction : $\sigma_I = \sigma$, les deux autres nulles, donc $\sigma_{VM} = \sigma$ ; idem en compression. Cisaillement pur : $\sigma_I = \tau$, $\sigma_{II} = -\tau$, $\sigma_{III} = 0$, donc $\sigma_{VM} = \sqrt{3}\,\tau$. Pression : les trois contraintes principales sont égales, tous les écarts sont nuls. Attention : une compression égale dans le plan seulement ($\sigma_{zz} = 0$) ne donne **pas** zéro. Question du chapitre 2 en ligne : von Mises sous pression uniforme.
+:::
+
+## La loi de Laplace {.tableau background-color="#17352a" data-menu-title="5 · Au tableau : Laplace"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 620 480" width="100%">
+  <g>
+    <path class="axe" d="M40,130 L118,130 M40,130 L40,52"/>
+    <path class="axe-f" d="M132,130 l-18,-8 l0,16 z M40,38 l-8,18 l16,0 z"/>
+    <circle class="axe" cx="40" cy="130" r="9"/><circle class="axe-f" cx="40" cy="130" r="3"/>
+    <text class="axe-t" x="138" y="140">x</text><text class="axe-t" x="32" y="28">y</text><text class="axe-t" x="6" y="166">z</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,330 A250,250 0 0 1 560,330"/>
+    <path class="trait" d="M110,330 A200,200 0 0 1 510,330"/>
+    <path class="trait-j pointille" d="M40,330 L580,330"/>
+    <text x="295" y="365" class="math">2r<tspan dy="6" font-size="0.7em">i</tspan></text>
+    <path class="trait" d="M310,330 L410,156.8"/><text x="334" y="262" class="math">r<tspan dy="6" font-size="0.7em">i</tspan></text>
+    <text x="70" y="390" class="math">h</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-b" d="M370,330 A60,60 0 0 0 340,278"/>
+    <text x="374" y="300" class="b math">θ</text>
+    <circle class="plein-b" cx="422.5" cy="135.1" r="6"/>
+    <path class="trait-b" d="M422.5,135.1 L447.5,91.8"/><path class="plein-b" d="M454.5,79.7 L452.4,99.3 L438.6,91.3 Z"/>
+    <path class="trait-b" d="M422.5,135.1 L379.2,110.1"/><path class="plein-b" d="M367.1,103.1 L378.7,119 L386.7,105.2 Z"/>
+    <text x="462" y="80" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">r</tspan></text>
+    <text x="336" y="96" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">θ</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M200,320 L200,240"/><path class="plein-v" d="M200,228 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M260,320 L260,190"/><path class="plein-v" d="M260,178 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M310,320 L310,175"/><path class="plein-v" d="M310,163 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M360,320 L360,190"/><path class="plein-v" d="M360,178 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M420,320 L420,240"/><path class="plein-v" d="M420,228 l-9,18 l18,0 z"/>
+    <text x="290" y="300" class="v math">p</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait-r" d="M85,340 L85,440"/><path class="plein-r" d="M85,452 l-9,-18 l18,0 z"/>
+    <path class="trait-r" d="M535,340 L535,440"/><path class="plein-r" d="M535,452 l-9,-18 l18,0 z"/>
+    <text x="100" y="440" class="r math">σθθ h L</text><text x="400" y="440" class="r math">σθθ h L</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Un tube d'axe $z$, de rayon intérieur $r_i$, épaisseur $h \ll r_i$, longueur $L$ : on isole la **moitié supérieure** ($y > 0$).
+:::
+
+::: {.fragment fragment-index=2}
+[Coordonnées polaires $(r, \theta)$ ; base locale $\vect{e}_r$ (radiale), $\vect{e}_\theta$ (circonférentielle) : $\sigma_{\theta\theta}$ est la contrainte **circonférentielle**.]{.craie-bleue}
+:::
+
+::: {.fragment fragment-index=3}
+[Le sang pousse : résultante selon $y$, $p \times 2r_i \times L$ (la pression « voit » la projection).]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+[Les deux coupes retiennent : $2\,\sigma_{\theta\theta}\,h\,L$.]{.craie-rose}
+:::
+
+::: {.fragment fragment-index=5}
+$$2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L \quad\Longrightarrow\quad \boxed{\;\sigma_{\theta\theta} \approx \frac{p\,r_i}{h}\;}$$
+:::
+
+::: {.fragment fragment-index=6}
+Aorte ($p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm) : $\sigma_{\theta\theta} \approx 96$ kPa, **six fois** $p$. Anévrisme : $r_i \nearrow$, $h \searrow$ ⇒ $\sigma_{\theta\theta} \nearrow\nearrow$.
+:::
+:::
+:::
+
+::: {.notes}
+Insister : c'est un pur bilan d'équilibre, indépendant du matériau. La figure suivante (carte de Lamé, paroi épaisse) : σθθ un peu plus grand côté lumen ; survoler la paroi montre la base (e_r, e_θ) au point visé. Lien TD 4 (hypertension, anévrisme).
+:::
+
+## Quand la contrainte varie : les cartographies {.figure data-menu-title="5 · Figure : cartographies"}
+
+::: {.meca widget="cartographie" cas="artere"}
+Artère : comparez $\sigma_{\theta\theta}$ et $\sigma_{rr}$, puis $\sigma_{xx}$ — les **composantes** changent avec la base, pas l'état. Plaque trouée : la contrainte est **triplée** au bord du trou.
+:::
+
+## Équilibre local {.tableau background-color="#17352a" data-menu-title="5 · Au tableau : équilibre"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 520" width="100%">
+  <g>
+    <path class="axe" d="M40,500 L120,500 M40,500 L40,420"/>
+    <path class="axe-f" d="M134,500 l-18,-8 l0,16 z M40,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="510">x</text><text class="axe-t" x="32" y="396">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <rect class="trait" x="180" y="150" width="240" height="210"/>
+    <text x="284" y="470" class="math">dx</text><text x="436" y="196" class="math">dy</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-r" d="M172,255 L84,255"/><path class="plein-r" d="M70,255 l18,-9 l0,18 z"/>
+    <path class="trait-r" d="M428,255 L520,255"/><path class="plein-r" d="M534,255 l-18,-9 l0,18 z"/>
+    <text x="40" y="305" class="r math">σxx(x)</text><text x="436" y="305" class="r math">σxx(x+dx)</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M240,135 L350,135"/><path class="plein-v" d="M364,135 l-18,-9 l0,18 z"/>
+    <path class="trait-v" d="M360,375 L250,375"/><path class="plein-v" d="M236,375 l18,-9 l0,18 z"/>
+    <text x="230" y="112" class="v math">σxy(y+dy)</text><text x="250" y="420" class="v math">σxy(y)</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait-j" d="M280,255 L330,255"/><path class="plein-j" d="M344,255 l-18,-9 l0,18 z"/>
+    <text x="270" y="240" class="j math">fx</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Point matériel : $m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{voisins}}$. Un petit pavé $\mathrm{d}V$ : les voisins agissent par les **vecteurs contrainte** sur ses faces.
+:::
+
+::: {.fragment fragment-index=2}
+[Faces $\pm x$, selon $x$ : $\big[\sigma_{xx}(x+\mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial\sigma_{xx}}{\partial x}\,\mathrm{d}V$]{.craie-rose}
+:::
+
+::: {.fragment fragment-index=3}
+[Faces $\pm y$ : $\dfrac{\partial\sigma_{xy}}{\partial y}\,\mathrm{d}V$ ; faces $\pm z$ : $\dfrac{\partial\sigma_{xz}}{\partial z}\,\mathrm{d}V$]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+[$$\rho\,a_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} \quad\text{soit}\quad \rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=5}
+À l'équilibre statique : $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$ — l'équivalent de Newton, qui fera partie du **problème mécanique** (séance 3).
+:::
+:::
+:::
+
+::: {.notes}
+Un état homogène sans force de volume est automatiquement à l'équilibre : toutes les dérivées sont nulles.
+:::
+
+## Question {data-menu-title="Question"}
+
+::: {.qcm}
+Un tissu est soumis à une **pression uniforme** de 30 kPa (sous l'eau, par exemple). Que vaut sa contrainte de von Mises ?
+
+- [ ] 30 kPa
+- [ ] −30 kPa
+- [x] 0 : les trois contraintes principales sont égales
+
+::: {.explication}
+$\sigma_I = \sigma_{II} = \sigma_{III} = -30$ kPa, donc $\sigma_{VM} = 0$. Pourtant le tissu est comprimé : il faut aussi regarder les contraintes principales.
+:::
+:::
+
+## À retenir {data-menu-title="À retenir"}
+
+::: {.recap}
+::: {}
+Contraintes
+
+- force par unité de surface (Pa) ; c'est elle que « ressent » le matériau
+- $\vect{T} = \tens{\sigma}\cdot\vect{n}$ ; colonne $j$ = facette de normale $\vect{e}_j$
+- $\tens{\sigma}$ symétrique : 6 composantes ; équilibre $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$
+:::
+::: {.r}
+Facettes
+
+- normal et cisaillement dépendent de la facette
+- base principale : pas de cisaillement ; Mohr : $\tau_{\max}$
+:::
+::: {.r}
+Cartographies
+
+- une carte = **une** grandeur ; choisir, c'est interpréter
+- $\sigma_{VM}$ : intensité, pas direction ni signe ; pas un critère de rupture des tissus
+:::
+::: {}
+Artère
+
+- $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace) : six fois la pression dans l'aorte
+- pur équilibre : vrai quel que soit le matériau
+:::
+:::
+
+::: {.qr-bloc}
+![](resources/images/qr-td.png)
+
+[Pour s'entraîner : TD 1 (le tendon d'Achille), TD 4 (l'artère sous pression)]{.font-bold}<br>[Chapitres 1 et 2 du support en ligne]{.petit .muted}
+:::

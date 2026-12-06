@@ -1,0 +1,289 @@
+---
+title: "6. Constitutive laws"
+subtitle: "The \"stiffness\" of a tissue"
+description: "Reading a test curve, linear elasticity and material symmetries, viscoelasticity (creep, relaxation, hysteresis), large transformations, J-shaped curve of connective tissues, hyperelasticity (neo-Hookean, Mooney-Rivlin, exponential models, fibres)."
+---
+
+The constitutive law relates stresses and strains: it is the equivalent of the stiffness $k$ of the spring. It is specific to each material, and it is often what we want to **measure**.
+
+::: {.objectifs}
+By the end of this chapter, you can:
+
+- read a test curve and recognise elasticity, nonlinearity, viscoelasticity, anisotropy and hysteresis;
+- write Hooke's law and relate the number of parameters to the symmetries of the material;
+- describe creep, relaxation and hysteresis with spring-and-dashpot models;
+- explain the J-shaped curve of connective tissues and how a hyperelastic law is built (invariants, fibres);
+- distinguish "fitting a curve" from "identifying a constitutive law".
+:::
+
+## Before the models: reading a test curve
+
+A constitutive law is first a way of **summarising observations**. Before writing any equation, we look at what the tissue does during a test, asking five questions:
+
+| Question | If yes, the tissue is… | What is seen on the curve | Example |
+|:--|:--|:--|:--|
+| Does it return to its initial shape when unloaded? | **elastic** | the unloading curve comes back to the origin | skin, artery (under moderate load) |
+| Does the stiffness change with the strain? | **nonlinear** | the slope $\mathrm{d}\sigma/\mathrm{d}\varepsilon$ varies: J-shaped curve | tendon, skin, vessel |
+| Does the response depend on time or on the rate? | **viscoelastic** | creep, relaxation, stiffer curve when loaded faster | cartilage, intervertebral disc |
+| Does it depend on the direction of pulling? | **anisotropic** | two different curves depending on the orientation | tendon, muscle, arterial wall |
+| Do loading and unloading follow the same path? | **dissipative** (hysteresis) | a loop; its area = energy dissipated per cycle | most soft tissues |
+
+The same tissue often ticks **several** boxes: a tendon is nonlinear, anisotropic and viscoelastic. The model to choose depends on the question asked: for a slow walk on a bone, isotropic linear elasticity is often enough; for the wall of an aneurysm, at least nonlinearity and anisotropy are needed.
+
+::: {.callout-warning}
+## Fitting a curve is not identifying a material
+A law with several parameters can almost always **match** a test curve. This does not prove that it describes the tissue: it must also predict **other** tests (another direction, another type of loading, another rate) with the **same** parameters, and these parameters must have a physical meaning (fibre stiffness, collagen fraction…). Two very different sets of parameters may fit the same curve equally well: the identification is then said to be **ill-posed**.
+:::
+
+## Small transformations: linear elasticity
+
+In small transformations, the simplest choice is a **linear** relation between $\tens{\sigma}$ and $\tens{\varepsilon}$ (generalised Hooke's law):
+
+$$
+\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}
+\qquad\Longleftrightarrow\qquad
+\tens{\varepsilon} = \mathbb{S} : \tens{\sigma},
+$$
+
+where $\mathbb{C}$ (stiffness) and $\mathbb{S}$ (compliance) relate each component of one to all the components of the other. The number of parameters depends on the **symmetries** of the material.
+
+To see them, the 6 independent components of $\tens{\sigma}$ and $\tens{\varepsilon}$ are stored in vectors (Voigt notation, with $2\varepsilon_{yz}$, $2\varepsilon_{xz}$, $2\varepsilon_{xy}$ for the shears): Hooke's law becomes a **symmetric $6\times6$ matrix**.
+
+::: {.meca widget="symetries-materiau"}
+**Try it.** Go from one class to the next: the coefficients fill in as the material loses its symmetries (2, 5, 9 then 21 parameters). In the first three cases, the off-diagonal blocks that couple tension and shear remain **zero** in the material axes. Switch between compliance and stiffness.
+:::
+
+| Class | Examples | Independent parameters |
+|:--|:--|:-:|
+| Isotropic | gels, poorly organised matrix, many polymers | 2 ($E$, $\nu$) |
+| Transversely isotropic | tendon, ligament, long bone (one fibre direction) | 5 |
+| Orthotropic | two families of perpendicular fibres, layered structures | 9 |
+| Anisotropic | no symmetry, or a material seen outside its axes | 21 |
+
+In the isotropic case, with Young's modulus $E$ and Poisson's ratio $\nu$ ([chapter 5](05-probleme-mecanique.qmd#module-young)), the law can be written compactly:
+
+$$
+\tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id .
+$$
+
+A tension along $x$ lengthens along $x$ and shortens along $y$ and $z$ (Poisson effect), without shear.
+
+As for the spring ($\tfrac12 k x^2$), the elastic energy stored per unit volume is $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$ (the product ":" is recalled in the [appendix](annexe-outils-math.qmd)). This energy is the starting point in large transformations ([below](#hyperelasticite)).
+
+::: {.callout-tip}
+## With numbers
+The [numerical lab](labo.qmd#loi-de-comportement) applies this law: choose $E$ and $\nu$, impose $\tens{\sigma}$ or $\tens{\varepsilon}$, and watch the sample deform (plane stress).
+:::
+
+::: {.callout-warning}
+## $\mathbb{C}$ is written in the basis of the material
+The material has **natural directions** (fibres, layers, axis of the bone) that are not necessarily those of the frame in which we work. The constitutive law must then be "rotated" — and a badly oriented test measures a mixture of properties.
+:::
+
+## Viscoelasticity: time matters
+
+Biological tissues are full of water and made of networks that reorganise: their response depends on **time** and on the loading **rate**. Three observations characterise it:
+
+- **creep**: under a constant stress, the strain keeps increasing (an intervertebral disc settles during the day);
+- **relaxation**: under a constant strain, the stress decreases (a skin stretched by an expander "relaxes");
+- **hysteresis**: in loading–unloading, the curve forms a loop whose area is the dissipated energy; the tissue looks **stiffer** when loaded **faster** (an impact).
+
+In small transformations, the simplest model adds to elasticity a term proportional to the **strain rate**:
+
+$$
+\tens{\sigma} = \underbrace{\mathbb{C} : \tens{\varepsilon}}_{\text{elasticity}} + \underbrace{\mathbb{V} : \dot{\tens{\varepsilon}}}_{\text{viscosity}} ,
+$$
+
+where $\dot{\tens{\varepsilon}} = \mathrm{d}\tens{\varepsilon}/\mathrm{d}t$; often, the viscosity boils down to a single number: $\mathbb{V} \to \eta$. In one dimension, one reasons with **springs** (stiffness $E$: $\sigma = E\,\varepsilon$) and **dashpots** (viscosity $\eta$: $\sigma = \eta\,\dot\varepsilon$), combined in parallel or in series:
+
+| Model | Arrangement | Equation | Characteristic time |
+|:--|:--|:--|:--|
+| Kelvin–Voigt | spring ∥ dashpot | $\sigma = E\,\varepsilon + \eta\,\dot\varepsilon$ | $\tau = \eta/E$ (creep) |
+| Maxwell | spring — dashpot in series | $\dot\varepsilon = \dot\sigma/E + \sigma/\eta$ | $\tau = \eta/E$ (relaxation) |
+| Zener (standard solid) | spring $E_\infty$ ∥ (spring $E_1$ — dashpot $\eta$) | $\sigma + \tau\,\dot\sigma = E_\infty\,\varepsilon + (E_\infty + E_1)\,\tau\,\dot\varepsilon$ | $\tau = \eta/E_1$ |
+
+::: {.meca widget="viscoelasticite"}
+**Try it.** Compare the creep of the three models: only Maxwell flows endlessly (a fluid). In relaxation, Kelvin–Voigt does not relax, Zener relaxes down to $E_\infty\,\varepsilon_0$. In cycles, vary the rate: for Zener, the loop (dissipated energy) is largest when $\omega\,\tau \approx 1$, i.e. for a period of about $2\pi\tau$; for Kelvin–Voigt, it grows without limit with the rate.
+:::
+
+The Zener model is the simplest one that reproduces all three observations at once. Real tissues have several characteristic times (from a second to an hour: reorganisation of the network, flow of water); several branches are then combined, or **poroelasticity** is used (a solid skeleton through which a fluid flows), widely used for cartilage.
+
+::: {.callout-note collapse="true"}
+## Calculation: creep of the Kelvin–Voigt model
+We impose $\sigma(t) = \sigma_0$ for $t > 0$, with $\varepsilon(0) = 0$. The equation $\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0$ is linear and first-order:
+$$
+\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}.
+$$
+After $\tau$, 63 % of the final strain is reached; after $3\tau$, 95 %.
+:::
+
+## Large transformations: two families of behaviour
+
+Two broad categories are distinguished by the shape of their tensile curve:
+
+- **polymers** (elastomers, biofilms…): "S-shaped" curve, with a plateau then a stiffening;
+- **connective tissues** (skin, tendon, vessels): "J-shaped" curve — a very compliant **toe region**, then an almost **linear** region, then failure.
+
+::: {.meca widget="courbe-tissu"}
+**Try it.** Slowly pull the edge of the sample: in the toe region, the crimped collagen fibres uncrimp without being stretched; they are then **recruited** one by one, hence the progressive stiffening. Compare with the elastomer: the coiled chains uncoil until they are taut between two cross-links.
+:::
+
+::: {.callout-warning}
+## Which stress is plotted?
+In large strains the cross-section changes a lot. $F/S$ (**current** section) is the "true" stress; $F/S_0$ (**initial** section) is the **nominal** stress, easier to measure. Always state which one is used.
+:::
+
+## Hyperelasticity {#hyperelasticite}
+
+Writing $\tens{\sigma}(\tens{e})$ directly is complicated. We rather start from the **elastic energy** stored per unit volume (of the reference configuration), $\psi$ — the equivalent of $\tfrac12 k x^2$ for the spring. The stresses are obtained by **differentiating** this energy with respect to the strain (just as $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$). This derivative gives a stress referred to the **reference** configuration — in simple tension, the **nominal** stress $F/S_0$ (see the calculation below) — and not $\tens{\sigma}$ directly.
+
+If the material is **isotropic**, $\psi$ only depends on the **invariants** of $\tens{C}$, combinations that do not change when the frame is rotated:
+
+$$
+\begin{aligned}
+I_1 &= \tr\tens{C} = \lambda_I^2 + \lambda_{II}^2 + \lambda_{III}^2, \\
+I_2 &= \tfrac12\left[(\tr\tens{C})^2 - \tr(\tens{C}^2)\right], \\
+I_3 &= \det\tens{C} = J^2 .
+\end{aligned}
+$$
+
+At rest, $I_1 = I_2 = 3$ and $I_3 = 1$.
+
+### Separating shape and volume
+
+Soft tissues are nearly incompressible. We therefore separate the change of **volume**, measured by $J$, from the change of **shape**, measured by the **isochoric** invariants:
+
+$$
+\bar I_1 = J^{-2/3}\,I_1, \qquad \bar I_2 = J^{-4/3}\,I_2 .
+$$
+
+A uniform swelling ($\tens{F} = \alpha\,\Id$) does not change them (they remain equal to 3): they only see the shape. This is not a detail. With $I_1$ instead of $\bar I_1$, the term $c_1\,(I_1 - 3)$ would also react to volume, and the reference state would no longer be stress-free: at rest, this term would produce an equal tension in all directions, of $2\,c_1$ instead of 0.
+
+A few classical models:
+
+::: {.panel-tabset}
+
+### Neo-Hookean
+
+$$
+\psi = \underbrace{c_1\,(\bar I_1 - 3)}_{\text{shape}} + \underbrace{K\,(J - 1)^2}_{\text{volume}} .
+$$
+
+$c_1$ and $K$ are in pascals: $c_1$ sets the shear stiffness ($\mu = 2\,c_1$, see the calculation below), $K$ the cost of a change of volume. With $K \gg c_1$, changing volume is very costly: the material is **quasi-incompressible**. (There are several variants of the volume term.)
+
+### Mooney-Rivlin
+
+$$
+\psi = \sum_{i,j} c_{ij}\,(\bar I_1 - 3)^i\,(\bar I_2 - 3)^j + K\,(J - 1)^2 ,
+$$
+
+more flexible to describe elastomers; same quasi-incompressibility assumption.
+
+### Connective tissues
+
+The J-shaped stiffening is obtained with an **exponential**, for example:
+
+$$
+\psi = \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_1 - 3)\big) - 1\right] + K\,(J - 1)^2 .
+$$
+
+$k_1$ (in pascals) sets the stiffness, $k_2$ (dimensionless) how fast the material stiffens: the larger $k_2$, the more marked the J. There are many variants: $(\bar I_1 - 3)^2$, $\bar I_2$… inside the exponential.
+
+### With fibres
+
+If the tissue contains fibres oriented along the **unit** vector $\vect{a}_0$ (defined in the reference configuration), it is **anisotropic**. An invariant is added that measures the stretch $\lambda_f$ **in the direction of the fibres**:
+
+$$
+I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-2/3}\,I_4 \quad (= \lambda_f^2 \text{ if } J = 1),
+$$
+
+then a fibre energy term, often an exponential of $(\bar I_4 - 1)^2$ to recover the J-shaped curve. This term acts only in tension ($\bar I_4 > 1$): a compressed fibre buckles and carries almost nothing.
+
+::: {.callout-note collapse="true" title="Going further: the HGO and GOH models"}
+The Holzapfel-Gasser-Ogden (HGO) model reads, for example,
+
+$$
+\psi = c_1\,(\bar I_1 - 3) + \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_4 - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
+$$
+
+A variant (Gasser-Ogden-Holzapfel model, or GOH) also accounts for the **dispersion** of the fibre orientations.
+
+**$\bar I_4$ or $I_4$?** Here the material is nearly incompressible ($K \gg c_1$, hence $J \approx 1$): $\bar I_4 \approx I_4$ and the choice makes almost no difference. But if the volume can really change, the isochoric invariant $\bar I_4$ is a problem: it does not see the stretch of the fibres due to the change of volume. A fibre-reinforced sphere under uniform pressure would then expand like an isotropic material, without the fibres restraining it in their direction. In that case the full invariant $I_4$ is used in the fibre term (Sansour, 2008; Vergori et al., 2013).
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## Calculation: from the energy to the tensile curve (incompressible neo-Hookean)
+In simple tension along $x$, an incompressible material ($J = 1$, hence $\bar I_1 = I_1$) is stretched by $\lambda$ and thins by $1/\sqrt{\lambda}$ in the two other directions:
+$$
+I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 + \frac{2}{\lambda} - 3\right).
+$$
+To lengthen the sample (length $L_0$, cross-section $S_0$) by $\mathrm{d}\ell = L_0\,\mathrm{d}\lambda$, the force $F$ does the work $F\,L_0\,\mathrm{d}\lambda$, i.e. $(F/S_0)\,\mathrm{d}\lambda$ per unit initial volume. The derivative $\mathrm{d}\psi/\mathrm{d}\lambda$ is therefore the **nominal** stress:
+$$
+\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = 2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right),
+\qquad
+\sigma_{\text{true}} = \lambda\,\sigma_{\text{nom}} = 2\,c_1\left(\lambda^2 - \frac{1}{\lambda}\right).
+$$
+For small strains ($\lambda = 1 + \varepsilon$), $\sigma \simeq 6\,c_1\,\varepsilon$: Young's modulus is $E = 6\,c_1$ (and the shear modulus $\mu = 2\,c_1$). This is the formula used in [Exercise 5](entrainement/td5-identification.qmd).
+:::
+
+::: {.fil-rouge}
+Case study: the constitutive law of the arterial wall
+
+The media and the adventitia contain **two families of collagen fibres** wound helically around the axis of the vessel, symmetric about the circumferential direction. In the basis $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$, their directions are
+
+$$
+\vect{a}_0 = \cos\beta\,\vect{e}_\theta + \sin\beta\,\vect{e}_z, \qquad \vect{g}_0 = \cos\beta\,\vect{e}_\theta - \sin\beta\,\vect{e}_z,
+$$
+
+where $\beta$ is the angle of the fibres with the circumferential direction (a few tens of degrees, different in the media and in the adventitia).
+
+![The two families of fibres of the arterial wall, at $\pm\beta$ from the circumferential direction $\vect{e}_\theta$. On the right, the "unrolled" wall: $\vect{e}_z$ along the axis of the vessel.](../images/fibres-artere-en.svg){fig-alt="A tube seen from the side, covered with two families of crossing helical lines; on the right, a square of unrolled wall with the vectors e_θ pointing up, e_z to the right, a_0 and g_0 tilted by plus and minus β from e_θ" width="560"}
+
+The HGO model accounts for them with one fibre term per family, in addition to the $c_1$ term of the matrix (elastin).
+
+::: {.callout-note collapse="true" title="Going further: the HGO energy of the wall"}
+With one invariant per family, $\bar I_4 = J^{-2/3}\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0$ and $\bar I_6 = J^{-2/3}\,\vect{g}_0\cdot\tens{C}\,\vect{g}_0$:
+
+$$
+\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_i - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
+$$
+:::
+
+This reproduces the observations: at low pressure, elastin (the $c_1$ term) carries the load and the wall is compliant; once the fibres are recruited, the wall stiffens strongly — which protects the vessel from excessive dilatation. An estimate by linear elasticity (as in [Exercise 4](entrainement/td4-artere.qmd)) gives the right orders of magnitude for the stresses, not for the strain.
+:::
+
+## Key points
+
+::: {.callout-important}
+## In short
+- Small transformations: $\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}$; the number of parameters depends on the symmetries; beware of the basis of the material.
+- Before the models: elasticity, nonlinearity, viscoelasticity, anisotropy, hysteresis can be read on test curves.
+- Viscosity adds a dependence on time: creep, relaxation, hysteresis (springs and dashpots: Kelvin–Voigt, Maxwell, Zener).
+- Fitting a curve is not enough: an identified law must predict other tests.
+- Connective tissues: J-shaped curve (fibre recruitment); state whether the stress is true or nominal.
+- Hyperelasticity: an energy $\psi$ of the invariants of $\tens{C}$ is given — in practice $\bar I_1$, $\bar I_2$ (shape), $J$ (volume) and $\bar I_4$ for the fibres; its derivative gives a reference stress (the nominal stress in simple tension).
+:::
+
+## Check your understanding
+
+::: {.callout-note collapse="true"}
+## Why is the toe region of a tendon so compliant?
+Because the collagen fibres are initially **crimped**: they are first uncrimped, which requires almost no effort. The stiffness increases as they become straight and stretch.
+:::
+
+::: {.callout-note collapse="true"}
+## A ligament is stretched in steps, waiting at each step. What happens to the force?
+At each step, the force rises then **decreases** (relaxation) before levelling off: the "staircase" force–elongation curve depends on the waiting time. A curve obtained at constant rate depends on that rate: it must always be stated.
+:::
+
+::: {.callout-tip}
+## Practice
+[Exercise 5 — identifying a constitutive law from a tensile test](entrainement/td5-identification.qmd).
+:::
+
+::: {.callout-note collapse="true"}
+## What happens if a fibrous tissue is measured in a direction that is not that of the fibres?
+One measures a mixture of the response of the matrix and of the fibres, which depends on the angle: the parameters obtained are not those of the material in its natural basis.
+:::

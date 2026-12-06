@@ -27,9 +27,9 @@
     const withFacet = U.yes(U.attr(root, "facette", "non"));
     const withMohr = withFacet && U.yes(U.attr(root, "mohr", "non"));
     const F = U.frame(root,
-      withFacet ? "Vecteur contrainte sur une facette quelconque" : "Chargez le carré : tirez ou poussez les flèches",
-      withFacet ? "↔ Tirez les flèches vertes, puis tournez la normale <b style='color:var(--mw-n)'>n</b>"
-                : "↔ Faites glisser l'extrémité des flèches vertes");
+      withFacet ? MW.T("Vecteur contrainte sur une facette quelconque") : MW.T("Chargez le carré : tirez ou poussez les flèches"),
+      withFacet ? MW.T("↔ Tirez les flèches vertes, puis tournez la normale <b style='color:var(--mw-n)'>n</b>")
+                : MW.T("↔ Faites glisser l'extrémité des flèches vertes"));
 
     /* ---------------- state ---------------- */
     const MAXV = 1.25, SNAP = 0.1;
@@ -108,6 +108,10 @@
     const fT = U.arrow(gFacet, "", "var(--mw-T)");
     const fN = U.arrow(gFacet, "thin", "var(--mw-pos)");
     const fTau = U.arrow(gFacet, "thin", "var(--mw-shear)");
+    // angle θ of the normal, measured from e_x (n = cos θ e_x + sin θ e_y)
+    const thRef = U.s("line", { "stroke-width": 1.2, "stroke-dasharray": "4 3" }, gFacet); thRef.style.stroke = "var(--mw-n)";
+    const thArc = U.s("path", { fill: "none", "stroke-width": 1.6 }, gFacet); thArc.style.stroke = "var(--mw-n)";
+    const thLab = U.svgText(gFacet, 0, 0, "θ", { color: "var(--mw-n)", cls: "small" });
     const fn = U.arrow(gFacet, "", "var(--mw-n)");
     const fnLab = U.svgText(gFacet, 0, 0, "n", { vec: true, color: "var(--mw-n)" });
     const fTLab = U.svgText(gFacet, 0, 0, "T", { vec: true, color: "var(--mw-T)" });
@@ -123,8 +127,8 @@
     // principal directions (dashed)
     const pI = U.s("line", { class: "ref" }, gPrin), pII = U.s("line", { class: "ref" }, gPrin);
     pI.style.stroke = "var(--mw-T)"; pII.style.stroke = "var(--mw-T)";
-    const pILab = U.svgText(gPrin, 0, 0, "E_I", { cls: "small", color: "var(--mw-T)" });
-    const pIILab = U.svgText(gPrin, 0, 0, "E_II", { cls: "small", color: "var(--mw-T)" });
+    const pILab = U.svgText(gPrin, 0, 0, "E_I", { vec: true, cls: "small", color: "var(--mw-T)" });
+    const pIILab = U.svgText(gPrin, 0, 0, "E_II", { vec: true, cls: "small", color: "var(--mw-T)" });
 
     /* ---------------- panel ---------------- */
     // in facet mode the σ matrix is part of the product T = σ · n (no label)
@@ -156,7 +160,7 @@
       F.panel.appendChild(prod);
     } else F.panel.appendChild(M.el);
     const legend = U.h("div", { class: "mw-legend", html:
-      "<span style='--c:var(--mw-pos)'>traction (&gt; 0)</span><span style='--c:var(--mw-neg)'>compression (&lt; 0)</span><span style='--c:var(--mw-shear)'>cisaillement</span>" });
+      MW.T("<span style='--c:var(--mw-pos)'>traction (&gt; 0)</span><span style='--c:var(--mw-neg)'>compression (&lt; 0)</span><span style='--c:var(--mw-shear)'>cisaillement</span>") });
     F.panel.appendChild(legend);
     if (withFacet) {
       F.panel.appendChild(eqT);
@@ -183,18 +187,18 @@
       mohr.mI = U.s("circle", { r: 3.5 }, msvg); mohr.mI.style.fill = "var(--mw-T)";
       mohr.mII = U.s("circle", { r: 3.5 }, msvg); mohr.mII.style.fill = "var(--mw-T)";
       mohr.pt = U.s("circle", { r: 6.5, "stroke-width": 2 }, msvg); mohr.pt.style.fill = "var(--mw-n)"; mohr.pt.style.stroke = "var(--mw-bg)";
-      mohr.cap = U.h("div", { class: "mw-hint", style: "text-align:center", html: "Cercle de Mohr : chaque position de la facette donne un point (σ<sub>n</sub>, τ)." });
+      mohr.cap = U.h("div", { class: "mw-hint", style: "text-align:center", html: MW.T("Cercle de Mohr : chaque position de la facette donne un point (σ<sub>n</sub>, τ). Quand la normale tourne de θ, le point tourne de 2θ, en sens inverse.") });
       box.appendChild(mohr.cap);
     }
 
     /* ---------------- buttons ---------------- */
     const presets = {
-      traction: { label: "Traction selon x", v: { xx: 1, yy: 0, xy: 0 } },
-      compression: { label: "Compression selon x", v: { xx: -1, yy: 0, xy: 0 } },
-      biaxial: { label: "Biaxial", v: { xx: 0.9, yy: 0.9, xy: 0 } },
-      pression: { label: "Pression p", v: { xx: -0.8, yy: -0.8, xy: 0 } },
-      cisaillement: { label: "Cisaillement", v: { xx: 0, yy: 0, xy: 0.8 } },
-      general: { label: "Quelconque", v: { xx: 0.9, yy: -0.3, xy: 0.45 } }
+      traction: { label: MW.T("Traction selon x"), v: { xx: 1, yy: 0, xy: 0 } },
+      compression: { label: MW.T("Compression selon x"), v: { xx: -1, yy: 0, xy: 0 } },
+      biaxial: { label: MW.T("Biaxial"), v: { xx: 0.9, yy: 0.9, xy: 0 } },
+      pression: { label: MW.T("Pression p"), v: { xx: -0.8, yy: -0.8, xy: 0 } },
+      cisaillement: { label: MW.T("Cisaillement"), v: { xx: 0, yy: 0, xy: 0.8 } },
+      general: { label: MW.T("Quelconque"), v: { xx: 0.9, yy: -0.3, xy: 0.45 } }
     };
     let anim = null;
     function goTo(v) {
@@ -209,12 +213,12 @@
       const list = Object.keys(presets).map(function (k) {
         return { label: presets[k].label, click: function () { goTo(presets[k].v); } };
       });
-      list.push({ label: "↺ Zéro", click: function () { goTo({ xx: 0, yy: 0, xy: 0 }); } });
+      list.push({ label: MW.T("↺ Zéro"), click: function () { goTo({ xx: 0, yy: 0, xy: 0 }); } });
       F.buttons(F.foot, list);
     }
     if (withFacet) {
       F.buttons(F.foot, [
-        { label: "Directions principales", title: "Tourne la facette jusqu'à une direction où τ = 0", click: function (b) {
+        { label: MW.T("Directions principales"), title: MW.T("Tourne la facette jusqu'à une direction où τ = 0"), click: function (b) {
           showPrincipal = true;
           const tp = principalAngle();
           let target = tp;
@@ -224,7 +228,7 @@
           const a = theta;
           U.tween(U.reduceMotion() ? 1 : 900, function (t) { theta = a + (target - a) * t; render(); });
         } },
-        { label: "▶ Faire tourner la facette", click: function () {
+        { label: MW.T("▶ Faire tourner la facette"), click: function () {
           const a = theta;
           U.tween(U.reduceMotion() ? 1 : 4000, function (t) { theta = a + Math.PI * t; render(); });
         } }
@@ -327,25 +331,25 @@
       const nm = names[i][j], ax = ["x", "y"];
       const v = s[keys[i][j]];
       let txt;
-      if (i === j) txt = "<b>" + U.fm(nm) + "</b> : contrainte <b>normale</b> sur les facettes de normale " + U.fm("±\\vec{e}_" + ax[j]) +
-        (isZ(v) ? " — nulle pour l'instant." : (v > 0 ? " — ici <b style='color:var(--mw-pos)'>traction</b> (&gt; 0)." : " — ici <b style='color:var(--mw-neg)'>compression</b> (&lt; 0)."));
-      else txt = "<b>" + U.fm(nm) + "</b> : contrainte <b>tangentielle</b> (cisaillement) selon " + U.fm("\\vec{e}_" + ax[i]) +
-        " sur les facettes de normale " + U.fm("±\\vec{e}_" + ax[j]) + ". Par équilibre des moments, " + U.fm("σ_xy = σ_yx") + ".";
+      if (i === j) txt = "<b>" + U.fm(nm) + MW.T("</b> : contrainte <b>normale</b> sur les facettes de normale ") + U.fm("±\\vec{e}_" + ax[j]) +
+        (isZ(v) ? MW.T(" — nulle pour l'instant.") : (v > 0 ? MW.T(" — ici <b style='color:var(--mw-pos)'>traction</b> (&gt; 0).") : MW.T(" — ici <b style='color:var(--mw-neg)'>compression</b> (&lt; 0).")));
+      else txt = "<b>" + U.fm(nm) + MW.T("</b> : contrainte <b>tangentielle</b> (cisaillement) selon ") + U.fm("\\vec{e}_" + ax[i]) +
+        MW.T(" sur les facettes de normale ") + U.fm("±\\vec{e}_" + ax[j]) + MW.T(". Par équilibre des moments, ") + U.fm("σ_xy = σ_yx") + ".";
       status.innerHTML = txt;
       M.pulse(i, j); if (i !== j) M.pulse(j, i);
     }
 
     function classify() {
       const z = function (k) { return isZ(s[k]); };
-      if (z("xx") && z("yy") && z("xy")) return "Aucun effort : " + U.fm("\\tens{σ} = 0") + ". Tirez sur une flèche verte.";
+      if (z("xx") && z("yy") && z("xy")) return MW.T("Aucun effort : ") + U.fm("\\tens{σ} = 0") + MW.T(". Tirez sur une flèche verte.");
       if (z("xy")) {
-        if (z("yy")) return s.xx > 0 ? "<b>Traction simple</b> selon x" : "<b>Compression simple</b> selon x";
-        if (z("xx")) return s.yy > 0 ? "<b>Traction simple</b> selon y" : "<b>Compression simple</b> selon y";
-        if (Math.abs(s.xx - s.yy) < 1e-6) return s.xx > 0 ? "<b>Traction équibiaxiale</b> : " + U.fm("σ_xx = σ_yy") : "<b>Pression</b> (compression égale dans toutes les directions) : " + U.fm("σ_xx = σ_yy = −p");
-        return "<b>Chargement biaxial</b> : pas de cisaillement sur les faces ±x et ±y";
+        if (z("yy")) return s.xx > 0 ? MW.T("<b>Traction simple</b> selon x") : MW.T("<b>Compression simple</b> selon x");
+        if (z("xx")) return s.yy > 0 ? MW.T("<b>Traction simple</b> selon y") : MW.T("<b>Compression simple</b> selon y");
+        if (Math.abs(s.xx - s.yy) < 1e-6) return s.xx > 0 ? MW.T("<b>Traction équibiaxiale</b> : ") + U.fm("σ_xx = σ_yy") : MW.T("<b>Pression</b> (compression égale dans toutes les directions) : ") + U.fm("σ_xx = σ_yy = −p");
+        return MW.T("<b>Chargement biaxial</b> : pas de cisaillement sur les faces ±x et ±y");
       }
-      if (z("xx") && z("yy")) return "<b>Cisaillement pur</b> : seuls " + U.fm("σ_xy = σ_yx") + " sont non nuls";
-      return "<b>Chargement combiné</b> : contraintes normales et de cisaillement";
+      if (z("xx") && z("yy")) return MW.T("<b>Cisaillement pur</b> : seuls ") + U.fm("σ_xy = σ_yx") + MW.T(" sont non nuls");
+      return MW.T("<b>Chargement combiné</b> : contraintes normales et de cisaillement");
     }
 
     /* ---------------- render ---------------- */
@@ -368,7 +372,7 @@
       if (!isZ(s.xy) && lastZero.xy && !toldSym) {
         toldSym = true;
         M.pulse(0, 1); M.pulse(1, 0);
-        toast("Équilibre des moments : un cisaillement sur les faces ±x impose <b>le même</b> sur les faces ±y → " + U.fm("σ_xy = σ_yx") + " (σ symétrique).", 6000);
+        toast(MW.T("Équilibre des moments : un cisaillement sur les faces ±x impose <b>le même</b> sur les faces ±y → ") + U.fm("σ_xy = σ_yx") + MW.T(" (σ symétrique)."), 6000);
       }
       ["xx", "yy", "xy"].forEach(function (k) { lastZero[k] = isZ(s[k]); });
 
@@ -404,9 +408,9 @@
         if (focus && focus.face && !facetOn) {
           const f = focus.face, ax = f.n[0] !== 0 ? "x" : "y";
           const comp = ax === "x" ? "(" + U.fm("σ_xx") + ", " + U.fm("σ_yx") + ")" : "(" + U.fm("σ_xy") + ", " + U.fm("σ_yy") + ")";
-          status.innerHTML = "Face de normale " + U.fm("\\vec{n} = " + f.name) + " : " + U.fm("\\vec{T} = \\tens{σ}·\\vec{n}") +
-            (f.sign > 0 ? " = " + comp + " → c'est la <b>" + (ax === "x" ? "1<sup>re</sup>" : "2<sup>e</sup>") + " colonne</b> de σ."
-                        : " = −" + comp + " : opposé de la face d'en face (équilibre).");
+          status.innerHTML = MW.T("Face de normale ") + U.fm("\\vec{n} = " + f.name) + " : " + U.fm("\\vec{T} = \\tens{σ}·\\vec{n}") +
+            (f.sign > 0 ? " = " + comp + MW.T(" → c'est la <b>") + (ax === "x" ? MW.T("1<sup>re</sup>") : MW.T("2<sup>e</sup>")) + MW.T(" colonne</b> de σ.")
+                        : " = −" + comp + MW.T(" : opposé de la face d'en face (équilibre)."));
         } else if (!facetOn) status.innerHTML = classify();
       }
 
@@ -430,6 +434,14 @@
       }
       hatch.setAttribute("d", d);
       fn.set(cx, cy, cx + c * R, cy - sn * R, { head: 9 });
+      {
+        const rA = 24, th = Math.atan2(sn, c);   // θ ∈ (−π, π]: always the short arc
+        thRef.setAttribute("x1", cx); thRef.setAttribute("y1", cy); thRef.setAttribute("x2", cx + R * 0.9); thRef.setAttribute("y2", cy);
+        const sweep = th >= 0 ? 0 : 1;   // counter-clockwise on the screen for θ > 0
+        thArc.setAttribute("d", "M" + (cx + rA) + "," + cy + " A" + rA + "," + rA + " 0 0 " + sweep + " " + (cx + rA * c) + "," + (cy - rA * sn));
+        U.moveSvgText(thLab, cx + (rA + 11) * Math.cos(th / 2), cy - (rA + 11) * Math.sin(th / 2));
+        const show = Math.abs(th) > 0.12 ? "" : "none"; thArc.style.display = show; thLab.style.display = show;
+      }
       nHandle.at(cx + c * R, cy - sn * R);
       U.moveSvgText(fnLab, cx + c * (R + 16), cy - sn * (R + 16));
       const T = [s.xx * c + s.xy * sn, s.xy * c + s.yy * sn];
@@ -470,15 +482,15 @@
         "<div>" + U.fm(nName) + "</div>" +
         "<div><span style='color:var(--mw-pos)'>" + U.fm("σ_n = \\vec{n}·\\vec{T}") + "</span> = " + U.fm(ns.sn) + "</div>" +
         "<div><span style='color:var(--mw-shear)'>" + U.fm("τ = \\vec{t}·\\vec{T}") + "</span> = " + U.fm(ns.tau) + "</div>" +
-        (ns.same ? "<div class='mw-hint'>(ici " + U.fm("σ_yy = σ_xx") + ")</div>" : "");
+        (ns.same ? MW.T("<div class='mw-hint'>(ici ") + U.fm("σ_yy = σ_xx") + ")</div>" : "");
 
       const allZero = isZ(s.xx) && isZ(s.yy) && isZ(s.xy);
       const iso = Math.abs(s.xx - s.yy) < 1e-6 && isZ(s.xy);
       const tau0 = Math.abs(Tt) < 1e-3;
-      if (allZero) status.innerHTML = "Chargez d'abord le carré (boutons ci-dessous), puis tournez la normale " + U.fm("\\vec{n}") + ".";
-      else if (iso) status.innerHTML = "Ici " + U.fm("σ_I = σ_II") + " : <b>toutes</b> les directions sont principales, il n'y a jamais de cisaillement.";
-      else if (tau0) status.innerHTML = "<b style='color:var(--mw-T)'>Direction principale !</b> Sur cette facette " + U.fm("\\vec{T}") + " est purement normal (τ = 0).";
-      else status.innerHTML = "En tournant la facette, la part <b style='color:var(--mw-pos)'>normale</b> et la part de <b style='color:var(--mw-shear)'>cisaillement</b> changent, alors que " + U.fm("\\tens{σ}") + " ne change pas.";
+      if (allZero) status.innerHTML = MW.T("Chargez d'abord le carré (boutons ci-dessous), puis tournez la normale ") + U.fm("\\vec{n}") + ".";
+      else if (iso) status.innerHTML = MW.T("Ici ") + U.fm("σ_I = σ_II") + MW.T(" : <b>toutes</b> les directions sont principales, il n'y a jamais de cisaillement.");
+      else if (tau0) status.innerHTML = MW.T("<b style='color:var(--mw-T)'>Direction principale !</b> Sur cette facette ") + U.fm("\\vec{T}") + MW.T(" est purement normal (τ = 0).");
+      else status.innerHTML = MW.T("En tournant la facette, la part <b style='color:var(--mw-pos)'>normale</b> et la part de <b style='color:var(--mw-shear)'>cisaillement</b> changent, alors que ") + U.fm("\\tens{σ}") + MW.T(" ne change pas.");
 
       // Mohr
       if (mohr) {
@@ -511,7 +523,7 @@
     if (withFacet) {
       const sw = U.h("label", { class: "mw-switch" });
       const cb = U.h("input", { type: "checkbox" }); cb.checked = true;
-      sw.appendChild(cb); sw.appendChild(document.createTextNode(" Afficher la facette inclinée (décocher pour charger le carré)"));
+      sw.appendChild(cb); sw.appendChild(document.createTextNode(MW.T(" Afficher la facette inclinée (décocher pour charger le carré)")));
       cb.addEventListener("change", function () { facetOn = cb.checked; render(); });
       F.foot.insertBefore(U.h("div", { class: "mw-row", style: "margin-bottom:.4rem" }, sw), F.foot.firstChild);
     }

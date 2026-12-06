@@ -2,14 +2,34 @@
 title: "1. Introduction"
 subtitle: "Pourquoi la mécanique ? Qu'est-ce qu'un milieu continu ?"
 description: "Pourquoi étudier la biomécanique, du point matériel au milieu continu, volume élémentaire représentatif."
+# click on a figure to enlarge it (the drawings carry small labels)
+lightbox: auto
 ---
+
+::: {.objectifs}
+À la fin de ce chapitre, vous savez :
+
+- identifier à quoi sert la biomécanique ;
+- expliquer ce qu'est un milieu continu et un volume élémentaire représentatif (VER) ;
+- décider, pour un tissu donné, ce qui est « un bord » et ce qui est « moyenné dans la matière ».
+:::
 
 ## Pourquoi étudier la biomécanique ?
 
 Les tissus du corps sont des **matériaux**, aux comportements mécaniques très variés :
 
 - certains sont **raides** (os, dents), d'autres **mous** (peau, vaisseaux, cerveau, foie) ;
-- beaucoup de tissus mous supportent de **grandes déformations sous de faibles forces** avant de rompre (peau, tendon) — un comportement très différent de celui des matériaux d'ingénieur.
+- beaucoup de tissus mous supportent de **grandes déformations sous de faibles forces** avant de rompre (peau, vaisseaux) ; d'autres, comme le tendon, sont très souples au début puis se rigidifient vite — un comportement très différent de celui des matériaux d'ingénieur.
+
+Pour comparer leur raideur, on utilise le **module d'Young** $E$, en pascals : quand on tire sur un échantillon, c'est le rapport entre la force par unité de surface et l'allongement relatif. Plus $E$ est grand, plus le matériau est raide : allonger un échantillon de 1 % demande une force par unité de surface égale à $E/100$.
+
+![Des tissus mous aux tissus raides : du cerveau (≈ 1 kPa) à l'émail dentaire (≈ 100 GPa), huit ordres de grandeur.](images/intro/echelle-raideur.svg){fig-alt="Module d'Young des tissus sur une échelle logarithmique : cerveau, foie, muscle, peau et artère, cartilage, tendon, os spongieux, os cortical, émail dentaire, comparés au caoutchouc, au polyéthylène, au titane et à l'acier" loading="lazy" width="440"}
+
+::: {.galerie layout="[[1,1.3]]"}
+![Peau : une courbe en J jusqu'à la rupture. *Schéma d'après Veronda & Westmann, [J. Biomech., 1970](https://doi.org/10.1016/0021-9290(70)90055-2)*](images/intro/courbe-peau.svg){fig-alt="Contrainte nominale en fonction de l'étirement pour la peau : presque nulle jusqu'à λ ≈ 1,6, puis de plus en plus raide jusqu'à la rupture vers λ ≈ 2" loading="lazy"}
+
+![Tendon : pied de courbe, zone linéaire, endommagement. Les contraintes de cet essai ancien (1967) sont plus basses que les valeurs mesurées aujourd'hui (rupture vers 50 à 100 MPa) : c'est la **forme** de la courbe qu'il faut retenir. *Schéma d'après Abrahams, [Med. Biol. Eng., 1967](https://doi.org/10.1007/BF02479137)*](images/intro/courbe-tendon.svg){fig-alt="Contrainte en fonction de la déformation pour le tendon : pied de courbe jusqu'à 3 %, zone linéaire jusqu'à 5 %, puis endommagement" loading="lazy"}
+:::
 
 Comprendre leur mécanique sert à :
 
@@ -19,6 +39,36 @@ Comprendre leur mécanique sert à :
 - **remplacer des tissus** : greffes, ingénierie tissulaire ;
 - **former aux gestes médicaux** : simulateurs réalistes ;
 - **comprendre la biologie** : le rôle de la microstructure (collagène, fibres musculaires) et le **remodelage**, c'est-à-dire la façon dont les cellules perçoivent et modifient leur environnement mécanique.
+
+::: {.galerie layout-ncol="4"}
+![Diagnostiquer : aorte normale et anévrisme de l'aorte abdominale.](images/intro/aorte-anevrisme.svg){fig-alt="Aorte abdominale normale, d'environ 2 cm de diamètre, et aorte dilatée par un anévrisme, de plus de 3 cm" loading="lazy"}
+
+![Soigner : simuler avant d'intervenir. Maillage de la paroi d'un anévrisme, coloré selon $\sigma_{\theta\theta}$.](images/intro/simulation-maillage.svg){fig-alt="Maillage par éléments finis de la paroi d'un vaisseau dilaté sous pression : la contrainte circonférentielle est la plus forte au niveau de la dilatation" loading="lazy"}
+
+![Comprendre les blessures : un os long en flexion casse du côté tendu.](images/intro/fracture-flexion.svg){fig-alt="Os long posé sur deux appuis et chargé en son milieu : comprimé en haut, tendu en bas, une fissure part du bas" loading="lazy"}
+
+![Remplacer : un greffon cultivé en bioréacteur. *Aoki et al., [Sci. Rep., 2019](https://doi.org/10.1038/s41598-019-48450-4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/greffe.jpg){fig-alt="Greffon dans un bioréacteur" loading="lazy"}
+:::
+
+### La microstructure compte
+
+Au repos, les fibres de collagène de la peau sont **ondulées** et orientées dans toutes les directions ; quand on étire le tissu, elles se déplient, se tendent et **s'alignent** avec la traction. C'est l'origine de la courbe en J… et d'un comportement qui **dépend de la direction**. Dans le myocarde, l'orientation des fibres tourne dans l'épaisseur de la paroi ; et sous charge, les cellules **remodèlent** leur environnement.
+
+::: {.galerie layout-ncol="3"}
+![Fibres de collagène de la peau au repos : ondulées, dans toutes les directions.](images/intro/collagene-repos.svg){fig-alt="Réseau de fibres ondulées orientées dans toutes les directions" loading="lazy"}
+
+![Peau étirée en microscopie multiphoton : les fibres se tendent. *Bancelin et al., [Sci. Rep., 2015](https://doi.org/10.1038/srep17635), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/peau-shg-etirement.gif){fig-alt="Peau étirée observée en microscopie multiphoton" loading="lazy"}
+
+![Plus on étire (λ de 1 à 1,6), plus les fibres s'alignent. *Bancelin et al., [Sci. Rep., 2015](https://doi.org/10.1038/srep17635), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/peau-distribution-orientation.png){fig-alt="Distribution des orientations des fibres pour plusieurs étirements" loading="lazy"}
+
+![Myocarde : carte de l'orientation des fibres. *Tueni et al., [Sci. Rep., 2020](https://doi.org/10.1038/s41598-020-76820-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/myocarde-orientation.jpg){fig-alt="Carte d'orientation des fibres du myocarde" loading="lazy"}
+
+![Myocarde : la distribution des orientations change avec la déformation. *Tueni et al., [Sci. Rep., 2020](https://doi.org/10.1038/s41598-020-76820-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/myocarde-distribution.png){fig-alt="Distribution des orientations pour des déformations de 0 à 44 %" loading="lazy"}
+
+![Remodelage : sous charge, les cellules réorganisent les fibres de collagène.](images/intro/remodelage.svg){fig-alt="Deux carrés de tissu : au repos, fibres en désordre et cellules rondes ; sous charge, fibres et cellules alignées avec l'effort" loading="lazy"}
+:::
+
+La mécanique ne décrit pas chaque fibre : elle les **moyenne** dans les propriétés d'un **milieu continu** — qui devient non linéaire et anisotrope ([chapitre 6](06-comportement.qmd)).
 
 ## Du point matériel au milieu continu
 
@@ -49,7 +99,7 @@ En **mécanique des milieux continus**, on suit les **déformations d'un objet v
 [Déformations $\tens{C}, \tens{\varepsilon}$ <small>chap. 3–4</small>]{.box .e}
 :::
 
-[Le fil rouge du cours : comme pour un ressort $F = k\,x$, mais en trois dimensions.]{.mw-flow-cap}
+[L'idée directrice du cours : comme pour un ressort $F = k\,x$, mais en trois dimensions.]{.mw-flow-cap}
 
 ## Qu'est-ce qu'un milieu continu ?
 
@@ -58,13 +108,27 @@ Un milieu continu est un milieu où **la matière remplit tout l'espace qu'elle 
 - les trous **gros et visibles** sont traités comme tels : ce sont des **bords** de l'objet ;
 - les trous **petits et invisibles** font partie de la matière : ils sont « moyennés » dans ses propriétés.
 
+::: {.galerie layout-ncol="2"}
+![Poumon en coupe : bronches et vaisseaux, de quelques millimètres, sont des **bords**.](images/intro/poumon-coupe.svg){fig-alt="Coupe de poumon : un tissu percé de bronches et de vaisseaux de quelques millimètres" loading="lazy"}
+
+![Os cortical : des pores microscopiques, **moyennés**… qui s'agrandissent avec l'âge. *Schéma d'après Zebaze et al., [The Lancet, 2010](https://doi.org/10.1016/S0140-6736(10)60320-0)*](images/intro/os-pores.svg){fig-alt="Coupes d'os cortical d'un adulte jeune et d'une personne âgée : chez la personne âgée, les pores sont plus gros et plus nombreux, surtout près de la cavité médullaire" loading="lazy"}
+:::
+
 Où est la limite entre petit et gros ? C'est la question du **volume élémentaire représentatif** (VER, *representative volume element*) : le petit cube de matière qui joue le rôle du « point » de la mécanique du point.
 
 ### Une question d'échelles
 
-Prenons l'exemple du **muscle** : on peut le regarder à l'échelle de l'organe (taille $L$, de l'ordre du centimètre), à l'échelle des faisceaux de fibres, ou à l'échelle des cellules (taille $\ell$, de l'ordre de la dizaine de micromètres).
+Prenons l'exemple du **muscle cardiaque** (le myocarde) : on peut le regarder à l'échelle de l'organe (taille $L$, de l'ordre du centimètre), à l'échelle des faisceaux de fibres (taille $d$, quelques centaines de micromètres), ou à l'échelle des cellules (taille $\ell$, de l'ordre de la dizaine de micromètres).
 
-Si l'on choisit un cube de taille intermédiaire $d$ tel que
+::: {.galerie layout-ncol="3"}
+![Organe : la paroi du cœur, $L \sim$ cm. *Blausen.com staff, [Medical gallery of Blausen Medical 2014](https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Medical_gallery_of_Blausen_Medical_2014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)*](images/intro/coeur-paroi.jpg){fig-alt="Illustration de la paroi cardiaque" loading="lazy"}
+
+![Faisceaux de fibres, $d \sim 200$ µm. *Schéma d'après Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](images/intro/coeur-faisceaux.svg){fig-alt="Coupe transversale du myocarde : des cellules polygonales regroupées en faisceaux séparés par du tissu conjonctif" loading="lazy"}
+
+![Cellules (cardiomyocytes), $\ell \sim 10$ µm de diamètre. *Schéma d'après Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](images/intro/coeur-cardiomyocytes.svg){fig-alt="Cardiomyocytes allongés, striés, reliés bout à bout par des disques intercalaires" loading="lazy"}
+:::
+
+Si l'on choisit un cube de taille intermédiaire $d$ (ici, celle d'un faisceau) tel que
 
 $$
 \ell \ll d \ll L,
@@ -82,6 +146,25 @@ Ce cube est un **VER**.
 Il existe souvent des échelles intermédiaires (faisceaux, couches…), et le tissu peut paraître homogène ou hétérogène selon l'échelle d'observation. On fait avec — mais on le garde à l'esprit lorsqu'on interprète un modèle.
 :::
 
+::: {.fil-rouge}
+Cas d'étude : l'artère, à quelle échelle ?
+
+- Le **lumen** (la « lumière » des anatomistes ; quelques millimètres à quelques centimètres) est un trou visible : c'est un **bord** de la paroi, sur lequel le sang exerce une pression.
+- La **paroi** a une épaisseur de l'ordre du millimètre et trois couches (intima, média, adventice). À l'échelle de l'artère entière, on peut la traiter comme un seul milieu continu ; si l'on s'intéresse à la répartition des efforts entre couches, chaque couche devient un milieu continu distinct, avec ses propres propriétés.
+- Dans chaque couche, les **cellules musculaires lisses, l'élastine et le collagène** (du micromètre à la dizaine de micromètres) sont « moyennés » dans les propriétés du matériau : c'est ce qui donne la courbe en J et l'anisotropie du [chapitre 6](06-comportement.qmd).
+:::
+
+::: {.callout-note collapse="true"}
+## Quand l'hypothèse de milieu continu devient discutable
+Elle suppose une **séparation d'échelles** : le VER doit être grand devant la microstructure et petit devant l'objet *et* devant les distances sur lesquelles contraintes et déformations varient. Elle est discutable :
+
+- près d'un bord ou d'une interface (une couche de quelques cellules) ;
+- quand la microstructure est aussi grande que l'objet étudié (une travée osseuse, une biopsie de quelques fibres) ;
+- quand les contraintes varient très vite (pointe d'une fissure, bord d'un trou) : la valeur « en un point » perd son sens à l'échelle des fibres.
+
+Dans ces cas, on utilise des modèles multi-échelles (homogénéisation) ou l'on modélise directement la microstructure.
+:::
+
 ## À retenir
 
 ::: {.callout-important}
@@ -95,7 +178,7 @@ Il existe souvent des échelles intermédiaires (faisceaux, couches…), et le t
 
 ::: {.callout-note collapse="true"}
 ## Une cavité de la taille de l'organe doit-elle être « moyennée » dans le matériau ?
-Non : un trou visible à l'échelle de l'objet (une cavité, une lumière vasculaire) est traité comme un **bord** du domaine, avec ses propres conditions aux limites (voir le [chapitre 5](05-probleme-mecanique.qmd)).
+Non : un trou visible à l'échelle de l'objet (une cavité, un lumen vasculaire) est traité comme un **bord** du domaine, avec ses propres conditions aux limites (voir le [chapitre 5](05-probleme-mecanique.qmd)).
 :::
 
 ::: {.callout-note collapse="true"}

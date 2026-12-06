@@ -1,0 +1,117 @@
+---
+title: "TD 2 — Un patch de peau suivi par trois marqueurs"
+subtitle: "Du déplacement mesuré au gradient F et au tenseur C"
+description: "TD interactif : calculer F à partir de trois marqueurs sur la peau, puis C, les dilatations, le glissement et la variation d'aire."
+---
+
+::: {.td-meta}
+[≈ 45 min]{} [Chapitre 3](../03-deformations.qmd) [transformation · F · C · J · Green-Lagrange]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** Pour étudier comment la peau de l'avant-bras se déforme quand on fléchit le poignet (et choisir l'orientation d'une incision), on dessine trois points sur la peau, avec un repère photographié. Poignet en position neutre (**référence**) : $A = (0, 0)$, $B = (10, 0)$, $C = (0, 10)$ en mm. Poignet fléchi (**configuration actuelle**) : $a = (2, 1)$, $b = (13, 2)$, $c = (3{,}5\,;\ 10{,}5)$. On suppose la transformation **homogène** sur ce petit patch.
+:::
+
+![Les trois marqueurs : $A$, $B$, $C$ poignet neutre (pointillés), $a$, $b$, $c$ poignet fléchi (traits pleins). $\vect{u}_A$ : déplacement du point $A$ ; l'angle droit en $A$ devient $\pi/2 - \gamma$.](../images/td2-marqueurs.svg){fig-alt="Grille en millimètres : les points A (0, 0), B (10, 0) et C (0, 10) reliés en pointillés, les points a (2, 1), b (13, 2) et c (3,5 ; 10,5) reliés en traits pleins, une flèche orange de A vers a, et l'angle en a marqué pi sur 2 moins gamma" width="440"}
+
+## 1. Déplacement
+
+Norme du déplacement du point $A$ : $\lVert\vect{u}_A\rVert =$ []{.rep v="2.236" tol="1%" u="mm"}
+
+::: {.qcm}
+Le patch entier s'est déplacé d'environ 2 mm. Peut-on en déduire que la peau s'est déformée ?
+
+- [ ] Oui, puisque les points ont bougé.
+- [x] Non : un déplacement peut être une simple translation ou rotation ; il faut comparer les **écarts** entre points voisins.
+- [ ] Non, car 2 mm est petit devant 10 mm.
+
+::: {.explication}
+Le déplacement contient les mouvements de corps rigide. La déformation se lit sur la façon dont les segments $AB$ et $AC$ changent de longueur et d'angle : c'est le rôle de $\tens{F}$, puis de $\tens{C}$.
+:::
+:::
+
+## 2. Le gradient de la transformation à partir des mesures
+
+Pour une transformation homogène, $\vect{ab} = \tens{F}\cdot\vect{AB}$ et $\vect{ac} = \tens{F}\cdot\vect{AC}$. Comme $\vect{AB} = 10\,\vect{E}_x$ et $\vect{AC} = 10\,\vect{E}_y$, les **colonnes** de $\tens{F}$ sont $\vect{ab}/10$ et $\vect{ac}/10$.
+
+| | | |
+|:-:|:-:|:-:|
+| $F_{xx} =$ []{.rep v="1.1" tol="1%"} | | $F_{xy} =$ []{.rep v="0.15" tol="2%"} |
+| $F_{yx} =$ []{.rep v="0.1" tol="2%"} | | $F_{yy} =$ []{.rep v="0.95" tol="1%"} |
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\vect{ab} = (11, 1)$ et $\vect{ac} = (1{,}5\,;\ 9{,}5)$, donc
+$$
+\tens{F} = \begin{bmatrix}1{,}1 & 0{,}15\\ 0{,}1 & 0{,}95\end{bmatrix}.
+$$
+La translation $(2, 1)$ a disparu : $\tens{F}$ ne voit pas les translations.
+:::
+
+## 3. Le tenseur des dilatations
+
+Calculez $\tens{C} = \trans{\tens{F}}\,\tens{F}$ :
+
+- $C_{xx} = F_{xx}^2 + F_{yx}^2 =$ []{.rep v="1.22" tol="1%"}
+- $C_{yy} = F_{xy}^2 + F_{yy}^2 =$ []{.rep v="0.925" tol="1%"}
+- $C_{xy} = F_{xx}F_{xy} + F_{yx}F_{yy} =$ []{.rep v="0.26" tol="1%"}
+
+Dilatations des segments initialement selon $\vect{E}_x$ et $\vect{E}_y$ :
+
+- $\lambda_x = \sqrt{C_{xx}} =$ []{.rep v="1.1045" tol="0.5%"} ; $\lambda_y = \sqrt{C_{yy}} =$ []{.rep v="0.9618" tol="0.5%"}
+
+::: {.qcm}
+Que deviennent les segments $AB$ et $AC$ ?
+
+- [x] $AB$ s'allonge d'environ 10 %, $AC$ se raccourcit d'environ 4 %.
+- [ ] Les deux s'allongent.
+- [ ] $AB$ s'allonge de 22 %, $AC$ se raccourcit de 7,5 %.
+
+::: {.explication}
+$C_{xx}$ est le **carré** de la dilatation : $\lambda_x \approx 1{,}10$ (+10 %), $\lambda_y \approx 0{,}96$ (−4 %). Lire $C_{xx} - 1 = 0{,}22$ comme un allongement de 22 % est l'erreur classique.
+:::
+:::
+
+## 4. Glissement et aire
+
+- Angle de glissement : $\sin\gamma = \dfrac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}$, soit $\gamma =$ []{.rep v="14.17" tol="2%" u="°"}
+- Variation d'aire : $J = \det\tens{F} =$ []{.rep v="1.03" tol="0.5%"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\sin\gamma = 0{,}26/\sqrt{1{,}22 \times 0{,}925} \approx 0{,}245$, donc $\gamma \approx 14{,}2°$ : l'angle droit $\widehat{BAC}$ devient environ $75{,}8°$. $J = 1{,}1 \times 0{,}95 - 0{,}15 \times 0{,}1 = 1{,}03$ : l'aire du patch augmente de 3 % (la peau n'est pas incompressible dans son plan : elle peut s'amincir).
+:::
+
+::: {.meca widget="pg-transformation" F="1.1 ; 0.15 ; 0.1 ; 0.95"}
+**Vérifiez.** Le labo numérique affiche $\tens{C}$, $\lambda_x$, $\lambda_y$, $\gamma$, $J$ pour ce $\tens{F}$, et l'ellipse dont les axes sont les directions principales.
+:::
+
+## 5. Green-Lagrange et interprétation
+
+- $e_{xx} = \tfrac12(C_{xx} - 1) =$ []{.rep v="0.11" tol="1%"} ; $e_{yy} =$ []{.rep v="-0.0375" tol="2%"} ; $e_{xy} = \tfrac12 C_{xy} =$ []{.rep v="0.13" tol="1%"}
+
+::: {.qcm}
+Le chirurgien veut une incision dont les bords **bâillent le moins possible** quand le poignet est fléchi. Dans quelle direction la tracer, d'après ce patch ?
+
+- [ ] Exactement selon $\vect{E}_x$, parce que $AB$ est le segment qui s'allonge le plus.
+- [x] Le long de la direction principale de plus grand étirement : ses bords sont alors écartés selon la direction de plus petite dilatation.
+- [ ] Perpendiculairement à la direction de plus grand étirement.
+
+::: {.explication}
+Une incision bâille sous l'effet de l'étirement **perpendiculaire** à ses bords. Pour qu'elle bâille le moins possible, on la trace **le long** de la direction la plus étirée : la direction perpendiculaire est alors celle de plus petite dilatation. Cette direction n'est pas $\vect{E}_x$ (il y a du glissement, $C_{xy} \neq 0$) : c'est une direction principale de $\tens{C}$, à environ 30° de $\vect{E}_x$ (encadré ci-dessous). C'est l'idée des **lignes de tension cutanée** (lignes de Langer), le long desquelles on trace les incisions.
+:::
+:::
+
+::: {.callout-note collapse="true"}
+## Pour aller plus loin : les directions principales
+Les valeurs propres de $\tens{C}$ sont $\lambda_I^2$ et $\lambda_{II}^2$ :
+$$
+\lambda_{I,II}^2 = \frac{C_{xx} + C_{yy}}{2} \pm \sqrt{\left(\frac{C_{xx} - C_{yy}}{2}\right)^2 + C_{xy}^2} \approx 1{,}0725 \pm 0{,}299 ,
+$$
+soit $\lambda_I \approx 1{,}171$ et $\lambda_{II} \approx 0{,}880$ ; on vérifie $\lambda_I\,\lambda_{II} \approx 1{,}03 = J$. La direction (dans la configuration de référence) de plus grand étirement fait un angle $\tfrac12\arctan\dfrac{2C_{xy}}{C_{xx} - C_{yy}} \approx 30°$ avec $\vect{E}_x$.
+
+- Plus grande dilatation $\lambda_I =$ []{.rep v="1.171" tol="0.5%"} ; plus petite $\lambda_{II} =$ []{.rep v="0.8795" tol="0.5%"}
+:::

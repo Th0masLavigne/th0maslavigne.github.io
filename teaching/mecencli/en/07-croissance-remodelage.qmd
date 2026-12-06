@@ -1,0 +1,127 @@
+---
+title: "7. Growth and remodelling"
+subtitle: "When living matter changes under the effect of stresses"
+description: "Remodelling in small and large transformations, residual stresses, volumetric growth, decomposition F = Fe·Fg, homeostasis, opening angle of arteries, Wolff's law."
+---
+
+::: {.objectifs}
+By the end of this chapter, you can:
+
+- explain how mechanics modifies living tissues (remodelling) and why a tissue at rest can be under stress;
+- interpret the opening of a cut artery;
+- use the decomposition $\tens{F} = \tens{F}_e\,\tens{F}_g$ and a homeostasis-type growth law — knowing that it is a **modelling framework**.
+:::
+
+A living tissue is not a frozen material: its cells **sense** their mechanical environment and **modify** it. Two phenomena follow: **remodelling** (the properties change) and **growth** (the amount of material changes).
+
+## Remodelling
+
+### In small transformations
+
+The typical example is bone: the strain $\tens{\varepsilon}$ drives, **slowly** (over weeks or months), the evolution of the density $\rho$, which changes the stiffness $E$, which in turn **quickly** changes the strain under the same load:
+
+$$
+\tens{\varepsilon} \;\xrightarrow{\ \text{slow}\ }\; \rho \;\longrightarrow\; E \;\xrightarrow{\ \text{fast}\ }\; \tens{\varepsilon} .
+$$
+
+::: {.callout-warning}
+## The material may become anisotropic
+Remodelling follows the most loaded directions: an initially isotropic material may develop preferred directions.
+:::
+
+This is the idea of **Wolff's law** (late 19^th^ century): the architecture of cancellous bone follows the **principal stress directions**. The engineer Culmann had noticed that the trabeculae of the upper end of the femur draw curves similar to the principal stress trajectories of a crane, i.e. of a **cantilever** beam. The femoral neck also overhangs under the body weight.
+
+![Upper end of the femur: the compressive trabeculae (blue) run from the head down to the inner cortex, the tensile trabeculae (red) start from the outer cortex and arch over the neck. The two families cross at right angles.](../images/femur-travees-en.svg){fig-alt="Drawing of the upper end of the femur with two families of trabeculae, compression in blue and tension in red, crossing at right angles" width="520"}
+
+Compare with the principal directions of a cantilever:
+
+::: {.meca widget="cartographie" cas="console" encastrement="droite" champ="sxx" directions="oui" choix="non"}
+**Try it.** The small segments give, at each point, the principal directions: red = tension, blue = compression. The two families cross at right angles, like the tension and compression trabeculae of cancellous bone. The resemblance remains qualitative: Wolff's "law" is a guiding idea, not an exact correspondence.
+:::
+
+### In large transformations
+
+In soft tissues, the strain ($\tens{e}$) slowly changes the **parameters** of the constitutive law ($c_1$, $k_1$…), and the cells can also **deposit new fibres**.
+
+## Residual stresses
+
+This deposition of fibres under load has a surprising consequence: once the load is removed, the tissue is **not** free of stress.
+
+::: {.meca widget="etapes" scenario="precontrainte"}
+:::
+
+**Self-equilibrated internal forces** remain: these are **residual stresses** (or prestresses). They are invisible as long as the tissue is intact; they are **revealed by cutting** — an artery cut along its length springs open, a skin incision gapes.
+
+::: {.fil-rouge}
+Case study: the opening angle of an artery
+
+Take a ring of artery (no pressure, no stretch) and cut it radially: it **springs open** into a sector. The **opening angle** $\alpha$ is the angle of the "missing" sector, measured at the centre of the arc formed by the open sector; it can exceed a hundred degrees depending on the artery and the species. In the closed ring, the inner wall was therefore **compressed** and the outer wall **stretched** (circumferentially), without any external load.
+
+![A closed, unloaded ring is not stress-free: its inner wall is compressed (blue), its outer wall stretched (red). Cut radially, it opens into an almost stress-free sector. An angle $\alpha = 0$ would mean that there were no residual stresses.](../images/angle-ouverture-en.svg){fig-alt="On the left, a closed ring coloured from blue (inner wall, compressed) to red (outer wall, stretched), with a radial cut line; on the right, the cut ring has opened into a sector, and the angle α of the missing sector is measured at the centre of the arc" width="560"}
+
+A remarkable consequence: under physiological pressure, the stress $\sigma_{\theta\theta}$ due to the load (higher on the inner wall, see [chapter 2](02-contraintes.qmd)) adds to these residual stresses (negative on the inner wall): the total stress is **much more uniform** across the thickness. Everything happens as if the wall had "learnt" to share the load; the opening angle indeed changes within a few days during hypertension, a sign of remodelling.
+:::
+
+## Volumetric growth
+
+If part of the tissue **grows**, it is in general no longer compatible with its neighbours and with its boundary conditions. The transformation is then split into two fictitious steps:
+
+- **in small transformations**: $\tens{\varepsilon} = \tens{\varepsilon}_g + \tens{\varepsilon}_e$ (growth + elasticity);
+- **in large transformations**: $\tens{F} = \tens{F}_e\cdot\tens{F}_g$ — first a free growth $\tens{F}_g$, then an elastic transformation $\tens{F}_e$ that "glues" everything back together. Only $\tens{F}_e$ creates stresses.
+
+::: {.callout-warning}
+## A fictitious decomposition
+The two steps do not exist in time: the tissue does not "first grow freely" and then "glue itself back". Only $\tens{F}$ is observable; $\tens{F}_g$ and $\tens{F}_e$ are **modelling** tools that separate what changes the amount of material from what creates stresses. The intermediate state (after $\tens{F}_g$) is generally not even geometrically achievable: it is precisely this incompatibility that creates the residual stresses.
+:::
+
+::: {.meca widget="etapes" scenario="croissance"}
+:::
+
+### A growth law: homeostasis
+
+When does the tissue grow? A classical hypothesis is **homeostasis**: there is an "optimal" mechanical state, and the tissue grows (or resorbs) as long as it departs from it. For example, if $g$ measures the accumulated growth (the thickness of an arterial wall, or the growth stretch contained in $\tens{F}_g$):
+
+$$
+\dot g = \frac{\mathrm{d}g}{\mathrm{d}t} = A\,(\sigma - \sigma_0),
+$$
+
+where $\sigma$ is a representative stress of the tissue (for the artery, $\sigma_{\theta\theta}$), $\sigma_0$ the "target" stress and $A > 0$ sets the speed of adaptation: the tissue grows ($\dot g > 0$) when it is overloaded, and resorbs ($\dot g < 0$) when it is underloaded.
+
+::: {.callout-note}
+## Growth of two neighbouring tissues: confinement or residual stresses?
+In the figure, B grows between two rigid walls that prevent it from expanding: both tissues end up **compressed**. These are **confinement** stresses: they come from the supports (the walls push), as for a heated bar wedged between two walls, and they would largely disappear if the walls were removed.
+
+**Residual stresses** proper remain without any external support: they appear when growth is incompatible with the bonding itself. If B grows more than A, to which it is bonded, B is compressed and A stretched along their interface, and these forces balance each other (as in the arterial wall, above). Both mechanisms matter in the development of organs… and in some diseases (a growing tumour is compressed by the neighbouring tissues).
+:::
+
+## Key points
+
+::: {.callout-important}
+## In short
+- Remodelling: mechanics slowly changes the properties (density, stiffness, fibres), which in turn change the mechanical response.
+- Residual stresses: self-equilibrated internal forces, revealed by cutting.
+- Growth: $\tens{F} = \tens{F}_e\,\tens{F}_g$ (a modelling framework, not two real steps); the incompatibility of growth creates stresses.
+- Artery: the opening angle reveals residual stresses that make the stress more uniform across the wall.
+:::
+
+## Check your understanding
+
+::: {.callout-note collapse="true"}
+## Can a tissue at rest (no external force) be under stress?
+Yes: if it contains residual stresses. The stretched and compressed parts balance each other, the resultant is zero.
+:::
+
+::: {.callout-note collapse="true"}
+## Chronic hypertension increases $p$. According to Laplace's law and homeostasis, how can the wall react?
+$\sigma_{\theta\theta} \approx p\,r_i/h$ rises above the "target" value $\sigma_0$. To bring it back to $\sigma_0$ (homeostasis), the wall can **thicken** ($h$ increases): this is the thickening of the arterial wall observed in hypertension. Conversely, if the wall weakens and the radius increases (aneurysm), the stress increases further: the mechanism becomes unstable.
+:::
+
+::: {.callout-tip}
+## Practice
+[Exercise 6 — the screw in bone: stress concentration and remodelling](entrainement/td6-concentration.qmd).
+:::
+
+::: {.callout-note collapse="true"}
+## In $\tens{F} = \tens{F}_e\,\tens{F}_g$, which term enters the constitutive law?
+$\tens{F}_e$: only the elastic part of the transformation creates stresses. $\tens{F}_g$ describes the addition of material, without stress.
+:::

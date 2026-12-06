@@ -32,14 +32,15 @@ My teaching project covers continuum mechanics, the finite element method and bi
 ::::: {.teaching-card .reveal}
 ::: {.card-text}
 ### Lecturer & Teaching Assistant — Biomechanics
-[École polytechnique — MELENCLI programme | January 2027]{.card-subtitle}
+[École polytechnique — MECENCLI programme | January 2027]{.card-subtitle}
 
 -   **Biomechanics:** *Basis of continuum mechanics for the clinical track*.
 
-Interactive course notes (in French): stresses, strains, boundary conditions and constitutive laws of soft tissues, with figures where students pull on the arrows and watch the terms of the matrices react.
+Interactive course notes (in French and English): stresses, strains, boundary conditions and constitutive laws of soft tissues, with figures where students pull on the arrows and watch the terms of the matrices react, colour maps of stress fields, interactive problem sets and lecture slides.
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:shapes >}} Interactive course notes (FR)](teaching/mecencli/index.qmd){.btn .btn-primary .btn-sm}
+[{{< iconify fa6-solid:language >}} English version](teaching/mecencli/en/index.qmd){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::

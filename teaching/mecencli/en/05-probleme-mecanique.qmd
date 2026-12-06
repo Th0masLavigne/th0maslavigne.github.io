@@ -1,0 +1,162 @@
+---
+title: "5. The mechanical problem"
+subtitle: "What must be given to be able to solve"
+description: "Ingredients of a mechanical problem, boundary conditions (displacement or stress vector), interfaces, classical tests, measuring the properties of tissues."
+---
+
+::: {.objectifs}
+By the end of this chapter, you can:
+
+- list the ingredients of a mechanical problem and write its boundary conditions;
+- recognise the classical tests and say why a **homogeneous** state is sought;
+- name the main ways of measuring the properties of a tissue, in the laboratory and in the patient, and their limits.
+:::
+
+## The ingredients
+
+The spring $\vect{F} = k\,\vect{x}$ sums it all up: a force, a displacement, a stiffness. For a solid:
+
+| Spring | Solid |
+|:--|:--|
+| force $\vect{F}$ | stresses $\tens{\sigma}$ |
+| elongation $\vect{x}$ | strains $\tens{C}$ or $\tens{\varepsilon}$ |
+| stiffness $k$ | **constitutive law**: an energy $\psi(\tens{C})$ in large transformations, $\tens{\sigma}(\tens{\varepsilon})$ in small ones |
+
+A **mechanical problem** is therefore:
+
+1. **a solid**: a geometry;
+2. **a behaviour**: how the stresses depend on the strains, $\psi(\tens{C})$ or $\tens{\sigma}(\tens{\varepsilon})$ ([chapter 6](06-comportement.qmd));
+3. **conditions on the boundary** of the solid: applied forces (stress vectors) and imposed displacements;
+4. possible **body forces**: gravity, magnetic forces…;
+5. and, implicitly, **equilibrium** $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$: the equivalent of Newton's law ([chapter 2](02-contraintes.qmd)).
+
+### The simplest behaviour: Young's modulus and Poisson's ratio {#module-young}
+
+Take the simplest case: a material that is **elastic** (it recovers its shape when unloaded), **linear** (the response is proportional to the load) and **isotropic** (the response is the same in all directions), under small strains. Pull on a bar along $x$ ($\sigma_{xx} = \sigma$, free lateral faces):
+
+$$
+\varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx} .
+$$
+
+- **Young's modulus** $E$ (in pascals) is the **stiffness** of the material in tension: the stress needed to obtain a given relative elongation, $\sigma = E\,\varepsilon_{xx}$. It is the equivalent of the spring's $k$, but for the material alone: a bar of cross-section $S$ and length $L$ behaves like a spring of stiffness $k = E\,S/L$. The stiffness of an object thus depends on its material ($E$) **and** on its geometry ($S$, $L$). Orders of magnitude: a few kilopascals for brain or liver, about 1 GPa for tendon, 20 GPa for cortical bone.
+- **Poisson's ratio** $\nu$ (dimensionless) tells how much the bar **gets thinner** when it is lengthened: $\nu = -\varepsilon_{yy}/\varepsilon_{xx}$. It sets the change of volume, $\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}$. With $\nu = 0.5$, the volume does not change: the material is **incompressible**, like water-filled soft tissues ($\nu \approx 0.45$ to $0.5$). Bone and metals have $\nu \approx 0.3$. For an isotropic material, $\nu$ lies between $-1$ and $0.5$.
+- In **shear**, the shear angle $\gamma$ is proportional to the shear stress $\tau$: $\tau = \mu\,\gamma$, where $\mu$ is the **shear modulus**. For an isotropic material, it follows from the other two: $\mu = E/[2(1 + \nu)]$, hence $E = 3\mu$ for an incompressible material.
+
+Two numbers, $E$ and $\nu$, are thus enough to describe a linear isotropic elastic material. Tissues are rarely that simple (J-shaped curve, anisotropy, time dependence), but these two numbers serve everywhere as orders of magnitude.
+
+### Is equilibrium enough?
+
+Sometimes equilibrium alone gives the forces: the problem is **statically determinate**. This is the case of Laplace's law: the resultant of the forces in the wall of a vessel is set by the pressure and the geometry, whatever the material ([chapter 2](02-contraintes.qmd)).
+
+Most often, there are more unknowns than equilibrium equations: the problem is **statically indeterminate**. One then also needs the constitutive law, and the way the pieces deform together, to know how the forces are shared. Two examples:
+
+- in a **thick** tube, equilibrium only gives one relation between $\sigma_{rr}$ and $\sigma_{\theta\theta}$; their distribution through the thickness (Lamé's solution, [Exercise 4](entrainement/td4-artere.qmd)) depends on the constitutive law and on the compatibility of the strains. For a homogeneous, linear elastic tube, it does not depend on $E$; but in a layered wall, a stiffer layer would carry more;
+- a bone and the plate screwed onto it lengthen together: equilibrium only says that their forces add up, their **stiffnesses** set how the load is shared ([Exercise 6](entrainement/td6-concentration.qmd)).
+
+In continuum mechanics, almost all problems are statically indeterminate: this is why all the ingredients above are needed.
+
+## Boundary conditions
+
+::: {.meca widget="conditions-limites"}
+:::
+
+| Zone | Condition | Type |
+|:--|:--|:--|
+| ① clamped | $\vect{u} = \vect{0}$ | imposed displacement |
+| ② fluid pressure | $\vect{T} = -p\,\vect{n}$ | imposed stress vector |
+| ③ sliding support | $u_n = \vect{u}\cdot\vect{n} = 0$ (and no tangential force) | mixed: displacement imposed in the normal direction |
+| elsewhere | $\vect{T} = \tens{\sigma}\cdot\vect{n} = \vect{0}$ | free boundary |
+
+::: {.callout-important}
+## The rule
+At each point of the boundary and **for each direction**, one imposes **either** a displacement **or** a stress vector — **not both**. If nothing is imposed, then $\vect{T} = \vect{0}$ (free boundary).
+:::
+
+### Interfaces
+
+At the interface between two **bonded** parts of a body (two tissues, an implant and bone…), the displacement $\vect{u}$ is **continuous** (no debonding) **and** the stress vector $\vect{T}$ is **continuous** (action–reaction).
+
+## Classical tests
+
+To characterise a tissue, tests are performed whose boundary conditions create a **simple and known** stress state:
+
+1. **uniaxial tension / compression**: the force $F_x$ is measured as a function of the elongation;
+2. **biaxial**: two directions pulled independently (special case: **equibiaxial**, $\lambda_x = \lambda_y$) — suited to membranes;
+3. **tube** (vessel, oesophagus…): internal pressure and axial tension;
+4. **shear**;
+5. **3- or 4-point bending**: one part in tension, one part in compression → the analysis is more complex, **a model is needed**.
+
+::: {.meca widget="essais"}
+**Try it.** For each test, find the edges with imposed displacement (hatching), the imposed forces (green arrows, to be pulled) and the free edges. When the force changes, the sample takes the shape given by the **analytical solution** (linear isotropic elastic material, [defined above](#module-young); beam theory for bending): the reference configuration stays dashed, the orange arrows show the displacement $\vect{u}$ (exaggerated) of a few points, starting from the small circles. Reverse the force: the sign of $\sigma_{xx}$ changes. Display the **colour map** of $\sigma_{xx}$: uniform in tension (the test is homogeneous), it varies across the thickness in bending.
+:::
+
+When the state is not homogeneous (bending, localised pressure), measuring the force and the displacement does not directly give the behaviour: the **problem must be solved** (analytically or by finite elements) to get back to the material. The colour map shows why:
+
+::: {.meca widget="cartographie" cas="flexion"}
+**Try it.** In bending, $\sigma_{xx}$ changes sign across the thickness and varies along the beam. Switch to "Pressing with a rounded body": under a localised load, compression is maximal at the surface but the maximum shear is **below the surface**.
+:::
+
+## Measuring the properties of a tissue
+
+The constitutive laws of [chapter 6](06-comportement.qmd) contain parameters ($E$, $\nu$, $c_1$, $k_1$…) that must be **measured**. Each method imposes particular boundary conditions and assumes a model to interpret the measurement.
+
+| Method | What is imposed / measured | What is obtained | Limits |
+|:--|:--|:--|:--|
+| Uniaxial tension (excised sample) | elongation / force | stress–strain curve, modulus, failure | *ex vivo*; gripping; orientation of the sample |
+| Biaxial test | two stretches / two forces | anisotropy of membranes (skin, pericardium, wall) | non-homogeneous edges and corners |
+| Inflation of a tube | pressure, elongation / diameter | response of a vessel in its own geometry | assumes a wall model |
+| Indentation | indentation depth / force | local stiffness (cartilage, skin, liver) | non-homogeneous state: a contact model is needed |
+| Elastography (ultrasound, MRI) | shear wave / its speed $c$ | shear modulus $\mu \approx \rho\,c^2$, hence $E \approx 3\rho\,c^2$ (incompressible tissue) | assumes an elastic, isotropic medium, homogeneous on the scale of the wave |
+
+::: {.meca widget="mesures"}
+**Try it.** Choose a test: the experiment and the curve are drawn at the same time, then one reads on the curve what it gives (toe, slope, failure, fit of a model). In every case, a **model** turns the measurement into a property of the tissue. The values are orders of magnitude.
+:::
+
+::: {.callout-note}
+## Example: liver elastography
+The liver has a density $\rho \approx 1000$ kg/m³. A shear wave travelling at $c = 1.2$ m/s gives $\mu \approx 1000 \times 1.2^2 \approx 1.4$ kPa and $E \approx 3\mu \approx 4.3$ kPa, a value typical of a healthy liver. At $c = 2.5$ m/s, $E \approx 19$ kPa: more than four times stiffer, a value consistent with advanced fibrosis. This is **palpation**, quantified — and the speed enters squared: a small error on $c$ becomes a large error on $E$.
+:::
+
+There is another, older kind of elastography, **strain** (compression) elastography: the probe presses gently and the strains of the different regions are compared. A stiff region deforms less than its neighbours. The stress under the probe is unknown: one obtains a **relative** stiffness (the "strain ratio"), not a modulus.
+
+::: {.meca widget="elastographie"}
+**Try it.** Press the probe (drag on the ultrasound image, or use the slider), or let it palpate with ▶. The stiff nodule is hardly visible in B mode, but it shows clearly in the elastogram. The model is simplified (a single displacement component): the figure is qualitative.
+:::
+
+::: {.fil-rouge}
+Case study: the boundary conditions of an artery
+
+- **Inner wall**: the blood exerts a pressure, $\vect{T} = -p\,\vect{n}$ (imposed stress vector, which varies over the cardiac cycle); the friction of the blood is often neglected (shear stress of the order of a pascal, very small compared with $p$… but essential for the endothelial cells).
+- **Outer wall**: the neighbouring tissues hold the artery a little; it is often assumed free ($\vect{T} = \vect{0}$), or carried by an elastic support.
+- **Ends**: the artery is attached and stretched axially: an elongation $\lambda_z$ is imposed (displacement imposed along the axis).
+
+The **inflation** test reproduces these conditions in the laboratory: $p$ and $\lambda_z$ are imposed, the diameter is measured.
+:::
+
+## Key points
+
+::: {.callout-important}
+## In short
+- Mechanical problem = geometry + behaviour + boundary conditions + body forces (+ equilibrium).
+- Statically determinate: equilibrium is enough (Laplace). Statically indeterminate: the constitutive law is also needed (Lamé, bone and plate).
+- On the boundary: displacement **or** stress vector, direction by direction; nothing imposed = free boundary.
+- Classical tests are chosen to produce simple (homogeneous) stress states; otherwise a model is needed to get back to the material.
+- Measuring always means interpreting with a model: tension, biaxial, inflation, indentation, elastography.
+:::
+
+## Check your understanding
+
+::: {.callout-note collapse="true"}
+## Only forces are imposed on the whole boundary of a sample. Any problem?
+Nothing then prevents the sample from translating or rotating as a block: at least the **rigid-body motions** must be blocked by a few imposed displacements (and the imposed forces must balance each other).
+:::
+
+::: {.callout-note collapse="true"}
+## Elastography assumes an isotropic tissue. What does it measure in a muscle or a tendon?
+A wave speed that depends on the **direction** of propagation relative to the fibres: the "measured" modulus is not a single parameter of the tissue, but a mixture that depends on the orientation of the probe (see anisotropy in [chapter 6](06-comportement.qmd)).
+:::
+
+::: {.callout-note collapse="true"}
+## Can both $u_x$ and $T_x$ be imposed on the same edge?
+No: in a given direction, it is one **or** the other. One can, however, impose $u_x$ and $T_y$ (sliding support, for example).
+:::

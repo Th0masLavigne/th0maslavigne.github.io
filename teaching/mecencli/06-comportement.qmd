@@ -1,10 +1,39 @@
 ---
 title: "6. Lois de comportement"
 subtitle: "La « raideur » d'un tissu"
-description: "Élasticité linéaire et symétries matérielles, viscoélasticité, grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres)."
+description: "Lire une courbe d'essai, élasticité linéaire et symétries matérielles, viscoélasticité (fluage, relaxation, hystérésis), grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres)."
 ---
 
 La loi de comportement relie contraintes et déformations : c'est l'équivalent de la raideur $k$ du ressort. Elle est propre à chaque matériau, et c'est souvent ce que l'on cherche à **mesurer**.
+
+::: {.objectifs}
+À la fin de ce chapitre, vous savez :
+
+- lire une courbe d'essai et y reconnaître élasticité, non-linéarité, viscoélasticité, anisotropie et hystérésis ;
+- écrire la loi de Hooke et relier le nombre de paramètres aux symétries du matériau ;
+- décrire fluage, relaxation et hystérésis avec des modèles à ressorts et amortisseurs ;
+- expliquer la courbe en J des tissus conjonctifs et la construction d'une loi hyperélastique (invariants, fibres) ;
+- distinguer « ajuster une courbe » et « identifier une loi de comportement ».
+:::
+
+## Avant les modèles : lire une courbe d'essai
+
+Une loi de comportement est d'abord une façon de **résumer des observations**. Avant d'écrire la moindre équation, on regarde ce que fait le tissu lors d'un essai, en se posant cinq questions :
+
+| Question | Si oui, le tissu est… | Ce que l'on voit sur la courbe | Exemple |
+|:--|:--|:--|:--|
+| Revient-il à sa forme initiale quand on le décharge ? | **élastique** | la courbe de décharge revient à l'origine | peau, artère (sous charge modérée) |
+| La raideur change-t-elle avec la déformation ? | **non linéaire** | la pente $\mathrm{d}\sigma/\mathrm{d}\varepsilon$ varie : courbe en J | tendon, peau, vaisseau |
+| La réponse dépend-elle du temps ou de la vitesse ? | **viscoélastique** | fluage, relaxation, courbe plus raide si on va vite | cartilage, disque intervertébral |
+| Dépend-elle de la direction de traction ? | **anisotrope** | deux courbes différentes selon l'orientation | tendon, muscle, paroi artérielle |
+| Charge et décharge suivent-elles le même chemin ? | **dissipatif** (hystérésis) | une boucle ; son aire = énergie dissipée par cycle | la plupart des tissus mous |
+
+Un même tissu coche souvent **plusieurs** cases : un tendon est non linéaire, anisotrope et viscoélastique. Le modèle à choisir dépend de la question posée : pour une marche lente sur un os, l'élasticité linéaire isotrope suffit souvent ; pour la paroi d'un anévrisme, il faut au moins la non-linéarité et l'anisotropie.
+
+::: {.callout-warning}
+## Ajuster une courbe n'est pas identifier un matériau
+Une loi à plusieurs paramètres peut presque toujours **épouser** une courbe d'essai. Cela ne prouve pas qu'elle décrit le tissu : il faut qu'elle prédise aussi d'**autres** essais (une autre direction, un autre type de chargement, une autre vitesse) avec les **mêmes** paramètres, et que ces paramètres aient un sens physique (raideur des fibres, fraction de collagène…). Deux jeux de paramètres très différents peuvent ajuster aussi bien la même courbe : on dit que l'identification est **mal posée**.
+:::
 
 ## Petites transformations : élasticité linéaire
 
@@ -31,7 +60,7 @@ Pour les voir, on range les 6 composantes indépendantes de $\tens{\sigma}$ et d
 | Orthotrope | deux familles de fibres perpendiculaires, structures en couches | 9 |
 | Anisotrope | aucune symétrie, ou matériau vu hors de ses axes | 21 |
 
-Dans le cas isotrope, la loi s'écrit aussi de façon compacte :
+Dans le cas isotrope, avec le module d'Young $E$ et le coefficient de Poisson $\nu$ ([chapitre 5](05-probleme-mecanique.qmd#module-young)), la loi s'écrit de façon compacte :
 
 $$
 \tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id .
@@ -39,9 +68,11 @@ $$
 
 Une traction selon $x$ allonge selon $x$ et raccourcit selon $y$ et $z$ (effet Poisson), sans glissement.
 
+Comme pour le ressort ($\tfrac12 k x^2$), l'énergie élastique stockée par unité de volume vaut $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$ (produit « : » rappelé dans l'[annexe](annexe-outils-math.qmd)). C'est cette énergie qui sert de point de départ en grandes transformations ([plus bas](#hyperelasticite)).
+
 ::: {.callout-tip}
 ## Avec des nombres
-Le [playground](playground.qmd#loi-de-comportement) applique cette loi : choisissez $E$ et $\nu$, imposez $\tens{\sigma}$ ou $\tens{\varepsilon}$, et regardez l'échantillon se déformer (contraintes planes).
+Le [labo numérique](labo.qmd#loi-de-comportement) applique cette loi : choisissez $E$ et $\nu$, imposez $\tens{\sigma}$ ou $\tens{\varepsilon}$, et regardez l'échantillon se déformer (contraintes planes).
 :::
 
 ::: {.callout-warning}
@@ -49,15 +80,42 @@ Le [playground](playground.qmd#loi-de-comportement) applique cette loi : choisis
 Le matériau a des **directions naturelles** (fibres, couches, axe de l'os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors « tourner » la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.
 :::
 
-### Viscoélasticité
+## Viscoélasticité : le temps compte
 
-Les tissus biologiques dissipent de l'énergie : leur réponse dépend de la **vitesse** de chargement (fluage, relaxation, hystérésis). Le modèle le plus simple ajoute un terme proportionnel à la vitesse de déformation :
+Les tissus biologiques sont gorgés d'eau et faits de réseaux qui se réorganisent : leur réponse dépend du **temps** et de la **vitesse** de chargement. Trois observations la caractérisent :
+
+- le **fluage** : sous une contrainte constante, la déformation continue d'augmenter (un disque intervertébral se tasse au cours de la journée) ;
+- la **relaxation** : sous une déformation constante, la contrainte diminue (une peau étirée par un expanseur « se détend ») ;
+- l'**hystérésis** : en charge–décharge, la courbe forme une boucle dont l'aire est l'énergie dissipée ; le tissu paraît plus **raide** si on le charge plus **vite** (un choc).
+
+En petites transformations, le modèle le plus simple ajoute à l'élasticité un terme proportionnel à la **vitesse de déformation** :
 
 $$
 \tens{\sigma} = \underbrace{\mathbb{C} : \tens{\varepsilon}}_{\text{élasticité}} + \underbrace{\mathbb{V} : \dot{\tens{\varepsilon}}}_{\text{viscosité}} ,
 $$
 
-où $\dot{\tens{\varepsilon}}$ est la vitesse de déformation ; souvent, la viscosité se résume à un seul nombre : $\mathbb{V} \to \eta$.
+où $\dot{\tens{\varepsilon}} = \mathrm{d}\tens{\varepsilon}/\mathrm{d}t$ ; souvent, la viscosité se résume à un seul nombre : $\mathbb{V} \to \eta$. En une dimension, on raisonne avec des **ressorts** (raideur $E$ : $\sigma = E\,\varepsilon$) et des **amortisseurs** (viscosité $\eta$ : $\sigma = \eta\,\dot\varepsilon$), associés en parallèle ou en série :
+
+| Modèle | Association | Équation | Temps caractéristique |
+|:--|:--|:--|:--|
+| Kelvin–Voigt | ressort ∥ amortisseur | $\sigma = E\,\varepsilon + \eta\,\dot\varepsilon$ | $\tau = \eta/E$ (fluage) |
+| Maxwell | ressort — amortisseur en série | $\dot\varepsilon = \dot\sigma/E + \sigma/\eta$ | $\tau = \eta/E$ (relaxation) |
+| Zener (solide standard) | ressort $E_\infty$ ∥ (ressort $E_1$ — amortisseur $\eta$) | $\sigma + \tau\,\dot\sigma = E_\infty\,\varepsilon + (E_\infty + E_1)\,\tau\,\dot\varepsilon$ | $\tau = \eta/E_1$ |
+
+::: {.meca widget="viscoelasticite"}
+**À essayer.** Comparez le fluage des trois modèles : seul Maxwell s'écoule sans fin (un fluide). En relaxation, Kelvin–Voigt ne relaxe pas, Zener relaxe jusqu'à $E_\infty\,\varepsilon_0$. En cycles, faites varier la vitesse : pour Zener, la boucle (énergie dissipée) est la plus grosse quand $\omega\,\tau \approx 1$, c'est-à-dire pour une période d'environ $2\pi\tau$ ; pour Kelvin–Voigt, elle grossit sans limite avec la vitesse.
+:::
+
+Le modèle de Zener est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques (de la seconde à l'heure : réorganisation du réseau, écoulement de l'eau) ; on combine alors plusieurs branches, ou l'on utilise la **poroélasticité** (un squelette solide traversé par un fluide), très utilisée pour le cartilage.
+
+::: {.callout-note collapse="true"}
+## Calcul : le fluage du modèle de Kelvin–Voigt
+On impose $\sigma(t) = \sigma_0$ pour $t > 0$, avec $\varepsilon(0) = 0$. L'équation $\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0$ est linéaire du premier ordre :
+$$
+\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}.
+$$
+Au bout de $\tau$, on a atteint 63 % de la déformation finale ; au bout de $3\tau$, 95 %.
+:::
 
 ## Grandes transformations : deux familles de comportement
 
@@ -75,9 +133,9 @@ Deux grandes catégories se distinguent par la forme de leur courbe de traction 
 En grandes déformations la section change beaucoup. $F/S$ (section **actuelle**) est la contrainte « vraie » ; $F/S_0$ (section **initiale**) est la contrainte **nominale**, plus facile à mesurer. Il faut toujours préciser laquelle on utilise.
 :::
 
-## Hyperélasticité
+## Hyperélasticité {#hyperelasticite}
 
-Écrire directement $\tens{\sigma}(\tens{e})$ est compliqué. On part plutôt de l'**énergie élastique** stockée par unité de volume, $\psi(\tens{e})$ — l'équivalent de $\tfrac12 k x^2$ pour le ressort. Les contraintes s'obtiennent en **dérivant** cette énergie par rapport à la déformation (comme $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$).
+Écrire directement $\tens{\sigma}(\tens{e})$ est compliqué. On part plutôt de l'**énergie élastique** stockée par unité de volume (de la configuration de référence), $\psi$ — l'équivalent de $\tfrac12 k x^2$ pour le ressort. Les contraintes s'obtiennent en **dérivant** cette énergie par rapport à la déformation (comme $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$). Cette dérivée donne une contrainte rapportée à la configuration de **référence** — en traction simple, la contrainte **nominale** $F/S_0$ (voir le calcul plus bas) — et non directement $\tens{\sigma}$.
 
 Si le matériau est **isotrope**, $\psi$ ne dépend que des **invariants** de $\tens{C}$, des combinaisons qui ne changent pas quand on tourne le repère :
 
@@ -89,22 +147,34 @@ I_3 &= \det\tens{C} = J^2 .
 \end{aligned}
 $$
 
-Au repos, $I_1 = I_2 = 3$ et $I_3 = 1$. Quelques modèles classiques :
+Au repos, $I_1 = I_2 = 3$ et $I_3 = 1$.
+
+### Séparer la forme et le volume
+
+Les tissus mous sont presque incompressibles. On sépare donc le changement de **volume**, mesuré par $J$, du changement de **forme**, mesuré par les invariants **isochores** :
+
+$$
+\bar I_1 = J^{-2/3}\,I_1, \qquad \bar I_2 = J^{-4/3}\,I_2 .
+$$
+
+Un simple gonflement uniforme ($\tens{F} = \alpha\,\Id$) ne les change pas (ils restent égaux à 3) : ils ne voient que la forme. Ce n'est pas un détail. Avec $I_1$ au lieu de $\bar I_1$, le terme $c_1\,(I_1 - 3)$ réagirait aussi au volume, et l'état de référence ne serait plus libre de contraintes : au repos, ce terme produirait une traction égale dans toutes les directions, de $2\,c_1$ au lieu de 0.
+
+Quelques modèles classiques :
 
 ::: {.panel-tabset}
 
 ### Néo-hookéen
 
 $$
-\psi = \underbrace{c_1\,(I_1 - 3)}_{\text{étirement}} + \underbrace{K\,(J - 1)^2}_{\text{changement de volume}} .
+\psi = \underbrace{c_1\,(\bar I_1 - 3)}_{\text{forme}} + \underbrace{K\,(J - 1)^2}_{\text{volume}} .
 $$
 
-Avec $K \gg c_1$, changer de volume coûte très cher : le matériau est **quasi incompressible**. (Il existe plusieurs variantes du terme de volume.)
+$c_1$ et $K$ sont en pascals : $c_1$ fixe la raideur en cisaillement ($\mu = 2\,c_1$, voir le calcul plus bas), $K$ le coût d'un changement de volume. Avec $K \gg c_1$, changer de volume coûte très cher : le matériau est **quasi incompressible**. (Il existe plusieurs variantes du terme de volume.)
 
 ### Mooney-Rivlin
 
 $$
-\psi = \sum_{i,j} c_{ij}\,(I_1 - 3)^i\,(I_2 - 3)^j + K\,(J - 1)^2 ,
+\psi = \sum_{i,j} c_{ij}\,(\bar I_1 - 3)^i\,(\bar I_2 - 3)^j + K\,(J - 1)^2 ,
 $$
 
 plus souple pour décrire les élastomères ; même hypothèse de quasi-incompressibilité.
@@ -114,27 +184,74 @@ plus souple pour décrire les élastomères ; même hypothèse de quasi-incompre
 La rigidification en « J » s'obtient avec une **exponentielle**, par exemple :
 
 $$
-\psi = \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(I_1 - 3)\big) - 1\right] + K\,(J - 1)^2 .
+\psi = \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_1 - 3)\big) - 1\right] + K\,(J - 1)^2 .
 $$
 
-Il existe beaucoup de variantes : $(I_1 - 3)^2$, $I_2$… dans l'exponentielle.
+$k_1$ (en pascals) fixe la raideur, $k_2$ (sans dimension) la rapidité de la rigidification : plus $k_2$ est grand, plus le J est marqué. Il existe beaucoup de variantes : $(\bar I_1 - 3)^2$, $\bar I_2$… dans l'exponentielle.
 
 ### Avec des fibres
 
-Si le tissu contient des fibres orientées selon $\vect{a}_0$, il est **anisotrope**. On ajoute un invariant qui mesure l'étirement $\lambda_f$ **dans la direction des fibres** :
+Si le tissu contient des fibres orientées selon le vecteur **unitaire** $\vect{a}_0$ (défini dans la configuration de référence), il est **anisotrope**. On ajoute un invariant qui mesure l'étirement $\lambda_f$ **dans la direction des fibres** :
 
 $$
-I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
+I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-2/3}\,I_4 \quad (= \lambda_f^2 \text{ si } J = 1),
 $$
 
-et, par exemple (modèle de Gasser-Ogden-Holzapfel) :
+puis un terme d'énergie des fibres, souvent une exponentielle de $(\bar I_4 - 1)^2$ pour retrouver la courbe en J. Ce terme n'agit qu'en tension ($\bar I_4 > 1$) : une fibre comprimée flambe et ne porte presque rien.
+
+::: {.callout-note collapse="true" title="Pour aller plus loin : les modèles HGO et GOH"}
+Le modèle de Holzapfel-Gasser-Ogden (HGO) s'écrit par exemple
 
 $$
-\psi = c_1\,(I_1 - 3) + \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(I_4 - 1)^2\big) - 1\right] + K\,(J - 1)^2 ,
+\psi = c_1\,(\bar I_1 - 3) + \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_4 - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
 $$
 
-le terme des fibres n'agissant qu'en tension ($I_4 > 1$). En pratique, on utilise souvent les versions « isochores » des invariants.
+Une variante (modèle de Gasser-Ogden-Holzapfel, ou GOH) tient compte en plus de la **dispersion** des orientations des fibres.
 
+**$\bar I_4$ ou $I_4$ ?** Ici le matériau est quasi incompressible ($K \gg c_1$, donc $J \approx 1$) : $\bar I_4 \approx I_4$ et le choix ne change presque rien. Mais si le volume peut vraiment changer, l'invariant isochore $\bar I_4$ pose problème : il ne voit pas l'allongement des fibres dû au changement de volume. Une sphère renforcée de fibres, sous une pression uniforme, se dilaterait alors comme un matériau isotrope, sans que les fibres la retiennent dans leur direction. On utilise dans ce cas l'invariant complet $I_4$ dans le terme des fibres (Sansour, 2008 ; Vergori et al., 2013).
+:::
+
+:::
+
+::: {.callout-note collapse="true"}
+## Calcul : de l'énergie à la courbe de traction (néo-hookéen incompressible)
+En traction simple selon $x$, un matériau incompressible ($J = 1$, donc $\bar I_1 = I_1$) s'allonge de $\lambda$ et s'amincit de $1/\sqrt{\lambda}$ dans les deux autres directions :
+$$
+I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 + \frac{2}{\lambda} - 3\right).
+$$
+Pour allonger l'échantillon (longueur $L_0$, section $S_0$) de $\mathrm{d}\ell = L_0\,\mathrm{d}\lambda$, la force $F$ fournit le travail $F\,L_0\,\mathrm{d}\lambda$, soit $(F/S_0)\,\mathrm{d}\lambda$ par unité de volume initial. La dérivée $\mathrm{d}\psi/\mathrm{d}\lambda$ est donc la contrainte **nominale** :
+$$
+\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = 2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right),
+\qquad
+\sigma_{\text{vraie}} = \lambda\,\sigma_{\text{nom}} = 2\,c_1\left(\lambda^2 - \frac{1}{\lambda}\right).
+$$
+En petites déformations ($\lambda = 1 + \varepsilon$), $\sigma \simeq 6\,c_1\,\varepsilon$ : le module d'Young vaut $E = 6\,c_1$ (et le module de cisaillement $\mu = 2\,c_1$). C'est la formule utilisée dans le [TD 5](entrainement/td5-identification.qmd).
+:::
+
+::: {.fil-rouge}
+Cas d'étude : la loi de comportement de la paroi artérielle
+
+La média et l'adventice contiennent **deux familles de fibres de collagène** enroulées en hélice autour de l'axe du vaisseau, symétriques par rapport à la direction circonférentielle. Dans la base $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$, leurs directions sont
+
+$$
+\vect{a}_0 = \cos\beta\,\vect{e}_\theta + \sin\beta\,\vect{e}_z, \qquad \vect{g}_0 = \cos\beta\,\vect{e}_\theta - \sin\beta\,\vect{e}_z,
+$$
+
+où $\beta$ est l'angle des fibres avec la direction circonférentielle (quelques dizaines de degrés, différent dans la média et dans l'adventice).
+
+![Les deux familles de fibres de la paroi artérielle, à $\pm\beta$ de la direction circonférentielle $\vect{e}_\theta$. À droite, la paroi « déroulée » : $\vect{e}_z$ selon l'axe du vaisseau.](images/fibres-artere.svg){fig-alt="Un tube vu de côté, couvert de deux familles de lignes croisées en hélice ; à droite, un carré de paroi déroulée avec les vecteurs e_θ vers le haut, e_z vers la droite, a_0 et g_0 inclinés de plus et moins β par rapport à e_θ" width="560"}
+
+Le modèle HGO en tient compte avec un terme de fibres par famille, en plus du terme en $c_1$ de la matrice (l'élastine).
+
+::: {.callout-note collapse="true" title="Pour aller plus loin : l'énergie HGO de la paroi"}
+Avec un invariant par famille, $\bar I_4 = J^{-2/3}\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0$ et $\bar I_6 = J^{-2/3}\,\vect{g}_0\cdot\tens{C}\,\vect{g}_0$ :
+
+$$
+\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_i - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
+$$
+:::
+
+On retrouve ainsi les observations : à faible pression, l'élastine (terme en $c_1$) porte la charge et la paroi est souple ; quand les fibres sont recrutées, la paroi se rigidifie fortement — ce qui protège le vaisseau d'une dilatation excessive. Une estimation par l'élasticité linéaire (comme dans le [TD 4](entrainement/td4-artere.qmd)) donne les bons ordres de grandeur des contraintes, pas la déformation.
 :::
 
 ## À retenir
@@ -142,9 +259,11 @@ le terme des fibres n'agissant qu'en tension ($I_4 > 1$). En pratique, on utilis
 ::: {.callout-important}
 ## L'essentiel
 - Petites transformations : $\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}$ ; le nombre de paramètres dépend des symétries ; attention à la base du matériau.
-- La viscosité ajoute une dépendance à la vitesse.
+- Avant les modèles : élasticité, non-linéarité, viscoélasticité, anisotropie, hystérésis se lisent sur les courbes d'essai.
+- La viscosité ajoute une dépendance au temps : fluage, relaxation, hystérésis (ressorts et amortisseurs : Kelvin–Voigt, Maxwell, Zener).
+- Ajuster une courbe ne suffit pas : une loi identifiée doit prédire d'autres essais.
 - Tissus conjonctifs : courbe en J (recrutement des fibres) ; préciser contrainte vraie ou nominale.
-- Hyperélasticité : on se donne une énergie $\psi$ des invariants $I_1, I_2, I_3$ (et $I_4$ pour les fibres).
+- Hyperélasticité : on se donne une énergie $\psi$ des invariants de $\tens{C}$ — en pratique $\bar I_1$, $\bar I_2$ (la forme), $J$ (le volume) et $\bar I_4$ pour les fibres ; sa dérivée donne une contrainte de référence (la contrainte nominale en traction simple).
 :::
 
 ## Pour vérifier
@@ -152,6 +271,16 @@ le terme des fibres n'agissant qu'en tension ($I_4 > 1$). En pratique, on utilis
 ::: {.callout-note collapse="true"}
 ## Pourquoi le pied de courbe d'un tendon est-il si souple ?
 Parce que les fibres de collagène sont initialement **ondulées** : on commence par les déplier, ce qui ne demande presque aucun effort. La raideur augmente à mesure qu'elles deviennent droites et s'étirent.
+:::
+
+::: {.callout-note collapse="true"}
+## On étire un ligament par paliers, en attendant à chaque palier. Que voit-on sur la force ?
+À chaque palier, la force monte puis **diminue** (relaxation) avant de se stabiliser : la courbe force–allongement « en escalier » dépend du temps d'attente. Une courbe obtenue à vitesse constante dépend de cette vitesse : il faut toujours la préciser.
+:::
+
+::: {.callout-tip}
+## Pour s'entraîner
+[TD 5 — identifier une loi de comportement à partir d'un essai de traction](entrainement/td5-identification.qmd).
 :::
 
 ::: {.callout-note collapse="true"}

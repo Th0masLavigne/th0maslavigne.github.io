@@ -1,8 +1,16 @@
 ---
 title: "5. Le problème mécanique"
 subtitle: "Ce qu'il faut donner pour pouvoir résoudre"
-description: "Ingrédients d'un problème de mécanique, conditions aux limites (déplacement ou vecteur contrainte), interfaces, essais classiques."
+description: "Ingrédients d'un problème de mécanique, conditions aux limites (déplacement ou vecteur contrainte), interfaces, essais classiques, mesure des propriétés des tissus."
 ---
+
+::: {.objectifs}
+À la fin de ce chapitre, vous savez :
+
+- lister les ingrédients d'un problème de mécanique et écrire ses conditions aux limites ;
+- reconnaître les essais classiques et dire pourquoi on cherche un état **homogène** ;
+- citer les principales façons de mesurer les propriétés d'un tissu, en laboratoire et chez le patient, et leurs limites.
+:::
 
 ## Les ingrédients
 
@@ -12,15 +20,40 @@ Le ressort $\vect{F} = k\,\vect{x}$ résume tout : une force, un déplacement, u
 |:--|:--|
 | force $\vect{F}$ | contraintes $\tens{\sigma}$ |
 | allongement $\vect{x}$ | déformations $\tens{C}$ ou $\tens{\varepsilon}$ |
-| raideur $k$ | **loi de comportement** $\tens{\sigma}(\tens{C})$ ou $\tens{\sigma}(\tens{\varepsilon})$ |
+| raideur $k$ | **loi de comportement** : une énergie $\psi(\tens{C})$ en grandes transformations, $\tens{\sigma}(\tens{\varepsilon})$ en petites |
 
 Un **problème mécanique**, c'est donc :
 
 1. **un solide** : une géométrie ;
-2. **un comportement** : $\tens{\sigma}(\tens{C})$ ([chapitre 6](06-comportement.qmd)) ;
+2. **un comportement** : comment les contraintes dépendent des déformations, $\psi(\tens{C})$ ou $\tens{\sigma}(\tens{\varepsilon})$ ([chapitre 6](06-comportement.qmd)) ;
 3. **des conditions au bord** du solide : des forces (vecteurs contrainte) appliquées et des déplacements imposés ;
 4. **des forces volumiques** éventuelles : gravité, forces magnétiques… ;
 5. et, implicitement, **l'équilibre** $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$ : l'équivalent de la loi de Newton ([chapitre 2](02-contraintes.qmd)).
+
+### Le comportement le plus simple : module d'Young et coefficient de Poisson {#module-young}
+
+Prenons le cas le plus simple : un matériau **élastique** (il reprend sa forme quand on le décharge), **linéaire** (la réponse est proportionnelle à la charge) et **isotrope** (la réponse est la même dans toutes les directions), en petites déformations. Tirons sur une barre selon $x$ ($\sigma_{xx} = \sigma$, faces latérales libres) :
+
+$$
+\varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx} .
+$$
+
+- Le **module d'Young** $E$ (en pascals) est la **raideur** du matériau en traction : la contrainte qu'il faut pour obtenir un allongement relatif donné, $\sigma = E\,\varepsilon_{xx}$. C'est l'équivalent du $k$ du ressort, mais pour la matière seule : une barre de section $S$ et de longueur $L$ se comporte comme un ressort de raideur $k = E\,S/L$. La raideur d'un objet dépend donc de son matériau ($E$) **et** de sa géométrie ($S$, $L$). Ordres de grandeur : quelques kilopascals pour le cerveau ou le foie, environ 1 GPa pour le tendon, 20 GPa pour l'os cortical.
+- Le **coefficient de Poisson** $\nu$ (sans unité) dit de combien la barre **s'amincit** quand on l'allonge : $\nu = -\varepsilon_{yy}/\varepsilon_{xx}$. Il fixe la variation de volume, $\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}$. Avec $\nu = 0{,}5$, le volume ne change pas : le matériau est **incompressible**, comme les tissus mous gorgés d'eau ($\nu \approx 0{,}45$ à $0{,}5$). L'os et les métaux ont $\nu \approx 0{,}3$. Pour un matériau isotrope, $\nu$ est compris entre $-1$ et $0{,}5$.
+- En **cisaillement**, le glissement $\gamma$ est proportionnel au cisaillement $\tau$ : $\tau = \mu\,\gamma$, où $\mu$ est le **module de cisaillement**. Pour un matériau isotrope, il se déduit des deux autres : $\mu = E/[2(1 + \nu)]$, donc $E = 3\mu$ pour un matériau incompressible.
+
+Deux nombres, $E$ et $\nu$, suffisent ainsi à décrire un matériau élastique linéaire isotrope. Les tissus sont rarement aussi simples (courbe en J, anisotropie, dépendance au temps), mais ces deux nombres servent partout comme ordres de grandeur.
+
+### L'équilibre suffit-il ?
+
+Parfois, l'équilibre seul donne les efforts : le problème est **isostatique** (statiquement déterminé). C'est le cas de la loi de Laplace : la résultante des efforts dans la paroi d'un vaisseau est fixée par la pression et la géométrie, quel que soit le matériau ([chapitre 2](02-contraintes.qmd)).
+
+Le plus souvent, il y a plus d'inconnues que d'équations d'équilibre : le problème est **hyperstatique**. Il faut alors aussi la loi de comportement, et la façon dont les morceaux se déforment ensemble, pour savoir comment les efforts se répartissent. Deux exemples :
+
+- dans un tube **épais**, l'équilibre ne donne qu'une relation entre $\sigma_{rr}$ et $\sigma_{\theta\theta}$ ; leur répartition dans l'épaisseur (solution de Lamé, [TD 4](entrainement/td4-artere.qmd)) dépend de la loi de comportement et de la compatibilité des déformations. Pour un tube homogène élastique linéaire, elle ne dépend pas de $E$ ; mais dans une paroi en couches, une couche plus raide porterait davantage ;
+- un os et la plaque vissée dessus s'allongent ensemble : l'équilibre dit seulement que leurs forces s'additionnent, ce sont leurs **raideurs** qui fixent le partage ([TD 6](entrainement/td6-concentration.qmd)).
+
+En mécanique des milieux continus, presque tous les problèmes sont hyperstatiques : c'est pourquoi tous les ingrédients ci-dessus sont nécessaires.
 
 ## Les conditions aux limites
 
@@ -54,7 +87,50 @@ Pour caractériser un tissu, on réalise des essais dont les conditions aux limi
 5. **flexion 3 ou 4 points** : une partie en traction, une partie en compression → l'analyse est plus complexe, **il faut un modèle**.
 
 ::: {.meca widget="essais"}
-**À essayer.** Pour chaque essai, repérez les bords à déplacement imposé (hachures), les forces imposées (flèches vertes, à tirer) et les bords libres. Quand la force change, l'échantillon prend la forme donnée par la **solution analytique** (matériau élastique linéaire isotrope, voir le [chapitre 6](06-comportement.qmd) ; théorie des poutres pour la flexion) : la configuration de référence reste en pointillés, les flèches orange montrent le déplacement $\vect{u}$ (exagéré) de quelques points, partis des petits cercles. Inversez le sens de la force : le signe de $\sigma_{xx}$ change.
+**À essayer.** Pour chaque essai, repérez les bords à déplacement imposé (hachures), les forces imposées (flèches vertes, à tirer) et les bords libres. Quand la force change, l'échantillon prend la forme donnée par la **solution analytique** (matériau élastique linéaire isotrope, [défini plus haut](#module-young) ; théorie des poutres pour la flexion) : la configuration de référence reste en pointillés, les flèches orange montrent le déplacement $\vect{u}$ (exagéré) de quelques points, partis des petits cercles. Inversez le sens de la force : le signe de $\sigma_{xx}$ change. Affichez la **carte de couleur** de $\sigma_{xx}$ : uniforme en traction (l'essai est homogène), elle varie dans l'épaisseur en flexion.
+:::
+
+Quand l'état n'est pas homogène (flexion, appui localisé), la mesure de la force et du déplacement ne donne pas directement le comportement : il faut **résoudre le problème** (analytiquement ou par éléments finis) pour remonter au matériau. La cartographie montre pourquoi :
+
+::: {.meca widget="cartographie" cas="flexion"}
+**À essayer.** En flexion, $\sigma_{xx}$ change de signe dans l'épaisseur et varie le long de la poutre. Passez au cas « Appui d'un relief arrondi » : sous un appui, la compression est maximale en surface mais le cisaillement maximal est **sous la surface**.
+:::
+
+## Mesurer les propriétés d'un tissu
+
+Les lois de comportement du [chapitre 6](06-comportement.qmd) contiennent des paramètres ($E$, $\nu$, $c_1$, $k_1$…) qu'il faut **mesurer**. Chaque méthode impose des conditions aux limites particulières et suppose un modèle pour interpréter la mesure.
+
+| Méthode | Ce qu'on impose / mesure | Ce qu'on en tire | Limites |
+|:--|:--|:--|:--|
+| Traction uniaxiale (échantillon prélevé) | allongement / force | courbe contrainte–déformation, module, rupture | *ex vivo* ; fixation des mors ; orientation de l'échantillon |
+| Essai biaxial | deux étirements / deux forces | anisotropie des membranes (peau, péricarde, paroi) | bords et coins non homogènes |
+| Gonflement d'un tube | pression, allongement / diamètre | réponse d'un vaisseau dans sa géométrie | suppose un modèle de paroi |
+| Indentation | enfoncement / force | rigidité locale (cartilage, peau, foie) | état non homogène : il faut un modèle de contact |
+| Élastographie (ultrasons, IRM) | onde de cisaillement / sa vitesse $c$ | module de cisaillement $\mu \approx \rho\,c^2$, donc $E \approx 3\rho\,c^2$ (tissu incompressible) | suppose un milieu élastique, isotrope, homogène à l'échelle de l'onde |
+
+::: {.meca widget="mesures"}
+**À essayer.** Choisissez un essai : l'expérience et la courbe se tracent en même temps, puis on lit sur la courbe ce qu'on en tire (pied de courbe, pente, rupture, ajustement d'un modèle). Dans chaque cas, c'est un **modèle** qui transforme la mesure en propriété du tissu. Les valeurs sont des ordres de grandeur.
+:::
+
+::: {.callout-note}
+## Exemple : l'élastographie du foie
+Le foie a une masse volumique $\rho \approx 1000$ kg/m³. Une onde de cisaillement qui se propage à $c = 1{,}2$ m/s donne $\mu \approx 1000 \times 1{,}2^2 \approx 1{,}4$ kPa et $E \approx 3\mu \approx 4{,}3$ kPa, une valeur de foie sain. À $c = 2{,}5$ m/s, $E \approx 19$ kPa : plus de quatre fois plus raide, une valeur compatible avec une fibrose avancée. C'est la **palpation**, quantifiée — et la vitesse entre au carré : une petite erreur sur $c$ devient une grosse erreur sur $E$.
+:::
+
+Il existe une autre élastographie, plus ancienne, **de compression** : on appuie doucement avec la sonde et on compare les déformations des différentes régions. Une zone raide se déforme moins que ses voisines. On ne connaît pas la contrainte sous la sonde : on obtient une raideur **relative** (le « rapport des déformations »), pas un module.
+
+::: {.meca widget="elastographie"}
+**À essayer.** Enfoncez la sonde (glissez sur l'image échographique, ou utilisez le curseur), ou faites-la palper avec ▶. Le nodule dur se voit à peine en mode B, mais il apparaît nettement sur l'élastogramme. Le modèle est simplifié (une seule composante du déplacement) : la figure est qualitative.
+:::
+
+::: {.fil-rouge}
+Cas d'étude : les conditions aux limites d'une artère
+
+- **Paroi interne** : le sang exerce une pression, $\vect{T} = -p\,\vect{n}$ (vecteur contrainte imposé, qui varie au cours du cycle cardiaque) ; on néglige souvent le frottement du sang (contrainte de cisaillement de l'ordre du pascal, très petite devant $p$… mais essentielle pour les cellules endothéliales).
+- **Paroi externe** : les tissus voisins retiennent un peu l'artère ; on la suppose souvent libre ($\vect{T} = \vect{0}$), ou portée par un appui élastique.
+- **Extrémités** : l'artère est attachée et étirée axialement : on impose un allongement $\lambda_z$ (déplacement imposé selon l'axe).
+
+L'essai de **gonflement** reproduit ces conditions en laboratoire : on impose $p$ et $\lambda_z$, on mesure le diamètre.
 :::
 
 ## À retenir
@@ -62,8 +138,10 @@ Pour caractériser un tissu, on réalise des essais dont les conditions aux limi
 ::: {.callout-important}
 ## L'essentiel
 - Problème mécanique = géométrie + comportement + conditions aux limites + forces volumiques (+ équilibre).
+- Isostatique : l'équilibre suffit (Laplace). Hyperstatique : il faut aussi la loi de comportement (Lamé, os et plaque).
 - Au bord : déplacement **ou** vecteur contrainte, direction par direction ; rien d'imposé = bord libre.
-- Les essais classiques sont choisis pour produire des états de contrainte simples.
+- Les essais classiques sont choisis pour produire des états de contrainte simples (homogènes) ; sinon il faut un modèle pour remonter au matériau.
+- Mesurer, c'est toujours interpréter avec un modèle : traction, biaxial, gonflement, indentation, élastographie.
 :::
 
 ## Pour vérifier
@@ -71,6 +149,11 @@ Pour caractériser un tissu, on réalise des essais dont les conditions aux limi
 ::: {.callout-note collapse="true"}
 ## On impose uniquement des forces sur tout le bord d'un échantillon. Problème ?
 Rien n'empêche alors l'échantillon de se translater ou de tourner en bloc : il faut bloquer au moins les **mouvements de corps rigide** par quelques déplacements imposés (et les forces imposées doivent s'équilibrer).
+:::
+
+::: {.callout-note collapse="true"}
+## L'élastographie suppose un tissu isotrope. Que mesure-t-elle dans un muscle ou un tendon ?
+Une vitesse d'onde qui dépend de la **direction** de propagation par rapport aux fibres : le module « mesuré » n'est pas un paramètre unique du tissu, mais un mélange qui dépend de l'orientation de la sonde (voir l'anisotropie au [chapitre 6](06-comportement.qmd)).
 :::
 
 ::: {.callout-note collapse="true"}

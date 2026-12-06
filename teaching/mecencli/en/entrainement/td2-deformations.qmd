@@ -1,0 +1,117 @@
+---
+title: "Exercise 2 — A patch of skin tracked by three markers"
+subtitle: "From the measured displacement to the gradient F and the tensor C"
+description: "Interactive problem set: compute F from three markers on the skin, then C, the stretches, the shear angle and the change of area."
+---
+
+::: {.td-meta}
+[≈ 45 min]{} [Chapter 3](../03-deformations.qmd) [transformation · F · C · J · Green-Lagrange]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** To study how the skin of the forearm deforms when the wrist is flexed (and choose the orientation of an incision), three dots are drawn on the skin and photographed with a ruler. Wrist in neutral position (**reference**): $A = (0, 0)$, $B = (10, 0)$, $C = (0, 10)$ in mm. Wrist flexed (**current configuration**): $a = (2, 1)$, $b = (13, 2)$, $c = (3.5, 10.5)$. The transformation is assumed **homogeneous** over this small patch.
+:::
+
+![The three markers: $A$, $B$, $C$ with the wrist neutral (dashed), $a$, $b$, $c$ with the wrist flexed (solid lines). $\vect{u}_A$: displacement of point $A$; the right angle at $A$ becomes $\pi/2 - \gamma$.](../../images/td2-marqueurs-en.svg){fig-alt="Millimetre grid: points A (0, 0), B (10, 0) and C (0, 10) joined by dashed lines, points a (2, 1), b (13, 2) and c (3.5, 10.5) joined by solid lines, an orange arrow from A to a, and the angle at a marked pi over 2 minus gamma" width="440"}
+
+## 1. Displacement
+
+Norm of the displacement of point $A$: $\lVert\vect{u}_A\rVert =$ []{.rep v="2.236" tol="1%" u="mm"}
+
+::: {.qcm}
+The whole patch has moved by about 2 mm. Can we deduce that the skin has deformed?
+
+- [ ] Yes, since the points have moved.
+- [x] No: a displacement can be a mere translation or rotation; the **separations** between neighbouring points must be compared.
+- [ ] No, because 2 mm is small compared with 10 mm.
+
+::: {.explication}
+The displacement contains the rigid-body motions. The deformation is read from how the segments $AB$ and $AC$ change in length and angle: this is the role of $\tens{F}$, then of $\tens{C}$.
+:::
+:::
+
+## 2. The deformation gradient from the measurements
+
+For a homogeneous transformation, $\vect{ab} = \tens{F}\cdot\vect{AB}$ and $\vect{ac} = \tens{F}\cdot\vect{AC}$. Since $\vect{AB} = 10\,\vect{E}_x$ and $\vect{AC} = 10\,\vect{E}_y$, the **columns** of $\tens{F}$ are $\vect{ab}/10$ and $\vect{ac}/10$.
+
+| | | |
+|:-:|:-:|:-:|
+| $F_{xx} =$ []{.rep v="1.1" tol="1%"} | | $F_{xy} =$ []{.rep v="0.15" tol="2%"} |
+| $F_{yx} =$ []{.rep v="0.1" tol="2%"} | | $F_{yy} =$ []{.rep v="0.95" tol="1%"} |
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\vect{ab} = (11, 1)$ and $\vect{ac} = (1.5, 9.5)$, so
+$$
+\tens{F} = \begin{bmatrix}1.1 & 0.15\\ 0.1 & 0.95\end{bmatrix}.
+$$
+The translation $(2, 1)$ has disappeared: $\tens{F}$ does not see translations.
+:::
+
+## 3. The right Cauchy-Green tensor
+
+Compute $\tens{C} = \trans{\tens{F}}\,\tens{F}$:
+
+- $C_{xx} = F_{xx}^2 + F_{yx}^2 =$ []{.rep v="1.22" tol="1%"}
+- $C_{yy} = F_{xy}^2 + F_{yy}^2 =$ []{.rep v="0.925" tol="1%"}
+- $C_{xy} = F_{xx}F_{xy} + F_{yx}F_{yy} =$ []{.rep v="0.26" tol="1%"}
+
+Stretches of the segments initially along $\vect{E}_x$ and $\vect{E}_y$:
+
+- $\lambda_x = \sqrt{C_{xx}} =$ []{.rep v="1.1045" tol="0.5%"}; $\lambda_y = \sqrt{C_{yy}} =$ []{.rep v="0.9618" tol="0.5%"}
+
+::: {.qcm}
+What happens to the segments $AB$ and $AC$?
+
+- [x] $AB$ lengthens by about 10 %, $AC$ shortens by about 4 %.
+- [ ] Both lengthen.
+- [ ] $AB$ lengthens by 22 %, $AC$ shortens by 7.5 %.
+
+::: {.explication}
+$C_{xx}$ is the **square** of the stretch: $\lambda_x \approx 1.10$ (+10 %), $\lambda_y \approx 0.96$ (−4 %). Reading $C_{xx} - 1 = 0.22$ as a 22 % elongation is the classic mistake.
+:::
+:::
+
+## 4. Shear and area
+
+- Shear angle: $\sin\gamma = \dfrac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}$, so $\gamma =$ []{.rep v="14.17" tol="2%" u="°"}
+- Change of area: $J = \det\tens{F} =$ []{.rep v="1.03" tol="0.5%"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\sin\gamma = 0.26/\sqrt{1.22 \times 0.925} \approx 0.245$, so $\gamma \approx 14.2°$: the right angle $\widehat{BAC}$ becomes about $75.8°$. $J = 1.1 \times 0.95 - 0.15 \times 0.1 = 1.03$: the area of the patch increases by 3 % (skin is not incompressible in its plane: it can get thinner).
+:::
+
+::: {.meca widget="pg-transformation" F="1.1 ; 0.15 ; 0.1 ; 0.95"}
+**Check.** The numerical lab displays $\tens{C}$, $\lambda_x$, $\lambda_y$, $\gamma$, $J$ for this $\tens{F}$, and the ellipse whose axes are the principal directions.
+:::
+
+## 5. Green-Lagrange and interpretation
+
+- $e_{xx} = \tfrac12(C_{xx} - 1) =$ []{.rep v="0.11" tol="1%"}; $e_{yy} =$ []{.rep v="-0.0375" tol="2%"}; $e_{xy} = \tfrac12 C_{xy} =$ []{.rep v="0.13" tol="1%"}
+
+::: {.qcm}
+The surgeon wants an incision whose edges **gape as little as possible** when the wrist is flexed. In which direction should it be drawn, according to this patch?
+
+- [ ] Exactly along $\vect{E}_x$, because $AB$ is the segment that lengthens most.
+- [x] Along the principal direction of largest stretch: its edges are then pulled apart along the direction of smallest stretch.
+- [ ] Perpendicular to the direction of largest stretch.
+
+::: {.explication}
+An incision gapes under the stretch **perpendicular** to its edges. For it to gape as little as possible, it is drawn **along** the most stretched direction: the perpendicular direction is then the one with the smallest stretch. This direction is not $\vect{E}_x$ (there is shear, $C_{xy} \neq 0$): it is a principal direction of $\tens{C}$, at about 30° from $\vect{E}_x$ (box below). This is the idea behind **skin tension lines** (Langer's lines), along which incisions are drawn.
+:::
+:::
+
+::: {.callout-note collapse="true"}
+## Going further: the principal directions
+The eigenvalues of $\tens{C}$ are $\lambda_I^2$ and $\lambda_{II}^2$:
+$$
+\lambda_{I,II}^2 = \frac{C_{xx} + C_{yy}}{2} \pm \sqrt{\left(\frac{C_{xx} - C_{yy}}{2}\right)^2 + C_{xy}^2} \approx 1.0725 \pm 0.299 ,
+$$
+so $\lambda_I \approx 1.171$ and $\lambda_{II} \approx 0.880$; check that $\lambda_I\,\lambda_{II} \approx 1.03 = J$. The direction (in the reference configuration) of largest stretch makes an angle $\tfrac12\arctan\dfrac{2C_{xy}}{C_{xx} - C_{yy}} \approx 30°$ with $\vect{E}_x$.
+
+- Largest stretch $\lambda_I =$ []{.rep v="1.171" tol="0.5%"}; smallest $\lambda_{II} =$ []{.rep v="0.8795" tol="0.5%"}
+:::

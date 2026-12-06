@@ -1,0 +1,97 @@
+---
+title: "Exercise 6 — The screw in bone"
+subtitle: "Stress concentration, stress shielding and remodelling"
+description: "Interactive problem set: stress concentration around a screw hole (Kirsch solution), refracture risk after hardware removal, stress shielding by a plate and bone remodelling."
+---
+
+::: {.td-meta}
+[≈ 45 min]{} [Chapters [2](../02-contraintes.qmd) and [7](../07-croissance-remodelage.qmd)]{} [stress concentration · Kirsch · stress shielding · homeostasis]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** A tibial fracture was fixed with a screwed plate. After healing, the plate is removed: **screw holes** of radius $a = 2$ mm remain in the cortex. During walking, the cortex (far from the holes) is in tension $\sigma_\infty = 20$ MPa along the axis of the bone. Locally, the cortex is modelled as a plate with a circular hole under uniaxial tension (Kirsch solution).
+:::
+
+## 1. The stress at the edge of the hole
+
+At the edge of a circular hole in a large plate under tension:
+$$
+\sigma_{\theta\theta}(r = a,\ \theta) = \sigma_\infty\,(1 - 2\cos 2\theta),
+$$
+where $(r, \theta)$ are the polar coordinates centred on the hole, $\theta$ being measured from the direction of tension (the edge of the hole is at $r = a$).
+
+- Maximum stress at the edge of the hole: $\sigma_{\max} =$ []{.rep v="60" tol="1%" u="MPa"}
+- Stress at $\theta = 0$ (along the axis of tension): []{.rep v="-20" tol="1%" u="MPa"}
+
+::: {.qcm}
+Where is the maximum stress?
+
+- [ ] At the points of the hole on the axis of tension ($\theta = 0$ and $180°$).
+- [x] At the points of the hole on the line perpendicular to the tension ($\theta = \pm 90°$).
+- [ ] Everywhere on the edge of the hole.
+
+::: {.explication}
+At $\theta = \pm 90°$, $\cos 2\theta = -1$: $\sigma_{\theta\theta} = 3\sigma_\infty$. The "lines of force" of the tension must go around the hole and crowd together on its sides. At $\theta = 0$, on the contrary, $\sigma_{\theta\theta} = -\sigma_\infty$: compression.
+:::
+:::
+
+::: {.meca widget="cartographie" cas="plaque-trouee" nombres="oui" s="20" a="2" E="17000" nu="0.3" choix="non"}
+**Explore.** Display $\sigma_{xx}$ (direction of tension), then $\sigma_{\theta\theta}$ and $\sigma_{VM}$; hover over the edge of the hole. Turn on the **principal directions**: they go around the hole.
+:::
+
+## 2. A local disturbance
+
+On the line perpendicular to the tension ($\theta = 90°$), at a distance $r = 2a$ from the centre:
+$$
+\sigma_{\theta\theta} = \frac{\sigma_\infty}{2}\left(1 + \frac{a^2}{r^2}\right) + \frac{\sigma_\infty}{2}\left(1 + \frac{3a^4}{r^4}\right) =
+$$
+[]{.rep v="24.375" tol="1%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+With $a/r = 1/2$: $\sigma_{\theta\theta} = 10 \times 1.25 + 10 \times 1.1875 \approx 24.4$ MPa. One radius away from the edge, the overstress is only 22 %; a few radii away, it has vanished. The stress concentration is **intense but local** — and that is precisely where cracks start.
+:::
+
+## 3. Clinical consequences
+
+The tensile strength of cortical bone is of the order of 100 MPa, and bone fatigues under thousands of cycles well below this value.
+
+- "Strength / stress" ratio far from the holes: []{.rep v="5" tol="1%"}; at the edge of a hole: []{.rep v="1.667" tol="2%"}
+
+::: {.qcm}
+What is generally recommended after removal of a screwed plate, and why?
+
+- [x] Protect the limb (limit risky sports) for a few weeks: the holes concentrate stresses until the bone has filled them.
+- [ ] Nothing: the bone has healed, the holes are too small to matter.
+- [ ] Put the plate back: without it the bone is always too weak.
+
+::: {.explication}
+A screw hole locally triples the stress: the risk of **refracture** is higher in the weeks following removal, while the bone remodels and fills the holes. The loss of material is minimal; it is the **shape** of the defect that matters.
+:::
+:::
+
+## 4. The plate diverts the load
+
+Before removal, the titanium plate ($E_p = 110$ GPa, cross-section $A_p = 50$ mm²) and the bone ($E_b = 17$ GPa, cross-section $A_b = 300$ mm²) work **in parallel**: same elongation, hence same strain $\varepsilon$, and the total force is shared.
+
+- Share of the force carried by the bone: $\dfrac{E_b A_b}{E_b A_b + E_p A_p} =$ []{.rep v="48.1" tol="2%" u="%"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$E_b A_b = 17\,000 \times 300 = 5.1 \times 10^6$ N and $E_p A_p = 110\,000 \times 50 = 5.5 \times 10^6$ N (in N/mm² × mm²). The bone carries only $5.1/10.6 \approx 48$ % of the force: its stress is roughly halved.
+:::
+
+::: {.qcm}
+According to a remodelling law such as $\dot g = A\,(\sigma - \sigma_0)$, what happens to the bone under the plate if the plate stays in place for a long time?
+
+- [ ] It thickens, because it is protected.
+- [x] It resorbs (loss of density): its stress is below the "target" stress $\sigma_0$.
+- [ ] Nothing: bone only reacts to overloads.
+
+::: {.explication}
+This is **stress shielding**: an implant that is too stiff "unloads" the bone, which loses density — around hip prostheses, for example. Hence the search for less stiff, or porous, implants, closer to the stiffness of bone.
+:::
+:::

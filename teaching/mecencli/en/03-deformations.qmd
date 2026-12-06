@@ -1,0 +1,237 @@
+---
+title: "3. Strains"
+subtitle: "Describing a change of shape"
+description: "Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange."
+---
+
+::: {.objectifs}
+By the end of this chapter, you can:
+
+- describe a change of shape with the transformation $\vect{\phi}$, the displacement $\vect{u}$ and the gradient $\tens{F}$;
+- explain why $\tens{F}$ contains rotations whereas $\tens{C} = \trans{\tens{F}}\tens{F}$ does not;
+- interpret each term of $\tens{C}$ (stretches, shears) and compute the change of volume $J$;
+- compute the stretches of an arterial wall that inflates.
+:::
+
+## Reminder: from the spring to the solid
+
+For a spring, the force needed to hold it stretched is $\vect{F} = k\,(\vect{x} - \vect{x}_0)$ (the spring itself pulls the opposite way): it is proportional to the **deviation from the equilibrium position**. For a solid:
+
+- the force becomes the **stress**: $\vect{F} \;\to\; \tens{\sigma}$, with $\vect{T} = \tens{\sigma}\cdot\vect{n}$ and $\vect{F} = \iint \tens{\sigma}\cdot\vect{n}\,\mathrm{d}S$ ([chapter 2](02-contraintes.qmd));
+- the elongation becomes the **strain**: $\vect{x} - \vect{x}_0 \;\to\; \tens{C}$ or $\tens{\varepsilon}$ (this chapter and the next).
+
+## Configurations and transformation
+
+We compare two states of the body:
+
+- the **reference configuration** (undeformed): a material point is located by $\vect{X}$, in the basis $(\vect{E}_x, \vect{E}_y, \vect{E}_z)$;
+- the **current configuration** (deformed): the same point is at $\vect{x}$, in the basis $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$.
+
+The **transformation** $\vect{\phi}$ sends each point of the reference onto its current position:
+
+$$
+\vect{x} = \vect{\phi}(\vect{X}, t).
+$$
+
+The **displacement** of a point is $\vect{u} = \vect{x} - \vect{X}$.
+
+::: {.meca widget="configurations"}
+**Try it.** Compare the three buttons: with a translation or a rotation, the grid drawn on the material remains a grid of identical squares; with a deformation, it bends. Move $X$: the small neighbouring square becomes a parallelogram that differs from place to place, described by $\tens{F}(X)$ (next section).
+:::
+
+::: {.callout-warning}
+## The displacement is not enough to measure a deformation
+$\vect{u}$ also contains **rigid-body motions** (translations and rotations), which do not deform the material. We need a tool that only sees changes of **lengths** and **angles**.
+:::
+
+## How do two neighbouring points move apart? The gradient $\tens{F}$
+
+Consider two neighbouring points, separated by $\Delta\vect{X} = \vect{X}' - \vect{X}$ in the reference and by $\Delta\vect{x} = \vect{x}' - \vect{x}$ in the current configuration:
+
+$$
+\Delta\vect{x} = \vect{\phi}(\vect{X} + \Delta\vect{X}) - \vect{\phi}(\vect{X}).
+$$
+
+This is exactly the situation of the derivative, $f'(x) = \lim\limits_{\mathrm{d}x\to 0} \dfrac{f(x+\mathrm{d}x) - f(x)}{\mathrm{d}x}$: when the points are very close,
+
+$$
+\Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}
+\qquad\text{with}\qquad
+\tens{F} = \grad\vect{\phi} =
+\begin{bmatrix}
+\dfrac{\partial\phi_x}{\partial X} & \dfrac{\partial\phi_x}{\partial Y} & \dfrac{\partial\phi_x}{\partial Z}\\[2mm]
+\dfrac{\partial\phi_y}{\partial X} & \dfrac{\partial\phi_y}{\partial Y} & \dfrac{\partial\phi_y}{\partial Z}\\[2mm]
+\dfrac{\partial\phi_z}{\partial X} & \dfrac{\partial\phi_z}{\partial Y} & \dfrac{\partial\phi_z}{\partial Z}
+\end{bmatrix}.
+$$
+
+$\tens{F}$ is the **deformation gradient**. It no longer contains translations (a translation adds the same vector to $\vect{x}$ and $\vect{x}'$), but it **still contains rotations**.
+
+## Changes of length: the right Cauchy-Green tensor $\tens{C}$
+
+Let us measure squared lengths with the dot product (see the [appendix](annexe-outils-math.qmd)):
+
+$$
+L^2 = \Delta\vect{X}\cdot\Delta\vect{X}, \qquad \ell^2 = \Delta\vect{x}\cdot\Delta\vect{x} .
+$$
+
+Since $\Delta\vect{x} = \tens{F}\,\Delta\vect{X}$:
+
+$$
+\ell^2 = \trans{(\tens{F}\,\Delta\vect{X})}\,(\tens{F}\,\Delta\vect{X}) = \trans{\Delta\vect{X}}\;\underbrace{\trans{\tens{F}}\,\tens{F}}_{\tens{C}}\;\Delta\vect{X}.
+$$
+
+We obtain the **right Cauchy-Green deformation tensor**:
+
+$$
+\boxed{\;\tens{C} = \trans{\tens{F}}\,\tens{F}\;}
+$$
+
+$\tens{C}$ is **symmetric** ($C_{xy} = C_{yx}$…) and no longer sees rotations: a rotation changes neither lengths nor angles.
+
+::: {.meca widget="deformations-2d"}
+**Try it.** Pull the tip of the green arrow (the segment that was along $\vect{E}_x$) or of the pink arrow (along $\vect{E}_y$); drag the inside of the square (translation) or the round arrow (rotation). Observe: a translation does not change $\tens{F}$; a rotation changes $\tens{F}$ but **not** $\tens{C}$. Click a term of $\tens{C}$ to see its meaning on the drawing.
+:::
+
+## Interpreting the terms of $\tens{C}$
+
+### The diagonal: stretches
+
+Take a small segment initially along $\vect{E}_x$: $\Delta\vect{X} = L\,\vect{E}_x$. Then
+
+$$
+\ell^2 = \trans{\Delta\vect{X}}\,\tens{C}\,\Delta\vect{X} = C_{xx}\,L^2
+\qquad\Rightarrow\qquad
+C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
+$$
+
+where $\lambda_x = \ell / L$ is the **stretch** of a segment initially along $\vect{E}_x$. Likewise $C_{yy} = \lambda_y^2$, $C_{zz} = \lambda_z^2$.
+
+- $C_{xx} = 1$: the length does not change ($\ell = L$)…
+- … but **careful**: this does not mean that the segment has stayed along $\vect{E}_x$ (it may have rotated).
+- Stretches are always **positive**: $\lambda > 0$.
+
+### Off the diagonal: shears
+
+The diagonal terms do not say whether two initially **perpendicular** segments remain so. Take $\vect{A} = L_y\,\vect{E}_y$ and $\vect{B} = L_x\,\vect{E}_x$ (so $\vect{A}\cdot\vect{B} = 0$), which become $\vect{a}$ and $\vect{b}$:
+
+$$
+\vect{a}\cdot\vect{b} = \trans{\vect{A}}\,\tens{C}\,\vect{B} = L_x L_y\, C_{xy}
+\qquad\text{may be}\neq 0.
+$$
+
+If the angle between $\vect{a}$ and $\vect{b}$ is $\tfrac{\pi}{2} - \gamma$ ($\gamma$: **shear angle**), then $\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\,\lVert\vect{b}\rVert\,\sin\gamma$ with $\lVert\vect{a}\rVert = \lambda_y L_y$ and $\lVert\vect{b}\rVert = \lambda_x L_x$:
+
+$$
+\sin\gamma = \frac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}.
+$$
+
+| Term | Meaning |
+|:--|:--|
+| $C_{xx}$, $C_{yy}$, $C_{zz}$ | **squared** stretch of a segment initially along $\vect{E}_x$, $\vect{E}_y$, $\vect{E}_z$ |
+| $C_{xy}$, $C_{xz}$, $C_{yz}$ | **shear** between two segments initially along the two axes concerned |
+
+::: {.callout-important}
+## Without deformation, $\tens{C} = \Id$
+Diagonal equal to 1 (lengths preserved), off-diagonal zero (right angles preserved). Also true for a translation or a rotation.
+:::
+
+## Principal directions and volume
+
+Since $\tens{C}$ is symmetric (like $\tens{\sigma}$), at each point there is a local basis $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ in which its off-diagonal terms vanish:
+
+$$
+\tens{C} = \begin{bmatrix}\lambda_I^2 & 0 & 0\\ 0 & \lambda_{II}^2 & 0\\ 0 & 0 & \lambda_{III}^2\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
+$$
+
+These are the **principal directions**; $\lambda_I$, $\lambda_{II}$, $\lambda_{III}$ are the **principal stretches**: a small cube oriented along these directions becomes a rectangular box, without shear.
+
+The local change of **volume** is given by
+
+$$
+J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}} .
+$$
+
+$J > 1$: the volume increases; $J < 1$: it decreases; $J = 1$: **isochoric** transformation (incompressible material, like many water-filled soft tissues).
+
+::: {.callout-note}
+## Incompressible… at short times
+A soft tissue is mostly water, nearly incompressible: under a fast load, its volume barely changes ($J \approx 1$). But this water can **flow** through the solid network (collagen, proteoglycans). Under a sustained load, the tissue loses fluid and its volume slowly decreases: cartilage gets thinner during the day, a stretched tendon gets thinner than incompressibility would allow. The assumption $J = 1$ is therefore an approximation, valid at short times. **Poroelastic** models (a deformable solid skeleton through which a fluid flows) capture this flow, and the resulting apparent behaviour depends on time: the tissue keeps deforming under a constant load, and its stress decreases under a constant strain.
+:::
+
+::: {.fil-rouge}
+Case study: the artery that inflates
+
+In the wall, we work in cylindrical coordinates $(r, \theta, z)$, with the local basis $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$ of [chapter 2](02-contraintes.qmd#cartographies). A point at radius $R$ (at rest) moves to radius $r$ under pressure; the vessel may also be stretched along its axis: a segment of length $L$ at rest measures $\ell$ in the body.
+
+![A thin ring of material, of radius $R$ and thickness $\mathrm{d}R$ at rest, moves to radius $r$ and thickness $\mathrm{d}r$ under pressure; a segment of length $L$ becomes $\ell$. Same volume of material, larger radius and longer: the wall gets thinner.](../images/artere-gonflement-en.svg){fig-alt="Two cross-sections of an artery: at rest, a thin ring of radius R and thickness dR is highlighted in the wall; under pressure, the wall is larger and thinner, the ring has radius r and thickness dr. Below, a segment of length L becomes a longer segment of length ℓ." width="560"}
+
+In the basis $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$, without torsion, the transformation is diagonal:
+
+$$
+\tens{F} = \begin{bmatrix}\lambda_r & 0 & 0\\ 0 & \lambda_\theta & 0\\ 0 & 0 & \lambda_z\end{bmatrix},
+\qquad
+\lambda_\theta = \frac{r}{R}, \qquad \lambda_z = \frac{\ell}{L}, \qquad \lambda_r = \frac{\mathrm{d}r}{\mathrm{d}R}.
+$$
+
+- $\lambda_\theta = r/R$: the circle of radius $R$ becomes a circle of radius $r$, its perimeter is multiplied by $r/R$.
+- $\lambda_r = \mathrm{d}r/\mathrm{d}R$: the thickness of a thin ring of material is multiplied by $\mathrm{d}r/\mathrm{d}R$.
+- Arteries are **stretched along their axis** in the body ($\lambda_z = \ell/L$ often between 1.1 and 1.5): an excised artery **retracts**; this is already a prestress (chapter 7).
+- The wall is almost incompressible: $J = \lambda_r\,\lambda_\theta\,\lambda_z \approx 1$. If the radius increases, the wall **gets thinner**: $\lambda_r \approx 1/(\lambda_\theta\,\lambda_z) < 1$.
+
+The directions $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$ are here the **principal directions** of $\tens{C}$: no shear between them.
+:::
+
+## The Green-Lagrange tensor
+
+One often meets
+
+$$
+\tens{e} = \tfrac{1}{2}\left(\tens{C} - \Id\right),
+$$
+
+for example:
+
+$$
+e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1\right).
+$$
+
+- **Advantage**: $\tens{e} = \tens{0}$ when nothing happens (whereas $\tens{C} = \Id$).
+- **Drawback**: its geometric interpretation is less direct than that of $\tens{C}$.
+
+## Key points
+
+::: {.callout-important}
+## In short
+- $\vect{x} = \vect{\phi}(\vect{X})$, $\vect{u} = \vect{x} - \vect{X}$; $\tens{F} = \grad\vect{\phi}$ carries small segments: $\Delta\vect{x} = \tens{F}\,\Delta\vect{X}$.
+- $\tens{F}$ ignores translations but not rotations; $\tens{C} = \trans{\tens{F}}\tens{F}$ ignores both.
+- Diagonal of $\tens{C}$: squared stretches; off-diagonal: shears.
+- $J = \det\tens{F}$: change of volume.
+:::
+
+## Check your understanding
+
+::: {.callout-note collapse="true"}
+## A tissue rotates without deforming. What are $\tens{F}$ and $\tens{C}$?
+$\tens{F}$ is the rotation matrix (different from $\Id$), but $\tens{C} = \trans{\tens{F}}\tens{F} = \Id$: no deformation. Try the "Rotation" button of the figure.
+:::
+
+::: {.callout-note collapse="true"}
+## $C_{xx} = 1$ at a point. Has the segment along $\vect{E}_x$ stayed horizontal?
+Not necessarily: $C_{xx} = 1$ only says that its **length** has not changed. It may have rotated, and formed another angle with its neighbours ($C_{xy} \neq 0$).
+:::
+
+::: {.callout-note collapse="true"}
+## An artery with an inner radius of 10 mm goes to 11 mm under pressure, without lengthening. What are $\lambda_\theta$ on the inner wall and, if the wall is incompressible, $\lambda_r$?
+$\lambda_\theta = 11/10 = 1.1$, $\lambda_z = 1$, so, on the inner wall, $\lambda_r \approx 1/1.1 \approx 0.91$: the wall gets about 9 % thinner there. The square of the circumferential stretch is $C_{\theta\theta} = 1.21$.
+:::
+
+::: {.callout-tip}
+## Practice
+[Exercise 2 — a patch of skin tracked by three markers](entrainement/td2-deformations.qmd).
+:::
+
+::: {.callout-note collapse="true"}
+## Why can $J$ not be negative?
+$J < 0$ would mean that a small volume has been "turned inside out" (passed through itself), which is physically impossible. $J = 0$ would mean that it has been crushed to zero volume.
+:::

@@ -1,0 +1,97 @@
+---
+title: "TD 6 — La vis dans l'os"
+subtitle: "Concentration de contraintes, déviation des contraintes et remodelage"
+description: "TD interactif : concentration de contraintes autour d'un trou de vis (solution de Kirsch), risque de fracture après ablation du matériel, déviation des contraintes par une plaque et remodelage osseux."
+---
+
+::: {.td-meta}
+[≈ 45 min]{} [Chapitres [2](../02-contraintes.qmd) et [7](../07-croissance-remodelage.qmd)]{} [concentration de contraintes · Kirsch · stress shielding · homéostasie]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** Une fracture du tibia a été fixée par une plaque vissée. Après consolidation, on retire la plaque : il reste des **trous de vis** de rayon $a = 2$ mm dans la corticale. Lors de la marche, la corticale (loin des trous) est en traction $\sigma_\infty = 20$ MPa selon l'axe de l'os. On modélise localement la corticale par une plaque percée d'un trou circulaire, chargée en traction uniaxiale (solution de Kirsch).
+:::
+
+## 1. La contrainte au bord du trou
+
+Au bord d'un trou circulaire dans une grande plaque tendue :
+$$
+\sigma_{\theta\theta}(r = a,\ \theta) = \sigma_\infty\,(1 - 2\cos 2\theta),
+$$
+où $(r, \theta)$ sont les coordonnées polaires centrées sur le trou, $\theta$ étant mesuré depuis la direction de traction (le bord du trou est en $r = a$).
+
+- Contrainte maximale au bord du trou : $\sigma_{\max} =$ []{.rep v="60" tol="1%" u="MPa"}
+- Contrainte en $\theta = 0$ (dans l'axe de la traction) : []{.rep v="-20" tol="1%" u="MPa"}
+
+::: {.qcm}
+Où se trouve la contrainte maximale ?
+
+- [ ] Aux points du trou situés dans l'axe de la traction ($\theta = 0$ et $180°$).
+- [x] Aux points du trou situés sur la perpendiculaire à la traction ($\theta = \pm 90°$).
+- [ ] Partout sur le bord du trou.
+
+::: {.explication}
+En $\theta = \pm 90°$, $\cos 2\theta = -1$ : $\sigma_{\theta\theta} = 3\sigma_\infty$. Les « lignes de force » de la traction doivent contourner le trou et se resserrent sur ses flancs. En $\theta = 0$, au contraire, $\sigma_{\theta\theta} = -\sigma_\infty$ : de la compression.
+:::
+:::
+
+::: {.meca widget="cartographie" cas="plaque-trouee" nombres="oui" s="20" a="2" E="17000" nu="0.3" choix="non"}
+**Explorez.** Affichez $\sigma_{xx}$ (direction de la traction), puis $\sigma_{\theta\theta}$ et $\sigma_{VM}$ ; survolez le bord du trou. Activez les **directions principales** : elles contournent le trou.
+:::
+
+## 2. Une perturbation locale
+
+Sur la perpendiculaire à la traction ($\theta = 90°$), à la distance $r = 2a$ du centre :
+$$
+\sigma_{\theta\theta} = \frac{\sigma_\infty}{2}\left(1 + \frac{a^2}{r^2}\right) + \frac{\sigma_\infty}{2}\left(1 + \frac{3a^4}{r^4}\right) =
+$$
+[]{.rep v="24.375" tol="1%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+Avec $a/r = 1/2$ : $\sigma_{\theta\theta} = 10 \times 1{,}25 + 10 \times 1{,}1875 \approx 24{,}4$ MPa. À un rayon du bord, la surcontrainte n'est plus que de 22 % ; à quelques rayons, elle a disparu. La concentration de contraintes est **intense mais locale** — et c'est justement là que démarrent les fissures.
+:::
+
+## 3. Conséquences cliniques
+
+La contrainte de rupture de l'os cortical en traction est de l'ordre de 100 MPa, et l'os se fatigue sous des milliers de cycles bien en dessous de cette valeur.
+
+- Rapport « résistance / contrainte » loin des trous : []{.rep v="5" tol="1%"} ; au bord d'un trou : []{.rep v="1.667" tol="2%"}
+
+::: {.qcm}
+Que recommande-t-on en général après l'ablation d'une plaque vissée, et pourquoi ?
+
+- [x] Protéger le membre (limiter les sports à risque) quelques semaines : les trous concentrent les contraintes tant que l'os ne les a pas comblés.
+- [ ] Rien : l'os est consolidé, les trous sont trop petits pour compter.
+- [ ] Remettre la plaque : sans elle l'os est toujours trop faible.
+
+::: {.explication}
+Un trou de vis triple localement la contrainte : le risque de **refracture** est plus élevé dans les semaines qui suivent l'ablation, le temps que l'os remodèle et comble les trous. La perte de matière est minime ; c'est la **forme** du défaut qui compte.
+:::
+:::
+
+## 4. La plaque détourne les efforts
+
+Avant l'ablation, la plaque en titane ($E_p = 110$ GPa, section $A_p = 50$ mm²) et l'os ($E_o = 17$ GPa, section $A_o = 300$ mm²) travaillent **en parallèle** : même allongement, donc même déformation $\varepsilon$, et la force totale se partage.
+
+- Part de la force portée par l'os : $\dfrac{E_o A_o}{E_o A_o + E_p A_p} =$ []{.rep v="48.1" tol="2%" u="%"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$E_o A_o = 17\,000 \times 300 = 5{,}1 \times 10^6$ N et $E_p A_p = 110\,000 \times 50 = 5{,}5 \times 10^6$ N (en N/mm² × mm²). L'os ne porte que $5{,}1/10{,}6 \approx 48$ % de la force : sa contrainte est divisée par deux environ.
+:::
+
+::: {.qcm}
+D'après une loi de remodelage du type $\dot g = A\,(\sigma - \sigma_0)$, que devient l'os sous la plaque si celle-ci reste longtemps en place ?
+
+- [ ] Il s'épaissit, car il est protégé.
+- [x] Il se résorbe (perte de densité) : sa contrainte est inférieure à la contrainte « cible » $\sigma_0$.
+- [ ] Rien : l'os ne réagit qu'aux surcharges.
+
+::: {.explication}
+C'est la **déviation des contraintes** (*stress shielding*) : un implant trop raide « décharge » l'os, qui perd de la densité — autour des prothèses de hanche, par exemple. D'où la recherche d'implants moins raides, ou poreux, plus proches de la rigidité de l'os.
+:::
+:::

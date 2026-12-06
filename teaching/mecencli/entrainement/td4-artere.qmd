@@ -1,0 +1,129 @@
+---
+title: "TD 4 — L'artère sous pression"
+subtitle: "Conditions aux limites, loi de Laplace, solution de Lamé, hypertension et anévrisme"
+description: "TD interactif : contraintes dans la paroi de l'aorte, loi de Laplace et solution exacte de Lamé, épaississement de la paroi dans l'hypertension, contrainte dans un anévrisme."
+---
+
+::: {.td-meta}
+[≈ 1 h]{} [Chapitres [2](../02-contraintes.qmd), [5](../05-probleme-mecanique.qmd) et [7](../07-croissance-remodelage.qmd)]{} [Laplace · Lamé · conditions aux limites · homéostasie]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** Aorte thoracique descendante d'un adulte : rayon intérieur $r_i = 12$ mm, épaisseur de paroi $h = 2$ mm, pression systolique $p = 120$ mmHg. On s'intéresse à une section droite, loin des branches.
+:::
+
+## 1. Les données du problème
+
+Pression en kilopascals (1 mmHg ≈ 133,3 Pa) : $p =$ []{.rep v="16.0" tol="1%" u="kPa"}
+
+::: {.qcm}
+Quelles conditions aux limites décrivent le mieux la paroi ?
+
+- [x] Paroi interne : $\vect{T} = -p\,\vect{n}$ ; paroi externe : $\vect{T} \approx \vect{0}$ ; extrémités : étirement axial imposé.
+- [ ] Paroi interne : $\vect{u} = \vect{0}$ ; paroi externe : $\vect{T} = -p\,\vect{n}$.
+- [ ] Paroi interne et externe : $\vect{T} = -p\,\vect{n}$.
+
+::: {.explication}
+Le sang **pousse** sur la paroi interne (vecteur contrainte imposé, normal, dirigé vers l'extérieur du vaisseau : $\vect{n}$ est la normale sortante de la paroi, qui pointe vers le lumen, d'où le signe −). À l'extérieur, les tissus voisins retiennent peu l'aorte : bord quasi libre. L'aorte est attachée et étirée selon son axe : on impose $\lambda_z$.
+:::
+:::
+
+## 2. La loi de Laplace (paroi mince)
+
+Contrainte circonférentielle : $\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h} =$ []{.rep v="96" tol="2%" u="kPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution (à refaire au tableau)
+![](../images/laplace-equilibre.svg){fig-alt="Demi-anneau de paroi isolé au-dessus d'un plan de coupe : pression p sur la paroi interne, force sigma thêta thêta h L vers le bas sur chacune des deux coupes" width="440"}
+
+On isole un demi-tube de longueur $L$ : la pression pousse avec une résultante $p \times 2r_i \times L$ ; les deux sections coupées retiennent avec $2\,\sigma_{\theta\theta}\,h\,L$. D'où $\sigma_{\theta\theta} = p\,r_i/h = 16 \times 12/2 = 96$ kPa, **six fois** la pression. Remarquez que ce résultat ne dépend **pas du matériau** : c'est un pur bilan d'équilibre.
+:::
+
+## 3. Paroi épaisse : la solution de Lamé
+
+Pour un tube élastique de rayon intérieur $r_i$ et de rayon extérieur $r_e = r_i + h$, la solution exacte, au rayon $r$ ($r_i \le r \le r_e$), est
+$$
+\sigma_{rr} = A - \frac{B}{r^2}, \qquad \sigma_{\theta\theta} = A + \frac{B}{r^2}, \qquad A = \frac{p\,r_i^2}{r_e^2 - r_i^2}, \quad B = \frac{p\,r_i^2 r_e^2}{r_e^2 - r_i^2}.
+$$
+Elle respecte les conditions aux limites, $\sigma_{rr}(r_i) = -p$ (la pression du sang) et $\sigma_{rr}(r_e) = 0$ (bord libre), et l'équilibre local, qui s'écrit en coordonnées polaires (résultat admis) $\dfrac{\mathrm{d}\sigma_{rr}}{\mathrm{d}r} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0$.
+
+- Sur la paroi interne ($r = r_i$) : $\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} =$ []{.rep v="104.6" tol="1%" u="kPa"}
+- Sur la paroi externe ($r = r_e$) : $\sigma_{\theta\theta} = \dfrac{2\,p\,r_i^2}{r_e^2 - r_i^2} =$ []{.rep v="88.6" tol="1%" u="kPa"}
+- Sur la paroi interne : $\sigma_{rr} =$ []{.rep v="-16" tol="1%" u="kPa"}
+
+::: {.meca widget="cartographie" cas="artere" nombres="oui" p="120" a="12" h="2" E="500" nu="0.45" choix="non"}
+**Explorez.** Affichez $\sigma_{\theta\theta}$, $\sigma_{rr}$ puis $\sigma_{VM}$ ; survolez la paroi pour lire les valeurs. Doublez l'épaisseur $h$ : l'écart entre Laplace et Lamé augmente. Regardez enfin $\varepsilon_{\theta\theta}$ : environ 19 % — hors des petites déformations.
+:::
+
+::: {.qcm}
+Que retenir de la comparaison ?
+
+- [x] Laplace sous-estime un peu la contrainte maximale : 96 kPa au lieu de 104,6 kPa, soit 8 % de moins que la valeur exacte (qui est 9 % au-dessus de Laplace) ; l'erreur grandit avec $h/r_i$.
+- [ ] Laplace surestime toujours la contrainte.
+- [ ] $\sigma_{rr}$ est du même ordre que $\sigma_{\theta\theta}$.
+
+::: {.explication}
+$\sigma_{\theta\theta}$ varie de 105 à 89 kPa dans l'épaisseur ; Laplace donne la moyenne (96 kPa). $|\sigma_{rr}|$ varie de 16 kPa à 0 : six fois plus petit. Pour une paroi mince, l'état de contrainte est presque une traction circonférentielle (et axiale) : la paroi travaille comme une **membrane**.
+:::
+:::
+
+::: {.qcm}
+Le module d'Young choisi ($E = 500$ kPa) change-t-il les contraintes calculées par Lamé ?
+
+- [x] Non : pour un tube homogène et élastique linéaire, la répartition des contraintes ne dépend pas de $E$ ; $E$ ne change que les déformations.
+- [ ] Oui : une paroi plus raide porte plus de contrainte.
+- [ ] Oui, mais seulement $\sigma_{rr}$.
+
+::: {.explication}
+Changez $E$ dans la figure : les contraintes ne bougent pas, les déformations (et la déformée) si. Ce n'est pourtant pas l'équilibre seul qui fixe ces contraintes : le tube épais est **hyperstatique** ([chapitre 5](../05-probleme-mecanique.qmd)). L'équilibre ne donne qu'une relation entre $\sigma_{rr}$ et $\sigma_{\theta\theta}$ ; leur répartition dans l'épaisseur dépend du matériau. Elle ne dépend pas de $E$ ici parce que le matériau est **homogène et linéaire** : avec deux couches de raideurs différentes, ou une loi non linéaire, elle changerait. En revanche, la **moyenne** de $\sigma_{\theta\theta}$ dans l'épaisseur, $p\,r_i/h$, est fixée par l'équilibre seul : c'est pour cela que la loi de Laplace marche même pour une paroi très non linéaire. Il suffit de connaître la géométrie **déformée** (rayon et épaisseur sous pression).
+:::
+:::
+
+## 4. Hypertension et remodelage
+
+La pression systolique passe à 160 mmHg.
+
+- Nouvelle pression : $p =$ []{.rep v="21.33" tol="1%" u="kPa"} ; contrainte (Laplace, même géométrie) : $\sigma_{\theta\theta} =$ []{.rep v="128" tol="1%" u="kPa"}
+- Selon l'**homéostasie**, la paroi s'épaissit jusqu'à retrouver $\sigma_{\theta\theta} = 96$ kPa. Épaisseur nécessaire : $h =$ []{.rep v="2.667" tol="1%" u="mm"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$h = \dfrac{p\,r_i}{\sigma_0} = \dfrac{21{,}33 \times 12}{96} \approx 2{,}67$ mm : un épaississement d'un tiers, proportionnel à la pression. C'est ce que l'on observe dans l'hypertension chronique (épaississement de la média), sur des semaines à des mois.
+:::
+
+## 5. L'anévrisme
+
+Un anévrisme de l'aorte abdominale a un rayon $r_i = 25$ mm et une paroi amincie, $h = 1{,}5$ mm, sous la pression de 120 mmHg.
+
+Contrainte de paroi (Laplace) : $\sigma_{\theta\theta} =$ []{.rep v="266.7" tol="1%" u="kPa"}
+
+::: {.meca widget="cartographie" cas="artere" nombres="oui" p="120" a="25" h="1.5" E="500" nu="0.45" choix="non"}
+La même figure pour l'anévrisme.
+:::
+
+::: {.qcm}
+En pratique, on décide d'opérer un anévrisme de l'aorte abdominale à partir d'un **diamètre** d'environ 5,5 cm. Que dit la mécanique de ce critère ?
+
+- [ ] Il est exact : la rupture se produit à un diamètre donné.
+- [x] Il est cohérent avec Laplace ($\sigma_{\theta\theta}$ croît avec $r_i$), mais incomplet : l'épaisseur, la forme de l'anévrisme et la résistance de la paroi varient d'un patient à l'autre.
+- [ ] Il n'a aucun rapport avec la mécanique.
+
+::: {.explication}
+La rupture se produit quand la contrainte locale dépasse la **résistance** locale de la paroi. Le diamètre est un indicateur facile à mesurer de la contrainte, mais deux anévrismes de même diamètre peuvent avoir des contraintes (épaisseur, courbure, thrombus) et des résistances très différentes. D'où les travaux sur l'estimation de la contrainte de paroi par simulation à partir de l'imagerie du patient.
+:::
+:::
+
+::: {.qcm}
+Dans la figure, $\varepsilon_{\theta\theta}$ dépasse 10 %. Que faut-il en penser ?
+
+- [x] Les contraintes (bilan d'équilibre) restent de bons ordres de grandeur, mais les déformations calculées par l'élasticité linéaire ne sont pas fiables.
+- [ ] Tout le calcul est faux.
+- [ ] Rien : 10 % reste petit.
+
+::: {.explication}
+Au-delà de quelques pour cent, il faut les grandes transformations et une loi hyperélastique (courbe en J, fibres : [chapitre 6](../06-comportement.qmd)). Les contraintes dépendent surtout de la géométrie déformée ; les déformations, elles, dépendent fortement de la loi de comportement.
+:::
+:::

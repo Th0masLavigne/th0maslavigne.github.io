@@ -1,0 +1,476 @@
+---
+title: "Introduction à la mécanique des milieux continus"
+subtitle: "Séance 4 · Lois de comportement, croissance et remodelage"
+title-image: "resources/images/titre-seance-4.png"
+description: "Diaporama de la séance 4 du cours MECENCLI : lire une courbe d'essai, élasticité linéaire et symétries, viscoélasticité, hyperélasticité, fibres, contraintes résiduelles, croissance et remodelage."
+format:
+  revealjs:
+    footer: "MECENCLI · Séance 4 · Lois de comportement, croissance et remodelage"
+---
+
+## Objectifs de la séance {data-menu-title="Objectifs"}
+
+::: {.columns .v-center}
+::: {.column width="62%"}
+::: {.objectifs-slide}
+À la fin de la séance, vous savez :
+
+- **lire une courbe d'essai** : élasticité, non-linéarité, viscoélasticité, anisotropie, hystérésis ;
+- relier la loi de Hooke aux **symétries** du matériau ;
+- décrire **fluage**, **relaxation**, **hystérésis** ;
+- construire une loi **hyperélastique** (invariants, fibres) ;
+- expliquer les **contraintes résiduelles**, la croissance, l'homéostasie.
+:::
+:::
+::: {.column width="34%"}
+::: {.qr-bloc}
+![](resources/images/qr-ch6.png)
+
+[Chapitres 6 et 7 en ligne]{.font-bold}<br>[comportement, croissance et remodelage]{.petit .muted}
+:::
+:::
+:::
+
+## Plan {data-menu-title="Plan"}
+
+::: {.section-toc}
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Lire une courbe d'essai
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Élasticité linéaire et symétries
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Viscoélasticité
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Grandes transformations, hyperélasticité
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Croissance et remodelage
+:::
+:::
+
+## Avant les modèles : lire une courbe {data-menu-title="1 · Lire une courbe"}
+
+| Question | Si oui… | Sur la courbe | Exemple |
+|:--|:--|:--|:--|
+| Revient-il à sa forme initiale ? | **élastique** | la décharge revient à l'origine | peau, artère |
+| La raideur change-t-elle ? | **non linéaire** | pente variable : courbe en J | tendon, vaisseau |
+| Dépend-il du temps, de la vitesse ? | **viscoélastique** | fluage, relaxation | cartilage, disque |
+| Dépend-il de la direction ? | **anisotrope** | courbes différentes selon l'orientation | tendon, paroi artérielle |
+| Charge et décharge diffèrent ? | **dissipatif** | une boucle (hystérésis) | la plupart des tissus mous |
+
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+**Ajuster n'est pas identifier** : un modèle à plusieurs paramètres épouse presque toujours une courbe ; il doit **prédire d'autres essais** avec les mêmes paramètres.
+:::
+:::
+
+## Élasticité linéaire : la loi de Hooke {data-menu-title="2 · Hooke"}
+
+::: {.columns .v-center}
+::: {.column width="55%"}
+En petites transformations :
+
+$$\tens{\sigma} = \mathbb{C} : \tens{\varepsilon} \quad\Longleftrightarrow\quad \tens{\varepsilon} = \mathbb{S} : \tens{\sigma}$$
+
+En notation de Voigt (6 composantes) : une **matrice 6 × 6 symétrique**. Isotrope, deux paramètres $E$ et $\nu$ (séance 3) :
+
+$$\tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id$$
+:::
+::: {.column width="40%"}
+```{=html}
+<img class="dessin" src="resources/images/hooke-traction.svg" alt="Traction simple : le carré s'allonge selon x (module E) et s'amincit selon y (coefficient de Poisson ν)">
+```
+:::
+:::
+
+```{=html}
+<div class="sym-cartes">
+  <figure><img src="resources/images/sym-iso.svg" alt="Aucune direction privilégiée"><figcaption><b>isotrope</b><span>gels, matrice</span><em>2 paramètres</em></figcaption></figure>
+  <figure><img src="resources/images/sym-isotrans.svg" alt="Une famille de fibres parallèles"><figcaption><b>isotrope transverse</b><span>tendon, os long</span><em>5 paramètres</em></figcaption></figure>
+  <figure><img src="resources/images/sym-ortho.svg" alt="Deux familles de fibres perpendiculaires"><figcaption><b>orthotrope</b><span>2 familles de fibres ⊥</span><em>9 paramètres</em></figcaption></figure>
+  <figure><img src="resources/images/sym-aniso.svg" alt="Deux familles de fibres obliques"><figcaption><b>anisotrope</b><span>aucune symétrie</span><em>21 paramètres</em></figcaption></figure>
+</div>
+```
+
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+$\mathbb{C}$ s'écrit dans la **base du matériau** (fibres, couches, axe de l'os) : un essai mal orienté mesure un mélange.
+:::
+:::
+
+## Les symétries du matériau {.figure data-menu-title="2 · Figure : symétries"}
+
+::: {.meca widget="symetries-materiau"}
+:::
+
+## Le temps compte : viscoélasticité {data-menu-title="3 · Viscoélasticité"}
+
+::: {.columns}
+::: {.column width="31%"}
+::: {.encart}
+[Fluage]{.encart-titre}
+
+```{=html}
+<img class="mini" src="resources/images/visco-fluage.svg" alt="Contrainte constante, la déformation continue d'augmenter">
+```
+
+contrainte constante ⇒ la déformation **continue d'augmenter**
+
+[un disque intervertébral se tasse dans la journée]{.muted}
+:::
+:::
+::: {.column width="31%"}
+::: {.encart}
+[Relaxation]{.encart-titre}
+
+```{=html}
+<img class="mini" src="resources/images/visco-relaxation.svg" alt="Déformation constante, la contrainte diminue">
+```
+
+déformation constante ⇒ la contrainte **diminue**
+
+[l'expansion cutanée en profite]{.muted}
+:::
+:::
+::: {.column width="31%"}
+::: {.encart}
+[Hystérésis]{.encart-titre}
+
+```{=html}
+<img class="mini" src="resources/images/visco-hysteresis.svg" alt="Charge et décharge forment une boucle, plus raide si l'on va plus vite">
+```
+
+charge–décharge : une **boucle** = énergie dissipée ; plus **raide** si on va plus **vite**
+
+[cartilage lors d'un choc]{.muted}
+:::
+:::
+:::
+
+::: {.notes}
+Même code couleur que les figures du cours : vert = force (contrainte) imposée, orange = déplacement (déformation) imposé, rouge = ce qu'on mesure.
+:::
+
+## Le fluage de Kelvin–Voigt {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : fluage"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 470" width="100%">
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,40 L180,40"/>
+    <path class="trait" d="M120,40 L120,70 M80,70 L160,70 M80,70 L80,90 L92,100 L68,115 L92,130 L68,145 L80,155 L80,175 M160,70 L160,100 M148,100 L172,100 M142,92 L142,135 L178,135 L178,92 M160,135 L160,175 M80,175 L160,175 M120,175 L120,210"/>
+    <text x="50" y="135" class="math">E</text><text x="185" y="125" class="math">η</text>
+    <path class="trait-v" d="M120,210 L120,250"/><path class="plein-v" d="M120,260 l-9,-18 l18,0 z"/><text x="135" y="250" class="v math">σ0</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait" d="M260,420 L580,420 M260,420 L260,200"/>
+    <text x="565" y="455" class="math">t</text><text x="235" y="215" class="math">ε</text>
+    <path class="trait-j pointille" d="M262,240 L580,240"/><text x="470" y="230" class="j math">σ0 / E</text>
+    <path class="trait-r" d="M262,420 C300,330 340,290 400,265 C450,250 500,244 580,242"/>
+    <path class="trait-b pointille" d="M330,420 L330,300"/><text x="320" y="455" class="b math">τ</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Ressort ∥ amortisseur, contrainte $\sigma_0$ imposée à $t = 0$ :
+$$\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0, \qquad \varepsilon(0) = 0$$
+:::
+
+::: {.fragment fragment-index=2}
+Équation linéaire du premier ordre :
+:::
+
+::: {.fragment fragment-index=3}
+[$$\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=4}
+[63 % au bout de $\tau$, 95 % au bout de $3\tau$.]{.craie-jaune} Maxwell (en série) s'écoule sans fin ; Zener ($E_\infty$ ∥ Maxwell) reproduit fluage, relaxation **et** hystérésis.
+:::
+:::
+:::
+
+## Fluage, relaxation, hystérésis {.figure data-menu-title="3 · Figure : viscoélasticité"}
+
+::: {.meca widget="viscoelasticite"}
+:::
+
+## Grandes transformations : la courbe en J {.figure data-menu-title="4 · Figure : courbe en J"}
+
+::: {.meca widget="courbe-tissu"}
+:::
+
+::: {.notes}
+Pied de courbe : les fibres ondulées se déplient ; recrutement ; zone linéaire. Préciser contrainte vraie (F/S) ou nominale (F/S0) : en grandes déformations, la section change beaucoup.
+:::
+
+## Hyperélasticité : partir de l'énergie {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : néo-hookéen"}
+
+::: {.etapes .une-colonne}
+::: {}
+::: {.fragment}
+Comme $\tfrac12 k x^2$ pour le ressort : une **énergie** $\psi$, puis on dérive. Isotrope ⇒ $\psi$ ne dépend que des **invariants** de $\tens{C}$ :
+$I_1 = \tr\tens{C}$, $\; I_2 = \tfrac12[(\tr\tens{C})^2 - \tr\tens{C}^2]$, $\; I_3 = \det\tens{C} = J^2$
+:::
+
+::: {.fragment}
+[Néo-hookéen incompressible : $\psi = c_1\,(I_1 - 3)$]{.craie-jaune}
+:::
+
+::: {.fragment}
+Traction uniaxiale : $\lambda_1 = \lambda$, $\lambda_2 = \lambda_3 = 1/\sqrt\lambda$ (car $J = 1$) $\;\Rightarrow\; I_1 = \lambda^2 + \dfrac{2}{\lambda}$
+:::
+
+::: {.fragment}
+$$\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = c_1\left(2\lambda - \frac{2}{\lambda^2}\right) = \bbox[10px, border: 3px solid #ffe680]{2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right)}$$
+:::
+
+::: {.fragment}
+[Petites déformations, $\lambda = 1 + \varepsilon$ : $\sigma \approx 6\,c_1\,\varepsilon$, donc $E = 6\,c_1$.]{.craie-verte} Tissus conjonctifs : une **exponentielle** pour la courbe en J ; fibres : $I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2$.
+:::
+:::
+:::
+
+## La paroi artérielle : deux familles de fibres {data-menu-title="4 · Artère"}
+
+::: {.columns}
+::: {.column width="55%"}
+Modèle de Holzapfel-Gasser-Ogden (HGO) :
+
+$$\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[e^{k_2\,(\bar I_i - 1)^2} - 1\right] + K\,(J - 1)^2$$
+
+- $c_1$ : l'**élastine**, souple, porte la charge à faible pression ;
+- $\bar I_4$, $\bar I_6$ : deux familles de **collagène** en hélice, à $\pm\beta$ de $\vect{e}_\theta$, qui ne travaillent qu'en tension ($\bar I_i > 1$) ; $k_1$ : raideur, $k_2$ : rigidification ;
+- $K \gg c_1$ : quasi-incompressibilité ; $\bar I = J^{-2/3} I$ : invariants isochores (la forme seule).
+:::
+::: {.column width="40%"}
+```{=html}
+<img class="dessin" src="../mecencli/images/fibres-artere.svg" alt="Les deux familles de fibres de la paroi artérielle, à plus ou moins bêta de la direction circonférentielle">
+```
+
+::: {.fil}
+[Cas d'étude : l'artère]{.fil-titre}
+À faible pression, paroi souple ; quand les fibres sont recrutées, elle se **rigidifie** fortement — ce qui la protège d'une dilatation excessive. Non linéaire **et** anisotrope : l'élasticité linéaire ne donne que des ordres de grandeur.
+:::
+:::
+:::
+
+## Plan {data-menu-title="5 · Croissance"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Lire une courbe d'essai
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Élasticité linéaire et symétries
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Viscoélasticité
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Grandes transformations, hyperélasticité
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Croissance et remodelage
+:::
+:::
+
+## Remodelage osseux : la loi de Wolff {data-menu-title="5 · Wolff"}
+
+::: {.columns .v-center}
+::: {.column width="45%"}
+```{=html}
+<img class="dessin" src="../mecencli/images/femur-travees.svg" alt="Extrémité supérieure du fémur : travées de compression et de traction qui se croisent à angle droit">
+```
+:::
+::: {.column width="50%"}
+L'os **s'adapte à sa charge** : sollicité, il se densifie ; déchargé (alitement, vol spatial), il se résorbe.
+
+```{=html}
+<div class="chaine"><span>déformation ε</span><b>→</b><span>densité ρ</span><b>→</b><span>raideur E</span><b>→</b><span>déformation ε</span><b>↺</b></div>
+```
+
+L'os spongieux s'organise selon les **directions principales des contraintes** : deux familles de travées, compression et traction, qui se croisent à **angle droit**.
+
+::: {.encart .fragment}
+[Culmann, l'ingénieur et la grue]{.encart-titre}
+Le col du fémur est en porte-à-faux sous le poids du corps, comme une **console** : ses travées ressemblent aux trajectoires des contraintes principales d'une grue. C'est la figure suivante.
+:::
+:::
+:::
+
+::: {.notes}
+La boucle de remodelage : la déformation, perçue par les ostéocytes, pilote lentement la densité ; la densité change vite la raideur, donc la déformation. La « loi » de Wolff (1892) est une idée directrice, la ressemblance avec la console reste qualitative.
+:::
+
+## Wolff : les directions principales d'une console {.figure data-menu-title="5 · Figure : console"}
+
+::: {.meca widget="cartographie" cas="console" encastrement="droite" champ="sxx" directions="oui" choix="non"}
+:::
+
+::: {.notes}
+Os : la déformation pilote lentement la densité, qui change vite la raideur (ε → ρ → E → ε). L'os spongieux s'organise selon les directions principales des contraintes (loi de Wolff, fin du XIXe siècle). Culmann comparait l'extrémité supérieure du fémur à une grue, une poutre en console : les petits segments (rouge = traction, bleu = compression) se croisent à angle droit, comme les travées de traction et de compression. Ressemblance qualitative seulement.
+:::
+
+## Contraintes résiduelles {.figure data-menu-title="5 · Figure : précontraintes"}
+
+::: {.meca widget="etapes" scenario="precontrainte"}
+:::
+
+## L'angle d'ouverture d'une artère {.tableau background-color="#17352a" data-menu-title="5 · Au tableau : angle d'ouverture"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 640 500" width="100%">
+  <g>
+    <path class="axe" d="M30,480 L110,480 M30,480 L30,400"/>
+    <path class="axe-f" d="M124,480 l-18,-8 l0,16 z M30,386 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="490">x</text><text class="axe-t" x="22" y="376">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <circle class="trait" cx="160" cy="220" r="110"/><circle class="trait" cx="160" cy="220" r="70"/>
+    <text x="85" y="390">anneau fermé, sans charge</text>
+    <circle class="plein-b" cx="255.3" cy="275" r="5"/>
+    <path class="trait-b" d="M255.3,275 L275.3,240.4"/><path class="plein-b" d="M282.3,228.2 L280.2,247.8 L266.4,239.8 Z"/>
+    <text x="290" y="252" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">θ</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M160,110 L160,150" style="stroke-width:6"/>
+    <path class="trait" d="M380,150 A120,120 0 1 0 590,150"/>
+    <path class="trait" d="M415,170 A80,80 0 1 0 555,170"/>
+    <path class="trait" d="M380,150 L415,170 M590,150 L555,170"/>
+    <path class="trait-j pointille" d="M485,208.7 L380,150 M485,208.7 L590,150"/>
+    <path class="trait-j" d="M450.1,189.2 A40,40 0 0 1 519.9,189.2"/>
+    <circle class="plein-j" cx="485" cy="208.7" r="4"/>
+    <text x="485" y="158" class="j math" text-anchor="middle">α</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <text x="470" y="405" class="b">intérieur comprimé</text>
+    <text x="470" y="440" class="r">extérieur tendu</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Un anneau d'artère prélevé : ni pression, ni étirement.
+:::
+
+::: {.fragment fragment-index=2}
+On le coupe radialement : il **s'ouvre**. [Angle d'ouverture $\alpha$ : celui du secteur manquant, au centre de l'arc]{.craie-jaune} (parfois > 100°).
+:::
+
+::: {.fragment fragment-index=3}
+Dans l'anneau fermé : [paroi interne **comprimée**]{.craie-bleue}, [paroi externe **tendue**]{.craie-rose}, sans aucune charge.
+:::
+
+::: {.fragment fragment-index=4}
+Sous pression, $\sigma_{\theta\theta}$ du chargement (plus fort à l'intérieur) + contraintes résiduelles (négatives à l'intérieur) ⇒ [contrainte **plus uniforme** dans la paroi.]{.encadre}
+:::
+:::
+:::
+
+## Croissance volumique {.figure data-menu-title="5 · Figure : croissance"}
+
+::: {.columns}
+::: {.column width="30%"}
+::: {.moyen}
+$$\tens{F} = \tens{F}_e\cdot\tens{F}_g$$
+
+- $\tens{F}_g$ : croissance libre, **sans contrainte** ;
+- $\tens{F}_e$ : retour compatible, **crée les contraintes**.
+
+⚠ Un **cadre de modélisation** : seul $\tens{F}$ est observable ; l'état intermédiaire n'existe pas.
+:::
+:::
+::: {.column width="68%"}
+::: {.meca widget="etapes" scenario="croissance"}
+:::
+:::
+:::
+
+## Homéostasie et hypertension {.tableau background-color="#17352a" data-menu-title="5 · Au tableau : homéostasie"}
+
+::: {.etapes .une-colonne}
+::: {}
+::: {.fragment}
+Loi de croissance ($g$ : épaisseur ; $\sigma_0$ : contrainte « cible » ; $A > 0$) : [$\dot g = A\,(\sigma - \sigma_0)$]{.craie-jaune}
+:::
+
+::: {.fragment}
+Paroi artérielle : $\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}$. Normalement $p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm ⇒ $\sigma_0 \approx 96$ kPa.
+:::
+
+::: {.fragment}
+Hypertension : $p = 21{,}3$ kPa (160 mmHg) ⇒ $\sigma_{\theta\theta} \approx 128$ kPa $> \sigma_0$ ⇒ la paroi **croît** :
+:::
+
+::: {.fragment}
+[$$h = \frac{p\,r_i}{\sigma_0} = \frac{21{,}3 \times 12}{96} \approx 2{,}7 \text{ mm}$$]{.encadre} &nbsp; épaississement de la média
+:::
+
+::: {.fragment}
+[Anévrisme : la paroi s'affaiblit, $r_i$ augmente ⇒ $\sigma_{\theta\theta}$ augmente encore : le mécanisme devient **instable**.]{.craie-rose}
+:::
+:::
+:::
+
+## Question {data-menu-title="Question"}
+
+::: {.qcm}
+Dans $\tens{F} = \tens{F}_e\,\tens{F}_g$, quel terme entre dans la loi de comportement ?
+
+- [x] $\tens{F}_e$ : seule la partie élastique crée des contraintes.
+- [ ] $\tens{F}_g$ : c'est lui qui change la matière.
+- [ ] $\tens{F}$, la transformation totale.
+
+::: {.explication}
+$\tens{F}_g$ décrit l'ajout (ou la perte) de matière, sans contrainte ; $\tens{F}_e$ « recolle » les morceaux et c'est lui qui crée les contraintes, résiduelles comprises.
+:::
+:::
+
+## À retenir {data-menu-title="À retenir"}
+
+::: {.recap}
+::: {}
+Lire et modéliser
+
+- 5 questions : élasticité, non-linéarité, temps, direction, dissipation
+- ajuster ≠ identifier
+:::
+::: {.r}
+Élasticité, viscoélasticité
+
+- Hooke : 2, 5, 9 ou 21 paramètres, dans la base du matériau
+- fluage, relaxation, hystérésis : Kelvin–Voigt, Maxwell, Zener
+:::
+::: {.r}
+Hyperélasticité
+
+- énergie $\psi$ des invariants ; néo-hookéen : $\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})$
+- fibres : $I_4 = \lambda_f^2$, courbe en J
+:::
+::: {}
+Croissance, remodelage
+
+- contraintes résiduelles (angle d'ouverture)
+- $\tens{F} = \tens{F}_e\tens{F}_g$, homéostasie $\dot g = A(\sigma - \sigma_0)$
+:::
+:::
+
+::: {.qr-bloc .mt-20}
+![](resources/images/qr-td.png)
+
+[Pour s'entraîner : TD 5 (identifier une loi de comportement), TD 6 (la vis dans l'os)]{.font-bold}<br>[Chapitres 6 et 7 du support en ligne]{.petit .muted}
+:::

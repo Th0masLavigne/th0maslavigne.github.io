@@ -1,0 +1,473 @@
+---
+title: "2. Stresses"
+subtitle: "The forces inside matter"
+description: "Stress vector, stress tensor, symmetry, meaning of the components, principal directions, Mohr's circle, von Mises, colour maps, local equilibrium, Laplace's law."
+---
+
+::: {.objectifs}
+By the end of this chapter, you can:
+
+- distinguish a **force** from a **stress**, and give orders of magnitude in tissues;
+- read the components of the tensor $\tens{\sigma}$ and compute the stress vector on any facet;
+- find the principal stresses and directions, and read a Mohr's circle;
+- interpret a stress map… and the limits of the von Mises stress;
+- derive Laplace's law $\sigma_{\theta\theta} \approx p\,r_i/h$ for the wall of a vessel.
+:::
+
+## The stress vector
+
+Let us cut (in thought) a loaded body into two pieces, and isolate one of them. On a small **facet** of the cut, of area $\mathrm{d}S$, the material of the other piece exerts a force $\mathrm{d}\vect{F}$ on the isolated piece. We define the **stress vector**:
+
+$$
+\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S}
+\qquad \text{(a force per unit area, in pascals).}
+$$
+
+The facet is identified by its **normal** $\vect{n}$: a vector perpendicular to the surface, of **unit** length ($\lVert\vect{n}\rVert = 1$) and pointing **out of** the isolated piece (towards the material that exerts the force). With this convention, $\vect{T}\cdot\vect{n} > 0$ is tension (the isolated piece is pulled outwards) and $\vect{T}\cdot\vect{n} < 0$ compression.
+
+A stress is **not a force**: it is a force **per unit area** of the surface on which it acts. The same force on a thin tendon or on a thick one does not produce the same stress; it is the stress, not the force, that the material "feels" and that makes it break.
+
+| Situation | Order of magnitude |
+|:--|:--|
+| Blood pressure (120 mmHg) | 16 kPa |
+| Circumferential stress in the aortic wall | 100 kPa to 200 kPa |
+| Sustained pressure on the skin (buttock, sitting) | 10 kPa to 30 kPa |
+| Achilles tendon while running | a few tens of MPa |
+| Tensile failure of cortical bone | about 100 MPa |
+
+: Orders of magnitude (1 Pa = 1 N/m², 1 MPa = 1 N/mm²). {.striped}
+
+::: {.meca widget="coupure"}
+:::
+
+### The stress tensor
+
+The stress vector depends on the orientation of the facet. Cauchy showed that this dependence is **linear**: there is a $3\times 3$ matrix, the **stress tensor** $\tens{\sigma}$, such that
+
+$$
+\boxed{\;\vect{T} = \tens{\sigma}\cdot\vect{n}\;}
+\qquad
+\tens{\sigma} = \begin{bmatrix}
+\sigma_{xx} & \sigma_{xy} & \sigma_{xz}\\
+\sigma_{yx} & \sigma_{yy} & \sigma_{yz}\\
+\sigma_{zx} & \sigma_{zy} & \sigma_{zz}
+\end{bmatrix}.
+$$
+
+Here $\vect{n}$ only indicates **a direction**: the result must not depend on the "length" of $\vect{n}$. This is why we require $\lVert\vect{n}\rVert = 1$: with $\vect{n} = 2\vect{e}_x$ we would find a stress vector twice too large.
+
+::: {.callout-tip collapse="true"}
+## Reminder: multiplying a matrix by a vector
+Each component of the result = one **row** of the matrix "times" the **column** of the vector, term by term, then add up.
+
+::: {.meca widget="produit-matrice-vecteur"}
+:::
+:::
+
+## Reading the matrix: the faces of a small cube
+
+Take a small cube whose faces are normal to the axes. On the face with normal $\vect{n} = \vect{e}_x$, the stress vector is obtained by multiplying $\tens{\sigma}$ by $\vect{e}_x$:
+
+::: {.meca widget="produit-matrice-vecteur" matrice="σ" indices="xyz" vecteur="e_x" resultat="T" schema="cube"}
+:::
+
+Multiplying by $\vect{e}_x$ "extracts" the **first column** of $\tens{\sigma}$:
+
+$$
+\vect{T}(\vect{e}_x) = \sigma_{xx}\,\vect{e}_x + \sigma_{yx}\,\vect{e}_y + \sigma_{zx}\,\vect{e}_z .
+$$
+
+- $\sigma_{xx}$ is the **normal** part (perpendicular to the face): we write it $\sigma_n$;
+- $\sigma_{yx}$ and $\sigma_{zx}$ form the **tangential** part (in the plane of the face): the **shear** $\vect{\tau}$.
+
+On the opposite face, with normal $-\vect{e}_x$, we find $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$: the two faces are pulled in opposite directions and, for a homogeneous state, their forces cancel out. This is the balance of **forces**; the balance of **moments** imposes one more condition (next paragraph).
+
+::: {.meca widget="contraintes-2d"}
+**Try it.** Pull the right arrow to the right: only $\sigma_{xx}$ lights up. Now pull it upwards: $\sigma_{yx}$ appears… and the top and bottom faces get loaded **by themselves**. The balance of moments of the small cube requires it.
+:::
+
+### Why the matrix is symmetric
+
+If only the faces $\pm x$ carried vertical shear, these two forces would form a **couple** and make the cube rotate. For an elementary cube (size → 0), the balance of moments therefore requires a "complementary" shear on the faces $\pm y$:
+
+$$
+\sigma_{xy} = \sigma_{yx}, \qquad \sigma_{xz} = \sigma_{zx}, \qquad \sigma_{yz} = \sigma_{zy}.
+$$
+
+::: {.callout-important}
+## $\tens{\sigma}$ is symmetric
+There are only **6 independent components**: 3 normal stresses ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) and 3 shear stresses ($\sigma_{xy}, \sigma_{xz}, \sigma_{yz}$).
+:::
+
+::: {.callout-note collapse="true"}
+## A hidden assumption: no "couple stresses"
+The reasoning assumes that the neighbouring material exerts on a facet **only forces** (the stress vector), not small distributed **couples**. This is the assumption of the classical (Cauchy) continuum, excellent for tissues on the scale of the organ. "Generalised" continua (Cosserat), in which the microstructure transmits moments (networks of fibres that are very stiff in bending, foams), do not have a symmetric stress tensor; they are not used in this course.
+:::
+
+## What does each term mean?
+
+| Term | Meaning |
+|:--|:--|
+| $\sigma_{xx}$, $\sigma_{yy}$, $\sigma_{zz}$ | **normal** stress on the facet with normal $\vect{e}_x$, $\vect{e}_y$, $\vect{e}_z$ — positive in **tension**, negative in **compression** |
+| $\sigma_{xy} = \sigma_{yx}$ | **shear** on the facet with normal $\vect{e}_y$ in the direction $\vect{e}_x$ (or on the facet with normal $\vect{e}_x$ in the direction $\vect{e}_y$) |
+| $\sigma_{xz} = \sigma_{zx}$ | shear between the directions $x$ and $z$ |
+| $\sigma_{yz} = \sigma_{zy}$ | shear between the directions $y$ and $z$ |
+
+Reading rule: $\sigma_{ij}$ = component **along $\vect{e}_i$** of the stress vector on the facet **with normal $\vect{e}_j$** (row = direction of the force, column = orientation of the facet).
+
+::: {.meca widget="composantes-3d"}
+:::
+
+## A few stress states
+
+The buttons of the figure above give these states. In two dimensions:
+
+::: {.panel-tabset}
+
+### Uniaxial tension
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}
+\quad\Rightarrow\quad
+\vect{T}(\vect{e}_x) = \sigma\,\vect{e}_x, \qquad \vect{T}(\vect{e}_y) = \vect{0}.
+$$
+
+We pull along $x$ ($\sigma > 0$) or compress ($\sigma < 0$). The lateral faces are free.
+
+### Pure shear
+
+$$
+\tens{\sigma} = \begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}
+\quad\Rightarrow\quad
+\vect{T}(\vect{e}_x) = \tau\,\vect{e}_y, \qquad \vect{T}(\vect{e}_y) = \tau\,\vect{e}_x.
+$$
+
+The stress vectors lie **in the plane** of the faces: shear only.
+
+### Biaxial
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}
+\quad\Rightarrow\quad
+\vect{T}(\vect{e}_x) = \sigma\,\vect{e}_x, \qquad \vect{T}(\vect{e}_y) = \sigma\,\vect{e}_y
+\qquad (\text{if } \sigma_{zz} = 0).
+$$
+
+Typical of membranes (skin, pericardium) pulled in their plane.
+
+### Pressure
+
+$$
+\tens{\sigma} = -p\,\Id
+\quad\Rightarrow\quad
+\vect{T}(\vect{n}) = -p\,\vect{n} \quad \text{for every facet.}
+$$
+
+The material is compressed in the same way in every direction: this is the state of a fluid at rest.
+
+:::
+
+## Inclined facet: normal and shear parts depend on the orientation
+
+In the $(x, y)$ plane, a facet is located by the **angle $\theta$** between its normal and $\vect{e}_x$ (measured from $\vect{e}_x$ towards $\vect{e}_y$):
+
+$$
+\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y,
+$$
+
+where $\vect{t}$, the normal rotated by 90°, is tangent to the facet. On this facet, the **normal stress** is $\sigma_n = \vect{T}\cdot\vect{n}$ and the **shear stress** $\tau = \vect{T}\cdot\vect{t}$.
+
+Back to **uniaxial tension**, and look at the facet $\theta = 45°$, with normal $\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)$ and tangent vector $\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)$:
+
+$$
+\vect{T} = \tens{\sigma}\cdot\vect{n} = \frac{1}{\sqrt2}\begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}
+= \frac{\sigma}{\sqrt2}\,\vect{e}_x
+= \frac{\sigma}{2}\,\vect{n} - \frac{\sigma}{2}\,\vect{t}.
+$$
+
+A "pure" tension on the faces of the cube therefore produces **shear** on the inclined facets. Conversely, for the shear $\tens{\sigma} = \begin{bmatrix}0&\tau\\\tau&0\end{bmatrix}$, we find $\vect{T} = \tau\,\vect{n}$ on the 45° facet (purely normal!) and $\vect{T} = -\tau\,\vect{n}$ on the −45° facet.
+
+::: {.callout-important}
+## Normal or shear? It depends on the facet you look at
+The stress state $\tens{\sigma}$ is the same; its **components** on a facet change with the orientation of that facet.
+:::
+
+::: {.meca widget="contraintes-2d" facette="oui" mohr="oui"}
+**Try it.** Rotate the normal $\vect{n}$ (yellow dot): the product $\tens{\sigma}\cdot\vect{n}$ is updated symbolically. At special angles (0°, 45°, 90°…) the expressions simplify. The "Principal directions" button looks for a facet without shear. On Mohr's circle, the point $(\sigma_n, \tau)$ turns twice as fast as the normal, in the opposite direction (see below).
+:::
+
+::: {.callout-tip}
+## With numbers
+The [numerical lab](labo.qmd#contraintes) repeats this figure with values: type $\tens{\sigma}$ in kPa, rotate the facet, read $\sigma_n$, $\tau$, $\sigma_I$, $\sigma_{II}$ and $\sigma_{VM}$.
+:::
+
+## Principal directions
+
+Since $\tens{\sigma}$ is **symmetric**, one can always find an orthonormal basis $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ in which it has **no off-diagonal term**:
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma_I & 0 & 0\\ 0 & \sigma_{II} & 0\\ 0 & 0 & \sigma_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
+$$
+
+- The facets with normals $\vect{E}_I$, $\vect{E}_{II}$, $\vect{E}_{III}$ undergo **no shear**: their stress vector is purely normal.
+- $\vect{E}_I, \vect{E}_{II}, \vect{E}_{III}$ are the **principal directions** and $\sigma_I, \sigma_{II}, \sigma_{III}$ the **principal stresses**.
+
+::: {.callout-warning}
+## The principal basis depends on $\tens{\sigma}$
+It changes from one point of the body to another, and from one loading to another.
+:::
+
+| State | Principal directions | $\tens{\sigma}$ in this basis |
+|:--|:--|:--|
+| Uniaxial tension | $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$ | $\mathrm{diag}(\sigma, 0, 0)$ |
+| Shear | $\vect{E}_I = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$, $\vect{E}_{II} = \tfrac{1}{\sqrt2}(\vect{e}_x - \vect{e}_y)$, $\vect{e}_z$ | $\mathrm{diag}(\tau, -\tau, 0)$ |
+| Equal biaxial | **any** basis containing $\vect{e}_z$ | $\mathrm{diag}(\sigma, \sigma, 0)$ |
+
+The principal basis is not unique only when two (or three) principal stresses are equal.
+
+### Computing the principal stresses in 2D
+
+In the $(x, y)$ plane, the principal stresses are the **eigenvalues** of the $2\times2$ matrix (method recalled in the [appendix](annexe-outils-math.qmd#valeurs-propres)):
+
+$$
+\sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2},
+$$
+
+$$
+\tan 2\theta_I = \frac{2\,\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} ,
+$$
+
+where $\theta_I$ is the angle of $\vect{E}_I$ from $\vect{e}_x$; $\vect{E}_{II}$ is perpendicular to it. The equation in $\tan 2\theta_I$ gives two angles 90° apart, the two principal directions: to know which one carries $\sigma_I$, compute $\sigma_n$ on one of them.
+
+::: {.callout-important}
+## Convention… and the plane-stress trap
+The two principal stresses of the plane are numbered so that $\sigma_I \ge \sigma_{II}$. But a plane stress state ($\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$) always has a **third** principal stress, $\sigma_{III} = \sigma_{zz} = 0$, along $\vect{e}_z$. It may be the largest, the smallest, or in between. For the maximum shear and for von Mises, all **three** must always be taken into account.
+:::
+
+## Mohr's circle and failure
+
+Mohr's circle represents, in a $(\sigma_n, \tau)$ plane, **all the facets** through a point: each facet gives a point, its normal stress on the horizontal axis, its shear on the vertical axis.
+
+### Why a circle?
+
+For the facet of angle $\theta$, let us expand $\sigma_n = \vect{T}\cdot\vect{n}$ and $\tau = \vect{T}\cdot\vect{t}$, with $\vect{T} = \tens{\sigma}\cdot\vect{n}$:
+
+$$
+\begin{aligned}
+\sigma_n &= \sigma_{xx}\cos^2\theta + \sigma_{yy}\sin^2\theta + 2\,\sigma_{xy}\sin\theta\cos\theta, \\
+\tau &= (\sigma_{yy} - \sigma_{xx})\sin\theta\cos\theta + \sigma_{xy}\left(\cos^2\theta - \sin^2\theta\right).
+\end{aligned}
+$$
+
+The double-angle formulas, $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$, $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$ and $2\sin\theta\cos\theta = \sin 2\theta$, bring out two numbers that do not depend on the facet:
+
+$$
+\begin{aligned}
+c &= \frac{\sigma_{xx} + \sigma_{yy}}{2} &&\text{(the mean of the two normal stresses),} \\
+\Delta &= \frac{\sigma_{xx} - \sigma_{yy}}{2} &&\text{(their half-difference).}
+\end{aligned}
+$$
+
+With them:
+
+$$
+\begin{aligned}
+\sigma_n &= c + \Delta\cos 2\theta + \sigma_{xy}\sin 2\theta, \\
+\tau &= -\Delta\sin 2\theta + \sigma_{xy}\cos 2\theta .
+\end{aligned}
+$$
+
+Squaring and adding, $\theta$ disappears:
+
+$$
+(\sigma_n - c)^2 + \tau^2 = \Delta^2 + \sigma_{xy}^2 = R^2 .
+$$
+
+As the facet rotates, the point $(\sigma_n, \tau)$ therefore stays on a **circle** of centre $(c, 0)$ and radius $R = \sqrt{\Delta^2 + \sigma_{xy}^2}$: $c$ is the centre, $R$ the radius.
+
+### Drawing it by hand
+
+1. Plot the point $X = (\sigma_{xx},\ \sigma_{xy})$: the facet with normal $\vect{e}_x$ ($\theta = 0$).
+2. Plot the point $Y = (\sigma_{yy},\ -\sigma_{xy})$: the facet with normal $\vect{e}_y$ ($\theta = 90°$, where $\vect{t} = -\vect{e}_x$, hence the minus sign).
+3. The segment $XY$ is a **diameter**: its midpoint is the centre $C = (c, 0)$, its half-length is the radius $R$.
+4. The circle crosses the $\sigma_n$ axis at $\sigma_I = c + R$ and $\sigma_{II} = c - R$: the two facets without shear, those of the principal directions. The angle between $CX$ and the axis is $2\theta_I$.
+
+![Construction for the state of [Exercise 1](entrainement/td1-contraintes.qmd): $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$ kPa. Here $c = 20$ kPa, $R \approx 14.1$ kPa, $\sigma_I \approx 34.1$ kPa, $\sigma_{II} \approx 5.9$ kPa and $2\theta_I = 45°$. In orange, a facet rotated by $\theta = 30°$: its point has turned by $60°$, the opposite way.](../images/mohr-construction-en.svg){fig-alt="Mohr's circle in the (normal stress, shear stress) plane: points X and Y at the ends of a diameter, centre C on the axis, principal stresses where the circle crosses the axis, double angle 2θ_I, maximum shear at the top of the circle" width="560"}
+
+### Reading it
+
+- **The double angle.** When the normal rotates by $\theta$ (counter-clockwise), the point rotates by $2\theta$ on the circle, in the **opposite direction** (with $\tau = \vect{T}\cdot\vect{t}$ counted upwards). Two perpendicular facets, like $X$ and $Y$, are therefore diametrically opposite.
+- **The maximum in-plane shear** is at the top and bottom of the circle, $\tau = \pm R$: on the facets at 45° from the principal directions.
+- **The centre** tells whether the state is rather tension ($c > 0$) or compression ($c < 0$); **the radius** measures the intensity of the shear.
+
+Example, uniaxial tension: $X = (\sigma, 0)$ and $Y = (0, 0)$, hence a circle of centre $\sigma/2$ and radius $\sigma/2$. The 45° facet is at $2\theta = 90°$ from $X$: the point $(\sigma/2,\ -\sigma/2)$, that is $\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}$, as computed above.
+
+### In 3D: three circles
+
+With the three principal stresses, all the possible pairs $(\sigma_n, \tau)$ lie in the region bounded by **three circles**, built on each pair of principal stresses: inside the large circle, outside the two small ones. The figure above only draws the circle of the facets perpendicular to the $(x, y)$ plane.
+
+![The three circles of a state that mixes tension and compression ($\sigma_I = 25$, $\sigma_{II} = -5$, $\sigma_{III} = -20$ kPa). Left of the vertical axis, the compressed facets ($\sigma_n < 0$); on the right, the facets in tension ($\sigma_n > 0$); the height measures the shear, at most $\tau_{\max} = \tfrac12(\sigma_I - \sigma_{III})$ at the top of the large circle.](../images/mohr-3d-en.svg){fig-alt="Three half circles on the normal-stress axis: a small one between sigma III and sigma II, both negative, a middle one between sigma II and sigma I, a large one between sigma III and sigma I; the region inside the large one and outside the two small ones is coloured yellow; braces: compression for negative sigma n, tension for positive sigma n, shear along the height; top of the large circle marked tau max" width="620"}
+
+- The **largest possible shear** is the radius of the largest circle: $\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})$, where $\sigma_{\max}$ and $\sigma_{\min}$ are the largest and smallest of the **three** principal stresses.
+- In plane stress, if $\sigma_I$ and $\sigma_{II}$ have the same sign, it is $\sigma_{III} = 0$ that sets the large circle. For example, with $\sigma_I = 34$ kPa and $\sigma_{II} = 6$ kPa ([Exercise 1](entrainement/td1-contraintes.qmd)), $\tau_{\max} = 17$ kPa, not 14 kPa.
+- **Failure criteria** compare these quantities with what the material can withstand (maximum shear, maximum tension…).
+
+::: {.callout-note collapse="true" title="Why this region? The proof"}
+Sort the three principal stresses, $\sigma_1 \ge \sigma_2 \ge \sigma_3$ (for the state of Exercise 1, in plane stress: $\sigma_1 = \sigma_I$, $\sigma_2 = \sigma_{II}$, $\sigma_3 = \sigma_{III} = 0$), and write the normal in the corresponding principal basis: $\vect{n} = n_1\,\vect{E}_1 + n_2\,\vect{E}_2 + n_3\,\vect{E}_3$. Then $\vect{T} = \tens{\sigma}\cdot\vect{n} = \sigma_1 n_1\,\vect{E}_1 + \sigma_2 n_2\,\vect{E}_2 + \sigma_3 n_3\,\vect{E}_3$. In 3D, the shear is a vector in the plane of the facet: we plot its norm $\tau \ge 0$, hence a half-plane. There are three relations:
+
+$$
+\begin{aligned}
+n_1^2 + n_2^2 + n_3^2 &= 1 && (\vect{n} \text{ unit}), \\
+\sigma_1 n_1^2 + \sigma_2 n_2^2 + \sigma_3 n_3^2 &= \sigma_n && (\sigma_n = \vect{T}\cdot\vect{n}), \\
+\sigma_1^2 n_1^2 + \sigma_2^2 n_2^2 + \sigma_3^2 n_3^2 &= \sigma_n^2 + \tau^2 && (\lVert\vect{T}\rVert^2 = \sigma_n^2 + \tau^2).
+\end{aligned}
+$$
+
+This is a linear system whose unknowns are $n_1^2$, $n_2^2$ and $n_3^2$. Its solution (check it by substitution):
+
+$$
+\begin{aligned}
+n_1^2 &= \frac{\tau^2 + (\sigma_n - \sigma_2)(\sigma_n - \sigma_3)}{(\sigma_1 - \sigma_2)(\sigma_1 - \sigma_3)}, \\
+n_2^2 &= \frac{\tau^2 + (\sigma_n - \sigma_3)(\sigma_n - \sigma_1)}{(\sigma_2 - \sigma_3)(\sigma_2 - \sigma_1)}, \\
+n_3^2 &= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)}.
+\end{aligned}
+$$
+
+A square is never negative: we need $n_1^2 \ge 0$, $n_2^2 \ge 0$ and $n_3^2 \ge 0$. Now each numerator is the equation of a circle:
+
+$$
+\tau^2 + (\sigma_n - a)(\sigma_n - b) = \Big(\sigma_n - \frac{a + b}{2}\Big)^2 + \tau^2 - \Big(\frac{a - b}{2}\Big)^2 ,
+$$
+
+positive outside the circle of diameter $[b, a]$, negative inside. With the sign of the denominators:
+
+- $n_1^2 \ge 0$ (positive denominator): the point is **outside** the circle built on $[\sigma_3, \sigma_2]$;
+- $n_2^2 \ge 0$ (negative denominator): it is **inside** the large circle, built on $[\sigma_3, \sigma_1]$;
+- $n_3^2 \ge 0$ (positive denominator): it is **outside** the circle built on $[\sigma_2, \sigma_1]$.
+
+The boundaries correspond to $n_1 = 0$, $n_2 = 0$ or $n_3 = 0$: they are the facets that **contain** a principal direction. For example, the facets that contain $\vect{E}_3 = \vect{e}_z$ (perpendicular to the $(x, y)$ plane) describe, in Exercise 1, the circle built on $[\sigma_2, \sigma_1]$: it is the Mohr circle of the plane, drawn above. The other facets fill the inside of the region. If two principal stresses are equal, a small circle shrinks to a point; if all three are (pressure), the whole region shrinks to a point: no shear, on any facet.
+:::
+
+## The von Mises stress
+
+Simulation software often displays a single "stress map": the **von Mises equivalent stress**
+
+$$
+\sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}.
+$$
+
+It is computed with the **three** principal stresses (in plane stress, $\sigma_{III} = 0$). Four elementary states:
+
+- **tension** $\sigma_{xx} = \sigma$: $\sigma_I = \sigma$, $\sigma_{II} = \sigma_{III} = 0$, so $\sigma_{VM} = \sigma$;
+- **compression** $\sigma_{xx} = -\sigma$: the same computation gives $\sigma_{VM} = \sigma$. Von Mises does not distinguish tension from compression;
+- **pure shear** $\sigma_{xy} = \tau$: $\sigma_I = \tau$, $\sigma_{II} = -\tau$, $\sigma_{III} = 0$, so $\sigma_{VM} = \sqrt{\tfrac{1}{2}\left(4\tau^2 + \tau^2 + \tau^2\right)} = \sqrt{3}\,\tau$;
+- **pressure** $\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -p$: the three principal stresses are equal, all the differences vanish, so $\sigma_{VM} = 0$. Beware: an equal compression **in the plane only** ($\sigma_{zz} = 0$) gives $\sigma_{VM} = p$, not zero.
+
+![Four elementary states and their von Mises stress: same value in tension and in compression, zero under a pressure in all three directions.](../images/von-mises-etats-en.svg){fig-alt="Four squares: pulled along x (von Mises = σ), compressed along x (von Mises = σ), sheared (von Mises = root 3 times τ), compressed on all faces (von Mises = 0)" width="100%"}
+
+::: {.callout-warning}
+## What von Mises says (and does not say)
+$\sigma_{VM}$ indicates **where** the (shear) stresses are high, but **not their direction**, nor whether it is tension or compression. It is **zero for a pure pressure** ($\sigma_I = \sigma_{II} = \sigma_{III}$).
+
+It is **not a universal failure criterion** for tissues. The von Mises criterion was built for the plasticity of metals, isotropic materials that are insensitive to pressure. A fibrous tissue fails mainly when its **fibres** are overstretched (a particular direction), bone breaks more easily in tension than in compression, a soft tissue can be injured by sustained compression. A von Mises map is a good starting point; it does not replace the principal stresses nor a failure law suited to the tissue.
+:::
+
+## When the stress varies from point to point: colour maps {#cartographies}
+
+So far, the stress state was the same everywhere (homogeneous). In an organ, it varies from point to point: $\tens{\sigma}(\vect{x})$ is a **field**. It is represented by a **colour map**: we choose **one** component (or a quantity such as $\sigma_{VM}$) and colour each point according to its value. Choosing what to display is already interpreting.
+
+For an axisymmetric body (an artery, a hole), the components are often read in the **polar basis**. A point is located by its polar coordinates $(r, \theta)$, the angle $\theta$ being measured from $\vect{e}_x$; the local basis attached to it is
+
+$$
+\vect{e}_r = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y \;\;\text{(radial)}, \qquad \vect{e}_\theta = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y \;\;\text{(circumferential)},
+$$
+
+and we write $\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r$ for the **radial** stress, $\sigma_{\theta\theta} = \vect{e}_\theta\cdot\tens{\sigma}\cdot\vect{e}_\theta$ for the **circumferential** stress and $\sigma_{r\theta} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_\theta$ for the shear. This is the construction of the inclined facet: $\vect{e}_r$ is the normal of the facet of angle $\theta$. The figure draws this basis at the point under the pointer.
+
+::: {.meca widget="cartographie" cas="artere"}
+**Try it.** For the artery, compare $\sigma_{\theta\theta}$ and $\sigma_{rr}$: the wall is stretched circumferentially and compressed radially. Then display $\sigma_{xx}$: the map is no longer the same all around, whereas the stress state is. Hover over the wall and compare the two matrices: it is the **components** that depend on the basis. Switch to the plate with a hole: the stress is **tripled** at the edge of the hole.
+:::
+
+::: {.fil-rouge}
+Case study: Laplace's law, from equilibrium
+
+Let us cut (in thought) a tube of axis $z$, inner radius $r_i$, thickness $h \ll r_i$ and length $L$ by a plane containing its axis, and isolate the upper half ($y > 0$).
+
+![Equilibrium of the upper half of the tube (the thickness $h$ is exaggerated). In green, the pressure $p$ pushes the inner wall, perpendicular to it. In red, the lower half holds the two cut faces: their outward normal is $-\vect{e}_\theta$, hence downward forces when $\sigma_{\theta\theta} > 0$ (tension).](../images/laplace-equilibre-en.svg){fig-alt="Half ring of wall above a horizontal cutting plane: green pressure arrows, perpendicular to the inner wall; on each of the two cut faces, a red arrow pointing down, sigma theta theta times h times L; dimensions r_i, h and 2 r_i; local basis e_r, e_θ at a point of the wall located by the angle θ" width="520"}
+
+- The blood pushes on the inner wall, perpendicular to it. By symmetry, the horizontal components cancel out; the vertical resultant is $\int_0^\pi p\,\sin\theta\;r_i\,\mathrm{d}\theta\;L = p \times (2r_i) \times L$ (the pressure "seen" through the projection of the half-cylinder, of width $2r_i$).
+- The material of the lower half holds the upper half through the two cut sections, of area $h\,L$ each, with the stress $\sigma_{\theta\theta}$ (assumed uniform if the wall is thin): force $2\,\sigma_{\theta\theta}\,h\,L$.
+
+Equilibrium gives **Laplace's law**:
+
+$$
+2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L
+\qquad\Longrightarrow\qquad
+\boxed{\;\sigma_{\theta\theta} \approx \frac{p\,r_i}{h}\;}
+$$
+
+For the aorta ($p \approx 16$ kPa, $r_i \approx 12$ mm, $h \approx 2$ mm): $\sigma_{\theta\theta} \approx 100$ kPa, **six times the pressure**. When the radius increases and the wall gets thinner (aneurysm), the stress increases: the wall is more loaded, which may promote further dilatation. The exact calculation for a thick wall (Lamé's solution, in the figure) shows that $\sigma_{\theta\theta}$ is slightly larger on the inner wall.
+:::
+
+## Local equilibrium
+
+For a material point, Newton's law reads $m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{neighbours}}$. Take a small block of material, with sides $\mathrm{d}x$, $\mathrm{d}y$, $\mathrm{d}z$ and volume $\mathrm{d}V = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$:
+
+- forces acting at a distance (weight, for example) are proportional to the volume: $\vect{f}_{\text{vol}}\,\mathrm{d}V$, where $\vect{f}_{\text{vol}}$ is the **body force** per unit volume (in N/m³; for weight, $\vect{f}_{\text{vol}} = \rho\,\vect{g}$, with $\rho$ the mass density);
+- the forces of the "neighbours" are the stress vectors on its six faces, multiplied by the area of each face.
+
+![Forces along $x$ on the block. On the right face (normal $\vect{e}_x$), the force is $\sigma_{xx}(x + \mathrm{d}x)\,\mathrm{d}y\,\mathrm{d}z$; on the left one (normal $-\vect{e}_x$), $-\sigma_{xx}(x)\,\mathrm{d}y\,\mathrm{d}z$. Likewise, the top and bottom faces carry the shear stresses $\sigma_{xy}(y + \mathrm{d}y)$ and $-\sigma_{xy}(y)$, multiplied by $\mathrm{d}x\,\mathrm{d}z$.](../images/equilibre-local-en.svg){fig-alt="A small rectangle with sides dx and dy: arrow to the left sigma xx at x on the left face, to the right sigma xx at x plus dx on the right face, shear stress sigma xy to the right on the top face and to the left on the bottom face, body force f_x at the centre" width="460"}
+
+Let us write the balance along $x$. The faces $\pm x$ give $\big[\sigma_{xx}(x + \mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial \sigma_{xx}}{\partial x}\,\mathrm{d}V$; likewise, the faces $\pm y$ give $\dfrac{\partial \sigma_{xy}}{\partial y}\,\mathrm{d}V$ and the faces $\pm z$, $\dfrac{\partial \sigma_{xz}}{\partial z}\,\mathrm{d}V$. Newton's law for the block, of mass $\rho\,\mathrm{d}V$ and acceleration $\vect{a} = \ddot{\vect{x}}$, divided by $\mathrm{d}V$:
+
+$$
+\rho\,a_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z}.
+$$
+
+The same balances along $y$ and $z$ bring in a **spatial derivative** of $\tens{\sigma}$, its divergence $\dive\tens{\sigma}$ (recalled in the [appendix](annexe-outils-math.qmd)):
+
+$$
+\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma} .
+$$
+
+In static equilibrium, $\vect{a} = \vect{0}$: $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$. If $\tens{\sigma}$ is the same everywhere (homogeneous state) and there is no body force, equilibrium is automatically satisfied.
+
+## Key points
+
+::: {.callout-important}
+## In short
+- A stress is a force per unit area (in Pa); it is what the material "feels".
+- On a facet with normal $\vect{n}$: $\vect{T} = \tens{\sigma}\cdot\vect{n}$; column $j$ of $\tens{\sigma}$ is the stress vector on the facet with normal $\vect{e}_j$.
+- $\tens{\sigma}$ is **symmetric** (balance of moments): 6 independent components.
+- Diagonal = **normal** stresses (tension > 0, compression < 0); off-diagonal = **shear** stresses.
+- Normal and shear parts depend on the orientation of the facet; in the **principal basis**, there is no shear.
+- A colour map shows **one** quantity; $\sigma_{VM}$ sums up the intensity but not the direction nor the sign, and is not a failure criterion for tissues.
+- Thin wall under pressure: $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace).
+:::
+
+## Check your understanding
+
+::: {.callout-note collapse="true"}
+## Only the right face of a cube is loaded, tangentially. Is this possible in equilibrium?
+No. An opposite force on the left face is needed (balance of forces) **and** shear stresses on the top and bottom faces (balance of moments): $\sigma_{xy} = \sigma_{yx}$.
+:::
+
+::: {.callout-note collapse="true"}
+## In uniaxial tension along $x$, is there any shear in the material?
+Not on the faces normal to the axes, but **yes** on the inclined facets: at 45°, the tangential part is $\sigma/2$ in absolute value. This is the maximum shear.
+:::
+
+::: {.callout-note collapse="true"}
+## Two arteries, same pressure: one has a radius twice as large, with the same thickness. Which wall is more loaded?
+The larger one: $\sigma_{\theta\theta} \approx p\,r_i/h$ is **twice as large**. This is one of the mechanisms by which an aneurysm, once formed, tends to keep dilating — together with the weakening of the wall itself (degradation of elastin and collagen).
+:::
+
+::: {.callout-tip}
+## Practice
+[Exercise 1 — the Achilles tendon and the inclined facet](entrainement/td1-contraintes.qmd); [Exercise 4 — the pressurised artery](entrainement/td4-artere.qmd).
+:::
+
+::: {.callout-note collapse="true"}
+## What is the von Mises stress in a tissue under uniform pressure?
+Zero: the three principal stresses are equal to $-p$. And yet the tissue is compressed — hence the value of looking at the principal stresses as well.
+:::

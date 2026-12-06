@@ -1,0 +1,185 @@
+---
+title: "1. Introduction"
+subtitle: "Why mechanics? What is a continuum?"
+description: "Why study biomechanics, from the material point to the continuum, representative volume element."
+# click on a figure to enlarge it (the drawings carry small labels)
+lightbox: auto
+---
+
+::: {.objectifs}
+By the end of this chapter, you can:
+
+- identify what biomechanics is for;
+- explain what a continuum and a representative volume element (RVE) are;
+- decide, for a given tissue, what is "a boundary" and what is "averaged into the material".
+:::
+
+## Why study biomechanics?
+
+The tissues of the body are **materials**, with very diverse mechanical behaviours:
+
+- some are **stiff** (bone, teeth), others **soft** (skin, vessels, brain, liver);
+- many soft tissues undergo **large strains under small forces** before breaking (skin, vessels); others, like tendon, are very compliant at first and then stiffen quickly — a behaviour very different from that of engineering materials.
+
+To compare their stiffness, we use **Young's modulus** $E$, in pascals: when a sample is pulled, it is the ratio of the force per unit area to the relative elongation. The larger $E$, the stiffer the material: stretching a sample by 1 % requires a force per unit area equal to $E/100$.
+
+![From soft to stiff tissues: from brain (≈ 1 kPa) to tooth enamel (≈ 100 GPa), eight orders of magnitude.](../images/intro/echelle-raideur-en.svg){fig-alt="Young's modulus of tissues on a logarithmic scale: brain, liver, muscle, skin and artery, cartilage, tendon, cancellous bone, cortical bone, tooth enamel, compared with rubber, polyethylene, titanium and steel" loading="lazy" width="440"}
+
+::: {.galerie layout="[[1,1.3]]"}
+![Skin: a J-shaped curve up to rupture. *Schematic after Veronda & Westmann, [J. Biomech., 1970](https://doi.org/10.1016/0021-9290(70)90055-2)*](../images/intro/courbe-peau-en.svg){fig-alt="Nominal stress versus stretch for skin: almost zero up to λ ≈ 1.6, then stiffer and stiffer up to rupture near λ ≈ 2" loading="lazy"}
+
+![Tendon: toe region, linear region, damage. The stresses of this old test (1967) are lower than the values measured today (failure around 50 to 100 MPa): what matters is the **shape** of the curve. *Schematic after Abrahams, [Med. Biol. Eng., 1967](https://doi.org/10.1007/BF02479137)*](../images/intro/courbe-tendon-en.svg){fig-alt="Stress versus strain for tendon: toe region up to 3 %, linear region up to 5 %, then damage" loading="lazy"}
+:::
+
+Understanding their mechanics helps to:
+
+- **diagnose**: a disease often changes the stiffness of a tissue (palpation is already a mechanical test; elastography quantifies it);
+- **improve treatments**: surgical planning, numerical simulation, design of devices (prostheses, stents, implants);
+- **understand injuries** and their mechanisms;
+- **replace tissues**: grafts, tissue engineering;
+- **train for medical procedures**: realistic simulators;
+- **understand biology**: the role of the microstructure (collagen, muscle fibres) and **remodelling**, that is, the way cells sense and modify their mechanical environment.
+
+::: {.galerie layout-ncol="4"}
+![Diagnose: normal aorta and abdominal aortic aneurysm.](../images/intro/aorte-anevrisme-en.svg){fig-alt="Normal abdominal aorta, about 2 cm in diameter, and aorta dilated by an aneurysm, more than 3 cm" loading="lazy"}
+
+![Treat: simulate before intervening. Mesh of an aneurysm wall, coloured by $\sigma_{\theta\theta}$.](../images/intro/simulation-maillage.svg){fig-alt="Finite element mesh of the wall of a dilated vessel under pressure: the hoop stress is largest at the dilatation" loading="lazy"}
+
+![Understand injuries: a long bone in bending breaks on the tension side.](../images/intro/fracture-flexion-en.svg){fig-alt="Long bone on two supports loaded at mid-span: compressed at the top, stretched at the bottom, a crack starts from the bottom" loading="lazy"}
+
+![Replace: a graft grown in a bioreactor. *Aoki et al., [Sci. Rep., 2019](https://doi.org/10.1038/s41598-019-48450-4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/greffe.jpg){fig-alt="Graft in a bioreactor" loading="lazy"}
+:::
+
+### The microstructure matters
+
+At rest, the collagen fibres of skin are **crimped** and oriented in all directions; when the tissue is stretched, they uncrimp, become taut and **align** with the load. This is the origin of the J-shaped curve… and of a behaviour that **depends on the direction**. In the myocardium, the fibre orientation rotates through the thickness of the wall; and under load, cells **remodel** their environment.
+
+::: {.galerie layout-ncol="3"}
+![Collagen fibres of skin at rest: wavy, in all directions.](../images/intro/collagene-repos.svg){fig-alt="Network of wavy fibres oriented in all directions" loading="lazy"}
+
+![Stretched skin under multiphoton microscopy: the fibres become taut. *Bancelin et al., [Sci. Rep., 2015](https://doi.org/10.1038/srep17635), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/peau-shg-etirement.gif){fig-alt="Stretched skin observed under multiphoton microscopy" loading="lazy"}
+
+![The more it is stretched (λ from 1 to 1.6), the more the fibres align. *Bancelin et al., [Sci. Rep., 2015](https://doi.org/10.1038/srep17635), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/peau-distribution-orientation.png){fig-alt="Distribution of fibre orientations for several stretches" loading="lazy"}
+
+![Myocardium: map of the fibre orientation. *Tueni et al., [Sci. Rep., 2020](https://doi.org/10.1038/s41598-020-76820-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/myocarde-orientation.jpg){fig-alt="Map of the fibre orientation in the myocardium" loading="lazy"}
+
+![Myocardium: the orientation distribution changes with strain. *Tueni et al., [Sci. Rep., 2020](https://doi.org/10.1038/s41598-020-76820-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/myocarde-distribution.png){fig-alt="Orientation distributions for strains from 0 to 44 %" loading="lazy"}
+
+![Remodelling: under load, the cells reorganise the collagen fibres.](../images/intro/remodelage-en.svg){fig-alt="Two squares of tissue: at rest, disordered fibres and round cells; under load, fibres and cells aligned with the load" loading="lazy"}
+:::
+
+Mechanics does not describe every fibre: it **averages** them into the properties of a **continuum** — which becomes nonlinear and anisotropic ([chapter 6](06-comportement.qmd)).
+
+## From the material point to the continuum
+
+In point mechanics (the previous course), one follows the **position** of a point-like object in time, and Newton's law relates its acceleration to the forces:
+
+$$
+m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
+$$
+
+In **continuum mechanics**, one follows the **deformation of a three-dimensional body** in time. Three questions must then be answered:
+
+| Point mechanics | Continuum | Chapter |
+|:--|:--|:--|
+| a point | a "small volume" of material | this chapter |
+| the position $\vect{x}(t)$ | the **strain** | [3](03-deformations.qmd), [4](04-petites-transformations.qmd) |
+| the force $\vect{F}$ | the **stresses** and the external forces | [2](02-contraintes.qmd) |
+| the stiffness of a spring $k$ | the **constitutive law** | [6](06-comportement.qmd) |
+
+::: {.mw-flow}
+[Applied forces]{.box .f}
+[→]{.arr .a1}
+[Stresses $\tens{\sigma}$ <small>chap. 2</small>]{.box .s}
+[[⇅]{.arr} [constitutive law <small>chap. 6</small>]{}]{.law}
+[Imposed displacements]{.box .d}
+[→]{.arr .a2}
+[Strains $\tens{C}, \tens{\varepsilon}$ <small>chap. 3–4</small>]{.box .e}
+:::
+
+[The guiding idea of the course: like a spring $F = k\,x$, but in three dimensions.]{.mw-flow-cap}
+
+## What is a continuum?
+
+A continuum is a medium in which **matter fills all the space it occupies**. But living matter is full of "holes" (pores, cells, vessels…). What should we do?
+
+- **large, visible** holes are treated as such: they are **boundaries** of the body;
+- **small, invisible** holes are part of the material: they are "averaged" into its properties.
+
+::: {.galerie layout-ncol="2"}
+![Lung in cross-section: bronchi and vessels, a few millimetres wide, are **boundaries**.](../images/intro/poumon-coupe-en.svg){fig-alt="Cross-section of a lung: a tissue pierced by bronchi and vessels a few millimetres wide" loading="lazy"}
+
+![Cortical bone: microscopic pores, **averaged**… that widen with age. *Schematic after Zebaze et al., [The Lancet, 2010](https://doi.org/10.1016/S0140-6736(10)60320-0)*](../images/intro/os-pores-en.svg){fig-alt="Cross-sections of cortical bone of a young adult and an elderly person: in the elderly person, the pores are larger and more numerous, especially near the marrow cavity" loading="lazy"}
+:::
+
+Where is the limit between small and large? This is the question of the **representative volume element** (RVE): the small cube of material that plays the role of the "point" of point mechanics.
+
+### A matter of scales
+
+Take **cardiac muscle** (the myocardium) as an example: it can be looked at on the scale of the organ (size $L$, of the order of a centimetre), on the scale of the fibre bundles (size $d$, a few hundred micrometres), or on the scale of the cells (size $\ell$, of the order of ten micrometres).
+
+::: {.galerie layout-ncol="3"}
+![Organ: the heart wall, $L \sim$ cm. *Blausen.com staff, [Medical gallery of Blausen Medical 2014](https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Medical_gallery_of_Blausen_Medical_2014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)*](../images/intro/coeur-paroi.jpg){fig-alt="Illustration of the heart wall" loading="lazy"}
+
+![Fibre bundles, $d \sim 200$ µm. *Schematic after Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](../images/intro/coeur-faisceaux-en.svg){fig-alt="Cross-section of the myocardium: polygonal cells grouped in bundles separated by connective tissue" loading="lazy"}
+
+![Cells (cardiomyocytes), $\ell \sim 10$ µm in diameter. *Schematic after Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](../images/intro/coeur-cardiomyocytes-en.svg){fig-alt="Elongated, striated cardiomyocytes joined end to end by intercalated discs" loading="lazy"}
+:::
+
+If we choose a cube of intermediate size $d$ (here, that of a bundle) such that
+
+$$
+\ell \ll d \ll L,
+$$
+
+then:
+
+- $d \ll L$: the cube is too small to be "seen" on the scale of the organ → it is a **point**;
+- $d \gg \ell$: it contains many cells → it looks **homogeneous**.
+
+This cube is an **RVE**.
+
+::: {.callout-warning}
+## In living tissues, scales are rarely well separated
+There are often intermediate scales (bundles, layers…), and a tissue may look homogeneous or heterogeneous depending on the scale of observation. We live with it — but we keep it in mind when interpreting a model.
+:::
+
+::: {.fil-rouge}
+Case study: the artery, at which scale?
+
+- The **lumen** (a few millimetres to a few centimetres) is a visible hole: it is a **boundary** of the wall, on which the blood exerts a pressure.
+- The **wall** is about a millimetre thick and has three layers (intima, media, adventitia). On the scale of the whole artery, it can be treated as a single continuum; to study how the load is shared between layers, each layer becomes a distinct continuum, with its own properties.
+- Within each layer, the **smooth muscle cells, elastin and collagen** (from one to ten micrometres) are "averaged" into the properties of the material: this is what gives the J-shaped curve and the anisotropy of [chapter 6](06-comportement.qmd).
+:::
+
+::: {.callout-note collapse="true"}
+## When the continuum hypothesis becomes questionable
+It assumes a **separation of scales**: the RVE must be large compared with the microstructure and small compared with the body *and* with the distances over which stresses and strains vary. It is questionable:
+
+- near a boundary or an interface (a layer a few cells thick);
+- when the microstructure is as large as the body studied (a bone trabecula, a biopsy of a few fibres);
+- when stresses vary very quickly (crack tip, edge of a hole): the value "at a point" loses its meaning on the scale of the fibres.
+
+In these cases, one uses multiscale models (homogenisation) or models the microstructure directly.
+:::
+
+## Key points
+
+::: {.callout-important}
+## In short
+- Continuum mechanics describes **three-dimensional bodies that deform**.
+- The "point" becomes a **representative volume element**, small compared with the body but large compared with the microstructure.
+- We shall need to describe the **internal forces** (stresses), the **changes of shape** (strains), and the **link** between the two (constitutive behaviour).
+:::
+
+## Check your understanding
+
+::: {.callout-note collapse="true"}
+## Should a cavity the size of the organ be "averaged" into the material?
+No: a hole visible on the scale of the body (a cavity, a vascular lumen) is treated as a **boundary** of the domain, with its own boundary conditions (see [chapter 5](05-probleme-mecanique.qmd)).
+:::
+
+::: {.callout-note collapse="true"}
+## Why do we need a constitutive law in addition to equilibrium?
+Equilibrium relates the **forces** to one another, kinematics describes the **displacements**. Nothing yet tells how a given material responds to a strain: this is the role of the constitutive law, the equivalent of the stiffness $k$ of the spring.
+:::

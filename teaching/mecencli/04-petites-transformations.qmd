@@ -4,6 +4,14 @@ subtitle: "Le tenseur des déformations ε et ses limites"
 description: "Hypothèse des petites transformations, gradient du déplacement, tenseur des déformations, interprétation, variation de volume, domaine de validité."
 ---
 
+::: {.objectifs}
+À la fin de ce chapitre, vous savez :
+
+- obtenir $\tens{\varepsilon}$ à partir du déplacement, et interpréter ses termes ;
+- distinguer **petits déplacements** et **petites déformations** ;
+- décider, pour un tissu et un chargement donnés, si l'hypothèse des petites transformations est acceptable — et ce qui se passe quand elle ne l'est pas.
+:::
+
 ## L'idée
 
 Dans beaucoup de situations (os, dents, implants, cartilage peu chargé…), l'objet se déforme **très peu** : la configuration actuelle est presque la même que la configuration de référence. On peut alors simplifier les outils du [chapitre 3](03-deformations.qmd).
@@ -70,14 +78,14 @@ $$
 \varepsilon_{xx} \simeq \frac{\Delta L_x}{L_x}.
 $$
 
-$\varepsilon_{xx}$ est l'**allongement relatif** d'un segment initialement selon $\vect{E}_x$ (positif s'il s'allonge, négatif s'il se raccourcit). De même $\varepsilon_{yy} \simeq \Delta L_y / L_y$.
+$\varepsilon_{xx}$ est l'**allongement relatif** d'un segment initialement selon $\vect{E}_x$ (positif s'il s'allonge, négatif s'il se raccourcit). De même $\varepsilon_{yy} \simeq \Delta L_y / L_y$. D'après la définition de $\tens{\varepsilon}$, ce sont aussi les dérivées $\varepsilon_{xx} = \partial u_x/\partial X$ et $\varepsilon_{yy} = \partial u_y/\partial Y$.
 
 ### Hors diagonale : demi-glissements
 
-Deux segments initialement selon $\vect{E}_x$ et $\vect{E}_y$ forment après déformation un angle $\tfrac{\pi}{2} - \theta$ ; en sautant les détails du calcul :
+Deux segments initialement selon $\vect{E}_x$ et $\vect{E}_y$ forment après déformation un angle $\tfrac{\pi}{2} - \gamma$, où $\gamma$ est l'angle de glissement du [chapitre 3](03-deformations.qmd) : $\sin\gamma = C_{xy}/\sqrt{C_{xx}\,C_{yy}}$. En petites transformations, $C_{xy} \simeq 2\,\varepsilon_{xy}$, $C_{xx} \simeq C_{yy} \simeq 1$ et $\sin\gamma \simeq \gamma$, d'où
 
 $$
-2\,\varepsilon_{xy} \simeq \theta .
+2\,\varepsilon_{xy} \simeq \gamma, \qquad\text{avec}\qquad \varepsilon_{xy} = \frac12\left(\frac{\partial u_x}{\partial Y} + \frac{\partial u_y}{\partial X}\right).
 $$
 
 ::: {.meca widget="composantes-3d" tenseur="epsilon"}
@@ -96,6 +104,14 @@ Un matériau incompressible vérifie $\tr\tens{\varepsilon} = 0$.
 Et les mouvements de corps rigide ? Une translation donne bien $\tens{\varepsilon} = \tens{0}$. Une rotation aussi… **à condition qu'elle soit petite**. C'est tout l'enjeu de la section suivante.
 :::
 
+::: {.callout-warning}
+## Petits déplacements ≠ petites déformations
+- Un os qui **tourne** de 30° avec le membre subit un **grand déplacement**, mais (presque) **aucune déformation** : les longueurs et les angles de sa matière ne changent pas.
+- Le cartilage du genou (2 mm d'épaisseur) s'écrase de 0,3 mm sous la charge : un **petit déplacement**, mais 15 % de **déformation**. Des déplacements petits n'impliquent pas des déformations petites.
+
+C'est le **gradient** du déplacement qui compte, et l'hypothèse $\lVert\grad\vect{u}\rVert \ll 1$ porte à la fois sur la déformation (partie symétrique) **et** sur la rotation (partie antisymétrique).
+:::
+
 ## Jusqu'où est-ce « petit » ?
 
 On considère généralement qu'une quantité est petite devant 1 lorsqu'elle est inférieure à 0,1 (voire 0,01). Au-delà, $\tens{\varepsilon}$ cesse d'être une bonne mesure de la déformation — en particulier, **une rotation finie produit un $\tens{\varepsilon}$ non nul** alors que rien ne se déforme.
@@ -106,13 +122,30 @@ On considère généralement qu'une quantité est petite devant 1 lorsqu'elle es
 
 ::: {.callout-tip}
 ## Avec des nombres
-Dans le [playground](playground.qmd#transformation), tapez $\tens{F}$ (ou $\grad\vect{u}$) et comparez les valeurs de $\tens{e}$ et de $\tens{\varepsilon}$, par exemple pour une rotation de 10° puis de 45°.
+Dans le [labo numérique](labo.qmd#transformation), tapez $\tens{F}$ (ou $\grad\vect{u}$) et comparez les valeurs de $\tens{e}$ et de $\tens{\varepsilon}$, par exemple pour une rotation de 10° puis de 45°.
+:::
+
+Comparons, pour un étirement uniaxial $\lambda = \ell/L$, la mesure linéarisée $\varepsilon_{xx} = \lambda - 1$ et la mesure exacte $e_{xx} = \tfrac12(\lambda^2 - 1)$ :
+
+| Étirement $\lambda$ | 1,001 (os) | 1,01 | 1,1 (paroi artérielle, un battement) | 1,5 (artère depuis l'état non chargé, peau) |
+|:--|:-:|:-:|:-:|:-:|
+| $\varepsilon_{xx} = \lambda - 1$ | 0,001 | 0,01 | 0,1 | 0,5 |
+| $e_{xx} = \tfrac12(\lambda^2 - 1)$ | 0,0010005 | 0,01005 | 0,105 | 0,625 |
+| écart relatif | 0,05 % | 0,5 % | 5 % | 25 % |
+
+L'écart vaut $\tfrac12(\lambda - 1)$ : jamais nul, il reste négligeable pour l'os, devient **sensible** vers 10 % d'étirement (5 % d'écart) et **discutable** au-delà. Et ce n'est pas qu'une question de précision : une loi de comportement écrite avec $\tens{\varepsilon}$ prédit des contraintes **fausses** pour une simple rotation (voir le [labo numérique](labo.qmd#loi-de-comportement)).
+
+::: {.fil-rouge}
+Cas d'étude : l'artère, petites ou grandes transformations ?
+
+Entre diastole et systole, la paroi de l'aorte d'un sujet jeune s'étire d'environ 10 % dans le sens circonférentiel ; mesurée depuis l'état **non chargé** (pression nulle, artère prélevée), l'étirement atteint plusieurs dizaines de pour cent. Pour l'artère, on garde donc $\tens{F}$, $\tens{C}$ et $\tens{e}$ ([chapitre 6](06-comportement.qmd)). Pour l'os cortical sous charge physiologique (quelques millièmes de déformation), $\tens{\varepsilon}$ convient parfaitement.
 :::
 
 ::: {.callout-tip}
 ## En pratique
 - **Petites transformations** : os, dents, implants métalliques, la plupart des structures rigides.
-- **Grandes transformations** : peau, vaisseaux, tendons sur toute leur plage, cerveau, cœur… → on garde $\tens{F}$, $\tens{C}$ ou $\tens{e}$ ([chapitre 6](06-comportement.qmd)).
+- **Zone de flou** : tendons et ligaments. Ils sont raides ($E \approx 1$ GPa) et, en service, ne s'étirent que de quelques pour cent : dans la zone linéaire, $\tens{\varepsilon}$ convient souvent (écart de 1 à 3 % avec $\tens{e}$). Mais leur pied de courbe est très non linéaire, l'articulation peut les faire beaucoup tourner, et près de la rupture (vers 10 %) on passe aux grandes transformations. Le choix dépend de la question posée.
+- **Grandes transformations** : peau, vaisseaux, cerveau, cœur… → on garde $\tens{F}$, $\tens{C}$ ou $\tens{e}$ ([chapitre 6](06-comportement.qmd)).
 :::
 
 ## À retenir
@@ -129,6 +162,11 @@ Dans le [playground](playground.qmd#transformation), tapez $\tens{F}$ (ou $\grad
 ::: {.callout-note collapse="true"}
 ## Pourquoi $\grad\vect{u}$ seul ne suffit-il pas comme mesure de déformation ?
 Parce qu'il contient aussi les (petites) **rotations** : sa partie antisymétrique $\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})$ décrit une rotation, pas une déformation. On ne garde que la partie symétrique.
+:::
+
+::: {.callout-tip}
+## Pour s'entraîner
+[TD 3 — petites ou grandes transformations ? L'os et l'artère](entrainement/td3-petites-grandes.qmd).
 :::
 
 ::: {.callout-note collapse="true"}

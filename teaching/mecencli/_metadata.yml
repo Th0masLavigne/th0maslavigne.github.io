@@ -8,6 +8,7 @@
 lang: fr
 # French typography: non-breaking spaces before : ; ? ! (see the file for details)
 filters:
+  - assets/display-math.lua
   - assets/french-typo.lua
 toc: true
 toc-depth: 2
@@ -34,19 +35,27 @@ format:
             tr: "\\operatorname{tr}"
           } } };
           </script>
+    # The figures' scripts (assets/mw-*.js) are loaded by the small loader
+    # below: it finds the folder of meca-widgets.css (whatever the depth of
+    # the page: en/, entrainement/…) and loads the scripts from there, in
+    # order. New figure → add its file to the list (and to `resources` in
+    # ../../_quarto.yml if it is not in assets/).
     include-after-body:
       - text: |
-          <script src="assets/mw-core.js"></script>
-          <script src="assets/mw-produit.js"></script>
-          <script src="assets/mw-coupure.js"></script>
-          <script src="assets/mw-contraintes.js"></script>
-          <script src="assets/mw-composantes.js"></script>
-          <script src="assets/mw-configurations.js"></script>
-          <script src="assets/mw-deformations.js"></script>
-          <script src="assets/mw-gradient.js"></script>
-          <script src="assets/mw-essais.js"></script>
-          <script src="assets/mw-cl.js"></script>
-          <script src="assets/mw-materiau.js"></script>
-          <script src="assets/mw-courbe.js"></script>
-          <script src="assets/mw-etapes.js"></script>
-          <script src="assets/mw-playground.js"></script>
+          <script>
+          (function () {
+            var css = document.querySelector('link[href*="meca-widgets.css"]');
+            var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
+            var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
+              "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+              "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+              "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js"];
+            window.MW_DEFER_START = true;
+            files.forEach(function (f, i) {
+              var s = document.createElement("script");
+              s.src = base + f; s.async = false;
+              if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+              document.body.appendChild(s);
+            });
+          })();
+          </script>

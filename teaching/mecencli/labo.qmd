@@ -1,7 +1,9 @@
 ---
-title: "Playground"
-subtitle: "Les mêmes objets que dans le cours, cette fois avec des nombres"
-description: ""
+title: "Labo numérique"
+subtitle: "Les objets du cours, cette fois avec des nombres"
+description: "Contraintes, transformation et loi de Hooke : on tape des valeurs dans les matrices et on lit la réponse."
+aliases:
+  - playground.html
 ---
 
 Dans les chapitres, les figures n'affichent que des symboles. Ici, au contraire, **on tape des nombres dans les matrices** et on regarde la réponse : forme déformée, flèches, valeurs calculées.
@@ -129,4 +131,22 @@ La loi de Hooke prédit une compression d'environ $-42$ kPa dans les deux direct
 ::: {.callout-tip}
 ## Pour aller plus loin
 Un matériau **anisotrope** (tendon, os) a plus de paramètres : voir la matrice de Hooke selon les symétries au [chapitre 6](06-comportement.qmd). Les **grandes déformations** des tissus mous demandent des lois hyperélastiques (même chapitre).
+:::
+
+## 4. Cartographies avec des nombres {#cartographies}
+
+Les figures précédentes décrivent un état **homogène**. Dans un organe, contraintes et déformations varient d'un point à l'autre ([chapitre 2](02-contraintes.qmd#cartographies)). Cette figure calcule, avec vos paramètres, quatre solutions exactes de l'élasticité linéaire : une artère sous pression (Lamé), une plaque trouée — un trou de vis dans l'os (Kirsch) —, un os long en flexion, et l'appui d'un relief arrondi sur un tissu mou (contact de Hertz).
+
+::: {.meca widget="cartographie" nombres="oui"}
+**À essayer.** Pour l'artère, tapez votre pression artérielle (en mmHg) et comparez la loi de Laplace au calcul exact. Pour la plaque trouée, survolez le bord du trou : $3\sigma_\infty$. Pour l'appui, cherchez la profondeur du cisaillement maximal.
+:::
+
+::: {.callout-note collapse="true"}
+## Hypothèses des quatre cas
+- **Artère** : tube long, épais, élastique linéaire isotrope, bloqué axialement (déformations planes) ; pression interne, paroi externe libre.
+- **Plaque trouée** : plaque mince (contraintes planes), très grande devant le trou ; on ne montre qu'une fenêtre autour du trou ; traction uniforme loin du trou.
+- **Flexion** : poutre sur deux appuis, force au milieu (théorie des poutres d'Euler-Bernoulli, cisaillement parabolique).
+- **Appui** : un corps arrondi, rigide, appuie sur un tissu semi-infini (déformations planes) ; la pression de contact suit le profil de Hertz $p(x) = p_0\sqrt{1 - x^2/a^2}$.
+
+Dans tous les cas, les déformations doivent rester petites pour que la solution soit exacte : un avertissement s'affiche sinon.
 :::

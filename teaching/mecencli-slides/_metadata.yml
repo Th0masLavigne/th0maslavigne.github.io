@@ -1,0 +1,186 @@
+# =====================================================================
+# Lecture slides of the MECENCLI course (revealjs), one deck per session.
+# Kept outside teaching/mecencli/ so that the course pages' html options
+# (teaching/mecencli/_metadata.yml) do not apply to the slides.
+# Template: the one of ~/Documents/presentations (title-slide partial,
+# resources/pages_style/styles.css), plus mecencli-slides.css for the
+# "Au tableau" (board) slides and the interactive figures of the course.
+# Shared options of the four decks; each deck sets its title, subtitle,
+# footer and title image.
+# =====================================================================
+lang: fr
+toc: false
+# French typography (non-breaking spaces before : ; ? !), as in the course pages
+filters:
+  - ../mecencli/assets/french-typo.lua
+number-sections: false
+format:
+  revealjs:
+    template-partials:
+      - resources/title-slide.html
+    css:
+      - resources/pages_style/styles.css
+      - ../mecencli/assets/meca-widgets.css
+      - resources/pages_style/mecencli-slides.css
+    logo: resources/logos/lms_alone.png
+    slide-number: c/t
+    transition: fade
+    width: 1920
+    height: 1080
+    margin: 0.04
+    min-scale: 0.2
+    max-scale: 2.0
+    hash-type: number
+    menu:
+      numbers: true
+    chalkboard: false          # the chalkboard layer would block the interactive figures
+    embed-resources: false     # decks are served by the website (shared libraries)
+    # Notations of the course (same macros as the online notes). The decks use
+    # the MathJax 2 of reveal.js: macros are given in a text/x-mathjax-config block.
+    include-in-header:
+      - text: |
+          <script type="text/x-mathjax-config">
+          // SVG output: the double underlines of the tensors are drawn by MathJax itself
+          // (the HTML output misplaced them in some browsers, e.g. Safari)
+          MathJax.Hub.Config({ menuSettings: { renderer: "SVG" }, SVG: { font: "TeX", blacker: 0 } });
+          MathJax.Hub.Config({ TeX: { Macros: {
+            vect: ["\\vec{#1}", 1], tens: ["\\underline{\\underline{#1}}", 1], Id: "\\underline{\\underline{1}}",
+            trans: ["{}^{t}\\mkern2mu #1", 1], grad: "\\nabla", dive: "\\operatorname{div}", tr: "\\operatorname{tr}"
+          } } });
+          </script>
+    # Loader of the interactive figures (same as the course pages)
+    include-after-body:
+      - text: |
+          <script>
+          (function () {
+            var css = document.querySelector('link[href*="meca-widgets.css"]');
+            var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
+            var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
+              "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+              "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+              "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
+            window.MW_DEFER_START = true;
+            files.forEach(function (f, i) {
+              var s = document.createElement("script");
+              s.src = base + f; s.async = false;
+              if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+              document.body.appendChild(s);
+            });
+          })();
+          </script>
+          <script>
+          // Board drawings: arrow above the vectors (<tspan class="vec">) and double underline
+          // under the tensors (<tspan class="tens">), as in the notation of the course.
+          // The marks are measured on the rendered glyphs, once the slide is shown.
+          (function () {
+            var NS = "http://www.w3.org/2000/svg";
+            function charIndex(text, el) {
+              var w = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), n, i = 0;
+              while ((n = w.nextNode())) { if (el.contains(n)) return i; i += n.textContent.length; }
+              return -1;
+            }
+            function mark(el) {
+              var text = el.closest("text"), len = el.textContent.length, i0 = text ? charIndex(text, el) : -1;
+              if (i0 < 0 || !len) return;
+              var a, b;
+              try { a = text.getExtentOfChar(i0); b = text.getExtentOfChar(i0 + len - 1); } catch (e) { return; }
+              if (!a.width) return;
+              var fs = parseFloat(getComputedStyle(el).fontSize) || 30, x0 = a.x + .1 * fs, x1 = b.x + b.width + .02 * fs, d;
+              var base = a.y + .8 * a.height;          // approximate baseline
+              if (el.classList.contains("tens")) {
+                var y = base + .16 * fs;
+                d = "M" + (a.x + .05 * fs) + "," + y + " L" + x1 + "," + y + " M" + (a.x + .05 * fs) + "," + (y + .13 * fs) + " L" + x1 + "," + (y + .13 * fs);
+              } else {
+                var ya = base - .78 * fs, h = .16 * fs;
+                d = "M" + x0 + "," + ya + " L" + x1 + "," + ya + " M" + (x1 - h) + "," + (ya - .7 * h) + " L" + x1 + "," + ya + " L" + (x1 - h) + "," + (ya + .7 * h);
+              }
+              var p = el._mark;
+              if (!p) { p = document.createElementNS(NS, "path"); p.setAttribute("class", "vecmark"); text.parentNode.insertBefore(p, text.nextSibling); el._mark = p; }
+              p.setAttribute("d", d);
+              p.style.stroke = getComputedStyle(text).fill;
+              p.style.strokeWidth = Math.max(1.5, .06 * fs) + "px";
+            }
+            function run(slide) {
+              if (!slide) return;
+              slide.querySelectorAll("svg .vec, svg .tens").forEach(mark);
+            }
+            function start() {
+              if (!window.Reveal) return setTimeout(start, 200);
+              var go = function () { run(Reveal.getCurrentSlide()); };
+              Reveal.on("ready", go); Reveal.on("slidechanged", function (e) { run(e.currentSlide); });
+              if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+              go();
+            }
+            start();
+          })();
+          </script>
+
+title-slide-attributes:
+  data-state: "hide-ui"
+
+# ---- template variables (same values as the user's other decks) ----
+title-config:
+  sidebar-width: "100px"
+  title-image-size: "420px"
+  logo-height: "65px"
+  content-logo-height: "80px"
+  title-color: "#031C59"
+  card-red: "#D66547"
+  card-blue: "#031C59"
+  sidebar-color: "#D66547"
+  circle-header: "#fff700"
+  orcid-color: "#A6CE39"
+  bg-light: "#F9F9F9"
+  bg-light-red: "#FFF5F5"
+  text-main: "#1A1A1A"
+  text-muted: "#666666"
+  subtitle-accent: "#B08D07"
+  border-main: "#DDDDDD"
+  success-green: "#27AE60"
+  error-red: "#ff968e"
+  title-size: "58pt"
+  subtitle-size: "30pt"
+  author-size: "24pt"
+  footer-size: "16pt"
+  header-size: "40pt"
+  fs-subtitle-silde: "28pt"
+  fs-tiny: "13pt"
+  fs-footnote: "14pt"
+  fs-small: "15pt"
+  fs-p-sm: "16pt"
+  fs-base: "20pt"
+  fs-p-lg: "22pt"
+  fs-h6: "24pt"
+  fs-h4: "26pt"
+  fs-h3: "28pt"
+  fs-h2: "30pt"
+  fs-h5: "32pt"
+  fs-h1: "34pt"
+  fs-display-xs: "36pt"
+  fs-display-sm: "40pt"
+  fs-display-md: "55pt"
+  fs-display-lg: "60pt"
+  fs-display-xl: "80pt"
+  fs-display-xxl: "110pt"
+  icon-sm: "24px"
+  icon-md: "40px"
+  icon-lg: "60px"
+  icon-xl: "70px"
+  icon-xxl: "80px"
+
+email: "thomas.lavigne@polytechnique.edu"
+custom-funding: "MECENCLI · filière clinique · École polytechnique"
+logos:
+  - "resources/logos/lms_alone.png"
+  - "resources/logos/cnrs.png"
+  - "resources/logos/ip_paris.png"
+author:
+  - name: "Thomas Lavigne"
+    attributes:
+      presenter: true
+    orcid: "0000-0003-2690-3542"
+    affiliations:
+      - ref: 1
+affiliations:
+  - id: 1
+    name: "Laboratoire de Mécanique des Solides, UMR 7649, CNRS, École polytechnique, Institut Polytechnique de Paris, Palaiseau, France"

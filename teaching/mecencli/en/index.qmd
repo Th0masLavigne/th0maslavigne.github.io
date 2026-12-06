@@ -1,0 +1,78 @@
+---
+title: "Introduction to Continuum Mechanics"
+subtitle: "Strains, stresses and the behaviour of tissues — MECENCLI, École polytechnique"
+description: "Interactive course notes: an introduction to continuum mechanics (stresses, strains, constitutive laws) for students of the clinical track."
+toc: false
+---
+
+::: {.page-intro}
+These notes accompany the continuum mechanics course of the clinical track. They follow the sessions: **stresses**, **strains**, **the mechanical problem**, **constitutive laws**, then **growth and remodelling** of living tissues.
+:::
+
+## How to use these notes
+
+The framed figures are **interactive**. In the chapters, you do not set numbers: you **pull on the arrows of the drawing** (forces or displacements imposed on the boundary) and watch **which terms of the matrix light up**. Only symbols ($\sigma_{xx}$, $C_{xy}$…), zeros and signs: the aim is to understand the structure before computing.
+
+::: {.meca widget="contraintes-2d" boutons="non"}
+Try it now: pull the green arrow on the right to the right (tension), then upwards (shear).
+:::
+
+The **colour maps** show what stresses and strains become when they vary from point to point (pressurised artery, screw hole in bone, bending, pressing on soft tissue).
+
+To work with numbers:
+
+- the [numerical lab](labo.qmd): type values into the matrices and read the response;
+- [Exercises](entrainement/index.qmd): interactive problem sets (multiple-choice questions, calculations to fill in, checked answers, foldable solutions) built on clinical cases;
+- the **lecture slides** (left menu, in French), with the parts worked out on the board.
+
+## A case study: the artery
+
+From one chapter to the next, we come back to the same object: **an artery**, pressurised at every heartbeat.
+
+| Chapter | What the artery teaches us |
+|:--|:--|
+| 1 | The lumen is a **boundary**; the wall (intima, media, adventitia) is a continuum — provided the right scale is chosen |
+| 2 | The pressure is held by a **circumferential stress** $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace's law; $p$: pressure, $r_i$: inner radius, $h$: wall thickness) |
+| 3 | The radius increases, the wall gets thinner: stretches $\lambda_\theta$, $\lambda_r$, and $J \approx 1$ |
+| 4 | 10 to 50 % stretch: **small strains are no longer enough** |
+| 5 | Pressure on the inner wall, neighbouring tissues outside, axial stretch: the **boundary conditions** |
+| 6 | Two families of collagen fibres: **J-shaped** curve, **anisotropy**, **viscoelasticity** |
+| 7 | A cut artery **springs open**: residual stresses, growth and remodelling (hypertension, aneurysm) |
+
+## Course outline
+
+| | Chapter | What you learn |
+|:-:|:--|:--|
+| 1 | [Introduction](01-introduction.qmd) | Why biomechanics; what a continuum is |
+| 2 | [Stresses](02-contraintes.qmd) | Stress vector, tensor $\tens{\sigma}$, principal directions, von Mises, colour maps |
+| 3 | [Strains](03-deformations.qmd) | Transformation, gradient $\tens{F}$, right Cauchy-Green tensor $\tens{C}$ |
+| 4 | [Small transformations](04-petites-transformations.qmd) | The strain tensor $\tens{\varepsilon}$ and its limits |
+| 5 | [The mechanical problem](05-probleme-mecanique.qmd) | Boundary conditions, tests, measuring the properties of a tissue |
+| 6 | [Constitutive laws](06-comportement.qmd) | Elasticity, J-shaped curve, viscoelasticity, anisotropy, hyperelasticity |
+| 7 | [Growth and remodelling](07-croissance-remodelage.qmd) | Residual stresses, volumetric growth, homeostasis |
+| L | [Numerical lab](labo.qmd) | The same objects with numbers: $\tens{\sigma}$, $\tens{F}$, Hooke's law |
+| Ex | [Exercises](entrainement/index.qmd) | Six interactive problem sets, from the Achilles tendon to the screw in bone |
+| A | [Mathematical tools](annexe-outils-math.qmd) | Vectors, matrices, matrix-vector product, gradient |
+
+## Notation
+
+| Object | Notation | Example |
+|:--|:--|:--|
+| Scalar | plain letter | $J$, $\lambda$ |
+| Vector | arrow | $\vect{n}$, $\vect{T}$, $\vect{u}$ |
+| Second-order tensor ($3\times3$ matrix) | double underline | $\tens{\sigma}$, $\tens{F}$, $\tens{C}$ |
+| Component | indices | $\sigma_{xy}$ = row $x$, column $y$ |
+| Transpose | left superscript | $\trans{\tens{F}}$ |
+| Identity | $\Id$ | $\Id = \begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}$ |
+| Reference / current configuration | capitals / lower case | $\vect{X}$, $\vect{E}_x$ / $\vect{x}$, $\vect{e}_x$ |
+| Angles | $\theta$: orientation of a facet, polar coordinate; $\gamma$: shear | $\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y$; $2\varepsilon_{xy} \simeq \gamma$ |
+| Acceleration | $\vect{a}$ | $\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}$ |
+
+::: {.callout-tip}
+## The mathematics we need
+Everything boils down to a few operations: dot product, product of a matrix by a vector, transpose, eigenvalues, derivative and divergence. They are recalled (and animated) in the [appendix](annexe-outils-math.qmd).
+:::
+
+## Credits
+
+This material builds on the MECENCLI course of **Jean-Marc Allain** (Solid Mechanics Laboratory, École polytechnique), from which it takes its outline and the figures of the introduction. Figures redrawn from a publication, or reused under a free licence, give their source in their caption.

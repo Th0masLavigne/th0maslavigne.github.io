@@ -82,24 +82,24 @@
   }
 
   const CLASSES = {
-    isotrope: { label: "Isotrope", n: 2,
-      what: "mêmes propriétés dans toutes les directions (matrice extracellulaire peu organisée, gels, beaucoup de polymères)",
-      rel: { souplesse: "$G = \\frac{E}{2(1 + ν)}$ : seuls $E$ et $ν$ sont indépendants", rigidite: "$λ$, $μ$ : coefficients de Lamé ($μ = G$)" } },
-    transverse: { label: "Isotrope transverse", n: 5,
-      what: "une direction privilégiée (ici les fibres selon $x$ : tendon, ligament, os long), propriétés identiques dans le plan perpendiculaire $(y, z)$",
-      rel: { souplesse: "plan transverse isotrope : $G_t = \\frac{E_t}{2(1 + ν_t)}$", rigidite: "plan transverse isotrope : $C_44 = \\frac{C_22 − C_23}{2}$" } },
-    orthotrope: { label: "Orthotrope", n: 9,
-      what: "trois directions privilégiées perpendiculaires (fibres dans deux directions, structures en couches, os cortical)",
-      rel: { souplesse: "symétrie de la matrice : $\\frac{ν_xy}{E_x} = \\frac{ν_yx}{E_y}$", rigidite: "9 coefficients $C_ij$ indépendants" } },
-    anisotrope: { label: "Anisotrope", n: 21,
-      what: "aucune symétrie particulière — ou un matériau orthotrope regardé hors de ses axes (fibres obliques)",
-      rel: { souplesse: "matrice symétrique : $S_ij = S_ji$, 21 coefficients", rigidite: "matrice symétrique : $C_ij = C_ji$, 21 coefficients" } }
+    isotrope: { label: MW.T("Isotrope"), n: 2,
+      what: MW.T("mêmes propriétés dans toutes les directions (matrice extracellulaire peu organisée, gels, beaucoup de polymères)"),
+      rel: { souplesse: MW.T("$G = \\frac{E}{2(1 + ν)}$ : seuls $E$ et $ν$ sont indépendants"), rigidite: MW.T("$λ$, $μ$ : coefficients de Lamé ($μ = G$)") } },
+    transverse: { label: MW.T("Isotrope transverse"), n: 5,
+      what: MW.T("une direction privilégiée (ici les fibres selon $x$ : tendon, ligament, os long), propriétés identiques dans le plan perpendiculaire $(y, z)$"),
+      rel: { souplesse: MW.T("plan transverse isotrope : $G_t = \\frac{E_t}{2(1 + ν_t)}$"), rigidite: MW.T("plan transverse isotrope : $C_44 = \\frac{C_22 − C_23}{2}$") } },
+    orthotrope: { label: MW.T("Orthotrope"), n: 9,
+      what: MW.T("trois directions privilégiées perpendiculaires (fibres dans deux directions, structures en couches, os cortical)"),
+      rel: { souplesse: MW.T("symétrie de la matrice : $\\frac{ν_xy}{E_x} = \\frac{ν_yx}{E_y}$"), rigidite: MW.T("9 coefficients $C_ij$ indépendants") } },
+    anisotrope: { label: MW.T("Anisotrope"), n: 21,
+      what: MW.T("aucune symétrie particulière — ou un matériau orthotrope regardé hors de ses axes (fibres obliques)"),
+      rel: { souplesse: MW.T("matrice symétrique : $S_ij = S_ji$, 21 coefficients"), rigidite: MW.T("matrice symétrique : $C_ij = C_ji$, 21 coefficients") } }
   };
 
   MW.register("symetries-materiau", function (root, opts, U) {
     let cls = CLASSES[U.attr(root, "classe", "")] ? U.attr(root, "classe", "") : "isotrope";
     let form = U.attr(root, "forme", "souplesse") === "rigidite" ? "rigidite" : "souplesse";
-    const F = U.frame(root, "Loi de Hooke : la matrice selon les symétries du matériau", "Survolez un coefficient de la matrice");
+    const F = U.frame(root, MW.T("Loi de Hooke : la matrice selon les symétries du matériau"), MW.T("Survolez un coefficient de la matrice"));
     F.draw.style.flexBasis = "170px"; F.draw.style.maxWidth = "200px";
     F.panel.style.flexBasis = "480px";
 
@@ -127,17 +127,17 @@
           const x = S0 + 10 + ((k * 37) % 120), y = S0 + 10 + ((k * 53) % 120), a = k * 2.399;
           fiber(x, y, x + 13 * Math.cos(a), y + 13 * Math.sin(a), 2.2, "var(--mw-muted)");
         }
-        U.setSvgText(cap, "aucune direction privilégiée");
+        U.setSvgText(cap, MW.T("aucune direction privilégiée"));
       } else if (cls === "transverse") {           // fibres along x
         for (let k = 0; k < 9; k++) fiber(S0, S0 + 10 + k * 15, S1, S0 + 10 + k * 15, 3);
-        U.setSvgText(cap, "fibres selon x");
+        U.setSvgText(cap, MW.T("fibres selon x"));
       } else if (cls === "orthotrope") {           // two perpendicular families (different densities)
         for (let k = 0; k < 9; k++) fiber(S0, S0 + 10 + k * 15, S1, S0 + 10 + k * 15, 3);
         for (let k = 0; k < 5; k++) fiber(S0 + 14 + k * 28, S0, S0 + 14 + k * 28, S1, 2, "var(--mw-neg)");
-        U.setSvgText(cap, "deux familles ⊥ de fibres");
+        U.setSvgText(cap, MW.T("deux familles ⊥ de fibres"));
       } else {                                      // oblique fibres
         for (let k = -16; k < 9; k++) fiber(S0 + k * 18, S1, S0 + k * 18 + 280, S1 - 162, 3);
-        U.setSvgText(cap, "fibres obliques");
+        U.setSvgText(cap, MW.T("fibres obliques"));
       }
     }
 
@@ -171,12 +171,12 @@
         Rv.set(i, 0, { html: form === "souplesse" ? sig : eps, state: "plain", quiet: true });
       }
       const C = CLASSES[cls];
-      info.innerHTML = "<div><b>" + C.label + "</b> : <b>" + C.n + " paramètres</b> indépendants</div><div>" + mix(U, C.rel[form]) + "</div>";
+      info.innerHTML = "<div><b>" + C.label + "</b> : <b>" + C.n + MW.T(" paramètres</b> indépendants</div><div>") + mix(U, C.rel[form]) + "</div>";
       legend.innerHTML = form === "souplesse"
-        ? "<span style='--c:var(--mw-pos)'>1/E : allongement</span><span style='--c:var(--mw-neg)'>−ν/E : effet Poisson</span><span style='--c:var(--mw-shear)'>1/G : glissement</span>" +
-          (cls === "anisotrope" ? "<span style='--c:var(--mw-c3)'>couplages traction–cisaillement</span>" : "")
-        : "<span style='--c:var(--mw-pos)'>raideur directe</span><span style='--c:var(--mw-neg)'>couplage entre directions</span><span style='--c:var(--mw-shear)'>cisaillement</span>" +
-          (cls === "anisotrope" ? "<span style='--c:var(--mw-c3)'>couplages traction–cisaillement</span>" : "");
+        ? MW.T("<span style='--c:var(--mw-pos)'>1/E : allongement</span><span style='--c:var(--mw-neg)'>−ν/E : effet Poisson</span><span style='--c:var(--mw-shear)'>1/G : glissement</span>") +
+          (cls === "anisotrope" ? MW.T("<span style='--c:var(--mw-c3)'>couplages traction–cisaillement</span>") : "")
+        : MW.T("<span style='--c:var(--mw-pos)'>raideur directe</span><span style='--c:var(--mw-neg)'>couplage entre directions</span><span style='--c:var(--mw-shear)'>cisaillement</span>") +
+          (cls === "anisotrope" ? MW.T("<span style='--c:var(--mw-c3)'>couplages traction–cisaillement</span>") : "");
       status.innerHTML = C.label + " : " + mix(U, C.what) + ".";
       drawMicro();
       Array.prototype.forEach.call(rowC.children, function (b) { b.classList.toggle("active", b.dataset.k === cls); });
@@ -193,22 +193,22 @@
       if (form === "souplesse") {
         if (k === "d") {
           const law = fr && fr[1] === "1" ? "ε_" + AX[i] + " = \\frac{σ_" + AX[i] + "}{" + fr[2] + "}" : "ε_" + AX[i] + " = " + t + " σ_" + AX[i];
-          txt = v + " : sous " + sj + " seul, la direction tirée s’allonge : " + U.fm(itl(law)) + (fr ? " (" + U.fm(itl(fr[2])) + " : module d’Young dans cette direction)." : ".");
+          txt = v + MW.T(" : sous ") + sj + MW.T(" seul, la direction tirée s’allonge : ") + U.fm(itl(law)) + (fr ? " (" + U.fm(itl(fr[2])) + MW.T(" : module d’Young dans cette direction).") : ".");
         } else if (k === "p") {
           const nu = fr ? fr[1].replace("−", "") : "";
-          txt = v + " : sous " + sj + ", la direction " + U.fm(itl(AX[i][0])) + " se <b>raccourcit</b> (effet Poisson" + (nu ? ", coefficient " + U.fm(nu) : "") + "). Même terme de l’autre côté de la diagonale : la matrice est symétrique.";
+          txt = v + MW.T(" : sous ") + sj + MW.T(", la direction ") + U.fm(itl(AX[i][0])) + MW.T(" se <b>raccourcit</b> (effet Poisson") + (nu ? MW.T(", coefficient ") + U.fm(nu) : "") + MW.T("). Même terme de l’autre côté de la diagonale : la matrice est symétrique.");
         } else if (k === "g") {
-          txt = v + " : un cisaillement " + si + " produit un glissement " + U.fm("2ε_" + AX[i]) + (fr ? " (" + U.fm(itl(fr[2])) + " : module de cisaillement)." : ".");
+          txt = v + MW.T(" : un cisaillement ") + si + MW.T(" produit un glissement ") + U.fm("2ε_" + AX[i]) + (fr ? " (" + U.fm(itl(fr[2])) + MW.T(" : module de cisaillement).") : ".");
         } else if (k === "c") {
           txt = (i < 3) !== (j < 3)
-            ? v + " : <b>couplage traction–cisaillement</b> — " + sj + " produit aussi " + U.fm(epsName(i)) + ", et " + si + " produit " + U.fm(epsName(j)) + ". Tirer fait alors glisser le matériau : c’est le cas quand les fibres sont obliques par rapport aux axes."
-            : v + " : <b>couplage entre deux cisaillements</b> — " + sj + " produit aussi le glissement " + U.fm(epsName(i)) + ".";
+            ? v + MW.T(" : <b>couplage traction–cisaillement</b> — ") + sj + MW.T(" produit aussi ") + U.fm(epsName(i)) + MW.T(", et ") + si + MW.T(" produit ") + U.fm(epsName(j)) + MW.T(". Tirer fait alors glisser le matériau : c’est le cas quand les fibres sont obliques par rapport aux axes.")
+            : v + MW.T(" : <b>couplage entre deux cisaillements</b> — ") + sj + MW.T(" produit aussi le glissement ") + U.fm(epsName(i)) + ".";
         } else {
-          txt = "0 : " + sj + " ne produit aucune " + U.fm(epsName(i)) + (i >= 3 || j >= 3 ? " — dans les axes du matériau, traction et cisaillement ne sont pas couplés." : ".");
+          txt = "0 : " + sj + MW.T(" ne produit aucune ") + U.fm(epsName(i)) + (i >= 3 || j >= 3 ? MW.T(" — dans les axes du matériau, traction et cisaillement ne sont pas couplés.") : ".");
         }
       } else {
-        if (k === "0") txt = "0 : la déformation " + U.fm(epsName(j)) + " ne crée pas de contrainte " + si + ".";
-        else txt = v + " : contrainte " + si + " créée par la déformation " + U.fm(epsName(j)) + (k === "c" ? " — couplage traction–cisaillement." : ".");
+        if (k === "0") txt = MW.T("0 : la déformation ") + U.fm(epsName(j)) + MW.T(" ne crée pas de contrainte ") + si + ".";
+        else txt = v + MW.T(" : contrainte ") + si + MW.T(" créée par la déformation ") + U.fm(epsName(j)) + (k === "c" ? MW.T(" — couplage traction–cisaillement.") : ".");
       }
       status.innerHTML = txt;
       M.cells.forEach(function (r, a) { r.forEach(function (cc, b) { cc.classList.toggle("focus", a === i && b === j); cc.classList.toggle("ring", a === j && b === i && i !== j); }); });
@@ -228,8 +228,8 @@
     const rowC = F.buttons(F.foot, Object.keys(CLASSES).map(function (k) { return { label: CLASSES[k].label, click: function () { cls = k; render(); } }; }));
     Array.prototype.forEach.call(rowC.children, function (b, i) { b.dataset.k = Object.keys(CLASSES)[i]; });
     const rowF = F.buttons(F.foot, [
-      { label: "Souplesse : " + "ε = S·σ", click: function () { form = "souplesse"; render(); } },
-      { label: "Rigidité : " + "σ = C·ε", click: function () { form = "rigidite"; render(); } }
+      { label: MW.T("Souplesse : ") + "ε = S·σ", click: function () { form = "souplesse"; render(); } },
+      { label: MW.T("Rigidité : ") + "σ = C·ε", click: function () { form = "rigidite"; render(); } }
     ]);
     rowF.children[0].dataset.k = "souplesse"; rowF.children[1].dataset.k = "rigidite";
     render();

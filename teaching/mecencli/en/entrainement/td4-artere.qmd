@@ -1,0 +1,129 @@
+---
+title: "Exercise 4 — The pressurised artery"
+subtitle: "Boundary conditions, Laplace's law, Lamé's solution, hypertension and aneurysm"
+description: "Interactive problem set: stresses in the aortic wall, Laplace's law and Lamé's exact solution, wall thickening in hypertension, wall stress in an aneurysm."
+---
+
+::: {.td-meta}
+[≈ 1 h]{} [Chapters [2](../02-contraintes.qmd), [5](../05-probleme-mecanique.qmd) and [7](../07-croissance-remodelage.qmd)]{} [Laplace · Lamé · boundary conditions · homeostasis]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** Descending thoracic aorta of an adult: inner radius $r_i = 12$ mm, wall thickness $h = 2$ mm, systolic pressure $p = 120$ mmHg. We look at a cross-section, far from the branches.
+:::
+
+## 1. The data of the problem
+
+Pressure in kilopascals (1 mmHg ≈ 133.3 Pa): $p =$ []{.rep v="16.0" tol="1%" u="kPa"}
+
+::: {.qcm}
+Which boundary conditions best describe the wall?
+
+- [x] Inner wall: $\vect{T} = -p\,\vect{n}$; outer wall: $\vect{T} \approx \vect{0}$; ends: imposed axial stretch.
+- [ ] Inner wall: $\vect{u} = \vect{0}$; outer wall: $\vect{T} = -p\,\vect{n}$.
+- [ ] Inner and outer walls: $\vect{T} = -p\,\vect{n}$.
+
+::: {.explication}
+The blood **pushes** on the inner wall (imposed stress vector, normal, pointing away from the centre of the vessel: $\vect{n}$ is the outward normal of the wall, which points into the lumen, hence the minus sign). Outside, the neighbouring tissues hold the aorta little: almost free boundary. The aorta is attached and stretched along its axis: $\lambda_z$ is imposed.
+:::
+:::
+
+## 2. Laplace's law (thin wall)
+
+Circumferential stress: $\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h} =$ []{.rep v="96" tol="2%" u="kPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution (to redo on the board)
+![](../../images/laplace-equilibre-en.svg){fig-alt="Half ring of wall isolated above a cutting plane: pressure p on the inner wall, force sigma theta theta h L pointing down on each of the two cut faces" width="440"}
+
+Isolate a half-tube of length $L$: the pressure pushes with a resultant $p \times 2r_i \times L$; the two cut sections hold with $2\,\sigma_{\theta\theta}\,h\,L$. Hence $\sigma_{\theta\theta} = p\,r_i/h = 16 \times 12/2 = 96$ kPa, **six times** the pressure. Note that this result does **not depend on the material**: it is a pure equilibrium balance.
+:::
+
+## 3. Thick wall: Lamé's solution
+
+For an elastic tube of inner radius $r_i$ and outer radius $r_e = r_i + h$, the exact solution, at radius $r$ ($r_i \le r \le r_e$), is
+$$
+\sigma_{rr} = A - \frac{B}{r^2}, \qquad \sigma_{\theta\theta} = A + \frac{B}{r^2}, \qquad A = \frac{p\,r_i^2}{r_e^2 - r_i^2}, \quad B = \frac{p\,r_i^2 r_e^2}{r_e^2 - r_i^2}.
+$$
+It satisfies the boundary conditions, $\sigma_{rr}(r_i) = -p$ (the blood pressure) and $\sigma_{rr}(r_e) = 0$ (free edge), and local equilibrium, which reads in polar coordinates (result admitted) $\dfrac{\mathrm{d}\sigma_{rr}}{\mathrm{d}r} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0$.
+
+- On the inner wall ($r = r_i$): $\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} =$ []{.rep v="104.6" tol="1%" u="kPa"}
+- On the outer wall ($r = r_e$): $\sigma_{\theta\theta} = \dfrac{2\,p\,r_i^2}{r_e^2 - r_i^2} =$ []{.rep v="88.6" tol="1%" u="kPa"}
+- On the inner wall: $\sigma_{rr} =$ []{.rep v="-16" tol="1%" u="kPa"}
+
+::: {.meca widget="cartographie" cas="artere" nombres="oui" p="120" a="12" h="2" E="500" nu="0.45" choix="non"}
+**Explore.** Display $\sigma_{\theta\theta}$, $\sigma_{rr}$ then $\sigma_{VM}$; hover over the wall to read the values. Double the thickness $h$: the difference between Laplace and Lamé increases. Finally look at $\varepsilon_{\theta\theta}$: about 19 % — outside small strains.
+:::
+
+::: {.qcm}
+What should we retain from the comparison?
+
+- [x] Laplace slightly underestimates the maximum stress: 96 kPa instead of 104.6 kPa, i.e. 8 % below the exact value (which is 9 % above Laplace); the error grows with $h/r_i$.
+- [ ] Laplace always overestimates the stress.
+- [ ] $\sigma_{rr}$ is of the same order as $\sigma_{\theta\theta}$.
+
+::: {.explication}
+$\sigma_{\theta\theta}$ varies from 105 to 89 kPa across the thickness; Laplace gives the mean (96 kPa). $|\sigma_{rr}|$ varies from 16 kPa to 0: six times smaller. For a thin wall, the stress state is almost a circumferential (and axial) tension: the wall works like a **membrane**.
+:::
+:::
+
+::: {.qcm}
+Does the chosen Young's modulus ($E = 500$ kPa) change the stresses computed by Lamé?
+
+- [x] No: for a homogeneous, linear elastic tube, the distribution of stresses does not depend on $E$; $E$ only changes the strains.
+- [ ] Yes: a stiffer wall carries more stress.
+- [ ] Yes, but only $\sigma_{rr}$.
+
+::: {.explication}
+Change $E$ in the figure: the stresses do not move, the strains (and the deformed shape) do. Yet equilibrium alone does not set these stresses: the thick tube is **statically indeterminate** ([chapter 5](../05-probleme-mecanique.qmd)). Equilibrium only gives one relation between $\sigma_{rr}$ and $\sigma_{\theta\theta}$; their distribution through the thickness depends on the material. It does not depend on $E$ here because the material is **homogeneous and linear**: with two layers of different stiffness, or a nonlinear law, it would change. On the other hand, the **mean** of $\sigma_{\theta\theta}$ through the thickness, $p\,r_i/h$, is set by equilibrium alone: this is why Laplace's law works even for a very nonlinear wall. One only needs the **deformed** geometry (radius and thickness under pressure).
+:::
+:::
+
+## 4. Hypertension and remodelling
+
+The systolic pressure rises to 160 mmHg.
+
+- New pressure: $p =$ []{.rep v="21.33" tol="1%" u="kPa"}; stress (Laplace, same geometry): $\sigma_{\theta\theta} =$ []{.rep v="128" tol="1%" u="kPa"}
+- According to **homeostasis**, the wall thickens until $\sigma_{\theta\theta} = 96$ kPa is recovered. Required thickness: $h =$ []{.rep v="2.667" tol="1%" u="mm"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$h = \dfrac{p\,r_i}{\sigma_0} = \dfrac{21.33 \times 12}{96} \approx 2.67$ mm: a one-third thickening, proportional to the pressure. This is what is observed in chronic hypertension (thickening of the media), over weeks to months.
+:::
+
+## 5. The aneurysm
+
+An abdominal aortic aneurysm has a radius $r_i = 25$ mm and a thinned wall, $h = 1.5$ mm, under a pressure of 120 mmHg.
+
+Wall stress (Laplace): $\sigma_{\theta\theta} =$ []{.rep v="266.7" tol="1%" u="kPa"}
+
+::: {.meca widget="cartographie" cas="artere" nombres="oui" p="120" a="25" h="1.5" E="500" nu="0.45" choix="non"}
+The same figure for the aneurysm.
+:::
+
+::: {.qcm}
+In practice, surgery for an abdominal aortic aneurysm is considered from a **diameter** of about 5.5 cm. What does mechanics say about this criterion?
+
+- [ ] It is exact: rupture occurs at a given diameter.
+- [x] It is consistent with Laplace ($\sigma_{\theta\theta}$ grows with $r_i$), but incomplete: thickness, shape of the aneurysm and wall strength vary from one patient to another.
+- [ ] It has nothing to do with mechanics.
+
+::: {.explication}
+Rupture occurs when the local stress exceeds the local **strength** of the wall. The diameter is an easy-to-measure indicator of the stress, but two aneurysms of the same diameter can have very different stresses (thickness, curvature, thrombus) and strengths. Hence the research on estimating the wall stress by simulation from the patient's imaging.
+:::
+:::
+
+::: {.qcm}
+In the figure, $\varepsilon_{\theta\theta}$ exceeds 10 %. What should we think of it?
+
+- [x] The stresses (equilibrium balance) remain good orders of magnitude, but the strains computed by linear elasticity are not reliable.
+- [ ] The whole calculation is wrong.
+- [ ] Nothing: 10 % is still small.
+
+::: {.explication}
+Beyond a few per cent, large transformations and a hyperelastic law are needed (J-shaped curve, fibres: [chapter 6](../06-comportement.qmd)). The stresses depend mainly on the deformed geometry; the strains depend strongly on the constitutive law.
+:::
+:::

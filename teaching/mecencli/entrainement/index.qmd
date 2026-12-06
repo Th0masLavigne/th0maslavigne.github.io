@@ -1,0 +1,35 @@
+---
+title: "Je m'entraîne"
+subtitle: "Six TD interactifs, à faire seul ou ensemble en séance"
+description: "TD interactifs de mécanique des milieux continus pour la filière clinique : QCM, calculs à compléter avec vérification, cartographies, cas cliniques."
+toc: false
+---
+
+::: {.page-intro}
+Chaque TD part d'une **situation clinique** et la traite avec les outils du cours. On y trouve des **QCM**, des **calculs à compléter** (la réponse est vérifiée), des **cartographies** à explorer et des **solutions détaillées** à déplier.
+:::
+
+## Mode d'emploi
+
+- **QCM** : cochez puis cliquez « Vérifier » ; « Voir la réponse » affiche la bonne réponse et l'explication.
+- **Calculs** : tapez votre résultat dans la case (virgule ou point, `2e-3` accepté), puis **Entrée** ou ✓. La tolérance est de quelques pour cent ; un message signale une erreur de signe ou de puissance de 10 (souvent une unité). « ? » affiche la valeur attendue.
+- **Solutions** : les encadrés « Solution » se déplient ; essayez d'abord !
+- **En séance** : la barre en haut de chaque TD permet de tout vérifier, de **montrer toutes les réponses** d'un coup (pour une correction collective au tableau) ou de recommencer.
+
+Les données sont des **ordres de grandeur** réalistes, arrondis pour les calculs ; elles ne remplacent pas les valeurs mesurées chez un patient.
+
+## Les TD
+
+| TD | Situation | Notions | Chapitres |
+|:-:|:--|:--|:-:|
+| [1](td1-contraintes.qmd) | Le tendon d'Achille pendant la course | contrainte, facette inclinée, contraintes principales, von Mises | 2 |
+| [2](td2-deformations.qmd) | Un patch de peau suivi par trois marqueurs | $\tens{F}$ à partir de mesures, $\tens{C}$, dilatations, glissement, $J$ | 3 |
+| [3](td3-petites-grandes.qmd) | L'os, l'avant-bras qui tourne, le cartilage et l'artère | $\tens{\varepsilon}$ ou $\tens{e}$ ? petits déplacements ≠ petites déformations | 4 |
+| [4](td4-artere.qmd) | L'artère sous pression, l'hypertension et l'anévrisme | conditions aux limites, loi de Laplace, solution de Lamé, homéostasie | 2, 5, 7 |
+| [5](td5-identification.qmd) | Un essai de traction sur un tendon, une relaxation | courbe en J, module, contrainte vraie, néo-hookéen, Zener | 6 |
+| [6](td6-concentration.qmd) | La vis dans l'os | concentration de contraintes, déviation des contraintes, remodelage | 2, 7 |
+
+::: {.callout-tip}
+## Avec des nombres, librement
+Le [labo numérique](../labo.qmd) permet de vérifier n'importe quel calcul de contraintes, de transformation ou de loi de Hooke, et d'explorer les cartographies avec vos propres valeurs.
+:::

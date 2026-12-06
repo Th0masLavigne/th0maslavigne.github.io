@@ -1,6 +1,8 @@
 # MECENCLI course — maintenance guide
 
-Interactive course notes (in French) on continuum mechanics for the clinical track.
+Interactive course notes on continuum mechanics for the clinical track, in French (`teaching/mecencli/`)
+and in English (`teaching/mecencli/en/`), with interactive problem sets (`entrainement/`) and the lecture
+slides of the four sessions (`../mecencli-slides/`).
 Published with the rest of the site at `https://th0maslavigne.github.io/teaching/mecencli/`.
 
 ```bash
@@ -13,14 +15,88 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 |------|------|
 | `index.qmd` | course home page (plan, notations) |
 | `01-…qmd` → `07-…qmd`, `annexe-…qmd` | one page per chapter |
-| `playground.qmd` | « Playground » page: the same objects with numbers typed by the student (widgets `pg-*`) |
-| `_metadata.yml` | options shared by the course pages: French, typography filter, table of contents, LaTeX macros, loading of the figures |
+| `labo.qmd` | « Labo numérique » page (formerly `playground.qmd`, the old URL redirects): the same objects with numbers typed by the student (widgets `pg-*`, numeric colour maps) |
+| `entrainement/` | « Je m'entraîne »: `index.qmd` + six problem sets `td1-…` → `td6-…` (QCM, checked numeric answers, solutions, colour maps) |
+| `en/` | English version: **same file names** as the French pages (the FR ⇄ EN switch relies on it), `en/_metadata.yml` sets `lang: en` |
+| `images/intro/` | published figures of the introduction (from the original deck), with their sources in `README.md`; used by chapter 1 (FR, EN) and session 1 |
+| `images/*.svg` | schematics of the chapters and problem sets (Mohr, von Mises, Laplace, local equilibrium, inflating artery, fibres, opening angle, TD 2 markers), FR + `-en`; scripts in `images/intro/scripts/` (`schemas.py`, `von_mises.py`, `schemas_meca.py`), table in `images/intro/README.md` |
+| `../mecencli-slides/` | revealjs decks `seance-1.qmd` → `seance-4.qmd` (kept outside this folder so that the html options below do not apply to them), template in `resources/` |
+| `_metadata.yml` | options shared by the course pages (FR and EN): French, typography filter, table of contents, LaTeX macros, **loader of the figures** (it finds the folder of `meca-widgets.css` and loads `assets/*.js` in order, whatever the depth of the page) |
+| `assets/mw-i18n.js` | English texts of the figures: `MW.T("texte")` in a widget → looked up here on English pages |
+| `assets/mw-td.js` | QCM, numeric answers and toolbar of the problem sets |
+| `assets/lang-switch.js` | the FR ⇄ EN toggle (two flag buttons) at the top of the left sidebar; links to the same page in the other language |
 | `assets/meca-widgets.css` | all the styles of the figures (colours = variables at the top, dark mode included) |
 | `assets/mw-core.js` | shared helpers + start-up (load first) |
 | `assets/mw-<name>.js` | one file per interactive figure |
-| `assets/mw-playground.js` | the three numerical playgrounds (`pg-*`) and their shared helpers (editable matrices, number formatting) |
+| `assets/mw-playground.js` | the three widgets of the numerical lab (`pg-*`) and their shared helpers (editable matrices, number formatting) |
 
-The menu on the left is the `sidebar` block in `../../_quarto.yml`.
+The menus on the left are the two `sidebar` blocks (`mecencli`, `mecencli-en`) in `../../_quarto.yml`.
+The scripts are listed in `resources` of `../../_quarto.yml` (`teaching/mecencli/assets/*.js`) because they are
+loaded dynamically: Quarto cannot discover them in the pages.
+
+## English version
+
+- Each French page has an English twin with the same file name in `en/`; links between pages are relative, so they
+  work unchanged. Add the English file to the `mecencli-en` sidebar.
+- Texts of the figures: wrap every displayed French string in `MW.T("…")` and add `"French": "English"` to
+  `assets/mw-i18n.js`, or give both directly: `MW.T("texte", "text")` (used in the newer widgets). Missing entries
+  are reported in the browser console and shown in French. On English pages the French spacing before `:` is removed
+  automatically and numbers use a decimal point (`MW.DEC`).
+
+## Problem sets (« Je m'entraîne »)
+
+```markdown
+::: {.td-outils}
+:::                                   ← toolbar: check all, show all answers, start again, score
+
+::: {.qcm}
+Question (Markdown, maths allowed)
+
+- [ ] wrong answer
+- [x] right answer                    ← one [x]: radio buttons; several: checkboxes
+
+::: {.explication}
+Shown after a correct answer or « Voir la réponse ».
+:::
+:::
+
+$\sigma =$ []{.rep v="57.14" tol="2%" u="MPa"}   ← numeric answer (tol "2%" relative or "0.01" absolute)
+```
+
+Solutions: ordinary `::: {.callout-tip collapse="true"}` blocks with `## Solution`.
+
+## Lecture slides
+
+`../mecencli-slides/_metadata.yml` holds the template variables (same title-slide partial and `styles.css` as the
+decks in `~/Documents/presentations`), the MathJax macros and the loader of the figures. Course-specific styles are in
+`resources/pages_style/mecencli-slides.css`. Rules kept on every slide:
+
+- **one grid**: the title at the same height on every slide, the content aligned on the title text (`--inset`), two
+  columns `{.columns}` with widths 55 % / 40 % (or 52 / 43 for a table), top-aligned; one set of font sizes
+  (`--fs-text` body, `--fs-box` boxes and tables, `--fs-source` sources);
+- **boxes**: `::: {.fil}` (red, case study « Cas d'étude : l'artère » / remark), `::: {.encart}` (navy, definition), `::: {.warning-box}`,
+  `::: {.eval-card}` — same geometry;
+- **no repetition around a board**: a slide before a board only asks the question (or shows real images), the board
+  gives the answer; no recap slide after a board (it goes to « À retenir »); a figure that replays a board is left to
+  the online notes (e.g. `coupure`, `composantes-3d`, `conditions-limites`);
+- board slides: `## Title {.tableau background-color="#17352a"}`; inside, `::: {.etapes}` (drawing left, derivation
+  right), chalk colours `[…]{.craie-jaune}` (`-bleue`, `-rose`, `-verte`, `-orange`), framed result `[…]{.encadre}`;
+  inline SVG drawings with classes `trait`, `trait-j/-b/-r/-v/-o`, `plein-…`, `pointille`, wrapped in
+  `<g class="fragment custom trace">` so that they draw themselves step by step;
+- **axes on every drawing**: a static group drawn first, bottom-left corner
+  (`<path class="axe" …/><path class="axe-f" …/><text class="axe-t">x</text>`), `E_x, E_y` for the reference
+  configuration (session 2), `x, y` (and `z` ⊙ out of the plane) elsewhere, local bases (`e_r`, `e_θ`) drawn on the body;
+- figure slides: `## Title {.figure}` + `::: {.meca widget="…"}` (captions are hidden in the slides, the drawing is
+  capped at 600 px high so that the buttons stay above the footer);
+- published figures: `<div class="photos c2|c3">` of `<figure class="photo">` (with `<span class="source">`), image
+  cards `<div class="cartes-photo">`, zoom between scales `<div class="zoom">`; files and sources in
+  `images/intro/` (see `images/intro/README.md`);
+- `::: {.qcm}` works in the slides as on the pages; `::: {.recap}`, `::: {.objectifs-slide}`;
+- formulas: the MathJax 2 of reveal.js with its **SVG output** (`menuSettings.renderer` in `_metadata.yml`): the double
+  underline of the tensors is drawn by MathJax itself, whatever the browser and its fonts; boxes side by side on a
+  slide get the same height (`:has()` rule), photos sit in frames of one size per row and are never cropped.
+
+Title images: `resources/scripts/title_images.py` (matplotlib, same colour maps as the figures).
 
 ## Add or edit a chapter
 
@@ -54,6 +130,10 @@ French typography is automatic: write normal spaces before `:` `;` `?` `!` and i
 `assets/french-typo.lua` turns them into non-breaking spaces and keeps the punctuation that follows a
 formula (`$C_{xy}$…),`) on the same line. The texts of the figures get the same treatment (`mw-core.js`).
 
+Display equations: `assets/display-math.lua` cuts a paragraph around each `$$ … $$`, so that the
+line just before an equation (often ending with « : ») is the last line of its own paragraph and is never
+stretched by the justified text (Safari did).
+
 LaTeX macros available in every page (defined in `_metadata.yml`):
 `\vect{n}` (vector), `\tens{\sigma}` (double underline), `\Id` (identity), `\trans{\tens{F}}` (transpose),
 `\grad`, `\dive`, `\tr`.
@@ -69,8 +149,9 @@ div is shown as a caption under the figure.
 :::
 ```
 
-The figures never display numbers: only symbols (σ_xx, C_xy…), zeros and signs. **Exception: the `pg-*`
-widgets of the playground page**, where the student types numbers in the matrices (see the second table).
+The figures never display numbers: only symbols (σ_xx, C_xy…), zeros and signs. **Exceptions: the `pg-*`
+widgets of the numerical lab**, where the student types numbers in the matrices (see the second table), and
+`cartographie` with `nombres="oui"`.
 
 | `widget=` | What the student does | Options |
 |-----------|----------------------|---------|
@@ -82,19 +163,23 @@ widgets of the playground page**, where the student types numbers in the matrice
 | `deformations-2d` | drags the corners of a square (and translates / rotates it) → F, C light up; click a term of C to see its meaning | `epsilon="oui"` (compares ε and e, warns for large rotations), `boutons="non"` |
 | `gradient-symetrique` | steps from ∇u to ε = ½(∇u + ᵗ∇u), the terms move | `indices="xyz"` for 3D |
 | `conditions-limites` | hovers the zones of the boundary of a body (clamped, pressure, sliding support, free) → the condition is written below | — |
-| `essais` | classical tests with their boundary conditions; drags the imposed forces → σ and the analytical displacement field (deformed sample over the dashed reference; u arrows at a few material points, set per test in `marks`) | `essai="traction\|biaxial\|cisaillement\|flexion"` (initial test) |
+| `essais` | classical tests with their boundary conditions; drags the imposed forces → σ and the analytical displacement field (deformed sample over the dashed reference; u arrows at a few material points, set per test in `marks`); optional colour map of σ_xx, σ_yy, σ_xy, σ_VM | `essai="traction\|biaxial\|cisaillement\|flexion"` (initial test), `carte="sxx\|syy\|sxy\|vm"` |
+| `cartographie` | colour maps of stress and strain fields from exact solutions: pressurised artery (Lamé, plane strain), plate with a hole / screw hole (Kirsch), beam in bending, cantilever (`cas="console"`, femoral neck / Wolff, not in the row of case buttons), rounded body pressing on a soft tissue (Hertz); component buttons (σ_xx… σ_θθ, σ_VM, τ_max, ε…), colour bar, local tensor under the cursor (Cartesian and polar), deformed shape, principal directions; the load is dragged (symbols) or typed (`nombres="oui"`: values, key results such as Laplace vs Lamé, 3σ∞, τ_max = 0.30 p0) | `cas="artere\|plaque-trouee\|flexion\|console\|indentation"`, `encastrement="droite"` (console clamped on the right, free end on the left, as the femoral neck: ch7 and slides s4), `champ="stt"`, `choix="non"`, `nombres="oui"`, `deformee="oui"`, `directions="oui"`, numeric parameters (`p` mmHg, `a`, `h`, `E`, `nu`, `s`, `F`, `L`, `b`, `q`, `c`) |
+| `viscoelasticite` | Kelvin–Voigt, Maxwell, Zener: creep, relaxation, cycles (hysteresis loop, rate slider) with the rheological sketch | `modele="kelvin\|maxwell\|zener"`, `essai="fluage\|relaxation\|cycles"` |
+| `mesures` | four tests on tissues, animated: tendon traction, biaxial, inflation of an artery, indentation; the experiment and the curve are drawn together, then what is identified on the curve (toe, slope, rupture, model fit); « On impose / On mesure / On en tire / Limites » under it; replays when it comes into view (ch5, slides s3) | `essai="traction\|biaxial\|gonflement\|indentation"` |
+| `elastographie` | strain elastography: the probe presses (drag on the image, slider, ▶ palpate); B-mode speckle that follows the tissue and elastogram (strain in colour); stiff nodule (almost invisible in B mode), soft lesion (cyst), homogeneous tissue; strain ratio vs true contrast. Scalar model div(E grad u) = 0 solved once (SOR), qualitative (ch5, slides s3) | `cas="nodule\|kyste\|homogene"` |
 | `symetries-materiau` | switches isotropic / transversely isotropic / orthotropic / anisotropic: the 6×6 Hooke matrix (Voigt) fills with typical coefficients (1/E, −ν/E, 1/G… or λ+2μ, λ, μ, C_ij); hover a coefficient for its meaning | `classe="…"`, `forme="souplesse\|rigidite"` |
 | `courbe-tissu` | pulls a sample: collagen fibres uncrimp (J-curve) or, for an elastomer, coiled chains uncoil between cross-links (S-curve); point on the curve | `materiau="polymere"` |
 | `etapes` | step-by-step story; `croissance`: F_g (incompatible), F_e (residual stresses), then the growth law run in time until σ = σ0 | `scenario="precontrainte"` or `scenario="croissance"` |
 
-Playground widgets (`assets/mw-playground.js`, page `playground.qmd`). Every matrix starts at rest
+Numerical-lab widgets (`assets/mw-playground.js`, page `labo.qmd`). Every matrix starts at rest
 (σ = 0, F = 1, ε = 0). Typing: comma or dot, ↑ / ↓ = one step (Shift: ×10). Hovering a computed value shows the
 calculation with the numbers. Lists in options are separated by `;` or spaces (`sigma="10 ; 0 ; 5"`).
 
 | `widget=` | What the student types → sees | Options |
 |-----------|-------------------------------|---------|
 | `pg-contraintes` | σ (2×2, kPa) → stress vectors on the faces, a facet of angle θ (input, slider or drag) with T = σ·n, σ_n, τ; principal stresses and directions; Mohr circle; von Mises and τ_max (plane stress) | `sigma="xx ; xy ; yy"`, `theta="30"`, `unite="kPa"` |
-| `pg-transformation` | F or ∇u (2×2) → deformed square, grid, circle → ellipse, sides a = F·E_x and b = F·E_y with their angle; J, C, λ_x, λ_y, glissement θ, λ_I, λ_II; e = ½(C − 1) versus ε, size of ∇u (small or not) | `F="xx ; xy ; yx ; yy"` |
+| `pg-transformation` | F or ∇u (2×2) → deformed square, grid, circle → ellipse, sides a = F·E_x and b = F·E_y with their angle; J, C, λ_x, λ_y, glissement γ, λ_I, λ_II; e = ½(C − 1) versus ε, size of ∇u (small or not) | `F="xx ; xy ; yx ; yy"` |
 | `pg-hooke` | E, ν, then σ (forces) **or** ε (displacements), plane stress → the other tensor, ε_zz, tr ε, energy ψ = ½ σ:ε; deformed sample (true scale or ×10…×1000), imposed / required forces and displacements | `E="100"`, `nu="0,3"`, `mode="sigma\|epsilon"`, `sigma="…"`, `epsilon="…"`, `unite="kPa"` |
 
 Buttons « Envoyer … » pass σ (pg-contraintes ↔ pg-hooke) or ε (pg-transformation → pg-hooke) to the first figure
@@ -119,8 +204,12 @@ of that kind on the same page; they are hidden when there is none.
    })();
    ```
 
-2. Add `<script src="assets/mw-mafigure.js"></script>` in `_metadata.yml` (after `mw-core.js`).
+2. Add `"mw-mafigure.js"` to the list of files of the loader in `_metadata.yml` (and in `../mecencli-slides/_metadata.yml`
+   if it is used in the slides). Wrap its displayed texts in `MW.T("…", "English")`.
 3. Use it with `::: {.meca widget="ma-figure"}`.
+
+Every element passed to `U.drag` can also be moved with the arrow keys (Shift: larger steps) and gets a
+focus outline; `U.tween` skips animations when the system asks for reduced motion. Keep both when writing a figure.
 
 Helpers are documented at the top of `assets/mw-core.js` (`U.fm` writes `σ_xx`, `\vec{T}`, `\tens{σ}`,
 `\frac{a}{b}`, `\sqrt{…}` as HTML; `U.svgText` does the same inside a drawing). Cell states for the

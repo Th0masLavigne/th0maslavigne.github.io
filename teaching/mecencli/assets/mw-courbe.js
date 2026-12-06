@@ -21,7 +21,7 @@
 
   MW.register("courbe-tissu", function (root, opts, U) {
     let mat = U.attr(root, "materiau", "tissu") === "polymere" ? "poly" : "tissu";
-    const F = U.frame(root, "Essai de traction sur un tissu mou", "↔ Tirez le bord droit de l'échantillon");
+    const F = U.frame(root, MW.T("Essai de traction sur un tissu mou"), MW.T("↔ Tirez le bord droit de l'échantillon"));
     const W = 640, Hh = 300;
     const svg = F.svg(W, Hh);
     F.draw.style.maxWidth = "680px"; F.draw.style.flexBasis = "100%";
@@ -101,7 +101,7 @@
     const fArrow = U.arrow(svg, "", "var(--mw-T)");
     const fLab = U.svgText(svg, 0, 0, "F", { vec: true, color: "var(--mw-T)" });
     const handle = U.handle(svg, "var(--mw-u)");
-    U.svgText(svg, wallX + L0 / 2, y0 + h + 22, "L₀ au repos", { cls: "ui" });
+    U.svgText(svg, wallX + L0 / 2, y0 + h + 22, MW.T("L₀ au repos"), { cls: "ui" });
     const l0Tick = U.s("line", { x1: wallX + L0, x2: wallX + L0, y1: y0 + h + 2, y2: y0 + h + 14, class: "ref" }, svg);
 
     /* ---------- curve panel ---------- */
@@ -127,13 +127,13 @@
       if (mat === "tissu") {
         zone1.setAttribute("x", px0); zone1.setAttribute("width", 0.45 * pw);
         zone2.setAttribute("x", px0 + 0.45 * pw); zone2.setAttribute("width", 0.55 * pw);
-        U.setSvgText(z1Lab, "pied de courbe"); U.moveSvgText(z1Lab, px0 + 0.225 * pw, py0 - ph + 10);
-        U.setSvgText(z2Lab, "zone « linéaire »"); U.moveSvgText(z2Lab, px0 + 0.72 * pw, py0 - ph + 10);
+        U.setSvgText(z1Lab, MW.T("pied de courbe")); U.moveSvgText(z1Lab, px0 + 0.225 * pw, py0 - ph + 10);
+        U.setSvgText(z2Lab, MW.T("zone « linéaire »")); U.moveSvgText(z2Lab, px0 + 0.72 * pw, py0 - ph + 10);
       } else {
         zone1.setAttribute("x", px0 + 0.3 * pw); zone1.setAttribute("width", 0.4 * pw);
         zone2.setAttribute("x", px0 + 0.7 * pw); zone2.setAttribute("width", 0.3 * pw);
-        U.setSvgText(z1Lab, "plateau"); U.moveSvgText(z1Lab, px0 + 0.5 * pw, py0 - ph + 10);
-        U.setSvgText(z2Lab, "rigidification"); U.moveSvgText(z2Lab, px0 + 0.85 * pw, py0 - ph + 10);
+        U.setSvgText(z1Lab, MW.T("plateau")); U.moveSvgText(z1Lab, px0 + 0.5 * pw, py0 - ph + 10);
+        U.setSvgText(z2Lab, MW.T("rigidification")); U.moveSvgText(z2Lab, px0 + 0.85 * pw, py0 - ph + 10);
       }
       fibers.forEach(function (fb) { fb.el.style.display = mat === "tissu" ? "" : "none"; });
       gP.style.display = mat === "poly" ? "" : "none";
@@ -172,10 +172,10 @@
           fb.el.style.stroke = amp < 0.3 ? "var(--mw-pos)" : "var(--mw-muted)";
           fb.el.style.strokeWidth = amp < 0.3 ? 2.6 : 1.8;
         });
-        if (x < 0.06) status.innerHTML = "Au repos, les fibres de collagène sont <b>ondulées</b>. Tirez sur le bord droit (déplacement imposé " + U.fm("\\vec{u}") + ").";
-        else if (straight === 0) status.innerHTML = "<b>Pied de courbe</b> : on déplie les fibres sans les étirer → l'effort reste très faible (la matrice seule résiste).";
-        else if (straight < fibers.length) status.innerHTML = "<b>Recrutement</b> : " + straight + " fibre" + (straight > 1 ? "s" : "") + " sur " + fibers.length + " sont tendues (en rouge) → la raideur augmente progressivement.";
-        else status.innerHTML = "<b>Toutes les fibres sont tendues</b> : la réponse devient quasi linéaire. Plus loin, les fibres commencent à rompre.";
+        if (x < 0.06) status.innerHTML = MW.T("Au repos, les fibres de collagène sont <b>ondulées</b>. Tirez sur le bord droit (déplacement imposé ") + U.fm("\\vec{u}") + ").";
+        else if (straight === 0) status.innerHTML = MW.T("<b>Pied de courbe</b> : on déplie les fibres sans les étirer → l'effort reste très faible (la matrice seule résiste).");
+        else if (straight < fibers.length) status.innerHTML = MW.T("<b>Recrutement</b> : ") + straight + MW.T(" fibre") + (straight > 1 ? "s" : "") + MW.T(" sur ") + fibers.length + MW.T(" sont tendues (en rouge) → la raideur augmente progressivement.");
+        else status.innerHTML = MW.T("<b>Toutes les fibres sont tendues</b> : la réponse devient quasi linéaire. Plus loin, les fibres commencent à rompre.");
       } else {
         clipR.setAttribute("x", wallX); clipR.setAttribute("y", yc); clipR.setAttribute("width", Lc); clipR.setAttribute("height", hc);
         let taut = 0;
@@ -192,10 +192,10 @@
           c.el.style.strokeWidth = tight ? 2.6 : 1.7;
         });
         nodes.forEach(function (nd, k) { const q = nodeXY(nd, lam); dots[k].setAttribute("cx", q[0]); dots[k].setAttribute("cy", q[1]); });
-        if (x < 0.06) status.innerHTML = "Un élastomère : des chaînes de polymère <b>pelotonnées</b>, reliées entre elles par des points de réticulation (●). Tirez sur le bord droit.";
-        else if (x < 0.3) status.innerHTML = "Les points de réticulation s'écartent, les chaînes commencent à se dérouler. Elles tendent à revenir en pelote (agitation thermique) : réponse initiale assez raide.";
-        else if (x < 0.7) status.innerHTML = "<b>Plateau</b> : les chaînes continuent de se dérouler et de s'orienter selon la traction ; l'effort augmente peu.";
-        else status.innerHTML = "<b>Rigidification</b> : les chaînes orientées selon la traction sont presque tendues entre deux points de réticulation" + (taut ? " (en rouge)" : "") + " ; il faut maintenant étirer les chaînes elles-mêmes → l'effort remonte vite.";
+        if (x < 0.06) status.innerHTML = MW.T("Un élastomère : des chaînes de polymère <b>pelotonnées</b>, reliées entre elles par des points de réticulation (●). Tirez sur le bord droit.");
+        else if (x < 0.3) status.innerHTML = MW.T("Les points de réticulation s'écartent, les chaînes commencent à se dérouler. Elles tendent à revenir en pelote (agitation thermique) : réponse initiale assez raide.");
+        else if (x < 0.7) status.innerHTML = MW.T("<b>Plateau</b> : les chaînes continuent de se dérouler et de s'orienter selon la traction ; l'effort augmente peu.");
+        else status.innerHTML = MW.T("<b>Rigidification</b> : les chaînes orientées selon la traction sont presque tendues entre deux points de réticulation") + (taut ? MW.T(" (en rouge)") : "") + MW.T(" ; il faut maintenant étirer les chaînes elles-mêmes → l'effort remonte vite.");
       }
     }
     U.drag(handle.g, svg, function (p) {
@@ -203,9 +203,9 @@
       render();
     });
     const b = F.buttons(F.foot, [
-      { label: "Tissu conjonctif (peau, tendon)", click: function (e) { mat = "tissu"; setActive(e); drawCurve(); render(); } },
-      { label: "Élastomère (polymère)", click: function (e) { mat = "poly"; setActive(e); drawCurve(); render(); } },
-      { label: "▶ Animer l'essai", click: function () { const a = x; U.tween(U.reduceMotion() ? 1 : 3500, function (k) { x = k; render(); }); } }
+      { label: MW.T("Tissu conjonctif (peau, tendon)"), click: function (e) { mat = "tissu"; setActive(e); drawCurve(); render(); } },
+      { label: MW.T("Élastomère (polymère)"), click: function (e) { mat = "poly"; setActive(e); drawCurve(); render(); } },
+      { label: MW.T("▶ Animer l'essai"), click: function () { const a = x; U.tween(U.reduceMotion() ? 1 : 3500, function (k) { x = k; render(); }); } }
     ]);
     function setActive(e) { Array.prototype.forEach.call(b.children, function (c, k) { if (k < 2) c.classList.toggle("active", c === e); }); }
     setActive(b.children[mat === "tissu" ? 0 : 1]);

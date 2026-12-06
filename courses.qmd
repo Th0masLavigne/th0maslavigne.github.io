@@ -15,17 +15,21 @@ Open teaching material for my courses: interactive course notes and tutorials, f
 
 ::::: {.teaching-card .reveal}
 ::: {.card-text}
-### Continuum mechanics for clinicians (MECENCLI)
-[École polytechnique — clinical track | Course notes in French]{.card-subtitle}
+### Introduction to Continuum Mechanics (MECENCLI)
+[École polytechnique — clinical track & Master BME | Course notes in French and English]{.card-subtitle}
 
-Introduction to stresses, strains, boundary conditions and constitutive laws of soft tissues, for students of the clinical track. The figures are interactive: students pull on the arrows of a drawing (imposed forces or displacements) and watch which terms of the stress or strain matrix light up, with symbols only (σ<sub>xx</sub>, C<sub>xy</sub>…), no numbers.
+Introduction to stresses, strains, boundary conditions and constitutive laws of soft tissues, built around a clinical case study (the artery). The figures are interactive: in the chapters, students pull on the arrows of a drawing and watch which terms of the stress or strain matrix light up (symbols only); colour maps show stress and strain fields (pressurised artery, screw hole in bone, bending, contact); a numerical lab and six interactive problem sets (multiple-choice questions, checked calculations, clinical cases) bring in the numbers.
 
 -   Stresses, strains, small strains
--   Boundary conditions and classical tests
--   Constitutive laws, growth and remodelling of living tissues
+-   Boundary conditions, classical tests, measuring tissue properties
+-   Constitutive laws (elasticity, viscoelasticity, hyperelasticity), growth and remodelling of living tissues
+-   Lecture slides for each session, with the derivations done on the board
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:shapes >}} Open the course (FR)](teaching/mecencli/index.qmd){.btn .btn-primary .btn-sm}
+[{{< iconify fa6-solid:language >}} English version](teaching/mecencli/en/index.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:pen-to-square >}} Exercises (FR)](teaching/mecencli/entrainement/index.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Slides (FR)](teaching/mecencli-slides/seance-1.qmd){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::

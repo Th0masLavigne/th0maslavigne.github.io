@@ -21,8 +21,8 @@
 
   MW.register("deformations-2d", function (root, opts, U) {
     const withEps = U.yes(U.attr(root, "epsilon", "non"));
-    const F = U.frame(root, "Déformez le carré : tirez sur les flèches",
-      "↔ extrémités des flèches · intérieur = translation · ⟳ = rotation");
+    const F = U.frame(root, MW.T("Déformez le carré : tirez sur les flèches"),
+      MW.T("↔ extrémités des flèches · intérieur = translation · ⟳ = rotation"));
 
     /* ---------- state: x = t + F·X  (X in units of the side L) ---------- */
     let Fm = [[1, 0], [0, 1]];
@@ -38,8 +38,8 @@
     // axes
     U.arrow(svg, "", "var(--mw-ink)").set(30, 350, 78, 350, { head: 8 });
     U.arrow(svg, "", "var(--mw-ink)").set(30, 350, 30, 302, { head: 8 });
-    U.svgText(svg, 88, 350, "E_x", { anchor: "start", cls: "small" });
-    U.svgText(svg, 30, 292, "E_y", { cls: "small" });
+    U.svgText(svg, 88, 350, "E_x", { vec: true, anchor: "start", cls: "small" });
+    U.svgText(svg, 30, 292, "E_y", { vec: true, cls: "small" });
     // reference square
     const ref = U.s("polygon", { class: "ref", points: [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (p) { const q = toS(p); return q.join(","); }).join(" ") }, svg);
     const refLab = [["A", 0, 0, -12, 14], ["B", 1, 0, 10, 14], ["D", 1, 1, 10, -8], ["C", 0, 1, -12, -8]].map(function (r) {
@@ -160,16 +160,16 @@
     }
     if (U.attr(root, "boutons", "oui") !== "non") {
       F.buttons(F.foot, [
-        { label: "Translation", click: function () { goTo([[1, 0], [0, 1]], [0.55, 0.3]); } },
-        { label: "Rotation", click: function () {
+        { label: MW.T("Translation"), click: function () { goTo([[1, 0], [0, 1]], [0.55, 0.3]); } },
+        { label: MW.T("Rotation"), click: function () {
           const a = 0.5, c = Math.cos(a), s = Math.sin(a);
           // rotate about the centre of the square
           goTo({ rot: a }, [0.5 - (c * 0.5 - s * 0.5), 0.5 - (s * 0.5 + c * 0.5)]);
         } },
-        { label: "Étirement selon x", click: function () { goTo([[1.5, 0], [0, 0.85]], [0, 0]); } },
-        { label: "Compression selon y", click: function () { goTo([[1.08, 0], [0, 0.6]], [0, 0]); } },
-        { label: "Glissement", click: function () { goTo([[1, 0.55], [0, 1]], [0, 0]); } },
-        { label: "↺ Repos", click: function () { goTo([[1, 0], [0, 1]], [0, 0]); } }
+        { label: MW.T("Étirement selon x"), click: function () { goTo([[1.5, 0], [0, 0.85]], [0, 0]); } },
+        { label: MW.T("Compression selon y"), click: function () { goTo([[1.08, 0], [0, 0.6]], [0, 0]); } },
+        { label: MW.T("Glissement"), click: function () { goTo([[1, 0.55], [0, 1]], [0, 0]); } },
+        { label: MW.T("↺ Repos"), click: function () { goTo([[1, 0], [0, 1]], [0, 0]); } }
       ]);
     }
 
@@ -212,7 +212,7 @@
         MC.cell(i, j).classList.toggle("focus", !!(focus && focus[0] === i && focus[1] === j));
       }
       const J = Fm[0][0] * Fm[1][1] - Fm[0][1] * Fm[1][0];
-      const Jtxt = Math.abs(J - 1) < 0.04 ? "= 1 : l'aire est conservée" : (J > 1 ? "&gt; 1 : l'aire augmente" : "&lt; 1 : l'aire diminue");
+      const Jtxt = Math.abs(J - 1) < 0.04 ? MW.T("= 1 : l'aire est conservée") : (J > 1 ? MW.T("&gt; 1 : l'aire augmente") : MW.T("&lt; 1 : l'aire diminue"));
       Jline.innerHTML = U.fm("J = det \\tens{F} = \\sqrt{det \\tens{C}}") + " &nbsp;" + Jtxt;
 
       let warn = "";
@@ -227,8 +227,8 @@
           MEps.set(i, j, { html: z2 ? "0" : U.fm(nEp[i][j]), state: z2 ? "zero" : (i === j ? (Ep[i][j] > 0 ? "pos" : "neg") : "shear") });
           if (z1 !== z2 || Math.abs(E[i][j] - Ep[i][j]) > 0.08) mismatch = true;
         }
-        if (mismatch) warn = "<br><span class='mw-pill warn'>attention</span> " + U.fm("\\tens{ε}") + " et " + U.fm("\\tens{e}") +
-          " ne coïncident plus : la transformation (ou la rotation) n'est <b>pas petite</b>, " + U.fm("\\tens{ε}") + " n'est plus valable.";
+        if (mismatch) warn = MW.T("<br><span class='mw-pill warn'>attention</span> ") + U.fm("\\tens{ε}") + MW.T(" et ") + U.fm("\\tens{e}") +
+          MW.T(" ne coïncident plus : la transformation (ou la rotation) n'est <b>pas petite</b>, ") + U.fm("\\tens{ε}") + MW.T(" n'est plus valable.");
       }
 
       // ---- geometric meaning of the focused term of C
@@ -238,8 +238,8 @@
         if (focus[0] === focus[1]) {
           (focus[0] === 0 ? vA : vB).g.classList.add("glow");
           const nm = focus[0] === 0 ? "x" : "y";
-          status.innerHTML = U.fm("C_" + nm + nm + " = λ_" + nm + "^2 = (ℓ_" + nm + "/L_" + nm + ")^2") + " : dilatation (au carré) du segment initialement selon " +
-            U.fm("\\vec{E}_" + nm) + " (flèche " + (nm === "x" ? "verte" : "rose") + "). " + U.fm("C_" + nm + nm) + " = 1 : longueur inchangée.";
+          status.innerHTML = U.fm("C_" + nm + nm + " = λ_" + nm + "^2 = (ℓ_" + nm + "/L_" + nm + ")^2") + MW.T(" : dilatation (au carré) du segment initialement selon ") +
+            U.fm("\\vec{E}_" + nm) + MW.T(" (flèche ") + (nm === "x" ? MW.T("verte") : MW.T("rose")) + "). " + U.fm("C_" + nm + nm) + MW.T(" = 1 : longueur inchangée.");
         } else {
           const p0 = S[0], u1 = [S[1][0] - p0[0], S[1][1] - p0[1]], u2 = [S[3][0] - p0[0], S[3][1] - p0[1]];
           const a1 = Math.atan2(u1[1], u1[0]), a2 = Math.atan2(u2[1], u2[0]), r = 30;
@@ -248,10 +248,10 @@
           arc.setAttribute("d", "M" + q1.join(",") + " A" + r + "," + r + " 0 0," + (da > 0 ? 1 : 0) + " " + q2.join(","));
           arc.style.display = "";
           const am = a1 + da / 2;
-          U.setSvgText(arcLab, "π/2 − θ"); arcLab.style.display = "";
+          U.setSvgText(arcLab, "π/2 − γ"); arcLab.style.display = "";
           U.moveSvgText(arcLab, p0[0] + (r + 26) * Math.cos(am), p0[1] + (r + 16) * Math.sin(am));
-          status.innerHTML = U.fm("C_xy") + " mesure le <b>glissement</b> : l'angle entre les deux flèches, droit au départ, vaut " + U.fm("π/2 − θ") +
-            " avec " + U.fm("sin θ = C_xy / \\sqrt{C_xx C_yy}") + ". " + U.fm("C_xy = 0") + " : l'angle reste droit.";
+          status.innerHTML = U.fm("C_xy") + MW.T(" mesure le <b>glissement</b> : l'angle entre les deux flèches, droit au départ, vaut ") + U.fm("π/2 − γ") +
+            MW.T(" avec ") + U.fm("sin γ = C_xy / \\sqrt{C_xx C_yy}") + ". " + U.fm("C_xy = 0") + MW.T(" : l'angle reste droit.");
         }
         return;
       }
@@ -259,15 +259,15 @@
       const Cid = [0, 1].every(function (i) { return [0, 1].every(function (j) { return isId(C[i][j], i, j); }); });
       const moved = Math.hypot(t[0], t[1]) > 0.04;
       let msg;
-      if (Fid && !moved) msg = "Configuration de référence : " + U.fm("\\tens{F} = \\tens{C} = \\tens{1}") + ". Tirez sur une flèche.";
-      else if (Fid) msg = "<b>Translation</b> : les points se déplacent (" + U.fm("\\vec{u} ≠ 0") + ") mais " + U.fm("\\tens{F} = \\tens{1}") + " → aucune déformation.";
-      else if (Cid) msg = "<b>Rotation de corps rigide</b> : " + U.fm("\\tens{F} ≠ \\tens{1}") + " (F contient la rotation) mais " + U.fm("\\tens{C} = \\tens{1}") + " → aucune déformation.";
+      if (Fid && !moved) msg = MW.T("Configuration de référence : ") + U.fm("\\tens{F} = \\tens{C} = \\tens{1}") + MW.T(". Tirez sur une flèche.");
+      else if (Fid) msg = MW.T("<b>Translation</b> : les points se déplacent (") + U.fm("\\vec{u} ≠ 0") + MW.T(") mais ") + U.fm("\\tens{F} = \\tens{1}") + MW.T(" → aucune déformation.");
+      else if (Cid) msg = MW.T("<b>Rotation de corps rigide</b> : ") + U.fm("\\tens{F} ≠ \\tens{1}") + MW.T(" (F contient la rotation) mais ") + U.fm("\\tens{C} = \\tens{1}") + MW.T(" → aucune déformation.");
       else {
         const parts = [];
-        if (!isId(C[0][0], 0, 0)) parts.push(C[0][0] > 1 ? "allongement selon x" : "raccourcissement selon x");
-        if (!isId(C[1][1], 1, 1)) parts.push(C[1][1] > 1 ? "allongement selon y" : "raccourcissement selon y");
-        if (!isId(C[0][1], 0, 1)) parts.push("glissement entre x et y");
-        msg = "<b>Déformation</b> : " + parts.join(", ") + ". Cliquez un terme de " + U.fm("\\tens{C}") + " pour le voir sur le dessin.";
+        if (!isId(C[0][0], 0, 0)) parts.push(C[0][0] > 1 ? MW.T("allongement selon x") : MW.T("raccourcissement selon x"));
+        if (!isId(C[1][1], 1, 1)) parts.push(C[1][1] > 1 ? MW.T("allongement selon y") : MW.T("raccourcissement selon y"));
+        if (!isId(C[0][1], 0, 1)) parts.push(MW.T("glissement entre x et y"));
+        msg = MW.T("<b>Déformation</b> : ") + parts.join(", ") + MW.T(". Cliquez un terme de ") + U.fm("\\tens{C}") + MW.T(" pour le voir sur le dessin.");
       }
       status.innerHTML = msg + warn;
     }

@@ -1,19 +1,41 @@
 ---
 title: "2. Contraintes"
 subtitle: "Les efforts à l'intérieur de la matière"
-description: "Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, équilibre local."
+description: "Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, cartographies, équilibre local, loi de Laplace."
 ---
+
+::: {.objectifs}
+À la fin de ce chapitre, vous savez :
+
+- distinguer une **force** d'une **contrainte**, et donner des ordres de grandeur dans les tissus ;
+- lire les composantes du tenseur $\tens{\sigma}$ et calculer le vecteur contrainte sur une facette quelconque ;
+- trouver contraintes et directions principales, et lire un cercle de Mohr ;
+- interpréter une cartographie de contrainte… et les limites de la contrainte de von Mises ;
+- retrouver la loi de Laplace $\sigma_{\theta\theta} \approx p\,r_i/h$ pour la paroi d'un vaisseau.
+:::
 
 ## Le vecteur contrainte
 
-Coupons (par la pensée) un objet chargé. Sur une petite **facette** de surface $\mathrm{d}S$, la matière située d'un côté exerce une force $\mathrm{d}\vect{F}$ sur la matière située de l'autre côté. On définit le **vecteur contrainte** :
+Coupons (par la pensée) un objet chargé en deux morceaux, et isolons l'un d'eux. Sur une petite **facette** de la coupure, de surface $\mathrm{d}S$, la matière de l'autre morceau exerce une force $\mathrm{d}\vect{F}$ sur le morceau isolé. On définit le **vecteur contrainte** :
 
 $$
 \vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S}
 \qquad \text{(une force par unité de surface, en pascals).}
 $$
 
-La facette est repérée par sa **normale** $\vect{n}$ : un vecteur perpendiculaire à la surface, sortant, et **unitaire** ($\lVert\vect{n}\rVert = 1$).
+La facette est repérée par sa **normale** $\vect{n}$ : un vecteur perpendiculaire à la surface, **unitaire** ($\lVert\vect{n}\rVert = 1$) et **sortant** du morceau isolé (il pointe vers la matière qui exerce la force). Avec cette convention, $\vect{T}\cdot\vect{n} > 0$ est une traction (le morceau isolé est tiré vers l'extérieur) et $\vect{T}\cdot\vect{n} < 0$ une compression.
+
+Une contrainte n'est **pas une force** : c'est une force **rapportée à la surface** sur laquelle elle s'exerce. La même force sur un tendon fin ou sur un tendon épais ne produit pas la même contrainte ; c'est la contrainte, et non la force, que le matériau « ressent » et qui le fait rompre.
+
+| Situation | Ordre de grandeur |
+|:--|:--|
+| Pression artérielle (120 mmHg) | 16 kPa |
+| Contrainte circonférentielle dans la paroi aortique | 100 kPa à 200 kPa |
+| Appui prolongé sur la peau (fesse en position assise) | 10 kPa à 30 kPa |
+| Tendon d'Achille en course | quelques dizaines de MPa |
+| Rupture de l'os cortical en traction | de l'ordre de 100 MPa |
+
+: Ordres de grandeur (1 Pa = 1 N/m², 1 MPa = 1 N/mm²). {.striped}
 
 ::: {.meca widget="coupure"}
 :::
@@ -58,7 +80,7 @@ $$
 - $\sigma_{xx}$ est la partie **normale** (perpendiculaire à la face) : on la note $\sigma_n$ ;
 - $\sigma_{yx}$ et $\sigma_{zx}$ forment la partie **tangentielle** (dans le plan de la face) : le **cisaillement** $\vect{\tau}$.
 
-Sur la face opposée, de normale $-\vect{e}_x$, on trouve $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$ : les deux faces sont tirées en sens opposés, le cube est en équilibre.
+Sur la face opposée, de normale $-\vect{e}_x$, on trouve $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$ : les deux faces sont tirées en sens opposés et, pour un état homogène, leurs forces s'annulent. C'est l'équilibre des **forces** ; celui des **moments** impose une condition de plus (paragraphe suivant).
 
 ::: {.meca widget="contraintes-2d"}
 **À essayer.** Tirez la flèche de droite vers la droite : seul $\sigma_{xx}$ s'allume. Tirez-la maintenant vers le haut : $\sigma_{yx}$ apparaît… et les faces du haut et du bas se chargent **toutes seules**. L'équilibre des moments du petit cube l'impose.
@@ -75,6 +97,11 @@ $$
 ::: {.callout-important}
 ## $\tens{\sigma}$ est symétrique
 Il n'y a que **6 composantes indépendantes** : 3 contraintes normales ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) et 3 cisaillements ($\sigma_{xy}, \sigma_{xz}, \sigma_{yz}$).
+:::
+
+::: {.callout-note collapse="true"}
+## Une hypothèse cachée : pas de « couples de contrainte »
+Le raisonnement suppose que la matière voisine n'exerce sur une facette **que des forces** (le vecteur contrainte), pas de petits **couples** répartis. C'est l'hypothèse du milieu continu classique (de Cauchy), excellente pour les tissus à l'échelle de l'organe. Des milieux « généralisés » (Cosserat), où la microstructure transmet des moments (réseaux de fibres très rigides en flexion, mousses), n'ont pas un tenseur des contraintes symétrique ; on ne les utilise pas dans ce cours.
 :::
 
 ## Que signifie chaque terme ?
@@ -142,7 +169,15 @@ La matière est comprimée de la même façon dans toutes les directions : c'est
 
 ## Facette inclinée : normale et cisaillement dépendent de l'orientation
 
-Reprenons la **traction simple** et regardons une facette inclinée à 45°, de normale $\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)$ et de vecteur tangent $\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)$ :
+Dans le plan $(x, y)$, une facette est repérée par l'**angle $\theta$** que fait sa normale avec $\vect{e}_x$ (compté de $\vect{e}_x$ vers $\vect{e}_y$) :
+
+$$
+\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y,
+$$
+
+où $\vect{t}$, la normale tournée de 90°, est tangente à la facette. Sur cette facette, la **contrainte normale** est $\sigma_n = \vect{T}\cdot\vect{n}$ et le **cisaillement** $\tau = \vect{T}\cdot\vect{t}$.
+
+Reprenons la **traction simple** et regardons la facette $\theta = 45°$, de normale $\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)$ et de vecteur tangent $\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)$ :
 
 $$
 \vect{T} = \tens{\sigma}\cdot\vect{n} = \frac{1}{\sqrt2}\begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}
@@ -158,12 +193,12 @@ L'état de contrainte $\tens{\sigma}$ est le même ; ce sont ses **composantes**
 :::
 
 ::: {.meca widget="contraintes-2d" facette="oui" mohr="oui"}
-**À essayer.** Faites tourner la normale $\vect{n}$ (point jaune) : le produit $\tens{\sigma}\cdot\vect{n}$ se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton « Directions principales » cherche une facette sans cisaillement.
+**À essayer.** Faites tourner la normale $\vect{n}$ (point jaune) : le produit $\tens{\sigma}\cdot\vect{n}$ se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton « Directions principales » cherche une facette sans cisaillement. Sur le cercle de Mohr, le point $(\sigma_n, \tau)$ tourne deux fois plus vite que la normale, en sens inverse (voir plus bas).
 :::
 
 ::: {.callout-tip}
 ## Avec des nombres
-Le [playground](playground.qmd#contraintes) reprend cette figure avec des valeurs : tapez $\tens{\sigma}$ en kPa, tournez la facette, lisez $\sigma_n$, $\tau$, $\sigma_I$, $\sigma_{II}$ et $\sigma_{VM}$.
+Le [labo numérique](labo.qmd#contraintes) reprend cette figure avec des valeurs : tapez $\tens{\sigma}$ en kPa, tournez la facette, lisez $\sigma_n$, $\tau$, $\sigma_I$, $\sigma_{II}$ et $\sigma_{VM}$.
 :::
 
 ## Directions principales
@@ -190,12 +225,128 @@ Elle change d'un point à l'autre de l'objet, et d'un chargement à l'autre.
 
 La base principale n'est pas unique seulement lorsque deux (ou trois) contraintes principales sont égales.
 
+### Calculer les contraintes principales en 2D
+
+Dans le plan $(x, y)$, les contraintes principales sont les **valeurs propres** de la matrice $2\times2$ (méthode rappelée dans l'[annexe](annexe-outils-math.qmd#valeurs-propres)) :
+
+$$
+\sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2},
+$$
+
+$$
+\tan 2\theta_I = \frac{2\,\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} ,
+$$
+
+où $\theta_I$ est l'angle de $\vect{E}_I$ avec $\vect{e}_x$ ; $\vect{E}_{II}$ lui est perpendiculaire. L'équation en $\tan 2\theta_I$ donne deux angles à 90° l'un de l'autre, les deux directions principales : pour savoir laquelle porte $\sigma_I$, on calcule $\sigma_n$ sur l'une d'elles.
+
+::: {.callout-important}
+## Convention… et piège des contraintes planes
+On numérote les deux contraintes principales du plan de sorte que $\sigma_I \ge \sigma_{II}$. Mais un état de contraintes planes ($\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$) a toujours une **troisième** contrainte principale, $\sigma_{III} = \sigma_{zz} = 0$, selon $\vect{e}_z$. Elle peut être la plus grande, la plus petite, ou entre les deux. Pour le cisaillement maximal et pour von Mises, il faut toujours tenir compte des **trois**.
+:::
+
 ## Cercle de Mohr et rupture
 
-Toutes les paires (contrainte normale $\sigma_n$, cisaillement $\tau$) possibles sur les facettes passant par un point se trouvent dans la zone délimitée par **trois cercles** construits sur $\sigma_I$, $\sigma_{II}$, $\sigma_{III}$ (les **cercles de Mohr**). En deux dimensions, la figure ci-dessus trace l'unique cercle : quand la facette tourne, le point $(\sigma_n, \tau)$ parcourt le cercle.
+Le cercle de Mohr représente, dans un plan $(\sigma_n, \tau)$, **toutes les facettes** passant par un point : chaque facette donne un point, sa contrainte normale en abscisse, son cisaillement en ordonnée.
 
-- Le **plus grand cisaillement** possible est le rayon du plus grand cercle : $\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})$.
+### Pourquoi un cercle ?
+
+Pour la facette d'angle $\theta$, développons $\sigma_n = \vect{T}\cdot\vect{n}$ et $\tau = \vect{T}\cdot\vect{t}$, avec $\vect{T} = \tens{\sigma}\cdot\vect{n}$ :
+
+$$
+\begin{aligned}
+\sigma_n &= \sigma_{xx}\cos^2\theta + \sigma_{yy}\sin^2\theta + 2\,\sigma_{xy}\sin\theta\cos\theta, \\
+\tau &= (\sigma_{yy} - \sigma_{xx})\sin\theta\cos\theta + \sigma_{xy}\left(\cos^2\theta - \sin^2\theta\right).
+\end{aligned}
+$$
+
+Les formules de l'angle double, $\cos^2\theta = \tfrac12(1 + \cos 2\theta)$, $\sin^2\theta = \tfrac12(1 - \cos 2\theta)$ et $2\sin\theta\cos\theta = \sin 2\theta$, font apparaître deux nombres qui ne dépendent pas de la facette :
+
+$$
+\begin{aligned}
+c &= \frac{\sigma_{xx} + \sigma_{yy}}{2} &&\text{(la moyenne des deux contraintes normales),} \\
+\Delta &= \frac{\sigma_{xx} - \sigma_{yy}}{2} &&\text{(leur demi-différence).}
+\end{aligned}
+$$
+
+Avec eux :
+
+$$
+\begin{aligned}
+\sigma_n &= c + \Delta\cos 2\theta + \sigma_{xy}\sin 2\theta, \\
+\tau &= -\Delta\sin 2\theta + \sigma_{xy}\cos 2\theta .
+\end{aligned}
+$$
+
+En élevant au carré et en additionnant, $\theta$ disparaît :
+
+$$
+(\sigma_n - c)^2 + \tau^2 = \Delta^2 + \sigma_{xy}^2 = R^2 .
+$$
+
+Quand la facette tourne, le point $(\sigma_n, \tau)$ reste donc sur un **cercle** de centre $(c, 0)$ et de rayon $R = \sqrt{\Delta^2 + \sigma_{xy}^2}$ : $c$ est le centre, $R$ le rayon.
+
+### Le tracer à la main
+
+1. Placer le point $X = (\sigma_{xx},\ \sigma_{xy})$ : la facette de normale $\vect{e}_x$ ($\theta = 0$).
+2. Placer le point $Y = (\sigma_{yy},\ -\sigma_{xy})$ : la facette de normale $\vect{e}_y$ ($\theta = 90°$, où $\vect{t} = -\vect{e}_x$, d'où le signe −).
+3. Le segment $XY$ est un **diamètre** : son milieu est le centre $C = (c, 0)$, sa demi-longueur est le rayon $R$.
+4. Le cercle coupe l'axe des $\sigma_n$ en $\sigma_I = c + R$ et $\sigma_{II} = c - R$ : les deux facettes sans cisaillement, celles des directions principales. L'angle entre $CX$ et l'axe vaut $2\theta_I$.
+
+![Construction pour l'état du [TD 1](entrainement/td1-contraintes.qmd) : $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$ kPa. Ici $c = 20$ kPa, $R \approx 14{,}1$ kPa, $\sigma_I \approx 34{,}1$ kPa, $\sigma_{II} \approx 5{,}9$ kPa et $2\theta_I = 45°$. En orange, une facette tournée de $\theta = 30°$ : son point a tourné de $60°$, en sens inverse.](images/mohr-construction.svg){fig-alt="Cercle de Mohr dans le plan (contrainte normale, cisaillement) : points X et Y aux extrémités d'un diamètre, centre C sur l'axe, contraintes principales aux intersections avec l'axe, angle double 2θ_I, cisaillement maximal en haut du cercle" width="560"}
+
+### Le lire
+
+- **L'angle double.** Quand la normale tourne de $\theta$ (sens trigonométrique), le point tourne de $2\theta$ sur le cercle, en **sens inverse** (avec $\tau = \vect{T}\cdot\vect{t}$ compté vers le haut). Deux facettes perpendiculaires, comme $X$ et $Y$, sont donc diamétralement opposées.
+- **Le cisaillement maximal dans le plan** est en haut et en bas du cercle, $\tau = \pm R$ : sur les facettes à 45° des directions principales.
+- **Le centre** dit si l'état est plutôt de la traction ($c > 0$) ou de la compression ($c < 0$) ; **le rayon** mesure l'intensité du cisaillement.
+
+Exemple, la traction simple : $X = (\sigma, 0)$ et $Y = (0, 0)$, d'où un cercle de centre $\sigma/2$ et de rayon $\sigma/2$. La facette à 45° est à $2\theta = 90°$ de $X$ : le point $(\sigma/2,\ -\sigma/2)$, c'est-à-dire $\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}$, comme calculé plus haut.
+
+### En 3D : trois cercles
+
+Avec les trois contraintes principales, toutes les paires $(\sigma_n, \tau)$ possibles se trouvent dans la zone délimitée par **trois cercles**, construits sur chaque paire de contraintes principales : à l'intérieur du grand cercle, à l'extérieur des deux petits. La figure plus haut ne trace que le cercle des facettes perpendiculaires au plan $(x, y)$.
+
+![Les trois cercles d'un état qui mêle traction et compression ($\sigma_I = 25$, $\sigma_{II} = -5$, $\sigma_{III} = -20$ kPa). À gauche de l'axe vertical, les facettes comprimées ($\sigma_n < 0$) ; à droite, les facettes tendues ($\sigma_n > 0$) ; la hauteur mesure le cisaillement, au plus $\tau_{\max} = \tfrac12(\sigma_I - \sigma_{III})$ au sommet du grand cercle.](images/mohr-3d.svg){fig-alt="Trois demi-cercles sur l'axe des contraintes normales : un petit entre sigma III et sigma II, tous deux négatifs, un moyen entre sigma II et sigma I, un grand entre sigma III et sigma I ; la zone comprise dans le grand et hors des deux petits est colorée en jaune ; accolades : compression pour sigma n négatif, traction pour sigma n positif, cisaillement sur la hauteur ; sommet du grand cercle marqué tau max" width="620"}
+
+- Le **plus grand cisaillement** possible est le rayon du plus grand cercle : $\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})$, où $\sigma_{\max}$ et $\sigma_{\min}$ sont la plus grande et la plus petite des **trois** contraintes principales.
+- En contraintes planes, si $\sigma_I$ et $\sigma_{II}$ sont de même signe, c'est $\sigma_{III} = 0$ qui fixe le grand cercle. Par exemple, avec $\sigma_I = 34$ kPa et $\sigma_{II} = 6$ kPa ([TD 1](entrainement/td1-contraintes.qmd)), $\tau_{\max} = 17$ kPa, et non 14 kPa.
 - Les **critères de rupture** comparent ces grandeurs à ce que le matériau supporte (cisaillement maximal, traction maximale…).
+
+::: {.callout-note collapse="true" title="Pourquoi cette zone ? La démonstration"}
+Rangeons les trois contraintes principales dans l'ordre, $\sigma_1 \ge \sigma_2 \ge \sigma_3$ (pour l'état du TD 1, en contraintes planes : $\sigma_1 = \sigma_I$, $\sigma_2 = \sigma_{II}$, $\sigma_3 = \sigma_{III} = 0$), et écrivons la normale dans la base principale correspondante : $\vect{n} = n_1\,\vect{E}_1 + n_2\,\vect{E}_2 + n_3\,\vect{E}_3$. Alors $\vect{T} = \tens{\sigma}\cdot\vect{n} = \sigma_1 n_1\,\vect{E}_1 + \sigma_2 n_2\,\vect{E}_2 + \sigma_3 n_3\,\vect{E}_3$. En 3D, le cisaillement est un vecteur du plan de la facette : on porte sa norme $\tau \ge 0$, d'où un demi-plan. On a trois relations :
+
+$$
+\begin{aligned}
+n_1^2 + n_2^2 + n_3^2 &= 1 && (\vect{n} \text{ unitaire}), \\
+\sigma_1 n_1^2 + \sigma_2 n_2^2 + \sigma_3 n_3^2 &= \sigma_n && (\sigma_n = \vect{T}\cdot\vect{n}), \\
+\sigma_1^2 n_1^2 + \sigma_2^2 n_2^2 + \sigma_3^2 n_3^2 &= \sigma_n^2 + \tau^2 && (\lVert\vect{T}\rVert^2 = \sigma_n^2 + \tau^2).
+\end{aligned}
+$$
+
+C'est un système linéaire dont les inconnues sont $n_1^2$, $n_2^2$ et $n_3^2$. Sa solution (vérifiez-la en remplaçant) :
+
+$$
+\begin{aligned}
+n_1^2 &= \frac{\tau^2 + (\sigma_n - \sigma_2)(\sigma_n - \sigma_3)}{(\sigma_1 - \sigma_2)(\sigma_1 - \sigma_3)}, \\
+n_2^2 &= \frac{\tau^2 + (\sigma_n - \sigma_3)(\sigma_n - \sigma_1)}{(\sigma_2 - \sigma_3)(\sigma_2 - \sigma_1)}, \\
+n_3^2 &= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)}.
+\end{aligned}
+$$
+
+Un carré n'est jamais négatif : il faut $n_1^2 \ge 0$, $n_2^2 \ge 0$ et $n_3^2 \ge 0$. Or chaque numérateur est l'équation d'un cercle :
+
+$$
+\tau^2 + (\sigma_n - a)(\sigma_n - b) = \Big(\sigma_n - \frac{a + b}{2}\Big)^2 + \tau^2 - \Big(\frac{a - b}{2}\Big)^2 ,
+$$
+
+positif à l'extérieur du cercle de diamètre $[b, a]$, négatif à l'intérieur. Avec le signe des dénominateurs :
+
+- $n_1^2 \ge 0$ (dénominateur positif) : le point est **à l'extérieur** du cercle construit sur $[\sigma_3, \sigma_2]$ ;
+- $n_2^2 \ge 0$ (dénominateur négatif) : il est **à l'intérieur** du grand cercle, construit sur $[\sigma_3, \sigma_1]$ ;
+- $n_3^2 \ge 0$ (dénominateur positif) : il est **à l'extérieur** du cercle construit sur $[\sigma_2, \sigma_1]$.
+
+Les bords correspondent à $n_1 = 0$, $n_2 = 0$ ou $n_3 = 0$ : ce sont les facettes qui **contiennent** une direction principale. Par exemple, les facettes qui contiennent $\vect{E}_3 = \vect{e}_z$ (perpendiculaires au plan $(x, y)$) décrivent, dans le TD 1, le cercle construit sur $[\sigma_2, \sigma_1]$ : c'est le cercle de Mohr du plan, tracé plus haut. Les autres facettes remplissent l'intérieur de la zone. Si deux contraintes principales sont égales, un petit cercle se réduit à un point ; si les trois le sont (pression), toute la zone se réduit à un point : aucun cisaillement, sur aucune facette.
+:::
 
 ## La contrainte de von Mises
 
@@ -205,35 +356,93 @@ $$
 \sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}.
 $$
 
+Elle se calcule avec les **trois** contraintes principales (en contraintes planes, $\sigma_{III} = 0$). Quatre états élémentaires :
+
+- **traction** $\sigma_{xx} = \sigma$ : $\sigma_I = \sigma$, $\sigma_{II} = \sigma_{III} = 0$, donc $\sigma_{VM} = \sigma$ ;
+- **compression** $\sigma_{xx} = -\sigma$ : le même calcul donne $\sigma_{VM} = \sigma$. Von Mises ne distingue pas la traction de la compression ;
+- **cisaillement pur** $\sigma_{xy} = \tau$ : $\sigma_I = \tau$, $\sigma_{II} = -\tau$, $\sigma_{III} = 0$, donc $\sigma_{VM} = \sqrt{\tfrac{1}{2}\left(4\tau^2 + \tau^2 + \tau^2\right)} = \sqrt{3}\,\tau$ ;
+- **pression** $\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -p$ : les trois contraintes principales sont égales, tous les écarts sont nuls, donc $\sigma_{VM} = 0$. Attention : une compression égale **dans le plan seulement** ($\sigma_{zz} = 0$) donne $\sigma_{VM} = p$, pas zéro.
+
+![Quatre états élémentaires et leur contrainte de von Mises : même valeur en traction et en compression, zéro sous une pression dans les trois directions.](images/von-mises-etats.svg){fig-alt="Quatre carrés : tiré selon x (von Mises = σ), comprimé selon x (von Mises = σ), cisaillé (von Mises = racine de 3 fois τ), comprimé sur toutes ses faces (von Mises = 0)" width="100%"}
+
 ::: {.callout-warning}
 ## Ce que dit (et ne dit pas) von Mises
 $\sigma_{VM}$ indique **où** les contraintes (de cisaillement) sont fortes, mais **pas leur direction**, ni s'il s'agit de traction ou de compression. Elle est **nulle pour une pression pure** ($\sigma_I = \sigma_{II} = \sigma_{III}$).
+
+Ce n'est **pas un critère universel de rupture** des tissus. Le critère de von Mises a été construit pour la plasticité des métaux, matériaux isotropes qui ne sont pas sensibles à la pression. Un tissu fibreux rompt surtout lorsque ses **fibres** sont trop étirées (une direction particulière), l'os casse plus facilement en traction qu'en compression, un tissu mou peut être lésé par une compression prolongée. Une carte de von Mises est un bon point de départ ; elle ne remplace pas les contraintes principales ni une loi de rupture adaptée au tissu.
+:::
+
+## Quand la contrainte varie d'un point à l'autre : les cartographies {#cartographies}
+
+Jusqu'ici, l'état de contrainte était le même partout (homogène). Dans un organe, il varie d'un point à l'autre : $\tens{\sigma}(\vect{x})$ est un **champ**. On le représente par une **cartographie** : on choisit **une** composante (ou une grandeur comme $\sigma_{VM}$) et on colore chaque point selon sa valeur. Choisir quoi afficher, c'est déjà interpréter.
+
+Pour un objet de révolution (une artère, un trou), on lit souvent les composantes dans la **base polaire**. Un point est repéré par ses coordonnées polaires $(r, \theta)$, l'angle $\theta$ étant compté depuis $\vect{e}_x$ ; on y attache la base locale
+
+$$
+\vect{e}_r = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y \;\;\text{(radiale)}, \qquad \vect{e}_\theta = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y \;\;\text{(circonférentielle)},
+$$
+
+et l'on note $\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r$ la contrainte **radiale**, $\sigma_{\theta\theta} = \vect{e}_\theta\cdot\tens{\sigma}\cdot\vect{e}_\theta$ la contrainte **circonférentielle** et $\sigma_{r\theta} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_\theta$ le cisaillement. C'est la construction de la facette inclinée : $\vect{e}_r$ est la normale de la facette d'angle $\theta$. La figure dessine cette base au point survolé.
+
+::: {.meca widget="cartographie" cas="artere"}
+**À essayer.** Pour l'artère, comparez $\sigma_{\theta\theta}$ et $\sigma_{rr}$ : la paroi est tendue dans le sens circonférentiel et comprimée radialement. Affichez ensuite $\sigma_{xx}$ : la carte n'est plus la même tout autour, alors que l'état de contrainte, lui, l'est. Survolez la paroi et comparez les deux matrices : ce sont les **composantes** qui dépendent de la base. Passez à la plaque trouée : la contrainte est **triplée** au bord du trou.
+:::
+
+::: {.fil-rouge}
+Cas d'étude : la loi de Laplace, à partir de l'équilibre
+
+Coupons (par la pensée) un tube d'axe $z$, de rayon intérieur $r_i$, d'épaisseur $h \ll r_i$ et de longueur $L$ par un plan qui contient son axe, et isolons la moitié supérieure ($y > 0$).
+
+![Équilibre de la moitié supérieure du tube (l'épaisseur $h$ est exagérée). En vert, la pression $p$ pousse la paroi interne, perpendiculairement à elle. En rouge, la moitié inférieure retient les deux coupes : leur normale sortante est $-\vect{e}_\theta$, d'où des forces vers le bas quand $\sigma_{\theta\theta} > 0$ (traction).](images/laplace-equilibre.svg){fig-alt="Demi-anneau de paroi au-dessus d'un plan de coupe horizontal : flèches de pression vertes, perpendiculaires à la paroi interne ; sur chacune des deux coupes, une flèche rouge vers le bas, sigma thêta thêta fois h fois L ; cotes r_i, h et 2 r_i ; base locale e_r, e_θ en un point de la paroi repéré par l'angle θ" width="520"}
+
+- Le sang pousse sur la paroi interne, perpendiculairement à elle. Par symétrie, les composantes horizontales s'annulent ; la résultante verticale vaut $\int_0^\pi p\,\sin\theta\;r_i\,\mathrm{d}\theta\;L = p \times (2r_i) \times L$ (la pression « vue » à travers la projection du demi-cylindre, de largeur $2r_i$).
+- La matière de la moitié inférieure retient la moitié supérieure à travers les deux sections coupées, d'aire $h\,L$ chacune, avec la contrainte $\sigma_{\theta\theta}$ (supposée uniforme si la paroi est mince) : force $2\,\sigma_{\theta\theta}\,h\,L$.
+
+L'équilibre donne la **loi de Laplace** :
+
+$$
+2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L
+\qquad\Longrightarrow\qquad
+\boxed{\;\sigma_{\theta\theta} \approx \frac{p\,r_i}{h}\;}
+$$
+
+Pour l'aorte ($p \approx 16$ kPa, $r_i \approx 12$ mm, $h \approx 2$ mm) : $\sigma_{\theta\theta} \approx 100$ kPa, **six fois la pression**. Quand le rayon augmente et que la paroi s'amincit (anévrisme), la contrainte augmente : la paroi est plus sollicitée, ce qui peut favoriser une dilatation supplémentaire. Le calcul exact pour une paroi épaisse (solution de Lamé, dans la figure) montre que $\sigma_{\theta\theta}$ est un peu plus grande sur la paroi interne.
 :::
 
 ## Équilibre local
 
-Pour un point matériel, Newton s'écrit $m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{voisins}}$. Pour un petit volume de matière, les forces des « voisins » sont les vecteurs contrainte sur ses faces ; leur bilan fait apparaître une **dérivée spatiale** de $\tens{\sigma}$, la divergence :
+Pour un point matériel, Newton s'écrit $m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{voisins}}$. Prenons un petit pavé de matière, de côtés $\mathrm{d}x$, $\mathrm{d}y$, $\mathrm{d}z$ et de volume $\mathrm{d}V = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z$ :
+
+- les forces à distance (le poids, par exemple) sont proportionnelles au volume : $\vect{f}_{\text{vol}}\,\mathrm{d}V$, où $\vect{f}_{\text{vol}}$ est la **force volumique** (en N/m³ ; pour le poids, $\vect{f}_{\text{vol}} = \rho\,\vect{g}$, avec $\rho$ la masse volumique) ;
+- les forces des « voisins » sont les vecteurs contrainte sur ses six faces, multipliés par l'aire de chaque face.
+
+![Forces selon $x$ sur le pavé. Sur la face de droite (normale $\vect{e}_x$), la force vaut $\sigma_{xx}(x + \mathrm{d}x)\,\mathrm{d}y\,\mathrm{d}z$ ; sur celle de gauche (normale $-\vect{e}_x$), $-\sigma_{xx}(x)\,\mathrm{d}y\,\mathrm{d}z$. De même, les faces du haut et du bas portent les cisaillements $\sigma_{xy}(y + \mathrm{d}y)$ et $-\sigma_{xy}(y)$, multipliés par $\mathrm{d}x\,\mathrm{d}z$.](images/equilibre-local.svg){fig-alt="Un petit rectangle de côtés dx et dy : flèche vers la gauche sigma xx en x sur la face de gauche, vers la droite sigma xx en x plus dx sur la face de droite, cisaillement sigma xy vers la droite sur la face du haut et vers la gauche sur la face du bas, force de volume f_x au centre" width="460"}
+
+Faisons le bilan selon $x$. Les faces $\pm x$ donnent $\big[\sigma_{xx}(x + \mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial \sigma_{xx}}{\partial x}\,\mathrm{d}V$ ; de même, les faces $\pm y$ donnent $\dfrac{\partial \sigma_{xy}}{\partial y}\,\mathrm{d}V$ et les faces $\pm z$, $\dfrac{\partial \sigma_{xz}}{\partial z}\,\mathrm{d}V$. On écrit Newton pour le pavé, de masse $\rho\,\mathrm{d}V$ et d'accélération $\vect{a} = \ddot{\vect{x}}$, puis on divise par $\mathrm{d}V$ :
 
 $$
-\rho\,\vect{\gamma} = \vect{f}_{\text{vol}} + \dive\tens{\sigma} .
+\rho\,a_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z}.
 $$
 
-Par exemple, selon $x$ :
+Avec les mêmes bilans selon $y$ et $z$ apparaît une **dérivée spatiale** de $\tens{\sigma}$, sa divergence $\dive\tens{\sigma}$ (rappelée dans l'[annexe](annexe-outils-math.qmd)) :
 
 $$
-\rho\,\gamma_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z}.
+\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma} .
 $$
 
-À l'équilibre statique, $\vect{\gamma} = \vect{0}$ : $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$. Si $\tens{\sigma}$ est le même partout (état homogène) et sans force de volume, l'équilibre est automatiquement satisfait.
+À l'équilibre statique, $\vect{a} = \vect{0}$ : $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$. Si $\tens{\sigma}$ est le même partout (état homogène) et sans force de volume, l'équilibre est automatiquement satisfait.
 
 ## À retenir
 
 ::: {.callout-important}
 ## L'essentiel
+- Une contrainte est une force par unité de surface (en Pa) ; c'est elle que « ressent » le matériau.
 - Sur une facette de normale $\vect{n}$ : $\vect{T} = \tens{\sigma}\cdot\vect{n}$ ; la colonne $j$ de $\tens{\sigma}$ est le vecteur contrainte sur la facette de normale $\vect{e}_j$.
 - $\tens{\sigma}$ est **symétrique** (équilibre des moments) : 6 composantes indépendantes.
 - Diagonale = contraintes **normales** (traction > 0, compression < 0) ; hors diagonale = **cisaillements**.
 - Normal et cisaillement dépendent de l'orientation de la facette ; dans la **base principale**, il n'y a plus de cisaillement.
+- Une cartographie montre **une** grandeur ; $\sigma_{VM}$ résume l'intensité mais pas la direction ni le signe, et n'est pas un critère de rupture des tissus.
+- Paroi mince sous pression : $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace).
 :::
 
 ## Pour vérifier
@@ -246,6 +455,16 @@ Non. Il faut un effort opposé sur la face de gauche (équilibre des forces) **e
 ::: {.callout-note collapse="true"}
 ## En traction simple selon $x$, y a-t-il du cisaillement dans le matériau ?
 Pas sur les faces normales aux axes, mais **oui** sur les facettes inclinées : à 45°, la partie tangentielle vaut $\sigma/2$ en valeur absolue. C'est le cisaillement maximal.
+:::
+
+::: {.callout-note collapse="true"}
+## Deux artères, même pression : l'une a un rayon deux fois plus grand, à épaisseur égale. Laquelle a la paroi la plus sollicitée ?
+La plus grosse : $\sigma_{\theta\theta} \approx p\,r_i/h$ est **deux fois plus grande**. C'est l'un des mécanismes qui font qu'un anévrisme, une fois formé, tend à continuer de se dilater — avec l'affaiblissement de la paroi elle-même (dégradation de l'élastine et du collagène).
+:::
+
+::: {.callout-tip}
+## Pour s'entraîner
+[TD 1 — le tendon d'Achille et la facette inclinée](entrainement/td1-contraintes.qmd) ; [TD 4 — l'artère sous pression](entrainement/td4-artere.qmd).
 :::
 
 ::: {.callout-note collapse="true"}

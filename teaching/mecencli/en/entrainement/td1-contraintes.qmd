@@ -1,0 +1,145 @@
+---
+title: "Exercise 1 — The Achilles tendon"
+subtitle: "Stress, inclined facet, principal stresses"
+description: "Interactive problem set: stress in the Achilles tendon while running, 45° facet, Mohr's circle, principal stresses and von Mises."
+---
+
+::: {.td-meta}
+[≈ 45 min]{} [Chapter 2](../02-contraintes.qmd) [stress · facet · Mohr · von Mises]{}
+:::
+
+::: {.td-outils}
+:::
+
+::: {.td-cas}
+**Situation.** While running, at each foot strike, the Achilles tendon transmits to the calcaneus a force of the order of **six times body weight**. For a 70 kg runner, we take $F = 4$ kN. Ultrasound gives a tendon cross-section $S = 70$ mm². The tendon is modelled as a bar pulled along its axis $x$.
+:::
+
+## 1. Force or stress?
+
+::: {.qcm}
+The tendon of a heavier runner transmits a larger force. Can we conclude that their tendon is more loaded?
+
+- [ ] Yes: the force is larger.
+- [x] Not without knowing the cross-section: it is the stress $F/S$ that matters.
+- [ ] No: the tendon of a heavier runner is always thicker, so the stress is the same.
+
+::: {.explication}
+The material "feels" the force **per unit area**. A thicker tendon spreads the force over more fibres. There is no reason for the cross-section to grow exactly like the weight.
+:::
+:::
+
+Compute the stress in the tendon (1 N/mm² = 1 MPa): $\sigma = F/S =$ []{.rep v="57.14" tol="2%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\sigma = \dfrac{4000\ \text{N}}{70\ \text{mm}^2} \approx 57$ MPa. This is about **3,500 times** the blood pressure (16 kPa): a tendon is a very strong material.
+:::
+
+## 2. The stress tensor
+
+::: {.qcm}
+In the basis $(\vect{e}_x, \vect{e}_y)$, with $\vect{e}_x$ along the axis of the tendon, what is the stress tensor (in two dimensions)?
+
+- [x] $\begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+- [ ] $\begin{bmatrix}0 & \sigma\\ \sigma & 0\end{bmatrix}$
+- [ ] $\begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+- [ ] $\begin{bmatrix}\sigma & \sigma\\ \sigma & \sigma\end{bmatrix}$
+
+::: {.explication}
+Uniaxial tension along $x$: only the facet with normal $\vect{e}_x$ is loaded, normally. The lateral faces of the tendon are free ($\vect{T}(\vect{e}_y) = \vect{0}$), so the second column is zero — and, by symmetry, $\sigma_{yx} = 0$.
+:::
+:::
+
+## 3. A facet inclined at 45°
+
+Collagen fibres can slide over one another: **shear** between fibres is a mode of injury. Let us look at a facet inclined at 45°, with normal $\vect{n} = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$ and tangent $\vect{t} = \tfrac{1}{\sqrt2}(-\vect{e}_x + \vect{e}_y)$.
+
+- Normal stress $\sigma_n = \vect{n}\cdot\tens{\sigma}\cdot\vect{n} =$ []{.rep v="28.57" tol="2%" u="MPa"}
+- Absolute value of the shear $|\tau| = |\vect{t}\cdot\tens{\sigma}\cdot\vect{n}| =$ []{.rep v="28.57" tol="2%" u="MPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$\vect{T} = \tens{\sigma}\cdot\vect{n} = \tfrac{\sigma}{\sqrt2}\,\vect{e}_x$, so $\sigma_n = \vect{T}\cdot\vect{n} = \tfrac{\sigma}{2}$ and $\tau = \vect{T}\cdot\vect{t} = -\tfrac{\sigma}{2}$: $|\tau| = \sigma/2 \approx 28.6$ MPa.
+:::
+
+::: {.qcm}
+On which facet is the shear largest?
+
+- [ ] On the cross-section (normal $\vect{e}_x$).
+- [x] On the facets at 45° to the axis.
+- [ ] On the facets parallel to the axis (normal $\vect{e}_y$).
+- [ ] It is the same on every facet.
+
+::: {.explication}
+On Mohr's circle for uniaxial tension (centre $\sigma/2$, radius $\sigma/2$), the maximum shear is the radius, reached at 45° from the principal directions. On the cross-section and on the facets parallel to the axis, $\tau = 0$: these are the principal directions.
+:::
+:::
+
+::: {.meca widget="pg-contraintes" sigma="57 ; 0 ; 0" theta="45" unite="MPa"}
+**Check.** Rotate the facet: $\sigma_n$ and $\tau$ trace Mohr's circle; the shear is maximal at 45°.
+:::
+
+## 4. Should we worry?
+
+The tensile strength of a tendon is of the order of **100 MPa**.
+
+- Von Mises stress in the tendon: $\sigma_{VM} =$ []{.rep v="57.14" tol="2%" u="MPa"}
+- "Safety factor" $100 / \sigma =$ []{.rep v="1.75" tol="3%"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+In uniaxial tension, $\sigma_I = \sigma$, $\sigma_{II} = \sigma_{III} = 0$, so $\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma$. The ratio $100/57 \approx 1.75$ is small: a few harder strikes (sprint, landing from a jump) or a weakened tendon are enough to approach failure. And this ignores **fatigue**: thousands of cycles at high stress accumulate micro-damage.
+:::
+
+::: {.qcm}
+A diseased tendon (tendinopathy) is **thicker** ($S = 105$ mm²) but its collagen is disorganised. What can be said?
+
+- [ ] The stress is lower, so it is less exposed to rupture.
+- [x] The stress is lower (≈ 38 MPa), but no conclusion can be drawn without knowing its strength, probably reduced.
+- [ ] The stress is the same, since the force is the same.
+
+::: {.explication}
+$\sigma = 4000/105 \approx 38$ MPa. But the stress alone says nothing about the risk: it must be compared with the **strength** of the material, which depends on its organisation. A thicker, less well organised tissue may be more fragile.
+:::
+:::
+
+## 5. A general stress state
+
+In a tissue sample loaded in its plane, we measure (in kPa) $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$ (plane stress: $\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$).
+
+- Largest principal stress $\sigma_I =$ []{.rep v="34.14" tol="1%" u="kPa"}
+- Smallest principal stress **in the plane** $\sigma_{II} =$ []{.rep v="5.858" tol="2%" u="kPa"}
+- Angle between $\vect{E}_I$ and $\vect{e}_x$: $\theta_I =$ []{.rep v="22.5" tol="2%" u="°"}
+- Von Mises stress $\sigma_{VM} =$ []{.rep v="31.62" tol="1%" u="kPa"}
+- Largest shear stress over all facets (in 3D): $\tau_{\max} =$ []{.rep v="17.07" tol="1%" u="kPa"}
+
+::: {.callout-tip collapse="true"}
+## Solution
+$$
+\sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2} = 20 \pm \sqrt{100 + 100} = 20 \pm 14.14 ,
+$$
+so $\sigma_I \approx 34.1$ kPa and $\sigma_{II} \approx 5.86$ kPa. $\tan 2\theta_I = \dfrac{2\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} = 1$, hence $\theta_I = 22.5°$. With $\sigma_{III} = 0$:
+$$
+\sigma_{VM} = \sqrt{\sigma_I^2 - \sigma_I\,\sigma_{II} + \sigma_{II}^2} = \sqrt{1000} \approx 31.6 \text{ kPa}.
+$$
+Beware of the maximum shear stress: in plane stress, $\sigma_{zz} = 0$ is also a principal stress, $\sigma_{III} = 0$, and here it is **the smallest** of the three. The largest Mohr circle is therefore built on $\sigma_I$ and $\sigma_{III}$:
+$$
+\tau_{\max} = \tfrac12\,(\sigma_I - \sigma_{III}) \approx 17.1 \text{ kPa},
+$$
+reached on facets inclined at 45° between $\vect{E}_I$ and $\vect{e}_z$. It is not $\tfrac12\,(\sigma_I - \sigma_{II}) \approx 14.1$ kPa, which is only the largest shear stress **in the plane** $(x, y)$.
+
+Check with the [numerical lab](../labo.qmd#contraintes) by typing these values.
+:::
+
+::: {.qcm}
+In this same state, is there a facet with no shear at all?
+
+- [x] Yes, two families: the facets with normals $\vect{E}_I$ and $\vect{E}_{II}$.
+- [ ] No, since $\sigma_{xy} \neq 0$.
+- [ ] Yes, but only if the tissue is rotated.
+
+::: {.explication}
+$\tens{\sigma}$ is symmetric, hence diagonalisable in an orthonormal basis: on the facets with principal normals, the stress vector is purely normal. $\sigma_{xy} \neq 0$ only says that the basis $(\vect{e}_x, \vect{e}_y)$ is not principal.
+:::
+:::

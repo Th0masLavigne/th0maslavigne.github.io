@@ -1,5 +1,5 @@
 ---
-title: "Mécanique pour les cliniciens"
+title: "Introduction à la mécanique des milieux continus"
 subtitle: "Déformations, contraintes et comportement des tissus — MECENCLI, École polytechnique"
 description: "Support de cours interactif : introduction à la mécanique des milieux continus (contraintes, déformations, lois de comportement) pour la filière clinique."
 toc: false
@@ -9,28 +9,49 @@ toc: false
 Ce support accompagne le cours de mécanique des milieux continus de la filière clinique. Il suit le fil des séances : **contraintes**, **déformations**, **problème mécanique**, **lois de comportement**, puis **croissance et remodelage** des tissus vivants.
 :::
 
-<!-- Crédits / historique du cours : à compléter si besoin. -->
-
 ## Comment utiliser ce support
 
-Les figures encadrées sont **interactives**. On n'y règle pas des nombres : on **tire sur les flèches du schéma** (forces ou déplacements imposés au bord) et on regarde **quels termes de la matrice s'allument**. Aucune valeur numérique n'est affichée : seulement des symboles ($\sigma_{xx}$, $C_{xy}$…), des zéros et des signes. Seule exception : le [playground](playground.qmd), où l'on tape des nombres dans les matrices pour voir la réponse.
+Les figures encadrées sont **interactives**. Dans les chapitres, on n'y règle pas des nombres : on **tire sur les flèches du schéma** (forces ou déplacements imposés au bord) et on regarde **quels termes de la matrice s'allument**. Seulement des symboles ($\sigma_{xx}$, $C_{xy}$…), des zéros et des signes : l'objectif est de comprendre la structure avant de calculer.
 
 ::: {.meca widget="contraintes-2d" boutons="non"}
 Essayez dès maintenant : tirez la flèche verte de droite vers la droite (traction), puis vers le haut (cisaillement).
 :::
+
+Les **cartographies** montrent ce que deviennent contraintes et déformations quand elles varient d'un point à l'autre (artère sous pression, trou de vis dans l'os, flexion, appui sur un tissu mou).
+
+Pour passer aux nombres :
+
+- le [labo numérique](labo.qmd) : on tape des valeurs dans les matrices et on lit la réponse ;
+- [Je m'entraîne](entrainement/index.qmd) : des TD interactifs (QCM, calculs à compléter, réponses vérifiées, solutions dépliables) sur des cas cliniques ;
+- les **diaporamas des séances** (menu de gauche), avec les parties faites au tableau.
+
+## Un cas d'étude : l'artère
+
+D'un chapitre à l'autre, on revient sur le même objet : **une artère**, pressurisée à chaque battement cardiaque.
+
+| Chapitre | Ce que l'artère nous apprend |
+|:--|:--|
+| 1 | Le lumen est un **bord** ; la paroi (intima, média, adventice) est un milieu continu — à condition de choisir la bonne échelle |
+| 2 | La pression est tenue par une **contrainte circonférentielle** $\sigma_{\theta\theta} \approx p\,r_i/h$ (loi de Laplace ; $p$ : pression, $r_i$ : rayon intérieur, $h$ : épaisseur de la paroi) |
+| 3 | Le rayon augmente, la paroi s'amincit : dilatations $\lambda_\theta$, $\lambda_r$, et $J \approx 1$ |
+| 4 | 10 à 50 % d'étirement : les **petites déformations ne suffisent plus** |
+| 5 | Pression sur la paroi interne, tissus voisins à l'extérieur, étirement axial : les **conditions aux limites** |
+| 6 | Deux familles de fibres de collagène : courbe en **J**, **anisotropie**, **viscoélasticité** |
+| 7 | Une artère coupée **s'ouvre** : contraintes résiduelles, croissance et remodelage (hypertension, anévrisme) |
 
 ## Plan du cours
 
 | | Chapitre | Ce qu'on y apprend |
 |:-:|:--|:--|
 | 1 | [Introduction](01-introduction.qmd) | Pourquoi la biomécanique ; ce qu'est un milieu continu |
-| 2 | [Contraintes](02-contraintes.qmd) | Vecteur contrainte, tenseur $\tens{\sigma}$, directions principales, von Mises |
+| 2 | [Contraintes](02-contraintes.qmd) | Vecteur contrainte, tenseur $\tens{\sigma}$, directions principales, von Mises, cartographies |
 | 3 | [Déformations](03-deformations.qmd) | Transformation, gradient $\tens{F}$, tenseur des dilatations $\tens{C}$ |
 | 4 | [Petites transformations](04-petites-transformations.qmd) | Tenseur des déformations $\tens{\varepsilon}$ et ses limites |
-| 5 | [Le problème mécanique](05-probleme-mecanique.qmd) | Conditions aux limites, essais classiques |
-| 6 | [Lois de comportement](06-comportement.qmd) | Élasticité, viscoélasticité, hyperélasticité des tissus |
-| 7 | [Croissance et remodelage](07-croissance-remodelage.qmd) | Contraintes résiduelles, croissance volumique |
-| P | [Playground](playground.qmd) | Les mêmes objets avec des nombres : $\tens{\sigma}$, $\tens{F}$, loi de Hooke |
+| 5 | [Le problème mécanique](05-probleme-mecanique.qmd) | Conditions aux limites, essais, mesurer les propriétés d'un tissu |
+| 6 | [Lois de comportement](06-comportement.qmd) | Élasticité, courbe en J, viscoélasticité, anisotropie, hyperélasticité |
+| 7 | [Croissance et remodelage](07-croissance-remodelage.qmd) | Contraintes résiduelles, croissance volumique, homéostasie |
+| L | [Labo numérique](labo.qmd) | Les mêmes objets avec des nombres : $\tens{\sigma}$, $\tens{F}$, loi de Hooke |
+| TD | [Je m'entraîne](entrainement/index.qmd) | Six TD interactifs, du tendon d'Achille à la vis dans l'os |
 | A | [Outils mathématiques](annexe-outils-math.qmd) | Vecteurs, matrices, produit matrice-vecteur, gradient |
 
 ## Notations
@@ -44,8 +65,14 @@ Essayez dès maintenant : tirez la flèche verte de droite vers la droite (tract
 | Transposée | exposant à gauche | $\trans{\tens{F}}$ |
 | Identité | $\Id$ | $\Id = \begin{bmatrix}1&0&0\\0&1&0\\0&0&1\end{bmatrix}$ |
 | Configuration de référence / actuelle | majuscules / minuscules | $\vect{X}$, $\vect{E}_x$ / $\vect{x}$, $\vect{e}_x$ |
+| Angles | $\theta$ : orientation d'une facette, coordonnée polaire ; $\gamma$ : glissement | $\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y$ ; $2\varepsilon_{xy} \simeq \gamma$ |
+| Accélération | $\vect{a}$ | $\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}$ |
 
 ::: {.callout-tip}
 ## Les maths dont on a besoin
-Tout tient en quelques opérations : produit scalaire, produit d'une matrice par un vecteur, transposée, dérivée. Elles sont rappelées (et animées) dans l'[annexe](annexe-outils-math.qmd).
+Tout tient en quelques opérations : produit scalaire, produit d'une matrice par un vecteur, transposée, valeurs propres, dérivée et divergence. Elles sont rappelées (et animées) dans l'[annexe](annexe-outils-math.qmd).
 :::
+
+## Crédits
+
+Ce support s'appuie sur le cours MECENCLI de **Jean-Marc Allain** (Laboratoire de mécanique des solides, École polytechnique), dont il reprend la trame et les figures de l'introduction. Les figures redessinées d'après une publication, ou reprises sous licence libre, indiquent leur source dans leur légende.

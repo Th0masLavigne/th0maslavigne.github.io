@@ -1,0 +1,175 @@
+---
+title: "4. Small transformations"
+subtitle: "The strain tensor ε and its limits"
+description: "Small-transformation assumption, displacement gradient, strain tensor, interpretation, change of volume, range of validity."
+---
+
+::: {.objectifs}
+By the end of this chapter, you can:
+
+- obtain $\tens{\varepsilon}$ from the displacement, and interpret its terms;
+- distinguish **small displacements** from **small strains**;
+- decide, for a given tissue and loading, whether the small-transformation assumption is acceptable — and what happens when it is not.
+:::
+
+## The idea
+
+In many situations (bone, teeth, implants, lightly loaded cartilage…), the body deforms **very little**: the current configuration is almost the same as the reference configuration. The tools of [chapter 3](03-deformations.qmd) can then be simplified.
+
+We start from the displacement $\vect{u} = \vect{x} - \vect{X}$ and its gradient:
+
+$$
+\grad\vect{u} = \grad\vect{x} - \grad\vect{X} = \tens{F} - \Id
+\qquad\Longleftrightarrow\qquad
+\tens{F} = \Id + \grad\vect{u}.
+$$
+
+In two dimensions (row = component of $\vect{u}$, column = direction of differentiation):
+
+$$
+\grad\vect{u} =
+\begin{bmatrix}
+\dfrac{\partial u_x}{\partial X} & \dfrac{\partial u_x}{\partial Y}\\[2mm]
+\dfrac{\partial u_y}{\partial X} & \dfrac{\partial u_y}{\partial Y}
+\end{bmatrix}.
+$$
+
+::: {.callout-important}
+## Small-transformation assumption
+$$\lVert\grad\vect{u}\rVert \ll 1 .$$
+The body must both **deform little** and **rotate little**.
+:::
+
+## The small-strain tensor
+
+Let us expand $\tens{C}$:
+
+$$
+\tens{C} = \trans{\tens{F}}\,\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u})
+= \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\trans{\grad\vect{u}}\,\grad\vect{u}}_{\text{negligible}} .
+$$
+
+The last term is a product of two small quantities: it is neglected compared with the others. What remains is $\tens{C} \simeq \Id + 2\,\tens{\varepsilon}$, with the **(small) strain tensor**:
+
+$$
+\boxed{\;\tens{\varepsilon} = \tfrac{1}{2}\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)\;}
+$$
+
+It is the **symmetric part** of the displacement gradient:
+
+::: {.meca widget="gradient-symetrique"}
+:::
+
+We also have $\tens{\varepsilon} \simeq \tfrac{1}{2}(\tens{C} - \Id) = \tens{e}$: in small transformations, $\tens{\varepsilon}$ and the Green-Lagrange tensor coincide.
+
+## Interpreting the terms of $\tens{\varepsilon}$
+
+### Diagonal: relative elongations
+
+A segment of length $L_x$ along $\vect{E}_x$ becomes $\ell_x = L_x + \Delta L_x$ with $\Delta L_x \ll L_x$:
+
+$$
+C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{negligible}}
+$$
+
+hence, with $C_{xx} \simeq 1 + 2\,\varepsilon_{xx}$:
+
+$$
+\varepsilon_{xx} \simeq \frac{\Delta L_x}{L_x}.
+$$
+
+$\varepsilon_{xx}$ is the **relative elongation** of a segment initially along $\vect{E}_x$ (positive if it lengthens, negative if it shortens). Likewise $\varepsilon_{yy} \simeq \Delta L_y / L_y$. From the definition of $\tens{\varepsilon}$, these are also the derivatives $\varepsilon_{xx} = \partial u_x/\partial X$ and $\varepsilon_{yy} = \partial u_y/\partial Y$.
+
+### Off the diagonal: half shear angles
+
+Two segments initially along $\vect{E}_x$ and $\vect{E}_y$ form, after deformation, an angle $\tfrac{\pi}{2} - \gamma$, where $\gamma$ is the shear angle of [chapter 3](03-deformations.qmd): $\sin\gamma = C_{xy}/\sqrt{C_{xx}\,C_{yy}}$. In small transformations, $C_{xy} \simeq 2\,\varepsilon_{xy}$, $C_{xx} \simeq C_{yy} \simeq 1$ and $\sin\gamma \simeq \gamma$, hence
+
+$$
+2\,\varepsilon_{xy} \simeq \gamma, \qquad\text{with}\qquad \varepsilon_{xy} = \frac12\left(\frac{\partial u_x}{\partial Y} + \frac{\partial u_y}{\partial X}\right).
+$$
+
+::: {.meca widget="composantes-3d" tenseur="epsilon"}
+:::
+
+### Trace: change of volume
+
+$$
+\frac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon} = \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz}.
+$$
+
+An incompressible material satisfies $\tr\tens{\varepsilon} = 0$.
+
+::: {.callout-note}
+## Without deformation, $\tens{\varepsilon} = \tens{0}$
+What about rigid-body motions? A translation does give $\tens{\varepsilon} = \tens{0}$. So does a rotation… **provided it is small**. This is what the next section is about.
+:::
+
+::: {.callout-warning}
+## Small displacements ≠ small strains
+- A bone that **rotates** by 30° with the limb undergoes a **large displacement**, but (almost) **no strain**: the lengths and angles of its material do not change.
+- The knee cartilage (2 mm thick) is squashed by 0.3 mm under load: a **small displacement**, but a 15 % **strain**. Small displacements do not imply small strains.
+
+It is the **gradient** of the displacement that matters, and the assumption $\lVert\grad\vect{u}\rVert \ll 1$ concerns both the strain (symmetric part) **and** the rotation (skew-symmetric part).
+:::
+
+## How small is "small"?
+
+A quantity is generally considered small compared with 1 when it is below 0.1 (or even 0.01). Beyond that, $\tens{\varepsilon}$ is no longer a good measure of the deformation — in particular, **a finite rotation produces a non-zero $\tens{\varepsilon}$** although nothing is deformed.
+
+::: {.meca widget="deformations-2d" epsilon="oui"}
+**Try it.** Click "Rotation": $\tens{e} = \tens{0}$ (exact) but $\varepsilon_{xx}$ and $\varepsilon_{yy}$ light up. Then deform the square very slightly: $\tens{e}$ and $\tens{\varepsilon}$ coincide.
+:::
+
+::: {.callout-tip}
+## With numbers
+In the [numerical lab](labo.qmd#transformation), type $\tens{F}$ (or $\grad\vect{u}$) and compare the values of $\tens{e}$ and $\tens{\varepsilon}$, for example for a rotation of 10° then 45°.
+:::
+
+Let us compare, for a uniaxial stretch $\lambda = \ell/L$, the linearised measure $\varepsilon_{xx} = \lambda - 1$ and the exact measure $e_{xx} = \tfrac12(\lambda^2 - 1)$:
+
+| Stretch $\lambda$ | 1.001 (bone) | 1.01 | 1.1 (arterial wall, one heartbeat) | 1.5 (artery from the unloaded state, skin) |
+|:--|:-:|:-:|:-:|:-:|
+| $\varepsilon_{xx} = \lambda - 1$ | 0.001 | 0.01 | 0.1 | 0.5 |
+| $e_{xx} = \tfrac12(\lambda^2 - 1)$ | 0.0010005 | 0.01005 | 0.105 | 0.625 |
+| relative difference | 0.05 % | 0.5 % | 5 % | 25 % |
+
+The difference is $\tfrac12(\lambda - 1)$: never zero, it remains negligible for bone, becomes **noticeable** around 10 % stretch (5 % difference) and **questionable** beyond. And it is not only a matter of accuracy: a constitutive law written with $\tens{\varepsilon}$ predicts **wrong** stresses for a mere rotation (see the [numerical lab](labo.qmd#loi-de-comportement)).
+
+::: {.fil-rouge}
+Case study: the artery, small or large transformations?
+
+Between diastole and systole, the wall of a young subject's aorta stretches by about 10 % circumferentially; measured from the **unloaded** state (zero pressure, excised artery), the stretch reaches several tens of per cent. For the artery, we therefore keep $\tens{F}$, $\tens{C}$ and $\tens{e}$ ([chapter 6](06-comportement.qmd)). For cortical bone under physiological load (a few thousandths of strain), $\tens{\varepsilon}$ is perfectly suitable.
+:::
+
+::: {.callout-tip}
+## In practice
+- **Small transformations**: bone, teeth, metallic implants, most stiff structures.
+- **Grey zone**: tendons and ligaments. They are stiff ($E \approx 1$ GPa) and, in use, stretch by only a few per cent: in the linear region, $\tens{\varepsilon}$ is often adequate (1 to 3 % difference with $\tens{e}$). But their toe region is strongly nonlinear, the joint can rotate them a lot, and close to failure (around 10 %) large transformations are needed. The choice depends on the question asked.
+- **Large transformations**: skin, vessels, brain, heart… → we keep $\tens{F}$, $\tens{C}$ or $\tens{e}$ ([chapter 6](06-comportement.qmd)).
+:::
+
+## Key points
+
+::: {.callout-important}
+## In short
+- $\tens{F} = \Id + \grad\vect{u}$; if $\lVert\grad\vect{u}\rVert \ll 1$: $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$.
+- $\varepsilon_{xx}$ = relative elongation; $2\varepsilon_{xy}$ = shear angle; $\tr\tens{\varepsilon}$ = relative change of volume.
+- Valid only if the body deforms **and** rotates little.
+:::
+
+## Check your understanding
+
+::: {.callout-note collapse="true"}
+## Why is $\grad\vect{u}$ alone not enough as a measure of deformation?
+Because it also contains the (small) **rotations**: its skew-symmetric part $\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})$ describes a rotation, not a deformation. Only the symmetric part is kept.
+:::
+
+::: {.callout-tip}
+## Practice
+[Exercise 3 — small or large transformations? Bone and artery](entrainement/td3-petites-grandes.qmd).
+:::
+
+::: {.callout-note collapse="true"}
+## A sample lengthens along $x$ and gets thinner along $y$ and $z$ so that $\tr\tens\varepsilon = 0$. What can be said?
+Its volume does not change (to first order): the material behaves as **incompressible**.
+:::

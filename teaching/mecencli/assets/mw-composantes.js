@@ -19,8 +19,8 @@
     const kind = U.attr(root, "tenseur", "sigma") === "epsilon" ? "eps" : "sig";
     const L = kind === "sig" ? "σ" : "ε";
     const F = U.frame(root,
-      kind === "sig" ? "Les 9 termes du tenseur des contraintes" : "Les 9 termes du tenseur des déformations",
-      "Survolez un terme de la matrice ou une face du cube");
+      kind === "sig" ? MW.T("Les 9 termes du tenseur des contraintes") : MW.T("Les 9 termes du tenseur des déformations"),
+      MW.T("Survolez un terme de la matrice ou une face du cube"));
     const ax = ["x", "y", "z"];
 
     /* ---------- projection (x towards the viewer, y right, z up) ---------- */
@@ -72,7 +72,7 @@
     const status = F.status();
     let timer = null;
     function stop() { if (timer) { clearInterval(timer); timer = null; play.el.classList.remove("active"); } }
-    const play = { label: "▶ Parcourir les 9 termes", click: function (b) {
+    const play = { label: MW.T("▶ Parcourir les 9 termes"), click: function (b) {
       if (timer) { stop(); clear(); return; }
       let k = 0; b.classList.add("active");
       const step = function () { showCell(Math.floor(k / 3), k % 3); k = (k + 1) % 9; };
@@ -88,8 +88,8 @@
       ghost.innerHTML = "";
       for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) M.cell(i, j).classList.remove("focus", "ring", "dim");
       status.innerHTML = kind === "sig"
-        ? "Terme " + U.fm("σ_ij") + " : composante selon " + U.fm("\\vec{e}_i") + " du vecteur contrainte sur la facette de normale " + U.fm("\\vec{e}_j") + "."
-        : "Diagonale : allongements relatifs. Hors diagonale : glissements (variations d'angle).";
+        ? MW.T("Terme ") + U.fm("σ_ij") + MW.T(" : composante selon ") + U.fm("\\vec{e}_i") + MW.T(" du vecteur contrainte sur la facette de normale ") + U.fm("\\vec{e}_j") + "."
+        : MW.T("Diagonale : allongements relatifs. Hors diagonale : glissements (variations d'angle).");
     }
     const OFF = [[-16, 12], [10, -12], [16, -2]];       // label offset for an arrow along x, y, z
     function tipLabel(t, tip, dir, txt, color) { label(t, [tip[0] + OFF[dir][0], tip[1] + OFF[dir][1]], txt, color); t.setAttribute("text-anchor", dir === 0 ? "end" : "start"); }
@@ -106,9 +106,9 @@
       nArr.set(a[0], a[1], b[0], b[1]);
       label(labN, [b[0] + 10, b[1] - 8], "n", "var(--mw-n)");
       status.innerHTML = kind === "sig"
-        ? "Facette de normale " + U.fm("\\vec{e}_" + ax[j]) + " : " + U.fm("\\vec{T} = \\tens{σ}·\\vec{e}_" + ax[j]) + " = la <b>colonne " + ax[j] + "</b> : " +
+        ? MW.T("Facette de normale ") + U.fm("\\vec{e}_" + ax[j]) + " : " + U.fm("\\vec{T} = \\tens{σ}·\\vec{e}_" + ax[j]) + MW.T(" = la <b>colonne ") + ax[j] + "</b> : " +
           U.fm("σ_x" + ax[j]) + ", " + U.fm("σ_y" + ax[j]) + ", " + U.fm("σ_z" + ax[j]) + "."
-        : "Les termes de la colonne " + ax[j] + " concernent le segment initialement selon " + U.fm("\\vec{e}_" + ax[j]) + ".";
+        : MW.T("Les termes de la colonne ") + ax[j] + MW.T(" concernent le segment initialement selon ") + U.fm("\\vec{e}_" + ax[j]) + ".";
     }
     function showCell(i, j) {
       clear();
@@ -126,15 +126,15 @@
       arrA.color(col).set(a[0], a[1], b[0], b[1]);
       tipLabel(labA, b, i, "σ_" + ax[i] + ax[j], col);
       let txt;
-      if (i === j) txt = U.fm("σ_" + ax[i] + ax[i]) + " : contrainte <b>normale</b> sur la facette de normale " + U.fm("\\vec{e}_" + ax[i]) + " (&gt; 0 traction, &lt; 0 compression).";
+      if (i === j) txt = U.fm("σ_" + ax[i] + ax[i]) + MW.T(" : contrainte <b>normale</b> sur la facette de normale ") + U.fm("\\vec{e}_" + ax[i]) + MW.T(" (&gt; 0 traction, &lt; 0 compression).");
       else {
         faces[i].style.fill = "color-mix(in srgb, var(--mw-shear) 18%, transparent)";
         const c2 = faceCentre[i], d2 = [0, 0, 0]; d2[j] = 0.42;
         const a2 = P(c2[0], c2[1], c2[2]), b2 = P(c2[0] + d2[0], c2[1] + d2[1], c2[2] + d2[2]);
         arrB.color("var(--mw-shear)").set(a2[0], a2[1], b2[0], b2[1]);
         tipLabel(labB, b2, j, "σ_" + ax[j] + ax[i], "var(--mw-shear)");
-        txt = U.fm("σ_" + ax[i] + ax[j]) + " : <b>cisaillement</b> selon " + U.fm("\\vec{e}_" + ax[i]) + " sur la facette de normale " + U.fm("\\vec{e}_" + ax[j]) +
-          ". Il va toujours de pair avec " + U.fm("σ_" + ax[j] + ax[i]) + " (même valeur) sur la facette de normale " + U.fm("\\vec{e}_" + ax[i]) + ".";
+        txt = U.fm("σ_" + ax[i] + ax[j]) + MW.T(" : <b>cisaillement</b> selon ") + U.fm("\\vec{e}_" + ax[i]) + MW.T(" sur la facette de normale ") + U.fm("\\vec{e}_" + ax[j]) +
+          MW.T(". Il va toujours de pair avec ") + U.fm("σ_" + ax[j] + ax[i]) + MW.T(" (même valeur) sur la facette de normale ") + U.fm("\\vec{e}_" + ax[i]) + ".";
       }
       status.innerHTML = txt;
     }
@@ -163,8 +163,8 @@
         const p1 = D(start), p2 = D([1, 1, 1]);
         arrA.color(col).set(p1[0], p1[1], p2[0], p2[1]);
         tipLabel(labA, p2, i, "ε_" + ax[i] + ax[i], col);
-        status.innerHTML = U.fm("ε_" + ax[i] + ax[i]) + " : <b>allongement relatif</b> d'un petit segment initialement selon " + U.fm("\\vec{e}_" + ax[i]) +
-          " — " + U.fm("ε_" + ax[i] + ax[i] + " ≈ ΔL/L") + " (&gt; 0 il s'allonge, &lt; 0 il se raccourcit).";
+        status.innerHTML = U.fm("ε_" + ax[i] + ax[i]) + MW.T(" : <b>allongement relatif</b> d'un petit segment initialement selon ") + U.fm("\\vec{e}_" + ax[i]) +
+          " — " + U.fm("ε_" + ax[i] + ax[i] + " ≈ ΔL/L") + MW.T(" (&gt; 0 il s'allonge, &lt; 0 il se raccourcit).");
       } else {
         // two edges along e_i and e_j on a visible face, from the corner of that face
         const k = 3 - i - j, base = [0, 0, 0]; base[k] = 1;
@@ -179,9 +179,9 @@
         arc.style.stroke = col;
         const am = a1 + da / 2;
         // label outside the angle (opposite to its bisector), where the cube is not drawn
-        label(labA, [p0[0] - 34 * Math.cos(am), p0[1] - 34 * Math.sin(am)], "π/2 − θ", col);
-        status.innerHTML = U.fm("ε_" + ax[i] + ax[j] + " = ε_" + ax[j] + ax[i]) + " : <b>glissement</b>. Deux segments initialement selon " + U.fm("\\vec{e}_" + ax[i]) + " et " + U.fm("\\vec{e}_" + ax[j]) +
-          " ne sont plus à angle droit : l'angle vaut " + U.fm("π/2 − θ") + " avec " + U.fm("θ ≈ 2ε_" + ax[i] + ax[j]) + ".";
+        label(labA, [p0[0] - 34 * Math.cos(am), p0[1] - 34 * Math.sin(am)], "π/2 − γ", col);
+        status.innerHTML = U.fm("ε_" + ax[i] + ax[j] + " = ε_" + ax[j] + ax[i]) + MW.T(" : <b>glissement</b>. Deux segments initialement selon ") + U.fm("\\vec{e}_" + ax[i]) + MW.T(" et ") + U.fm("\\vec{e}_" + ax[j]) +
+          MW.T(" ne sont plus à angle droit : l'angle vaut ") + U.fm("π/2 − γ") + MW.T(" avec ") + U.fm("γ ≈ 2ε_" + ax[i] + ax[j]) + ".";
       }
     }
     clear();
