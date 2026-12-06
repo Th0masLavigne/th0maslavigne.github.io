@@ -25,20 +25,6 @@ To work with numbers:
 - [Exercises](entrainement/index.qmd): interactive problem sets (multiple-choice questions, calculations to fill in, checked answers, foldable solutions) built on clinical cases;
 - the **lecture slides** (left menu, in French), with the parts worked out on the board.
 
-## A case study: the artery
-
-From one chapter to the next, we come back to the same object: **an artery**, pressurised at every heartbeat.
-
-| Chapter | What the artery teaches us |
-|:--|:--|
-| 1 | The lumen is a **boundary**; the wall (intima, media, adventitia) is a continuum — provided the right scale is chosen |
-| 2 | The pressure is held by a **circumferential stress** $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace's law; $p$: pressure, $r_i$: inner radius, $h$: wall thickness) |
-| 3 | The radius increases, the wall gets thinner: stretches $\lambda_\theta$, $\lambda_r$, and $J \approx 1$ |
-| 4 | 10 to 50 % stretch: **small strains are no longer enough** |
-| 5 | Pressure on the inner wall, neighbouring tissues outside, axial stretch: the **boundary conditions** |
-| 6 | Two families of collagen fibres: **J-shaped** curve, **anisotropy**, **viscoelasticity** |
-| 7 | A cut artery **springs open**: residual stresses, growth and remodelling (hypertension, aneurysm) |
-
 ## Course outline
 
 | | Chapter | What you learn |
@@ -73,6 +59,20 @@ From one chapter to the next, we come back to the same object: **an artery**, pr
 ## The mathematics we need
 Everything boils down to a few operations: dot product, product of a matrix by a vector, transpose, eigenvalues, derivative and divergence. They are recalled (and animated) in the [appendix](annexe-outils-math.qmd).
 :::
+
+## A case study: the artery
+
+From one chapter to the next, we come back to the same object: **an artery**, pressurised at every heartbeat.
+
+| Chapter | What the artery teaches us |
+|:--|:--|
+| 1 | The lumen is a **boundary**; the wall (intima, media, adventitia) is a continuum — provided the right scale is chosen |
+| 2 | The pressure is held by a **circumferential stress** $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace's law; $p$: pressure, $r_i$: inner radius, $h$: wall thickness) |
+| 3 | The radius increases, the wall gets thinner: stretches $\lambda_\theta$, $\lambda_r$, and $J \approx 1$ |
+| 4 | 10 to 50 % stretch: **small strains are no longer enough** |
+| 5 | Pressure on the inner wall, neighbouring tissues outside, axial stretch: the **boundary conditions** |
+| 6 | Two families of collagen fibres: **J-shaped** curve, **anisotropy**, **viscoelasticity** |
+| 7 | A cut artery **springs open**: residual stresses, growth and remodelling (hypertension, aneurysm) |
 
 ## Credits
 

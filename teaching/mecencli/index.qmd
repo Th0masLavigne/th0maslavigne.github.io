@@ -25,20 +25,6 @@ Pour passer aux nombres :
 - [Je m'entraîne](entrainement/index.qmd) : des TD interactifs (QCM, calculs à compléter, réponses vérifiées, solutions dépliables) sur des cas cliniques ;
 - les **diaporamas des séances** (menu de gauche), avec les parties faites au tableau.
 
-## Un cas d'étude : l'artère
-
-D'un chapitre à l'autre, on revient sur le même objet : **une artère**, pressurisée à chaque battement cardiaque.
-
-| Chapitre | Ce que l'artère nous apprend |
-|:--|:--|
-| 1 | Le lumen est un **bord** ; la paroi (intima, média, adventice) est un milieu continu — à condition de choisir la bonne échelle |
-| 2 | La pression est tenue par une **contrainte circonférentielle** $\sigma_{\theta\theta} \approx p\,r_i/h$ (loi de Laplace ; $p$ : pression, $r_i$ : rayon intérieur, $h$ : épaisseur de la paroi) |
-| 3 | Le rayon augmente, la paroi s'amincit : dilatations $\lambda_\theta$, $\lambda_r$, et $J \approx 1$ |
-| 4 | 10 à 50 % d'étirement : les **petites déformations ne suffisent plus** |
-| 5 | Pression sur la paroi interne, tissus voisins à l'extérieur, étirement axial : les **conditions aux limites** |
-| 6 | Deux familles de fibres de collagène : courbe en **J**, **anisotropie**, **viscoélasticité** |
-| 7 | Une artère coupée **s'ouvre** : contraintes résiduelles, croissance et remodelage (hypertension, anévrisme) |
-
 ## Plan du cours
 
 | | Chapitre | Ce qu'on y apprend |
@@ -73,6 +59,20 @@ D'un chapitre à l'autre, on revient sur le même objet : **une artère**, press
 ## Les maths dont on a besoin
 Tout tient en quelques opérations : produit scalaire, produit d'une matrice par un vecteur, transposée, valeurs propres, dérivée et divergence. Elles sont rappelées (et animées) dans l'[annexe](annexe-outils-math.qmd).
 :::
+
+## Un cas d'étude : l'artère
+
+D'un chapitre à l'autre, on revient sur le même objet : **une artère**, pressurisée à chaque battement cardiaque.
+
+| Chapitre | Ce que l'artère nous apprend |
+|:--|:--|
+| 1 | Le lumen est un **bord** ; la paroi (intima, média, adventice) est un milieu continu — à condition de choisir la bonne échelle |
+| 2 | La pression est tenue par une **contrainte circonférentielle** $\sigma_{\theta\theta} \approx p\,r_i/h$ (loi de Laplace ; $p$ : pression, $r_i$ : rayon intérieur, $h$ : épaisseur de la paroi) |
+| 3 | Le rayon augmente, la paroi s'amincit : dilatations $\lambda_\theta$, $\lambda_r$, et $J \approx 1$ |
+| 4 | 10 à 50 % d'étirement : les **petites déformations ne suffisent plus** |
+| 5 | Pression sur la paroi interne, tissus voisins à l'extérieur, étirement axial : les **conditions aux limites** |
+| 6 | Deux familles de fibres de collagène : courbe en **J**, **anisotropie**, **viscoélasticité** |
+| 7 | Une artère coupée **s'ouvre** : contraintes résiduelles, croissance et remodelage (hypertension, anévrisme) |
 
 ## Crédits
 
