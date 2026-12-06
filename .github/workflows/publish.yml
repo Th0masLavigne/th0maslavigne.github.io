@@ -14,8 +14,14 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      # Quarto version pinned to the one used locally: newer versions load
+      # MathJax 4, whose automatic line breaking of inline formulas splits them
+      # and stretches them in justified text. Change it only after checking
+      # the course pages with the new version.
       - name: Set up Quarto
         uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: 1.8.27
 
       - name: Render and Publish
         uses: quarto-dev/quarto-actions/publish@v2

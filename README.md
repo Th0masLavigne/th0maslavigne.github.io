@@ -2,6 +2,8 @@
 
 Personal website built with [Quarto](https://quarto.org). Pushing to `main` publishes it automatically
 (GitHub Action `.github/workflows/publish.yml` → branch `gh-pages`).
+The Action uses **Quarto 1.8.27** (pinned in the workflow, same as locally): recent versions (1.11.9 in December 2026) load
+MathJax 4, which breaks inline formulas across lines and stretches them in justified text.
 
 ```bash
 quarto preview          # live preview while editing (http://localhost:XXXX)
