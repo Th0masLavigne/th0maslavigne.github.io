@@ -1272,5 +1272,5 @@ Artère
 ::: {.qr-bloc}
 ![](resources/images/qr-td.png)
 
-[Pour s'entraîner : TD 1 (le tendon d'Achille), TD 4 (l'artère sous pression)]{.font-bold}<br>[Chapitres 1 et 2 du support en ligne]{.petit .muted}
+[Pour s'entraîner : [TD 1](../mecencli/entrainement/td1-contraintes.qmd) (le tendon d'Achille), [TD 4](../mecencli/entrainement/td4-artere.qmd) (l'artère sous pression)]{.font-bold}<br>[[Chapitre 1](../mecencli/01-introduction.qmd) et [chapitre 2](../mecencli/02-contraintes.qmd) du support en ligne]{.petit .muted}
 :::

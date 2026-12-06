@@ -524,5 +524,5 @@ Mesures
 ::: {.qr-bloc .mt-20}
 ![](resources/images/qr-td.png)
 
-[Pour s'entraîner : TD 3 (petites ou grandes transformations ?), TD 4 (l'artère sous pression)]{.font-bold}<br>[Chapitres 4 et 5 du support en ligne]{.petit .muted}
+[Pour s'entraîner : [TD 3](../mecencli/entrainement/td3-petites-grandes.qmd) (petites ou grandes transformations ?), [TD 4](../mecencli/entrainement/td4-artere.qmd) (l'artère sous pression)]{.font-bold}<br>[[Chapitre 4](../mecencli/04-petites-transformations.qmd) et [chapitre 5](../mecencli/05-probleme-mecanique.qmd) du support en ligne]{.petit .muted}
 :::

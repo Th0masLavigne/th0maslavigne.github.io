@@ -472,5 +472,5 @@ Croissance, remodelage
 ::: {.qr-bloc .mt-20}
 ![](resources/images/qr-td.png)
 
-[Pour s'entraîner : TD 5 (identifier une loi de comportement), TD 6 (la vis dans l'os)]{.font-bold}<br>[Chapitres 6 et 7 du support en ligne]{.petit .muted}
+[Pour s'entraîner : [TD 5](../mecencli/entrainement/td5-identification.qmd) (identifier une loi de comportement), [TD 6](../mecencli/entrainement/td6-concentration.qmd) (la vis dans l'os)]{.font-bold}<br>[[Chapitre 6](../mecencli/06-comportement.qmd) et [chapitre 7](../mecencli/07-croissance-remodelage.qmd) du support en ligne]{.petit .muted}
 :::

@@ -482,5 +482,5 @@ Artère
 ::: {.qr-bloc .mt-20}
 ![](resources/images/qr-td.png)
 
-[Pour s'entraîner : TD 2 (un patch de peau suivi par trois marqueurs)]{.font-bold}<br>[Chapitre 3 du support en ligne · labo numérique « transformation »]{.petit .muted}
+[Pour s'entraîner : [TD 2](../mecencli/entrainement/td2-deformations.qmd) (un patch de peau suivi par trois marqueurs)]{.font-bold}<br>[[Chapitre 3](../mecencli/03-deformations.qmd) du support en ligne · [labo numérique « transformation »](../mecencli/labo.qmd#transformation)]{.petit .muted}
 :::

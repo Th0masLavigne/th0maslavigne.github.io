@@ -114,6 +114,25 @@ format:
             start();
           })();
           </script>
+          <script>
+          // "Back to the course" button, on every slide: back to the course page the deck was opened from,
+          // otherwise to the chapter of the session.
+          (function () {
+            var chap = { "seance-1": "01-introduction", "seance-2": "03-deformations",
+                         "seance-3": "04-petites-transformations", "seance-4": "06-comportement" };
+            var deck = (location.pathname.match(/(seance-\d)/) || [])[1];
+            var href = "../mecencli/" + (chap[deck] || "index") + ".html";
+            try {
+              var r = document.referrer ? new URL(document.referrer) : null;
+              if (r && r.origin === location.origin && /\/teaching\/mecencli\//.test(r.pathname)) href = r.href;
+            } catch (e) { /* keep the chapter */ }
+            var a = document.createElement("a");
+            a.className = "retour-cours"; a.href = href;
+            a.title = "Revenir au support de cours en ligne";
+            a.innerHTML = '<iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon> Retour au cours';
+            (document.querySelector(".reveal") || document.body).appendChild(a);
+          })();
+          </script>
 
 title-slide-attributes:
   data-state: "hide-ui"
