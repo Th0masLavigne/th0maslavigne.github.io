@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-0ecd045bb0ad759380578e265c22b359.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-81d1bf7f4948d2a0daf884e73021a326.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -758,7 +758,7 @@ window.Quarto = {
 <p>We are given the deformation gradient <span class="math inline">\(\tens{F}\)</span> (<a href="../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>) — or, if preferred, the displacement gradient <span class="math inline">\(\grad\vect{u} = \tens{F} - \Id\)</span> (<a href="../../../teaching/mecencli/en/04-petites-transformations.html">chapter 4</a>). The <strong>columns</strong> of <span class="math inline">\(\tens{F}\)</span> are the images of the sides of the square: <span class="math inline">\(\vect{a} = \tens{F}\cdot\vect{E}_x\)</span> (green) and <span class="math inline">\(\vect{b} = \tens{F}\cdot\vect{E}_y\)</span> (pink). The circle becomes an ellipse whose axes are the principal directions.</p>
 <p>We then compare the <strong>exact</strong> strain <span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span> and its <strong>linearised</strong> version <span class="text-nowrap"><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>.</span></p>
 <div class="meca" data-widget="pg-transformation">
-<p><strong>Try it.</strong> Type <span class="text-nowrap"><span class="math inline">\(F_{xx} = 1.1\)</span>:</span> the square lengthens by 10 %. Then add an off-diagonal term (<span class="text-nowrap"><span class="math inline">\(F_{xy} = 0.3\)</span>):</span> the right angle closes, <span class="math inline">\(C_{xy}\)</span> lights up. Finally try the rotations.</p>
+<p><strong>Try it.</strong> Type <span class="text-nowrap"><span class="math inline">\(F_{xx} = 1.1\)</span>:</span> the square lengthens by <span class="text-nowrap">10 %.</span> Then add an off-diagonal term (<span class="text-nowrap"><span class="math inline">\(F_{xy} = 0.3\)</span>):</span> the right angle closes, <span class="math inline">\(C_{xy}\)</span> lights up. Finally try the rotations.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
@@ -766,13 +766,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>“Stretch 10 %” then “50 %”: compare <span class="math inline">\(e_{xx}\)</span> and <span class="math inline">\(\varepsilon_{xx}\)</span>
+<span class="screen-reader-only">Note</span>“Stretch <span class="text-nowrap">10 %</span>” then “<span class="text-nowrap">50 %</span>”: compare <span class="math inline">\(e_{xx}\)</span> and <span class="math inline">\(\varepsilon_{xx}\)</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>At 10 %: <span class="text-nowrap"><span class="math inline">\(C_{xx} = 1.1^2 = 1.21\)</span>,</span> <span class="math inline">\(e_{xx} = 0.105\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.1\)</span> — a 5 % difference. At 50 %: <span class="text-nowrap"><span class="math inline">\(C_{xx} = 2.25\)</span>,</span> <span class="math inline">\(e_{xx} = 0.625\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.5\)</span> — a 25 % difference. With <span class="text-nowrap"><span class="math inline">\(\lambda = \ell/L\)</span>:</span> <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> and <span class="text-nowrap"><span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1) = (\lambda - 1) + \tfrac12(\lambda - 1)^2\)</span>;</span> the difference is exactly the term neglected in small transformations.</p>
+<p>At <span class="text-nowrap">10 %:</span> <span class="text-nowrap"><span class="math inline">\(C_{xx} = 1.1^2 = 1.21\)</span>,</span> <span class="math inline">\(e_{xx} = 0.105\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.1\)</span> — a <span class="text-nowrap">5 %</span> difference. At <span class="text-nowrap">50 %:</span> <span class="text-nowrap"><span class="math inline">\(C_{xx} = 2.25\)</span>,</span> <span class="math inline">\(e_{xx} = 0.625\)</span> and <span class="math inline">\(\varepsilon_{xx} = 0.5\)</span> — a <span class="text-nowrap">25 %</span> difference. With <span class="text-nowrap"><span class="math inline">\(\lambda = \ell/L\)</span>:</span> <span class="math inline">\(\varepsilon_{xx} = \lambda - 1\)</span> and <span class="text-nowrap"><span class="math inline">\(e_{xx} = \tfrac12(\lambda^2 - 1) = (\lambda - 1) + \tfrac12(\lambda - 1)^2\)</span>;</span> the difference is exactly the term neglected in small transformations.</p>
 </div>
 </div>
 </div>
@@ -850,7 +850,7 @@ window.Quarto = {
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="text-nowrap"><span class="math inline">\(\varepsilon_{xx} = 10/100 = 0.1\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.3 \times 0.1 = -0.03\)</span>,</span> and <span class="text-nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0.04\)</span>:</span> the volume increases by 4 %. With <span class="text-nowrap"><span class="math inline">\(\nu = 0.5\)</span>:</span> <span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.05\)</span> and <span class="text-nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>,</span> the volume does not change (incompressible material).</p>
+<p><span class="text-nowrap"><span class="math inline">\(\varepsilon_{xx} = 10/100 = 0.1\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.3 \times 0.1 = -0.03\)</span>,</span> and <span class="text-nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0.04\)</span>:</span> the volume increases by <span class="text-nowrap">4 %.</span> With <span class="text-nowrap"><span class="math inline">\(\nu = 0.5\)</span>:</span> <span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.05\)</span> and <span class="text-nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>,</span> the volume does not change (incompressible material).</p>
 </div>
 </div>
 </div>
@@ -860,7 +860,7 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Same 10 kPa tension on cortical bone (<span class="math inline">\(E \approx 20\)</span> GPa). Which stress is needed to lengthen it by 0.1 %?
+<span class="screen-reader-only">Note</span>Same 10 kPa tension on cortical bone (<span class="math inline">\(E \approx 20\)</span> GPa). Which stress is needed to lengthen it by <span class="text-nowrap">0.1 %?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>

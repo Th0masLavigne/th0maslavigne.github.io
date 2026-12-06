@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-0ecd045bb0ad759380578e265c22b359.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-81d1bf7f4948d2a0daf884e73021a326.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -707,7 +707,7 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\varepsilon = 2.5/50 = 0.05\)</span> (5 %) and <span class="math inline">\(\sigma_{\text{nom}} = 420/10 = 42\)</span> MPa (N/mm²). Plotting <span class="math inline">\(\sigma_{\text{nom}}\)</span> against <span class="math inline">\(\varepsilon\)</span> for all points: 0; 2; 7; 18; 30; 42; 54; 66 MPa for 0 to 7 %.</p>
+<p><span class="math inline">\(\varepsilon = 2.5/50 = 0.05\)</span> <span class="text-nowrap">(5 %)</span> and <span class="math inline">\(\sigma_{\text{nom}} = 420/10 = 42\)</span> MPa (N/mm²). Plotting <span class="math inline">\(\sigma_{\text{nom}}\)</span> against <span class="math inline">\(\varepsilon\)</span> for all points: 0; 2; 7; 18; 30; 42; 54; 66 MPa for 0 to <span class="text-nowrap">7 %.</span></p>
 </div>
 </div>
 </div>
@@ -717,17 +717,17 @@ window.Quarto = {
 <div class="qcm">
 <p>Up to about which strain does the <strong>toe region</strong> (where the stiffness increases) extend?</p>
 <ul class="task-list">
-<li><label><input type="checkbox">Up to 0.5 %.</label></li>
-<li><label><input type="checkbox" checked="">Up to 2 % to 3 %.</label></li>
-<li><label><input type="checkbox">Up to 7 %: the whole curve is nonlinear.</label></li>
+<li><label><input type="checkbox">Up to <span class="text-nowrap">0.5 %.</span></label></li>
+<li><label><input type="checkbox" checked="">Up to <span class="text-nowrap">2 %</span> to <span class="text-nowrap">3 %.</span></label></li>
+<li><label><input type="checkbox">Up to <span class="text-nowrap">7 %:</span> the whole curve is nonlinear.</label></li>
 </ul>
 <div class="explication">
-<p>The stress increments between successive points are 2, 5, 11, 12, 12, 12, 12 MPa: the slope increases up to 2–3 %, then stays constant. Beyond that, all the fibres are recruited.</p>
+<p>The stress increments between successive points are 2, 5, 11, 12, 12, 12, 12 MPa: the slope increases up to <span class="text-nowrap">2–3 %,</span> then stays constant. Beyond that, all the fibres are recruited.</p>
 </div>
 </div>
-<p>Young’s modulus in the linear region (between 4 % and 6 %): <span class="math inline">\(E = \dfrac{\Delta\sigma}{\Delta\varepsilon} =\)</span> <span class="rep" data-v="1200" data-tol="3%" data-u="MPa"></span></p>
+<p>Young’s modulus in the linear region (between <span class="text-nowrap">4 %</span> and <span class="text-nowrap">6 %):</span> <span class="math inline">\(E = \dfrac{\Delta\sigma}{\Delta\varepsilon} =\)</span> <span class="rep" data-v="1200" data-tol="3%" data-u="MPa"></span></p>
 <div class="qcm">
-<p>A colleague computes “the modulus” as <span class="math inline">\(\sigma/\varepsilon\)</span> at the 2 % point. What do they get, and what should we think?</p>
+<p>A colleague computes “the modulus” as <span class="math inline">\(\sigma/\varepsilon\)</span> at the <span class="text-nowrap">2 %</span> point. What do they get, and what should we think?</p>
 <ul class="task-list">
 <li><label><input type="checkbox" checked="">350 MPa: far too low, because the toe region is not representative of the stiffness of the fibres.</label></li>
 <li><label><input type="checkbox">1,200 MPa: it is the same thing.</label></li>
@@ -741,7 +741,7 @@ window.Quarto = {
 <section id="nominal-or-true-stress" class="level2">
 <h2 class="anchored" data-anchor-id="nominal-or-true-stress">3. Nominal or true stress?</h2>
 <p>If the tendon is assumed incompressible (an approximation: a stretched tendon loses some water, see the note in <a href="../../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>), its cross-section decreases as it lengthens: <span class="text-nowrap"><span class="math inline">\(S = S_0/\lambda\)</span>,</span> with <span class="text-nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>.</span></p>
-<p><strong>True</strong> stress at 7 %: <span class="math inline">\(\sigma_{\text{true}} = F/S = \lambda\,\sigma_{\text{nom}} =\)</span> <span class="rep" data-v="70.6" data-tol="1%" data-u="MPa"></span></p>
+<p><strong>True</strong> stress at <span class="text-nowrap">7 %:</span> <span class="math inline">\(\sigma_{\text{true}} = F/S = \lambda\,\sigma_{\text{nom}} =\)</span> <span class="rep" data-v="70.6" data-tol="1%" data-u="MPa"></span></p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
@@ -754,7 +754,7 @@ window.Quarto = {
 </div>
 <div id="callout-2" class="callout-2-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\sigma_{\text{true}} = 1.07 \times 66 \approx 70.6\)</span> MPa: a 7 % difference. For a tendon, the difference remains moderate; for skin or a vessel stretched by 50 %, it reaches 50 %. Always state which one is plotted.</p>
+<p><span class="math inline">\(\sigma_{\text{true}} = 1.07 \times 66 \approx 70.6\)</span> MPa: a <span class="text-nowrap">7 %</span> difference. For a tendon, the difference remains moderate; for skin or a vessel stretched by <span class="text-nowrap">50 %,</span> it reaches <span class="text-nowrap">50 %.</span> Always state which one is plotted.</p>
 </div>
 </div>
 </div>

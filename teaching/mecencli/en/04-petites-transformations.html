@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-0ecd045bb0ad759380578e265c22b359.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-81d1bf7f4948d2a0daf884e73021a326.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -753,7 +753,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <div class="callout-body-container callout-body">
 <ul>
 <li>A bone that <strong>rotates</strong> by 30° with the limb undergoes a <strong>large displacement</strong>, but (almost) <strong>no strain</strong>: the lengths and angles of its material do not change.</li>
-<li>The knee cartilage (2 mm thick) is squashed by 0.3 mm under load: a <strong>small displacement</strong>, but a 15 % <strong>strain</strong>. Small displacements do not imply small strains.</li>
+<li>The knee cartilage (2 mm thick) is squashed by 0.3 mm under load: a <strong>small displacement</strong>, but a <span class="text-nowrap">15 %</span> <strong>strain</strong>. Small displacements do not imply small strains.</li>
 </ul>
 <p>It is the <strong>gradient</strong> of the displacement that matters, and the assumption <span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span> concerns both the strain (symmetric part) <strong>and</strong> the rotation (skew-symmetric part).</p>
 </div>
@@ -814,17 +814,17 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 </tr>
 <tr class="odd">
 <td style="text-align: left;">relative difference</td>
-<td style="text-align: center;">0.05 %</td>
-<td style="text-align: center;">0.5 %</td>
-<td style="text-align: center;">5 %</td>
-<td style="text-align: center;">25 %</td>
+<td style="text-align: center;"><span class="text-nowrap">0.05 %</span></td>
+<td style="text-align: center;"><span class="text-nowrap">0.5 %</span></td>
+<td style="text-align: center;"><span class="text-nowrap">5 %</span></td>
+<td style="text-align: center;"><span class="text-nowrap">25 %</span></td>
 </tr>
 </tbody>
 </table>
-<p>The difference is <span class="text-nowrap"><span class="math inline">\(\tfrac12(\lambda - 1)\)</span>:</span> never zero, it remains negligible for bone, becomes <strong>noticeable</strong> around 10 % stretch (5 % difference) and <strong>questionable</strong> beyond. And it is not only a matter of accuracy: a constitutive law written with <span class="math inline">\(\tens{\varepsilon}\)</span> predicts <strong>wrong</strong> stresses for a mere rotation (see the <a href="../../../teaching/mecencli/en/labo.html#loi-de-comportement">numerical lab</a>).</p>
+<p>The difference is <span class="text-nowrap"><span class="math inline">\(\tfrac12(\lambda - 1)\)</span>:</span> never zero, it remains negligible for bone, becomes <strong>noticeable</strong> around <span class="text-nowrap">10 %</span> stretch <span class="text-nowrap">(5 %</span> difference) and <strong>questionable</strong> beyond. And it is not only a matter of accuracy: a constitutive law written with <span class="math inline">\(\tens{\varepsilon}\)</span> predicts <strong>wrong</strong> stresses for a mere rotation (see the <a href="../../../teaching/mecencli/en/labo.html#loi-de-comportement">numerical lab</a>).</p>
 <div class="fil-rouge">
 <p>Case study: the artery, small or large transformations?</p>
-<p>Between diastole and systole, the wall of a young subject’s aorta stretches by about 10 % circumferentially; measured from the <strong>unloaded</strong> state (zero pressure, excised artery), the stretch reaches several tens of per cent. For the artery, we therefore keep <span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> and <span class="math inline">\(\tens{e}\)</span> (<a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>). For cortical bone under physiological load (a few thousandths of strain), <span class="math inline">\(\tens{\varepsilon}\)</span> is perfectly suitable.</p>
+<p>Between diastole and systole, the wall of a young subject’s aorta stretches by about <span class="text-nowrap">10 %</span> circumferentially; measured from the <strong>unloaded</strong> state (zero pressure, excised artery), the stretch reaches several tens of per cent. For the artery, we therefore keep <span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> and <span class="math inline">\(\tens{e}\)</span> (<a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>). For cortical bone under physiological load (a few thousandths of strain), <span class="math inline">\(\tens{\varepsilon}\)</span> is perfectly suitable.</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -838,7 +838,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Small transformations</strong>: bone, teeth, metallic implants, most stiff structures.</li>
-<li><strong>Grey zone</strong>: tendons and ligaments. They are stiff (<span class="math inline">\(E \approx 1\)</span> GPa) and, in use, stretch by only a few per cent: in the linear region, <span class="math inline">\(\tens{\varepsilon}\)</span> is often adequate (1 to 3 % difference with <span class="text-nowrap"><span class="math inline">\(\tens{e}\)</span>).</span> But their toe region is strongly nonlinear, the joint can rotate them a lot, and close to failure (around 10 %) large transformations are needed. The choice depends on the question asked.</li>
+<li><strong>Grey zone</strong>: tendons and ligaments. They are stiff (<span class="math inline">\(E \approx 1\)</span> GPa) and, in use, stretch by only a few per cent: in the linear region, <span class="math inline">\(\tens{\varepsilon}\)</span> is often adequate (1 to <span class="text-nowrap">3 %</span> difference with <span class="text-nowrap"><span class="math inline">\(\tens{e}\)</span>).</span> But their toe region is strongly nonlinear, the joint can rotate them a lot, and close to failure (around <span class="text-nowrap">10 %)</span> large transformations are needed. The choice depends on the question asked.</li>
 <li><strong>Large transformations</strong>: skin, vessels, brain, heart… → we keep <span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span> or <span class="math inline">\(\tens{e}\)</span> (<a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>).</li>
 </ul>
 </div>

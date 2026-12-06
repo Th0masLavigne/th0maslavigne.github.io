@@ -52,9 +52,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../../site_libs/bootstrap/bootstrap-dark-0ecd045bb0ad759380578e265c22b359.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../../site_libs/bootstrap/bootstrap-dark-81d1bf7f4948d2a0daf884e73021a326.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../../site_libs/bootstrap/bootstrap-64f0a4f8b1b817c0c8734f80cb305704.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -658,7 +658,7 @@ window.Quarto = {
 <div class="qcm">
 <p>For the tibia, is the small-transformation assumption reasonable?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked="">Yes: the two measures differ by 0.05 %, much less than the uncertainty on the properties of bone.</label></li>
+<li><label><input type="checkbox" checked="">Yes: the two measures differ by <span class="text-nowrap">0.05 %,</span> much less than the uncertainty on the properties of bone.</label></li>
 <li><label><input type="checkbox">No: <span class="math inline">\(\tens{e}\)</span> must always be used.</label></li>
 <li><label><input type="checkbox">We cannot tell without knowing the force.</label></li>
 </ul>
@@ -692,18 +692,18 @@ window.Quarto = {
 <section id="small-displacements-large-strains" class="level2">
 <h2 class="anchored" data-anchor-id="small-displacements-large-strains">3. Small displacements, large strains</h2>
 <ul>
-<li>A 15 cm tendon lengthens by 4 %: displacement of its end <span class="math inline">\(=\)</span> <span class="rep" data-v="6" data-tol="1%" data-u="mm"></span></li>
+<li>A 15 cm tendon lengthens by <span class="text-nowrap">4 %:</span> displacement of its end <span class="math inline">\(=\)</span> <span class="rep" data-v="6" data-tol="1%" data-u="mm"></span></li>
 <li>The knee cartilage (2 mm thick) is compressed by 0.3 mm: strain <span class="math inline">\(|\varepsilon| =\)</span> <span class="rep" data-v="0.15" data-tol="1%"></span></li>
 </ul>
 <div class="qcm">
 <p>Which of the two leaves the range of small strains?</p>
 <ul class="task-list">
 <li><label><input type="checkbox">The tendon, because its displacement is twenty times larger.</label></li>
-<li><label><input type="checkbox" checked="">The cartilage: only 0.3 mm of displacement, but 15 % of strain.</label></li>
+<li><label><input type="checkbox" checked="">The cartilage: only 0.3 mm of displacement, but <span class="text-nowrap">15 %</span> of strain.</label></li>
 <li><label><input type="checkbox">Neither: the displacements are millimetric.</label></li>
 </ul>
 <div class="explication">
-<p>It is the <strong>gradient</strong> of the displacement that matters, not the displacement: 0.3 mm over a 2 mm thickness is 15 %. The tendon (4 %) is at the upper limit of what is accepted in small strains.</p>
+<p>It is the <strong>gradient</strong> of the displacement that matters, not the displacement: 0.3 mm over a 2 mm thickness is <span class="text-nowrap">15 %.</span> The tendon <span class="text-nowrap">(4 %)</span> is at the upper limit of what is accepted in small strains.</p>
 </div>
 </div>
 </section>
@@ -723,7 +723,7 @@ window.Quarto = {
 <li><label><input type="checkbox">It suffices to multiply <span class="math inline">\(\varepsilon\)</span> by a correction factor.</label></li>
 </ul>
 <div class="explication">
-<p>Between <span class="math inline">\(\varepsilon\)</span> and <span class="text-nowrap"><span class="math inline">\(e\)</span>,</span> the difference reaches nearly 30 % from the unloaded state, which is the natural reference state of constitutive laws. Even starting from diastole (10 %), the difference (5 %) is not negligible, and the constitutive law of the wall is very nonlinear (J-shaped curve, <a href="../../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>).</p>
+<p>Between <span class="math inline">\(\varepsilon\)</span> and <span class="text-nowrap"><span class="math inline">\(e\)</span>,</span> the difference reaches nearly <span class="text-nowrap">30 %</span> from the unloaded state, which is the natural reference state of constitutive laws. Even starting from diastole <span class="text-nowrap">(10 %),</span> the difference <span class="text-nowrap">(5 %)</span> is not negligible, and the constitutive law of the wall is very nonlinear (J-shaped curve, <a href="../../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>).</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -738,7 +738,7 @@ window.Quarto = {
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>For a uniaxial stretch, <span class="text-nowrap"><span class="math inline">\(e = \varepsilon + \tfrac12\varepsilon^2\)</span>,</span> so the relative difference is <span class="text-nowrap"><span class="math inline">\(\tfrac12\varepsilon\)</span>:</span> 0.05 % for bone, 2 % for a tendon at 4 %, 5 % at 10 %, nearly 30 % for the artery from the unloaded state.</p>
+<p>For a uniaxial stretch, <span class="text-nowrap"><span class="math inline">\(e = \varepsilon + \tfrac12\varepsilon^2\)</span>,</span> so the relative difference is <span class="text-nowrap"><span class="math inline">\(\tfrac12\varepsilon\)</span>:</span> <span class="text-nowrap">0.05 %</span> for bone, <span class="text-nowrap">2 %</span> for a tendon at <span class="text-nowrap">4 %,</span> <span class="text-nowrap">5 %</span> at <span class="text-nowrap">10 %,</span> nearly <span class="text-nowrap">30 %</span> for the artery from the unloaded state.</p>
 </div>
 </div>
 </div>

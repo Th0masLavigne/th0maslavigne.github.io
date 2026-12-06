@@ -269,12 +269,12 @@
 <div class="columns v-center">
 <div class="column" style="width:62%;">
 <div class="objectifs-slide">
-<p>À la fin de la séance, vous savez&nbsp;:</p>
+<p>À la fin de la séance, vous <span class="text-nowrap">savez&nbsp;:</span></p>
 <ul>
-<li><strong>lire une courbe d’essai</strong>&nbsp;: élasticité, non-linéarité, viscoélasticité, anisotropie, hystérésis ;</li>
-<li>relier la loi de Hooke aux <strong>symétries</strong> du matériau ;</li>
-<li>décrire <strong>fluage</strong>, <strong>relaxation</strong>, <strong>hystérésis</strong> ;</li>
-<li>construire une loi <strong>hyperélastique</strong> (invariants, fibres) ;</li>
+<li><span class="text-nowrap"><strong>lire une courbe d’essai</strong>&nbsp;:</span> élasticité, non-linéarité, viscoélasticité, anisotropie, <span class="text-nowrap">hystérésis ;</span></li>
+<li>relier la loi de Hooke aux <strong>symétries</strong> du <span class="text-nowrap">matériau ;</span></li>
+<li>décrire <strong>fluage</strong>, <strong>relaxation</strong>, <span class="text-nowrap"><strong>hystérésis</strong> ;</span></li>
+<li>construire une loi <strong>hyperélastique</strong> (invariants, <span class="text-nowrap">fibres) ;</span></li>
 <li>expliquer les <strong>contraintes résiduelles</strong>, la croissance, l’homéostasie.</li>
 </ul>
 </div>
@@ -306,7 +306,7 @@
 </div>
 </section>
 <section class="slide level2" data-menu-title="1 · Lire une courbe">
-<h2>Avant les modèles&nbsp;: lire une courbe</h2>
+<h2>Avant les <span class="text-nowrap">modèles&nbsp;:</span> lire une courbe</h2>
 <table class="caption-top">
 <colgroup>
 <col style="width: 25%">
@@ -324,31 +324,31 @@
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">Revient-il à sa forme initiale ?</td>
+<td style="text-align: left;">Revient-il à sa forme <span class="text-nowrap">initiale ?</span></td>
 <td style="text-align: left;"><strong>élastique</strong></td>
 <td style="text-align: left;">la décharge revient à l’origine</td>
 <td style="text-align: left;">peau, artère</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">La raideur change-t-elle ?</td>
+<td style="text-align: left;">La raideur <span class="text-nowrap">change-t-elle ?</span></td>
 <td style="text-align: left;"><strong>non linéaire</strong></td>
-<td style="text-align: left;">pente variable&nbsp;: courbe en J</td>
+<td style="text-align: left;">pente <span class="text-nowrap">variable&nbsp;:</span> courbe en J</td>
 <td style="text-align: left;">tendon, vaisseau</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Dépend-il du temps, de la vitesse ?</td>
+<td style="text-align: left;">Dépend-il du temps, de la <span class="text-nowrap">vitesse ?</span></td>
 <td style="text-align: left;"><strong>viscoélastique</strong></td>
 <td style="text-align: left;">fluage, relaxation</td>
 <td style="text-align: left;">cartilage, disque</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">Dépend-il de la direction ?</td>
+<td style="text-align: left;">Dépend-il de la <span class="text-nowrap">direction ?</span></td>
 <td style="text-align: left;"><strong>anisotrope</strong></td>
 <td style="text-align: left;">courbes différentes selon l’orientation</td>
 <td style="text-align: left;">tendon, paroi artérielle</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">Charge et décharge diffèrent ?</td>
+<td style="text-align: left;">Charge et décharge <span class="text-nowrap">diffèrent ?</span></td>
 <td style="text-align: left;"><strong>dissipatif</strong></td>
 <td style="text-align: left;">une boucle (hystérésis)</td>
 <td style="text-align: left;">la plupart des tissus mous</td>
@@ -358,17 +358,17 @@
 <div class="warning-box fragment">
 <p><iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon></p>
 <div class="warning-content">
-<p><strong>Ajuster n’est pas identifier</strong>&nbsp;: un modèle à plusieurs paramètres épouse presque toujours une courbe ; il doit <strong>prédire d’autres essais</strong> avec les mêmes paramètres.</p>
+<p><span class="text-nowrap"><strong>Ajuster n’est pas identifier</strong>&nbsp;:</span> un modèle à plusieurs paramètres épouse presque toujours une <span class="text-nowrap">courbe ;</span> il doit <strong>prédire d’autres essais</strong> avec les mêmes paramètres.</p>
 </div>
 </div>
 </section>
 <section class="slide level2" data-menu-title="2 · Hooke">
-<h2>Élasticité linéaire&nbsp;: la loi de Hooke</h2>
+<h2>Élasticité <span class="text-nowrap">linéaire&nbsp;:</span> la loi de Hooke</h2>
 <div class="columns v-center">
 <div class="column" style="width:55%;">
-<p>En petites transformations&nbsp;:</p>
+<p>En petites <span class="text-nowrap">transformations&nbsp;:</span></p>
 <p><span class="math display">\[\tens{\sigma} = \mathbb{C} : \tens{\varepsilon} \quad\Longleftrightarrow\quad \tens{\varepsilon} = \mathbb{S} : \tens{\sigma}\]</span></p>
-<p>En notation de Voigt (6 composantes)&nbsp;: une <strong>matrice 6 × 6 symétrique</strong>. Isotrope, deux paramètres <span class="math inline">\(E\)</span> et <span class="math inline">\(\nu\)</span> (séance 3)&nbsp;:</p>
+<p>En notation de Voigt (6 <span class="text-nowrap">composantes)&nbsp;:</span> une <strong>matrice 6 × 6 symétrique</strong>. Isotrope, deux paramètres <span class="math inline">\(E\)</span> et <span class="math inline">\(\nu\)</span> (séance <span class="text-nowrap">3)&nbsp;:</span></p>
 <p><span class="math display">\[\tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id\]</span></p>
 </div><div class="column" style="width:40%;">
 <img class="dessin" src="resources/images/hooke-traction.svg" alt="Traction simple : le carré s'allonge selon x (module E) et s'amincit selon y (coefficient de Poisson ν)">
@@ -382,7 +382,7 @@
 <div class="warning-box fragment">
 <p><iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon></p>
 <div class="warning-content">
-<p><span class="math inline">\(\mathbb{C}\)</span> s’écrit dans la <strong>base du matériau</strong> (fibres, couches, axe de l’os)&nbsp;: un essai mal orienté mesure un mélange.</p>
+<p><span class="math inline">\(\mathbb{C}\)</span> s’écrit dans la <strong>base du matériau</strong> (fibres, couches, axe de <span class="text-nowrap">l’os)&nbsp;:</span> un essai mal orienté mesure un mélange.</p>
 </div>
 </div>
 </section>
@@ -393,7 +393,7 @@
 </div>
 </section>
 <section class="slide level2" data-menu-title="3 · Viscoélasticité">
-<h2>Le temps compte&nbsp;: viscoélasticité</h2>
+<h2>Le temps <span class="text-nowrap">compte&nbsp;:</span> viscoélasticité</h2>
 <div class="columns">
 <div class="column" style="width:31%;">
 <div class="encart">
@@ -413,12 +413,12 @@
 <div class="encart">
 <p><span class="encart-titre">Hystérésis</span></p>
 <img class="mini" src="resources/images/visco-hysteresis.svg" alt="Charge et décharge forment une boucle, plus raide si l'on va plus vite">
-<p>charge–décharge&nbsp;: une <strong>boucle</strong> = énergie dissipée ; plus <strong>raide</strong> si on va plus <strong>vite</strong></p>
+<p><span class="text-nowrap">charge–décharge&nbsp;:</span> une <strong>boucle</strong> = énergie <span class="text-nowrap">dissipée ;</span> plus <strong>raide</strong> si on va plus <strong>vite</strong></p>
 <p><span class="muted">cartilage lors d’un choc</span></p>
 </div>
 </div></div>
 <aside class="notes">
-<p>Même code couleur que les figures du cours&nbsp;: vert = force (contrainte) imposée, orange = déplacement (déformation) imposé, rouge = ce qu’on mesure.</p>
+<p>Même code couleur que les figures du <span class="text-nowrap">cours&nbsp;:</span> vert = force (contrainte) imposée, orange = déplacement (déformation) imposé, rouge = ce qu’on mesure.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -456,13 +456,13 @@
 <p>Ressort ∥ amortisseur, contrainte <span class="math inline">\(\sigma_0\)</span> imposée à <span class="text-nowrap"><span class="math inline">\(t = 0\)</span>&nbsp;:</span> <span class="math display">\[\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0, \qquad \varepsilon(0) = 0\]</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p>Équation linéaire du premier ordre&nbsp;:</p>
+<p>Équation linéaire du premier <span class="text-nowrap">ordre&nbsp;:</span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
 <p><span class="encadre"><span class="math display">\[\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}\]</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="craie-jaune">63 % au bout de <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> 95 % au bout de <span class="text-nowrap"><span class="math inline">\(3\tau\)</span>.</span></span> Maxwell (en série) s’écoule sans fin ; Zener (<span class="math inline">\(E_\infty\)</span> ∥ Maxwell) reproduit fluage, relaxation <strong>et</strong> hystérésis.</p>
+<p><span class="craie-jaune"><span class="text-nowrap">63 %</span> au bout de <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> <span class="text-nowrap">95 %</span> au bout de <span class="text-nowrap"><span class="math inline">\(3\tau\)</span>.</span></span> Maxwell (en série) s’écoule sans <span class="text-nowrap">fin ;</span> Zener (<span class="math inline">\(E_\infty\)</span> ∥ Maxwell) reproduit fluage, relaxation <strong>et</strong> hystérésis.</p>
 </div>
 </div>
 </div>
@@ -474,12 +474,12 @@
 </div>
 </section>
 <section class="slide level2 figure" data-menu-title="4 · Figure : courbe en J">
-<h2>Grandes transformations&nbsp;: la courbe en J</h2>
+<h2>Grandes <span class="text-nowrap">transformations&nbsp;:</span> la courbe en J</h2>
 <div class="meca" data-widget="courbe-tissu">
 
 </div>
 <aside class="notes">
-<p>Pied de courbe&nbsp;: les fibres ondulées se déplient ; recrutement ; zone linéaire. Préciser contrainte vraie (F/S) ou nominale (F/S0)&nbsp;: en grandes déformations, la section change beaucoup.</p>
+<p>Pied de <span class="text-nowrap">courbe&nbsp;:</span> les fibres ondulées se <span class="text-nowrap">déplient ;</span> <span class="text-nowrap">recrutement ;</span> zone linéaire. Préciser contrainte vraie (F/S) ou nominale <span class="text-nowrap">(F/S0)&nbsp;:</span> en grandes déformations, la section change beaucoup.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -493,42 +493,42 @@
       }</style></aside>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="4 · Au tableau : néo-hookéen">
-<h2>Hyperélasticité&nbsp;: partir de l’énergie</h2>
+<h2><span class="text-nowrap">Hyperélasticité&nbsp;:</span> partir de l’énergie</h2>
 <div class="etapes une-colonne">
 <div>
 <div class="fragment">
-<p>Comme <span class="math inline">\(\tfrac12 k x^2\)</span> pour le ressort&nbsp;: une <strong>énergie</strong> <span class="text-nowrap"><span class="math inline">\(\psi\)</span>,</span> puis on dérive. Isotrope ⇒ <span class="math inline">\(\psi\)</span> ne dépend que des <strong>invariants</strong> de <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(I_1 = \tr\tens{C}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\; I_2 = \tfrac12[(\tr\tens{C})^2 - \tr\tens{C}^2]\)</span>,</span> <span class="math inline">\(\; I_3 = \det\tens{C} = J^2\)</span></p>
+<p>Comme <span class="math inline">\(\tfrac12 k x^2\)</span> pour le <span class="text-nowrap">ressort&nbsp;:</span> une <strong>énergie</strong> <span class="text-nowrap"><span class="math inline">\(\psi\)</span>,</span> puis on dérive. Isotrope ⇒ <span class="math inline">\(\psi\)</span> ne dépend que des <strong>invariants</strong> de <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(I_1 = \tr\tens{C}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\; I_2 = \tfrac12[(\tr\tens{C})^2 - \tr\tens{C}^2]\)</span>,</span> <span class="math inline">\(\; I_3 = \det\tens{C} = J^2\)</span></p>
 </div>
 <div class="fragment">
-<p><span class="craie-jaune">Néo-hookéen incompressible&nbsp;: <span class="math inline">\(\psi = c_1\,(I_1 - 3)\)</span></span></p>
+<p><span class="craie-jaune">Néo-hookéen <span class="text-nowrap">incompressible&nbsp;:</span> <span class="math inline">\(\psi = c_1\,(I_1 - 3)\)</span></span></p>
 </div>
 <div class="fragment">
-<p>Traction uniaxiale&nbsp;: <span class="text-nowrap"><span class="math inline">\(\lambda_1 = \lambda\)</span>,</span> <span class="math inline">\(\lambda_2 = \lambda_3 = 1/\sqrt\lambda\)</span> (car <span class="text-nowrap"><span class="math inline">\(J = 1\)</span>)</span> <span class="math inline">\(\;\Rightarrow\; I_1 = \lambda^2 + \dfrac{2}{\lambda}\)</span></p>
+<p>Traction <span class="text-nowrap">uniaxiale&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\lambda_1 = \lambda\)</span>,</span> <span class="math inline">\(\lambda_2 = \lambda_3 = 1/\sqrt\lambda\)</span> (car <span class="text-nowrap"><span class="math inline">\(J = 1\)</span>)</span> <span class="math inline">\(\;\Rightarrow\; I_1 = \lambda^2 + \dfrac{2}{\lambda}\)</span></p>
 </div>
 <div class="fragment">
 <p><span class="math display">\[\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = c_1\left(2\lambda - \frac{2}{\lambda^2}\right) = \bbox[10px, border: 3px solid #ffe680]{2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right)}\]</span></p>
 </div>
 <div class="fragment">
-<p><span class="craie-verte">Petites déformations, <span class="text-nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma \approx 6\,c_1\,\varepsilon\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(E = 6\,c_1\)</span>.</span></span> Tissus conjonctifs&nbsp;: une <strong>exponentielle</strong> pour la courbe en J ; fibres&nbsp;: <span class="text-nowrap"><span class="math inline">\(I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2\)</span>.</span></p>
+<p><span class="craie-verte">Petites déformations, <span class="text-nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma \approx 6\,c_1\,\varepsilon\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(E = 6\,c_1\)</span>.</span></span> Tissus <span class="text-nowrap">conjonctifs&nbsp;:</span> une <strong>exponentielle</strong> pour la courbe en <span class="text-nowrap">J ;</span> <span class="text-nowrap">fibres&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2\)</span>.</span></p>
 </div>
 </div>
 </div>
 </section>
 <section class="slide level2" data-menu-title="4 · Artère">
-<h2>La paroi artérielle&nbsp;: deux familles de fibres</h2>
+<h2>La paroi <span class="text-nowrap">artérielle&nbsp;:</span> deux familles de fibres</h2>
 <div class="columns">
 <div class="column" style="width:55%;">
-<p>Modèle de Holzapfel-Gasser-Ogden (HGO)&nbsp;:</p>
+<p>Modèle de Holzapfel-Gasser-Ogden <span class="text-nowrap">(HGO)&nbsp;:</span></p>
 <p><span class="math display">\[\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[e^{k_2\,(\bar I_i - 1)^2} - 1\right] + K\,(J - 1)^2\]</span></p>
 <ul>
-<li><span class="text-nowrap"><span class="math inline">\(c_1\)</span>&nbsp;:</span> l’<strong>élastine</strong>, souple, porte la charge à faible pression ;</li>
-<li><span class="text-nowrap"><span class="math inline">\(\bar I_4\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\bar I_6\)</span>&nbsp;:</span> deux familles de <strong>collagène</strong> en hélice, à <span class="math inline">\(\pm\beta\)</span> de <span class="text-nowrap"><span class="math inline">\(\vect{e}_\theta\)</span>,</span> qui ne travaillent qu’en tension (<span class="text-nowrap"><span class="math inline">\(\bar I_i &gt; 1\)</span>) ;</span> <span class="text-nowrap"><span class="math inline">\(k_1\)</span>&nbsp;:</span> raideur, <span class="text-nowrap"><span class="math inline">\(k_2\)</span>&nbsp;:</span> rigidification ;</li>
-<li><span class="text-nowrap"><span class="math inline">\(K \gg c_1\)</span>&nbsp;:</span> quasi-incompressibilité ; <span class="text-nowrap"><span class="math inline">\(\bar I = J^{-2/3} I\)</span>&nbsp;:</span> invariants isochores (la forme seule).</li>
+<li><span class="text-nowrap"><span class="math inline">\(c_1\)</span>&nbsp;:</span> l’<strong>élastine</strong>, souple, porte la charge à faible <span class="text-nowrap">pression ;</span></li>
+<li><span class="text-nowrap"><span class="math inline">\(\bar I_4\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\bar I_6\)</span>&nbsp;:</span> deux familles de <strong>collagène</strong> en hélice, à <span class="math inline">\(\pm\beta\)</span> de <span class="text-nowrap"><span class="math inline">\(\vect{e}_\theta\)</span>,</span> qui ne travaillent qu’en tension (<span class="text-nowrap"><span class="math inline">\(\bar I_i &gt; 1\)</span><span class="text-nowrap">) ;</span></span> <span class="text-nowrap"><span class="math inline">\(k_1\)</span>&nbsp;:</span> raideur, <span class="text-nowrap"><span class="math inline">\(k_2\)</span>&nbsp;:</span> <span class="text-nowrap">rigidification ;</span></li>
+<li><span class="text-nowrap"><span class="math inline">\(K \gg c_1\)</span>&nbsp;:</span> <span class="text-nowrap">quasi-incompressibilité ;</span> <span class="text-nowrap"><span class="math inline">\(\bar I = J^{-2/3} I\)</span>&nbsp;:</span> invariants isochores (la forme seule).</li>
 </ul>
 </div><div class="column" style="width:40%;">
 <img class="dessin" src="../mecencli/images/fibres-artere.svg" alt="Les deux familles de fibres de la paroi artérielle, à plus ou moins bêta de la direction circonférentielle">
 <div class="fil">
-<p><span class="fil-titre">Cas d’étude&nbsp;: l’artère</span> À faible pression, paroi souple ; quand les fibres sont recrutées, elle se <strong>rigidifie</strong> fortement — ce qui la protège d’une dilatation excessive. Non linéaire <strong>et</strong> anisotrope&nbsp;: l’élasticité linéaire ne donne que des ordres de grandeur.</p>
+<p><span class="fil-titre">Cas <span class="text-nowrap">d’étude&nbsp;:</span> l’artère</span> À faible pression, paroi <span class="text-nowrap">souple ;</span> quand les fibres sont recrutées, elle se <strong>rigidifie</strong> fortement — ce qui la protège d’une dilatation excessive. Non linéaire <strong>et</strong> <span class="text-nowrap">anisotrope&nbsp;:</span> l’élasticité linéaire ne donne que des ordres de grandeur.</p>
 </div>
 </div></div>
 </section>
@@ -553,20 +553,20 @@
 </div>
 </section>
 <section class="slide level2" data-menu-title="5 · Wolff">
-<h2>Remodelage osseux&nbsp;: la loi de Wolff</h2>
+<h2>Remodelage <span class="text-nowrap">osseux&nbsp;:</span> la loi de Wolff</h2>
 <div class="columns v-center">
 <div class="column" style="width:45%;">
 <img class="dessin" src="../mecencli/images/femur-travees.svg" alt="Extrémité supérieure du fémur : travées de compression et de traction qui se croisent à angle droit">
 </div><div class="column" style="width:50%;">
-<p>L’os <strong>s’adapte à sa charge</strong>&nbsp;: sollicité, il se densifie ; déchargé (alitement, vol spatial), il se résorbe.</p>
+<p>L’os <span class="text-nowrap"><strong>s’adapte à sa charge</strong>&nbsp;:</span> sollicité, il se <span class="text-nowrap">densifie ;</span> déchargé (alitement, vol spatial), il se résorbe.</p>
 <div class="chaine"><span>déformation ε</span><b>→</b><span>densité ρ</span><b>→</b><span>raideur E</span><b>→</b><span>déformation ε</span><b>↺</b></div>
 <p>L’os spongieux s’organise selon les <strong>directions principales des contraintes</strong>&nbsp;: deux familles de travées, compression et traction, qui se croisent à <strong>angle droit</strong>.</p>
 <div class="encart fragment">
-<p><span class="encart-titre">Culmann, l’ingénieur et la grue</span> Le col du fémur est en porte-à-faux sous le poids du corps, comme une <strong>console</strong>&nbsp;: ses travées ressemblent aux trajectoires des contraintes principales d’une grue. C’est la figure suivante.</p>
+<p><span class="encart-titre">Culmann, l’ingénieur et la grue</span> Le col du fémur est en porte-à-faux sous le poids du corps, comme une <span class="text-nowrap"><strong>console</strong>&nbsp;:</span> ses travées ressemblent aux trajectoires des contraintes principales d’une grue. C’est la figure suivante.</p>
 </div>
 </div></div>
 <aside class="notes">
-<p>La boucle de remodelage&nbsp;: la déformation, perçue par les ostéocytes, pilote lentement la densité ; la densité change vite la raideur, donc la déformation. La «&nbsp;loi&nbsp;» de Wolff (1892) est une idée directrice, la ressemblance avec la console reste qualitative.</p>
+<p>La boucle de <span class="text-nowrap">remodelage&nbsp;:</span> la déformation, perçue par les ostéocytes, pilote lentement la <span class="text-nowrap">densité ;</span> la densité change vite la raideur, donc la déformation. La <span class="text-nowrap"><span class="text-nowrap">«&nbsp;loi</span>&nbsp;»</span> de Wolff (1892) est une idée directrice, la ressemblance avec la console reste qualitative.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -580,12 +580,12 @@
       }</style></aside>
 </section>
 <section class="slide level2 figure" data-menu-title="5 · Figure : console">
-<h2>Wolff&nbsp;: les directions principales d’une console</h2>
+<h2><span class="text-nowrap">Wolff&nbsp;:</span> les directions principales d’une console</h2>
 <div class="meca" data-widget="cartographie" data-cas="console" data-encastrement="droite" data-champ="sxx" data-directions="oui" data-choix="non">
 
 </div>
 <aside class="notes">
-<p>Os&nbsp;: la déformation pilote lentement la densité, qui change vite la raideur (ε → ρ → E → ε). L’os spongieux s’organise selon les directions principales des contraintes (loi de Wolff, fin du XIXe siècle). Culmann comparait l’extrémité supérieure du fémur à une grue, une poutre en console&nbsp;: les petits segments (rouge = traction, bleu = compression) se croisent à angle droit, comme les travées de traction et de compression. Ressemblance qualitative seulement.</p>
+<p><span class="text-nowrap">Os&nbsp;:</span> la déformation pilote lentement la densité, qui change vite la raideur (ε → ρ → E → ε). L’os spongieux s’organise selon les directions principales des contraintes (loi de Wolff, fin du XIXe siècle). Culmann comparait l’extrémité supérieure du fémur à une grue, une poutre en <span class="text-nowrap">console&nbsp;:</span> les petits segments (rouge = traction, bleu = compression) se croisent à angle droit, comme les travées de traction et de compression. Ressemblance qualitative seulement.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -639,13 +639,13 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p>Un anneau d’artère prélevé&nbsp;: ni pression, ni étirement.</p>
+<p>Un anneau d’artère <span class="text-nowrap">prélevé&nbsp;:</span> ni pression, ni étirement.</p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p>On le coupe radialement&nbsp;: il <strong>s’ouvre</strong>. <span class="craie-jaune">Angle d’ouverture <span class="text-nowrap"><span class="math inline">\(\alpha\)</span>&nbsp;:</span> celui du secteur manquant, au centre de l’arc</span> (parfois &gt; 100°).</p>
+<p>On le coupe <span class="text-nowrap">radialement&nbsp;:</span> il <strong>s’ouvre</strong>. <span class="craie-jaune">Angle d’ouverture <span class="text-nowrap"><span class="math inline">\(\alpha\)</span>&nbsp;:</span> celui du secteur manquant, au centre de l’arc</span> (parfois &gt; 100°).</p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p>Dans l’anneau fermé&nbsp;: <span class="craie-bleue">paroi interne <strong>comprimée</strong></span>, <span class="craie-rose">paroi externe <strong>tendue</strong></span>, sans aucune charge.</p>
+<p>Dans l’anneau <span class="text-nowrap">fermé&nbsp;:</span> <span class="craie-bleue">paroi interne <strong>comprimée</strong></span>, <span class="craie-rose">paroi externe <strong>tendue</strong></span>, sans aucune charge.</p>
 </div>
 <div class="fragment" data-fragment-index="4">
 <p>Sous pression, <span class="math inline">\(\sigma_{\theta\theta}\)</span> du chargement (plus fort à l’intérieur) + contraintes résiduelles (négatives à l’intérieur) ⇒ <span class="encadre">contrainte <strong>plus uniforme</strong> dans la paroi.</span></p>
@@ -660,10 +660,10 @@
 <div class="moyen">
 <p><span class="math display">\[\tens{F} = \tens{F}_e\cdot\tens{F}_g\]</span></p>
 <ul>
-<li><span class="text-nowrap"><span class="math inline">\(\tens{F}_g\)</span>&nbsp;:</span> croissance libre, <strong>sans contrainte</strong> ;</li>
+<li><span class="text-nowrap"><span class="math inline">\(\tens{F}_g\)</span>&nbsp;:</span> croissance libre, <span class="text-nowrap"><strong>sans contrainte</strong> ;</span></li>
 <li><span class="text-nowrap"><span class="math inline">\(\tens{F}_e\)</span>&nbsp;:</span> retour compatible, <strong>crée les contraintes</strong>.</li>
 </ul>
-<p>⚠ Un <strong>cadre de modélisation</strong>&nbsp;: seul <span class="math inline">\(\tens{F}\)</span> est observable ; l’état intermédiaire n’existe pas.</p>
+<p>⚠ Un <span class="text-nowrap"><strong>cadre de modélisation</strong>&nbsp;:</span> seul <span class="math inline">\(\tens{F}\)</span> est <span class="text-nowrap">observable ;</span> l’état intermédiaire n’existe pas.</p>
 </div>
 </div><div class="column" style="width:68%;">
 <div class="meca" data-widget="etapes" data-scenario="croissance">
@@ -676,19 +676,19 @@
 <div class="etapes une-colonne">
 <div>
 <div class="fragment">
-<p>Loi de croissance (<span class="text-nowrap"><span class="math inline">\(g\)</span>&nbsp;:</span> épaisseur ; <span class="text-nowrap"><span class="math inline">\(\sigma_0\)</span>&nbsp;:</span> contrainte «&nbsp;cible&nbsp;» ; <span class="text-nowrap"><span class="math inline">\(A &gt; 0\)</span>)&nbsp;:</span> <span class="craie-jaune"><span class="math inline">\(\dot g = A\,(\sigma - \sigma_0)\)</span></span></p>
+<p>Loi de croissance (<span class="text-nowrap"><span class="math inline">\(g\)</span>&nbsp;:</span> <span class="text-nowrap">épaisseur ;</span> <span class="text-nowrap"><span class="math inline">\(\sigma_0\)</span>&nbsp;:</span> contrainte <span class="text-nowrap"><span class="text-nowrap"><span class="text-nowrap">«&nbsp;cible</span>&nbsp;»</span> ;</span> <span class="text-nowrap"><span class="math inline">\(A &gt; 0\)</span><span class="text-nowrap">)&nbsp;:</span></span> <span class="craie-jaune"><span class="math inline">\(\dot g = A\,(\sigma - \sigma_0)\)</span></span></p>
 </div>
 <div class="fragment">
-<p>Paroi artérielle&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}\)</span>.</span> Normalement <span class="math inline">\(p = 16\)</span> kPa, <span class="math inline">\(r_i = 12\)</span> mm, <span class="math inline">\(h = 2\)</span> mm ⇒ <span class="math inline">\(\sigma_0 \approx 96\)</span> kPa.</p>
+<p>Paroi <span class="text-nowrap">artérielle&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}\)</span>.</span> Normalement <span class="math inline">\(p = 16\)</span> kPa, <span class="math inline">\(r_i = 12\)</span> mm, <span class="math inline">\(h = 2\)</span> mm ⇒ <span class="math inline">\(\sigma_0 \approx 96\)</span> kPa.</p>
 </div>
 <div class="fragment">
-<p>Hypertension&nbsp;: <span class="math inline">\(p = 21{,}3\)</span> kPa (160 mmHg) ⇒ <span class="math inline">\(\sigma_{\theta\theta} \approx 128\)</span> kPa <span class="math inline">\(&gt; \sigma_0\)</span> ⇒ la paroi <strong>croît</strong>&nbsp;:</p>
+<p><span class="text-nowrap">Hypertension&nbsp;:</span> <span class="math inline">\(p = 21{,}3\)</span> kPa (160 mmHg) ⇒ <span class="math inline">\(\sigma_{\theta\theta} \approx 128\)</span> kPa <span class="math inline">\(&gt; \sigma_0\)</span> ⇒ la paroi <span class="text-nowrap"><strong>croît</strong>&nbsp;:</span></p>
 </div>
 <div class="fragment">
 <p><span class="encadre"><span class="math display">\[h = \frac{p\,r_i}{\sigma_0} = \frac{21{,}3 \times 12}{96} \approx 2{,}7 \text{ mm}\]</span></span> &nbsp; épaississement de la média</p>
 </div>
 <div class="fragment">
-<p><span class="craie-rose">Anévrisme&nbsp;: la paroi s’affaiblit, <span class="math inline">\(r_i\)</span> augmente ⇒ <span class="math inline">\(\sigma_{\theta\theta}\)</span> augmente encore&nbsp;: le mécanisme devient <strong>instable</strong>.</span></p>
+<p><span class="craie-rose"><span class="text-nowrap">Anévrisme&nbsp;:</span> la paroi s’affaiblit, <span class="math inline">\(r_i\)</span> augmente ⇒ <span class="math inline">\(\sigma_{\theta\theta}\)</span> augmente <span class="text-nowrap">encore&nbsp;:</span> le mécanisme devient <strong>instable</strong>.</span></p>
 </div>
 </div>
 </div>
@@ -696,14 +696,14 @@
 <section class="slide level2" data-menu-title="Question">
 <h2>Question</h2>
 <div class="qcm">
-<p>Dans <span class="text-nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> quel terme entre dans la loi de comportement ?</p>
+<p>Dans <span class="text-nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> quel terme entre dans la loi de <span class="text-nowrap">comportement ?</span></p>
 <ul class="task-list">
 <li><label><input type="checkbox" checked=""><span class="text-nowrap"><span class="math inline">\(\tens{F}_e\)</span>&nbsp;:</span> seule la partie élastique crée des contraintes.</label></li>
 <li><label><input type="checkbox"><span class="text-nowrap"><span class="math inline">\(\tens{F}_g\)</span>&nbsp;:</span> c’est lui qui change la matière.</label></li>
 <li><label><input type="checkbox"><span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> la transformation totale.</label></li>
 </ul>
 <div class="explication">
-<p><span class="math inline">\(\tens{F}_g\)</span> décrit l’ajout (ou la perte) de matière, sans contrainte ; <span class="math inline">\(\tens{F}_e\)</span> «&nbsp;recolle&nbsp;» les morceaux et c’est lui qui crée les contraintes, résiduelles comprises.</p>
+<p><span class="math inline">\(\tens{F}_g\)</span> décrit l’ajout (ou la perte) de matière, sans <span class="text-nowrap">contrainte ;</span> <span class="math inline">\(\tens{F}_e\)</span> <span class="text-nowrap"><span class="text-nowrap">«&nbsp;recolle</span>&nbsp;»</span> les morceaux et c’est lui qui crée les contraintes, résiduelles comprises.</p>
 </div>
 </div>
 </section>
@@ -713,22 +713,22 @@
 <div>
 <p>Lire et modéliser</p>
 <ul>
-<li>5 questions&nbsp;: élasticité, non-linéarité, temps, direction, dissipation</li>
+<li>5 <span class="text-nowrap">questions&nbsp;:</span> élasticité, non-linéarité, temps, direction, dissipation</li>
 <li>ajuster ≠ identifier</li>
 </ul>
 </div>
 <div class="r">
 <p>Élasticité, viscoélasticité</p>
 <ul>
-<li>Hooke&nbsp;: 2, 5, 9 ou 21 paramètres, dans la base du matériau</li>
-<li>fluage, relaxation, hystérésis&nbsp;: Kelvin–Voigt, Maxwell, Zener</li>
+<li><span class="text-nowrap">Hooke&nbsp;:</span> 2, 5, 9 ou 21 paramètres, dans la base du matériau</li>
+<li>fluage, relaxation, <span class="text-nowrap">hystérésis&nbsp;:</span> Kelvin–Voigt, Maxwell, Zener</li>
 </ul>
 </div>
 <div class="r">
 <p>Hyperélasticité</p>
 <ul>
-<li>énergie <span class="math inline">\(\psi\)</span> des invariants ; néo-hookéen&nbsp;: <span class="math inline">\(\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})\)</span></li>
-<li>fibres&nbsp;: <span class="text-nowrap"><span class="math inline">\(I_4 = \lambda_f^2\)</span>,</span> courbe en J</li>
+<li>énergie <span class="math inline">\(\psi\)</span> des <span class="text-nowrap">invariants ;</span> <span class="text-nowrap">néo-hookéen&nbsp;:</span> <span class="math inline">\(\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})\)</span></li>
+<li><span class="text-nowrap">fibres&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(I_4 = \lambda_f^2\)</span>,</span> courbe en J</li>
 </ul>
 </div>
 <div>
@@ -741,7 +741,7 @@
 </div>
 <div class="qr-bloc mt-20">
 <p><img data-src="resources/images/qr-td.png"></p>
-<p><span class="font-bold">Pour s’entraîner&nbsp;: <a href="../../teaching/mecencli/entrainement/td5-identification.html">TD 5</a> (identifier une loi de comportement), <a href="../../teaching/mecencli/entrainement/td6-concentration.html">TD 6</a> (la vis dans l’os)</span><br><span class="petit muted"><a href="../../teaching/mecencli/06-comportement.html">Chapitre 6</a> et <a href="../../teaching/mecencli/07-croissance-remodelage.html">chapitre 7</a> du support en ligne</span></p>
+<p><span class="font-bold">Pour <span class="text-nowrap">s’entraîner&nbsp;:</span> <a href="../../teaching/mecencli/entrainement/td5-identification.html">TD 5</a> (identifier une loi de comportement), <a href="../../teaching/mecencli/entrainement/td6-concentration.html">TD 6</a> (la vis dans l’os)</span><br><span class="petit muted"><a href="../../teaching/mecencli/06-comportement.html">Chapitre 6</a> et <a href="../../teaching/mecencli/07-croissance-remodelage.html">chapitre 7</a> du support en ligne</span></p>
 </div>
 
 
