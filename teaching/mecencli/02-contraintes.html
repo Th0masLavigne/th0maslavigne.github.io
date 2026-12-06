@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, équilibre local.">
+<meta name="description" content="Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, cartographies, équilibre local, loi de Laplace.">
 
 <title>2. Contraintes – Thomas Lavigne, PhD</title>
 <style>
@@ -129,11 +129,10 @@ window.Quarto = {
 <link rel="stylesheet" href="../../resources/style_css_files/styles.css">
 <link rel="stylesheet" href="assets/meca-widgets.css">
 <meta property="og:title" content="2. Contraintes – Thomas Lavigne, PhD">
-<meta property="og:description" content="Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, équilibre local.">
-<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/profile/profile_1200.jpg">
+<meta property="og:description" content="Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, cartographies, équilibre local, loi de Laplace.">
+<meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/images/mohr-construction.svg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
-<meta property="og:image:height" content="1600">
-<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="Cercle de Mohr dans le plan (contrainte normale, cisaillement) : points X et Y aux extrémités d'un diamètre, centre C sur l'axe, contraintes principales aux intersections avec l'axe, angle double 2θ_I, cisaillement maximal en haut du cercle">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a><script id="quarto-html-before-body" type="application/javascript">
@@ -480,18 +479,105 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../teaching/mecencli/playground.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Playground (avec des nombres)</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Annexes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">S’exercer</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/labo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labo numérique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../teaching/mecencli/entrainement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Je m'entraîne (TD)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Basculer la section: Je m'entraîne (TD)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td1-contraintes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 — Le tendon d’Achille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td2-deformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 — Un patch de peau suivi par trois marqueurs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 — Petites ou grandes transformations ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td4-artere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 — L’artère sous pression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td5-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 — Identifier une loi de comportement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td6-concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 6 — La vis dans l’os</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Diaporamas des séances</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 1 · Contraintes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 2 · Déformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 3 · Petites transformations, problème</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 4 · Comportement, croissance</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Annexes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../teaching/mecencli/annexe-outils-math.html" class="sidebar-item-text sidebar-link">
@@ -518,6 +604,7 @@ window.Quarto = {
   <li><a href="#directions-principales" id="toc-directions-principales" class="nav-link" data-scroll-target="#directions-principales">Directions principales</a></li>
   <li><a href="#cercle-de-mohr-et-rupture" id="toc-cercle-de-mohr-et-rupture" class="nav-link" data-scroll-target="#cercle-de-mohr-et-rupture">Cercle de Mohr et rupture</a></li>
   <li><a href="#la-contrainte-de-von-mises" id="toc-la-contrainte-de-von-mises" class="nav-link" data-scroll-target="#la-contrainte-de-von-mises">La contrainte de von Mises</a></li>
+  <li><a href="#cartographies" id="toc-cartographies" class="nav-link" data-scroll-target="#cartographies">Quand la contrainte varie d’un point à l’autre&nbsp;: les cartographies</a></li>
   <li><a href="#équilibre-local" id="toc-équilibre-local" class="nav-link" data-scroll-target="#équilibre-local">Équilibre local</a></li>
   <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
   <li><a href="#pour-vérifier" id="toc-pour-vérifier" class="nav-link" data-scroll-target="#pour-vérifier">Pour vérifier</a></li>
@@ -536,7 +623,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, équilibre local.
+    Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, cartographies, équilibre local, loi de Laplace.
   </div>
 </div>
 
@@ -553,14 +640,60 @@ window.Quarto = {
 </header>
 
 
+<div class="objectifs">
+<p>À la fin de ce chapitre, vous savez&nbsp;:</p>
+<ul>
+<li>distinguer une <strong>force</strong> d’une <strong>contrainte</strong>, et donner des ordres de grandeur dans les tissus ;</li>
+<li>lire les composantes du tenseur <span class="math inline">\(\tens{\sigma}\)</span> et calculer le vecteur contrainte sur une facette quelconque ;</li>
+<li>trouver contraintes et directions principales, et lire un cercle de Mohr ;</li>
+<li>interpréter une cartographie de contrainte… et les limites de la contrainte de von Mises ;</li>
+<li>retrouver la loi de Laplace <span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> pour la paroi d’un vaisseau.</li>
+</ul>
+</div>
 <section id="le-vecteur-contrainte" class="level2">
 <h2 class="anchored" data-anchor-id="le-vecteur-contrainte">Le vecteur contrainte</h2>
-<p>Coupons (par la pensée) un objet chargé. Sur une petite <strong>facette</strong> de surface <span class="text-nowrap"><span class="math inline">\(\mathrm{d}S\)</span>,</span> la matière située d’un côté exerce une force <span class="math inline">\(\mathrm{d}\vect{F}\)</span> sur la matière située de l’autre côté. On définit le <strong>vecteur contrainte</strong>&nbsp;:</p>
+<p>Coupons (par la pensée) un objet chargé en deux morceaux, et isolons l’un d’eux. Sur une petite <strong>facette</strong> de la coupure, de surface <span class="text-nowrap"><span class="math inline">\(\mathrm{d}S\)</span>,</span> la matière de l’autre morceau exerce une force <span class="math inline">\(\mathrm{d}\vect{F}\)</span> sur le morceau isolé. On définit le <strong>vecteur contrainte</strong>&nbsp;:</p>
 <p><span class="math display">\[
 \vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S}
 \qquad \text{(une force par unité de surface, en pascals).}
 \]</span></p>
-<p>La facette est repérée par sa <strong>normale</strong> <span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>&nbsp;:</span> un vecteur perpendiculaire à la surface, sortant, et <strong>unitaire</strong> (<span class="text-nowrap"><span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>).</span></p>
+<p>La facette est repérée par sa <strong>normale</strong> <span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>&nbsp;:</span> un vecteur perpendiculaire à la surface, <strong>unitaire</strong> (<span class="text-nowrap"><span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span>)</span> et <strong>sortant</strong> du morceau isolé (il pointe vers la matière qui exerce la force). Avec cette convention, <span class="math inline">\(\vect{T}\cdot\vect{n} &gt; 0\)</span> est une traction (le morceau isolé est tiré vers l’extérieur) et <span class="math inline">\(\vect{T}\cdot\vect{n} &lt; 0\)</span> une compression.</p>
+<p>Une contrainte n’est <strong>pas une force</strong>&nbsp;: c’est une force <strong>rapportée à la surface</strong> sur laquelle elle s’exerce. La même force sur un tendon fin ou sur un tendon épais ne produit pas la même contrainte ; c’est la contrainte, et non la force, que le matériau «&nbsp;ressent&nbsp;» et qui le fait rompre.</p>
+<table class="table-striped caption-top table">
+<caption>Ordres de grandeur (1 Pa = 1 N/m², 1 MPa = 1 N/mm²).</caption>
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Situation</th>
+<th style="text-align: left;">Ordre de grandeur</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pression artérielle (120 mmHg)</td>
+<td style="text-align: left;">16 kPa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Contrainte circonférentielle dans la paroi aortique</td>
+<td style="text-align: left;">100 kPa à 200 kPa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Appui prolongé sur la peau (fesse en position assise)</td>
+<td style="text-align: left;">10 kPa à 30 kPa</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Tendon d’Achille en course</td>
+<td style="text-align: left;">quelques dizaines de MPa</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Rupture de l’os cortical en traction</td>
+<td style="text-align: left;">de l’ordre de 100 MPa</td>
+</tr>
+</tbody>
+</table>
 <div class="meca" data-widget="coupure">
 
 </div>
@@ -612,7 +745,7 @@ window.Quarto = {
 <li><span class="math inline">\(\sigma_{xx}\)</span> est la partie <strong>normale</strong> (perpendiculaire à la face)&nbsp;: on la note <span class="text-nowrap"><span class="math inline">\(\sigma_n\)</span> ;</span></li>
 <li><span class="math inline">\(\sigma_{yx}\)</span> et <span class="math inline">\(\sigma_{zx}\)</span> forment la partie <strong>tangentielle</strong> (dans le plan de la face)&nbsp;: le <strong>cisaillement</strong> <span class="text-nowrap"><span class="math inline">\(\vect{\tau}\)</span>.</span></li>
 </ul>
-<p>Sur la face opposée, de normale <span class="text-nowrap"><span class="math inline">\(-\vect{e}_x\)</span>,</span> on trouve <span class="text-nowrap"><span class="math inline">\(\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)\)</span>&nbsp;:</span> les deux faces sont tirées en sens opposés, le cube est en équilibre.</p>
+<p>Sur la face opposée, de normale <span class="text-nowrap"><span class="math inline">\(-\vect{e}_x\)</span>,</span> on trouve <span class="text-nowrap"><span class="math inline">\(\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)\)</span>&nbsp;:</span> les deux faces sont tirées en sens opposés et, pour un état homogène, leurs forces s’annulent. C’est l’équilibre des <strong>forces</strong> ; celui des <strong>moments</strong> impose une condition de plus (paragraphe suivant).</p>
 <div class="meca" data-widget="contraintes-2d">
 <p><strong>À essayer.</strong> Tirez la flèche de droite vers la droite&nbsp;: seul <span class="math inline">\(\sigma_{xx}\)</span> s’allume. Tirez-la maintenant vers le haut&nbsp;: <span class="math inline">\(\sigma_{yx}\)</span> apparaît… et les faces du haut et du bas se chargent <strong>toutes seules</strong>. L’équilibre des moments du petit cube l’impose.</p>
 </div>
@@ -633,6 +766,22 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p>Il n’y a que <strong>6 composantes indépendantes</strong>&nbsp;: 3 contraintes normales (<span class="text-nowrap"><span class="math inline">\(\sigma_{xx}, \sigma_{yy}, \sigma_{zz}\)</span>)</span> et 3 cisaillements (<span class="text-nowrap"><span class="math inline">\(\sigma_{xy}, \sigma_{xz}, \sigma_{yz}\)</span>).</span></p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Une hypothèse cachée&nbsp;: pas de «&nbsp;couples de contrainte&nbsp;»
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le raisonnement suppose que la matière voisine n’exerce sur une facette <strong>que des forces</strong> (le vecteur contrainte), pas de petits <strong>couples</strong> répartis. C’est l’hypothèse du milieu continu classique (de Cauchy), excellente pour les tissus à l’échelle de l’organe. Des milieux «&nbsp;généralisés&nbsp;» (Cosserat), où la microstructure transmet des moments (réseaux de fibres très rigides en flexion, mousses), n’ont pas un tenseur des contraintes symétrique ; on ne les utilise pas dans ce cours.</p>
+</div>
 </div>
 </div>
 </section>
@@ -718,7 +867,12 @@ window.Quarto = {
 </section>
 <section id="facette-inclinée-normale-et-cisaillement-dépendent-de-lorientation" class="level2">
 <h2 class="anchored" data-anchor-id="facette-inclinée-normale-et-cisaillement-dépendent-de-lorientation">Facette inclinée&nbsp;: normale et cisaillement dépendent de l’orientation</h2>
-<p>Reprenons la <strong>traction simple</strong> et regardons une facette inclinée à 45°, de normale <span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)\)</span> et de vecteur tangent <span class="text-nowrap"><span class="math inline">\(\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)\)</span>&nbsp;:</span></p>
+<p>Dans le plan <span class="text-nowrap"><span class="math inline">\((x, y)\)</span>,</span> une facette est repérée par l’<strong>angle <span class="math inline">\(\theta\)</span></strong> que fait sa normale avec <span class="math inline">\(\vect{e}_x\)</span> (compté de <span class="math inline">\(\vect{e}_x\)</span> vers <span class="text-nowrap"><span class="math inline">\(\vect{e}_y\)</span>)&nbsp;:</span></p>
+<p><span class="math display">\[
+\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y,
+\]</span></p>
+<p>où <span class="text-nowrap"><span class="math inline">\(\vect{t}\)</span>,</span> la normale tournée de 90°, est tangente à la facette. Sur cette facette, la <strong>contrainte normale</strong> est <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n}\)</span> et le <strong>cisaillement</strong> <span class="text-nowrap"><span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span>.</span></p>
+<p>Reprenons la <strong>traction simple</strong> et regardons la facette <span class="text-nowrap"><span class="math inline">\(\theta = 45°\)</span>,</span> de normale <span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt 2}(\vect{e}_x + \vect{e}_y)\)</span> et de vecteur tangent <span class="text-nowrap"><span class="math inline">\(\vect{t} = \tfrac{1}{\sqrt 2}(-\vect{e}_x + \vect{e}_y)\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
 \vect{T} = \tens{\sigma}\cdot\vect{n} = \frac{1}{\sqrt2}\begin{bmatrix}\sigma &amp; 0\\ 0 &amp; 0\end{bmatrix}\begin{pmatrix}1\\1\end{pmatrix}
 = \frac{\sigma}{\sqrt2}\,\vect{e}_x
@@ -739,7 +893,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="meca" data-widget="contraintes-2d" data-facette="oui" data-mohr="oui">
-<p><strong>À essayer.</strong> Faites tourner la normale <span class="math inline">\(\vect{n}\)</span> (point jaune)&nbsp;: le produit <span class="math inline">\(\tens{\sigma}\cdot\vect{n}\)</span> se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton «&nbsp;Directions principales&nbsp;» cherche une facette sans cisaillement.</p>
+<p><strong>À essayer.</strong> Faites tourner la normale <span class="math inline">\(\vect{n}\)</span> (point jaune)&nbsp;: le produit <span class="math inline">\(\tens{\sigma}\cdot\vect{n}\)</span> se met à jour symboliquement. Aux angles particuliers (0°, 45°, 90°…) les expressions se simplifient. Le bouton «&nbsp;Directions principales&nbsp;» cherche une facette sans cisaillement. Sur le cercle de Mohr, le point <span class="math inline">\((\sigma_n, \tau)\)</span> tourne deux fois plus vite que la normale, en sens inverse (voir plus bas).</p>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -751,7 +905,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Le <a href="../../teaching/mecencli/playground.html#contraintes">playground</a> reprend cette figure avec des valeurs&nbsp;: tapez <span class="math inline">\(\tens{\sigma}\)</span> en kPa, tournez la facette, lisez <span class="text-nowrap"><span class="math inline">\(\sigma_n\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> <span class="math inline">\(\sigma_{II}\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span>.</span></p>
+<p>Le <a href="../../teaching/mecencli/labo.html#contraintes">labo numérique</a> reprend cette figure avec des valeurs&nbsp;: tapez <span class="math inline">\(\tens{\sigma}\)</span> en kPa, tournez la facette, lisez <span class="text-nowrap"><span class="math inline">\(\sigma_n\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> <span class="math inline">\(\sigma_{II}\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span>.</span></p>
 </div>
 </div>
 </section>
@@ -810,14 +964,144 @@ window.Quarto = {
 </tbody>
 </table>
 <p>La base principale n’est pas unique seulement lorsque deux (ou trois) contraintes principales sont égales.</p>
+<section id="calculer-les-contraintes-principales-en-2d" class="level3">
+<h3 class="anchored" data-anchor-id="calculer-les-contraintes-principales-en-2d">Calculer les contraintes principales en 2D</h3>
+<p>Dans le plan <span class="text-nowrap"><span class="math inline">\((x, y)\)</span>,</span> les contraintes principales sont les <strong>valeurs propres</strong> de la matrice <span class="math inline">\(2\times2\)</span> (méthode rappelée dans l’<a href="../../teaching/mecencli/annexe-outils-math.html#valeurs-propres">annexe</a>)&nbsp;:</p>
+<p><span class="math display">\[
+\sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2},
+\]</span></p>
+<p><span class="math display">\[
+\tan 2\theta_I = \frac{2\,\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} ,
+\]</span></p>
+<p>où <span class="math inline">\(\theta_I\)</span> est l’angle de <span class="math inline">\(\vect{E}_I\)</span> avec <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span> ;</span> <span class="math inline">\(\vect{E}_{II}\)</span> lui est perpendiculaire. L’équation en <span class="math inline">\(\tan 2\theta_I\)</span> donne deux angles à 90° l’un de l’autre, les deux directions principales&nbsp;: pour savoir laquelle porte <span class="text-nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> on calcule <span class="math inline">\(\sigma_n\)</span> sur l’une d’elles.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Convention… et piège des contraintes planes
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>On numérote les deux contraintes principales du plan de sorte que <span class="text-nowrap"><span class="math inline">\(\sigma_I \ge \sigma_{II}\)</span>.</span> Mais un état de contraintes planes (<span class="text-nowrap"><span class="math inline">\(\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0\)</span>)</span> a toujours une <strong>troisième</strong> contrainte principale, <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = \sigma_{zz} = 0\)</span>,</span> selon <span class="text-nowrap"><span class="math inline">\(\vect{e}_z\)</span>.</span> Elle peut être la plus grande, la plus petite, ou entre les deux. Pour le cisaillement maximal et pour von Mises, il faut toujours tenir compte des <strong>trois</strong>.</p>
+</div>
+</div>
+</section>
 </section>
 <section id="cercle-de-mohr-et-rupture" class="level2">
 <h2 class="anchored" data-anchor-id="cercle-de-mohr-et-rupture">Cercle de Mohr et rupture</h2>
-<p>Toutes les paires (contrainte normale <span class="text-nowrap"><span class="math inline">\(\sigma_n\)</span>,</span> cisaillement <span class="text-nowrap"><span class="math inline">\(\tau\)</span>)</span> possibles sur les facettes passant par un point se trouvent dans la zone délimitée par <strong>trois cercles</strong> construits sur <span class="text-nowrap"><span class="math inline">\(\sigma_I\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II}\)</span>,</span> <span class="math inline">\(\sigma_{III}\)</span> (les <strong>cercles de Mohr</strong>). En deux dimensions, la figure ci-dessus trace l’unique cercle&nbsp;: quand la facette tourne, le point <span class="math inline">\((\sigma_n, \tau)\)</span> parcourt le cercle.</p>
+<p>Le cercle de Mohr représente, dans un plan <span class="text-nowrap"><span class="math inline">\((\sigma_n, \tau)\)</span>,</span> <strong>toutes les facettes</strong> passant par un point&nbsp;: chaque facette donne un point, sa contrainte normale en abscisse, son cisaillement en ordonnée.</p>
+<section id="pourquoi-un-cercle" class="level3">
+<h3 class="anchored" data-anchor-id="pourquoi-un-cercle">Pourquoi un cercle ?</h3>
+<p>Pour la facette d’angle <span class="text-nowrap"><span class="math inline">\(\theta\)</span>,</span> développons <span class="math inline">\(\sigma_n = \vect{T}\cdot\vect{n}\)</span> et <span class="text-nowrap"><span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span>,</span> avec <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>&nbsp;:</span></p>
+<p><span class="math display">\[
+\begin{aligned}
+\sigma_n &amp;= \sigma_{xx}\cos^2\theta + \sigma_{yy}\sin^2\theta + 2\,\sigma_{xy}\sin\theta\cos\theta, \\
+\tau &amp;= (\sigma_{yy} - \sigma_{xx})\sin\theta\cos\theta + \sigma_{xy}\left(\cos^2\theta - \sin^2\theta\right).
+\end{aligned}
+\]</span></p>
+<p>Les formules de l’angle double, <span class="text-nowrap"><span class="math inline">\(\cos^2\theta = \tfrac12(1 + \cos 2\theta)\)</span>,</span> <span class="math inline">\(\sin^2\theta = \tfrac12(1 - \cos 2\theta)\)</span> et <span class="text-nowrap"><span class="math inline">\(2\sin\theta\cos\theta = \sin 2\theta\)</span>,</span> font apparaître deux nombres qui ne dépendent pas de la facette&nbsp;:</p>
+<p><span class="math display">\[
+\begin{aligned}
+c &amp;= \frac{\sigma_{xx} + \sigma_{yy}}{2} &amp;&amp;\text{(la moyenne des deux contraintes normales),} \\
+\Delta &amp;= \frac{\sigma_{xx} - \sigma_{yy}}{2} &amp;&amp;\text{(leur demi-différence).}
+\end{aligned}
+\]</span></p>
+<p>Avec eux&nbsp;:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sigma_n &amp;= c + \Delta\cos 2\theta + \sigma_{xy}\sin 2\theta, \\
+\tau &amp;= -\Delta\sin 2\theta + \sigma_{xy}\cos 2\theta .
+\end{aligned}
+\]</span></p>
+<p>En élevant au carré et en additionnant, <span class="math inline">\(\theta\)</span> disparaît&nbsp;:</p>
+<p><span class="math display">\[
+(\sigma_n - c)^2 + \tau^2 = \Delta^2 + \sigma_{xy}^2 = R^2 .
+\]</span></p>
+<p>Quand la facette tourne, le point <span class="math inline">\((\sigma_n, \tau)\)</span> reste donc sur un <strong>cercle</strong> de centre <span class="math inline">\((c, 0)\)</span> et de rayon <span class="text-nowrap"><span class="math inline">\(R = \sqrt{\Delta^2 + \sigma_{xy}^2}\)</span>&nbsp;:</span> <span class="math inline">\(c\)</span> est le centre, <span class="math inline">\(R\)</span> le rayon.</p>
+</section>
+<section id="le-tracer-à-la-main" class="level3">
+<h3 class="anchored" data-anchor-id="le-tracer-à-la-main">Le tracer à la main</h3>
+<ol type="1">
+<li>Placer le point <span class="text-nowrap"><span class="math inline">\(X = (\sigma_{xx},\ \sigma_{xy})\)</span>&nbsp;:</span> la facette de normale <span class="math inline">\(\vect{e}_x\)</span> (<span class="text-nowrap"><span class="math inline">\(\theta = 0\)</span>).</span></li>
+<li>Placer le point <span class="text-nowrap"><span class="math inline">\(Y = (\sigma_{yy},\ -\sigma_{xy})\)</span>&nbsp;:</span> la facette de normale <span class="math inline">\(\vect{e}_y\)</span> (<span class="text-nowrap"><span class="math inline">\(\theta = 90°\)</span>,</span> où <span class="text-nowrap"><span class="math inline">\(\vect{t} = -\vect{e}_x\)</span>,</span> d’où le signe −).</li>
+<li>Le segment <span class="math inline">\(XY\)</span> est un <strong>diamètre</strong>&nbsp;: son milieu est le centre <span class="text-nowrap"><span class="math inline">\(C = (c, 0)\)</span>,</span> sa demi-longueur est le rayon <span class="text-nowrap"><span class="math inline">\(R\)</span>.</span></li>
+<li>Le cercle coupe l’axe des <span class="math inline">\(\sigma_n\)</span> en <span class="math inline">\(\sigma_I = c + R\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = c - R\)</span>&nbsp;:</span> les deux facettes sans cisaillement, celles des directions principales. L’angle entre <span class="math inline">\(CX\)</span> et l’axe vaut <span class="text-nowrap"><span class="math inline">\(2\theta_I\)</span>.</span></li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/mohr-construction.svg" class="img-fluid figure-img" alt="Cercle de Mohr dans le plan (contrainte normale, cisaillement) : points X et Y aux extrémités d'un diamètre, centre C sur l'axe, contraintes principales aux intersections avec l'axe, angle double 2θ_I, cisaillement maximal en haut du cercle" width="560"></p>
+<figcaption>Construction pour l’état du <a href="../../teaching/mecencli/entrainement/td1-contraintes.html">TD 1</a>&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = 30\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{yy} = 10\)</span>,</span> <span class="math inline">\(\sigma_{xy} = 10\)</span> kPa. Ici <span class="math inline">\(c = 20\)</span> kPa, <span class="math inline">\(R \approx 14{,}1\)</span> kPa, <span class="math inline">\(\sigma_I \approx 34{,}1\)</span> kPa, <span class="math inline">\(\sigma_{II} \approx 5{,}9\)</span> kPa et <span class="text-nowrap"><span class="math inline">\(2\theta_I = 45°\)</span>.</span> En orange, une facette tournée de <span class="text-nowrap"><span class="math inline">\(\theta = 30°\)</span>&nbsp;:</span> son point a tourné de <span class="text-nowrap"><span class="math inline">\(60°\)</span>,</span> en sens inverse.</figcaption>
+</figure>
+</div>
+</section>
+<section id="le-lire" class="level3">
+<h3 class="anchored" data-anchor-id="le-lire">Le lire</h3>
 <ul>
-<li>Le <strong>plus grand cisaillement</strong> possible est le rayon du plus grand cercle&nbsp;: <span class="text-nowrap"><span class="math inline">\(\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})\)</span>.</span></li>
+<li><strong>L’angle double.</strong> Quand la normale tourne de <span class="math inline">\(\theta\)</span> (sens trigonométrique), le point tourne de <span class="math inline">\(2\theta\)</span> sur le cercle, en <strong>sens inverse</strong> (avec <span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span> compté vers le haut). Deux facettes perpendiculaires, comme <span class="math inline">\(X\)</span> et <span class="text-nowrap"><span class="math inline">\(Y\)</span>,</span> sont donc diamétralement opposées.</li>
+<li><strong>Le cisaillement maximal dans le plan</strong> est en haut et en bas du cercle, <span class="text-nowrap"><span class="math inline">\(\tau = \pm R\)</span>&nbsp;:</span> sur les facettes à 45° des directions principales.</li>
+<li><strong>Le centre</strong> dit si l’état est plutôt de la traction (<span class="text-nowrap"><span class="math inline">\(c &gt; 0\)</span>)</span> ou de la compression (<span class="text-nowrap"><span class="math inline">\(c &lt; 0\)</span>) ;</span> <strong>le rayon</strong> mesure l’intensité du cisaillement.</li>
+</ul>
+<p>Exemple, la traction simple&nbsp;: <span class="math inline">\(X = (\sigma, 0)\)</span> et <span class="text-nowrap"><span class="math inline">\(Y = (0, 0)\)</span>,</span> d’où un cercle de centre <span class="math inline">\(\sigma/2\)</span> et de rayon <span class="text-nowrap"><span class="math inline">\(\sigma/2\)</span>.</span> La facette à 45° est à <span class="math inline">\(2\theta = 90°\)</span> de <span class="text-nowrap"><span class="math inline">\(X\)</span>&nbsp;:</span> le point <span class="text-nowrap"><span class="math inline">\((\sigma/2,\ -\sigma/2)\)</span>,</span> c’est-à-dire <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tfrac{\sigma}{2}\,\vect{n} - \tfrac{\sigma}{2}\,\vect{t}\)</span>,</span> comme calculé plus haut.</p>
+</section>
+<section id="en-3d-trois-cercles" class="level3">
+<h3 class="anchored" data-anchor-id="en-3d-trois-cercles">En 3D&nbsp;: trois cercles</h3>
+<p>Avec les trois contraintes principales, toutes les paires <span class="math inline">\((\sigma_n, \tau)\)</span> possibles se trouvent dans la zone délimitée par <strong>trois cercles</strong>, construits sur chaque paire de contraintes principales&nbsp;: à l’intérieur du grand cercle, à l’extérieur des deux petits. La figure plus haut ne trace que le cercle des facettes perpendiculaires au plan <span class="text-nowrap"><span class="math inline">\((x, y)\)</span>.</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/mohr-3d.svg" class="img-fluid figure-img" alt="Trois demi-cercles sur l'axe des contraintes normales : un petit entre sigma III et sigma II, tous deux négatifs, un moyen entre sigma II et sigma I, un grand entre sigma III et sigma I ; la zone comprise dans le grand et hors des deux petits est colorée en jaune ; accolades : compression pour sigma n négatif, traction pour sigma n positif, cisaillement sur la hauteur ; sommet du grand cercle marqué tau max" width="620"></p>
+<figcaption>Les trois cercles d’un état qui mêle traction et compression (<span class="text-nowrap"><span class="math inline">\(\sigma_I = 25\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = -5\)</span>,</span> <span class="math inline">\(\sigma_{III} = -20\)</span> kPa). À gauche de l’axe vertical, les facettes comprimées (<span class="text-nowrap"><span class="math inline">\(\sigma_n &lt; 0\)</span>) ;</span> à droite, les facettes tendues (<span class="text-nowrap"><span class="math inline">\(\sigma_n &gt; 0\)</span>) ;</span> la hauteur mesure le cisaillement, au plus <span class="math inline">\(\tau_{\max} = \tfrac12(\sigma_I - \sigma_{III})\)</span> au sommet du grand cercle.</figcaption>
+</figure>
+</div>
+<ul>
+<li>Le <strong>plus grand cisaillement</strong> possible est le rayon du plus grand cercle&nbsp;: <span class="text-nowrap"><span class="math inline">\(\tau_{\max} = \tfrac{1}{2}(\sigma_{\max} - \sigma_{\min})\)</span>,</span> où <span class="math inline">\(\sigma_{\max}\)</span> et <span class="math inline">\(\sigma_{\min}\)</span> sont la plus grande et la plus petite des <strong>trois</strong> contraintes principales.</li>
+<li>En contraintes planes, si <span class="math inline">\(\sigma_I\)</span> et <span class="math inline">\(\sigma_{II}\)</span> sont de même signe, c’est <span class="math inline">\(\sigma_{III} = 0\)</span> qui fixe le grand cercle. Par exemple, avec <span class="math inline">\(\sigma_I = 34\)</span> kPa et <span class="math inline">\(\sigma_{II} = 6\)</span> kPa (<a href="../../teaching/mecencli/entrainement/td1-contraintes.html">TD 1</a>), <span class="math inline">\(\tau_{\max} = 17\)</span> kPa, et non 14 kPa.</li>
 <li>Les <strong>critères de rupture</strong> comparent ces grandeurs à ce que le matériau supporte (cisaillement maximal, traction maximale…).</li>
 </ul>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pourquoi cette zone ? La démonstration
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Rangeons les trois contraintes principales dans l’ordre, <span class="math inline">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\)</span> (pour l’état du TD 1, en contraintes planes&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_1 = \sigma_I\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_2 = \sigma_{II}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_3 = \sigma_{III} = 0\)</span>),</span> et écrivons la normale dans la base principale correspondante&nbsp;: <span class="text-nowrap"><span class="math inline">\(\vect{n} = n_1\,\vect{E}_1 + n_2\,\vect{E}_2 + n_3\,\vect{E}_3\)</span>.</span> Alors <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n} = \sigma_1 n_1\,\vect{E}_1 + \sigma_2 n_2\,\vect{E}_2 + \sigma_3 n_3\,\vect{E}_3\)</span>.</span> En 3D, le cisaillement est un vecteur du plan de la facette&nbsp;: on porte sa norme <span class="text-nowrap"><span class="math inline">\(\tau \ge 0\)</span>,</span> d’où un demi-plan. On a trois relations&nbsp;:</p>
+<p><span class="math display">\[
+\begin{aligned}
+n_1^2 + n_2^2 + n_3^2 &amp;= 1 &amp;&amp; (\vect{n} \text{ unitaire}), \\
+\sigma_1 n_1^2 + \sigma_2 n_2^2 + \sigma_3 n_3^2 &amp;= \sigma_n &amp;&amp; (\sigma_n = \vect{T}\cdot\vect{n}), \\
+\sigma_1^2 n_1^2 + \sigma_2^2 n_2^2 + \sigma_3^2 n_3^2 &amp;= \sigma_n^2 + \tau^2 &amp;&amp; (\lVert\vect{T}\rVert^2 = \sigma_n^2 + \tau^2).
+\end{aligned}
+\]</span></p>
+<p>C’est un système linéaire dont les inconnues sont <span class="text-nowrap"><span class="math inline">\(n_1^2\)</span>,</span> <span class="math inline">\(n_2^2\)</span> et <span class="text-nowrap"><span class="math inline">\(n_3^2\)</span>.</span> Sa solution (vérifiez-la en remplaçant)&nbsp;:</p>
+<p><span class="math display">\[
+\begin{aligned}
+n_1^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_2)(\sigma_n - \sigma_3)}{(\sigma_1 - \sigma_2)(\sigma_1 - \sigma_3)}, \\
+n_2^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_3)(\sigma_n - \sigma_1)}{(\sigma_2 - \sigma_3)(\sigma_2 - \sigma_1)}, \\
+n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)}.
+\end{aligned}
+\]</span></p>
+<p>Un carré n’est jamais négatif&nbsp;: il faut <span class="text-nowrap"><span class="math inline">\(n_1^2 \ge 0\)</span>,</span> <span class="math inline">\(n_2^2 \ge 0\)</span> et <span class="text-nowrap"><span class="math inline">\(n_3^2 \ge 0\)</span>.</span> Or chaque numérateur est l’équation d’un cercle&nbsp;:</p>
+<p><span class="math display">\[
+\tau^2 + (\sigma_n - a)(\sigma_n - b) = \Big(\sigma_n - \frac{a + b}{2}\Big)^2 + \tau^2 - \Big(\frac{a - b}{2}\Big)^2 ,
+\]</span></p>
+<p>positif à l’extérieur du cercle de diamètre <span class="text-nowrap"><span class="math inline">\([b, a]\)</span>,</span> négatif à l’intérieur. Avec le signe des dénominateurs&nbsp;:</p>
+<ul>
+<li><span class="math inline">\(n_1^2 \ge 0\)</span> (dénominateur positif)&nbsp;: le point est <strong>à l’extérieur</strong> du cercle construit sur <span class="text-nowrap"><span class="math inline">\([\sigma_3, \sigma_2]\)</span> ;</span></li>
+<li><span class="math inline">\(n_2^2 \ge 0\)</span> (dénominateur négatif)&nbsp;: il est <strong>à l’intérieur</strong> du grand cercle, construit sur <span class="text-nowrap"><span class="math inline">\([\sigma_3, \sigma_1]\)</span> ;</span></li>
+<li><span class="math inline">\(n_3^2 \ge 0\)</span> (dénominateur positif)&nbsp;: il est <strong>à l’extérieur</strong> du cercle construit sur <span class="text-nowrap"><span class="math inline">\([\sigma_2, \sigma_1]\)</span>.</span></li>
+</ul>
+<p>Les bords correspondent à <span class="text-nowrap"><span class="math inline">\(n_1 = 0\)</span>,</span> <span class="math inline">\(n_2 = 0\)</span> ou <span class="text-nowrap"><span class="math inline">\(n_3 = 0\)</span>&nbsp;:</span> ce sont les facettes qui <strong>contiennent</strong> une direction principale. Par exemple, les facettes qui contiennent <span class="math inline">\(\vect{E}_3 = \vect{e}_z\)</span> (perpendiculaires au plan <span class="text-nowrap"><span class="math inline">\((x, y)\)</span>)</span> décrivent, dans le TD 1, le cercle construit sur <span class="text-nowrap"><span class="math inline">\([\sigma_2, \sigma_1]\)</span>&nbsp;:</span> c’est le cercle de Mohr du plan, tracé plus haut. Les autres facettes remplissent l’intérieur de la zone. Si deux contraintes principales sont égales, un petit cercle se réduit à un point ; si les trois le sont (pression), toute la zone se réduit à un point&nbsp;: aucun cisaillement, sur aucune facette.</p>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="la-contrainte-de-von-mises" class="level2">
 <h2 class="anchored" data-anchor-id="la-contrainte-de-von-mises">La contrainte de von Mises</h2>
@@ -825,6 +1109,19 @@ window.Quarto = {
 <p><span class="math display">\[
 \sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}.
 \]</span></p>
+<p>Elle se calcule avec les <strong>trois</strong> contraintes principales (en contraintes planes, <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>).</span> Quatre états élémentaires&nbsp;:</p>
+<ul>
+<li><strong>traction</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = \sigma\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I = \sigma\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = \sigma_{III} = 0\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = \sigma\)</span> ;</span></li>
+<li><strong>compression</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = -\sigma\)</span>&nbsp;:</span> le même calcul donne <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = \sigma\)</span>.</span> Von Mises ne distingue pas la traction de la compression ;</li>
+<li><strong>cisaillement pur</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xy} = \tau\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma_I = \tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{II} = -\tau\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = \sqrt{\tfrac{1}{2}\left(4\tau^2 + \tau^2 + \tau^2\right)} = \sqrt{3}\,\tau\)</span> ;</span></li>
+<li><strong>pression</strong> <span class="text-nowrap"><span class="math inline">\(\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -p\)</span>&nbsp;:</span> les trois contraintes principales sont égales, tous les écarts sont nuls, donc <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = 0\)</span>.</span> Attention&nbsp;: une compression égale <strong>dans le plan seulement</strong> (<span class="text-nowrap"><span class="math inline">\(\sigma_{zz} = 0\)</span>)</span> donne <span class="text-nowrap"><span class="math inline">\(\sigma_{VM} = p\)</span>,</span> pas zéro.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/von-mises-etats.svg" class="img-fluid figure-img" style="width:100.0%" alt="Quatre carrés : tiré selon x (von Mises = σ), comprimé selon x (von Mises = σ), cisaillé (von Mises = racine de 3 fois τ), comprimé sur toutes ses faces (von Mises = 0)"></p>
+<figcaption>Quatre états élémentaires et leur contrainte de von Mises&nbsp;: même valeur en traction et en compression, zéro sous une pression dans les trois directions.</figcaption>
+</figure>
+</div>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -836,20 +1133,65 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(\sigma_{VM}\)</span> indique <strong>où</strong> les contraintes (de cisaillement) sont fortes, mais <strong>pas leur direction</strong>, ni s’il s’agit de traction ou de compression. Elle est <strong>nulle pour une pression pure</strong> (<span class="text-nowrap"><span class="math inline">\(\sigma_I = \sigma_{II} = \sigma_{III}\)</span>).</span></p>
+<p>Ce n’est <strong>pas un critère universel de rupture</strong> des tissus. Le critère de von Mises a été construit pour la plasticité des métaux, matériaux isotropes qui ne sont pas sensibles à la pression. Un tissu fibreux rompt surtout lorsque ses <strong>fibres</strong> sont trop étirées (une direction particulière), l’os casse plus facilement en traction qu’en compression, un tissu mou peut être lésé par une compression prolongée. Une carte de von Mises est un bon point de départ ; elle ne remplace pas les contraintes principales ni une loi de rupture adaptée au tissu.</p>
 </div>
+</div>
+</section>
+<section id="cartographies" class="level2">
+<h2 class="anchored" data-anchor-id="cartographies">Quand la contrainte varie d’un point à l’autre&nbsp;: les cartographies</h2>
+<p>Jusqu’ici, l’état de contrainte était le même partout (homogène). Dans un organe, il varie d’un point à l’autre&nbsp;: <span class="math inline">\(\tens{\sigma}(\vect{x})\)</span> est un <strong>champ</strong>. On le représente par une <strong>cartographie</strong>&nbsp;: on choisit <strong>une</strong> composante (ou une grandeur comme <span class="text-nowrap"><span class="math inline">\(\sigma_{VM}\)</span>)</span> et on colore chaque point selon sa valeur. Choisir quoi afficher, c’est déjà interpréter.</p>
+<p>Pour un objet de révolution (une artère, un trou), on lit souvent les composantes dans la <strong>base polaire</strong>. Un point est repéré par ses coordonnées polaires <span class="text-nowrap"><span class="math inline">\((r, \theta)\)</span>,</span> l’angle <span class="math inline">\(\theta\)</span> étant compté depuis <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span> ;</span> on y attache la base locale</p>
+<p><span class="math display">\[
+\vect{e}_r = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y \;\;\text{(radiale)}, \qquad \vect{e}_\theta = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y \;\;\text{(circonférentielle)},
+\]</span></p>
+<p>et l’on note <span class="math inline">\(\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r\)</span> la contrainte <strong>radiale</strong>, <span class="math inline">\(\sigma_{\theta\theta} = \vect{e}_\theta\cdot\tens{\sigma}\cdot\vect{e}_\theta\)</span> la contrainte <strong>circonférentielle</strong> et <span class="math inline">\(\sigma_{r\theta} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_\theta\)</span> le cisaillement. C’est la construction de la facette inclinée&nbsp;: <span class="math inline">\(\vect{e}_r\)</span> est la normale de la facette d’angle <span class="text-nowrap"><span class="math inline">\(\theta\)</span>.</span> La figure dessine cette base au point survolé.</p>
+<div class="meca" data-widget="cartographie" data-cas="artere">
+<p><strong>À essayer.</strong> Pour l’artère, comparez <span class="math inline">\(\sigma_{\theta\theta}\)</span> et <span class="text-nowrap"><span class="math inline">\(\sigma_{rr}\)</span>&nbsp;:</span> la paroi est tendue dans le sens circonférentiel et comprimée radialement. Affichez ensuite <span class="text-nowrap"><span class="math inline">\(\sigma_{xx}\)</span>&nbsp;:</span> la carte n’est plus la même tout autour, alors que l’état de contrainte, lui, l’est. Survolez la paroi et comparez les deux matrices&nbsp;: ce sont les <strong>composantes</strong> qui dépendent de la base. Passez à la plaque trouée&nbsp;: la contrainte est <strong>triplée</strong> au bord du trou.</p>
+</div>
+<div class="fil-rouge">
+<p>Cas d’étude&nbsp;: la loi de Laplace, à partir de l’équilibre</p>
+<p>Coupons (par la pensée) un tube d’axe <span class="text-nowrap"><span class="math inline">\(z\)</span>,</span> de rayon intérieur <span class="text-nowrap"><span class="math inline">\(r_i\)</span>,</span> d’épaisseur <span class="math inline">\(h \ll r_i\)</span> et de longueur <span class="math inline">\(L\)</span> par un plan qui contient son axe, et isolons la moitié supérieure (<span class="text-nowrap"><span class="math inline">\(y &gt; 0\)</span>).</span></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/laplace-equilibre.svg" class="img-fluid figure-img" alt="Demi-anneau de paroi au-dessus d'un plan de coupe horizontal : flèches de pression vertes, perpendiculaires à la paroi interne ; sur chacune des deux coupes, une flèche rouge vers le bas, sigma thêta thêta fois h fois L ; cotes r_i, h et 2 r_i ; base locale e_r, e_θ en un point de la paroi repéré par l'angle θ" width="520"></p>
+<figcaption>Équilibre de la moitié supérieure du tube (l’épaisseur <span class="math inline">\(h\)</span> est exagérée). En vert, la pression <span class="math inline">\(p\)</span> pousse la paroi interne, perpendiculairement à elle. En rouge, la moitié inférieure retient les deux coupes&nbsp;: leur normale sortante est <span class="text-nowrap"><span class="math inline">\(-\vect{e}_\theta\)</span>,</span> d’où des forces vers le bas quand <span class="math inline">\(\sigma_{\theta\theta} &gt; 0\)</span> (traction).</figcaption>
+</figure>
+</div>
+<ul>
+<li>Le sang pousse sur la paroi interne, perpendiculairement à elle. Par symétrie, les composantes horizontales s’annulent ; la résultante verticale vaut <span class="math inline">\(\int_0^\pi p\,\sin\theta\;r_i\,\mathrm{d}\theta\;L = p \times (2r_i) \times L\)</span> (la pression «&nbsp;vue&nbsp;» à travers la projection du demi-cylindre, de largeur <span class="text-nowrap"><span class="math inline">\(2r_i\)</span>).</span></li>
+<li>La matière de la moitié inférieure retient la moitié supérieure à travers les deux sections coupées, d’aire <span class="math inline">\(h\,L\)</span> chacune, avec la contrainte <span class="math inline">\(\sigma_{\theta\theta}\)</span> (supposée uniforme si la paroi est mince)&nbsp;: force <span class="text-nowrap"><span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>.</span></li>
+</ul>
+<p>L’équilibre donne la <strong>loi de Laplace</strong>&nbsp;:</p>
+<p><span class="math display">\[
+2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L
+\qquad\Longrightarrow\qquad
+\boxed{\;\sigma_{\theta\theta} \approx \frac{p\,r_i}{h}\;}
+\]</span></p>
+<p>Pour l’aorte (<span class="math inline">\(p \approx 16\)</span> kPa, <span class="math inline">\(r_i \approx 12\)</span> mm, <span class="math inline">\(h \approx 2\)</span> mm)&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} \approx 100\)</span> kPa, <strong>six fois la pression</strong>. Quand le rayon augmente et que la paroi s’amincit (anévrisme), la contrainte augmente&nbsp;: la paroi est plus sollicitée, ce qui peut favoriser une dilatation supplémentaire. Le calcul exact pour une paroi épaisse (solution de Lamé, dans la figure) montre que <span class="math inline">\(\sigma_{\theta\theta}\)</span> est un peu plus grande sur la paroi interne.</p>
 </div>
 </section>
 <section id="équilibre-local" class="level2">
 <h2 class="anchored" data-anchor-id="équilibre-local">Équilibre local</h2>
-<p>Pour un point matériel, Newton s’écrit <span class="text-nowrap"><span class="math inline">\(m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{voisins}}\)</span>.</span> Pour un petit volume de matière, les forces des «&nbsp;voisins&nbsp;» sont les vecteurs contrainte sur ses faces ; leur bilan fait apparaître une <strong>dérivée spatiale</strong> de <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> la divergence&nbsp;:</p>
+<p>Pour un point matériel, Newton s’écrit <span class="text-nowrap"><span class="math inline">\(m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{voisins}}\)</span>.</span> Prenons un petit pavé de matière, de côtés <span class="text-nowrap"><span class="math inline">\(\mathrm{d}x\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\mathrm{d}y\)</span>,</span> <span class="math inline">\(\mathrm{d}z\)</span> et de volume <span class="text-nowrap"><span class="math inline">\(\mathrm{d}V = \mathrm{d}x\,\mathrm{d}y\,\mathrm{d}z\)</span>&nbsp;:</span></p>
+<ul>
+<li>les forces à distance (le poids, par exemple) sont proportionnelles au volume&nbsp;: <span class="text-nowrap"><span class="math inline">\(\vect{f}_{\text{vol}}\,\mathrm{d}V\)</span>,</span> où <span class="math inline">\(\vect{f}_{\text{vol}}\)</span> est la <strong>force volumique</strong> (en N/m³ ; pour le poids, <span class="text-nowrap"><span class="math inline">\(\vect{f}_{\text{vol}} = \rho\,\vect{g}\)</span>,</span> avec <span class="math inline">\(\rho\)</span> la masse volumique) ;</li>
+<li>les forces des «&nbsp;voisins&nbsp;» sont les vecteurs contrainte sur ses six faces, multipliés par l’aire de chaque face.</li>
+</ul>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/equilibre-local.svg" class="img-fluid figure-img" alt="Un petit rectangle de côtés dx et dy : flèche vers la gauche sigma xx en x sur la face de gauche, vers la droite sigma xx en x plus dx sur la face de droite, cisaillement sigma xy vers la droite sur la face du haut et vers la gauche sur la face du bas, force de volume f_x au centre" width="460"></p>
+<figcaption>Forces selon <span class="math inline">\(x\)</span> sur le pavé. Sur la face de droite (normale <span class="text-nowrap"><span class="math inline">\(\vect{e}_x\)</span>),</span> la force vaut <span class="text-nowrap"><span class="math inline">\(\sigma_{xx}(x + \mathrm{d}x)\,\mathrm{d}y\,\mathrm{d}z\)</span> ;</span> sur celle de gauche (normale <span class="text-nowrap"><span class="math inline">\(-\vect{e}_x\)</span>),</span> <span class="text-nowrap"><span class="math inline">\(-\sigma_{xx}(x)\,\mathrm{d}y\,\mathrm{d}z\)</span>.</span> De même, les faces du haut et du bas portent les cisaillements <span class="math inline">\(\sigma_{xy}(y + \mathrm{d}y)\)</span> et <span class="text-nowrap"><span class="math inline">\(-\sigma_{xy}(y)\)</span>,</span> multipliés par <span class="text-nowrap"><span class="math inline">\(\mathrm{d}x\,\mathrm{d}z\)</span>.</span></figcaption>
+</figure>
+</div>
+<p>Faisons le bilan selon <span class="text-nowrap"><span class="math inline">\(x\)</span>.</span> Les faces <span class="math inline">\(\pm x\)</span> donnent <span class="text-nowrap"><span class="math inline">\(\big[\sigma_{xx}(x + \mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial \sigma_{xx}}{\partial x}\,\mathrm{d}V\)</span> ;</span> de même, les faces <span class="math inline">\(\pm y\)</span> donnent <span class="math inline">\(\dfrac{\partial \sigma_{xy}}{\partial y}\,\mathrm{d}V\)</span> et les faces <span class="text-nowrap"><span class="math inline">\(\pm z\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\dfrac{\partial \sigma_{xz}}{\partial z}\,\mathrm{d}V\)</span>.</span> On écrit Newton pour le pavé, de masse <span class="math inline">\(\rho\,\mathrm{d}V\)</span> et d’accélération <span class="text-nowrap"><span class="math inline">\(\vect{a} = \ddot{\vect{x}}\)</span>,</span> puis on divise par <span class="text-nowrap"><span class="math inline">\(\mathrm{d}V\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
-\rho\,\vect{\gamma} = \vect{f}_{\text{vol}} + \dive\tens{\sigma} .
+\rho\,a_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z}.
 \]</span></p>
-<p>Par exemple, selon <span class="text-nowrap"><span class="math inline">\(x\)</span>&nbsp;:</span></p>
+<p>Avec les mêmes bilans selon <span class="math inline">\(y\)</span> et <span class="math inline">\(z\)</span> apparaît une <strong>dérivée spatiale</strong> de <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> sa divergence <span class="math inline">\(\dive\tens{\sigma}\)</span> (rappelée dans l’<a href="../../teaching/mecencli/annexe-outils-math.html">annexe</a>)&nbsp;:</p>
 <p><span class="math display">\[
-\rho\,\gamma_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z}.
+\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma} .
 \]</span></p>
-<p>À l’équilibre statique, <span class="text-nowrap"><span class="math inline">\(\vect{\gamma} = \vect{0}\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>.</span> Si <span class="math inline">\(\tens{\sigma}\)</span> est le même partout (état homogène) et sans force de volume, l’équilibre est automatiquement satisfait.</p>
+<p>À l’équilibre statique, <span class="text-nowrap"><span class="math inline">\(\vect{a} = \vect{0}\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>.</span> Si <span class="math inline">\(\tens{\sigma}\)</span> est le même partout (état homogène) et sans force de volume, l’équilibre est automatiquement satisfait.</p>
 </section>
 <section id="à-retenir" class="level2">
 <h2 class="anchored" data-anchor-id="à-retenir">À retenir</h2>
@@ -864,10 +1206,13 @@ window.Quarto = {
 </div>
 <div class="callout-body-container callout-body">
 <ul>
+<li>Une contrainte est une force par unité de surface (en Pa) ; c’est elle que «&nbsp;ressent&nbsp;» le matériau.</li>
 <li>Sur une facette de normale <span class="text-nowrap"><span class="math inline">\(\vect{n}\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span> ;</span> la colonne <span class="math inline">\(j\)</span> de <span class="math inline">\(\tens{\sigma}\)</span> est le vecteur contrainte sur la facette de normale <span class="text-nowrap"><span class="math inline">\(\vect{e}_j\)</span>.</span></li>
 <li><span class="math inline">\(\tens{\sigma}\)</span> est <strong>symétrique</strong> (équilibre des moments)&nbsp;: 6 composantes indépendantes.</li>
 <li>Diagonale = contraintes <strong>normales</strong> (traction &gt; 0, compression &lt; 0) ; hors diagonale = <strong>cisaillements</strong>.</li>
 <li>Normal et cisaillement dépendent de l’orientation de la facette ; dans la <strong>base principale</strong>, il n’y a plus de cisaillement.</li>
+<li>Une cartographie montre <strong>une</strong> grandeur ; <span class="math inline">\(\sigma_{VM}\)</span> résume l’intensité mais pas la direction ni le signe, et n’est pas un critère de rupture des tissus.</li>
+<li>Paroi mince sous pression&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> (Laplace).</li>
 </ul>
 </div>
 </div>
@@ -875,7 +1220,7 @@ window.Quarto = {
 <section id="pour-vérifier" class="level2">
 <h2 class="anchored" data-anchor-id="pour-vérifier">Pour vérifier</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -884,14 +1229,14 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Non. Il faut un effort opposé sur la face de gauche (équilibre des forces) <strong>et</strong> des cisaillements sur les faces du haut et du bas (équilibre des moments)&nbsp;: <span class="text-nowrap"><span class="math inline">\(\sigma_{xy} = \sigma_{yx}\)</span>.</span></p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -900,14 +1245,43 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Pas sur les faces normales aux axes, mais <strong>oui</strong> sur les facettes inclinées&nbsp;: à 45°, la partie tangentielle vaut <span class="math inline">\(\sigma/2\)</span> en valeur absolue. C’est le cisaillement maximal.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Deux artères, même pression&nbsp;: l’une a un rayon deux fois plus grand, à épaisseur égale. Laquelle a la paroi la plus sollicitée ?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>La plus grosse&nbsp;: <span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> est <strong>deux fois plus grande</strong>. C’est l’un des mécanismes qui font qu’un anévrisme, une fois formé, tend à continuer de se dilater — avec l’affaiblissement de la paroi elle-même (dégradation de l’élastine et du collagène).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Pour s’entraîner
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../../teaching/mecencli/entrainement/td1-contraintes.html">TD 1 — le tendon d’Achille et la facette inclinée</a> ; <a href="../../teaching/mecencli/entrainement/td4-artere.html">TD 4 — l’artère sous pression</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -916,7 +1290,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Zéro&nbsp;: les trois contraintes principales sont égales à <span class="text-nowrap"><span class="math inline">\(-p\)</span>.</span> Pourtant le tissu est comprimé — d’où l’intérêt de regarder aussi les contraintes principales.</p>
 </div>
@@ -1867,20 +2241,23 @@ window.Quarto = {
 </div>
   </div>
 </footer>
-<script src="assets/mw-core.js"></script>
-<script src="assets/mw-produit.js"></script>
-<script src="assets/mw-coupure.js"></script>
-<script src="assets/mw-contraintes.js"></script>
-<script src="assets/mw-composantes.js"></script>
-<script src="assets/mw-configurations.js"></script>
-<script src="assets/mw-deformations.js"></script>
-<script src="assets/mw-gradient.js"></script>
-<script src="assets/mw-essais.js"></script>
-<script src="assets/mw-cl.js"></script>
-<script src="assets/mw-materiau.js"></script>
-<script src="assets/mw-courbe.js"></script>
-<script src="assets/mw-etapes.js"></script>
-<script src="assets/mw-playground.js"></script>
+<script>
+(function () {
+  var css = document.querySelector('link[href*="meca-widgets.css"]');
+  var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
+  var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
+    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js"];
+  window.MW_DEFER_START = true;
+  files.forEach(function (f, i) {
+    var s = document.createElement("script");
+    s.src = base + f; s.async = false;
+    if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
 
 
 

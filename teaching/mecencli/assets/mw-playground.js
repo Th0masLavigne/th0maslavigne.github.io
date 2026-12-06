@@ -1,12 +1,12 @@
 /* =====================================================================
-   Widgets "pg-…" — PLAYGROUND: the objects of the course, with NUMBERS
+   Widgets "pg-…" — NUMERICAL LAB ("Labo numérique"): the objects of the course, with NUMBERS
    ---------------------------------------------------------------------
    This file is the only place of the course where figures show numbers:
    the student TYPES values in the matrices and sees the response.
    Every matrix starts "at rest" (σ = 0, F = 1, ε = 0): nothing happens
    until a value is typed or a preset button is clicked.
 
-   Usage (page playground.qmd):
+   Usage (page labo.qmd):
        ::: {.meca widget="pg-contraintes"}
        :::      σ (2D) → stress vectors on the faces, facet, principal
                 stresses, Mohr circle, von Mises
@@ -47,7 +47,7 @@
   function group(intPart) {                    // 12345 → 12 345 (narrow no-break space)
     return intPart.length < 5 ? intPart : intPart.replace(/\B(?=(\d{3})+(?!\d))/g, " ");
   }
-  /* display: 4 significant digits, French decimal comma, × 10ⁿ for big/small */
+  /* display: 4 significant digits, decimal comma (French pages) or point (English pages), × 10ⁿ for big/small */
   function fmt(x, sig) {
     if (x === null || x === undefined || !isFinite(x)) return "—";
     sig = sig || 4;
@@ -58,11 +58,11 @@
       let e = Math.floor(Math.log10(a));
       let m = Number((x / Math.pow(10, e)).toPrecision(Math.min(sig, 3)));
       if (Math.abs(m) >= 10) { m /= 10; e += 1; }
-      out = plain(m).replace(".", ",") + " × 10" + String(e).split("").map(function (c) { return SUP[c]; }).join("");
+      out = plain(m).replace(".", MW.DEC) + " × 10" + String(e).split("").map(function (c) { return SUP[c]; }).join("");
     } else {
       const s = plain(Number(x.toPrecision(sig)));
       const neg = s[0] === "-", body = neg ? s.slice(1) : s, parts = body.split(".");
-      out = (neg ? "-" : "") + group(parts[0]) + (parts[1] ? "," + parts[1] : "");
+      out = (neg ? "-" : "") + group(parts[0]) + (parts[1] ? MW.DEC + parts[1] : "");
     }
     return out.replace(/^-/, "−");
   }
@@ -74,7 +74,7 @@
     if (v === 0) return "0";
     const a = Math.abs(v);
     const s = (a >= 1e7 || a < 1e-4) ? v.toExponential().replace(/\.?0+e/, "e").replace("e+", "e") : plain(Number(v.toPrecision(6)));
-    return s.replace(".", ",").replace(/^-/, "−");
+    return s.replace(".", MW.DEC).replace(/^-/, "−");
   }
   function parse(str) {
     const s = String(str).trim().replace(/[\s  ]/g, "").replace(/[−–]/g, "-").replace(",", ".");
@@ -146,7 +146,7 @@
       api.cells.push([]); api.inputs.push([]);
       for (let j = 0; j < n; j++) {
         const c = U.h("span", { class: "mw-cell" });
-        const inp = makeInput(U, o.aria[i][j], "↑ ↓ : faire varier · Maj + ↑ ↓ : ×10");
+        const inp = makeInput(U, o.aria[i][j], MW.T("↑ ↓ : faire varier · Maj + ↑ ↓ : ×10"));
         inp.value = fmtIn(api.vals[i][j]);
         c.appendChild(inp); grid.appendChild(c);
         api.cells[i].push(c); api.inputs[i].push(inp);
@@ -171,7 +171,7 @@
   function numField(U, o) {
     const wrap = U.h("label", { class: "pg-field" });
     wrap.appendChild(U.h("span", { html: fm(U, o.label) + " =" }));
-    const inp = makeInput(U, o.aria, "↑ ↓ : faire varier · Maj + ↑ ↓ : ×10");
+    const inp = makeInput(U, o.aria, MW.T("↑ ↓ : faire varier · Maj + ↑ ↓ : ×10"));
     wrap.appendChild(inp);
     if (o.unit) wrap.appendChild(U.h("span", { class: "pg-unit", html: o.unit }));
     const api = { el: wrap, input: inp, v: o.value };
@@ -222,7 +222,7 @@
   /* send data to another playground of the page (first one found) */
   function sendTo(name, data, toast) {
     const t = document.querySelector('div.meca[data-widget="' + name + '"]');
-    if (!t || !t._pgReceive) { if (toast) toast("Pas de figure « " + name + " » sur cette page."); return; }
+    if (!t || !t._pgReceive) { if (toast) toast(MW.T("Pas de figure « ") + name + MW.T(" » sur cette page.")); return; }
     t._pgReceive(data);
     t.scrollIntoView({ behavior: MW.U.reduceMotion() ? "auto" : "smooth", block: "start" });
   }
@@ -240,8 +240,8 @@
   MW.register("pg-contraintes", function (root, opts, U) {
     const unit = U.attr(root, "unite", "kPa");
     const init = parseList(U.attr(root, "sigma", ""), 3) || [0, 0, 0];
-    const F = U.frame(root, "Playground · le tenseur des contraintes en chiffres",
-      "Tapez des valeurs (en " + unit + ") · ↑ ↓ pour les faire varier");
+    const F = U.frame(root, MW.T("Labo numérique · le tenseur des contraintes en chiffres"),
+      MW.T("Tapez des valeurs (en ") + unit + MW.T(") · ↑ ↓ pour les faire varier"));
     F.body.style.alignItems = "flex-start";
     const s = { xx: init[0], xy: init[1], yy: init[2] };
     let theta = parse(U.attr(root, "theta", "30")); if (!isFinite(theta)) theta = 30;   // degrees
@@ -263,8 +263,8 @@
     // principal directions
     const pI = U.s("line", { class: "ref" }, gPrin), pII = U.s("line", { class: "ref" }, gPrin);
     pI.style.stroke = "var(--mw-T)"; pII.style.stroke = "var(--mw-T)";
-    const pILab = U.svgText(gPrin, 0, 0, "E_I", { cls: "small", color: "var(--mw-T)" });
-    const pIILab = U.svgText(gPrin, 0, 0, "E_II", { cls: "small", color: "var(--mw-T)" });
+    const pILab = U.svgText(gPrin, 0, 0, "E_I", { vec: true, cls: "small", color: "var(--mw-T)" });
+    const pIILab = U.svgText(gPrin, 0, 0, "E_II", { vec: true, cls: "small", color: "var(--mw-T)" });
     // facet
     const cut = U.s("line", { class: "axis" }, gFacet); cut.style.stroke = "var(--mw-n)"; cut.style.strokeWidth = 2.2;
     const hatch = U.s("path", { fill: "none" }, gFacet); hatch.style.stroke = "var(--mw-n)"; hatch.style.opacity = 0.5;
@@ -306,7 +306,7 @@
     mo.lII = U.svgText(msvg, 0, 0, "σ_II", { cls: "small", color: "var(--mw-T)" });
     mo.pt = U.s("circle", { r: 6, "stroke-width": 2 }, msvg); mo.pt.style.fill = "var(--mw-n)"; mo.pt.style.stroke = "var(--mw-bg)";
     mbox.appendChild(U.h("div", { class: "mw-hint", style: "text-align:center", html:
-      "Cercle de Mohr : chaque facette donne un point (σ<sub>n</sub>, τ) ; les faces " + fm(U, "x") + " et " + fm(U, "y") + " sont aux deux bouts d'un diamètre." }));
+      MW.T("Cercle de Mohr : chaque facette donne un point (σ<sub>n</sub>, τ) ; les faces ") + fm(U, "x") + MW.T(" et ") + fm(U, "y") + MW.T(" sont aux deux bouts d'un diamètre. Quand la facette tourne de θ, le point tourne de 2θ, en sens inverse.") }));
 
     /* ---------- panel ---------- */
     const names = [["σ_xx", "σ_xy"], ["σ_yx", "σ_yy"]];
@@ -318,20 +318,20 @@
       onChange: function () { s.xx = Ms.vals[0][0]; s.xy = Ms.vals[0][1]; s.yy = Ms.vals[1][1]; render(); },
       onFocus: function (i, j) {
         st.show(i === j
-          ? fm(U, names[i][j]) + " : contrainte <b>normale</b> sur la face de normale " + fm(U, "\\vec{e}_" + "xy"[i]) + " — positive = traction, négative = compression."
-          : fm(U, "σ_xy = σ_yx") + " : <b>cisaillement</b> ; les deux cases sont liées (" + fm(U, "\\tens{σ}") + " est symétrique).");
+          ? fm(U, names[i][j]) + MW.T(" : contrainte <b>normale</b> sur la face de normale ") + fm(U, "\\vec{e}_" + "xy"[i]) + MW.T(" — positive = traction, négative = compression.")
+          : fm(U, "σ_xy = σ_yx") + MW.T(" : <b>cisaillement</b> ; les deux cases sont liées (") + fm(U, "\\tens{σ}") + MW.T(" est symétrique)."));
       }
     });
     Ms.inputs.forEach(function (r) { r.forEach(function (inp) { inp.addEventListener("blur", function () { st.clear(); }); }); });
     F.panel.appendChild(Ms.el);
     F.panel.appendChild(U.h("div", { class: "mw-legend", html:
-      "<span style='--c:var(--mw-pos)'>traction (&gt; 0)</span><span style='--c:var(--mw-neg)'>compression (&lt; 0)</span><span style='--c:var(--mw-shear)'>cisaillement</span>" }));
+      MW.T("<span style='--c:var(--mw-pos)'>traction (&gt; 0)</span><span style='--c:var(--mw-neg)'>compression (&lt; 0)</span><span style='--c:var(--mw-shear)'>cisaillement</span>") }));
 
     // facet
-    const secF = section(U, F.panel, "Une facette de normale " + fm(U, "\\vec{n}"));
-    const thField = numField(U, { label: "θ", unit: "°", value: theta, step: 5, digits: 1, aria: "angle de la normale (degrés)",
+    const secF = section(U, F.panel, MW.T("Une facette de normale ") + fm(U, "\\vec{n}"));
+    const thField = numField(U, { label: "θ", unit: "°", value: theta, step: 5, digits: 1, aria: MW.T("angle de la normale (degrés)"),
       onChange: function (v) { theta = v; slider.value = String(((v % 360) + 360) % 360); render(); } });
-    const slider = U.h("input", { type: "range", min: "0", max: "360", step: "1", class: "mw-slider", "aria-label": "angle de la normale" });
+    const slider = U.h("input", { type: "range", min: "0", max: "360", step: "1", class: "mw-slider", "aria-label": MW.T("angle de la normale") });
     slider.value = String(theta);
     slider.addEventListener("input", function () { setTheta(Number(slider.value)); });
     const rowTh = U.h("div", { class: "mw-row" }); rowTh.appendChild(thField.el); rowTh.appendChild(slider);
@@ -350,21 +350,21 @@
     secF.appendChild(rowNT);
 
     // principal stresses + scalars
-    const secP = section(U, F.panel, "Contraintes principales");
+    const secP = section(U, F.panel, MW.T("Contraintes principales"));
     const lineP = U.h("div", { class: "mw-row" }), lineAng = U.h("div", { class: "mw-row" });
     const vI = U.h("span", { class: "pg-val" }), vII = U.h("span", { class: "pg-val" }), vAng = U.h("span", { class: "pg-val" });
     lineP.appendChild(vI); lineP.appendChild(vII); lineAng.appendChild(vAng);
     secP.appendChild(lineP); secP.appendChild(lineAng);
     const rowAlign = F.buttons(secP, [
-      { label: fm(U, "\\vec{n}") + " → " + fm(U, "\\vec{E}_I"), title: "Placer la facette sur la 1re direction principale", click: function () { alignTo(0); } },
-      { label: fm(U, "\\vec{n}") + " → " + fm(U, "\\vec{E}_II"), title: "Placer la facette sur la 2e direction principale", click: function () { alignTo(90); } }
+      { label: fm(U, "\\vec{n}") + " → " + fm(U, "\\vec{E}_I"), title: MW.T("Placer la facette sur la 1re direction principale"), click: function () { alignTo(0); } },
+      { label: fm(U, "\\vec{n}") + " → " + fm(U, "\\vec{E}_II"), title: MW.T("Placer la facette sur la 2e direction principale"), click: function () { alignTo(90); } }
     ]);
-    const secS = section(U, F.panel, "Une seule valeur ?");
+    const secS = section(U, F.panel, MW.T("Une seule valeur ?"));
     const lineS = U.h("div", { class: "mw-row" });
     const vVM = U.h("span", { class: "pg-val" }), vTm = U.h("span", { class: "pg-val" }), vTr = U.h("span", { class: "pg-val" });
     lineS.appendChild(vVM); lineS.appendChild(vTm); lineS.appendChild(vTr);
     secS.appendChild(lineS);
-    secS.appendChild(U.h("div", { class: "mw-hint", style: "text-align:center", html: "contraintes planes : " + fm(U, "σ_zz = σ_xz = σ_yz = 0") + ", donc " + fm(U, "σ_III = 0") }));
+    secS.appendChild(U.h("div", { class: "mw-hint", style: "text-align:center", html: MW.T("contraintes planes : ") + fm(U, "σ_zz = σ_xz = σ_yz = 0") + MW.T(", donc ") + fm(U, "σ_III = 0") }));
     F.panel.appendChild(st.el);
     const toast = F.toast();
 
@@ -375,22 +375,22 @@
     explainOn(Tv.cell(1, 0), st, function () { const n = nvec(), T = trac(n);
       return fm(U, "T_y = σ_yx n_x + σ_yy n_y") + " = " + fp(s.xy) + " × " + fp(n[0]) + " + " + fp(s.yy) + " × " + fp(n[1]) + " = <b>" + fmt(T[1]) + "</b> " + unit; });
     [0, 1].forEach(function (i) { explainOn(Nv.cell(i, 0), st, function () {
-      return fm(U, "\\vec{n} = (cos θ, sin θ)") + " avec θ = " + fmt(theta) + "° : vecteur <b>unitaire</b> normal à la facette."; }); });
+      return fm(U, "\\vec{n} = (cos θ, sin θ)") + MW.T(" avec θ = ") + fmt(theta) + MW.T("° : vecteur <b>unitaire</b> normal à la facette."); }); });
     explainOn(lineSn, st, function () { const n = nvec(), T = trac(n);
-      return fm(U, "σ_n = \\vec{n}·\\vec{T} = n_x T_x + n_y T_y") + " = " + fp(n[0]) + " × " + fp(T[0]) + " + " + fp(n[1]) + " × " + fp(T[1]) + " = <b>" + fmt(T[0] * n[0] + T[1] * n[1]) + "</b> " + unit + " (partie normale)"; });
+      return fm(U, "σ_n = \\vec{n}·\\vec{T} = n_x T_x + n_y T_y") + " = " + fp(n[0]) + " × " + fp(T[0]) + " + " + fp(n[1]) + " × " + fp(T[1]) + " = <b>" + fmt(T[0] * n[0] + T[1] * n[1]) + "</b> " + unit + MW.T(" (partie normale)"); });
     explainOn(lineTau, st, function () { const n = nvec(), T = trac(n), t = [-n[1], n[0]];
-      return fm(U, "τ = \\vec{t}·\\vec{T}") + ", avec " + fm(U, "\\vec{t} = (−sin θ, cos θ)") + " = (" + fmt(t[0]) + " ; " + fmt(t[1]) + ") : τ = " + fp(t[0]) + " × " + fp(T[0]) + " + " + fp(t[1]) + " × " + fp(T[1]) + " = <b>" + fmt(t[0] * T[0] + t[1] * T[1]) + "</b> " + unit + " (cisaillement)"; });
+      return fm(U, "τ = \\vec{t}·\\vec{T}") + MW.T(", avec ") + fm(U, "\\vec{t} = (−sin θ, cos θ)") + " = (" + fmt(t[0]) + " ; " + fmt(t[1]) + ") : τ = " + fp(t[0]) + " × " + fp(T[0]) + " + " + fp(t[1]) + " × " + fp(T[1]) + " = <b>" + fmt(t[0] * T[0] + t[1] * T[1]) + "</b> " + unit + MW.T(" (cisaillement)"); });
     const prinTxt = function () { const P = principal(s.xx, s.xy, s.yy);
       return fm(U, "σ_{I, II} = \\frac{σ_xx + σ_yy}{2} ± \\sqrt{(\\frac{σ_xx − σ_yy}{2})^2 + σ_xy^2}") + " = " + fmt(P.c) + " ± " + fmt(P.R) + " " + unit; };
     explainOn(vI, st, prinTxt); explainOn(vII, st, prinTxt);
     explainOn(vAng, st, function () {
-      return "Direction de " + fm(U, "\\vec{E}_I") + " : " + fm(U, "tan 2θ_I = \\frac{2σ_xy}{σ_xx − σ_yy}") + " = " + fm(U, "\\frac{" + fmt(2 * s.xy) + "}{" + fmt(s.xx - s.yy) + "}") + ". " + fm(U, "\\vec{E}_II") + " lui est perpendiculaire."; });
+      return MW.T("Direction de ") + fm(U, "\\vec{E}_I") + " : " + fm(U, "tan 2θ_I = \\frac{2σ_xy}{σ_xx − σ_yy}") + " = " + fm(U, "\\frac{" + fmt(2 * s.xy) + "}{" + fmt(s.xx - s.yy) + "}") + ". " + fm(U, "\\vec{E}_II") + MW.T(" lui est perpendiculaire."); });
     explainOn(vVM, st, function () { const P = principal(s.xx, s.xy, s.yy);
       return fm(U, "σ_VM = \\sqrt{½[(σ_I − σ_II)^2 + (σ_II − σ_III)^2 + (σ_III − σ_I)^2]}") + " = " +
         fm(U, "\\sqrt{½[" + fp(P.I - P.II) + "^2 + " + fp(P.II) + "^2 + " + fp(-P.I) + "^2]}") + " = <b>" + fmt(vonMises(P)) + "</b> " + unit; });
     explainOn(vTm, st, function () { const P = principal(s.xx, s.xy, s.yy);
-      return "Plus grand cisaillement sur les facettes du plan = rayon du cercle de Mohr : " + fm(U, "\\frac{σ_I − σ_II}{2}") + " = " + fmt(P.R) + " " + unit; });
-    explainOn(vTr, st, function () { return fm(U, "tr \\tens{σ} = σ_xx + σ_yy + σ_zz") + " = " + fp(s.xx) + " + " + fp(s.yy) + " + 0 = " + fmt(s.xx + s.yy) + " " + unit + " (ne dépend pas du repère : " + fm(U, "= σ_I + σ_II") + ")"; });
+      return MW.T("Plus grand cisaillement sur les facettes du plan = rayon du cercle de Mohr : ") + fm(U, "\\frac{σ_I − σ_II}{2}") + " = " + fmt(P.R) + " " + unit; });
+    explainOn(vTr, st, function () { return fm(U, "tr \\tens{σ} = σ_xx + σ_yy + σ_zz") + " = " + fp(s.xx) + " + " + fp(s.yy) + " + 0 = " + fmt(s.xx + s.yy) + " " + unit + MW.T(" (ne dépend pas du repère : ") + fm(U, "= σ_I + σ_II") + ")"; });
 
     /* ---------- computations ---------- */
     function trac(n) { return [s.xx * n[0] + s.xy * n[1], s.xy * n[0] + s.yy * n[1]]; }
@@ -398,7 +398,7 @@
     function setTheta(d) { theta = d; thField.set(d); slider.value = String(((d % 360) + 360) % 360); render(); }
     function alignTo(offset) {
       const P = principal(s.xx, s.xy, s.yy);
-      if (P.R <= 1e-9 * Math.max(Math.abs(P.c), 1e-300)) { toast("Ici toutes les directions sont principales : n'importe quelle facette convient."); return; }
+      if (P.R <= 1e-9 * Math.max(Math.abs(P.c), 1e-300)) { toast(MW.T("Ici toutes les directions sont principales : n'importe quelle facette convient.")); return; }
       let d = deg(P.ang) + offset;                 // exact angle (shown rounded)
       d = ((d % 180) + 180) % 180;
       setTheta(d);
@@ -426,7 +426,7 @@
           f.ta.set(cx + q[0] - u[0] * L / 2, cy - (q[1] - u[1] * L / 2), cx + q[0] + u[0] * L / 2, cy - (q[1] + u[1] * L / 2), { head: 9 });
         }
       });
-      U.setSvgText(scaleNote, allZero ? "" : "longueur des flèches ∝ valeur");
+      U.setSvgText(scaleNote, allZero ? "" : MW.T("longueur des flèches ∝ valeur"));
 
       // facet
       const n = nvec(), t = [-n[1], n[0]], T = trac(n);
@@ -469,7 +469,7 @@
       vI.innerHTML = fm(U, "σ_I") + " = " + fmt(allZero ? 0 : P.I);
       vII.innerHTML = fm(U, "σ_II") + " = " + fmt(allZero ? 0 : P.II) + " <span class='pg-unit'>" + unit + "</span>";
       let a = deg(P.ang); if (a < 0) a += 180;
-      vAng.innerHTML = showP ? fm(U, "\\vec{E}_I") + " à " + fmt(Math.round(a * 10) / 10) + "° de " + fm(U, "\\vec{e}_x") : "toutes les directions sont principales";
+      vAng.innerHTML = showP ? fm(U, "\\vec{E}_I") + MW.T(" à ", " at ") + fmt(Math.round(a * 10) / 10) + MW.T("° de ") + fm(U, "\\vec{e}_x") : MW.T("toutes les directions sont principales");
       Array.prototype.forEach.call(rowAlign.children, function (b) { b.disabled = !showP; });
       vVM.innerHTML = fm(U, "σ_VM") + " = " + fmt(vonMises(P));
       vTm.innerHTML = fm(U, "τ_max") + " = " + fmt(P.R);
@@ -514,27 +514,27 @@
       // status
       const iso = !allZero && P.R <= 1e-9 * m;
       let msg;
-      if (allZero) msg = "Pour l'instant " + fm(U, "\\tens{σ} = 0") + " : aucune contrainte. Tapez une valeur dans la matrice, ou choisissez un état ci-dessous.";
-      else if (iso) msg = (P.c > 0 ? "Tension" : "Pression") + " <b>isotrope dans le plan</b> : toutes les directions sont principales, il n'y a <b>aucun cisaillement</b> quelle que soit la facette (le cercle de Mohr est réduit à un point).";
-      else if (tauD === 0) msg = "<b style='color:var(--mw-T)'>Facette principale</b> : " + fm(U, "\\vec{T}") + " est parallèle à " + fm(U, "\\vec{n}") + ", τ = 0. Le point est sur l'axe du cercle de Mohr.";
-      else if (snD === 0) msg = "Sur cette facette " + fm(U, "\\vec{T}") + " est <b>purement tangent</b> : du cisaillement seul (σ<sub>n</sub> = 0).";
-      else msg = "Faites tourner la facette (θ, curseur ou point jaune) : σ<sub>n</sub> et τ changent, alors que " + fm(U, "\\tens{σ}") + " ne change pas. Survolez une valeur pour voir le calcul.";
+      if (allZero) msg = MW.T("Pour l'instant ") + fm(U, "\\tens{σ} = 0") + MW.T(" : aucune contrainte. Tapez une valeur dans la matrice, ou choisissez un état ci-dessous.");
+      else if (iso) msg = (P.c > 0 ? MW.T("Tension") : MW.T("Pression")) + MW.T(" <b>isotrope dans le plan</b> : toutes les directions sont principales, il n'y a <b>aucun cisaillement</b> quelle que soit la facette (le cercle de Mohr est réduit à un point).");
+      else if (tauD === 0) msg = MW.T("<b style='color:var(--mw-T)'>Facette principale</b> : ") + fm(U, "\\vec{T}") + MW.T(" est parallèle à ") + fm(U, "\\vec{n}") + MW.T(", τ = 0. Le point est sur l'axe du cercle de Mohr.");
+      else if (snD === 0) msg = MW.T("Sur cette facette ") + fm(U, "\\vec{T}") + MW.T(" est <b>purement tangent</b> : du cisaillement seul (σ<sub>n</sub> = 0).");
+      else msg = MW.T("Faites tourner la facette (θ, curseur ou point jaune) : σ<sub>n</sub> et τ changent, alors que ") + fm(U, "\\tens{σ}") + MW.T(" ne change pas. Survolez une valeur pour voir le calcul.");
       st.base(msg);
     }
 
     /* ---------- presets & links ---------- */
     const PRESETS = [
-      ["Repos", [0, 0, 0]], ["Traction x", [10, 0, 0]], ["Compression x", [-10, 0, 0]], ["Biaxial", [10, 0, 5]],
-      ["Équibiaxial", [10, 0, 10]], ["Pression", [-10, 0, -10]], ["Cisaillement pur", [0, 10, 0]], ["Quelconque", [8, 4, -2]]
+      [MW.T("Repos"), [0, 0, 0]], [MW.T("Traction x"), [10, 0, 0]], [MW.T("Compression x"), [-10, 0, 0]], [MW.T("Biaxial"), [10, 0, 5]],
+      [MW.T("Équibiaxial"), [10, 0, 10]], [MW.T("Pression"), [-10, 0, -10]], [MW.T("Cisaillement pur"), [0, 10, 0]], [MW.T("Quelconque"), [8, 4, -2]]
     ];
     function setSigma(v) { s.xx = v[0]; s.xy = v[1]; s.yy = v[2]; Ms.set([[s.xx, s.xy], [s.xy, s.yy]]); render(); }
-    labelRow(U, F.buttons(F.foot, PRESETS.map(function (p) { return { label: p[0], click: function () { setSigma(p[1]); } }; })), "États :");
+    labelRow(U, F.buttons(F.foot, PRESETS.map(function (p) { return { label: p[0], click: function () { setSigma(p[1]); } }; })), MW.T("États :"));
     if (hasTarget("pg-hooke")) {
-      F.buttons(F.foot, [{ label: "Envoyer ce " + fm(U, "\\tens{σ}") + " vers la loi de comportement ↓", title: "Calculer la déformation produite par ce σ",
+      F.buttons(F.foot, [{ label: MW.T("Envoyer ce ") + fm(U, "\\tens{σ}") + MW.T(" vers la loi de comportement ↓"), title: MW.T("Calculer la déformation produite par ce σ"),
         click: function () { sendTo("pg-hooke", { sigma: [s.xx, s.xy, s.yy] }, toast); } }]);
     }
     root._pgReceive = function (d) {
-      if (d.sigma) { setSigma(d.sigma); toast("σ reçu de la loi de comportement : tournez la facette, cherchez les directions principales."); }
+      if (d.sigma) { setSigma(d.sigma); toast(MW.T("σ reçu de la loi de comportement : tournez la facette, cherchez les directions principales.")); }
     };
     render();
   });
@@ -544,8 +544,8 @@
      ===================================================================== */
   MW.register("pg-transformation", function (root, opts, U) {
     const init = parseList(U.attr(root, "F", U.attr(root, "f", "")), 4) || [1, 0, 0, 1];
-    const F = U.frame(root, "Playground · la transformation en chiffres",
-      "Tapez les termes de " + fm(U, "\\tens{F}") + " (ou de " + fm(U, "∇\\vec{u}") + ") · ↑ ↓ pour les faire varier");
+    const F = U.frame(root, MW.T("Labo numérique · la transformation en chiffres"),
+      MW.T("Tapez les termes de ") + fm(U, "\\tens{F}") + MW.T(" (ou de ") + fm(U, "∇\\vec{u}") + MW.T(") · ↑ ↓ pour les faire varier"));
     F.body.style.alignItems = "flex-start";
     let Fm = [[init[0], init[1]], [init[2], init[3]]];
     let input = "F";                          // what the student types: "F" or "grad" (∇u = F − 1)
@@ -557,8 +557,8 @@
     const svg = F.svg(W, Hh);
     U.arrow(svg, "", "var(--mw-ink)").set(22, 362, 62, 362, { head: 8 });
     U.arrow(svg, "", "var(--mw-ink)").set(22, 362, 22, 322, { head: 8 });
-    U.svgText(svg, 70, 362, "E_x", { anchor: "start", cls: "small" });
-    U.svgText(svg, 22, 311, "E_y", { cls: "small" });
+    U.svgText(svg, 70, 362, "E_x", { vec: true, anchor: "start", cls: "small" });
+    U.svgText(svg, 22, 311, "E_y", { vec: true, cls: "small" });
     const scaleNote = U.svgText(svg, W - 6, 362, "", { cls: "ui", anchor: "end" });
     const gRef = U.s("g", {}, svg), gDef = U.s("g", {}, svg), gVec = U.s("g", {}, svg);
     const refSq = U.s("polygon", { class: "ref" }, gRef);
@@ -578,8 +578,8 @@
     const st = statusLine(F);
     F.panel.removeChild(st.el);               // re-attached at the end of the panel
     const rowIn = F.buttons(F.panel, [
-      { label: "Je tape " + fm(U, "\\tens{F}"), click: function () { setInput("F"); } },
-      { label: "Je tape " + fm(U, "∇\\vec{u} = \\tens{F} − \\tens{1}"), click: function () { setInput("grad"); } }
+      { label: MW.T("Je tape ") + fm(U, "\\tens{F}"), click: function () { setInput("F"); } },
+      { label: MW.T("Je tape ") + fm(U, "∇\\vec{u} = \\tens{F} − \\tens{1}"), click: function () { setInput("grad"); } }
     ]);
     const namesF = [["F_xx", "F_xy"], ["F_yx", "F_yy"]];
     const Me = editMatrix(U, 2, {
@@ -594,8 +594,8 @@
       },
       onFocus: function (i, j) {
         const col = j === 0 ? "\\vec{a} = \\tens{F}·\\vec{E}_x" : "\\vec{b} = \\tens{F}·\\vec{E}_y";
-        st.show((input === "F" ? fm(U, namesF[i][j]) : fm(U, "∂u_" + "xy"[i] + "/∂" + "XY"[j])) + " : la " + (j === 0 ? "1<sup>re</sup>" : "2<sup>e</sup>") +
-          " colonne de " + fm(U, "\\tens{F}") + " donne " + fm(U, col) + " (" + (j === 0 ? "côté horizontal" : "côté vertical") + " du carré, en " + (j === 0 ? "vert" : "rose") + ").");
+        st.show((input === "F" ? fm(U, namesF[i][j]) : fm(U, "∂u_" + "xy"[i] + "/∂" + "XY"[j])) + MW.T(" : la ") + (j === 0 ? MW.T("1<sup>re</sup>") : MW.T("2<sup>e</sup>")) +
+          MW.T(" colonne de ") + fm(U, "\\tens{F}") + MW.T(" donne ") + fm(U, col) + " (" + (j === 0 ? MW.T("côté horizontal") : MW.T("côté vertical")) + MW.T(" du carré, en ") + (j === 0 ? MW.T("vert") : MW.T("rose")) + ").");
       }
     });
     Me.inputs.forEach(function (r) { r.forEach(function (inp) { inp.addEventListener("blur", function () { st.clear(); }); }); });
@@ -605,7 +605,7 @@
     lineJ.appendChild(vJ); lineJ.appendChild(pillJ);
     F.panel.appendChild(lineJ);
 
-    const secC = section(U, F.panel, "Dilatations : " + fm(U, "\\tens{C} = <sup>t</sup>\\tens{F} \\tens{F}"));
+    const secC = section(U, F.panel, MW.T("Dilatations : ") + fm(U, "\\tens{C} = <sup>t</sup>\\tens{F} \\tens{F}"));
     const MC = outMatrix(U, 2, "\\tens{C}");
     secC.appendChild(MC.el);
     const lineL = U.h("div", { class: "mw-row" }), lineL2 = U.h("div", { class: "mw-row" });
@@ -613,7 +613,7 @@
     lineL.appendChild(vLx); lineL.appendChild(vLy); lineL.appendChild(vTh); lineL2.appendChild(vLp);
     secC.appendChild(lineL); secC.appendChild(lineL2);
 
-    const secE = section(U, F.panel, "Déformations : exactes et linéarisées");
+    const secE = section(U, F.panel, MW.T("Déformations : exactes et linéarisées"));
     const rowE = U.h("div", { class: "mw-row" });
     const ME = outMatrix(U, 2, "\\tens{e} = ½(\\tens{C} − \\tens{1})"), MEps = outMatrix(U, 2, "\\tens{ε}");
     rowE.appendChild(ME.el); rowE.appendChild(MEps.el);
@@ -638,11 +638,11 @@
         const c = C();
         return fm(U, "C_" + k[i] + k[j] + " = F_x" + k[i] + " F_x" + k[j] + " + F_y" + k[i] + " F_y" + k[j]) + " = " +
           fp(Fm[0][i]) + " × " + fp(Fm[0][j]) + " + " + fp(Fm[1][i]) + " × " + fp(Fm[1][j]) + " = <b>" + fmt(z(c[i][j])) + "</b>" +
-          (i === j ? " = " + fm(U, "λ_" + k[i] + "^2") + " : carré de l'étirement du côté " + (i ? "vertical" : "horizontal") + "." : " : produit scalaire " + fm(U, "\\vec{a}·\\vec{b}") + " (glissement).");
+          (i === j ? " = " + fm(U, "λ_" + k[i] + "^2") + MW.T(" : carré de l'étirement du côté ") + (i ? MW.T("vertical") : MW.T("horizontal")) + "." : MW.T(" : produit scalaire ") + fm(U, "\\vec{a}·\\vec{b}") + MW.T(" (glissement)."));
       });
       explainOn(ME.cell(i, j), st, function () {
         const c = C();
-        return fm(U, "e_" + k[i] + k[j] + " = ½(C_" + k[i] + k[j] + (i === j ? " − 1" : "") + ")") + " = ½(" + fmt(c[i][j]) + (i === j ? " − 1" : "") + ") = <b>" + fmt(z(Eg()[i][j])) + "</b> (exact, ne voit pas les rotations)";
+        return fm(U, "e_" + k[i] + k[j] + " = ½(C_" + k[i] + k[j] + (i === j ? " − 1" : "") + ")") + " = ½(" + fmt(c[i][j]) + (i === j ? " − 1" : "") + ") = <b>" + fmt(z(Eg()[i][j])) + MW.T("</b> (exact, ne voit pas les rotations)");
       });
       explainOn(MEps.cell(i, j), st, function () {
         const g = Gr();
@@ -652,17 +652,17 @@
       });
     }
     explainOn(vJ, st, function () {
-      return fm(U, "J = det \\tens{F} = F_xx F_yy − F_xy F_yx") + " = " + fp(Fm[0][0]) + " × " + fp(Fm[1][1]) + " − " + fp(Fm[0][1]) + " × " + fp(Fm[1][0]) + " = <b>" + fmt(z(Jf())) + "</b> : aire déformée / aire initiale.";
+      return fm(U, "J = det \\tens{F} = F_xx F_yy − F_xy F_yx") + " = " + fp(Fm[0][0]) + " × " + fp(Fm[1][1]) + " − " + fp(Fm[0][1]) + " × " + fp(Fm[1][0]) + " = <b>" + fmt(z(Jf())) + MW.T("</b> : aire déformée / aire initiale.");
     });
-    const lamTxt = function (i) { return function () { const c = C(); return fm(U, "λ_" + k[i] + " = \\sqrt{C_" + k[i] + k[i] + "}") + " = " + fm(U, "\\sqrt{" + fmt(c[i][i]) + "}") + " = <b>" + fmt(Math.sqrt(c[i][i])) + "</b> : longueur finale / longueur initiale du côté " + (i ? "vertical (rose)." : "horizontal (vert)."); }; };
+    const lamTxt = function (i) { return function () { const c = C(); return fm(U, "λ_" + k[i] + " = \\sqrt{C_" + k[i] + k[i] + "}") + " = " + fm(U, "\\sqrt{" + fmt(c[i][i]) + "}") + " = <b>" + fmt(Math.sqrt(c[i][i])) + MW.T("</b> : longueur finale / longueur initiale du côté ") + (i ? MW.T("vertical (rose).") : MW.T("horizontal (vert).")); }; };
     explainOn(vLx, st, lamTxt(0)); explainOn(vLy, st, lamTxt(1));
     explainOn(vTh, st, function () { const c = C();
-      return "Glissement : " + fm(U, "sin θ = \\frac{C_xy}{\\sqrt{C_xx C_yy}}") + " = " + fm(U, "\\frac{" + fmt(z(c[0][1])) + "}{" + fmt(Math.sqrt(c[0][0] * c[1][1])) + "}") + " ; l'angle droit devient " + fm(U, "90° − θ") + " (arc violet)."; });
+      return MW.T("Glissement : ") + fm(U, "sin γ = \\frac{C_xy}{\\sqrt{C_xx C_yy}}") + " = " + fm(U, "\\frac{" + fmt(z(c[0][1])) + "}{" + fmt(Math.sqrt(c[0][0] * c[1][1])) + "}") + MW.T(" ; l'angle droit devient ") + fm(U, "90° − γ") + MW.T(" (arc violet)."); });
     explainOn(vLp, st, function () {
-      return "Dilatations principales : étirements maximal et minimal, selon les axes de l'<b style='color:var(--mw-u)'>ellipse</b> (image du cercle). " + fm(U, "λ_I λ_II = J") + ".";
+      return MW.T("Dilatations principales : étirements maximal et minimal, selon les axes de l'<b style='color:var(--mw-u)'>ellipse</b> (image du cercle). ") + fm(U, "λ_I λ_II = J") + ".";
     });
     explainOn(vG, st, function () {
-      return "Hypothèse des petites transformations : " + fm(U, "‖∇\\vec{u}‖ ≪ 1") + ". On regarde le plus grand terme de " + fm(U, "∇\\vec{u} = \\tens{F} − \\tens{1}") + " ; on parle de « petit » en dessous de 0,1 (voire 0,01).";
+      return MW.T("Hypothèse des petites transformations : ") + fm(U, "‖∇\\vec{u}‖ ≪ 1") + MW.T(". On regarde le plus grand terme de ") + fm(U, "∇\\vec{u} = \\tens{F} − \\tens{1}") + MW.T(" ; on parle de « petit » en dessous de 0,1 (voire 0,01).");
     });
 
     /* ---------- view: fit reference + deformed shapes ---------- */
@@ -723,37 +723,37 @@
         U.moveSvgText(arcLab, O[0] + 44 * Math.cos(tm), O[1] - 44 * Math.sin(tm));
         arcLab.style.display = "";
       } else { arc.style.display = "none"; arcLab.style.display = "none"; }
-      U.setSvgText(scaleNote, view.s < 149 ? "vue réduite pour tout montrer" : "");
+      U.setSvgText(scaleNote, view.s < 149 ? MW.T("vue réduite pour tout montrer") : "");
 
       // panel
       const c = C(), e = Eg(), ep = EPS(), g = Gr();
       vJ.innerHTML = fm(U, "J = det \\tens{F}") + " = " + fmt(J);
       pillJ.className = "mw-pill " + (J <= 0 ? "warn" : "ok");
-      pillJ.textContent = J <= 0 ? "impossible : matière retournée ou écrasée" : (Math.abs(J - 1) < 1e-6 ? "aire conservée" : (J > 1 ? "l'aire augmente" : "l'aire diminue"));
+      pillJ.textContent = J <= 0 ? MW.T("impossible : matière retournée ou écrasée") : (Math.abs(J - 1) < 1e-6 ? MW.T("aire conservée") : (J > 1 ? MW.T("l'aire augmente") : MW.T("l'aire diminue")));
       MC.show(c.map(function (r) { return r.map(z); }), function (i, j, v) { return i === j ? (Math.abs(v - 1) < 1e-10 ? "one" : (v > 1 ? "pos" : "neg")) : stateTensor(i, j, v, 1e-10); });
       ME.show(e.map(function (r) { return r.map(z); }), function (i, j, v) { return stateTensor(i, j, v, 1e-10); });
       MEps.show(ep.map(function (r) { return r.map(z); }), function (i, j, v) { return stateTensor(i, j, v, 1e-10); });
       vLx.innerHTML = fm(U, "λ_x") + " = " + fmt(Math.sqrt(c[0][0]));
       vLy.innerHTML = fm(U, "λ_y") + " = " + fmt(Math.sqrt(c[1][1]));
       const sinT = c[0][0] * c[1][1] > 0 ? z(c[0][1]) / Math.sqrt(c[0][0] * c[1][1]) : 0;
-      vTh.innerHTML = fm(U, "θ") + " = " + fmt(Math.round(deg(Math.asin(Math.max(-1, Math.min(1, sinT)))) * 10) / 10) + "°";
+      vTh.innerHTML = fm(U, "γ") + " = " + fmt(Math.round(deg(Math.asin(Math.max(-1, Math.min(1, sinT)))) * 10) / 10) + "°";
       const P = principal(c[0][0], c[0][1], c[1][1]);
       vLp.innerHTML = fm(U, "λ_I") + " = " + fmt(Math.sqrt(Math.max(P.I, 0))) + " &nbsp; " + fm(U, "λ_II") + " = " + fmt(Math.sqrt(Math.max(P.II, 0)));
       const gmax = Math.max(Math.abs(g[0][0]), Math.abs(g[0][1]), Math.abs(g[1][0]), Math.abs(g[1][1]));
-      vG.innerHTML = "plus grand terme de " + fm(U, "∇\\vec{u}") + " : " + fmt(z(gmax));
+      vG.innerHTML = MW.T("plus grand terme de ") + fm(U, "∇\\vec{u}") + " : " + fmt(z(gmax));
       pillS.className = "mw-pill " + (gmax <= 0.1 ? "ok" : "warn");
-      pillS.textContent = gmax === 0 ? "rien ne bouge" : (gmax <= 0.01 ? "très petit : ε ≈ e" : (gmax <= 0.1 ? "petit : ε ≈ e" : "pas petit : ε ≠ e"));
+      pillS.textContent = gmax === 0 ? MW.T("rien ne bouge") : (gmax <= 0.01 ? MW.T("très petit : ε ≈ e") : (gmax <= 0.1 ? MW.T("petit : ε ≈ e") : MW.T("pas petit : ε ≠ e")));
 
       // status
       const rot = !isI(Fm) && Math.abs(c[0][0] - 1) < 1e-9 && Math.abs(c[1][1] - 1) < 1e-9 && Math.abs(c[0][1]) < 1e-9 && J > 0;
       const epsMax = Math.max(Math.abs(ep[0][0]), Math.abs(ep[0][1]), Math.abs(ep[1][1]));
       let msg;
-      if (isI(Fm)) msg = fm(U, "\\tens{F} = \\tens{1}") + " : rien ne bouge, " + fm(U, "\\tens{C} = \\tens{1}") + ", " + fm(U, "\\tens{e} = \\tens{ε} = 0") + ". Changez un terme, ou choisissez une transformation ci-dessous.";
-      else if (J <= 0) msg = "<b style='color:var(--mw-pos)'>J ≤ 0</b> : le carré serait retourné (ou écrasé). C'est physiquement impossible : " + fm(U, "det \\tens{F}") + " doit rester positif.";
-      else if (rot) msg = "<b>Rotation pure</b> : longueurs et angles conservés, " + fm(U, "\\tens{C} = \\tens{1}") + " et " + fm(U, "\\tens{e} = 0") + " (exact)… " +
-        (epsMax > 1e-10 ? "mais " + fm(U, "\\tens{ε} ≠ 0") + " : la version linéarisée « voit » une déformation qui n'existe pas. Essayez 10° puis 45°." : "et " + fm(U, "\\tens{ε} = 0") + ".");
-      else if (gmax > 0.1) msg = "Grandes transformations : " + fm(U, "\\tens{ε}") + " s'écarte de " + fm(U, "\\tens{e}") + ". Seuls " + fm(U, "\\tens{C}") + " et " + fm(U, "\\tens{e}") + " sont fiables ici.";
-      else msg = "Les colonnes de " + fm(U, "\\tens{F}") + " sont les côtés " + fm(U, "\\vec{a}") + " et " + fm(U, "\\vec{b}") + " du carré déformé. Survolez un terme de " + fm(U, "\\tens{C}") + ", " + fm(U, "\\tens{e}") + " ou " + fm(U, "\\tens{ε}") + " pour voir le calcul.";
+      if (isI(Fm)) msg = fm(U, "\\tens{F} = \\tens{1}") + MW.T(" : rien ne bouge, ") + fm(U, "\\tens{C} = \\tens{1}") + ", " + fm(U, "\\tens{e} = \\tens{ε} = 0") + MW.T(". Changez un terme, ou choisissez une transformation ci-dessous.");
+      else if (J <= 0) msg = MW.T("<b style='color:var(--mw-pos)'>J ≤ 0</b> : le carré serait retourné (ou écrasé). C'est physiquement impossible : ") + fm(U, "det \\tens{F}") + MW.T(" doit rester positif.");
+      else if (rot) msg = MW.T("<b>Rotation pure</b> : longueurs et angles conservés, ") + fm(U, "\\tens{C} = \\tens{1}") + MW.T(" et ") + fm(U, "\\tens{e} = 0") + MW.T(" (exact)… ") +
+        (epsMax > 1e-10 ? MW.T("mais ") + fm(U, "\\tens{ε} ≠ 0") + MW.T(" : la version linéarisée « voit » une déformation qui n'existe pas. Essayez 10° puis 45°.") : MW.T("et ") + fm(U, "\\tens{ε} = 0") + ".");
+      else if (gmax > 0.1) msg = MW.T("Grandes transformations : ") + fm(U, "\\tens{ε}") + MW.T(" s'écarte de ") + fm(U, "\\tens{e}") + MW.T(". Seuls ") + fm(U, "\\tens{C}") + MW.T(" et ") + fm(U, "\\tens{e}") + MW.T(" sont fiables ici.");
+      else msg = MW.T("Les colonnes de ") + fm(U, "\\tens{F}") + MW.T(" sont les côtés ") + fm(U, "\\vec{a}") + MW.T(" et ") + fm(U, "\\vec{b}") + MW.T(" du carré déformé. Survolez un terme de ") + fm(U, "\\tens{C}") + ", " + fm(U, "\\tens{e}") + MW.T(" ou ") + fm(U, "\\tens{ε}") + MW.T(" pour voir le calcul.");
       st.base(msg);
     }
 
@@ -766,13 +766,13 @@
     function setF(A) { Fm = A.map(function (r) { return r.slice(); }); setInput(input); render(); }
     const c10 = Math.cos(rad(10)), s10 = Math.sin(rad(10)), c45 = Math.SQRT1_2;
     const PRESETS = [
-      ["Repos", [[1, 0], [0, 1]]], ["Allongement 10 %", [[1.1, 0], [0, 1]]], ["Allongement 50 %", [[1.5, 0], [0, 1]]],
-      ["Sans changement d'aire", [[1.25, 0], [0, 0.8]]], ["Glissement", [[1, 0.3], [0, 1]]],
-      ["Rotation 10°", [[c10, -s10], [s10, c10]]], ["Rotation 45°", [[c45, -c45], [c45, c45]]]
+      [MW.T("Repos"), [[1, 0], [0, 1]]], [MW.T("Allongement 10 %"), [[1.1, 0], [0, 1]]], [MW.T("Allongement 50 %"), [[1.5, 0], [0, 1]]],
+      [MW.T("Sans changement d'aire"), [[1.25, 0], [0, 0.8]]], [MW.T("Glissement"), [[1, 0.3], [0, 1]]],
+      [MW.T("Rotation 10°"), [[c10, -s10], [s10, c10]]], [MW.T("Rotation 45°"), [[c45, -c45], [c45, c45]]]
     ];
-    labelRow(U, F.buttons(F.foot, PRESETS.map(function (p) { return { label: p[0], click: function () { setF(p[1]); } }; })), "Transformations :");
+    labelRow(U, F.buttons(F.foot, PRESETS.map(function (p) { return { label: p[0], click: function () { setF(p[1]); } }; })), MW.T("Transformations :"));
     if (hasTarget("pg-hooke")) {
-      F.buttons(F.foot, [{ label: "Envoyer ce " + fm(U, "\\tens{ε}") + " vers la loi de comportement ↓", title: "Calculer les contraintes que la loi de Hooke associe à ce ε",
+      F.buttons(F.foot, [{ label: MW.T("Envoyer ce ") + fm(U, "\\tens{ε}") + MW.T(" vers la loi de comportement ↓"), title: MW.T("Calculer les contraintes que la loi de Hooke associe à ce ε"),
         click: function () {
           const ep = EPS(), g = Gr();
           const gmax = Math.max(Math.abs(g[0][0]), Math.abs(g[0][1]), Math.abs(g[1][0]), Math.abs(g[1][1]));
@@ -796,8 +796,8 @@
     const e0 = parseList(U.attr(root, "epsilon", ""), 3) || [0, 0, 0];
     let sig = { xx: s0[0], xy: s0[1], yy: s0[2] }, eps = { xx: e0[0], xy: e0[1], yy: e0[2] };
     let amp = 1, warnF = null;               // warnF: ε received from the F playground (large / rotation)
-    const F = U.frame(root, "Playground · loi de comportement élastique (Hooke, isotrope)",
-      "Réglez " + fm(U, "E") + ", " + fm(U, "ν") + ", puis tapez " + fm(U, "\\tens{σ}") + " ou " + fm(U, "\\tens{ε}") + " · ↑ ↓ pour faire varier");
+    const F = U.frame(root, MW.T("Labo numérique · loi de comportement élastique (Hooke, isotrope)"),
+      MW.T("Réglez ") + fm(U, "E") + ", " + fm(U, "ν") + MW.T(", puis tapez ") + fm(U, "\\tens{σ}") + MW.T(" ou ") + fm(U, "\\tens{ε}") + MW.T(" · ↑ ↓ pour faire varier"));
     F.body.style.alignItems = "flex-start";
 
     /* ---------- drawing ---------- */
@@ -823,14 +823,14 @@
     /* ---------- panel ---------- */
     const st = statusLine(F);
     F.panel.removeChild(st.el);
-    const secM = section(U, F.panel, "Matériau");
+    const secM = section(U, F.panel, MW.T("Matériau"));
     const rowM = U.h("div", { class: "mw-row" });
-    const fE = numField(U, { label: "E", unit: unit, value: E, step: 10, aria: "module d'Young",
+    const fE = numField(U, { label: "E", unit: unit, value: E, step: 10, aria: MW.T("module d'Young"),
       onChange: function (v) { E = v; render(); },
-      onFocus: function () { st.show("Module d'Young " + fm(U, "E") + " : la raideur en traction. Plus il est grand, moins le matériau se déforme pour une même contrainte."); } });
-    const fNu = numField(U, { label: "ν", value: nu, step: 0.05, aria: "coefficient de Poisson",
+      onFocus: function () { st.show(MW.T("Module d'Young ") + fm(U, "E") + MW.T(" : la raideur en traction. Plus il est grand, moins le matériau se déforme pour une même contrainte.")); } });
+    const fNu = numField(U, { label: "ν", value: nu, step: 0.05, aria: MW.T("coefficient de Poisson"),
       onChange: function (v) { nu = v; render(); },
-      onFocus: function () { st.show("Coefficient de Poisson " + fm(U, "ν") + " : de combien l'échantillon s'amincit quand on le tire (entre −1 et 0,5 ; 0,5 = incompressible)."); } });
+      onFocus: function () { st.show(MW.T("Coefficient de Poisson ") + fm(U, "ν") + MW.T(" : de combien l'échantillon s'amincit quand on le tire (entre −1 et 0,5 ; 0,5 = incompressible).")); } });
     [fE, fNu].forEach(function (f) { f.input.addEventListener("blur", function () { st.clear(); }); });
     rowM.appendChild(fE.el); rowM.appendChild(fNu.el);
     secM.appendChild(rowM);
@@ -839,8 +839,8 @@
 
     const secL = section(U, F.panel, "");
     const rowMode = F.buttons(secL, [
-      { label: "J'impose " + fm(U, "\\tens{σ}") + " (forces)", click: function () { setMode("sigma"); } },
-      { label: "J'impose " + fm(U, "\\tens{ε}") + " (déplacements)", click: function () { setMode("epsilon"); } }
+      { label: MW.T("J'impose ") + fm(U, "\\tens{σ}") + MW.T(" (forces)"), click: function () { setMode("sigma"); } },
+      { label: MW.T("J'impose ") + fm(U, "\\tens{ε}") + MW.T(" (déplacements)"), click: function () { setMode("epsilon"); } }
     ]);
     const rowEq = U.h("div", { class: "mw-row" });
     const names = { sigma: [["σ_xx", "σ_xy"], ["σ_yx", "σ_yy"]], epsilon: [["ε_xx", "ε_xy"], ["ε_yx", "ε_yy"]] };
@@ -854,8 +854,8 @@
       },
       onFocus: function (i, j) {
         st.show(mode === "sigma"
-          ? (i === j ? fm(U, names.sigma[i][j]) + " imposée : on tire (> 0) ou on pousse (< 0) sur les faces de normale " + fm(U, "±\\vec{e}_" + k[i]) + "." : fm(U, "σ_xy") + " imposée : on cisaille les faces (les deux cases sont liées).")
-          : (i === j ? fm(U, names.epsilon[i][j]) + " imposée : allongement relatif selon " + fm(U, k[i]) + " (0,01 = 1 %)." : fm(U, "ε_xy") + " imposée : demi-glissement (" + fm(U, "2ε_xy") + " = variation de l'angle droit, en radians)."));
+          ? (i === j ? fm(U, names.sigma[i][j]) + MW.T(" imposée : on tire (> 0) ou on pousse (< 0) sur les faces de normale ") + fm(U, "±\\vec{e}_" + k[i]) + "." : fm(U, "σ_xy") + MW.T(" imposée : on cisaille les faces (les deux cases sont liées)."))
+          : (i === j ? fm(U, names.epsilon[i][j]) + MW.T(" imposée : allongement relatif selon ") + fm(U, k[i]) + MW.T(" (0,01 = 1 %).") : fm(U, "ε_xy") + MW.T(" imposée : demi-glissement (") + fm(U, "2ε_xy") + MW.T(" = variation de l'angle droit, en radians).")));
       }
     });
     const k = "xy";
@@ -866,8 +866,8 @@
     const lawLine = U.h("div", { class: "mw-lines", style: "font-size:.9rem" });
     secL.appendChild(lawLine);
 
-    const secZ = section(U, F.panel, "Et dans l'épaisseur ?");
-    secZ.appendChild(U.h("div", { class: "mw-hint", style: "text-align:center", html: "Échantillon mince, chargé dans son plan : contraintes planes " + fm(U, "σ_zz = σ_xz = σ_yz = 0") }));
+    const secZ = section(U, F.panel, MW.T("Et dans l'épaisseur ?"));
+    secZ.appendChild(U.h("div", { class: "mw-hint", style: "text-align:center", html: MW.T("Échantillon mince, chargé dans son plan : contraintes planes ") + fm(U, "σ_zz = σ_xz = σ_yz = 0") }));
     const rowZ = U.h("div", { class: "mw-row" });
     const vZ = U.h("span", { class: "pg-val" }), vV = U.h("span", { class: "pg-val" }), vW = U.h("span", { class: "pg-val" });
     rowZ.appendChild(vZ); rowZ.appendChild(vV); rowZ.appendChild(vW);
@@ -898,15 +898,15 @@
 
     /* ---------- explanations ---------- */
     const G = function () { return E / (2 * (1 + nu)); };
-    explainOn(vG, st, function () { return fm(U, "G = μ = \\frac{E}{2(1 + ν)}") + " = " + fm(U, "\\frac{" + fmt(E) + "}{2 × (1 + " + fp(nu) + ")}") + " = " + fmt(G()) + " " + unit + " : module de cisaillement (calculé, pas un paramètre de plus)."; });
+    explainOn(vG, st, function () { return fm(U, "G = μ = \\frac{E}{2(1 + ν)}") + " = " + fm(U, "\\frac{" + fmt(E) + "}{2 × (1 + " + fp(nu) + ")}") + " = " + fmt(G()) + " " + unit + MW.T(" : module de cisaillement (calculé, pas un paramètre de plus)."); });
     for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
       explainOn(Mout.cell(i, j), st, function () {
-        const r = solve(); if (!r) return "Paramètres invalides.";
+        const r = solve(); if (!r) return MW.T("Paramètres invalides.");
         if (mode === "sigma") {
           if (i === j) {
             const a = k[i], b = k[1 - i];
             return fm(U, "ε_" + a + a + " = \\frac{σ_" + a + a + " − ν σ_" + b + b + "}{E}") + " = " + fm(U, "\\frac{" + fmt(sig[a + a]) + " − " + fp(nu) + " × " + fp(sig[b + b]) + "}{" + fmt(E) + "}") + " = <b>" + fmt(r.Ee[a + a]) + "</b>" +
-              (sig[b + b] !== 0 && nu !== 0 ? " : la traction selon " + fm(U, b) + " raccourcit aussi selon " + fm(U, a) + " (effet Poisson)." : "");
+              (sig[b + b] !== 0 && nu !== 0 ? MW.T(" : la traction selon ") + fm(U, b) + MW.T(" raccourcit aussi selon ") + fm(U, a) + MW.T(" (effet Poisson).") : "");
           }
           return fm(U, "ε_xy = \\frac{1 + ν}{E} σ_xy = \\frac{σ_xy}{2G}") + " = " + fm(U, "\\frac{" + fmt(sig.xy) + "}{2 × " + fmt(G()) + "}") + " = <b>" + fmt(r.Ee.xy) + "</b>";
         }
@@ -918,11 +918,11 @@
       });
     }
     explainOn(vZ, st, function () { const r = solve(); if (!r) return "";
-      return fm(U, "ε_zz = −\\frac{ν}{E}(σ_xx + σ_yy)") + " = " + fm(U, "−\\frac{" + fmt(nu) + "}{" + fmt(E) + "}") + " × (" + fmt(r.S.xx) + " + " + fp(r.S.yy) + ") = <b>" + fmt(r.zz) + "</b> : l'épaisseur " + (r.zz < 0 ? "diminue" : r.zz > 0 ? "augmente" : "ne change pas") + "."; });
+      return fm(U, "ε_zz = −\\frac{ν}{E}(σ_xx + σ_yy)") + " = " + fm(U, "−\\frac{" + fmt(nu) + "}{" + fmt(E) + "}") + " × (" + fmt(r.S.xx) + " + " + fp(r.S.yy) + ") = <b>" + fmt(r.zz) + MW.T("</b> : l'épaisseur ") + (r.zz < 0 ? MW.T("diminue") : r.zz > 0 ? MW.T("augmente") : MW.T("ne change pas")) + "."; });
     explainOn(vV, st, function () { const r = solve(); if (!r) return "";
-      return "Variation relative de volume : " + fm(U, "tr \\tens{ε} = ε_xx + ε_yy + ε_zz") + " = " + fmt(r.Ee.xx) + " + " + fp(r.Ee.yy) + " + " + fp(r.zz) + " = <b>" + fmt(r.tr) + "</b>" + (nu === 0.5 ? " (ν = 0,5 : incompressible)" : "") + "."; });
+      return MW.T("Variation relative de volume : ") + fm(U, "tr \\tens{ε} = ε_xx + ε_yy + ε_zz") + " = " + fmt(r.Ee.xx) + " + " + fp(r.Ee.yy) + " + " + fp(r.zz) + " = <b>" + fmt(r.tr) + "</b>" + (nu === 0.5 ? MW.T(" (ν = 0,5 : incompressible)") : "") + "."; });
     explainOn(vW, st, function () { const r = solve(); if (!r) return "";
-      return "Énergie élastique stockée par unité de volume (l'équivalent de " + fm(U, "½ k x^2") + " pour le ressort) : " + fm(U, "ψ = ½ \\tens{σ} : \\tens{ε} = ½(σ_xx ε_xx + σ_yy ε_yy + 2σ_xy ε_xy)") + " = <b>" + fmt(r.psi) + "</b> " + eUnit + "."; });
+      return MW.T("Énergie élastique stockée par unité de volume (l'équivalent de ") + fm(U, "½ k x^2") + MW.T(" pour le ressort) : ") + fm(U, "ψ = ½ \\tens{σ} : \\tens{ε} = ½(σ_xx ε_xx + σ_yy ε_yy + 2σ_xy ε_xy)") + " = <b>" + fmt(r.psi) + "</b> " + eUnit + "."; });
 
     /* ---------- render ---------- */
     function render() {
@@ -933,7 +933,7 @@
         Mout.show([[NaN, NaN], [NaN, NaN]], function () { return "zero"; });
         vZ.innerHTML = vV.innerHTML = vW.innerHTML = "";
         body.setAttribute("points", ""); uArr.concat(tArr).forEach(function (a) { a.hide(); });
-        st.base("<b style='color:var(--mw-pos)'>Paramètres impossibles</b> : il faut " + fm(U, "E > 0") + " et " + fm(U, "−1 < ν ≤ 0,5") + " (sinon le matériau fournirait de l'énergie au lieu d'en stocker).");
+        st.base(MW.T("<b style='color:var(--mw-pos)'>Paramètres impossibles</b> : il faut ") + fm(U, "E > 0") + MW.T(" et ") + fm(U, "−1 < ν ≤ 0,5") + MW.T(" (sinon le matériau fournirait de l'énergie au lieu d'en stocker)."));
         return;
       }
       const out = mode === "sigma" ? r.Ee : r.S;
@@ -972,48 +972,48 @@
         else tArr[q].set(p0[0], p0[1], p0[0] + u[0] * L, p0[1] - u[1] * L, { head: 9 });
         tArr[q].line.classList.toggle("thin", mode === "epsilon");
       });
-      U.setSvgText(ampNote, amp === 1 ? "déplacements à l'échelle réelle" : "déplacements × " + fmt(amp));
-      U.setSvgText(ampNote2, kd < amp ? "(limité à × " + fmt(Number(kd.toPrecision(2))) + " pour rester lisible)" : "");
+      U.setSvgText(ampNote, amp === 1 ? MW.T("déplacements à l'échelle réelle") : MW.T("déplacements × ") + fmt(amp));
+      U.setSvgText(ampNote2, kd < amp ? MW.T("(limité à × ") + fmt(Number(kd.toPrecision(2))) + MW.T(" pour rester lisible)") : "");
       legend.innerHTML = mode === "sigma"
-        ? "<span style='--c:var(--mw-T)'>forces imposées " + fm(U, "\\vec{T} = \\tens{σ}·\\vec{n}") + "</span><span style='--c:var(--mw-u)'>déplacements obtenus " + fm(U, "\\vec{u}") + "</span>"
-        : "<span style='--c:var(--mw-u)'>déplacements imposés " + fm(U, "\\vec{u}") + "</span><span style='--c:var(--mw-T)'>efforts nécessaires " + fm(U, "\\vec{T} = \\tens{σ}·\\vec{n}") + "</span>";
+        ? MW.T("<span style='--c:var(--mw-T)'>forces imposées ") + fm(U, "\\vec{T} = \\tens{σ}·\\vec{n}") + MW.T("</span><span style='--c:var(--mw-u)'>déplacements obtenus ") + fm(U, "\\vec{u}") + "</span>"
+        : MW.T("<span style='--c:var(--mw-u)'>déplacements imposés ") + fm(U, "\\vec{u}") + MW.T("</span><span style='--c:var(--mw-T)'>efforts nécessaires ") + fm(U, "\\vec{T} = \\tens{σ}·\\vec{n}") + "</span>";
       lawLine.innerHTML = mode === "sigma"
         ? "<div>" + fm(U, "\\tens{ε} = \\frac{1 + ν}{E} \\tens{σ} − \\frac{ν}{E} (tr \\tens{σ}) \\tens{1}") + "</div>"
         : "<div>" + fm(U, "σ_xx = \\frac{E}{1 − ν^2}(ε_xx + ν ε_yy)") + " &nbsp; " + fm(U, "σ_xy = 2G ε_xy") + "</div>";
 
       // status
       const ex = r.Ee, sg = r.S, msgs = [];
-      if (me === 0 && ms === 0) msgs.push("Rien n'est imposé : pas de contrainte, pas de déformation. Tapez une valeur dans la matrice " + (mode === "sigma" ? fm(U, "\\tens{σ}") : fm(U, "\\tens{ε}")) + ", ou choisissez un chargement ci-dessous.");
+      if (me === 0 && ms === 0) msgs.push(MW.T("Rien n'est imposé : pas de contrainte, pas de déformation. Tapez une valeur dans la matrice ") + (mode === "sigma" ? fm(U, "\\tens{σ}") : fm(U, "\\tens{ε}")) + MW.T(", ou choisissez un chargement ci-dessous."));
       else {
-        if (warnF) msgs.push("<b style='color:var(--mw-pos)'>Attention</b> : ce " + fm(U, "\\tens{ε}") + " vient d'une transformation " + (warnF.rotation ? "qui est une <b>rotation pure</b> : rien n'est déformé, et pourtant la loi de Hooke « voit » des contraintes. Elles sont fausses : en grandes rotations il faut une loi écrite avec " + fm(U, "\\tens{C}") + " ou " + fm(U, "\\tens{e}") + " (chapitre 6)." : "qui n'est <b>pas petite</b> : " + fm(U, "\\tens{ε}") + " n'est plus une bonne mesure, ces contraintes sont approximatives."));
-        else if (me > 0.1) msgs.push("<b style='color:var(--mw-pos)'>|ε| > 0,1</b> : on sort des petites déformations, la loi de Hooke linéaire devient une approximation grossière (chapitre 6).");
+        if (warnF) msgs.push(MW.T("<b style='color:var(--mw-pos)'>Attention</b> : ce ") + fm(U, "\\tens{ε}") + MW.T(" vient d'une transformation ") + (warnF.rotation ? MW.T("qui est une <b>rotation pure</b> : rien n'est déformé, et pourtant la loi de Hooke « voit » des contraintes. Elles sont fausses : en grandes rotations il faut une loi écrite avec ") + fm(U, "\\tens{C}") + MW.T(" ou ") + fm(U, "\\tens{e}") + MW.T(" (chapitre 6).") : MW.T("qui n'est <b>pas petite</b> : ") + fm(U, "\\tens{ε}") + MW.T(" n'est plus une bonne mesure, ces contraintes sont approximatives.")));
+        else if (me > 0.1) msgs.push(MW.T("<b style='color:var(--mw-pos)'>|ε| > 0,1</b> : on sort des petites déformations, la loi de Hooke linéaire devient une approximation grossière (chapitre 6)."));
         const uni = sg.xy === 0 && ((sg.xx !== 0 && sg.yy === 0) || (sg.yy !== 0 && sg.xx === 0));
         if (mode === "epsilon" && ex.xx !== 0 && ex.yy === 0 && ex.xy === 0 && nu !== 0)
-          msgs.push("On allonge selon " + fm(U, "x") + " <b>sans laisser l'échantillon s'amincir</b> selon " + fm(U, "y") + " : il faut alors tirer aussi selon " + fm(U, "y") + " (" + fm(U, "σ_yy = ν σ_xx") + " ≠ 0).");
-        else if (uni && mode === "sigma") msgs.push("<b>" + ((sg.xx || sg.yy) > 0 ? "Traction" : "Compression") + " uniaxiale</b> : la direction chargée " + ((sg.xx || sg.yy) > 0 ? "s'allonge" : "raccourcit") + ", les deux autres font l'inverse (effet Poisson) : " + fm(U, sg.xx ? "ε_yy = ε_zz = −ν ε_xx" : "ε_xx = ε_zz = −ν ε_yy") + ".");
-        else if (uni) msgs.push("Avec " + fm(U, sg.xx ? "ε_yy = −ν ε_xx" : "ε_xx = −ν ε_yy") + ", le côté non chargé est libre : on retrouve la <b>traction uniaxiale</b> (" + fm(U, sg.xx ? "σ_yy = 0" : "σ_xx = 0") + ").");
-        else if (sg.xx === 0 && sg.yy === 0 && sg.xy !== 0) msgs.push("<b>Cisaillement</b> : les angles changent, pas les longueurs des côtés ni le volume (" + fm(U, "tr \\tens{ε} = 0") + "). Il ne fait intervenir que " + fm(U, "G") + ".");
-        else if (sg.xy === 0 && sg.xx === sg.yy) msgs.push("<b>" + (sg.xx > 0 ? "Équibiaxial" : "Pression dans le plan") + "</b> : le carré reste un carré ; l'épaisseur " + (sg.xx > 0 ? "diminue" : "augmente") + " (" + fm(U, "ε_zz") + ").");
-        if (nu === 0.5) msgs.push("ν = 0,5 : " + fm(U, "tr \\tens{ε} = 0") + ", le volume ne change pas (matériau incompressible, comme beaucoup de tissus mous).");
-        if (amp * me * h < 1.5) msgs.push("La déformation est trop petite pour être vue à l'échelle réelle : <b>amplifiez les déplacements</b> (boutons « × 10 », « × 100 »…).");
-        if (msgs.length === 0 || (msgs.length === 1 && warnF === null && me <= 0.1 && msgs[0].indexOf("amplifiez") >= 0)) msgs.push("Survolez un terme de la matrice calculée, " + fm(U, "ε_zz") + ", " + fm(U, "tr \\tens{ε}") + " ou " + fm(U, "ψ") + " pour voir le calcul avec vos nombres.");
+          msgs.push(MW.T("On allonge selon ") + fm(U, "x") + MW.T(" <b>sans laisser l'échantillon s'amincir</b> selon ") + fm(U, "y") + MW.T(" : il faut alors tirer aussi selon ") + fm(U, "y") + " (" + fm(U, "σ_yy = ν σ_xx") + " ≠ 0).");
+        else if (uni && mode === "sigma") msgs.push("<b>" + ((sg.xx || sg.yy) > 0 ? MW.T("Traction") : MW.T("Compression")) + MW.T(" uniaxiale</b> : la direction chargée ") + ((sg.xx || sg.yy) > 0 ? MW.T("s'allonge") : MW.T("raccourcit")) + MW.T(", les deux autres font l'inverse (effet Poisson) : ") + fm(U, sg.xx ? "ε_yy = ε_zz = −ν ε_xx" : "ε_xx = ε_zz = −ν ε_yy") + ".");
+        else if (uni) msgs.push(MW.T("Avec ") + fm(U, sg.xx ? "ε_yy = −ν ε_xx" : "ε_xx = −ν ε_yy") + MW.T(", le côté non chargé est libre : on retrouve la <b>traction uniaxiale</b> (") + fm(U, sg.xx ? "σ_yy = 0" : "σ_xx = 0") + ").");
+        else if (sg.xx === 0 && sg.yy === 0 && sg.xy !== 0) msgs.push(MW.T("<b>Cisaillement</b> : les angles changent, pas les longueurs des côtés ni le volume (") + fm(U, "tr \\tens{ε} = 0") + MW.T("). Il ne fait intervenir que ") + fm(U, "G") + ".");
+        else if (sg.xy === 0 && sg.xx === sg.yy) msgs.push("<b>" + (sg.xx > 0 ? MW.T("Équibiaxial") : MW.T("Pression dans le plan")) + MW.T("</b> : le carré reste un carré ; l'épaisseur ") + (sg.xx > 0 ? MW.T("diminue") : MW.T("augmente")) + " (" + fm(U, "ε_zz") + ").");
+        if (nu === 0.5) msgs.push(MW.T("ν = 0,5 : ") + fm(U, "tr \\tens{ε} = 0") + MW.T(", le volume ne change pas (matériau incompressible, comme beaucoup de tissus mous)."));
+        if (amp * me * h < 1.5) msgs.push(MW.T("La déformation est trop petite pour être vue à l'échelle réelle : <b>amplifiez les déplacements</b> (boutons « × 10 », « × 100 »…)."));
+        if (msgs.length === 0 || (msgs.length === 1 && warnF === null && me <= 0.1 && msgs[0].indexOf(MW.T("amplifiez")) >= 0)) msgs.push(MW.T("Survolez un terme de la matrice calculée, ") + fm(U, "ε_zz") + ", " + fm(U, "tr \\tens{ε}") + MW.T(" ou ") + fm(U, "ψ") + MW.T(" pour voir le calcul avec vos nombres."));
       }
       st.base(msgs.join("<br>"));
     }
 
     /* ---------- mode, presets, links ---------- */
     const LOADS = {
-      sigma: [["Repos", [0, 0, 0]], ["Traction x", [10, 0, 0]], ["Compression x", [-10, 0, 0]], ["Équibiaxial", [10, 0, 10]],
-              ["Cisaillement", [0, 5, 0]], ["Pression", [-10, 0, -10]]],
-      epsilon: [["Repos", [0, 0, 0]], ["Allongement x, côtés bloqués", [0.05, 0, 0]], ["Allongement x, côtés libres", "uni"],
-                ["Glissement", [0, 0.05, 0]], ["Dilatation", [0.05, 0, 0.05]]]
+      sigma: [[MW.T("Repos"), [0, 0, 0]], [MW.T("Traction x"), [10, 0, 0]], [MW.T("Compression x"), [-10, 0, 0]], [MW.T("Équibiaxial"), [10, 0, 10]],
+              [MW.T("Cisaillement"), [0, 5, 0]], [MW.T("Pression"), [-10, 0, -10]]],
+      epsilon: [[MW.T("Repos"), [0, 0, 0]], [MW.T("Allongement x, côtés bloqués"), [0.05, 0, 0]], [MW.T("Allongement x, côtés libres"), "uni"],
+                [MW.T("Glissement"), [0, 0.05, 0]], [MW.T("Dilatation"), [0.05, 0, 0.05]]]
     };
     const rowLoad = U.h("div"); F.foot.appendChild(rowLoad);
     function buildLoads() {
       rowLoad.innerHTML = "";
       labelRow(U, F.buttons(rowLoad, LOADS[mode].map(function (p) {
         return { label: p[0], click: function () { setVals(p[1] === "uni" ? [0.05, 0, nice(-nu * 0.05)] : p[1]); } };
-      })), "Chargement :");
+      })), MW.T("Chargement :"));
     }
     function setVals(v) {
       const o = mode === "sigma" ? sig : eps;
@@ -1037,27 +1037,27 @@
       render();
     }
     const outUnit = U.h("span", { class: "pg-unit" }); Mout.el.appendChild(outUnit);
-    const MATS = [["Tissu mou ≈ 10 kPa", 10], ["Cartilage ≈ 1 MPa", 1e3], ["Tendon ≈ 1 GPa", 1e6], ["Os cortical ≈ 20 GPa", 2e7]];
+    const MATS = [[MW.T("Tissu mou ≈ 10 kPa"), 10], [MW.T("Cartilage ≈ 1 MPa"), 1e3], [MW.T("Tendon ≈ 1 GPa"), 1e6], [MW.T("Os cortical ≈ 20 GPa"), 2e7]];
     labelRow(U, F.buttons(F.foot, MATS.map(function (p) {
-      return { label: p[0], title: "ordre de grandeur", click: function () { E = p[1] * (TO_UNIT[unit] || 1); fE.set(E); render(); } };
-    }).concat([{ label: "ν = 0,5 (incompressible)", click: function () { nu = 0.5; fNu.set(nu); render(); } }])), "Matériau (ordres de grandeur) :");
+      return { label: p[0], title: MW.T("ordre de grandeur"), click: function () { E = p[1] * (TO_UNIT[unit] || 1); fE.set(E); render(); } };
+    }).concat([{ label: "ν = 0,5 (incompressible)", click: function () { nu = 0.5; fNu.set(nu); render(); } }])), MW.T("Matériau (ordres de grandeur) :"));
     const AMPS = [1, 10, 100, 1000];
     const rowAmp = labelRow(U, F.buttons(F.foot, AMPS.map(function (a) {
-      return { label: a === 1 ? "× 1 (réel)" : "× " + fmt(a), click: function () { amp = a; Array.prototype.forEach.call(rowAmp.querySelectorAll(".mw-btn"), function (b, q) { b.classList.toggle("active", AMPS[q] === amp); }); render(); } };
-    })), "Affichage des déplacements :");
+      return { label: a === 1 ? MW.T("× 1 (réel)") : "× " + fmt(a), click: function () { amp = a; Array.prototype.forEach.call(rowAmp.querySelectorAll(".mw-btn"), function (b, q) { b.classList.toggle("active", AMPS[q] === amp); }); render(); } };
+    })), MW.T("Affichage des déplacements :"));
     rowAmp.querySelector(".mw-btn").classList.add("active");
     if (hasTarget("pg-contraintes")) {
-      F.buttons(F.foot, [{ label: "Analyser ce " + fm(U, "\\tens{σ}") + " (facettes, Mohr) ↑", title: "Envoyer σ vers le playground des contraintes",
+      F.buttons(F.foot, [{ label: MW.T("Analyser ce ") + fm(U, "\\tens{σ}") + MW.T(" (facettes, Mohr) ↑"), title: MW.T("Envoyer σ vers la figure des contraintes"),
         click: function () { const r = solve(); if (r) sendTo("pg-contraintes", { sigma: [nice(r.S.xx), nice(r.S.xy), nice(r.S.yy)] }, toast); } }]);
     }
     root._pgReceive = function (d) {
-      if (d.sigma) { if (mode !== "sigma") setMode("sigma"); setVals(d.sigma); toast(fm(U, "\\tens{σ}") + " reçu : voici la déformation qu'il produit dans ce matériau."); }
+      if (d.sigma) { if (mode !== "sigma") setMode("sigma"); setVals(d.sigma); toast(fm(U, "\\tens{σ}") + MW.T(" reçu : voici la déformation qu'il produit dans ce matériau.")); }
       if (d.epsilon) {
         if (mode !== "epsilon") setMode("epsilon");
         setVals(d.epsilon);
         warnF = d.large || d.rotation ? { rotation: !!d.rotation } : null;
         render();
-        toast(fm(U, "\\tens{ε}") + " reçu de la transformation : voici les contraintes que la loi de Hooke lui associe.");
+        toast(fm(U, "\\tens{ε}") + MW.T(" reçu de la transformation : voici les contraintes que la loi de Hooke lui associe."));
       }
     };
     setMode(mode);

@@ -18,18 +18,18 @@
   const SCENARIOS = {
     /* Residual stresses by fibre deposition (springs) */
     precontrainte: {
-      title: "Remodelage : d'où viennent les contraintes résiduelles ?",
+      title: MW.T("Remodelage : d'où viennent les contraintes résiduelles ?"),
       steps: [
-        { name: "Repos", g: { plate: 180, F: 0, s2: 0, cut: 0 },
-          text: "Le tissu (ressort gris) est au repos : longueur " + "L<sub>0</sub>" + ", aucune force." },
-        { name: "Chargement", g: { plate: 270, F: 1, s2: 0, cut: 0 },
-          text: "On applique une force : le tissu s'allonge, il est en <b style='color:var(--mw-pos)'>tension</b>." },
-        { name: "Dépôt de fibres", g: { plate: 270, F: 1, s2: 1, cut: 0 },
-          text: "Sous charge, les cellules déposent de <b>nouvelles fibres</b> (ressort bleu), <b>au repos</b> à cette longueur-là." },
-        { name: "Déchargement", g: { plate: 225, F: 0, s2: 1, cut: 0 },
-          text: "On retire la force : le tissu ne revient pas à " + "L<sub>0</sub>" + ". L'ancien ressort reste <b style='color:var(--mw-pos)'>tendu</b>, le nouveau est <b style='color:var(--mw-neg)'>comprimé</b> : des efforts internes qui s'équilibrent entre eux = <b>contraintes résiduelles</b> (précontraintes)." },
-        { name: "On coupe", g: { plate: 180, F: 0, s2: 1, cut: 1 },
-          text: "Si l'on coupe une partie (ici les nouvelles fibres), l'équilibre interne est rompu et le tissu change de forme : c'est ainsi qu'on <b>révèle</b> les contraintes résiduelles (ex. : artère coupée qui s'ouvre)." }
+        { name: MW.T("Repos"), g: { plate: 180, F: 0, s2: 0, cut: 0 },
+          text: MW.T("Le tissu (ressort gris) est au repos : longueur ") + "L<sub>0</sub>" + MW.T(", aucune force.") },
+        { name: MW.T("Chargement"), g: { plate: 270, F: 1, s2: 0, cut: 0 },
+          text: MW.T("On applique une force : le tissu s'allonge, il est en <b style='color:var(--mw-pos)'>tension</b>.") },
+        { name: MW.T("Dépôt de fibres"), g: { plate: 270, F: 1, s2: 1, cut: 0 },
+          text: MW.T("Sous charge, les cellules déposent de <b>nouvelles fibres</b> (ressort bleu), <b>au repos</b> à cette longueur-là.") },
+        { name: MW.T("Déchargement"), g: { plate: 225, F: 0, s2: 1, cut: 0 },
+          text: MW.T("On retire la force : le tissu ne revient pas à ") + "L<sub>0</sub>" + MW.T(". L'ancien ressort reste <b style='color:var(--mw-pos)'>tendu</b>, le nouveau est <b style='color:var(--mw-neg)'>comprimé</b> : des efforts internes qui s'équilibrent entre eux = <b>contraintes résiduelles</b> (précontraintes).") },
+        { name: MW.T("On coupe"), g: { plate: 180, F: 0, s2: 1, cut: 1 },
+          text: MW.T("Si l'on coupe une partie (ici les nouvelles fibres), l'équilibre interne est rompu et le tissu change de forme : c'est ainsi qu'on <b>révèle</b> les contraintes résiduelles (ex. : artère coupée qui s'ouvre).") }
       ]
     },
     /* Volumetric growth of one of two glued tissues between walls.
@@ -37,20 +37,20 @@
        marks; stress = compression shown; gauge = stress gauge of B; s0 = target
        σ0 shown; t = time of the growth law (B keeps growing until σ = σ0). */
     croissance: {
-      title: "Croissance : F = F<sub>e</sub> · F<sub>g</sub>",
+      title: MW.T("Croissance : F = F<sub>e</sub> · F<sub>g</sub>"),
       steps: [
-        { name: "Départ", g: { wA: 150, wB: 150, ghost: 0, inc: 0, hB: 110, stress: 0, gauge: 0, s0: 0, t: 0 },
-          text: "Deux tissus collés, A (sans croissance) et B (qui va croître), entre deux parois rigides. Aucune contrainte." },
-        { name: "Croissance libre F<sub>g</sub>", g: { wA: 150, wB: 150, ghost: 1, inc: 1, hB: 110, stress: 0, gauge: 0, s0: 0, t: 0 },
-          text: "Étape fictive <b>F<sub>g</sub></b> : B grossit comme s'il était seul (pointillés). Il chevauche A et la paroi (en rouge) : cet état est <b>incompatible</b>. " +
-                "F<sub>g</sub> seule ne crée aucune contrainte." },
-        { name: "Retour compatible F<sub>e</sub>", g: { wA: 120, wB: 180, ghost: 0.35, inc: 0, hB: 135, stress: 1, gauge: 1, s0: 0, t: 0 },
-          text: "Étape élastique <b>F<sub>e</sub></b> : on « recolle » B pour respecter les parois et le collage avec A. B est comprimé et comprime A : " +
-                "<b style='color:var(--mw-neg)'>contraintes résiduelles</b> (jauge). Pour une croissance <b>donnée</b>, cette étape donne les contraintes : c'est un problème d'équilibre, sans notion de temps." },
-        { name: "Loi de croissance (au cours du temps)", g: { wA: 120, wB: 180, ghost: 0, inc: 0, hB: 135, stress: 1, gauge: 1, s0: 1, t: 1 }, dur: 5000, linear: true,
-          text: "La loi de croissance dit <b>comment F<sub>g</sub> évolue dans le temps</b>, par exemple ġ = A (σ − σ<sub>0</sub>). " +
-                "B continue de croître tant que σ ≠ σ<sub>0</sub> (flèches vertes) ; en grossissant, il est plus comprimé, ce qui freine sa croissance. " +
-                "Elle s'arrête quand σ = σ<sub>0</sub> : <b>homéostasie</b>. À chaque instant, l'étape F<sub>e</sub> donne σ." }
+        { name: MW.T("Départ"), g: { wA: 150, wB: 150, ghost: 0, inc: 0, hB: 110, stress: 0, gauge: 0, s0: 0, t: 0 },
+          text: MW.T("Deux tissus collés, A (sans croissance) et B (qui va croître), entre deux parois rigides. Aucune contrainte.") },
+        { name: MW.T("Croissance libre F<sub>g</sub>"), g: { wA: 150, wB: 150, ghost: 1, inc: 1, hB: 110, stress: 0, gauge: 0, s0: 0, t: 0 },
+          text: MW.T("Étape fictive <b>F<sub>g</sub></b> : B grossit comme s'il était seul (pointillés). Il chevauche A et la paroi (en rouge) : cet état est <b>incompatible</b>. ") +
+                MW.T("F<sub>g</sub> seule ne crée aucune contrainte.") },
+        { name: MW.T("Retour compatible F<sub>e</sub>"), g: { wA: 120, wB: 180, ghost: 0.35, inc: 0, hB: 135, stress: 1, gauge: 1, s0: 0, t: 0 },
+          text: MW.T("Étape élastique <b>F<sub>e</sub></b> : on « recolle » B pour respecter les parois et le collage avec A. B est comprimé et comprime A : ") +
+                MW.T("<b style='color:var(--mw-neg)'>contraintes de confinement</b> (jauge) : ce sont les parois qui empêchent B de s'étendre. Pour une croissance <b>donnée</b>, cette étape donne les contraintes : c'est un problème d'équilibre, sans notion de temps.") },
+        { name: MW.T("Loi de croissance (au cours du temps)"), g: { wA: 120, wB: 180, ghost: 0, inc: 0, hB: 135, stress: 1, gauge: 1, s0: 1, t: 1 }, dur: 5000, linear: true,
+          text: MW.T("La loi de croissance dit <b>comment F<sub>g</sub> évolue dans le temps</b>, par exemple ġ = A (σ − σ<sub>0</sub>). ") +
+                MW.T("B continue de croître tant que σ ≠ σ<sub>0</sub> (flèches vertes) ; en grossissant, il est plus comprimé, ce qui freine sa croissance. ") +
+                MW.T("Elle s'arrête quand σ = σ<sub>0</sub> : <b>homéostasie</b>. À chaque instant, l'étape F<sub>e</sub> donne σ.") }
       ]
     }
   };
@@ -68,8 +68,8 @@
   MW.register("etapes", function (root, opts, U) {
     const key = U.attr(root, "scenario", "precontrainte");
     const sc = SCENARIOS[key];
-    if (!sc) throw new Error("scenario inconnu : " + key);
-    const F = U.frame(root, sc.title, "◂ ▸ pour avancer");
+    if (!sc) throw new Error(MW.T("scenario inconnu : ") + key);
+    const F = U.frame(root, sc.title, MW.T("◂ ▸ pour avancer"));
     F.body.removeChild(F.panel);
     F.draw.style.maxWidth = "620px"; F.draw.style.flexBasis = "100%";
     const svg = key === "croissance" ? F.svg(600, 250) : F.svg(560, 240);
@@ -101,7 +101,7 @@
         s1.setAttribute("d", spring(wall, xp, y1, 9, 12));
         const e1 = g.plate - 180;
         s1.style.stroke = Math.abs(e1) < 2 ? "var(--mw-muted)" : (e1 > 0 ? "var(--mw-pos)" : "var(--mw-neg)");
-        U.setSvgText(t1, Math.abs(e1) < 2 ? "au repos" : (e1 > 0 ? "tendu" : "comprimé")); U.moveSvgText(t1, wall + g.plate / 2, y1 - 22);
+        U.setSvgText(t1, Math.abs(e1) < 2 ? MW.T("au repos") : (e1 > 0 ? MW.T("tendu") : MW.T("comprimé"))); U.moveSvgText(t1, wall + g.plate / 2, y1 - 22);
         t1.style.fill = s1.style.stroke;
         // spring 2: rest length 270, visible when deposited; cut → broken
         s2.style.opacity = g.s2;
@@ -110,12 +110,12 @@
           s2.setAttribute("d", spring(wall, wall + 100, y2, 4, 12) + " " + spring(xp - 100, xp, y2, 4, 12));
           s2.style.stroke = "var(--mw-muted)";
           cutMark.style.display = ""; U.moveSvgText(cutMark, wall + (g.plate) / 2, y2);
-          U.setSvgText(t2, "coupé");
+          U.setSvgText(t2, MW.T("coupé"));
         } else {
           s2.setAttribute("d", spring(wall, xp, y2, 9, 12));
           s2.style.stroke = Math.abs(e2) < 2 ? "var(--mw-neg)" : (e2 > 0 ? "var(--mw-pos)" : "var(--mw-neg)");
           cutMark.style.display = "none";
-          U.setSvgText(t2, Math.abs(e2) < 2 ? "nouvelles fibres, au repos" : (e2 > 0 ? "tendu" : "comprimé"));
+          U.setSvgText(t2, Math.abs(e2) < 2 ? MW.T("nouvelles fibres, au repos") : (e2 > 0 ? MW.T("tendu") : MW.T("comprimé")));
         }
         U.moveSvgText(t2, wall + g.plate / 2, y2 + 26); t2.style.fill = s2.style.stroke; t2.style.opacity = g.s2;
         fA.set(xp + 12, 125, xp + 12 + 70 * g.F, 125).show(g.F > 0.05);
@@ -130,7 +130,7 @@
       const ghost = U.s("rect", { fill: "none", "stroke-width": 2, "stroke-dasharray": "6 4" }, svg); ghost.style.stroke = "var(--mw-T)";
       const ovA = U.s("rect", {}, svg), ovW = U.s("rect", {}, svg);         // overlaps = incompatibility
       [ovA, ovW].forEach(function (r) { r.style.fill = "color-mix(in srgb, var(--mw-pos) 45%, transparent)"; });
-      const incL = U.svgText(svg, 0, 0, "incompatible", { cls: "ui", color: "var(--mw-pos)" });
+      const incL = U.svgText(svg, 0, 0, MW.T("incompatible"), { cls: "ui", color: "var(--mw-pos)" });
       const la = U.svgText(svg, 0, 0, "A", {}), lb = U.svgText(svg, 0, 0, "B", {});
       const arrs = [U.arrow(svg, "", "var(--mw-neg)"), U.arrow(svg, "", "var(--mw-neg)"), U.arrow(svg, "", "var(--mw-neg)"), U.arrow(svg, "", "var(--mw-neg)")];
       const grow = [U.arrow(svg, "", "var(--mw-T)"), U.arrow(svg, "", "var(--mw-T)"), U.arrow(svg, "", "var(--mw-T)")];
@@ -139,11 +139,11 @@
       // stress gauge of B (compression downwards), target σ0, time bar
       const gx = 445, gy0 = 70, gk = 140;
       const gauge = U.s("g", {}, svg);
-      U.svgText(gauge, gx + 10, 40, "contrainte dans B", { cls: "ui" });
+      U.svgText(gauge, gx + 10, 40, MW.T("contrainte dans B"), { cls: "ui" });
       U.s("line", { x1: gx - 18, x2: gx + 38, y1: gy0, y2: gy0, "stroke-width": 1.5 }, gauge).style.stroke = "var(--mw-ink)";
       U.svgText(gauge, gx - 22, gy0, "0", { cls: "small", anchor: "end" });
       U.arrow(gauge, "", "var(--mw-muted)").set(gx + 52, gy0 + 8, gx + 52, gy0 + 40, { head: 7 });
-      U.svgText(gauge, gx + 60, gy0 + 24, "compression", { cls: "small", anchor: "start" });
+      U.svgText(gauge, gx + 60, gy0 + 24, MW.T("compression"), { cls: "small", anchor: "start" });
       const sbar = U.s("rect", { x: gx, y: gy0, width: 20 }, gauge); sbar.style.fill = "var(--mw-neg)";
       const sigL = U.svgText(gauge, gx - 8, 0, "σ", { anchor: "end", color: "var(--mw-neg)" });
       const s0g = U.s("g", {}, gauge);
@@ -154,7 +154,7 @@
       const tbar = U.s("g", {}, svg);
       U.s("rect", { x: 420, y: 226, width: 150, height: 7, rx: 3, opacity: 0.25 }, tbar).style.fill = "var(--mw-muted)";
       const tfill = U.s("rect", { x: 420, y: 226, height: 7, rx: 3 }, tbar); tfill.style.fill = "var(--mw-T)";
-      U.svgText(tbar, 495, 246, "temps", { cls: "small" });
+      U.svgText(tbar, 495, 246, MW.T("temps"), { cls: "small" });
       draw = function (g) {
         // the target σ0 appears first, then time runs: growth slows down as σ → σ0
         const s0e = Math.min(1, 5 * g.s0), te = Math.max(0, (g.t - 0.2) / 0.8);
@@ -215,9 +215,9 @@
       status.innerHTML = sc.steps[k].text;
       prev.el.disabled = k === 0; next.el.disabled = k === sc.steps.length - 1;
     }
-    const prev = { label: "◂ Précédent", click: function () { go(k - 1); } };
-    const next = { label: "Suivant ▸", click: function () { go(k + 1); } };
-    F.buttons(F.foot, [prev, next, { label: "↺", title: "Recommencer", click: function () { go(0); } }]);
+    const prev = { label: MW.T("◂ Précédent"), click: function () { go(k - 1); } };
+    const next = { label: MW.T("Suivant ▸"), click: function () { go(k + 1); } };
+    F.buttons(F.foot, [prev, next, { label: "↺", title: MW.T("Recommencer"), click: function () { go(0); } }]);
     draw(cur); go(0);
   });
 })();

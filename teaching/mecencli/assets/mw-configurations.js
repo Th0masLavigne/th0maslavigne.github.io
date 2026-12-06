@@ -20,8 +20,8 @@
 
   MW.register("configurations", function (root, opts, U) {
     const id = "mwconf" + (uid++);
-    const F = U.frame(root, "Configuration de référence et configuration actuelle",
-      "↔ Déplacez le point <b>X</b> ; les boutons changent la transformation");
+    const F = U.frame(root, MW.T("Configuration de référence et configuration actuelle"),
+      MW.T("↔ Déplacez le point <b>X</b> ; les boutons changent la transformation"));
     F.draw.style.maxWidth = "720px"; F.draw.style.flexBasis = "100%";
     const W = 700, Hh = 360;
     const svg = F.svg(W, Hh);
@@ -87,14 +87,14 @@
     });
     // labels and bases
     U.svgText(svg, R0[0] - 85, R0[1] - 95, "Ω_0", {});
-    U.svgText(svg, R0[0], Hh - 14, "configuration de référence", { cls: "ui" });
+    U.svgText(svg, R0[0], Hh - 14, MW.T("configuration de référence"), { cls: "ui" });
     const omega = U.svgText(svg, 0, 0, "Ω", {});
-    U.svgText(svg, C0[0], Hh - 14, "configuration actuelle", { cls: "ui" });
+    U.svgText(svg, C0[0], Hh - 14, MW.T("configuration actuelle"), { cls: "ui" });
     const basis = function (o, a, b) {
       U.arrow(svg, "", "var(--mw-ink)").set(o[0], o[1], o[0] + 34, o[1], { head: 7 });
       U.arrow(svg, "", "var(--mw-ink)").set(o[0], o[1], o[0], o[1] - 34, { head: 7 });
-      U.svgText(svg, o[0] + 44, o[1], a, { cls: "small" });
-      U.svgText(svg, o[0], o[1] - 44, b, { cls: "small" });
+      U.svgText(svg, o[0] + 44, o[1], a, { vec: true, cls: "small" });
+      U.svgText(svg, o[0], o[1] - 44, b, { vec: true, cls: "small" });
     };
     basis([24, Hh - 40], "E_x", "E_y");
     basis([W - 90, Hh - 40], "e_x", "e_y");
@@ -105,7 +105,7 @@
     // arrow head along the tangent of the curve at its end (direction E0 − Qc)
     const tl = Math.hypot(E0[0] - Qc[0], E0[1] - Qc[1]), tu = [(E0[0] - Qc[0]) / tl, (E0[1] - Qc[1]) / tl];
     U.arrow(svg, "", "var(--mw-ink)").set(E0[0] - 14 * tu[0], E0[1] - 14 * tu[1], E0[0] + 2 * tu[0], E0[1] + 2 * tu[1], { head: 11 });
-    U.svgText(svg, (R0[0] + C0[0]) / 2, 30, "x = φ(X)", { });
+    U.svgText(svg, (R0[0] + C0[0]) / 2, 30, "ϕ", { });
 
     /* ---------- the material point X and its neighbourhood ---------- */
     let P0 = [0.35, 0.18];                 // X in normalised coordinates
@@ -116,7 +116,7 @@
     [sqR, sqC].forEach(function (q) { q.style.fill = "color-mix(in srgb, var(--mw-n) 35%, transparent)"; q.style.stroke = "var(--mw-ink)"; });
     const dXa = U.arrow(svg, "", "var(--mw-a)"), dYa = U.arrow(svg, "", "var(--mw-b)");
     const dxa = U.arrow(svg, "", "var(--mw-a)"), dya = U.arrow(svg, "", "var(--mw-b)");
-    const labX = U.svgText(svg, 0, 0, "X", {}), labx = U.svgText(svg, 0, 0, "x", {});
+    const labX = U.svgText(svg, 0, 0, "X", { vec: true }), labx = U.svgText(svg, 0, 0, "x", { vec: true });
     // "d" + vector letter (dX, dx)
     const dLabel = function (letter, color) {
       const d = U.svgText(svg, 0, 0, "d", { cls: "small", color: color, anchor: "end" });
@@ -189,11 +189,11 @@
         MF.set(i, j, { html: id0 ? (i === j ? "1" : "0") : U.fm(nF[i][j]), state: id0 ? (i === j ? "one" : "zero") : "on" });
       }
       const J = Fm[0][0] * Fm[1][1] - Fm[0][1] * Fm[1][0];
-      Jline.innerHTML = U.fm("J = det \\tens{F}") + " " + (Math.abs(J - 1) < 0.03 ? "= 1 : l'aire du petit carré est conservée" : (J > 1 ? "&gt; 1 : le petit carré grandit" : "&lt; 1 : le petit carré rétrécit"));
-      if (st.d < 0.01 && st.r < 0.01) status.innerHTML = "<b>Translation</b> : tout est déplacé de la même façon. " + U.fm("\\tens{F} = \\tens{1}") + " partout : le petit carré reste un carré identique, la grille reste droite.";
-      else if (st.d < 0.01) status.innerHTML = "<b>Translation + rotation</b> : le petit carré tourne mais reste un carré de même taille. " + U.fm("\\tens{F} ≠ \\tens{1}") + " (il contient la rotation), mais il n'y a <b>aucune déformation</b>.";
-      else status.innerHTML = "<b>Déformation</b> : la grille se courbe, et chaque petit carré devient un petit parallélogramme, différent d'un endroit à l'autre. " +
-        U.fm("\\tens{F}(X)") + " décrit ce changement <b>local</b> : déplacez " + U.fm("X") + " pour le voir varier.";
+      Jline.innerHTML = U.fm("J = det \\tens{F}") + " " + (Math.abs(J - 1) < 0.03 ? MW.T("= 1 : l'aire du petit carré est conservée") : (J > 1 ? MW.T("&gt; 1 : le petit carré grandit") : MW.T("&lt; 1 : le petit carré rétrécit")));
+      if (st.d < 0.01 && st.r < 0.01) status.innerHTML = MW.T("<b>Translation</b> : tout est déplacé de la même façon. ") + U.fm("\\tens{F} = \\tens{1}") + MW.T(" partout : le petit carré reste un carré identique, la grille reste droite.");
+      else if (st.d < 0.01) status.innerHTML = MW.T("<b>Translation + rotation</b> : le petit carré tourne mais reste un carré de même taille. ") + U.fm("\\tens{F} ≠ \\tens{1}") + MW.T(" (il contient la rotation), mais il n'y a <b>aucune déformation</b>.");
+      else status.innerHTML = MW.T("<b>Déformation</b> : la grille se courbe, et chaque petit carré devient un petit parallélogramme, différent d'un endroit à l'autre. ") +
+        U.fm("\\tens{F}(X)") + MW.T(" décrit ce changement <b>local</b> : déplacez ") + U.fm("X") + MW.T(" pour le voir varier.");
     }
 
     /* ---------- presets ---------- */
@@ -206,9 +206,9 @@
       });
     }
     const btns = [
-      { label: "Translation", click: function (e) { goTo(0, 0); act(e); } },
-      { label: "Translation + rotation", click: function (e) { goTo(0, 1); act(e); } },
-      { label: "Déformation", click: function (e) { goTo(1, 1); act(e); } }
+      { label: MW.T("Translation"), click: function (e) { goTo(0, 0); act(e); } },
+      { label: MW.T("Translation + rotation"), click: function (e) { goTo(0, 1); act(e); } },
+      { label: MW.T("Déformation"), click: function (e) { goTo(1, 1); act(e); } }
     ];
     const row = F.buttons(F.foot, btns);
     function act(e) { Array.prototype.forEach.call(row.children, function (b) { b.classList.toggle("active", b === e); }); }

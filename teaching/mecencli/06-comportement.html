@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Élasticité linéaire et symétries matérielles, viscoélasticité, grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres).">
+<meta name="description" content="Lire une courbe d’essai, élasticité linéaire et symétries matérielles, viscoélasticité (fluage, relaxation, hystérésis), grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres).">
 
 <title>6. Lois de comportement – Thomas Lavigne, PhD</title>
 <style>
@@ -129,11 +129,10 @@ window.Quarto = {
 <link rel="stylesheet" href="../../resources/style_css_files/styles.css">
 <link rel="stylesheet" href="assets/meca-widgets.css">
 <meta property="og:title" content="6. Lois de comportement – Thomas Lavigne, PhD">
-<meta property="og:description" content="Élasticité linéaire et symétries matérielles, viscoélasticité, grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres).">
-<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/profile/profile_1200.jpg">
+<meta property="og:description" content="Lire une courbe d’essai, élasticité linéaire et symétries matérielles, viscoélasticité (fluage, relaxation, hystérésis), grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres).">
+<meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/images/fibres-artere.svg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
-<meta property="og:image:height" content="1600">
-<meta property="og:image:width" content="1200">
+<meta property="og:image:alt" content="Un tube vu de côté, couvert de deux familles de lignes croisées en hélice ; à droite, un carré de paroi déroulée avec les vecteurs e_θ vers le haut, e_z vers la droite, a_0 et g_0 inclinés de plus et moins β par rapport à e_θ">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Aller au contenu principal</a><script id="quarto-html-before-body" type="application/javascript">
@@ -480,18 +479,105 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../teaching/mecencli/playground.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Playground (avec des nombres)</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Annexes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">S’exercer</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/labo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labo numérique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../teaching/mecencli/entrainement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Je m'entraîne (TD)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Basculer la section: Je m'entraîne (TD)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td1-contraintes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 — Le tendon d’Achille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td2-deformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 — Un patch de peau suivi par trois marqueurs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 — Petites ou grandes transformations ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td4-artere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 — L’artère sous pression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td5-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 — Identifier une loi de comportement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td6-concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 6 — La vis dans l’os</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Diaporamas des séances</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 1 · Contraintes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 2 · Déformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 3 · Petites transformations, problème</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 4 · Comportement, croissance</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Annexes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../teaching/mecencli/annexe-outils-math.html" class="sidebar-item-text sidebar-link">
@@ -510,9 +596,11 @@ window.Quarto = {
     <h2 id="toc-title">Sur cette page</h2>
    
   <ul class="collapse">
-  <li><a href="#petites-transformations-élasticité-linéaire" id="toc-petites-transformations-élasticité-linéaire" class="nav-link active" data-scroll-target="#petites-transformations-élasticité-linéaire">Petites transformations&nbsp;: élasticité linéaire</a></li>
+  <li><a href="#avant-les-modèles-lire-une-courbe-dessai" id="toc-avant-les-modèles-lire-une-courbe-dessai" class="nav-link active" data-scroll-target="#avant-les-modèles-lire-une-courbe-dessai">Avant les modèles&nbsp;: lire une courbe d’essai</a></li>
+  <li><a href="#petites-transformations-élasticité-linéaire" id="toc-petites-transformations-élasticité-linéaire" class="nav-link" data-scroll-target="#petites-transformations-élasticité-linéaire">Petites transformations&nbsp;: élasticité linéaire</a></li>
+  <li><a href="#viscoélasticité-le-temps-compte" id="toc-viscoélasticité-le-temps-compte" class="nav-link" data-scroll-target="#viscoélasticité-le-temps-compte">Viscoélasticité&nbsp;: le temps compte</a></li>
   <li><a href="#grandes-transformations-deux-familles-de-comportement" id="toc-grandes-transformations-deux-familles-de-comportement" class="nav-link" data-scroll-target="#grandes-transformations-deux-familles-de-comportement">Grandes transformations&nbsp;: deux familles de comportement</a></li>
-  <li><a href="#hyperélasticité" id="toc-hyperélasticité" class="nav-link" data-scroll-target="#hyperélasticité">Hyperélasticité</a></li>
+  <li><a href="#hyperelasticite" id="toc-hyperelasticite" class="nav-link" data-scroll-target="#hyperelasticite">Hyperélasticité</a></li>
   <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
   <li><a href="#pour-vérifier" id="toc-pour-vérifier" class="nav-link" data-scroll-target="#pour-vérifier">Pour vérifier</a></li>
   </ul>
@@ -530,7 +618,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Élasticité linéaire et symétries matérielles, viscoélasticité, grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres).
+    Lire une courbe d’essai, élasticité linéaire et symétries matérielles, viscoélasticité (fluage, relaxation, hystérésis), grandes transformations, courbe en J des tissus conjonctifs, hyperélasticité (néo-hookéen, Mooney-Rivlin, modèles exponentiels, fibres).
   </div>
 </div>
 
@@ -548,6 +636,82 @@ window.Quarto = {
 
 
 <p>La loi de comportement relie contraintes et déformations&nbsp;: c’est l’équivalent de la raideur <span class="math inline">\(k\)</span> du ressort. Elle est propre à chaque matériau, et c’est souvent ce que l’on cherche à <strong>mesurer</strong>.</p>
+<div class="objectifs">
+<p>À la fin de ce chapitre, vous savez&nbsp;:</p>
+<ul>
+<li>lire une courbe d’essai et y reconnaître élasticité, non-linéarité, viscoélasticité, anisotropie et hystérésis ;</li>
+<li>écrire la loi de Hooke et relier le nombre de paramètres aux symétries du matériau ;</li>
+<li>décrire fluage, relaxation et hystérésis avec des modèles à ressorts et amortisseurs ;</li>
+<li>expliquer la courbe en J des tissus conjonctifs et la construction d’une loi hyperélastique (invariants, fibres) ;</li>
+<li>distinguer «&nbsp;ajuster une courbe&nbsp;» et «&nbsp;identifier une loi de comportement&nbsp;».</li>
+</ul>
+</div>
+<section id="avant-les-modèles-lire-une-courbe-dessai" class="level2">
+<h2 class="anchored" data-anchor-id="avant-les-modèles-lire-une-courbe-dessai">Avant les modèles&nbsp;: lire une courbe d’essai</h2>
+<p>Une loi de comportement est d’abord une façon de <strong>résumer des observations</strong>. Avant d’écrire la moindre équation, on regarde ce que fait le tissu lors d’un essai, en se posant cinq questions&nbsp;:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">Si oui, le tissu est…</th>
+<th style="text-align: left;">Ce que l’on voit sur la courbe</th>
+<th style="text-align: left;">Exemple</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Revient-il à sa forme initiale quand on le décharge ?</td>
+<td style="text-align: left;"><strong>élastique</strong></td>
+<td style="text-align: left;">la courbe de décharge revient à l’origine</td>
+<td style="text-align: left;">peau, artère (sous charge modérée)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">La raideur change-t-elle avec la déformation ?</td>
+<td style="text-align: left;"><strong>non linéaire</strong></td>
+<td style="text-align: left;">la pente <span class="math inline">\(\mathrm{d}\sigma/\mathrm{d}\varepsilon\)</span> varie&nbsp;: courbe en J</td>
+<td style="text-align: left;">tendon, peau, vaisseau</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">La réponse dépend-elle du temps ou de la vitesse ?</td>
+<td style="text-align: left;"><strong>viscoélastique</strong></td>
+<td style="text-align: left;">fluage, relaxation, courbe plus raide si on va vite</td>
+<td style="text-align: left;">cartilage, disque intervertébral</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dépend-elle de la direction de traction ?</td>
+<td style="text-align: left;"><strong>anisotrope</strong></td>
+<td style="text-align: left;">deux courbes différentes selon l’orientation</td>
+<td style="text-align: left;">tendon, muscle, paroi artérielle</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Charge et décharge suivent-elles le même chemin ?</td>
+<td style="text-align: left;"><strong>dissipatif</strong> (hystérésis)</td>
+<td style="text-align: left;">une boucle ; son aire = énergie dissipée par cycle</td>
+<td style="text-align: left;">la plupart des tissus mous</td>
+</tr>
+</tbody>
+</table>
+<p>Un même tissu coche souvent <strong>plusieurs</strong> cases&nbsp;: un tendon est non linéaire, anisotrope et viscoélastique. Le modèle à choisir dépend de la question posée&nbsp;: pour une marche lente sur un os, l’élasticité linéaire isotrope suffit souvent ; pour la paroi d’un anévrisme, il faut au moins la non-linéarité et l’anisotropie.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Ajuster une courbe n’est pas identifier un matériau
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Une loi à plusieurs paramètres peut presque toujours <strong>épouser</strong> une courbe d’essai. Cela ne prouve pas qu’elle décrit le tissu&nbsp;: il faut qu’elle prédise aussi d’<strong>autres</strong> essais (une autre direction, un autre type de chargement, une autre vitesse) avec les <strong>mêmes</strong> paramètres, et que ces paramètres aient un sens physique (raideur des fibres, fraction de collagène…). Deux jeux de paramètres très différents peuvent ajuster aussi bien la même courbe&nbsp;: on dit que l’identification est <strong>mal posée</strong>.</p>
+</div>
+</div>
+</section>
 <section id="petites-transformations-élasticité-linéaire" class="level2">
 <h2 class="anchored" data-anchor-id="petites-transformations-élasticité-linéaire">Petites transformations&nbsp;: élasticité linéaire</h2>
 <p>En petites transformations, le plus simple est une relation <strong>linéaire</strong> entre <span class="math inline">\(\tens{\sigma}\)</span> et <span class="math inline">\(\tens{\varepsilon}\)</span> (loi de Hooke généralisée)&nbsp;:</p>
@@ -597,11 +761,12 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>Dans le cas isotrope, la loi s’écrit aussi de façon compacte&nbsp;:</p>
+<p>Dans le cas isotrope, avec le module d’Young <span class="math inline">\(E\)</span> et le coefficient de Poisson <span class="math inline">\(\nu\)</span> (<a href="../../teaching/mecencli/05-probleme-mecanique.html#module-young">chapitre 5</a>), la loi s’écrit de façon compacte&nbsp;:</p>
 <p><span class="math display">\[
 \tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id .
 \]</span></p>
 <p>Une traction selon <span class="math inline">\(x\)</span> allonge selon <span class="math inline">\(x\)</span> et raccourcit selon <span class="math inline">\(y\)</span> et <span class="math inline">\(z\)</span> (effet Poisson), sans glissement.</p>
+<p>Comme pour le ressort (<span class="text-nowrap"><span class="math inline">\(\tfrac12 k x^2\)</span>),</span> l’énergie élastique stockée par unité de volume vaut <span class="math inline">\(\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}\)</span> (produit «&nbsp;:&nbsp;» rappelé dans l’<a href="../../teaching/mecencli/annexe-outils-math.html">annexe</a>). C’est cette énergie qui sert de point de départ en grandes transformations (<a href="#hyperelasticite">plus bas</a>).</p>
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -612,7 +777,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Le <a href="../../teaching/mecencli/playground.html#loi-de-comportement">playground</a> applique cette loi&nbsp;: choisissez <span class="math inline">\(E\)</span> et <span class="text-nowrap"><span class="math inline">\(\nu\)</span>,</span> imposez <span class="math inline">\(\tens{\sigma}\)</span> ou <span class="text-nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> et regardez l’échantillon se déformer (contraintes planes).</p>
+<p>Le <a href="../../teaching/mecencli/labo.html#loi-de-comportement">labo numérique</a> applique cette loi&nbsp;: choisissez <span class="math inline">\(E\)</span> et <span class="text-nowrap"><span class="math inline">\(\nu\)</span>,</span> imposez <span class="math inline">\(\tens{\sigma}\)</span> ou <span class="text-nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> et regardez l’échantillon se déformer (contraintes planes).</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -628,14 +793,80 @@ window.Quarto = {
 <p>Le matériau a des <strong>directions naturelles</strong> (fibres, couches, axe de l’os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors «&nbsp;tourner&nbsp;» la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.</p>
 </div>
 </div>
-<section id="viscoélasticité" class="level3">
-<h3 class="anchored" data-anchor-id="viscoélasticité">Viscoélasticité</h3>
-<p>Les tissus biologiques dissipent de l’énergie&nbsp;: leur réponse dépend de la <strong>vitesse</strong> de chargement (fluage, relaxation, hystérésis). Le modèle le plus simple ajoute un terme proportionnel à la vitesse de déformation&nbsp;:</p>
+</section>
+<section id="viscoélasticité-le-temps-compte" class="level2">
+<h2 class="anchored" data-anchor-id="viscoélasticité-le-temps-compte">Viscoélasticité&nbsp;: le temps compte</h2>
+<p>Les tissus biologiques sont gorgés d’eau et faits de réseaux qui se réorganisent&nbsp;: leur réponse dépend du <strong>temps</strong> et de la <strong>vitesse</strong> de chargement. Trois observations la caractérisent&nbsp;:</p>
+<ul>
+<li>le <strong>fluage</strong>&nbsp;: sous une contrainte constante, la déformation continue d’augmenter (un disque intervertébral se tasse au cours de la journée) ;</li>
+<li>la <strong>relaxation</strong>&nbsp;: sous une déformation constante, la contrainte diminue (une peau étirée par un expanseur «&nbsp;se détend&nbsp;») ;</li>
+<li>l’<strong>hystérésis</strong>&nbsp;: en charge–décharge, la courbe forme une boucle dont l’aire est l’énergie dissipée ; le tissu paraît plus <strong>raide</strong> si on le charge plus <strong>vite</strong> (un choc).</li>
+</ul>
+<p>En petites transformations, le modèle le plus simple ajoute à l’élasticité un terme proportionnel à la <strong>vitesse de déformation</strong>&nbsp;:</p>
 <p><span class="math display">\[
 \tens{\sigma} = \underbrace{\mathbb{C} : \tens{\varepsilon}}_{\text{élasticité}} + \underbrace{\mathbb{V} : \dot{\tens{\varepsilon}}}_{\text{viscosité}} ,
 \]</span></p>
-<p>où <span class="math inline">\(\dot{\tens{\varepsilon}}\)</span> est la vitesse de déformation ; souvent, la viscosité se résume à un seul nombre&nbsp;: <span class="text-nowrap"><span class="math inline">\(\mathbb{V} \to \eta\)</span>.</span></p>
-</section>
+<p>où <span class="text-nowrap"><span class="math inline">\(\dot{\tens{\varepsilon}} = \mathrm{d}\tens{\varepsilon}/\mathrm{d}t\)</span> ;</span> souvent, la viscosité se résume à un seul nombre&nbsp;: <span class="text-nowrap"><span class="math inline">\(\mathbb{V} \to \eta\)</span>.</span> En une dimension, on raisonne avec des <strong>ressorts</strong> (raideur <span class="text-nowrap"><span class="math inline">\(E\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma = E\,\varepsilon\)</span>)</span> et des <strong>amortisseurs</strong> (viscosité <span class="text-nowrap"><span class="math inline">\(\eta\)</span>&nbsp;:</span> <span class="text-nowrap"><span class="math inline">\(\sigma = \eta\,\dot\varepsilon\)</span>),</span> associés en parallèle ou en série&nbsp;:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Modèle</th>
+<th style="text-align: left;">Association</th>
+<th style="text-align: left;">Équation</th>
+<th style="text-align: left;">Temps caractéristique</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Kelvin–Voigt</td>
+<td style="text-align: left;">ressort ∥ amortisseur</td>
+<td style="text-align: left;"><span class="math inline">\(\sigma = E\,\varepsilon + \eta\,\dot\varepsilon\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau = \eta/E\)</span> (fluage)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Maxwell</td>
+<td style="text-align: left;">ressort — amortisseur en série</td>
+<td style="text-align: left;"><span class="math inline">\(\dot\varepsilon = \dot\sigma/E + \sigma/\eta\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau = \eta/E\)</span> (relaxation)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Zener (solide standard)</td>
+<td style="text-align: left;">ressort <span class="math inline">\(E_\infty\)</span> ∥ (ressort <span class="math inline">\(E_1\)</span> — amortisseur <span class="text-nowrap"><span class="math inline">\(\eta\)</span>)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma + \tau\,\dot\sigma = E_\infty\,\varepsilon + (E_\infty + E_1)\,\tau\,\dot\varepsilon\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tau = \eta/E_1\)</span></td>
+</tr>
+</tbody>
+</table>
+<div class="meca" data-widget="viscoelasticite">
+<p><strong>À essayer.</strong> Comparez le fluage des trois modèles&nbsp;: seul Maxwell s’écoule sans fin (un fluide). En relaxation, Kelvin–Voigt ne relaxe pas, Zener relaxe jusqu’à <span class="text-nowrap"><span class="math inline">\(E_\infty\,\varepsilon_0\)</span>.</span> En cycles, faites varier la vitesse&nbsp;: pour Zener, la boucle (énergie dissipée) est la plus grosse quand <span class="text-nowrap"><span class="math inline">\(\omega\,\tau \approx 1\)</span>,</span> c’est-à-dire pour une période d’environ <span class="text-nowrap"><span class="math inline">\(2\pi\tau\)</span> ;</span> pour Kelvin–Voigt, elle grossit sans limite avec la vitesse.</p>
+</div>
+<p>Le modèle de Zener est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques (de la seconde à l’heure&nbsp;: réorganisation du réseau, écoulement de l’eau) ; on combine alors plusieurs branches, ou l’on utilise la <strong>poroélasticité</strong> (un squelette solide traversé par un fluide), très utilisée pour le cartilage.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Calcul&nbsp;: le fluage du modèle de Kelvin–Voigt
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>On impose <span class="math inline">\(\sigma(t) = \sigma_0\)</span> pour <span class="text-nowrap"><span class="math inline">\(t &gt; 0\)</span>,</span> avec <span class="text-nowrap"><span class="math inline">\(\varepsilon(0) = 0\)</span>.</span> L’équation <span class="math inline">\(\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0\)</span> est linéaire du premier ordre&nbsp;:</p>
+<p><span class="math display">\[
+\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}.
+\]</span></p>
+<p>Au bout de <span class="text-nowrap"><span class="math inline">\(\tau\)</span>,</span> on a atteint 63 % de la déformation finale ; au bout de <span class="text-nowrap"><span class="math inline">\(3\tau\)</span>,</span> 95 %.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="grandes-transformations-deux-familles-de-comportement" class="level2">
 <h2 class="anchored" data-anchor-id="grandes-transformations-deux-familles-de-comportement">Grandes transformations&nbsp;: deux familles de comportement</h2>
@@ -661,9 +892,9 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="hyperélasticité" class="level2">
-<h2 class="anchored" data-anchor-id="hyperélasticité">Hyperélasticité</h2>
-<p>Écrire directement <span class="math inline">\(\tens{\sigma}(\tens{e})\)</span> est compliqué. On part plutôt de l’<strong>énergie élastique</strong> stockée par unité de volume, <span class="math inline">\(\psi(\tens{e})\)</span> — l’équivalent de <span class="math inline">\(\tfrac12 k x^2\)</span> pour le ressort. Les contraintes s’obtiennent en <strong>dérivant</strong> cette énergie par rapport à la déformation (comme <span class="text-nowrap"><span class="math inline">\(F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx\)</span>).</span></p>
+<section id="hyperelasticite" class="level2">
+<h2 class="anchored" data-anchor-id="hyperelasticite">Hyperélasticité</h2>
+<p>Écrire directement <span class="math inline">\(\tens{\sigma}(\tens{e})\)</span> est compliqué. On part plutôt de l’<strong>énergie élastique</strong> stockée par unité de volume (de la configuration de référence), <span class="math inline">\(\psi\)</span> — l’équivalent de <span class="math inline">\(\tfrac12 k x^2\)</span> pour le ressort. Les contraintes s’obtiennent en <strong>dérivant</strong> cette énergie par rapport à la déformation (comme <span class="text-nowrap"><span class="math inline">\(F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx\)</span>).</span> Cette dérivée donne une contrainte rapportée à la configuration de <strong>référence</strong> — en traction simple, la contrainte <strong>nominale</strong> <span class="math inline">\(F/S_0\)</span> (voir le calcul plus bas) — et non directement <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>.</span></p>
 <p>Si le matériau est <strong>isotrope</strong>, <span class="math inline">\(\psi\)</span> ne dépend que des <strong>invariants</strong> de <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> des combinaisons qui ne changent pas quand on tourne le repère&nbsp;:</p>
 <p><span class="math display">\[
 \begin{aligned}
@@ -672,42 +903,129 @@ I_2 &amp;= \tfrac12\left[(\tr\tens{C})^2 - \tr(\tens{C}^2)\right], \\
 I_3 &amp;= \det\tens{C} = J^2 .
 \end{aligned}
 \]</span></p>
-<p>Au repos, <span class="math inline">\(I_1 = I_2 = 3\)</span> et <span class="text-nowrap"><span class="math inline">\(I_3 = 1\)</span>.</span> Quelques modèles classiques&nbsp;:</p>
+<p>Au repos, <span class="math inline">\(I_1 = I_2 = 3\)</span> et <span class="text-nowrap"><span class="math inline">\(I_3 = 1\)</span>.</span></p>
+<section id="séparer-la-forme-et-le-volume" class="level3">
+<h3 class="anchored" data-anchor-id="séparer-la-forme-et-le-volume">Séparer la forme et le volume</h3>
+<p>Les tissus mous sont presque incompressibles. On sépare donc le changement de <strong>volume</strong>, mesuré par <span class="text-nowrap"><span class="math inline">\(J\)</span>,</span> du changement de <strong>forme</strong>, mesuré par les invariants <strong>isochores</strong>&nbsp;:</p>
+<p><span class="math display">\[
+\bar I_1 = J^{-2/3}\,I_1, \qquad \bar I_2 = J^{-4/3}\,I_2 .
+\]</span></p>
+<p>Un simple gonflement uniforme (<span class="text-nowrap"><span class="math inline">\(\tens{F} = \alpha\,\Id\)</span>)</span> ne les change pas (ils restent égaux à 3)&nbsp;: ils ne voient que la forme. Ce n’est pas un détail. Avec <span class="math inline">\(I_1\)</span> au lieu de <span class="text-nowrap"><span class="math inline">\(\bar I_1\)</span>,</span> le terme <span class="math inline">\(c_1\,(I_1 - 3)\)</span> réagirait aussi au volume, et l’état de référence ne serait plus libre de contraintes&nbsp;: au repos, ce terme produirait une traction égale dans toutes les directions, de <span class="math inline">\(2\,c_1\)</span> au lieu de 0.</p>
+<p>Quelques modèles classiques&nbsp;:</p>
 <div class="tabset-margin-container"></div><div class="panel-tabset">
 <ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">Néo-hookéen</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Mooney-Rivlin</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-3-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-3" role="tab" aria-controls="tabset-1-3" aria-selected="false" href="">Tissus conjonctifs</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-4-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-4" role="tab" aria-controls="tabset-1-4" aria-selected="false" href="">Avec des fibres</a></li></ul>
 <div class="tab-content">
 <div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
 <p><span class="math display">\[
-\psi = \underbrace{c_1\,(I_1 - 3)}_{\text{étirement}} + \underbrace{K\,(J - 1)^2}_{\text{changement de volume}} .
+\psi = \underbrace{c_1\,(\bar I_1 - 3)}_{\text{forme}} + \underbrace{K\,(J - 1)^2}_{\text{volume}} .
 \]</span></p>
-<p>Avec <span class="text-nowrap"><span class="math inline">\(K \gg c_1\)</span>,</span> changer de volume coûte très cher&nbsp;: le matériau est <strong>quasi incompressible</strong>. (Il existe plusieurs variantes du terme de volume.)</p>
+<p><span class="math inline">\(c_1\)</span> et <span class="math inline">\(K\)</span> sont en pascals&nbsp;: <span class="math inline">\(c_1\)</span> fixe la raideur en cisaillement (<span class="text-nowrap"><span class="math inline">\(\mu = 2\,c_1\)</span>,</span> voir le calcul plus bas), <span class="math inline">\(K\)</span> le coût d’un changement de volume. Avec <span class="text-nowrap"><span class="math inline">\(K \gg c_1\)</span>,</span> changer de volume coûte très cher&nbsp;: le matériau est <strong>quasi incompressible</strong>. (Il existe plusieurs variantes du terme de volume.)</p>
 </div>
 <div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
 <p><span class="math display">\[
-\psi = \sum_{i,j} c_{ij}\,(I_1 - 3)^i\,(I_2 - 3)^j + K\,(J - 1)^2 ,
+\psi = \sum_{i,j} c_{ij}\,(\bar I_1 - 3)^i\,(\bar I_2 - 3)^j + K\,(J - 1)^2 ,
 \]</span></p>
 <p>plus souple pour décrire les élastomères ; même hypothèse de quasi-incompressibilité.</p>
 </div>
 <div id="tabset-1-3" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-3-tab">
 <p>La rigidification en «&nbsp;J&nbsp;» s’obtient avec une <strong>exponentielle</strong>, par exemple&nbsp;:</p>
 <p><span class="math display">\[
-\psi = \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(I_1 - 3)\big) - 1\right] + K\,(J - 1)^2 .
+\psi = \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_1 - 3)\big) - 1\right] + K\,(J - 1)^2 .
 \]</span></p>
-<p>Il existe beaucoup de variantes&nbsp;: <span class="text-nowrap"><span class="math inline">\((I_1 - 3)^2\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(I_2\)</span>…</span> dans l’exponentielle.</p>
+<p><span class="math inline">\(k_1\)</span> (en pascals) fixe la raideur, <span class="math inline">\(k_2\)</span> (sans dimension) la rapidité de la rigidification&nbsp;: plus <span class="math inline">\(k_2\)</span> est grand, plus le J est marqué. Il existe beaucoup de variantes&nbsp;: <span class="text-nowrap"><span class="math inline">\((\bar I_1 - 3)^2\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\bar I_2\)</span>…</span> dans l’exponentielle.</p>
 </div>
 <div id="tabset-1-4" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-4-tab">
-<p>Si le tissu contient des fibres orientées selon <span class="text-nowrap"><span class="math inline">\(\vect{a}_0\)</span>,</span> il est <strong>anisotrope</strong>. On ajoute un invariant qui mesure l’étirement <span class="math inline">\(\lambda_f\)</span> <strong>dans la direction des fibres</strong>&nbsp;:</p>
+<p>Si le tissu contient des fibres orientées selon le vecteur <strong>unitaire</strong> <span class="math inline">\(\vect{a}_0\)</span> (défini dans la configuration de référence), il est <strong>anisotrope</strong>. On ajoute un invariant qui mesure l’étirement <span class="math inline">\(\lambda_f\)</span> <strong>dans la direction des fibres</strong>&nbsp;:</p>
 <p><span class="math display">\[
-I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
+I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-2/3}\,I_4 \quad (= \lambda_f^2 \text{ si } J = 1),
 \]</span></p>
-<p>et, par exemple (modèle de Gasser-Ogden-Holzapfel)&nbsp;:</p>
+<p>puis un terme d’énergie des fibres, souvent une exponentielle de <span class="math inline">\((\bar I_4 - 1)^2\)</span> pour retrouver la courbe en J. Ce terme n’agit qu’en tension (<span class="text-nowrap"><span class="math inline">\(\bar I_4 &gt; 1\)</span>)&nbsp;:</span> une fibre comprimée flambe et ne porte presque rien.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pour aller plus loin&nbsp;: les modèles HGO et GOH
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Le modèle de Holzapfel-Gasser-Ogden (HGO) s’écrit par exemple</p>
 <p><span class="math display">\[
-\psi = c_1\,(I_1 - 3) + \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(I_4 - 1)^2\big) - 1\right] + K\,(J - 1)^2 ,
+\psi = c_1\,(\bar I_1 - 3) + \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_4 - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
 \]</span></p>
-<p>le terme des fibres n’agissant qu’en tension (<span class="text-nowrap"><span class="math inline">\(I_4 &gt; 1\)</span>).</span> En pratique, on utilise souvent les versions «&nbsp;isochores&nbsp;» des invariants.</p>
+<p>Une variante (modèle de Gasser-Ogden-Holzapfel, ou GOH) tient compte en plus de la <strong>dispersion</strong> des orientations des fibres.</p>
+<p><strong><span class="math inline">\(\bar I_4\)</span> ou <span class="text-nowrap"><span class="math inline">\(I_4\)</span> ?</span></strong> Ici le matériau est quasi incompressible (<span class="text-nowrap"><span class="math inline">\(K \gg c_1\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(J \approx 1\)</span>)&nbsp;:</span> <span class="math inline">\(\bar I_4 \approx I_4\)</span> et le choix ne change presque rien. Mais si le volume peut vraiment changer, l’invariant isochore <span class="math inline">\(\bar I_4\)</span> pose problème&nbsp;: il ne voit pas l’allongement des fibres dû au changement de volume. Une sphère renforcée de fibres, sous une pression uniforme, se dilaterait alors comme un matériau isotrope, sans que les fibres la retiennent dans leur direction. On utilise dans ce cas l’invariant complet <span class="math inline">\(I_4\)</span> dans le terme des fibres (Sansour, 2008 ; Vergori et al., 2013).</p>
 </div>
 </div>
 </div>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Calcul&nbsp;: de l’énergie à la courbe de traction (néo-hookéen incompressible)
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>En traction simple selon <span class="text-nowrap"><span class="math inline">\(x\)</span>,</span> un matériau incompressible (<span class="text-nowrap"><span class="math inline">\(J = 1\)</span>,</span> donc <span class="text-nowrap"><span class="math inline">\(\bar I_1 = I_1\)</span>)</span> s’allonge de <span class="math inline">\(\lambda\)</span> et s’amincit de <span class="math inline">\(1/\sqrt{\lambda}\)</span> dans les deux autres directions&nbsp;:</p>
+<p><span class="math display">\[
+I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 + \frac{2}{\lambda} - 3\right).
+\]</span></p>
+<p>Pour allonger l’échantillon (longueur <span class="text-nowrap"><span class="math inline">\(L_0\)</span>,</span> section <span class="text-nowrap"><span class="math inline">\(S_0\)</span>)</span> de <span class="text-nowrap"><span class="math inline">\(\mathrm{d}\ell = L_0\,\mathrm{d}\lambda\)</span>,</span> la force <span class="math inline">\(F\)</span> fournit le travail <span class="text-nowrap"><span class="math inline">\(F\,L_0\,\mathrm{d}\lambda\)</span>,</span> soit <span class="math inline">\((F/S_0)\,\mathrm{d}\lambda\)</span> par unité de volume initial. La dérivée <span class="math inline">\(\mathrm{d}\psi/\mathrm{d}\lambda\)</span> est donc la contrainte <strong>nominale</strong>&nbsp;:</p>
+<p><span class="math display">\[
+\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = 2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right),
+\qquad
+\sigma_{\text{vraie}} = \lambda\,\sigma_{\text{nom}} = 2\,c_1\left(\lambda^2 - \frac{1}{\lambda}\right).
+\]</span></p>
+<p>En petites déformations (<span class="text-nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>),</span> <span class="text-nowrap"><span class="math inline">\(\sigma \simeq 6\,c_1\,\varepsilon\)</span>&nbsp;:</span> le module d’Young vaut <span class="math inline">\(E = 6\,c_1\)</span> (et le module de cisaillement <span class="text-nowrap"><span class="math inline">\(\mu = 2\,c_1\)</span>).</span> C’est la formule utilisée dans le <a href="../../teaching/mecencli/entrainement/td5-identification.html">TD 5</a>.</p>
+</div>
+</div>
+</div>
+<div class="fil-rouge">
+<p>Cas d’étude&nbsp;: la loi de comportement de la paroi artérielle</p>
+<p>La média et l’adventice contiennent <strong>deux familles de fibres de collagène</strong> enroulées en hélice autour de l’axe du vaisseau, symétriques par rapport à la direction circonférentielle. Dans la base <span class="text-nowrap"><span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span>,</span> leurs directions sont</p>
+<p><span class="math display">\[
+\vect{a}_0 = \cos\beta\,\vect{e}_\theta + \sin\beta\,\vect{e}_z, \qquad \vect{g}_0 = \cos\beta\,\vect{e}_\theta - \sin\beta\,\vect{e}_z,
+\]</span></p>
+<p>où <span class="math inline">\(\beta\)</span> est l’angle des fibres avec la direction circonférentielle (quelques dizaines de degrés, différent dans la média et dans l’adventice).</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/fibres-artere.svg" class="img-fluid figure-img" alt="Un tube vu de côté, couvert de deux familles de lignes croisées en hélice ; à droite, un carré de paroi déroulée avec les vecteurs e_θ vers le haut, e_z vers la droite, a_0 et g_0 inclinés de plus et moins β par rapport à e_θ" width="560"></p>
+<figcaption>Les deux familles de fibres de la paroi artérielle, à <span class="math inline">\(\pm\beta\)</span> de la direction circonférentielle <span class="text-nowrap"><span class="math inline">\(\vect{e}_\theta\)</span>.</span> À droite, la paroi «&nbsp;déroulée&nbsp;»&nbsp;: <span class="math inline">\(\vect{e}_z\)</span> selon l’axe du vaisseau.</figcaption>
+</figure>
+</div>
+<p>Le modèle HGO en tient compte avec un terme de fibres par famille, en plus du terme en <span class="math inline">\(c_1\)</span> de la matrice (l’élastine).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Pour aller plus loin&nbsp;: l’énergie HGO de la paroi
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Avec un invariant par famille, <span class="math inline">\(\bar I_4 = J^{-2/3}\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0\)</span> et <span class="text-nowrap"><span class="math inline">\(\bar I_6 = J^{-2/3}\,\vect{g}_0\cdot\tens{C}\,\vect{g}_0\)</span>&nbsp;:</span></p>
+<p><span class="math display">\[
+\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[\exp\!\big(k_2\,(\bar I_i - 1)^2\big) - 1\right] + K\,(J - 1)^2 .
+\]</span></p>
+</div>
+</div>
+</div>
+<p>On retrouve ainsi les observations&nbsp;: à faible pression, l’élastine (terme en <span class="text-nowrap"><span class="math inline">\(c_1\)</span>)</span> porte la charge et la paroi est souple ; quand les fibres sont recrutées, la paroi se rigidifie fortement — ce qui protège le vaisseau d’une dilatation excessive. Une estimation par l’élasticité linéaire (comme dans le <a href="../../teaching/mecencli/entrainement/td4-artere.html">TD 4</a>) donne les bons ordres de grandeur des contraintes, pas la déformation.</p>
+</div>
+</section>
 </section>
 <section id="à-retenir" class="level2">
 <h2 class="anchored" data-anchor-id="à-retenir">À retenir</h2>
@@ -723,9 +1041,11 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
 <div class="callout-body-container callout-body">
 <ul>
 <li>Petites transformations&nbsp;: <span class="text-nowrap"><span class="math inline">\(\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}\)</span> ;</span> le nombre de paramètres dépend des symétries ; attention à la base du matériau.</li>
-<li>La viscosité ajoute une dépendance à la vitesse.</li>
+<li>Avant les modèles&nbsp;: élasticité, non-linéarité, viscoélasticité, anisotropie, hystérésis se lisent sur les courbes d’essai.</li>
+<li>La viscosité ajoute une dépendance au temps&nbsp;: fluage, relaxation, hystérésis (ressorts et amortisseurs&nbsp;: Kelvin–Voigt, Maxwell, Zener).</li>
+<li>Ajuster une courbe ne suffit pas&nbsp;: une loi identifiée doit prédire d’autres essais.</li>
 <li>Tissus conjonctifs&nbsp;: courbe en J (recrutement des fibres) ; préciser contrainte vraie ou nominale.</li>
-<li>Hyperélasticité&nbsp;: on se donne une énergie <span class="math inline">\(\psi\)</span> des invariants <span class="math inline">\(I_1, I_2, I_3\)</span> (et <span class="math inline">\(I_4\)</span> pour les fibres).</li>
+<li>Hyperélasticité&nbsp;: on se donne une énergie <span class="math inline">\(\psi\)</span> des invariants de <span class="math inline">\(\tens{C}\)</span> — en pratique <span class="text-nowrap"><span class="math inline">\(\bar I_1\)</span>,</span> <span class="math inline">\(\bar I_2\)</span> (la forme), <span class="math inline">\(J\)</span> (le volume) et <span class="math inline">\(\bar I_4\)</span> pour les fibres ; sa dérivée donne une contrainte de référence (la contrainte nominale en traction simple).</li>
 </ul>
 </div>
 </div>
@@ -733,7 +1053,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
 <section id="pour-vérifier" class="level2">
 <h2 class="anchored" data-anchor-id="pour-vérifier">Pour vérifier</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -742,14 +1062,43 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Parce que les fibres de collagène sont initialement <strong>ondulées</strong>&nbsp;: on commence par les déplier, ce qui ne demande presque aucun effort. La raideur augmente à mesure qu’elles deviennent droites et s’étirent.</p>
 </div>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>On étire un ligament par paliers, en attendant à chaque palier. Que voit-on sur la force ?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>À chaque palier, la force monte puis <strong>diminue</strong> (relaxation) avant de se stabiliser&nbsp;: la courbe force–allongement «&nbsp;en escalier&nbsp;» dépend du temps d’attente. Une courbe obtenue à vitesse constante dépend de cette vitesse&nbsp;: il faut toujours la préciser.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Astuce</span>Pour s’entraîner
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../../teaching/mecencli/entrainement/td5-identification.html">TD 5 — identifier une loi de comportement à partir d’un essai de traction</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -758,7 +1107,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>On mesure un mélange de la réponse de la matrice et des fibres, qui dépend de l’angle&nbsp;: les paramètres obtenus ne sont pas ceux du matériau dans sa base naturelle.</p>
 </div>
@@ -1709,20 +2058,23 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 ,
 </div>
   </div>
 </footer>
-<script src="assets/mw-core.js"></script>
-<script src="assets/mw-produit.js"></script>
-<script src="assets/mw-coupure.js"></script>
-<script src="assets/mw-contraintes.js"></script>
-<script src="assets/mw-composantes.js"></script>
-<script src="assets/mw-configurations.js"></script>
-<script src="assets/mw-deformations.js"></script>
-<script src="assets/mw-gradient.js"></script>
-<script src="assets/mw-essais.js"></script>
-<script src="assets/mw-cl.js"></script>
-<script src="assets/mw-materiau.js"></script>
-<script src="assets/mw-courbe.js"></script>
-<script src="assets/mw-etapes.js"></script>
-<script src="assets/mw-playground.js"></script>
+<script>
+(function () {
+  var css = document.querySelector('link[href*="meca-widgets.css"]');
+  var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
+  var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
+    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js"];
+  window.MW_DEFER_START = true;
+  files.forEach(function (f, i) {
+    var s = document.createElement("script");
+    s.src = base + f; s.async = false;
+    if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
 
 
 

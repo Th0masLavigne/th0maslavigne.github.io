@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, transposée, symétrie, trace, déterminant, dérivée et gradient.">
+<meta name="description" content="Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, produit doublement contracté, transposée, symétrie, valeurs propres, trace, déterminant, dérivée, gradient et divergence.">
 
 <title>Annexe — Outils mathématiques – Thomas Lavigne, PhD</title>
 <style>
@@ -37,7 +37,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<link href="../../teaching/mecencli/playground.html" rel="prev">
+<link href="../../teaching/mecencli-slides/seance-4.html" rel="prev">
 <link href="../../resources/images/profile/favicon.png" rel="icon" type="image/png">
 <script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -128,7 +128,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../../resources/style_css_files/styles.css">
 <link rel="stylesheet" href="assets/meca-widgets.css">
 <meta property="og:title" content="Annexe — Outils mathématiques – Thomas Lavigne, PhD">
-<meta property="og:description" content="Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, transposée, symétrie, trace, déterminant, dérivée et gradient.">
+<meta property="og:description" content="Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, produit doublement contracté, transposée, symétrie, valeurs propres, trace, déterminant, dérivée, gradient et divergence.">
 <meta property="og:image" content="https://th0maslavigne.github.io/resources/images/profile/profile_1200.jpg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
 <meta property="og:image:height" content="1600">
@@ -479,18 +479,105 @@ window.Quarto = {
 </li>
       </ul>
   </li>
-        <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
-  <a href="../../teaching/mecencli/playground.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Playground (avec des nombres)</span></a>
-  </div>
-</li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
- <span class="menu-text" id="quarto-sidebar-section-2-label">Annexes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+ <span class="menu-text" id="quarto-sidebar-section-2-label">S’exercer</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
       <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/labo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Labo numérique</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../teaching/mecencli/entrainement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Je m'entraîne (TD)</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Basculer la section: Je m'entraîne (TD)">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td1-contraintes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 1 — Le tendon d’Achille</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td2-deformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 2 — Un patch de peau suivi par trois marqueurs</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 3 — Petites ou grandes transformations ?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td4-artere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 4 — L’artère sous pression</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td5-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 5 — Identifier une loi de comportement</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli/entrainement/td6-concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">TD 6 — La vis dans l’os</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Diaporamas des séances</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 1 · Contraintes</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 2 · Déformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 3 · Petites transformations, problème</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../teaching/mecencli-slides/seance-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Séance 4 · Comportement, croissance</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Annexes</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../../teaching/mecencli/annexe-outils-math.html" class="sidebar-item-text sidebar-link active">
@@ -513,6 +600,7 @@ window.Quarto = {
   <li><a href="#produit-scalaire" id="toc-produit-scalaire" class="nav-link" data-scroll-target="#produit-scalaire">Produit scalaire</a></li>
   <li><a href="#matrices-et-produit-matrice-vecteur" id="toc-matrices-et-produit-matrice-vecteur" class="nav-link" data-scroll-target="#matrices-et-produit-matrice-vecteur">Matrices et produit matrice-vecteur</a></li>
   <li><a href="#transposée-et-symétrie" id="toc-transposée-et-symétrie" class="nav-link" data-scroll-target="#transposée-et-symétrie">Transposée et symétrie</a></li>
+  <li><a href="#valeurs-propres" id="toc-valeurs-propres" class="nav-link" data-scroll-target="#valeurs-propres">Valeurs propres d’une matrice symétrique <span class="math inline">\(2\times2\)</span></a></li>
   <li><a href="#trace-et-déterminant" id="toc-trace-et-déterminant" class="nav-link" data-scroll-target="#trace-et-déterminant">Trace et déterminant</a></li>
   <li><a href="#dérivée-et-gradient" id="toc-dérivée-et-gradient" class="nav-link" data-scroll-target="#dérivée-et-gradient">Dérivée et gradient</a></li>
   </ul>
@@ -530,7 +618,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, transposée, symétrie, trace, déterminant, dérivée et gradient.
+    Vecteurs, norme, produit scalaire, matrices, produit matrice-vecteur, produit doublement contracté, transposée, symétrie, valeurs propres, trace, déterminant, dérivée, gradient et divergence.
   </div>
 </div>
 
@@ -592,6 +680,11 @@ M_{31}V_1 + M_{32}V_2 + M_{33}V_3
 
 </div>
 <p>Le produit de deux matrices suit la même règle&nbsp;: le terme <span class="math inline">\((i,j)\)</span> de <span class="math inline">\(\tens{A}\,\tens{B}\)</span> est la ligne <span class="math inline">\(i\)</span> de <span class="math inline">\(\tens{A}\)</span> «&nbsp;fois&nbsp;» la colonne <span class="math inline">\(j\)</span> de <span class="text-nowrap"><span class="math inline">\(\tens{B}\)</span>.</span> C’est ainsi que l’on calcule <span class="text-nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\,\tens{F}\)</span>.</span></p>
+<p>Le <strong>produit doublement contracté</strong>, noté «&nbsp;:&nbsp;», multiplie deux matrices terme à terme et additionne tout ; le résultat est un nombre&nbsp;:</p>
+<p><span class="math display">\[
+\tens{A} : \tens{B} = \sum_{i,j} A_{ij}\,B_{ij} = A_{xx}B_{xx} + A_{xy}B_{xy} + \dots + A_{zz}B_{zz} .
+\]</span></p>
+<p>Exemple&nbsp;: l’énergie élastique <span class="math inline">\(\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}\)</span> (<a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a>). La loi de Hooke <span class="math inline">\(\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}\)</span> suit la même idée&nbsp;: chaque composante de <span class="math inline">\(\tens{\sigma}\)</span> est une somme de termes «&nbsp;coefficient × composante de <span class="text-nowrap"><span class="math inline">\(\tens{\varepsilon}\)</span>&nbsp;».</span></p>
 </section>
 <section id="transposée-et-symétrie" class="level2">
 <h2 class="anchored" data-anchor-id="transposée-et-symétrie">Transposée et symétrie</h2>
@@ -616,6 +709,21 @@ M_{31}V_1 + M_{32}V_2 + M_{33}V_3
 </div>
 </div>
 </section>
+<section id="valeurs-propres" class="level2">
+<h2 class="anchored" data-anchor-id="valeurs-propres">Valeurs propres d’une matrice symétrique <span class="math inline">\(2\times2\)</span></h2>
+<p>Un <strong>vecteur propre</strong> <span class="math inline">\(\vect{V}\)</span> d’une matrice <span class="math inline">\(\tens{M}\)</span> est une direction que <span class="math inline">\(\tens{M}\)</span> ne fait pas tourner&nbsp;: elle l’allonge ou la raccourcit seulement, <span class="text-nowrap"><span class="math inline">\(\tens{M}\,\vect{V} = s\,\vect{V}\)</span>.</span> Le facteur <span class="math inline">\(s\)</span> est la <strong>valeur propre</strong>. On les trouve en écrivant que <span class="math inline">\(\tens{M} - s\,\Id\)</span> «&nbsp;écrase&nbsp;» une direction, c’est-à-dire <span class="text-nowrap"><span class="math inline">\(\det(\tens{M} - s\,\Id) = 0\)</span>&nbsp;:</span></p>
+<p><span class="math display">\[
+s^2 - (\tr\tens{M})\,s + \det\tens{M} = 0 .
+\]</span></p>
+<p>Pour une matrice symétrique <span class="text-nowrap"><span class="math inline">\(\begin{bmatrix}M_{11} &amp; M_{12}\\ M_{12} &amp; M_{22}\end{bmatrix}\)</span>,</span> les deux racines et la direction du premier vecteur propre sont</p>
+<p><span class="math display">\[
+s_{1,2} = \frac{M_{11} + M_{22}}{2} \pm \sqrt{\left(\frac{M_{11} - M_{22}}{2}\right)^2 + M_{12}^2},
+\qquad
+\tan 2\alpha_1 = \frac{2\,M_{12}}{M_{11} - M_{22}} ,
+\]</span></p>
+<p>où <span class="math inline">\(\alpha_1\)</span> est l’angle du vecteur propre de <span class="math inline">\(s_1\)</span> avec <span class="math inline">\(\vect{e}_x\)</span> (le second lui est perpendiculaire). Vérifications rapides&nbsp;: <span class="math inline">\(s_1 + s_2 = \tr\tens{M}\)</span> et <span class="text-nowrap"><span class="math inline">\(s_1\,s_2 = \det\tens{M}\)</span>.</span></p>
+<p>Dans le cours&nbsp;: les valeurs propres de <span class="math inline">\(\tens{\sigma}\)</span> sont les <strong>contraintes principales</strong> (<a href="../../teaching/mecencli/02-contraintes.html">chapitre 2</a>), celles de <span class="math inline">\(\tens{C}\)</span> les <strong>dilatations principales au carré</strong> <span class="text-nowrap"><span class="math inline">\(\lambda_I^2\)</span>,</span> <span class="math inline">\(\lambda_{II}^2\)</span> (<a href="../../teaching/mecencli/03-deformations.html">chapitre 3</a>, <a href="../../teaching/mecencli/entrainement/td2-deformations.html">TD 2</a>).</p>
+</section>
 <section id="trace-et-déterminant" class="level2">
 <h2 class="anchored" data-anchor-id="trace-et-déterminant">Trace et déterminant</h2>
 <ul>
@@ -637,6 +745,12 @@ f(x + \mathrm{d}x) \simeq f(x) + f'(x)\,\mathrm{d}x .
 (\grad\vect{\phi})_{ij} = \frac{\partial\phi_i}{\partial X_j}.
 \]</span></p>
 <p>Ligne <span class="text-nowrap"><span class="math inline">\(i\)</span>&nbsp;:</span> la composante dérivée ; colonne <span class="text-nowrap"><span class="math inline">\(j\)</span>&nbsp;:</span> la direction dans laquelle on dérive.</p>
+<p>La <strong>divergence</strong> d’un tenseur, utilisée dans l’équilibre (<a href="../../teaching/mecencli/02-contraintes.html">chapitre 2</a>), dérive chaque ligne selon la direction de sa colonne et additionne&nbsp;:</p>
+<p><span class="math display">\[
+(\dive\tens{\sigma})_i = \sum_j \frac{\partial\sigma_{ij}}{\partial x_j}, \qquad\text{par exemple}\quad
+(\dive\tens{\sigma})_x = \frac{\partial\sigma_{xx}}{\partial x} + \frac{\partial\sigma_{xy}}{\partial y} + \frac{\partial\sigma_{xz}}{\partial z} .
+\]</span></p>
+<p>Elle mesure le déséquilibre des efforts sur les faces opposées d’un petit cube&nbsp;: si <span class="math inline">\(\tens{\sigma}\)</span> est le même partout, <span class="text-nowrap"><span class="math inline">\(\dive\tens{\sigma} = \vect{0}\)</span>.</span></p>
 
 
 </section>
@@ -1516,8 +1630,8 @@ f(x + \mathrm{d}x) \simeq f(x) + f'(x)\,\mathrm{d}x .
   </script>
 <nav class="page-navigation" aria-label="Page">
   <div class="nav-page nav-page-previous">
-      <a href="../../teaching/mecencli/playground.html" class="pagination-link" aria-label="Playground (avec des nombres)">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Playground (avec des nombres)</span>
+      <a href="../../teaching/mecencli-slides/seance-4.html" class="pagination-link" aria-label="Séance 4 · Comportement, croissance">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Séance 4 · Comportement, croissance</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
@@ -1579,20 +1693,23 @@ f(x + \mathrm{d}x) \simeq f(x) + f'(x)\,\mathrm{d}x .
 </div>
   </div>
 </footer>
-<script src="assets/mw-core.js"></script>
-<script src="assets/mw-produit.js"></script>
-<script src="assets/mw-coupure.js"></script>
-<script src="assets/mw-contraintes.js"></script>
-<script src="assets/mw-composantes.js"></script>
-<script src="assets/mw-configurations.js"></script>
-<script src="assets/mw-deformations.js"></script>
-<script src="assets/mw-gradient.js"></script>
-<script src="assets/mw-essais.js"></script>
-<script src="assets/mw-cl.js"></script>
-<script src="assets/mw-materiau.js"></script>
-<script src="assets/mw-courbe.js"></script>
-<script src="assets/mw-etapes.js"></script>
-<script src="assets/mw-playground.js"></script>
+<script>
+(function () {
+  var css = document.querySelector('link[href*="meca-widgets.css"]');
+  var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
+  var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
+    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js"];
+  window.MW_DEFER_START = true;
+  files.forEach(function (f, i) {
+    var s = document.createElement("script");
+    s.src = base + f; s.async = false;
+    if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
 
 
 

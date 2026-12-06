@@ -1,0 +1,1920 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange.">
+
+<title>3. Strains – Thomas Lavigne, PhD</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../teaching/mecencli/en/04-petites-transformations.html" rel="next">
+<link href="../../../teaching/mecencli/en/02-contraintes.html" rel="prev">
+<link href="../../../resources/images/profile/favicon.png" rel="icon" type="image/png">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-0ecd045bb0ad759380578e265c22b359.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-7c98f4e7afdd14129ca2a554e1fc0c64.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<script>
+window.MathJax = { tex: { macros: {
+  vect: ["\\vec{#1}", 1],
+  tens: ["\\underline{\\underline{#1}}", 1],
+  Id: "\\underline{\\underline{1}}",
+  trans: ["{}^{t}\\mkern2mu #1", 1],
+  grad: "\\nabla",
+  dive: "\\operatorname{div}",
+  tr: "\\operatorname{tr}"
+} } };
+</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../resources/style_css_files/styles.css">
+<link rel="stylesheet" href="../assets/meca-widgets.css">
+<meta property="og:title" content="3. Strains – Thomas Lavigne, PhD">
+<meta property="og:description" content="Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange.">
+<meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/images/artere-gonflement-en.svg">
+<meta property="og:site_name" content="Thomas Lavigne, PhD">
+<meta property="og:image:alt" content="Two cross-sections of an artery: at rest, a thin ring of radius R and thickness dR is highlighted in the wall; under pressure, the wall is larger and thinner, the ring has radius r and thickness dr. Below, a segment of length L becomes a longer segment of length ℓ.">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          toggle.setAttribute("aria-checked", alternate ? "true" : "false");
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455).
+    // Not run on load: stylesheets are set before first paint there, and
+    // scrolling would undo the scroll to a URL fragment (#14973).
+    // The one pixel nudge keeps the reader where they were.
+    const refreshSafariScrollbar = () => {
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        const scrollY = window.scrollY;
+        window.scrollTo(0, scrollY > 0 ? scrollY - 1 : 1);
+        setTimeout(() => {
+          window.scrollTo(0, scrollY);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      refreshSafariScrollbar();
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Thomas Lavigne, PhD</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../news.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="../../../projects.html">
+ <span class="dropdown-text">Projects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../publications.html">
+ <span class="dropdown-text">Publications &amp; Outreach</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../talks.html">
+ <span class="dropdown-text">Talks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../software.html">
+ <span class="dropdown-text">Software &amp; Open Data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-academia" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Academia</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-academia">    
+        <li>
+    <a class="dropdown-item" href="../../../teaching.html">
+ <span class="dropdown-text">Teaching &amp; Supervision</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../courses.html">
+ <span class="dropdown-text">Course Resources</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../education.html">
+ <span class="dropdown-text">Appointments, Education &amp; Awards</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">CV</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cv">    
+        <li>
+    <a class="dropdown-item" href="../../../resources/documents/cv/thomas_lavigne_cv_2.pdf">
+ <span class="dropdown-text">Academic CV (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../resources/documents/cv/thomas_lavigne_cv_fr.pdf">
+ <span class="dropdown-text">Academic CV (FR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../resources/documents/cv/Narrative_CV_Lavigne.pdf">
+ <span class="dropdown-text">Narrative CV (2025)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Th0masLavigne"> 
+<span class="menu-text"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html"> 
+<span class="menu-text"><iconify-icon role="img" inline="" icon="ion:flame-sharp" aria-label="Icon flame-sharp from ion Iconify.design set." title="Icon flame-sharp from ion Iconify.design set."></iconify-icon></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <button type="button" role="switch" aria-checked="false" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode" aria-label="Toggle dark mode"><i class="bi"></i></button>
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../teaching/mecencli/en/01-introduction.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../../teaching/mecencli/en/03-deformations.html">3. Strains</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Section">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Course home</span></a>
+  </div>
+</li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Chapters</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/01-introduction.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Introduction</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/02-contraintes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Stresses</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/03-deformations.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">3. Strains</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/04-petites-transformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Small transformations</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/05-probleme-mecanique.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. The mechanical problem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/06-comportement.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">6. Constitutive laws</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/07-croissance-remodelage.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">7. Growth and remodelling</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Practice</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/labo.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Numerical lab</span></a>
+  </div>
+</li>
+          <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a href="../../../teaching/mecencli/en/entrainement/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Exercises</span></a>
+            <button type="button" class="sidebar-item-toggle text-start collapsed" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="false" aria-label="Toggle section: Exercises">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
+      </div>
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth2 ">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/entrainement/td1-contraintes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise 1 — The Achilles tendon</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/entrainement/td2-deformations.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise 2 — A patch of skin tracked by three markers</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/entrainement/td3-petites-grandes.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise 3 — Small or large transformations?</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/entrainement/td4-artere.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise 4 — The pressurised artery</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/entrainement/td5-identification.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise 5 — Identifying a constitutive law</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/entrainement/td6-concentration.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Exercise 6 — The screw in bone</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Lecture slides (French)</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli-slides/seance-1.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 1 · Stresses</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli-slides/seance-2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 2 · Strains</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli-slides/seance-3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 3 · Small strains, the problem</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli-slides/seance-4.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Session 4 · Constitutive laws, growth</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Appendix</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+      </div>
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../../../teaching/mecencli/en/annexe-outils-math.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Appendix — Mathematical tools</span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul class="collapse">
+  <li><a href="#reminder-from-the-spring-to-the-solid" id="toc-reminder-from-the-spring-to-the-solid" class="nav-link active" data-scroll-target="#reminder-from-the-spring-to-the-solid">Reminder: from the spring to the solid</a></li>
+  <li><a href="#configurations-and-transformation" id="toc-configurations-and-transformation" class="nav-link" data-scroll-target="#configurations-and-transformation">Configurations and transformation</a></li>
+  <li><a href="#how-do-two-neighbouring-points-move-apart-the-gradient-tensf" id="toc-how-do-two-neighbouring-points-move-apart-the-gradient-tensf" class="nav-link" data-scroll-target="#how-do-two-neighbouring-points-move-apart-the-gradient-tensf">How do two neighbouring points move apart? The gradient <span class="math inline">\(\tens{F}\)</span></a></li>
+  <li><a href="#changes-of-length-the-right-cauchy-green-tensor-tensc" id="toc-changes-of-length-the-right-cauchy-green-tensor-tensc" class="nav-link" data-scroll-target="#changes-of-length-the-right-cauchy-green-tensor-tensc">Changes of length: the right Cauchy-Green tensor <span class="math inline">\(\tens{C}\)</span></a></li>
+  <li><a href="#interpreting-the-terms-of-tensc" id="toc-interpreting-the-terms-of-tensc" class="nav-link" data-scroll-target="#interpreting-the-terms-of-tensc">Interpreting the terms of <span class="math inline">\(\tens{C}\)</span></a></li>
+  <li><a href="#principal-directions-and-volume" id="toc-principal-directions-and-volume" class="nav-link" data-scroll-target="#principal-directions-and-volume">Principal directions and volume</a></li>
+  <li><a href="#the-green-lagrange-tensor" id="toc-the-green-lagrange-tensor" class="nav-link" data-scroll-target="#the-green-lagrange-tensor">The Green-Lagrange tensor</a></li>
+  <li><a href="#key-points" id="toc-key-points" class="nav-link" data-scroll-target="#key-points">Key points</a></li>
+  <li><a href="#check-your-understanding" id="toc-check-your-understanding" class="nav-link" data-scroll-target="#check-your-understanding">Check your understanding</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../../teaching/mecencli/en/01-introduction.html">Chapters</a></li><li class="breadcrumb-item"><a href="../../../teaching/mecencli/en/03-deformations.html">3. Strains</a></li></ol></nav>
+<div class="quarto-title">
+<h1 class="title">3. Strains</h1>
+<p class="subtitle lead">Describing a change of shape</p>
+</div>
+
+<div>
+  <div class="description">
+    Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="objectifs">
+<p>By the end of this chapter, you can:</p>
+<ul>
+<li>describe a change of shape with the transformation <span class="text-nowrap"><span class="math inline">\(\vect{\phi}\)</span>,</span> the displacement <span class="math inline">\(\vect{u}\)</span> and the gradient <span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>;</span></li>
+<li>explain why <span class="math inline">\(\tens{F}\)</span> contains rotations whereas <span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F}\)</span> does not;</li>
+<li>interpret each term of <span class="math inline">\(\tens{C}\)</span> (stretches, shears) and compute the change of volume <span class="text-nowrap"><span class="math inline">\(J\)</span>;</span></li>
+<li>compute the stretches of an arterial wall that inflates.</li>
+</ul>
+</div>
+<section id="reminder-from-the-spring-to-the-solid" class="level2">
+<h2 class="anchored" data-anchor-id="reminder-from-the-spring-to-the-solid">Reminder: from the spring to the solid</h2>
+<p>For a spring, the force needed to hold it stretched is <span class="math inline">\(\vect{F} = k\,(\vect{x} - \vect{x}_0)\)</span> (the spring itself pulls the opposite way): it is proportional to the <strong>deviation from the equilibrium position</strong>. For a solid:</p>
+<ul>
+<li>the force becomes the <strong>stress</strong>: <span class="text-nowrap"><span class="math inline">\(\vect{F} \;\to\; \tens{\sigma}\)</span>,</span> with <span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span> and <span class="math inline">\(\vect{F} = \iint \tens{\sigma}\cdot\vect{n}\,\mathrm{d}S\)</span> (<a href="../../../teaching/mecencli/en/02-contraintes.html">chapter 2</a>);</li>
+<li>the elongation becomes the <strong>strain</strong>: <span class="math inline">\(\vect{x} - \vect{x}_0 \;\to\; \tens{C}\)</span> or <span class="math inline">\(\tens{\varepsilon}\)</span> (this chapter and the next).</li>
+</ul>
+</section>
+<section id="configurations-and-transformation" class="level2">
+<h2 class="anchored" data-anchor-id="configurations-and-transformation">Configurations and transformation</h2>
+<p>We compare two states of the body:</p>
+<ul>
+<li>the <strong>reference configuration</strong> (undeformed): a material point is located by <span class="text-nowrap"><span class="math inline">\(\vect{X}\)</span>,</span> in the basis <span class="text-nowrap"><span class="math inline">\((\vect{E}_x, \vect{E}_y, \vect{E}_z)\)</span>;</span></li>
+<li>the <strong>current configuration</strong> (deformed): the same point is at <span class="text-nowrap"><span class="math inline">\(\vect{x}\)</span>,</span> in the basis <span class="text-nowrap"><span class="math inline">\((\vect{e}_x, \vect{e}_y, \vect{e}_z)\)</span>.</span></li>
+</ul>
+<p>The <strong>transformation</strong> <span class="math inline">\(\vect{\phi}\)</span> sends each point of the reference onto its current position:</p>
+<p><span class="math display">\[
+\vect{x} = \vect{\phi}(\vect{X}, t).
+\]</span></p>
+<p>The <strong>displacement</strong> of a point is <span class="text-nowrap"><span class="math inline">\(\vect{u} = \vect{x} - \vect{X}\)</span>.</span></p>
+<div class="meca" data-widget="configurations">
+<p><strong>Try it.</strong> Compare the three buttons: with a translation or a rotation, the grid drawn on the material remains a grid of identical squares; with a deformation, it bends. Move <span class="text-nowrap"><span class="math inline">\(X\)</span>:</span> the small neighbouring square becomes a parallelogram that differs from place to place, described by <span class="math inline">\(\tens{F}(X)\)</span> (next section).</p>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>The displacement is not enough to measure a deformation
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\vect{u}\)</span> also contains <strong>rigid-body motions</strong> (translations and rotations), which do not deform the material. We need a tool that only sees changes of <strong>lengths</strong> and <strong>angles</strong>.</p>
+</div>
+</div>
+</section>
+<section id="how-do-two-neighbouring-points-move-apart-the-gradient-tensf" class="level2">
+<h2 class="anchored" data-anchor-id="how-do-two-neighbouring-points-move-apart-the-gradient-tensf">How do two neighbouring points move apart? The gradient <span class="math inline">\(\tens{F}\)</span></h2>
+<p>Consider two neighbouring points, separated by <span class="math inline">\(\Delta\vect{X} = \vect{X}' - \vect{X}\)</span> in the reference and by <span class="math inline">\(\Delta\vect{x} = \vect{x}' - \vect{x}\)</span> in the current configuration:</p>
+<p><span class="math display">\[
+\Delta\vect{x} = \vect{\phi}(\vect{X} + \Delta\vect{X}) - \vect{\phi}(\vect{X}).
+\]</span></p>
+<p>This is exactly the situation of the derivative, <span class="text-nowrap"><span class="math inline">\(f'(x) = \lim\limits_{\mathrm{d}x\to 0} \dfrac{f(x+\mathrm{d}x) - f(x)}{\mathrm{d}x}\)</span>:</span> when the points are very close,</p>
+<p><span class="math display">\[
+\Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}
+\qquad\text{with}\qquad
+\tens{F} = \grad\vect{\phi} =
+\begin{bmatrix}
+\dfrac{\partial\phi_x}{\partial X} &amp; \dfrac{\partial\phi_x}{\partial Y} &amp; \dfrac{\partial\phi_x}{\partial Z}\\[2mm]
+\dfrac{\partial\phi_y}{\partial X} &amp; \dfrac{\partial\phi_y}{\partial Y} &amp; \dfrac{\partial\phi_y}{\partial Z}\\[2mm]
+\dfrac{\partial\phi_z}{\partial X} &amp; \dfrac{\partial\phi_z}{\partial Y} &amp; \dfrac{\partial\phi_z}{\partial Z}
+\end{bmatrix}.
+\]</span></p>
+<p><span class="math inline">\(\tens{F}\)</span> is the <strong>deformation gradient</strong>. It no longer contains translations (a translation adds the same vector to <span class="math inline">\(\vect{x}\)</span> and <span class="text-nowrap"><span class="math inline">\(\vect{x}'\)</span>),</span> but it <strong>still contains rotations</strong>.</p>
+</section>
+<section id="changes-of-length-the-right-cauchy-green-tensor-tensc" class="level2">
+<h2 class="anchored" data-anchor-id="changes-of-length-the-right-cauchy-green-tensor-tensc">Changes of length: the right Cauchy-Green tensor <span class="math inline">\(\tens{C}\)</span></h2>
+<p>Let us measure squared lengths with the dot product (see the <a href="../../../teaching/mecencli/en/annexe-outils-math.html">appendix</a>):</p>
+<p><span class="math display">\[
+L^2 = \Delta\vect{X}\cdot\Delta\vect{X}, \qquad \ell^2 = \Delta\vect{x}\cdot\Delta\vect{x} .
+\]</span></p>
+<p>Since <span class="text-nowrap"><span class="math inline">\(\Delta\vect{x} = \tens{F}\,\Delta\vect{X}\)</span>:</span></p>
+<p><span class="math display">\[
+\ell^2 = \trans{(\tens{F}\,\Delta\vect{X})}\,(\tens{F}\,\Delta\vect{X}) = \trans{\Delta\vect{X}}\;\underbrace{\trans{\tens{F}}\,\tens{F}}_{\tens{C}}\;\Delta\vect{X}.
+\]</span></p>
+<p>We obtain the <strong>right Cauchy-Green deformation tensor</strong>:</p>
+<p><span class="math display">\[
+\boxed{\;\tens{C} = \trans{\tens{F}}\,\tens{F}\;}
+\]</span></p>
+<p><span class="math inline">\(\tens{C}\)</span> is <strong>symmetric</strong> (<span class="text-nowrap"><span class="math inline">\(C_{xy} = C_{yx}\)</span>…)</span> and no longer sees rotations: a rotation changes neither lengths nor angles.</p>
+<div class="meca" data-widget="deformations-2d">
+<p><strong>Try it.</strong> Pull the tip of the green arrow (the segment that was along <span class="text-nowrap"><span class="math inline">\(\vect{E}_x\)</span>)</span> or of the pink arrow (along <span class="text-nowrap"><span class="math inline">\(\vect{E}_y\)</span>);</span> drag the inside of the square (translation) or the round arrow (rotation). Observe: a translation does not change <span class="text-nowrap"><span class="math inline">\(\tens{F}\)</span>;</span> a rotation changes <span class="math inline">\(\tens{F}\)</span> but <strong>not</strong> <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>.</span> Click a term of <span class="math inline">\(\tens{C}\)</span> to see its meaning on the drawing.</p>
+</div>
+</section>
+<section id="interpreting-the-terms-of-tensc" class="level2">
+<h2 class="anchored" data-anchor-id="interpreting-the-terms-of-tensc">Interpreting the terms of <span class="math inline">\(\tens{C}\)</span></h2>
+<section id="the-diagonal-stretches" class="level3">
+<h3 class="anchored" data-anchor-id="the-diagonal-stretches">The diagonal: stretches</h3>
+<p>Take a small segment initially along <span class="text-nowrap"><span class="math inline">\(\vect{E}_x\)</span>:</span> <span class="text-nowrap"><span class="math inline">\(\Delta\vect{X} = L\,\vect{E}_x\)</span>.</span> Then</p>
+<p><span class="math display">\[
+\ell^2 = \trans{\Delta\vect{X}}\,\tens{C}\,\Delta\vect{X} = C_{xx}\,L^2
+\qquad\Rightarrow\qquad
+C_{xx} = \frac{\ell^2}{L^2} = \lambda_x^2 ,
+\]</span></p>
+<p>where <span class="math inline">\(\lambda_x = \ell / L\)</span> is the <strong>stretch</strong> of a segment initially along <span class="text-nowrap"><span class="math inline">\(\vect{E}_x\)</span>.</span> Likewise <span class="text-nowrap"><span class="math inline">\(C_{yy} = \lambda_y^2\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(C_{zz} = \lambda_z^2\)</span>.</span></p>
+<ul>
+<li><span class="text-nowrap"><span class="math inline">\(C_{xx} = 1\)</span>:</span> the length does not change (<span class="text-nowrap"><span class="math inline">\(\ell = L\)</span>)…</span></li>
+<li>… but <strong>careful</strong>: this does not mean that the segment has stayed along <span class="math inline">\(\vect{E}_x\)</span> (it may have rotated).</li>
+<li>Stretches are always <strong>positive</strong>: <span class="text-nowrap"><span class="math inline">\(\lambda &gt; 0\)</span>.</span></li>
+</ul>
+</section>
+<section id="off-the-diagonal-shears" class="level3">
+<h3 class="anchored" data-anchor-id="off-the-diagonal-shears">Off the diagonal: shears</h3>
+<p>The diagonal terms do not say whether two initially <strong>perpendicular</strong> segments remain so. Take <span class="math inline">\(\vect{A} = L_y\,\vect{E}_y\)</span> and <span class="math inline">\(\vect{B} = L_x\,\vect{E}_x\)</span> (so <span class="text-nowrap"><span class="math inline">\(\vect{A}\cdot\vect{B} = 0\)</span>),</span> which become <span class="math inline">\(\vect{a}\)</span> and <span class="text-nowrap"><span class="math inline">\(\vect{b}\)</span>:</span></p>
+<p><span class="math display">\[
+\vect{a}\cdot\vect{b} = \trans{\vect{A}}\,\tens{C}\,\vect{B} = L_x L_y\, C_{xy}
+\qquad\text{may be}\neq 0.
+\]</span></p>
+<p>If the angle between <span class="math inline">\(\vect{a}\)</span> and <span class="math inline">\(\vect{b}\)</span> is <span class="math inline">\(\tfrac{\pi}{2} - \gamma\)</span> (<span class="text-nowrap"><span class="math inline">\(\gamma\)</span>:</span> <strong>shear angle</strong>), then <span class="math inline">\(\vect{a}\cdot\vect{b} = \lVert\vect{a}\rVert\,\lVert\vect{b}\rVert\,\sin\gamma\)</span> with <span class="math inline">\(\lVert\vect{a}\rVert = \lambda_y L_y\)</span> and <span class="text-nowrap"><span class="math inline">\(\lVert\vect{b}\rVert = \lambda_x L_x\)</span>:</span></p>
+<p><span class="math display">\[
+\sin\gamma = \frac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}.
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Term</th>
+<th style="text-align: left;">Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="text-nowrap"><span class="math inline">\(C_{xx}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(C_{yy}\)</span>,</span> <span class="math inline">\(C_{zz}\)</span></td>
+<td style="text-align: left;"><strong>squared</strong> stretch of a segment initially along <span class="text-nowrap"><span class="math inline">\(\vect{E}_x\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\vect{E}_y\)</span>,</span> <span class="math inline">\(\vect{E}_z\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="text-nowrap"><span class="math inline">\(C_{xy}\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(C_{xz}\)</span>,</span> <span class="math inline">\(C_{yz}\)</span></td>
+<td style="text-align: left;"><strong>shear</strong> between two segments initially along the two axes concerned</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Without deformation, <span class="math inline">\(\tens{C} = \Id\)</span>
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Diagonal equal to 1 (lengths preserved), off-diagonal zero (right angles preserved). Also true for a translation or a rotation.</p>
+</div>
+</div>
+</section>
+</section>
+<section id="principal-directions-and-volume" class="level2">
+<h2 class="anchored" data-anchor-id="principal-directions-and-volume">Principal directions and volume</h2>
+<p>Since <span class="math inline">\(\tens{C}\)</span> is symmetric (like <span class="text-nowrap"><span class="math inline">\(\tens{\sigma}\)</span>),</span> at each point there is a local basis <span class="math inline">\((\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})\)</span> in which its off-diagonal terms vanish:</p>
+<p><span class="math display">\[
+\tens{C} = \begin{bmatrix}\lambda_I^2 &amp; 0 &amp; 0\\ 0 &amp; \lambda_{II}^2 &amp; 0\\ 0 &amp; 0 &amp; \lambda_{III}^2\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}.
+\]</span></p>
+<p>These are the <strong>principal directions</strong>; <span class="text-nowrap"><span class="math inline">\(\lambda_I\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\lambda_{II}\)</span>,</span> <span class="math inline">\(\lambda_{III}\)</span> are the <strong>principal stretches</strong>: a small cube oriented along these directions becomes a rectangular box, without shear.</p>
+<p>The local change of <strong>volume</strong> is given by</p>
+<p><span class="math display">\[
+J = \frac{\mathrm{d}\Omega}{\mathrm{d}\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}} .
+\]</span></p>
+<p><span class="text-nowrap"><span class="math inline">\(J &gt; 1\)</span>:</span> the volume increases; <span class="text-nowrap"><span class="math inline">\(J &lt; 1\)</span>:</span> it decreases; <span class="text-nowrap"><span class="math inline">\(J = 1\)</span>:</span> <strong>isochoric</strong> transformation (incompressible material, like many water-filled soft tissues).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Incompressible… at short times
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>A soft tissue is mostly water, nearly incompressible: under a fast load, its volume barely changes (<span class="text-nowrap"><span class="math inline">\(J \approx 1\)</span>).</span> But this water can <strong>flow</strong> through the solid network (collagen, proteoglycans). Under a sustained load, the tissue loses fluid and its volume slowly decreases: cartilage gets thinner during the day, a stretched tendon gets thinner than incompressibility would allow. The assumption <span class="math inline">\(J = 1\)</span> is therefore an approximation, valid at short times. <strong>Poroelastic</strong> models (a deformable solid skeleton through which a fluid flows) capture this flow, and the resulting apparent behaviour depends on time: the tissue keeps deforming under a constant load, and its stress decreases under a constant strain.</p>
+</div>
+</div>
+<div class="fil-rouge">
+<p>Case study: the artery that inflates</p>
+<p>In the wall, we work in cylindrical coordinates <span class="text-nowrap"><span class="math inline">\((r, \theta, z)\)</span>,</span> with the local basis <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span> of <a href="../../../teaching/mecencli/en/02-contraintes.html#cartographies">chapter 2</a>. A point at radius <span class="math inline">\(R\)</span> (at rest) moves to radius <span class="math inline">\(r\)</span> under pressure; the vessel may also be stretched along its axis: a segment of length <span class="math inline">\(L\)</span> at rest measures <span class="math inline">\(\ell\)</span> in the body.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../images/artere-gonflement-en.svg" class="img-fluid figure-img" alt="Two cross-sections of an artery: at rest, a thin ring of radius R and thickness dR is highlighted in the wall; under pressure, the wall is larger and thinner, the ring has radius r and thickness dr. Below, a segment of length L becomes a longer segment of length ℓ." width="560"></p>
+<figcaption>A thin ring of material, of radius <span class="math inline">\(R\)</span> and thickness <span class="math inline">\(\mathrm{d}R\)</span> at rest, moves to radius <span class="math inline">\(r\)</span> and thickness <span class="math inline">\(\mathrm{d}r\)</span> under pressure; a segment of length <span class="math inline">\(L\)</span> becomes <span class="text-nowrap"><span class="math inline">\(\ell\)</span>.</span> Same volume of material, larger radius and longer: the wall gets thinner.</figcaption>
+</figure>
+</div>
+<p>In the basis <span class="text-nowrap"><span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span>,</span> without torsion, the transformation is diagonal:</p>
+<p><span class="math display">\[
+\tens{F} = \begin{bmatrix}\lambda_r &amp; 0 &amp; 0\\ 0 &amp; \lambda_\theta &amp; 0\\ 0 &amp; 0 &amp; \lambda_z\end{bmatrix},
+\qquad
+\lambda_\theta = \frac{r}{R}, \qquad \lambda_z = \frac{\ell}{L}, \qquad \lambda_r = \frac{\mathrm{d}r}{\mathrm{d}R}.
+\]</span></p>
+<ul>
+<li><span class="text-nowrap"><span class="math inline">\(\lambda_\theta = r/R\)</span>:</span> the circle of radius <span class="math inline">\(R\)</span> becomes a circle of radius <span class="text-nowrap"><span class="math inline">\(r\)</span>,</span> its perimeter is multiplied by <span class="text-nowrap"><span class="math inline">\(r/R\)</span>.</span></li>
+<li><span class="text-nowrap"><span class="math inline">\(\lambda_r = \mathrm{d}r/\mathrm{d}R\)</span>:</span> the thickness of a thin ring of material is multiplied by <span class="text-nowrap"><span class="math inline">\(\mathrm{d}r/\mathrm{d}R\)</span>.</span></li>
+<li>Arteries are <strong>stretched along their axis</strong> in the body (<span class="math inline">\(\lambda_z = \ell/L\)</span> often between 1.1 and 1.5): an excised artery <strong>retracts</strong>; this is already a prestress (chapter 7).</li>
+<li>The wall is almost incompressible: <span class="text-nowrap"><span class="math inline">\(J = \lambda_r\,\lambda_\theta\,\lambda_z \approx 1\)</span>.</span> If the radius increases, the wall <strong>gets thinner</strong>: <span class="text-nowrap"><span class="math inline">\(\lambda_r \approx 1/(\lambda_\theta\,\lambda_z) &lt; 1\)</span>.</span></li>
+</ul>
+<p>The directions <span class="math inline">\((\vect{e}_r, \vect{e}_\theta, \vect{e}_z)\)</span> are here the <strong>principal directions</strong> of <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>:</span> no shear between them.</p>
+</div>
+</section>
+<section id="the-green-lagrange-tensor" class="level2">
+<h2 class="anchored" data-anchor-id="the-green-lagrange-tensor">The Green-Lagrange tensor</h2>
+<p>One often meets</p>
+<p><span class="math display">\[
+\tens{e} = \tfrac{1}{2}\left(\tens{C} - \Id\right),
+\]</span></p>
+<p>for example:</p>
+<p><span class="math display">\[
+e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1\right).
+\]</span></p>
+<ul>
+<li><strong>Advantage</strong>: <span class="math inline">\(\tens{e} = \tens{0}\)</span> when nothing happens (whereas <span class="text-nowrap"><span class="math inline">\(\tens{C} = \Id\)</span>).</span></li>
+<li><strong>Drawback</strong>: its geometric interpretation is less direct than that of <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>.</span></li>
+</ul>
+</section>
+<section id="key-points" class="level2">
+<h2 class="anchored" data-anchor-id="key-points">Key points</h2>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>In short
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><span class="text-nowrap"><span class="math inline">\(\vect{x} = \vect{\phi}(\vect{X})\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\vect{u} = \vect{x} - \vect{X}\)</span>;</span> <span class="math inline">\(\tens{F} = \grad\vect{\phi}\)</span> carries small segments: <span class="text-nowrap"><span class="math inline">\(\Delta\vect{x} = \tens{F}\,\Delta\vect{X}\)</span>.</span></li>
+<li><span class="math inline">\(\tens{F}\)</span> ignores translations but not rotations; <span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F}\)</span> ignores both.</li>
+<li>Diagonal of <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>:</span> squared stretches; off-diagonal: shears.</li>
+<li><span class="text-nowrap"><span class="math inline">\(J = \det\tens{F}\)</span>:</span> change of volume.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="check-your-understanding" class="level2">
+<h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>A tissue rotates without deforming. What are <span class="math inline">\(\tens{F}\)</span> and <span class="text-nowrap"><span class="math inline">\(\tens{C}\)</span>?</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\tens{F}\)</span> is the rotation matrix (different from <span class="text-nowrap"><span class="math inline">\(\Id\)</span>),</span> but <span class="text-nowrap"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F} = \Id\)</span>:</span> no deformation. Try the “Rotation” button of the figure.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span><span class="math inline">\(C_{xx} = 1\)</span> at a point. Has the segment along <span class="math inline">\(\vect{E}_x\)</span> stayed horizontal?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Not necessarily: <span class="math inline">\(C_{xx} = 1\)</span> only says that its <strong>length</strong> has not changed. It may have rotated, and formed another angle with its neighbours (<span class="text-nowrap"><span class="math inline">\(C_{xy} \neq 0\)</span>).</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>An artery with an inner radius of 10 mm goes to 11 mm under pressure, without lengthening. What are <span class="math inline">\(\lambda_\theta\)</span> on the inner wall and, if the wall is incompressible, <span class="text-nowrap"><span class="math inline">\(\lambda_r\)</span>?</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="text-nowrap"><span class="math inline">\(\lambda_\theta = 11/10 = 1.1\)</span>,</span> <span class="text-nowrap"><span class="math inline">\(\lambda_z = 1\)</span>,</span> so, on the inner wall, <span class="text-nowrap"><span class="math inline">\(\lambda_r \approx 1/1.1 \approx 0.91\)</span>:</span> the wall gets about 9 % thinner there. The square of the circumferential stretch is <span class="text-nowrap"><span class="math inline">\(C_{\theta\theta} = 1.21\)</span>.</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Tip</span>Practice
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p><a href="../../../teaching/mecencli/en/entrainement/td2-deformations.html">Exercise 2 — a patch of skin tracked by three markers</a>.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why can <span class="math inline">\(J\)</span> not be negative?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(J &lt; 0\)</span> would mean that a small volume has been “turned inside out” (passed through itself), which is physically impossible. <span class="math inline">\(J = 0\)</span> would mean that it has been crushed to zero volume.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!-- =====================================================================
+     Global scripts — inlined in every page through `include-after-body`
+     in _quarto.yml (so no relative-path problems in posts/ sub-folders).
+     Each block only runs if its element exists on the page:
+       1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
+       2. navbar height (sticky offsets)      5. publications (#pub-app)
+       3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
+                                              7. news post category links
+     You normally never need to edit this file.
+     ===================================================================== -->
+<script>
+(function () {
+  document.documentElement.classList.add('stm-js');
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Reveal-on-scroll ------------------------------------------------ */
+  var revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
+    : null;
+  window.stmReveal = function (root) {
+    (root || document).querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el); else el.classList.add('is-visible');
+    });
+  };
+
+  /* 2. Real navbar height (for scroll offsets) ------------------------- */
+  function navHeight() {
+    var h = document.getElementById('quarto-header');
+    if (h) document.documentElement.style.setProperty('--stm-nav-h', h.offsetHeight + 'px');
+  }
+
+  /* 3. Carousel: autoplay, fade, dots, arrows, swipe, keyboard ---------- */
+  function initCarousel(root) {
+    var slides = root.querySelectorAll('.stm-slide');
+    if (!slides.length) return;
+    var dotsBox = root.querySelector('.stm-dots');
+    var bar = root.querySelector('.stm-progress span');
+    var delay = +root.dataset.interval || 6000;
+    var i = 0, t0 = 0, paused = false;
+    slides[0].classList.add('is-active');
+    if (slides.length < 2) { root.querySelectorAll('.stm-nav, .stm-dots, .stm-progress').forEach(function (x) { x.hidden = true; }); return; }
+
+    slides.forEach(function (s, k) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+      d.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(d);
+    });
+    var dots = dotsBox.querySelectorAll('button');
+    dots[0].classList.add('active');
+
+    function go(k) {
+      slides[i].classList.remove('is-active'); dots[i].classList.remove('active');
+      i = (k + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots[i].classList.add('active');
+      t0 = performance.now();
+    }
+    function tick(now) {
+      if (!paused && !reduceMotion) {
+        var p = (now - t0) / delay;
+        if (p >= 1) { go(i + 1); p = 0; }
+        if (bar) bar.style.width = (p * 100) + '%';
+      } else { t0 = now - (parseFloat(bar && bar.style.width) || 0) / 100 * delay; }
+      requestAnimationFrame(tick);
+    }
+    t0 = performance.now(); requestAnimationFrame(tick);
+
+    root.querySelector('.stm-prev').addEventListener('click', function () { go(i - 1); });
+    root.querySelector('.stm-next').addEventListener('click', function () { go(i + 1); });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    root.tabIndex = 0;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  }
+
+  /* 4. News / talks timeline -------------------------------------------
+     Cards are rendered (hidden) by Quarto; here they are moved to
+     "Upcoming" or "Past" by comparing their date with TODAY, so an event
+     switches automatically without re-rendering the site.             */
+  function parse(s) {                       // "YYYY-MM-DD" -> local midnight
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function initTimeline(app) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var DAY = 864e5;
+    var src = app.querySelector('.news-source');
+    var up = app.querySelector('.news-upcoming');
+    var past = app.querySelector('.news-past');
+    var cards = Array.prototype.slice.call(src.querySelectorAll('.news-card')).map(function (el) {
+      var start = parse(el.dataset.date), end = parse(el.dataset.end) || start;
+      return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
+    }).filter(function (c) { return c.start; });
+
+    cards.forEach(function (c) {
+      var b = c.el.querySelector('.news-date');
+      if (!b) return;
+      if (c.el.dataset.monthOnly === 'true') {               // `month-only: true`: no day shown
+        b.classList.add('month-only');
+        b.querySelector('.d').textContent = MONTHS[c.start.getMonth()];
+        b.querySelector('.m').textContent = '';
+      } else {
+        b.querySelector('.d').textContent = c.start.getDate();
+        b.querySelector('.m').textContent = MONTHS[c.start.getMonth()];
+      }
+      b.querySelector('.y').textContent = c.start.getFullYear();
+    });
+
+    var upcoming = cards.filter(function (c) { return c.end >= today; })
+                        .sort(function (a, b) { return a.start - b.start; });   // soonest first
+    var older = cards.filter(function (c) { return c.end < today; })
+                     .sort(function (a, b) { return b.start - a.start; });      // newest first
+
+    upcoming.forEach(function (c) {
+      var days = Math.round((c.start - today) / DAY);
+      var cd = c.el.querySelector('.news-countdown');
+      if (cd) {
+        cd.hidden = false;
+        cd.textContent = days <= 0 ? (c.end > c.start ? 'Happening now' : 'Today')
+                       : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+      }
+      up.appendChild(c.el);
+    });
+    var lastYear = null;
+    older.forEach(function (c) {
+      var y = c.start.getFullYear();
+      if (y !== lastYear) {
+        var h = document.createElement('div');
+        h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
+        past.appendChild(h); lastYear = y;
+      }
+      c.el.dataset.year = y;
+      past.appendChild(c.el);
+    });
+
+    /* category filter chips (?cat=Award preselects one) */
+    var cats = [];
+    cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
+    cats.sort();
+    var box = app.querySelector('.news-filters');
+    var wanted = new URLSearchParams(location.search).get('cat');
+    var hashCat = /#category=([^&]+)/.exec(location.hash);          // links from a post's category chips
+    if (!wanted && hashCat) wanted = decodeURIComponent(hashCat[1]);
+    var start = cats.indexOf(wanted) >= 0 ? wanted : 'All';
+    if (box && cats.length > 1) {
+      ['All'].concat(cats).forEach(function (k) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.textContent = k; if (k === start) bt.classList.add('active');
+        bt.addEventListener('click', function () {
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); });
+          apply(k);
+        });
+        box.appendChild(bt);
+      });
+    }
+    function apply(k) {
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k !== 'All' && c.cats.indexOf(k) < 0); });
+      past.querySelectorAll('.news-year').forEach(function (h) {
+        var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
+        h.classList.toggle('news-hidden', !any);
+      });
+      var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
+      var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
+      app.querySelector('.count-upcoming').textContent = nUp;
+      app.querySelector('.count-past').textContent = nPast;
+      app.querySelector('.empty-upcoming').hidden = nUp > 0;
+      app.querySelector('.empty-past').hidden = nPast > 0;
+      var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
+      if (upSection && app.dataset.hideEmptyUpcoming === 'true') upSection.hidden = nUp === 0;
+    }
+    apply(start);
+    window.stmReveal(app);
+  }
+
+  /* 5. Publications: year tabs, search, detail pop-up ------------------ */
+  function initPublications(app) {
+    var cards = Array.prototype.slice.call(app.querySelectorAll('.pub-card'));
+    var grid = app.querySelector('.pub-grid');
+    var tabsBox = app.querySelector('.pub-tabs');
+    var input = app.querySelector('.pub-search');
+    var counter = app.querySelector('.pub-count');
+    var note = app.querySelector('.pub-filter-note');
+    var empty = app.querySelector('.pub-empty');
+    var dialog = document.createElement('dialog');                    // detail pop-up
+    dialog.className = 'pub-dialog';
+    dialog.setAttribute('aria-label', 'Publication details');
+    dialog.innerHTML = '<div class="pub-dialog-inner"><button type="button" class="pub-dialog-close" aria-label="Close">×</button><div class="pub-dialog-body"></div></div>';
+    document.body.appendChild(dialog);
+    var body = dialog.querySelector('.pub-dialog-body');
+    var params = new URLSearchParams(location.search);
+    var query = params.get('search') || '';
+    var year = 'All';
+
+    var years = [];
+    cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
+    years.sort(function (a, b) { return b - a; });
+    /* opening tab: the most recent year with publications,
+       "All" when a search is given (?search=Skin), the paper's year for publications.html#<id> */
+    var linked = location.hash && document.getElementById(location.hash.slice(1));
+    if (query) year = 'All';
+    else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
+    else if (years.length) year = years[0];
+    ['All'].concat(years).forEach(function (y) {
+      var n = y === 'All' ? cards.length : cards.filter(function (c) { return c.dataset.year === y; }).length;
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
+      t.innerHTML = y + '<span class="n">' + n + '</span>';
+      t.addEventListener('click', function () {
+        year = y;
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+        apply();
+      });
+      tabsBox.appendChild(t);
+    });
+
+    function apply() {
+      var q = query.trim().toLowerCase(), shown = 0;
+      cards.forEach(function (c) {
+        var ok = (year === 'All' || c.dataset.year === year) && (!q || c.dataset.search.indexOf(q) >= 0);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+      empty.hidden = shown > 0;
+      note.hidden = !query;
+      if (query) note.querySelector('strong').textContent = query;
+    }
+    input.value = query;
+    input.addEventListener('input', function () {
+      query = input.value;
+      if (query.trim() && year !== 'All') {                         // a search looks in every year
+        year = 'All';
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); });
+      }
+      apply();
+    });
+    note.querySelector('button').addEventListener('click', function () {
+      query = ''; input.value = '';
+      history.replaceState(null, '', location.pathname);
+      apply();
+    });
+
+    function open(card) {
+      body.innerHTML = card.querySelector('.pub-detail-content').innerHTML;
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      history.replaceState(null, '', location.pathname + location.search + '#' + card.id);
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { open(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+    });
+    dialog.querySelector('.pub-dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
+
+    apply();
+    function openFromHash() {                                       // publications.html#<id>
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('pub-card') && !dialog.open) open(target);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
+  /* 6. Subtle parallax on the home hero picture (desktop only) ---------- */
+  function initParallax(img) {
+    if (reduceMotion) return;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || window.innerWidth < 768) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 800);
+        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* 7. News post: category chips link to the news page filtered on that category */
+  function linkPostCategories() {
+    var back = document.querySelector('.post-back a');
+    if (!back) return;
+    var newsUrl = back.getAttribute('href');
+    document.querySelectorAll('.quarto-category').forEach(function (el) {
+      if (el.closest('a')) return;
+      var a = document.createElement('a');
+      a.href = newsUrl + '?cat=' + encodeURIComponent(el.textContent.trim());
+      a.style.textDecoration = 'none'; a.style.color = 'inherit';
+      el.parentNode.insertBefore(a, el); a.appendChild(el);
+    });
+  }
+
+  function init() {
+    navHeight();
+    linkPostCategories();
+    document.querySelectorAll('.stm-carousel').forEach(initCarousel);
+    document.querySelectorAll('.news-app').forEach(initTimeline);
+    var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    window.stmReveal();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('resize', navHeight);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const toggle = window.document.createElement('button');
+      toggle.type = "button";
+      toggle.setAttribute("role", "switch");
+      toggle.setAttribute("aria-checked", "false");
+      toggle.classList.add('top-right');
+      toggle.classList.add('quarto-color-scheme-toggle');
+      toggle.setAttribute("aria-label", "Toggle dark mode");
+      toggle.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      toggle.appendChild(i);
+      // Put the toggle in a landmark of its own, so that landmark navigation
+      // can reach it.
+      //
+      // The container is always a fresh direct child of body, and the toggle is
+      // never moved into page furniture that the theme or the author controls.
+      // The toggle is positioned against the page, so any ancestor that
+      // establishes a containing block captures it: a positioned element or a
+      // grid for position: absolute, and transform, filter, will-change or
+      // contain for position: fixed. A direct child of body has none of these
+      // to inherit, and the shift when one appears is silent and visual.
+      //
+      // ARIA says a document should have at most one banner, and axe reports a
+      // duplicate whether or not the banners carry distinct labels. So use a
+      // header when the page has no banner yet, and a named region otherwise.
+      //
+      // A header is a banner wherever it sits, unless it is inside sectioning
+      // content, so this cannot just look at the children of body: a custom
+      // page layout wraps the title block header in a plain div. An explicit
+      // role="banner" always counts.
+      const sectioning = 'article, aside, main, nav, section, [role="article"], [role="complementary"], [role="main"], [role="navigation"], [role="region"]';
+      const hasBanner = Array.from(
+        window.document.querySelectorAll('header:not([role]), [role="banner"]')
+      ).some(function(el) {
+        return el.hasAttribute("role") || el.closest(sectioning) === null;
+      });
+      const container = window.document.createElement(hasBanner ? "div" : "header");
+      if (hasBanner) {
+        container.setAttribute("role", "region");
+        container.setAttribute("aria-label", "Toggle dark mode");
+      }
+      container.classList.add('quarto-color-scheme-toggle-container');
+      container.appendChild(toggle);
+      window.document.body.appendChild(container);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/th0maslavigne\.github\.io\/");
+      const newWindowLabel = "(opens in a new tab)";
+      const newWindowNoteId = "quarto-ext-newwindow-label";
+      // Links reference one hidden label through aria-describedby, so the
+      // announcement never changes their accessible name.
+      var describeNewWindow = (link) => {
+        if (!window.document.getElementById(newWindowNoteId)) {
+          var newWindowNote = window.document.createElement("span");
+          newWindowNote.id = newWindowNoteId;
+          newWindowNote.hidden = true;
+          newWindowNote.textContent = newWindowLabel;
+          window.document.body.appendChild(newWindowNote);
+        }
+        var describedBy = (link.getAttribute("aria-describedby") || "").split(/\s+/).filter(Boolean);
+        if (!describedBy.includes(newWindowNoteId)) {
+          describedBy.push(newWindowNoteId);
+          link.setAttribute("aria-describedby", describedBy.join(" "));
+        }
+      }
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            describeNewWindow(link);
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="../../../teaching/mecencli/en/02-contraintes.html" class="pagination-link" aria-label="2. Stresses">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">2. Stresses</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../../../teaching/mecencli/en/04-petites-transformations.html" class="pagination-link" aria-label="4. Small transformations">
+        <span class="nav-page-text">4. Small transformations</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><small> © 2026 Thomas Lavigne — All rights reserved.<br> <a href="https://quarto.org/">Built with Quarto</a> </small></p>
+</div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Th0masLavigne">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/Thomas_Lavigne_">
+      <i class="bi bi-twitter-x" role="img" aria-label="X (Twitter)">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/thomas-l-7a6608109/">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0000-0003-2690-3542">
+<p><iconify-icon role="img" inline="" icon="fa-brands:orcid" aria-label="Icon orcid from fa-brands Iconify.design set." title="Icon orcid from fa-brands Iconify.design set."></iconify-icon></p>
+</a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ">
+      <i class="bi bi-mortarboard" role="img" aria-label="Google Scholar">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.researchgate.net/profile/Thomas-Lavigne-2">
+<p><iconify-icon role="img" inline="" icon="simple-icons:researchgate" aria-label="Icon researchgate from simple-icons Iconify.design set." title="Icon researchgate from simple-icons Iconify.design set."></iconify-icon></p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+<ul style="list-style-type: none; padding: 0; margin: 0;">
+<li>
+📍 <a href="https://lms.ip-paris.fr">Laboratoire de Mécanique des Solides</a>
+</li>
+<li>
+📧 <a href="mailto:thomas.lavigne@polytechnique.edu">thomas.lavigne@polytechnique.edu</a>
+</li>
+</ul>
+</div>
+  </div>
+</footer>
+<script>
+(function () {
+  var css = document.querySelector('link[href*="meca-widgets.css"]');
+  var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
+  var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
+    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js"];
+  window.MW_DEFER_START = true;
+  files.forEach(function (f, i) {
+    var s = document.createElement("script");
+    s.src = base + f; s.async = false;
+    if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+    document.body.appendChild(s);
+  });
+})();
+</script>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

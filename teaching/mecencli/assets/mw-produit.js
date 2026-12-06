@@ -33,8 +33,8 @@
     const bIdx = basis ? idx.indexOf(basis[1]) : -1;
     const isBasis = bIdx >= 0;
     const symmetric = Mn === "σ" || Mn === "ε" || Mn === "C";
-    const F = U.frame(root, isBasis ? "Produit d'une matrice par un vecteur de base" : "Produit d'une matrice par un vecteur : « ligne × colonne »",
-      "▶ pour animer, ou pas à pas");
+    const F = U.frame(root, isBasis ? MW.T("Produit d'une matrice par un vecteur de base") : MW.T("Produit d'une matrice par un vecteur : « ligne × colonne »"),
+      MW.T("▶ pour animer, ou pas à pas"));
     const withCube = U.attr(root, "schema", "") === "cube" && isBasis && n === 3;
     if (!withCube) F.body.removeChild(F.draw);
     F.panel.style.background = "transparent";
@@ -81,7 +81,7 @@
       }
       for (let j = 0; j < n; j++) V.set(j, 0, { state: "plain" });
       if (cube) cube.reset();
-      status.innerHTML = "Chaque ligne du résultat = <b>ligne</b> de la matrice × <b>colonne</b> du vecteur, terme à terme, puis on additionne.";
+      status.innerHTML = MW.T("Chaque ligne du résultat = <b>ligne</b> de la matrice × <b>colonne</b> du vecteur, terme à terme, puis on additionne.");
       if (btnStep) btnStep.disabled = false;
     }
 
@@ -108,9 +108,9 @@
           if (cube) cube.showTotal();
           for (let a = 0; a < n; a++) M.cells[a].forEach(function (c) { c.classList.remove("dim"); });
           status.innerHTML = isBasis
-            ? "Résultat : la <b>colonne " + idx[bIdx] + "</b> de la matrice. Multiplier par " + U.fm("\\vec{e}_" + idx[bIdx]) + " « extrait » cette colonne." +
-              (symmetric && res ? " Par exemple " + U.fm("\\vec{" + res + "} = \\tens{" + Mn + "}·\\vec{e}_" + idx[bIdx]) + " est le vecteur contrainte sur la facette de normale " + U.fm("\\vec{e}_" + idx[bIdx]) + "." : "")
-            : "Terminé : chaque composante est une somme de " + n + " produits.";
+            ? MW.T("Résultat : la <b>colonne ") + idx[bIdx] + MW.T("</b> de la matrice. Multiplier par ") + U.fm("\\vec{e}_" + idx[bIdx]) + MW.T(" « extrait » cette colonne.") +
+              (symmetric && res ? MW.T(" Par exemple ") + U.fm("\\vec{" + res + "} = \\tens{" + Mn + "}·\\vec{e}_" + idx[bIdx]) + MW.T(" est le vecteur contrainte sur la facette de normale ") + U.fm("\\vec{e}_" + idx[bIdx]) + "." : "")
+            : MW.T("Terminé : chaque composante est une somme de ") + n + MW.T(" produits.");
           if (btnStep) btnStep.disabled = true;
         }
         busy = false;
@@ -119,7 +119,7 @@
       const j = st.j;
       if (j === 0) {
         for (let a = 0; a < n; a++) M.cells[a].forEach(function (c) { c.classList.toggle("dim", a !== i); });
-        status.innerHTML = "Ligne " + (i + 1) + " : on parcourt la ligne " + idx[i] + " de la matrice et la colonne du vecteur.";
+        status.innerHTML = MW.T("Ligne ") + (i + 1) + MW.T(" : on parcourt la ligne ") + idx[i] + MW.T(" de la matrice et la colonne du vecteur.");
       }
       M.set(i, j, { state: colState[j] }); V.set(j, 0, { state: colState[j] });
       const term = U.fm(mName(i, j)) + (isBasis ? " · " : " ") + U.fm(vName(j));
@@ -144,9 +144,9 @@
     }
     let btnStep = null;
     const btns = [
-      { label: "▶ Animer", click: function () { play(); } },
-      { label: "Pas suivant", click: function () { playing = false; doStep(); } },
-      { label: "↺ Recommencer", click: function () { playing = false; setTimeout(reset, 60); } }
+      { label: MW.T("▶ Animer"), click: function () { play(); } },
+      { label: MW.T("Pas suivant"), click: function () { playing = false; doStep(); } },
+      { label: MW.T("↺ Recommencer"), click: function () { playing = false; setTimeout(reset, 60); } }
     ];
     F.buttons(F.foot, btns);
     btnStep = btns[1].el;
