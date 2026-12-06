@@ -1023,16 +1023,6 @@
     ]
   },
   {
-    "objectID": "teaching/mecencli/en/index.html#a-case-study-the-artery",
-    "href": "teaching/mecencli/en/index.html#a-case-study-the-artery",
-    "title": "Introduction to Continuum Mechanics",
-    "section": "A case study: the artery",
-    "text": "A case study: the artery\nFrom one chapter to the next, we come back to the same object: an artery, pressurised at every heartbeat.\n\n\n\n\n\n\n\nChapter\nWhat the artery teaches us\n\n\n\n\n1\nThe lumen is a boundary; the wall (intima, media, adventitia) is a continuum — provided the right scale is chosen\n\n\n2\nThe pressure is held by a circumferential stress \\(\\sigma_{\\theta\\theta} \\approx p\\,r_i/h\\) (Laplace’s law; \\(p\\): pressure, \\(r_i\\): inner radius, \\(h\\): wall thickness)\n\n\n3\nThe radius increases, the wall gets thinner: stretches \\(\\lambda_\\theta\\), \\(\\lambda_r\\), and \\(J \\approx 1\\)\n\n\n4\n10 to 50 % stretch: small strains are no longer enough\n\n\n5\nPressure on the inner wall, neighbouring tissues outside, axial stretch: the boundary conditions\n\n\n6\nTwo families of collagen fibres: J-shaped curve, anisotropy, viscoelasticity\n\n\n7\nA cut artery springs open: residual stresses, growth and remodelling (hypertension, aneurysm)",
-    "crumbs": [
-      "Course home"
-    ]
-  },
-  {
     "objectID": "teaching/mecencli/en/index.html#course-outline",
     "href": "teaching/mecencli/en/index.html#course-outline",
     "title": "Introduction to Continuum Mechanics",
@@ -1048,6 +1038,16 @@
     "title": "Introduction to Continuum Mechanics",
     "section": "Notation",
     "text": "Notation\n\n\n\n\n\n\n\n\nObject\nNotation\nExample\n\n\n\n\nScalar\nplain letter\n\\(J\\), \\(\\lambda\\)\n\n\nVector\narrow\n\\(\\vect{n}\\), \\(\\vect{T}\\), \\(\\vect{u}\\)\n\n\nSecond-order tensor (\\(3\\times3\\) matrix)\ndouble underline\n\\(\\tens{\\sigma}\\), \\(\\tens{F}\\), \\(\\tens{C}\\)\n\n\nComponent\nindices\n\\(\\sigma_{xy}\\) = row \\(x\\), column \\(y\\)\n\n\nTranspose\nleft superscript\n\\(\\trans{\\tens{F}}\\)\n\n\nIdentity\n\\(\\Id\\)\n\\(\\Id = \\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}\\)\n\n\nReference / current configuration\ncapitals / lower case\n\\(\\vect{X}\\), \\(\\vect{E}_x\\) / \\(\\vect{x}\\), \\(\\vect{e}_x\\)\n\n\nAngles\n\\(\\theta\\): orientation of a facet, polar coordinate; \\(\\gamma\\): shear\n\\(\\vect{n} = \\cos\\theta\\,\\vect{e}_x + \\sin\\theta\\,\\vect{e}_y\\); \\(2\\varepsilon_{xy} \\simeq \\gamma\\)\n\n\nAcceleration\n\\(\\vect{a}\\)\n\\(\\rho\\,\\vect{a} = \\vect{f}_{\\text{vol}} + \\dive\\tens{\\sigma}\\)\n\n\n\n\n\n\n\n\n\nTipThe mathematics we need\n\n\n\nEverything boils down to a few operations: dot product, product of a matrix by a vector, transpose, eigenvalues, derivative and divergence. They are recalled (and animated) in the appendix.",
+    "crumbs": [
+      "Course home"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/en/index.html#a-case-study-the-artery",
+    "href": "teaching/mecencli/en/index.html#a-case-study-the-artery",
+    "title": "Introduction to Continuum Mechanics",
+    "section": "A case study: the artery",
+    "text": "A case study: the artery\nFrom one chapter to the next, we come back to the same object: an artery, pressurised at every heartbeat.\n\n\n\n\n\n\n\nChapter\nWhat the artery teaches us\n\n\n\n\n1\nThe lumen is a boundary; the wall (intima, media, adventitia) is a continuum — provided the right scale is chosen\n\n\n2\nThe pressure is held by a circumferential stress \\(\\sigma_{\\theta\\theta} \\approx p\\,r_i/h\\) (Laplace’s law; \\(p\\): pressure, \\(r_i\\): inner radius, \\(h\\): wall thickness)\n\n\n3\nThe radius increases, the wall gets thinner: stretches \\(\\lambda_\\theta\\), \\(\\lambda_r\\), and \\(J \\approx 1\\)\n\n\n4\n10 to 50 % stretch: small strains are no longer enough\n\n\n5\nPressure on the inner wall, neighbouring tissues outside, axial stretch: the boundary conditions\n\n\n6\nTwo families of collagen fibres: J-shaped curve, anisotropy, viscoelasticity\n\n\n7\nA cut artery springs open: residual stresses, growth and remodelling (hypertension, aneurysm)",
     "crumbs": [
       "Course home"
     ]
@@ -1314,16 +1314,6 @@
     ]
   },
   {
-    "objectID": "teaching/mecencli/index.html#un-cas-détude-lartère",
-    "href": "teaching/mecencli/index.html#un-cas-détude-lartère",
-    "title": "Introduction à la mécanique des milieux continus",
-    "section": "Un cas d’étude : l’artère",
-    "text": "Un cas d’étude : l’artère\nD’un chapitre à l’autre, on revient sur le même objet : une artère, pressurisée à chaque battement cardiaque.\n\n\n\n\n\n\n\nChapitre\nCe que l’artère nous apprend\n\n\n\n\n1\nLe lumen est un bord ; la paroi (intima, média, adventice) est un milieu continu — à condition de choisir la bonne échelle\n\n\n2\nLa pression est tenue par une contrainte circonférentielle \\(\\sigma_{\\theta\\theta} \\approx p\\,r_i/h\\) (loi de Laplace ; \\(p\\) : pression, \\(r_i\\) : rayon intérieur, \\(h\\) : épaisseur de la paroi)\n\n\n3\nLe rayon augmente, la paroi s’amincit : dilatations \\(\\lambda_\\theta\\), \\(\\lambda_r\\), et \\(J \\approx 1\\)\n\n\n4\n10 à 50 % d’étirement : les petites déformations ne suffisent plus\n\n\n5\nPression sur la paroi interne, tissus voisins à l’extérieur, étirement axial : les conditions aux limites\n\n\n6\nDeux familles de fibres de collagène : courbe en J, anisotropie, viscoélasticité\n\n\n7\nUne artère coupée s’ouvre : contraintes résiduelles, croissance et remodelage (hypertension, anévrisme)",
-    "crumbs": [
-      "Accueil du cours"
-    ]
-  },
-  {
     "objectID": "teaching/mecencli/index.html#plan-du-cours",
     "href": "teaching/mecencli/index.html#plan-du-cours",
     "title": "Introduction à la mécanique des milieux continus",
@@ -1339,6 +1329,16 @@
     "title": "Introduction à la mécanique des milieux continus",
     "section": "Notations",
     "text": "Notations\n\n\n\n\n\n\n\n\nObjet\nNotation\nExemple\n\n\n\n\nScalaire\nlettre simple\n\\(J\\), \\(\\lambda\\)\n\n\nVecteur\nflèche\n\\(\\vect{n}\\), \\(\\vect{T}\\), \\(\\vect{u}\\)\n\n\nTenseur d’ordre 2 (matrice \\(3\\times3\\))\ndouble soulignement\n\\(\\tens{\\sigma}\\), \\(\\tens{F}\\), \\(\\tens{C}\\)\n\n\nComposante\nindices\n\\(\\sigma_{xy}\\) = ligne \\(x\\), colonne \\(y\\)\n\n\nTransposée\nexposant à gauche\n\\(\\trans{\\tens{F}}\\)\n\n\nIdentité\n\\(\\Id\\)\n\\(\\Id = \\begin{bmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{bmatrix}\\)\n\n\nConfiguration de référence / actuelle\nmajuscules / minuscules\n\\(\\vect{X}\\), \\(\\vect{E}_x\\) / \\(\\vect{x}\\), \\(\\vect{e}_x\\)\n\n\nAngles\n\\(\\theta\\) : orientation d’une facette, coordonnée polaire ; \\(\\gamma\\) : glissement\n\\(\\vect{n} = \\cos\\theta\\,\\vect{e}_x + \\sin\\theta\\,\\vect{e}_y\\) ; \\(2\\varepsilon_{xy} \\simeq \\gamma\\)\n\n\nAccélération\n\\(\\vect{a}\\)\n\\(\\rho\\,\\vect{a} = \\vect{f}_{\\text{vol}} + \\dive\\tens{\\sigma}\\)\n\n\n\n\n\n\n\n\n\nAstuceLes maths dont on a besoin\n\n\n\nTout tient en quelques opérations : produit scalaire, produit d’une matrice par un vecteur, transposée, valeurs propres, dérivée et divergence. Elles sont rappelées (et animées) dans l’annexe.",
+    "crumbs": [
+      "Accueil du cours"
+    ]
+  },
+  {
+    "objectID": "teaching/mecencli/index.html#un-cas-détude-lartère",
+    "href": "teaching/mecencli/index.html#un-cas-détude-lartère",
+    "title": "Introduction à la mécanique des milieux continus",
+    "section": "Un cas d’étude : l’artère",
+    "text": "Un cas d’étude : l’artère\nD’un chapitre à l’autre, on revient sur le même objet : une artère, pressurisée à chaque battement cardiaque.\n\n\n\n\n\n\n\nChapitre\nCe que l’artère nous apprend\n\n\n\n\n1\nLe lumen est un bord ; la paroi (intima, média, adventice) est un milieu continu — à condition de choisir la bonne échelle\n\n\n2\nLa pression est tenue par une contrainte circonférentielle \\(\\sigma_{\\theta\\theta} \\approx p\\,r_i/h\\) (loi de Laplace ; \\(p\\) : pression, \\(r_i\\) : rayon intérieur, \\(h\\) : épaisseur de la paroi)\n\n\n3\nLe rayon augmente, la paroi s’amincit : dilatations \\(\\lambda_\\theta\\), \\(\\lambda_r\\), et \\(J \\approx 1\\)\n\n\n4\n10 à 50 % d’étirement : les petites déformations ne suffisent plus\n\n\n5\nPression sur la paroi interne, tissus voisins à l’extérieur, étirement axial : les conditions aux limites\n\n\n6\nDeux familles de fibres de collagène : courbe en J, anisotropie, viscoélasticité\n\n\n7\nUne artère coupée s’ouvre : contraintes résiduelles, croissance et remodelage (hypertension, anévrisme)",
     "crumbs": [
       "Accueil du cours"
     ]
