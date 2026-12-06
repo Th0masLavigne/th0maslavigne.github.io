@@ -8,6 +8,7 @@
 
     before  :  and  »   → no-break space         (U+00A0)
     before  ;  ?  !     → narrow no-break space  (U+202F)
+    before  %  (after a number) → narrow no-break space
     after   «           → no-break space         (U+00A0)
 
   Maths ($…$) and code are not touched. The punctuation that follows a
@@ -32,23 +33,65 @@ local function starts_punct(t)
       or t:sub(1, 3) == "…"
 end
 
--- 1) non-breaking spaces before : ; ? ! » and after «
+-- 1) non-breaking spaces before : ; ? ! » (and % after a number), after «.
+--    A no-break space alone is not enough in every browser (Safari may still
+--    start a line with the punctuation), so the word before, the space and the
+--    punctuation are also wrapped together in <span class="text-nowrap">.
+--    Long elements (a whole bold phrase, a link…) are not wrapped, to avoid
+--    overflowing narrow screens: they only get the no-break space.
+local MAXLEN = 30
+
+local function short(el)
+  return pandoc.utils.stringify(el):len() <= MAXLEN
+end
+
+local function nowrap(list)
+  return pandoc.Span(list, pandoc.Attr("", { "text-nowrap" }))
+end
+
+-- which no-break space goes before the Str `nx` (nil: none), given the element before
+local function glue_before(before, nx)
+  if not (nx and nx.t == "Str") then return nil end
+  local t = nx.text
+  if t:match("^:") or t:sub(1, 2) == "»" then return NBSP end
+  if t:match("^[;%?!]") then return NNBSP end
+  if t:match("^%%") and before and before.t == "Str" and before.text:match("%d$") then return NNBSP end
+  return nil
+end
+
 local function french_spaces(inlines)
-  for i = #inlines, 2, -1 do
-    local cur, prev = inlines[i], inlines[i - 1]
-    if cur.t == "Str" and is_space(prev) then
-      local t = cur.text
-      if t:match("^:") or t:sub(1, 2) == "»" then
-        inlines[i - 1] = pandoc.Str(NBSP)
-      elseif t:match("^[;%?!]") then
-        inlines[i - 1] = pandoc.Str(NNBSP)
+  local out = pandoc.Inlines({})
+  local i, n = 1, #inlines
+  while i <= n do
+    local el = inlines[i]
+    local last = out[#out]
+    local nx = inlines[i + 1]
+    local g = is_space(el) and last and not is_space(last) and glue_before(last, nx)
+    if g then
+      -- «word» SPACE «;»  →  [word NNBSP ;]
+      if short(last) then
+        out:remove(#out)
+        out:insert(nowrap({ last, pandoc.Str(g), nx }))
+      else
+        out:insert(pandoc.Str(g)); out:insert(nx)
       end
-    end
-    if is_space(cur) and prev.t == "Str" and prev.text:sub(-2) == "«" then
-      inlines[i] = pandoc.Str(NBSP)
+      i = i + 2
+    elseif is_space(el) and last and last.t == "Str" and last.text:sub(-2) == "«"
+           and nx and not is_space(nx) then
+      -- «  SPACE  word  →  [« NBSP word]
+      if short(nx) then
+        out:remove(#out)
+        out:insert(nowrap({ last, pandoc.Str(NBSP), nx }))
+      else
+        out:insert(pandoc.Str(NBSP)); out:insert(nx)
+      end
+      i = i + 2
+    else
+      out:insert(el)
+      i = i + 1
     end
   end
-  return inlines
+  return out
 end
 
 -- 2) a formula ($…$) is drawn as an unbreakable box, and browsers may break
@@ -65,6 +108,10 @@ local function glue_math(inlines)
       while j <= #inlines do
         local n = inlines[j]
         if n.t == "Str" and starts_punct(n.text) then
+          table.insert(group, n); j = j + 1
+        elseif n.t == "Span" and n.classes:includes("text-nowrap") and n.content[1]
+               and n.content[1].t == "Str" and starts_punct(n.content[1].text) then
+          -- punctuation already grouped by french_spaces (e.g. « ) : »)
           table.insert(group, n); j = j + 1
         elseif is_glue(n) and inlines[j + 1] and inlines[j + 1].t == "Str" and starts_punct(inlines[j + 1].text) then
           table.insert(group, n); table.insert(group, inlines[j + 1]); j = j + 2
