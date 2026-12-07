@@ -20,7 +20,7 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 | `en/` | English version: **same file names** as the French pages (the FR ⇄ EN switch relies on it), `en/_metadata.yml` sets `lang: en` |
 | `images/intro/` | published figures of the introduction (from the original deck), with their sources in `README.md`; used by chapter 1 (FR, EN) and session 1 |
 | `images/*.svg` | schematics of the chapters and problem sets (Mohr, von Mises, Laplace, local equilibrium, inflating artery, fibres, opening angle, TD 2 markers), FR + `-en`; scripts in `images/intro/scripts/` (`schemas.py`, `von_mises.py`, `schemas_meca.py`), table in `images/intro/README.md` |
-| `../mecencli-slides/` | revealjs decks `seance-1.qmd` → `seance-4.qmd` (kept outside this folder so that the html options below do not apply to them), template in `resources/` |
+| `../mecencli-slides/` | revealjs decks `seance-1.qmd` → `seance-4.qmd` (kept outside this folder so that the html options below do not apply to them), template in `resources/`; English decks with the **same file names** in `../mecencli-slides/en/` |
 | `_metadata.yml` | options shared by the course pages (FR and EN): French, typography filter, table of contents, LaTeX macros, **loader of the figures** (it finds the folder of `meca-widgets.css` and loads `assets/*.js` in order, whatever the depth of the page) |
 | `assets/mw-i18n.js` | English texts of the figures: `MW.T("texte")` in a widget → looked up here on English pages |
 | `assets/mw-td.js` | QCM, numeric answers and toolbar of the problem sets |
@@ -42,6 +42,13 @@ loaded dynamically: Quarto cannot discover them in the pages.
   `assets/mw-i18n.js`, or give both directly: `MW.T("texte", "text")` (used in the newer widgets). Missing entries
   are reported in the browser console and shown in French. On English pages the French spacing before `:` is removed
   automatically and numbers use a decimal point (`MW.DEC`).
+- Slides: each deck `../mecencli-slides/seance-N.qmd` has an English twin `../mecencli-slides/en/seance-N.qmd`
+  (`en/_metadata.yml` sets `lang: en`, so the figures of the decks switch to English too). In the English decks, paths
+  are one level deeper (`../resources/…`, `../../mecencli/…`), links go to the English course pages
+  (`../../mecencli/en/…`), and pictures with words use their `-en` variant (`qr-*-en.png` point to the English pages,
+  `visco-hysteresis-en.svg`, `images/intro/corps-tissus-en.svg`, `ingenierie-tissulaire-en.svg`). A FR | EN switch,
+  next to « Retour au cours » at the bottom left of every slide, opens the same slide in the other language: keep
+  the two decks slide for slide. The English sidebar links to the English decks.
 
 ## Problem sets (« Je m'entraîne »)
 

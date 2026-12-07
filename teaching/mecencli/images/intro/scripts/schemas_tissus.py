@@ -515,11 +515,11 @@ def body(lang):
 if __name__ == "__main__":
     for name, f in (("aorte-anevrisme", aorta), ("fracture-flexion", fracture),
                     ("remodelage", remodelling), ("os-pores", bone_pores), ("coeur-faisceaux", heart_bundles),
-                    ("coeur-cardiomyocytes", cardiomyocytes), ("poumon-coupe", lung)):
+                    ("coeur-cardiomyocytes", cardiomyocytes), ("poumon-coupe", lung),
+                    ("ingenierie-tissulaire", scaffold), ("corps-tissus", body)):   # the last two: slides (FR and EN decks)
         save(name, f("fr"), f("en"))
-    # no visible text (or slides only): one file
-    for name, f in (("simulation-maillage", mesh), ("collagene-repos", collagen_rest), ("collagene-faisceaux", collagen_bundle),
-                    ("ingenierie-tissulaire", scaffold), ("corps-tissus", body)):
+    # no visible text: one file
+    for name, f in (("simulation-maillage", mesh), ("collagene-repos", collagen_rest), ("collagene-faisceaux", collagen_bundle)):
         save(name, f("fr"), None)
     print("ok")
 

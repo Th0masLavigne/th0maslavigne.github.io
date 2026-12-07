@@ -63,7 +63,9 @@ website:
         href: https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html
         aria-label: FEniCSx & GMSH tutorials
   # Sidebars of the MECENCLI course (French, and English under en/): each is
-  # shown only on the pages it lists. New chapter → add its file to both lists
+  # shown only on the pages it lists. The slides follow the same rule: French
+  # decks in teaching/mecencli-slides/, English ones in teaching/mecencli-slides/en/.
+  # New chapter → add its file to both lists
   # (order = order of the menu and of the « previous / next » links).
   sidebar:
     - id: mecencli
@@ -136,15 +138,15 @@ website:
                 - teaching/mecencli/en/entrainement/td4-artere.qmd
                 - teaching/mecencli/en/entrainement/td5-identification.qmd
                 - teaching/mecencli/en/entrainement/td6-concentration.qmd
-        - section: "Lecture slides (French)"
+        - section: "Lecture slides"
           contents:
-            - href: teaching/mecencli-slides/seance-1.qmd
+            - href: teaching/mecencli-slides/en/seance-1.qmd
               text: "Session 1 · Stresses"
-            - href: teaching/mecencli-slides/seance-2.qmd
+            - href: teaching/mecencli-slides/en/seance-2.qmd
               text: "Session 2 · Strains"
-            - href: teaching/mecencli-slides/seance-3.qmd
+            - href: teaching/mecencli-slides/en/seance-3.qmd
               text: "Session 3 · Small strains, the problem"
-            - href: teaching/mecencli-slides/seance-4.qmd
+            - href: teaching/mecencli-slides/en/seance-4.qmd
               text: "Session 4 · Constitutive laws, growth"
         - section: "Appendix"
           contents:

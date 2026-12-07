@@ -23,7 +23,7 @@ To work with numbers:
 
 - the [numerical lab](labo.qmd): type values into the matrices and read the response;
 - [Exercises](entrainement/index.qmd): interactive problem sets (multiple-choice questions, calculations to fill in, checked answers, foldable solutions) built on clinical cases;
-- the **lecture slides** (left menu, in French), with the parts worked out on the board.
+- the **lecture slides** (left menu), with the parts worked out on the board.
 
 ## Course outline
 

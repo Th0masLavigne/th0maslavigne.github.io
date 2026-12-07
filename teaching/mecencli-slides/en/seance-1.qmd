@@ -1,0 +1,1276 @@
+---
+title: "Introduction to continuum mechanics"
+subtitle: "Session 1 · Introduction and stresses"
+title-image: "../resources/images/titre-seance-1.png"
+description: "Slides of session 1 of the MECENCLI course: why biomechanics, continuum, stress vector and stress tensor, principal directions, stress maps, Laplace's law."
+format:
+  revealjs:
+    footer: "MECENCLI · Session 1 · Introduction and stresses"
+---
+
+## Learning objectives {data-menu-title="Objectives"}
+
+::: {.columns .v-center}
+::: {.column width="62%"}
+::: {.objectifs-slide}
+By the end of the session, you can:
+
+- say what biomechanics is used for;
+- explain what a **continuum** and an **RVE** are;
+- tell **force** from **stress**, read the tensor $\tens{\sigma}$;
+- compute the stress vector on **any facet**;
+- find the **principal directions**, read a **stress map**;
+- derive **Laplace's law** for an artery.
+:::
+:::
+::: {.column width="34%"}
+::: {.qr-bloc}
+![](../resources/images/qr-cours-en.png)
+
+[The online course]{.font-bold}<br>[interactive figures, numerical lab, exercises]{.petit .muted}
+:::
+:::
+:::
+
+::: {.notes}
+The online course covers everything said here, with interactive figures. The "on the board" slides are done in chalk during the session; the animations serve as a recap.
+:::
+
+## Outline {data-menu-title="Outline"}
+
+::: {.section-toc}
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Why biomechanics?
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The continuum
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Stress vector and stress tensor
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facets, principal directions, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace's law, stress maps
+:::
+:::
+
+<!-- =====================================================================
+     1. WHY BIOMECHANICS?
+     Figures: original drawings (images/intro/*.svg, see
+     images/intro/README.md) and figures under a free licence (CC BY), with their
+     source. No all-rights-reserved figure: the site is public.
+     ===================================================================== -->
+
+## Tissues are materials {data-menu-title="1 · Tissues"}
+
+::: {.trio}
+::: {.data-card .blue-card}
+[Stiff]{.card-big-text}
+
+bone · teeth · calcified cartilage
+
+[small strains, large forces]{.muted}
+:::
+
+```{=html}
+<figure class="photo">
+  <img src="../../mecencli/images/intro/corps-tissus-en.svg" alt="The human body: stiff tissues in blue (bone, teeth), soft tissues in red (brain, liver, vessels, muscle, tendon, skin)">
+</figure>
+```
+
+::: {.data-card .red-card}
+[Soft]{.card-big-text}
+
+skin · vessels · brain · liver · muscle
+
+**large strains under small forces**
+:::
+:::
+
+::: {.fragment .thread}
+In between, **tendon**: soft by its composition (collagen, water), yet stiff ($E \approx 1$ GPa) and barely deformable (failure around 10%). A behaviour very different from engineering materials: it calls for suitable mechanics — and so do **plants**!
+:::
+
+## Large strains, small forces {data-menu-title="1 · J-shaped curves"}
+
+```{=html}
+<div class="photos c2 haut">
+  <figure class="photo">
+    <span class="photo-titre">Skin</span>
+    <img src="../../mecencli/images/intro/courbe-peau-en.svg" alt="Stress versus stretch for skin: J-shaped curve up to failure">
+    <figcaption><span class="source">sketch after Veronda &amp; Westmann, <em>J. Biomech.</em>, 1970</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <span class="photo-titre">Tendon</span>
+    <img src="../../mecencli/images/intro/courbe-tendon-en.svg" alt="Stress versus strain for tendon: toe region, linear region, damage">
+    <figcaption><span class="source">sketch after Abrahams, <em>Med. Biol. Eng.</em>, 1967</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.fragment .thread}
+A **J-shaped** curve: very compliant at first, then stiffer and stiffer, up to failure. We will model it in session 4.
+:::
+
+## Why study biomechanics? {data-menu-title="1 · Why"}
+
+```{=html}
+<div class="cartes-photo">
+  <div class="carte-photo">
+    <div class="visuel"><img src="../../mecencli/images/intro/aorte-anevrisme-en.svg" alt="Normal aorta and aorta with an abdominal aneurysm"></div>
+    <div class="texte"><span class="carte-titre">Diagnose</span><span class="carte-ligne">a disease changes shape and stiffness: aneurysm, fibrosis, palpation, elastography</span></div>
+  </div>
+  <div class="carte-photo r">
+    <div class="visuel"><img src="../../mecencli/images/intro/simulation-maillage.svg" alt="Finite-element mesh of an aneurysm wall, coloured by the circumferential stress"></div>
+    <div class="texte"><span class="carte-titre">Treat</span><span class="carte-ligne">plan a procedure, simulate, design stents, prostheses and implants</span></div>
+  </div>
+  <div class="carte-photo">
+    <div class="visuel"><img src="../../mecencli/images/intro/fracture-flexion-en.svg" alt="Long bone in bending: compressed on top, stretched at the bottom, the crack starts on the tension side"></div>
+    <div class="texte"><span class="carte-titre">Understand injuries</span><span class="carte-ligne">fractures, ruptures, impacts, pressure ulcers: mechanisms and prevention</span></div>
+  </div>
+  <div class="carte-photo r">
+    <div class="visuel">
+      <img src="../../mecencli/images/intro/greffe.jpg" alt="Graft in a bioreactor">
+      <img src="../../mecencli/images/intro/ingenierie-tissulaire-en.svg" alt="Principle of tissue engineering: cells on a fibrous scaffold, stretched in a bioreactor">
+    </div>
+    <div class="texte"><span class="carte-titre">Replace</span><span class="carte-ligne">replacement tissues, grafts, tissue engineering</span><span class="source">Aoki et al., <em>Sci. Rep.</em>, 2019 (CC BY 4.0)</span></div>
+  </div>
+  <div class="carte-photo">
+    <!-- public-domain photo to be saved under this name (see images/intro/README.md); without it, the icon is shown -->
+    <div class="visuel"><img src="../../mecencli/images/intro/former-simulation.jpg" alt="Resuscitation training on a high-fidelity simulation manikin"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'; this.closest('.carte-photo').querySelector('.source').style.display='none';"><span class="icone" style="display:none"><iconify-icon icon="mdi:human-male-board"></iconify-icon></span></div>
+    <div class="texte"><span class="carte-titre">Train</span><span class="carte-ligne">realistic simulators to learn medical procedures</span><span class="source">U.S. Air Force, S. Sgt. C. Hubenthal, 2013 (public domain)</span></div>
+  </div>
+  <div class="carte-photo r">
+    <div class="visuel"><img src="../../mecencli/images/intro/remodelage-en.svg" alt="Remodelling: under load, the cells align the collagen fibres with the force"></div>
+    <div class="texte"><span class="carte-titre">Understand biology</span><span class="carte-ligne">cells sense forces and remodel their surroundings</span></div>
+  </div>
+</div>
+```
+
+## Skin: fibres that reorient {data-menu-title="1 · Skin"}
+
+```{=html}
+<div class="photos c3">
+  <figure class="photo">
+    <span class="photo-titre">At rest</span>
+    <div class="duo">
+      <img src="../../mecencli/images/intro/collagene-faisceaux.svg" alt="Bundles of wavy collagen fibrils">
+      <img src="../../mecencli/images/intro/collagene-repos.svg" alt="Wavy collagen fibres, in all directions">
+    </div>
+    <figcaption><span class="photo-texte">wavy collagen fibres, in all directions</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <span class="photo-titre">During stretching</span>
+    <img src="../../mecencli/images/intro/peau-shg-etirement.gif" alt="Stretched skin seen in multiphoton microscopy: the fibres straighten">
+    <figcaption><span class="photo-texte">the fibres straighten (multiphoton microscopy)</span><span class="source">Bancelin et al., <em>Sci. Rep.</em>, 2015 (CC BY 4.0)</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <span class="photo-titre">The more we stretch…</span>
+    <img src="../../mecencli/images/intro/peau-distribution-orientation.png" alt="Distribution of fibre orientations for stretches from 1 to 1.6">
+    <figcaption><span class="photo-texte">… the more they align with the pull</span><span class="source">Bancelin et al., <em>Sci. Rep.</em>, 2015 (CC BY 4.0)</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.fragment .thread}
+Fibres that unfold, then carry load: hence the J-shaped curve… and a behaviour that **depends on the direction**.
+:::
+
+## Myocardium: oriented fibres {data-menu-title="1 · Myocardium"}
+
+```{=html}
+<div class="photos c3 bas">
+  <figure class="photo">
+    <img src="../../mecencli/images/intro/myocarde-echantillon.jpg" alt="Myocardium sample: fibre direction at 34°">
+    <figcaption><span class="photo-texte">a sample: the fibres make 34° with the pulling direction</span><span class="source">Tueni et al., <em>Sci. Rep.</em>, 2020 (CC BY 4.0)</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="../../mecencli/images/intro/myocarde-orientation.jpg" alt="Map of the fibre orientation in the myocardium">
+    <figcaption><span class="photo-texte">map of the fibre orientation</span><span class="source">Tueni et al., <em>Sci. Rep.</em>, 2020 (CC BY 4.0)</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="../../mecencli/images/intro/myocarde-distribution.png" alt="Distribution of orientations for strains from 0 to 44%">
+    <figcaption><span class="photo-texte">their distribution changes with the strain</span><span class="source">Tueni et al., <em>Sci. Rep.</em>, 2020 (CC BY 4.0)</span></figcaption>
+  </figure>
+</div>
+```
+
+[Tueni et al., *Sci. Rep.*, 2020]{.source}
+
+::: {.fil .fragment}
+[What mechanics makes of it]{.fil-titre}
+We do not describe each fibre: we **average** them into the properties of a **continuum** — which becomes nonlinear (J-shaped curve) and **anisotropic** (it depends on the direction).
+:::
+
+<!-- =====================================================================
+     2. THE CONTINUUM
+     ===================================================================== -->
+
+## Outline {data-menu-title="2 · Continuum"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Why biomechanics?
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The continuum
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Stress vector and stress tensor
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facets, principal directions, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace's law, stress maps
+:::
+:::
+
+## How is it different from point mechanics? {data-menu-title="2 · Point / continuum"}
+
+```{=html}
+<div class="nc" id="nc-carte">
+  <svg class="nc-dessin" viewBox="0 0 1800 840" aria-hidden="true">
+    <defs>
+      <marker id="nc-m" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1f2a44"/></marker>
+      <marker id="nc-mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3b63c4"/></marker>
+      <marker id="nc-mr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d63a2f"/></marker>
+    </defs>
+    <!-- a material point and its trajectory -->
+    <circle cx="470" cy="94" r="13" fill="#111"/>
+    <path d="M492,82 C560,22 660,22 732,72" fill="none" stroke="#1f2a44" stroke-width="3" marker-end="url(#nc-m)"/>
+    <!-- equivalences: circles and arrows placed by the script below, on the terms of the equation -->
+    <g class="fragment" data-fragment-index="1">
+      <ellipse id="nc-ef" fill="none" stroke="#3b63c4" stroke-width="3.5"/>
+      <path id="nc-ff" fill="none" stroke="#3b63c4" stroke-width="3.5" marker-end="url(#nc-mb)"/>
+    </g>
+    <g class="fragment" data-fragment-index="2">
+      <ellipse id="nc-ex" fill="none" stroke="#d63a2f" stroke-width="3.5"/>
+      <path id="nc-fx" fill="none" stroke="#d63a2f" stroke-width="3.5" marker-end="url(#nc-mr)"/>
+    </g>
+    <!-- a body that deforms: the small cube (the future "point") is carried and distorted -->
+    <g class="fragment" data-fragment-index="3">
+      <path d="M95,560 C150,535 300,528 330,548 C352,566 300,630 292,668 C285,710 330,770 300,805 C270,835 140,845 95,825 C50,805 50,760 85,722 C115,690 160,690 160,650 C160,612 60,590 95,560 Z" fill="#dcdcdc" stroke="#111" stroke-width="4"/>
+      <path d="M212,642 h20 v20 h-20 z M212,642 l8,-8 h20 l-8,8 M232,642 l8,-8 v20 l-8,8" fill="#c9d3ea" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M362,578 C430,515 505,515 565,582" fill="none" stroke="#1f2a44" stroke-width="3" marker-end="url(#nc-m)"/>
+      <path d="M560,625 C590,600 690,575 742,585 C770,592 755,650 748,690 C742,725 780,760 770,785 C760,805 660,805 615,803 C575,800 530,770 518,745 C505,718 540,700 580,695 C615,690 600,650 560,625 Z" fill="#dcdcdc" stroke="#111" stroke-width="4"/>
+      <path d="M684,650 l22,6 l-4,19 l-22,-6 z M684,650 l9,-7 l22,6 l-9,7 M706,656 l9,-7 l-4,19 l-9,7" fill="#c9d3ea" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round"/>
+    </g>
+  </svg>
+
+  <div class="t titre" style="left:30px; top:30px">Point mechanics</div>
+  <div class="t" style="left:860px; top:56px">Position of a <span class="objet">point object</span> over time</div>
+
+  <div class="t" style="left:290px; top:246px">Newton:</div>
+  <div class="eq" style="left:470px; top:208px">\(M\,\cssId{nc-x}{\color{#d63a2f}{\dfrac{\mathrm{d}^2\vec{x}}{\mathrm{d}t^2}}} = \sum \cssId{nc-f}{\color{#3b63c4}{\vec{F}_{\text{ext}}}}\)</div>
+
+  <div class="t fragment" data-fragment-index="1" id="nc-t1" style="left:1190px; top:170px">Force ⇨ <span class="bleu">Stresses</span></div>
+  <div class="t fragment" data-fragment-index="1" style="left:1330px; top:232px">⇨ <span class="bleu">External forces</span></div>
+  <div class="t fragment" data-fragment-index="2" id="nc-t2" style="left:1090px; top:356px">Position ⇨ <span class="rouge">Deformation</span>&nbsp;&nbsp;(<em>strain</em>)</div>
+
+  <div class="t titre fragment" data-fragment-index="3" style="left:30px; top:466px">Continuum mechanics</div>
+  <div class="t fragment" data-fragment-index="3" style="left:860px; top:560px">Deformation of a <span class="objet">volume object</span> over time</div>
+
+  <div class="t fragment" data-fragment-index="4" style="left:860px; top:648px">What becomes of Newton's equation?</div>
+  <div class="t fragment" data-fragment-index="4" style="left:930px; top:716px">➥ What is the equivalent of a <b>point</b>?</div>
+  <div class="t fragment" data-fragment-index="4" style="left:930px; top:784px">➥ How do \(\vec{x}\) and \(\vec{F}\) carry over to a <b>volume</b>?</div>
+</div>
+<script>
+/* Circles around the two terms of Newton's law and arrows to their continuum equivalents,
+   placed once MathJax has drawn the equation (and again when the slide is shown or resized). */
+(function () {
+  function draw() {
+    var box = document.getElementById("nc-carte");
+    var x = document.getElementById("nc-x"), f = document.getElementById("nc-f");
+    var t1 = document.getElementById("nc-t1"), t2 = document.getElementById("nc-t2");
+    if (!box || !x || !f || !box.offsetWidth) return false;
+    var R = box.getBoundingClientRect(), s = R.width / 1800;
+    if (!s) return false;
+    function rel(el) { var r = el.getBoundingClientRect(); return { x: (r.left - R.left) / s, y: (r.top - R.top) / s, w: r.width / s, h: r.height / s }; }
+    var a = rel(x), b = rel(f), c = rel(t1), d = rel(t2);
+    if (!a.w || !b.w) return false;
+    function ell(id, r) {
+      var e = document.getElementById(id);
+      e.setAttribute("cx", r.x + r.w / 2); e.setAttribute("cy", r.y + r.h / 2);
+      e.setAttribute("rx", r.w / 2 + 18); e.setAttribute("ry", r.h / 2 + 14);
+    }
+    ell("nc-ef", b); ell("nc-ex", a);
+    var bx = b.x + b.w / 2 + (b.w / 2 + 18) * 0.72, by = b.y + b.h / 2 - (b.h / 2 + 14) * 0.7, tx = c.x - 16, ty = c.y + c.h / 2;
+    document.getElementById("nc-ff").setAttribute("d", "M" + bx + "," + by + " C" + (bx + 50) + "," + (by - 80) + " " + (tx - 90) + "," + (ty - 50) + " " + tx + "," + ty);
+    var rx = a.x + a.w / 2 + 14, ry = a.y + a.h + 14, ux = d.x - 16, uy = d.y + d.h / 2;
+    document.getElementById("nc-fx").setAttribute("d", "M" + rx + "," + ry + " C" + (rx + 20) + "," + (uy - 10) + " " + (ux - 220) + "," + uy + " " + ux + "," + uy);
+    return true;
+  }
+  function soon() { setTimeout(draw, 80); }
+  var tries = 0, timer = setInterval(function () {
+    tries++;
+    if ((window.MathJax && document.getElementById("nc-x") && draw()) || tries > 100) clearInterval(timer);
+  }, 150);
+  window.addEventListener("load", function () {
+    if (window.Reveal && Reveal.on) { Reveal.on("ready", soon); Reveal.on("slidechanged", soon); Reveal.on("resize", soon); }
+  });
+})();
+</script>
+```
+
+## What about the holes? {data-menu-title="2 · Holes"}
+
+```{=html}
+<div class="photos c2">
+  <figure class="photo">
+    <img src="../../mecencli/images/intro/poumon-coupe-en.svg" alt="Lung section: bronchi and vessels">
+    <figcaption><span class="photo-texte">lung section: bronchi and vessels, a few millimetres wide</span></figcaption>
+  </figure>
+  <figure class="photo">
+    <img src="../../mecencli/images/intro/os-pores-en.svg" alt="Sections of cortical bone of a young adult and of an elderly person: the pores grow larger">
+    <figcaption><span class="photo-texte">cortical bone: microscopic pores, which grow larger with age</span><span class="source">sketch after Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.fragment .thread}
+Should every hole be described? Where is the line between a "small" and a "large" hole?
+:::
+
+## What is a continuum? {.tableau background-color="#17352a" data-menu-title="2 · On the board: RVE"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 780 540" width="100%">
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,250 C40,140 150,60 280,80 C410,95 540,120 550,240 C560,370 450,470 300,455 C150,445 75,380 60,250 Z"/>
+    <ellipse class="trait-b" cx="220" cy="250" rx="60" ry="42"/>
+    <text x="150" y="330" class="b">large hole → boundary</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <circle class="plein" cx="380" cy="170" r="4"/><circle class="plein" cx="410" cy="210" r="3"/><circle class="plein" cx="360" cy="230" r="3"/>
+    <circle class="plein" cx="450" cy="260" r="4"/><circle class="plein" cx="400" cy="300" r="3"/><circle class="plein" cx="362" cy="356" r="4"/>
+    <circle class="plein" cx="280" cy="380" r="3"/><circle class="plein" cx="460" cy="350" r="3"/><circle class="plein" cx="130" cy="190" r="3"/>
+    <text x="300" y="130" class="v">small holes → averaged</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <rect class="trait-j" x="410" y="380" width="26" height="26"/>
+    <path class="trait-j" d="M436,380 L620,200 M436,406 L620,380"/>
+    <rect class="trait-j" x="620" y="200" width="150" height="180"/>
+    <circle class="plein" cx="648" cy="228" r="10"/><circle class="plein" cx="700" cy="236" r="10"/><circle class="plein" cx="748" cy="226" r="10"/>
+    <circle class="plein" cx="652" cy="290" r="10"/><circle class="plein" cx="700" cy="286" r="10"/><circle class="plein" cx="748" cy="300" r="10"/>
+    <circle class="plein" cx="650" cy="352" r="10"/><circle class="plein" cx="706" cy="356" r="10"/><circle class="plein" cx="752" cy="358" r="10"/>
+    <path class="trait-j" d="M620,170 L620,192 M770,170 L770,192 M634,181 L756,181"/>
+    <path class="plein-j" d="M622,181 l14,-6 l0,12 z M768,181 l-14,-6 l0,12 z"/>
+    <text x="695" y="164" class="j math" font-size="34" text-anchor="middle">d</text>
+    <text x="695" y="418" class="j" text-anchor="middle">RVE</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait" d="M54,474 L54,502 M553,474 L553,502 M68,488 L539,488"/>
+    <path class="plein" d="M56,488 l14,-6 l0,12 z M551,488 l-14,-6 l0,12 z"/>
+    <text x="303" y="530" class="math" font-size="34" text-anchor="middle">L</text>
+    <path class="trait-v" d="M690,301 L690,317 M710,301 L710,317 M690,309 L710,309"/>
+    <text x="715" y="324" class="v math" font-size="32">ℓ</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+**Continuum**: matter fills all the space it occupies.
+
+::: {.fragment fragment-index=1}
+**Large, visible** holes: treated as such, they are **boundaries** (lumen of a vessel, bronchus, cavity).
+:::
+
+::: {.fragment fragment-index=2}
+**Small, invisible** holes: they are part of the material, "averaged" into its properties (pores, cells).
+:::
+
+::: {.fragment fragment-index=3}
+The "point" becomes a small cube of size [$d$]{.craie-jaune}: the **representative volume element** (RVE).
+:::
+
+::: {.fragment fragment-index=4}
+::: {style="text-align: center;"}
+[$$\Large \color{#a6eda6}{\ell} \;\ll\; \color{#ffe680}{d} \;\ll\; L$$]{.encadre}
+:::
+
+[$\ell$: size of the small holes (cells, pores)]{.craie-verte}; $L$: size of the organ.
+
+[$d \ll L$: a point at the scale of the organ; $d \gg \ell$: it looks homogeneous.]{.note-craie}
+:::
+:::
+:::
+
+::: {.notes}
+On the board: draw an organ (a "potato") with a cavity (boundary) and pores (averaged). Then the small cube and its zoom: many small holes inside. Mark the three sizes: $L$ the organ, $d$ the cube, $\ell$ a hole, and write $\ell \ll d \ll L$ in large letters. Go back to the two pictures: the bronchus is a boundary, the pores of bone are averaged (and their size changes the apparent stiffness of the bone). Next slide: the heart, $L \sim$ cm, $d \sim 200$ µm (a bundle), $\ell \sim 10$ µm (a cell).
+:::
+
+## A matter of scales: heart muscle {data-menu-title="2 · Scales"}
+
+```{=html}
+<div class="zoom">
+  <figure class="photo">
+    <span class="echelle">organ: L ~ cm</span>
+    <img src="../../mecencli/images/intro/coeur-paroi.jpg" alt="Illustration of the heart wall: pericardium, myocardium, endocardium">
+    <figcaption><span class="photo-texte">the heart wall</span><span class="source">Blausen.com staff, 2014 (CC BY 3.0)</span></figcaption>
+  </figure>
+  <div class="fleche">→</div>
+  <figure class="photo">
+    <span class="echelle">bundles: d ~ 200 µm</span>
+    <img src="../../mecencli/images/intro/coeur-faisceaux-en.svg" alt="Section of the myocardium: cells grouped in bundles">
+    <figcaption><span class="photo-texte">bundles of fibres</span><span class="source">sketch after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+  </figure>
+  <div class="fleche">→</div>
+  <figure class="photo">
+    <span class="echelle">cells: ℓ ~ 10 µm</span>
+    <img src="../../mecencli/images/intro/coeur-cardiomyocytes-en.svg" alt="Elongated cardiomyocytes, linked by intercalated discs">
+    <figcaption><span class="photo-texte">cardiomyocytes</span><span class="source">sketch after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+  </figure>
+</div>
+```
+
+::: {.columns .mt-20}
+::: {.column width="50%"}
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+In tissues, the scales are rarely well separated: **we live with it**, but keep it in mind when interpreting a model.
+:::
+:::
+:::
+::: {.column width="45%"}
+::: {.fil .fragment}
+[Case study: the artery]{.fil-titre}
+The **wall** (intima, media, adventitia, ~1 mm): one continuum… or three, if we want to know how the layers share the load.
+:::
+:::
+:::
+
+## Question {data-menu-title="2 · Question"}
+
+::: {.qcm}
+In a model of the kidney, should a cavity as large as the organ (the renal pelvis) be "averaged" into the material?
+
+- [ ] Yes, like all the voids of the tissue.
+- [x] No: a void visible at the scale of the object is a **boundary**, with its boundary conditions.
+- [ ] It depends on the constitutive law.
+
+::: {.explication}
+Only what is small compared with the RVE is averaged. A cavity, a vascular lumen, a canal are boundaries of the domain (chapter 5: boundary conditions).
+:::
+:::
+
+<!-- =====================================================================
+     3. STRESS VECTOR AND STRESS TENSOR
+     ===================================================================== -->
+
+## Outline {data-menu-title="3 · Stresses"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Why biomechanics?
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The continuum
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Stress vector and stress tensor
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facets, principal directions, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace's law, stress maps
+:::
+:::
+
+## The stress vector {.tableau background-color="#17352a" data-menu-title="3 · On the board: T"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 520" width="100%">
+  <g>
+    <path class="axe" d="M30,500 L110,500 M30,500 L30,420"/>
+    <path class="axe-f" d="M124,500 l-18,-8 l0,16 z M30,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="510">x</text><text class="axe-t" x="22" y="396">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,240 C50,120 170,70 280,90 L300,420 C180,440 70,370 60,240 Z"/>
+    <path class="trait-j" d="M280,90 L300,420"/>
+    <text x="120" y="250">I</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M286,215 L292,285" style="stroke-width:8"/>
+    <path class="trait-j" d="M289,250 L410,242"/><path class="plein-j" d="M410,242 l-16,-8 l2,17 z"/>
+    <text x="420" y="248" class="j math"><tspan class="vec">n</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M289,250 L400,330"/><path class="plein-v" d="M400,330 l-9,-16 l-8,13 z"/>
+    <text x="405" y="360" class="v math">d<tspan class="vec">F</tspan></text>
+    <text x="220" y="300" class="j">dS</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+We isolate part I: part II acts on it through the cut.
+:::
+
+::: {.fragment fragment-index=2}
+A small **facet** $\mathrm{d}S$, identified by its **normal** $\vect{n}$: [perpendicular, outward, **unit** $\lVert\vect{n}\rVert = 1$]{.craie-jaune}.
+:::
+
+::: {.fragment fragment-index=3}
+[$$\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad \text{(in Pa = N/m²)}$$]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+Cauchy: $\vect{T}$ depends **linearly** on $\vect{n}$
+
+[$$\vect{T} = \tens{\sigma}\cdot\vect{n}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=5}
+[A stress is not a force: 4 kN on a 70 mm² tendon = 57 MPa.]{.note-craie}
+:::
+:::
+:::
+
+::: {.notes}
+On the board: draw the axes, the cut potato, the facet dS, the normal n (unit: otherwise T would depend on the "length" of n), dF, then T = dF/dS and T = σ·n. Stress the point: the material feels the stress, not the force.
+:::
+
+## Reading the matrix: the faces of a cube {.tableau background-color="#17352a" data-menu-title="3 · On the board: columns"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 620 520" width="100%">
+  <g>
+    <path class="axe" d="M90,140 L90,62 M90,140 L168,140 M90,140 L46,184"/>
+    <path class="axe-f" d="M90,48 l-8,18 l16,0 z M182,140 l-18,-8 l0,16 z M36,194 l7,-19 l12,12 z"/>
+    <text class="axe-t" x="82" y="38">z</text><text class="axe-t" x="190" y="150">y</text><text class="axe-t" x="14" y="218">x</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M250,110 L470,110 L470,330 M250,110 L160,200 M470,110 L380,200 M470,330 L380,420"/>
+    <path class="trait pointille" d="M250,330 L250,110 M250,330 L470,330 M250,330 L160,420"/>
+    <path class="hachure" d="M160,200 L380,200 L380,420 L160,420 Z"/>
+    <path class="trait-j" d="M160,200 L380,200 L380,420 L160,420 Z"/>
+    <text x="150" y="470" class="j">face with normal <tspan class="math vec">e</tspan><tspan class="math" baseline-shift="sub" font-size="20">x</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M270,310 L203,377" style="stroke-width:4.5"/><path class="plein-j" d="M192,388 L210.4,381 L199.1,369.6 Z"/>
+    <text x="96" y="372" class="j math">σxx</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-r" d="M270,310 L348,310"/><path class="plein-r" d="M362,310 l-18,-8 l0,16 z"/>
+    <path class="trait-r" d="M270,310 L270,242"/><path class="plein-r" d="M270,228 l-8,18 l16,0 z"/>
+    <text x="306" y="296" class="r math">σyx</text><text x="282" y="252" class="r math">σzx</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+On the face with normal $\vect{e}_x$:
+
+$$
+\vect{T}(\vect{e}_x) = \begin{bmatrix}\sigma_{xx} & \sigma_{xy} & \sigma_{xz}\\ \sigma_{yx} & \sigma_{yy} & \sigma_{yz}\\ \sigma_{zx} & \sigma_{zy} & \sigma_{zz}\end{bmatrix}\begin{pmatrix}1\\0\\0\end{pmatrix}
+= \begin{pmatrix}\color{#ffe680}{\sigma_{xx}}\\ \color{#ffb3c7}{\sigma_{yx}}\\ \color{#ffb3c7}{\sigma_{zx}}\end{pmatrix}
+$$
+:::
+
+::: {.fragment fragment-index=2}
+It **picks out the first column**: [$\sigma_{xx}$ = **normal** part]{.craie-jaune},
+:::
+
+::: {.fragment fragment-index=3}
+[$\sigma_{yx}, \sigma_{zx}$ = **shear**, in the plane of the face]{.craie-rose}.
+:::
+
+::: {.fragment fragment-index=4}
+[$\sigma_{ij}$: component **along** $\vect{e}_i$ on the facet **with normal** $\vect{e}_j$ — row = direction of the force, column = orientation of the facet.]{.encadre}
+:::
+
+::: {.fragment fragment-index=5}
+[Opposite face: $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$, the cube is pulled on both sides.]{.note-craie}
+:::
+:::
+:::
+
+## Loading the square {.figure data-menu-title="3 · Figure: loading the square"}
+
+::: {.meca widget="contraintes-2d"}
+Drag the right-hand arrow to the right: only $\sigma_{xx}$ lights up. Upwards: $\sigma_{yx}$… and the top and bottom faces get loaded **by themselves**.
+:::
+
+## Why the stress tensor is symmetric {.tableau background-color="#17352a" data-menu-title="3 · On the board: symmetry"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 540" width="100%">
+  <g>
+    <path class="axe" d="M40,510 L120,510 M40,510 L40,430"/>
+    <path class="axe-f" d="M134,510 l-18,-8 l0,16 z M40,416 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="520">x</text><text class="axe-t" x="32" y="406">y</text>
+  </g>
+  <rect class="trait" x="170" y="150" width="220" height="220"/>
+  <text x="266" y="418" class="math">dx</text><text x="104" y="270" class="math">dy</text>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-r" d="M410,330 L410,190"/><path class="plein-r" d="M410,180 l-10,20 l20,0 z"/>
+    <path class="trait-r" d="M150,190 L150,330"/><path class="plein-r" d="M150,340 l-10,-20 l20,0 z"/>
+    <text x="425" y="260" class="r math">σyx</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M330,95 A110,110 0 0 1 455,200"/><path class="plein-j" d="M460,212 l-20,-6 l14,-14 z"/>
+    <text x="440" y="110" class="j">it spins!</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M200,130 L350,130"/><path class="plein-v" d="M362,130 l-20,-10 l0,20 z"/>
+    <path class="trait-v" d="M360,390 L210,390"/><path class="plein-v" d="M198,390 l20,-10 l0,20 z"/>
+    <text x="250" y="115" class="v math">σxy</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Shear on the $\pm x$ faces only: two opposite forces, **offset**…
+:::
+
+::: {.fragment fragment-index=2}
+… they form a **couple**: the small cube would spin.
+:::
+
+::: {.fragment fragment-index=3}
+Balance of moments (about the centre):
+
+$$(\sigma_{yx}\,\mathrm{d}y)\,\mathrm{d}x - (\sigma_{xy}\,\mathrm{d}x)\,\mathrm{d}y = 0$$
+
+[$$\sigma_{xy} = \sigma_{yx},\quad \sigma_{xz} = \sigma_{zx},\quad \sigma_{yz} = \sigma_{zy}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=4}
+**6 independent** components. [Assumption: no "couple stresses" (Cauchy continuum).]{.note-craie}
+:::
+:::
+:::
+
+## Four states of stress {.tableau background-color="#17352a" data-menu-title="3 · On the board: states"}
+
+```{=html}
+<svg viewBox="0 0 1760 420" width="100%">
+  <g>
+    <path class="axe" d="M30,400 L100,400 M30,400 L30,330"/>
+    <path class="axe-f" d="M114,400 l-18,-8 l0,16 z M30,316 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="120" y="410">x</text><text class="axe-t" x="22" y="306">y</text>
+  </g>
+  <g transform="translate(60,-40)">
+    <g class="fragment custom trace" data-fragment-index="1">
+      <rect class="trait" x="130" y="170" width="160" height="160"/>
+      <path class="trait-r" d="M300,250 L390,250"/><path class="plein-r" d="M400,250 l-18,-9 l0,18 z"/>
+      <path class="trait-r" d="M120,250 L30,250"/><path class="plein-r" d="M20,250 l18,-9 l0,18 z"/>
+    </g>
+    <g class="fragment custom trace" data-fragment-index="2">
+      <rect class="trait" x="560" y="170" width="160" height="160"/>
+      <path class="trait-r" d="M735,300 L735,200"/><path class="plein-r" d="M735,190 l-9,18 l18,0 z"/>
+      <path class="trait-r" d="M545,200 L545,300"/><path class="plein-r" d="M545,310 l-9,-18 l18,0 z"/>
+      <path class="trait-r" d="M590,155 L690,155"/><path class="plein-r" d="M700,155 l-18,-9 l0,18 z"/>
+      <path class="trait-r" d="M690,345 L590,345"/><path class="plein-r" d="M580,345 l18,-9 l0,18 z"/>
+    </g>
+    <g class="fragment custom trace" data-fragment-index="3">
+      <rect class="trait" x="990" y="170" width="160" height="160"/>
+      <path class="trait-r" d="M1160,250 L1240,250"/><path class="plein-r" d="M1250,250 l-18,-9 l0,18 z"/>
+      <path class="trait-r" d="M980,250 L900,250"/><path class="plein-r" d="M890,250 l18,-9 l0,18 z"/>
+      <path class="trait-r" d="M1070,160 L1070,80"/><path class="plein-r" d="M1070,70 l-9,18 l18,0 z"/>
+      <path class="trait-r" d="M1070,340 L1070,420"/><path class="plein-r" d="M1070,430 l-9,-18 l18,0 z"/>
+    </g>
+    <g class="fragment custom trace" data-fragment-index="4">
+      <rect class="trait" x="1420" y="170" width="160" height="160"/>
+      <path class="trait-b" d="M1680,250 L1600,250"/><path class="plein-b" d="M1590,250 l18,-9 l0,18 z"/>
+      <path class="trait-b" d="M1320,250 L1400,250"/><path class="plein-b" d="M1410,250 l-18,-9 l0,18 z"/>
+      <path class="trait-b" d="M1500,70 L1500,150"/><path class="plein-b" d="M1500,160 l-9,-18 l18,0 z"/>
+      <path class="trait-b" d="M1500,430 L1500,350"/><path class="plein-b" d="M1500,340 l-9,18 l18,0 z"/>
+    </g>
+  </g>
+</svg>
+```
+
+::: {.sous-dessin style="margin-left: 3%"}
+::: {.fragment fragment-index=1}
+uniaxial tension
+
+$\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+:::
+::: {.fragment fragment-index=2}
+pure shear
+
+$\tens{\sigma} = \begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}$
+:::
+::: {.fragment fragment-index=3}
+equibiaxial (skin)
+
+$\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+:::
+::: {.fragment fragment-index=4}
+[fluid pressure]{.craie-bleue}
+
+$\tens{\sigma} = -p\,\Id$
+:::
+:::
+
+::: {.notes}
+For each one: write σ, compute T(e_x) and T(e_y). Tension: T(e_y) = 0, free lateral faces. Shear: stress vectors in the plane of the faces. Biaxial: membranes (skin, pericardium). Pressure: T = −p n on every facet (fluid at rest).
+:::
+
+<!-- =====================================================================
+     4. FACETS, PRINCIPAL DIRECTIONS, MOHR
+     ===================================================================== -->
+
+## Outline {data-menu-title="4 · Facets"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Why biomechanics?
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The continuum
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Stress vector and stress tensor
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facets, principal directions, Mohr
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace's law, stress maps
+:::
+:::
+
+## A facet at 45° in uniaxial tension {.tableau background-color="#17352a" data-menu-title="4 · On the board: 45°"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 520" width="100%">
+  <g>
+    <path class="axe" d="M40,500 L120,500 M40,500 L40,420"/>
+    <path class="axe-f" d="M134,500 l-18,-8 l0,16 z M40,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="510">x</text><text class="axe-t" x="32" y="396">y</text>
+  </g>
+  <rect class="trait" x="140" y="120" width="260" height="260"/>
+  <path class="trait-r" d="M410,250 L520,250"/><path class="plein-r" d="M530,250 l-18,-9 l0,18 z"/>
+  <path class="trait-r" d="M130,250 L30,250"/><path class="plein-r" d="M20,250 l18,-9 l0,18 z"/>
+  <text x="450" y="230" class="r math">σ</text>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-j" d="M140,120 L400,380"/>
+    <path class="trait-j pointille" d="M270,250 L330,250"/>
+    <path class="trait-j" d="M310,250 A40,40 0 0 0 298.3,221.7"/>
+    <text x="316" y="226" class="j math">θ</text>
+    <path class="trait-j" d="M270,250 L330.1,189.9"/><path class="plein-j" d="M340.7,179.3 L333.7,197.7 L322.3,186.3 Z"/>
+    <text x="348" y="176" class="j math"><tspan class="vec">n</tspan></text>
+    <path class="trait-b" d="M270,250 L209.9,189.9"/><path class="plein-b" d="M199.3,179.3 L217.7,186.3 L206.3,197.7 Z"/>
+    <text x="214" y="166" class="b math"><tspan class="vec">t</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M270,250 L380,250" style="stroke-width:5"/><path class="plein-v" d="M392,250 l-20,-10 l0,20 z"/>
+    <text x="350" y="285" class="v math"><tspan class="vec">T</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+A facet is identified by the angle $\theta$ of its normal with $\vect{e}_x$:
+$$\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y$$
+[Here $\theta = 45°$: $\vect{n} = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}$, $\;\vect{t} = \tfrac{1}{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix}$]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=2}
+$$\vect{T} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix} = \frac{\sigma}{\sqrt2}\,\vect{e}_x$$
+:::
+
+::: {.fragment fragment-index=3}
+$$\vect{T} = \underbrace{\color{#ffe680}{\frac{\sigma}{2}}}_{\sigma_n}\,\vect{n} \;\underbrace{-\;\color{#9fd3ff}{\frac{\sigma}{2}}}_{\tau}\,\vect{t}$$
+:::
+
+::: {.fragment fragment-index=4}
+A "pure" tension gives **shear** on inclined facets — maximal at 45°, equal to $\sigma/2$.
+
+[Normal or shear? **It depends on the facet.**]{.encadre}
+:::
+:::
+:::
+
+::: {.notes}
+Do the full calculation. Then the converse case: in pure shear, on the facet at 45°, T = τ n (purely normal!). The next figure rotates θ.
+:::
+
+## Rotating the facet {.figure .scrollable data-menu-title="4 · Figure: facet and Mohr"}
+
+::: {.meca widget="contraintes-2d" facette="oui" mohr="oui"}
+Rotate the normal (yellow dot): $\tens{\sigma}\cdot\vect{n}$ updates, the point $(\sigma_n, \tau)$ travels around **Mohr's circle**. "Principal directions": a facet with no shear.
+:::
+
+## Principal directions, Mohr's circle {data-menu-title="4 · Principal"}
+
+::: {.columns}
+::: {.column width="55%"}
+$\tens{\sigma}$ symmetric ⇒ there is an orthonormal basis in which it is **diagonal**:
+
+$$
+\tens{\sigma} = \begin{bmatrix}\sigma_I & 0 & 0\\ 0 & \sigma_{II} & 0\\ 0 & 0 & \sigma_{III}\end{bmatrix}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})}
+$$
+
+- on these facets: **no shear**;
+- the basis depends on $\tens{\sigma}$: it changes from one point to another;
+- in 2D: $\displaystyle \sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2}$
+:::
+::: {.column width="40%"}
+| State | Principal basis | $\tens{\sigma}$ |
+|:--|:--|:--|
+| tension | $(\vect{e}_x, \vect{e}_y)$ | $\mathrm{diag}(\sigma, 0)$ |
+| shear | at 45° | $\mathrm{diag}(\tau, -\tau)$ |
+| equibiaxial | **any** basis | $\mathrm{diag}(\sigma, \sigma)$ |
+
+::: {.fil .fragment}
+[Mohr's circle]{.fil-titre}
+All the pairs $(\sigma_n, \tau)$ at a point lie on circles built on $\sigma_I, \sigma_{II}, \sigma_{III}$; **maximum shear** $\tau_{\max} = \tfrac12(\sigma_{\max} - \sigma_{\min})$.
+:::
+:::
+:::
+
+## Building Mohr's circle {.tableau background-color="#17352a" data-menu-title="4 · On the board: Mohr"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 540" width="100%">
+  <g>
+    <path class="axe" d="M30,290 L530,290 M50,520 L50,50"/>
+    <path class="axe-f" d="M546,290 l-18,-8 l0,16 z M50,34 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="534" y="272">σ<tspan font-size="20" dy="6">n</tspan></text>
+    <text class="axe-t" x="64" y="44">τ</text>
+    <text x="40" y="318" font-size="22" text-anchor="end">0</text>
+    <rect class="trait" x="450" y="50" width="60" height="60"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait-j" d="M510,80 L536,80"/><path class="plein-j" d="M548,80 l-16,-8 l0,16 z"/>
+    <text x="518" y="112" class="j math" font-size="26"><tspan class="vec">e</tspan><tspan font-size="17" dy="6">x</tspan></text>
+    <path class="trait-j pointille" d="M410,170 L410,290 M410,170 L50,170"/>
+    <circle class="plein-j" cx="410" cy="170" r="9"/>
+    <text x="422" y="160" class="j">X</text>
+    <text x="410" y="326" class="j math" font-size="24" text-anchor="middle">σ<tspan font-size="16" dy="5">xx</tspan></text>
+    <text x="58" y="160" class="j math" font-size="24">σ<tspan font-size="16" dy="5">xy</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-b" d="M480,50 L480,26"/><path class="plein-b" d="M480,12 l-8,16 l16,0 z"/>
+    <text x="494" y="24" class="b math" font-size="26"><tspan class="vec">e</tspan><tspan font-size="17" dy="6">y</tspan></text>
+    <path class="trait-b pointille" d="M170,410 L170,290 M170,410 L50,410"/>
+    <circle class="plein-b" cx="170" cy="410" r="9"/>
+    <text x="152" y="444" class="b" text-anchor="end">Y</text>
+    <text x="170" y="278" class="b math" font-size="24" text-anchor="middle">σ<tspan font-size="16" dy="5">yy</tspan></text>
+    <text x="58" y="400" class="b math" font-size="24">−σ<tspan font-size="16" dy="5">xy</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait" d="M410,170 L170,410"/>
+    <circle class="trait" cx="290" cy="290" r="169.7"/>
+    <circle class="plein" cx="290" cy="290" r="7"/>
+    <text x="276" y="276" text-anchor="end">C</text>
+    <text x="290" y="326" class="math" font-size="26" text-anchor="middle">c</text>
+    <text x="336" y="222" class="math" text-anchor="end">R</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <circle class="plein-r" cx="459.7" cy="290" r="9"/>
+    <circle class="plein-r" cx="120.3" cy="290" r="9"/>
+    <text x="472" y="276" class="r math" font-size="28">σ<tspan font-size="18" dy="6">I</tspan></text>
+    <text x="112" y="276" class="r math" font-size="28" text-anchor="end">σ<tspan font-size="18" dy="6">II</tspan></text>
+    <path class="trait-v" d="M344,290 A54,54 0 0 0 328.2,251.8"/>
+    <text x="352" y="270" class="v math" font-size="26">2θ<tspan font-size="17" dy="6">I</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="5">
+    <path class="trait-o pointille" d="M290,290 L290,122"/>
+    <circle class="plein-o" cx="290" cy="120.3" r="9"/>
+    <text x="304" y="108" class="o math" font-size="26">τ = R</text>
+    <path class="trait-o" d="M458.5,148.6 A220,220 0 0 1 507.3,324.4"/>
+    <path class="plein-o" d="M504.4,339.5 L514.4,327.5 L500.8,324.3 Z"/>
+    <text x="516" y="206" class="o math" font-size="26">2θ</text>
+    <circle class="plein-o" cx="454.2" cy="334" r="8"/>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Each facet ↦ a point $(\sigma_n, \tau)$, with $\tau = \vect{T}\cdot\vect{t}$ counted upwards.
+
+[Face with normal $\vect{e}_x$: $X = (\sigma_{xx},\ \sigma_{xy})$]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=2}
+[Face with normal $\vect{e}_y$: $Y = (\sigma_{yy},\ -\sigma_{xy})$]{.craie-bleue} [since $\vect{t} = -\vect{e}_x$ on this face]{.note-craie}
+:::
+
+::: {.fragment fragment-index=3}
+$XY$ is a **diameter**: centre $c = \dfrac{\sigma_{xx} + \sigma_{yy}}{2}$, radius $R = \sqrt{\Big(\dfrac{\sigma_{xx} - \sigma_{yy}}{2}\Big)^2 + \sigma_{xy}^2}$
+:::
+
+::: {.fragment fragment-index=4}
+[On the axis, $\tau = 0$: $\sigma_{I,II} = c \pm R$]{.craie-rose}, the principal directions; the angle $2\theta_I$ gives that of $\vect{E}_I$.
+:::
+
+::: {.fragment fragment-index=5}
+[Facet rotated by $\theta$ ⇒ point rotated by $2\theta$, **the opposite way**.]{.craie-orange} At the top: the largest **in-plane** shear, $\tau = R$, on the facets at 45° from the principal directions.
+:::
+:::
+:::
+
+::: {.notes}
+Drawn to scale for the state of exercise 1: σxx = 30, σyy = 10, σxy = 10 kPa, hence c = 20 kPa, R ≈ 14.1 kPa, σI ≈ 34.1 kPa, σII ≈ 5.9 kPa, 2θI = 45° (θI = 22.5°). The orange dot: a facet rotated by θ = 30°, its point has rotated by 60° the other way. Recall that in plane stress σIII = σzz = 0 is also principal: here the true τmax is ½(σI − 0) ≈ 17 kPa, not R.
+:::
+
+## In 3D: three circles {.tableau background-color="#17352a" data-menu-title="4 · On the board: 3D Mohr"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 720 520" width="100%">
+  <g>
+    <path class="axe" d="M20,380 L560,380 M250,400 L250,110"/>
+    <path class="axe-f" d="M576,380 l-18,-8 l0,16 z M250,94 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="580" y="362">σ<tspan font-size="20" dy="6">n</tspan></text>
+    <text class="axe-t" x="236" y="104" text-anchor="end">τ ≥ 0</text>
+    <text x="244" y="404" font-size="20" text-anchor="end">0</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M500,380 A150,150 0 0 0 200,380"/>
+    <circle class="plein-r" cx="50" cy="380" r="8"/><circle class="plein-r" cx="200" cy="380" r="8"/><circle class="plein-r" cx="500" cy="380" r="8"/>
+    <text x="44" y="368" class="r math" font-size="26" text-anchor="end">σ<tspan font-size="17" dy="6">3</tspan></text>
+    <text x="206" y="368" class="r math" font-size="26">σ<tspan font-size="17" dy="6">2</tspan></text>
+    <text x="506" y="368" class="r math" font-size="26">σ<tspan font-size="17" dy="6">1</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait" d="M500,380 A225,225 0 0 0 50,380"/>
+    <path class="trait" d="M200,380 A75,75 0 0 0 50,380"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="plein-j" style="opacity:.32" d="M500,380 A225,225 0 0 0 50,380 A75,75 0 0 1 200,380 A150,150 0 0 1 500,380 Z"/>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait-v" d="M50,420 Q50,430 60,430 L137,430 Q147,430 147,440 Q147,430 157,430 L234,430 Q244,430 244,420"/>
+    <path class="trait-v" d="M256,420 Q256,430 266,430 L368,430 Q378,430 378,440 Q378,430 388,430 L490,430 Q500,430 500,420"/>
+    <path class="trait-v" d="M560,155 Q570,155 570,165 L570,255.5 Q570,265.5 580,265.5 Q570,265.5 570,275.5 L570,366 Q570,376 560,376"/>
+    <text x="147" y="478" class="v" text-anchor="middle">compression</text>
+    <text x="378" y="478" class="v" text-anchor="middle">tension</text>
+    <text x="592" y="274" class="v">shear</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="5">
+    <path class="trait-o pointille" d="M275,380 L275,158"/>
+    <circle class="plein-o" cx="275" cy="155" r="9"/>
+    <text x="290" y="140" class="o math" font-size="26">τ<tspan font-size="17" dy="6">max</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+$\sigma_1 \ge \sigma_2 \ge \sigma_3$, facet $\vect{n} = \sum_i n_i\,\vect{E}_i$, shear $\tau = \lVert\vect{\tau}\rVert \ge 0$:
+
+[$$\sum_i n_i^2 = 1, \qquad \sum_i \sigma_i\,n_i^2 = \sigma_n, \qquad \sum_i \sigma_i^2\,n_i^2 = \sigma_n^2 + \tau^2$$]{.craie-bleue}
+:::
+
+::: {.fragment fragment-index=2}
+$$n_3^2 = \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)} \;\ge 0$$
+
+[⇒ **outside** the circle on $[\sigma_2, \sigma_1]$; likewise, outside the one on $[\sigma_3, \sigma_2]$ and **inside** the large one.]{.note-craie}
+:::
+
+::: {.fragment fragment-index=3}
+[**Yellow area**: all the facets; edges: facets containing one $\vect{E}_i$.]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=4}
+[Left: **compression**; right: **tension**; height: **shear**.]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=5}
+[$$\tau_{\max} = \tfrac12\,(\sigma_1 - \sigma_3)$$]{.encadre} [top of the large circle]{.craie-orange}
+:::
+:::
+:::
+
+::: {.notes}
+Example drawn to scale: σ1 = 25, σ2 = −5, σ3 = −20 kPa (tension and compression mixed). τmax = 22.5 kPa, at the top of the large circle. For exercise 1 (plane stress, σ3 = σzz = 0), the large circle is built on [0, σI]: τmax ≈ 17.1 kPa, not R ≈ 14.1 kPa (in-plane circle of the previous board). Trick for the numerator: τ² + (σn − a)(σn − b) = (σn − (a+b)/2)² + τ² − ((a−b)/2)², positive outside the circle of diameter [b, a]. If two principal stresses are equal, a small circle shrinks to a point; pure pressure: a single point, no shear. Failure criteria compare these quantities with what the material can bear.
+:::
+
+<!-- =====================================================================
+     5. STRESS MAPS, VON MISES, LAPLACE
+     ===================================================================== -->
+
+## Outline {data-menu-title="5 · Stress maps"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Why biomechanics?
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The continuum
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Stress vector and stress tensor
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Facets, principal directions, Mohr
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace's law, stress maps
+:::
+:::
+
+## The von Mises stress {data-menu-title="5 · von Mises"}
+
+The "stress map" of software packages: **one** positive value per point, computed from the three principal stresses.
+
+$$
+\sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}
+$$
+
+```{=html}
+<div class="vm-etats">
+  <div class="vm-etat fragment" data-fragment-index="1">
+    <span class="vm-titre">Tension</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Square pulled along x"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M224,125 L270.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M286.0,125.0 L270.0,132.2 L270.0,117.8 Z" fill="var(--card-red)"/><path d="M116,125 L70.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M54.0,125.0 L70.0,117.8 L70.0,132.2 Z" fill="var(--card-red)"/><text x="270" y="108" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">σ</text></svg>
+    <span class="vm-ligne">\(\sigma_{xx} = \sigma\)</span>
+    <span class="vm-val">\(\sigma_{VM} = \sigma\)</span>
+  </div>
+  <div class="vm-etat fragment" data-fragment-index="1">
+    <span class="vm-titre">Compression</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Square compressed along x"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M292,125 L242.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M226.0,125.0 L242.0,117.8 L242.0,132.2 Z" fill="var(--card-red)"/><path d="M48,125 L98.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M114.0,125.0 L98.0,132.2 L98.0,117.8 Z" fill="var(--card-red)"/><text x="270" y="108" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">σ</text></svg>
+    <span class="vm-ligne">\(\sigma_{xx} = -\sigma\)</span>
+    <span class="vm-val">\(\sigma_{VM} = \sigma\)</span>
+  </div>
+  <div class="vm-etat fragment" data-fragment-index="2">
+    <span class="vm-titre">Shear</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Sheared square: arrows tangent to the four faces"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M236,165 L236.0,101.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M236.0,85.0 L243.2,101.0 L228.8,101.0 Z" fill="var(--card-red)"/><path d="M104,85 L104.0,149.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M104.0,165.0 L96.8,149.0 L111.2,149.0 Z" fill="var(--card-red)"/><path d="M130,60 L194.0,60.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M210.0,60.0 L194.0,67.2 L194.0,52.8 Z" fill="var(--card-red)"/><path d="M210,190 L146.0,190.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M130.0,190.0 L146.0,182.8 L146.0,197.2 Z" fill="var(--card-red)"/><text x="262" y="132" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">τ</text></svg>
+    <span class="vm-ligne">\(\sigma_{xy} = \tau\)</span>
+    <span class="vm-val">\(\sigma_{VM} = \sqrt{3}\,\tau\)</span>
+  </div>
+  <div class="vm-etat nul fragment" data-fragment-index="3">
+    <span class="vm-titre">Pressure</span>
+    <svg viewBox="0 0 320 250" width="100%" height="100%" role="img" aria-label="Square compressed in the same way on its four faces"><path d="M34,226 L74.0,226.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M86.0,226.0 L74.0,231.4 L74.0,220.6 Z" fill="var(--title-color)"/><path d="M34,226 L34.0,186.0" stroke="var(--title-color)" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34.0,174.0 L39.4,186.0 L28.6,186.0 Z" fill="var(--title-color)"/><text x="96" y="234" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="start">x</text><text x="32" y="166" fill="var(--title-color)" font-size="24" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">y</text><rect x="120" y="75" width="100" height="100" fill="#eef1f7" stroke="var(--title-color)" stroke-width="4"/><path d="M290,125 L244.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M228.0,125.0 L244.0,117.8 L244.0,132.2 Z" fill="var(--card-red)"/><path d="M50,125 L96.0,125.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M112.0,125.0 L96.0,132.2 L96.0,117.8 Z" fill="var(--card-red)"/><path d="M170,18 L170.0,53.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M170.0,69.0 L162.8,53.0 L177.2,53.0 Z" fill="var(--card-red)"/><path d="M170,232 L170.0,197.0" stroke="var(--card-red)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M170.0,181.0 L177.2,197.0 L162.8,197.0 Z" fill="var(--card-red)"/><text x="272" y="108" fill="var(--card-red)" font-size="30" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif" text-anchor="middle">p</text></svg>
+    <span class="vm-ligne">\(\sigma_{xx} = \sigma_{yy} = \sigma_{zz} = -p\)</span>
+    <span class="vm-val">\(\sigma_{VM} = 0\)</span>
+  </div>
+</div>
+```
+
+::: {.fragment .thread fragment-index=4}
+Same value in tension and in compression, zero under pure pressure: $\sigma_{VM}$ measures **shear**, *with neither direction nor sign*.
+:::
+
+::: {.warning-box .fragment fragment-index=5}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+It is **not** a failure criterion for tissues: overstretched fibres, bone weaker in tension, injuries from prolonged compression.
+:::
+:::
+
+::: {.notes}
+Compute the three values with them. Tension: $\sigma_I = \sigma$, the other two zero, so $\sigma_{VM} = \sigma$; same in compression. Pure shear: $\sigma_I = \tau$, $\sigma_{II} = -\tau$, $\sigma_{III} = 0$, so $\sigma_{VM} = \sqrt{3}\,\tau$. Pressure: the three principal stresses are equal, all the differences vanish. Beware: an equal compression in the plane only ($\sigma_{zz} = 0$) does **not** give zero. Question of chapter 2 online: von Mises under uniform pressure.
+:::
+
+## Laplace's law {.tableau background-color="#17352a" data-menu-title="5 · On the board: Laplace"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 620 480" width="100%">
+  <g>
+    <path class="axe" d="M40,130 L118,130 M40,130 L40,52"/>
+    <path class="axe-f" d="M132,130 l-18,-8 l0,16 z M40,38 l-8,18 l16,0 z"/>
+    <circle class="axe" cx="40" cy="130" r="9"/><circle class="axe-f" cx="40" cy="130" r="3"/>
+    <text class="axe-t" x="138" y="140">x</text><text class="axe-t" x="32" y="28">y</text><text class="axe-t" x="6" y="166">z</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,330 A250,250 0 0 1 560,330"/>
+    <path class="trait" d="M110,330 A200,200 0 0 1 510,330"/>
+    <path class="trait-j pointille" d="M40,330 L580,330"/>
+    <text x="295" y="365" class="math">2r<tspan dy="6" font-size="0.7em">i</tspan></text>
+    <path class="trait" d="M310,330 L410,156.8"/><text x="334" y="262" class="math">r<tspan dy="6" font-size="0.7em">i</tspan></text>
+    <text x="70" y="390" class="math">h</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-b" d="M370,330 A60,60 0 0 0 340,278"/>
+    <text x="374" y="300" class="b math">θ</text>
+    <circle class="plein-b" cx="422.5" cy="135.1" r="6"/>
+    <path class="trait-b" d="M422.5,135.1 L447.5,91.8"/><path class="plein-b" d="M454.5,79.7 L452.4,99.3 L438.6,91.3 Z"/>
+    <path class="trait-b" d="M422.5,135.1 L379.2,110.1"/><path class="plein-b" d="M367.1,103.1 L378.7,119 L386.7,105.2 Z"/>
+    <text x="462" y="80" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">r</tspan></text>
+    <text x="336" y="96" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">θ</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M200,320 L200,240"/><path class="plein-v" d="M200,228 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M260,320 L260,190"/><path class="plein-v" d="M260,178 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M310,320 L310,175"/><path class="plein-v" d="M310,163 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M360,320 L360,190"/><path class="plein-v" d="M360,178 l-9,18 l18,0 z"/>
+    <path class="trait-v" d="M420,320 L420,240"/><path class="plein-v" d="M420,228 l-9,18 l18,0 z"/>
+    <text x="290" y="300" class="v math">p</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait-r" d="M85,340 L85,440"/><path class="plein-r" d="M85,452 l-9,-18 l18,0 z"/>
+    <path class="trait-r" d="M535,340 L535,440"/><path class="plein-r" d="M535,452 l-9,-18 l18,0 z"/>
+    <text x="100" y="440" class="r math">σθθ h L</text><text x="400" y="440" class="r math">σθθ h L</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+A tube of axis $z$, inner radius $r_i$, thickness $h \ll r_i$, length $L$: we isolate the **upper half** ($y > 0$).
+:::
+
+::: {.fragment fragment-index=2}
+[Polar coordinates $(r, \theta)$; local basis $\vect{e}_r$ (radial), $\vect{e}_\theta$ (circumferential): $\sigma_{\theta\theta}$ is the **circumferential** (hoop) stress.]{.craie-bleue}
+:::
+
+::: {.fragment fragment-index=3}
+[The blood pushes: resultant along $y$, $p \times 2r_i \times L$ (the pressure "sees" the projection).]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+[The two cuts hold it back: $2\,\sigma_{\theta\theta}\,h\,L$.]{.craie-rose}
+:::
+
+::: {.fragment fragment-index=5}
+$$2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L \quad\Longrightarrow\quad \boxed{\;\sigma_{\theta\theta} \approx \frac{p\,r_i}{h}\;}$$
+:::
+
+::: {.fragment fragment-index=6}
+Aorta ($p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm): $\sigma_{\theta\theta} \approx 96$ kPa, **six times** $p$. Aneurysm: $r_i \nearrow$, $h \searrow$ ⇒ $\sigma_{\theta\theta} \nearrow\nearrow$.
+:::
+:::
+:::
+
+::: {.notes}
+Stress the point: it is a pure equilibrium balance, independent of the material. The next figure (Lamé map, thick wall): σθθ slightly larger on the lumen side; hovering over the wall shows the basis (e_r, e_θ) at the pointed location. Link to exercise 4 (hypertension, aneurysm).
+:::
+
+## When the stress varies: stress maps {.figure data-menu-title="5 · Figure: stress maps"}
+
+::: {.meca widget="cartographie" cas="artere"}
+Artery: compare $\sigma_{\theta\theta}$ and $\sigma_{rr}$, then $\sigma_{xx}$ — the **components** change with the basis, not the state. Plate with a hole: the stress is **tripled** at the edge of the hole.
+:::
+
+## Local equilibrium {.tableau background-color="#17352a" data-menu-title="5 · On the board: equilibrium"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 520" width="100%">
+  <g>
+    <path class="axe" d="M40,500 L120,500 M40,500 L40,420"/>
+    <path class="axe-f" d="M134,500 l-18,-8 l0,16 z M40,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="140" y="510">x</text><text class="axe-t" x="32" y="396">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <rect class="trait" x="180" y="150" width="240" height="210"/>
+    <text x="284" y="470" class="math">dx</text><text x="436" y="196" class="math">dy</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-r" d="M172,255 L84,255"/><path class="plein-r" d="M70,255 l18,-9 l0,18 z"/>
+    <path class="trait-r" d="M428,255 L520,255"/><path class="plein-r" d="M534,255 l-18,-9 l0,18 z"/>
+    <text x="40" y="305" class="r math">σxx(x)</text><text x="436" y="305" class="r math">σxx(x+dx)</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M240,135 L350,135"/><path class="plein-v" d="M364,135 l-18,-9 l0,18 z"/>
+    <path class="trait-v" d="M360,375 L250,375"/><path class="plein-v" d="M236,375 l18,-9 l0,18 z"/>
+    <text x="230" y="112" class="v math">σxy(y+dy)</text><text x="250" y="420" class="v math">σxy(y)</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <path class="trait-j" d="M280,255 L330,255"/><path class="plein-j" d="M344,255 l-18,-9 l0,18 z"/>
+    <text x="270" y="240" class="j math">fx</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Material point: $m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{neighbours}}$. A small box $\mathrm{d}V$: the neighbours act through the **stress vectors** on its faces.
+:::
+
+::: {.fragment fragment-index=2}
+[Faces $\pm x$, along $x$: $\big[\sigma_{xx}(x+\mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial\sigma_{xx}}{\partial x}\,\mathrm{d}V$]{.craie-rose}
+:::
+
+::: {.fragment fragment-index=3}
+[Faces $\pm y$: $\dfrac{\partial\sigma_{xy}}{\partial y}\,\mathrm{d}V$; faces $\pm z$: $\dfrac{\partial\sigma_{xz}}{\partial z}\,\mathrm{d}V$]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+[$$\rho\,a_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} \quad\text{i.e.}\quad \rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=5}
+In static equilibrium: $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$ — the equivalent of Newton's law, which will be part of the **mechanical problem** (session 3).
+:::
+:::
+:::
+
+::: {.notes}
+A homogeneous state with no body force is automatically in equilibrium: all the derivatives vanish.
+:::
+
+## Question {data-menu-title="Question"}
+
+::: {.qcm}
+A tissue is subjected to a **uniform pressure** of 30 kPa (under water, for example). What is its von Mises stress?
+
+- [ ] 30 kPa
+- [ ] −30 kPa
+- [x] 0: the three principal stresses are equal
+
+::: {.explication}
+$\sigma_I = \sigma_{II} = \sigma_{III} = -30$ kPa, so $\sigma_{VM} = 0$. Yet the tissue is compressed: the principal stresses must be looked at too.
+:::
+:::
+
+## Key points {data-menu-title="Key points"}
+
+::: {.recap}
+::: {}
+Stresses
+
+- force per unit area (Pa); it is what the material "feels"
+- $\vect{T} = \tens{\sigma}\cdot\vect{n}$; column $j$ = facet with normal $\vect{e}_j$
+- $\tens{\sigma}$ symmetric: 6 components; equilibrium $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$
+:::
+::: {.r}
+Facets
+
+- normal and shear parts depend on the facet
+- principal basis: no shear; Mohr: $\tau_{\max}$
+:::
+::: {.r}
+Stress maps
+
+- one map = **one** quantity; choosing it is interpreting
+- $\sigma_{VM}$: intensity, neither direction nor sign; not a failure criterion for tissues
+:::
+::: {}
+Artery
+
+- $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace): six times the pressure in the aorta
+- pure equilibrium: true whatever the material
+:::
+:::
+
+::: {.qr-bloc}
+![](../resources/images/qr-td-en.png)
+
+[Practice: [Exercise 1](../../mecencli/en/entrainement/td1-contraintes.qmd) (the Achilles tendon), [Exercise 4](../../mecencli/en/entrainement/td4-artere.qmd) (the artery under pressure)]{.font-bold}<br>[[Chapter 1](../../mecencli/en/01-introduction.qmd) and [chapter 2](../../mecencli/en/02-contraintes.qmd) of the online course]{.petit .muted}
+:::

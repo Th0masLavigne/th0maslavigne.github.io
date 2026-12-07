@@ -1,0 +1,8 @@
+# English version of the lecture slides: same file names as the French decks
+# (the FR ⇄ EN switch relies on it). Everything else comes from ../_metadata.yml
+# (paths there are resolved by Quarto relative to that file).
+# Pictures: the -en variant of a figure is used when it has words in it
+# (e.g. ../../mecencli/images/intro/corps-tissus-en.svg, ../resources/images/qr-td-en.png).
+lang: en
+# title slide (the French value is in ../_metadata.yml)
+custom-funding: "MECENCLI · clinical track · École polytechnique"

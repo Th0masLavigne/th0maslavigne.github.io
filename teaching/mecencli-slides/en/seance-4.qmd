@@ -1,0 +1,476 @@
+---
+title: "Introduction to continuum mechanics"
+subtitle: "Session 4 · Constitutive laws, growth and remodelling"
+title-image: "../resources/images/titre-seance-4.png"
+description: "Slides of session 4 of the MECENCLI course: reading a test curve, linear elasticity and symmetries, viscoelasticity, hyperelasticity, fibres, residual stresses, growth and remodelling."
+format:
+  revealjs:
+    footer: "MECENCLI · Session 4 · Constitutive laws, growth and remodelling"
+---
+
+## Learning objectives {data-menu-title="Objectives"}
+
+::: {.columns .v-center}
+::: {.column width="62%"}
+::: {.objectifs-slide}
+By the end of the session, you can:
+
+- **read a test curve**: elasticity, nonlinearity, viscoelasticity, anisotropy, hysteresis;
+- relate Hooke's law to the **symmetries** of the material;
+- describe **creep**, **relaxation**, **hysteresis**;
+- build a **hyperelastic** law (invariants, fibres);
+- explain **residual stresses**, growth, homeostasis.
+:::
+:::
+::: {.column width="34%"}
+::: {.qr-bloc}
+![](../resources/images/qr-ch6-en.png)
+
+[Chapters 6 and 7 online]{.font-bold}<br>[constitutive behaviour, growth and remodelling]{.petit .muted}
+:::
+:::
+:::
+
+## Outline {data-menu-title="Outline"}
+
+::: {.section-toc}
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Reading a test curve
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Linear elasticity and symmetries
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Viscoelasticity
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Large transformations, hyperelasticity
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Growth and remodelling
+:::
+:::
+
+## Before the models: reading a curve {data-menu-title="1 · Reading a curve"}
+
+| Question | If yes… | On the curve | Example |
+|:--|:--|:--|:--|
+| Does it return to its initial shape? | **elastic** | unloading returns to the origin | skin, artery |
+| Does the stiffness change? | **nonlinear** | varying slope: J-shaped curve | tendon, vessel |
+| Does it depend on time, on rate? | **viscoelastic** | creep, relaxation | cartilage, disc |
+| Does it depend on direction? | **anisotropic** | different curves depending on orientation | tendon, arterial wall |
+| Do loading and unloading differ? | **dissipative** | a loop (hysteresis) | most soft tissues |
+
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+**Fitting is not identifying**: a model with several parameters almost always matches a curve; it must **predict other tests** with the same parameters.
+:::
+:::
+
+## Linear elasticity: Hooke's law {data-menu-title="2 · Hooke"}
+
+::: {.columns .v-center}
+::: {.column width="55%"}
+In small transformations:
+
+$$\tens{\sigma} = \mathbb{C} : \tens{\varepsilon} \quad\Longleftrightarrow\quad \tens{\varepsilon} = \mathbb{S} : \tens{\sigma}$$
+
+In Voigt notation (6 components): a **symmetric 6 × 6 matrix**. Isotropic: two parameters, $E$ and $\nu$ (session 3):
+
+$$\tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id$$
+:::
+::: {.column width="40%"}
+```{=html}
+<img class="dessin" src="../resources/images/hooke-traction.svg" alt="Uniaxial tension: the square lengthens along x (modulus E) and gets thinner along y (Poisson's ratio ν)">
+```
+:::
+:::
+
+```{=html}
+<div class="sym-cartes">
+  <figure><img src="../resources/images/sym-iso.svg" alt="No preferred direction"><figcaption><b>isotropic</b><span>gels, matrix</span><em>2 parameters</em></figcaption></figure>
+  <figure><img src="../resources/images/sym-isotrans.svg" alt="One family of parallel fibres"><figcaption><b>transversely isotropic</b><span>tendon, long bone</span><em>5 parameters</em></figcaption></figure>
+  <figure><img src="../resources/images/sym-ortho.svg" alt="Two families of perpendicular fibres"><figcaption><b>orthotropic</b><span>2 families of ⊥ fibres</span><em>9 parameters</em></figcaption></figure>
+  <figure><img src="../resources/images/sym-aniso.svg" alt="Two families of oblique fibres"><figcaption><b>anisotropic</b><span>no symmetry</span><em>21 parameters</em></figcaption></figure>
+</div>
+```
+
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+$\mathbb{C}$ is written in the **basis of the material** (fibres, layers, axis of the bone): a misaligned test measures a mixture.
+:::
+:::
+
+## The symmetries of the material {.figure data-menu-title="2 · Figure: symmetries"}
+
+::: {.meca widget="symetries-materiau"}
+:::
+
+## Time matters: viscoelasticity {data-menu-title="3 · Viscoelasticity"}
+
+::: {.columns}
+::: {.column width="31%"}
+::: {.encart}
+[Creep]{.encart-titre}
+
+```{=html}
+<img class="mini" src="../resources/images/visco-fluage.svg" alt="Constant stress, the strain keeps increasing">
+```
+
+constant stress ⇒ the strain **keeps increasing**
+
+[an intervertebral disc settles during the day]{.muted}
+:::
+:::
+::: {.column width="31%"}
+::: {.encart}
+[Relaxation]{.encart-titre}
+
+```{=html}
+<img class="mini" src="../resources/images/visco-relaxation.svg" alt="Constant strain, the stress decreases">
+```
+
+constant strain ⇒ the stress **decreases**
+
+[skin expansion takes advantage of it]{.muted}
+:::
+:::
+::: {.column width="31%"}
+::: {.encart}
+[Hysteresis]{.encart-titre}
+
+```{=html}
+<img class="mini" src="../resources/images/visco-hysteresis-en.svg" alt="Loading and unloading form a loop, stiffer when going faster">
+```
+
+loading–unloading: a **loop** = dissipated energy; **stiffer** when going **faster**
+
+[cartilage during an impact]{.muted}
+:::
+:::
+:::
+
+::: {.notes}
+Same colour code as the course figures: green = prescribed force (stress), orange = prescribed displacement (strain), red = what is measured.
+:::
+
+## Kelvin–Voigt creep {.tableau background-color="#17352a" data-menu-title="3 · On the board: creep"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 470" width="100%">
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,40 L180,40"/>
+    <path class="trait" d="M120,40 L120,70 M80,70 L160,70 M80,70 L80,90 L92,100 L68,115 L92,130 L68,145 L80,155 L80,175 M160,70 L160,100 M148,100 L172,100 M142,92 L142,135 L178,135 L178,92 M160,135 L160,175 M80,175 L160,175 M120,175 L120,210"/>
+    <text x="50" y="135" class="math">E</text><text x="185" y="125" class="math">η</text>
+    <path class="trait-v" d="M120,210 L120,250"/><path class="plein-v" d="M120,260 l-9,-18 l18,0 z"/><text x="135" y="250" class="v math">σ0</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait" d="M260,420 L580,420 M260,420 L260,200"/>
+    <text x="565" y="455" class="math">t</text><text x="235" y="215" class="math">ε</text>
+    <path class="trait-j pointille" d="M262,240 L580,240"/><text x="470" y="230" class="j math">σ0 / E</text>
+    <path class="trait-r" d="M262,420 C300,330 340,290 400,265 C450,250 500,244 580,242"/>
+    <path class="trait-b pointille" d="M330,420 L330,300"/><text x="320" y="455" class="b math">τ</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Spring ∥ dashpot, stress $\sigma_0$ applied at $t = 0$:
+$$\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0, \qquad \varepsilon(0) = 0$$
+:::
+
+::: {.fragment fragment-index=2}
+Linear first-order equation:
+:::
+
+::: {.fragment fragment-index=3}
+[$$\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=4}
+[63% after $\tau$, 95% after $3\tau$.]{.craie-jaune} Maxwell (in series) flows endlessly; Zener ($E_\infty$ ∥ Maxwell) reproduces creep, relaxation **and** hysteresis.
+:::
+:::
+:::
+
+## Creep, relaxation, hysteresis {.figure data-menu-title="3 · Figure: viscoelasticity"}
+
+::: {.meca widget="viscoelasticite"}
+:::
+
+## Large transformations: the J-shaped curve {.figure data-menu-title="4 · Figure: J-shaped curve"}
+
+::: {.meca widget="courbe-tissu"}
+:::
+
+::: {.notes}
+Toe region: the wavy fibres unfold; recruitment; linear region. Specify true (F/S) or nominal (F/S0) stress: in large strains, the cross-section changes a lot.
+:::
+
+## Hyperelasticity: starting from the energy {.tableau background-color="#17352a" data-menu-title="4 · On the board: neo-Hookean"}
+
+::: {.etapes .une-colonne}
+::: {}
+::: {.fragment}
+Like $\tfrac12 k x^2$ for the spring: an **energy** $\psi$, then differentiate. Isotropic ⇒ $\psi$ depends only on the **invariants** of $\tens{C}$:
+$I_1 = \tr\tens{C}$, $\; I_2 = \tfrac12[(\tr\tens{C})^2 - \tr\tens{C}^2]$, $\; I_3 = \det\tens{C} = J^2$
+:::
+
+::: {.fragment}
+[Incompressible neo-Hookean: $\psi = c_1\,(I_1 - 3)$]{.craie-jaune}
+:::
+
+::: {.fragment}
+Uniaxial tension: $\lambda_1 = \lambda$, $\lambda_2 = \lambda_3 = 1/\sqrt\lambda$ (since $J = 1$) $\;\Rightarrow\; I_1 = \lambda^2 + \dfrac{2}{\lambda}$
+:::
+
+::: {.fragment}
+$$\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = c_1\left(2\lambda - \frac{2}{\lambda^2}\right) = \bbox[10px, border: 3px solid #ffe680]{2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right)}$$
+:::
+
+::: {.fragment}
+[Small strains, $\lambda = 1 + \varepsilon$: $\sigma \approx 6\,c_1\,\varepsilon$, so $E = 6\,c_1$.]{.craie-verte} Connective tissues: an **exponential** for the J-shaped curve; fibres: $I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2$.
+:::
+:::
+:::
+
+## The arterial wall: two families of fibres {data-menu-title="4 · Artery"}
+
+::: {.columns}
+::: {.column width="55%"}
+Holzapfel-Gasser-Ogden (HGO) model:
+
+$$\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[e^{k_2\,(\bar I_i - 1)^2} - 1\right] + K\,(J - 1)^2$$
+
+- $c_1$: **elastin**, compliant, carries the load at low pressure;
+- $\bar I_4$, $\bar I_6$: two helical families of **collagen**, at $\pm\beta$ from $\vect{e}_\theta$, which only work in tension ($\bar I_i > 1$); $k_1$: stiffness, $k_2$: stiffening;
+- $K \gg c_1$: near-incompressibility; $\bar I = J^{-2/3} I$: isochoric invariants (the shape only).
+:::
+::: {.column width="40%"}
+```{=html}
+<img class="dessin" src="../../mecencli/images/fibres-artere-en.svg" alt="The two families of fibres of the arterial wall, at plus or minus beta from the circumferential direction">
+```
+
+::: {.fil}
+[Case study: the artery]{.fil-titre}
+At low pressure, a compliant wall; once the fibres are recruited, it **stiffens** sharply — which protects it from excessive dilation. Nonlinear **and** anisotropic: linear elasticity only gives orders of magnitude.
+:::
+:::
+:::
+
+## Outline {data-menu-title="5 · Growth"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Reading a test curve
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Linear elasticity and symmetries
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Viscoelasticity
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Large transformations, hyperelasticity
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Growth and remodelling
+:::
+:::
+
+## Bone remodelling: Wolff's law {data-menu-title="5 · Wolff"}
+
+::: {.columns .v-center}
+::: {.column width="45%"}
+```{=html}
+<img class="dessin" src="../../mecencli/images/femur-travees-en.svg" alt="Upper end of the femur: compression and tension trabeculae crossing at right angles">
+```
+:::
+::: {.column width="50%"}
+Bone **adapts to its load**: when loaded, it densifies; when unloaded (bed rest, spaceflight), it is resorbed.
+
+```{=html}
+<div class="chaine"><span>strain ε</span><b>→</b><span>density ρ</span><b>→</b><span>stiffness E</span><b>→</b><span>strain ε</span><b>↺</b></div>
+```
+
+Cancellous bone organises itself along the **principal stress directions**: two families of trabeculae, compression and tension, crossing at **right angles**.
+
+::: {.encart .fragment}
+[Culmann, the engineer and the crane]{.encart-titre}
+The femoral neck overhangs under body weight, like a **cantilever**: its trabeculae resemble the principal stress trajectories of a crane. That is the next figure.
+:::
+:::
+:::
+
+::: {.notes}
+The remodelling loop: the strain, sensed by the osteocytes, slowly drives the density; the density quickly changes the stiffness, hence the strain. Wolff's "law" (1892) is a guiding idea; the resemblance with the cantilever remains qualitative.
+:::
+
+## Wolff: the principal directions of a cantilever {.figure data-menu-title="5 · Figure: cantilever"}
+
+::: {.meca widget="cartographie" cas="console" encastrement="droite" champ="sxx" directions="oui" choix="non"}
+:::
+
+::: {.notes}
+Bone: the strain slowly drives the density, which quickly changes the stiffness (ε → ρ → E → ε). Cancellous bone organises itself along the principal stress directions (Wolff's law, late 19th century). Culmann compared the upper end of the femur to a crane, a cantilever beam: the small segments (red = tension, blue = compression) cross at right angles, like the tension and compression trabeculae. A qualitative resemblance only.
+:::
+
+## Residual stresses {.figure data-menu-title="5 · Figure: prestress"}
+
+::: {.meca widget="etapes" scenario="precontrainte"}
+:::
+
+## The opening angle of an artery {.tableau background-color="#17352a" data-menu-title="5 · On the board: opening angle"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 640 500" width="100%">
+  <g>
+    <path class="axe" d="M30,480 L110,480 M30,480 L30,400"/>
+    <path class="axe-f" d="M124,480 l-18,-8 l0,16 z M30,386 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="490">x</text><text class="axe-t" x="22" y="376">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <circle class="trait" cx="160" cy="220" r="110"/><circle class="trait" cx="160" cy="220" r="70"/>
+    <text x="85" y="390">closed ring, unloaded</text>
+    <circle class="plein-b" cx="255.3" cy="275" r="5"/>
+    <path class="trait-b" d="M255.3,275 L275.3,240.4"/><path class="plein-b" d="M282.3,228.2 L280.2,247.8 L266.4,239.8 Z"/>
+    <text x="290" y="252" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">θ</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M160,110 L160,150" style="stroke-width:6"/>
+    <path class="trait" d="M380,150 A120,120 0 1 0 590,150"/>
+    <path class="trait" d="M415,170 A80,80 0 1 0 555,170"/>
+    <path class="trait" d="M380,150 L415,170 M590,150 L555,170"/>
+    <path class="trait-j pointille" d="M485,208.7 L380,150 M485,208.7 L590,150"/>
+    <path class="trait-j" d="M450.1,189.2 A40,40 0 0 1 519.9,189.2"/>
+    <circle class="plein-j" cx="485" cy="208.7" r="4"/>
+    <text x="485" y="158" class="j math" text-anchor="middle">α</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <text x="470" y="405" class="b">inside compressed</text>
+    <text x="470" y="440" class="r">outside in tension</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+An excised artery ring: neither pressure nor stretch.
+:::
+
+::: {.fragment fragment-index=2}
+Cut it radially: it **springs open**. [Opening angle $\alpha$: that of the missing sector, at the centre of the arc]{.craie-jaune} (sometimes > 100°).
+:::
+
+::: {.fragment fragment-index=3}
+In the closed ring: [inner wall **in compression**]{.craie-bleue}, [outer wall **in tension**]{.craie-rose}, with no load at all.
+:::
+
+::: {.fragment fragment-index=4}
+Under pressure, $\sigma_{\theta\theta}$ from the loading (higher on the inside) + residual stresses (negative on the inside) ⇒ [a **more uniform** stress across the wall.]{.encadre}
+:::
+:::
+:::
+
+## Volumetric growth {.figure data-menu-title="5 · Figure: growth"}
+
+::: {.columns}
+::: {.column width="30%"}
+::: {.moyen}
+$$\tens{F} = \tens{F}_e\cdot\tens{F}_g$$
+
+- $\tens{F}_g$: free growth, **stress-free**;
+- $\tens{F}_e$: compatible return, **creates the stresses**.
+
+⚠ A **modelling framework**: only $\tens{F}$ is observable; the intermediate state does not exist.
+:::
+:::
+::: {.column width="68%"}
+::: {.meca widget="etapes" scenario="croissance"}
+:::
+:::
+:::
+
+## Homeostasis and hypertension {.tableau background-color="#17352a" data-menu-title="5 · On the board: homeostasis"}
+
+::: {.etapes .une-colonne}
+::: {}
+::: {.fragment}
+Growth law ($g$: thickness; $\sigma_0$: "target" stress; $A > 0$): [$\dot g = A\,(\sigma - \sigma_0)$]{.craie-jaune}
+:::
+
+::: {.fragment}
+Arterial wall: $\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}$. Normally $p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm ⇒ $\sigma_0 \approx 96$ kPa.
+:::
+
+::: {.fragment}
+Hypertension: $p = 21.3$ kPa (160 mmHg) ⇒ $\sigma_{\theta\theta} \approx 128$ kPa $> \sigma_0$ ⇒ the wall **grows**:
+:::
+
+::: {.fragment}
+[$$h = \frac{p\,r_i}{\sigma_0} = \frac{21.3 \times 12}{96} \approx 2.7 \text{ mm}$$]{.encadre} &nbsp; thickening of the media
+:::
+
+::: {.fragment}
+[Aneurysm: the wall weakens, $r_i$ increases ⇒ $\sigma_{\theta\theta}$ increases further: the mechanism becomes **unstable**.]{.craie-rose}
+:::
+:::
+:::
+
+## Question {data-menu-title="Question"}
+
+::: {.qcm}
+In $\tens{F} = \tens{F}_e\,\tens{F}_g$, which term enters the constitutive law?
+
+- [x] $\tens{F}_e$: only the elastic part creates stresses.
+- [ ] $\tens{F}_g$: it is the one that changes the material.
+- [ ] $\tens{F}$, the total transformation.
+
+::: {.explication}
+$\tens{F}_g$ describes the addition (or loss) of material, stress-free; $\tens{F}_e$ "glues" the pieces back together and it is what creates the stresses, residual ones included.
+:::
+:::
+
+## Key points {data-menu-title="Key points"}
+
+::: {.recap}
+::: {}
+Reading and modelling
+
+- 5 questions: elasticity, nonlinearity, time, direction, dissipation
+- fitting ≠ identifying
+:::
+::: {.r}
+Elasticity, viscoelasticity
+
+- Hooke: 2, 5, 9 or 21 parameters, in the basis of the material
+- creep, relaxation, hysteresis: Kelvin–Voigt, Maxwell, Zener
+:::
+::: {.r}
+Hyperelasticity
+
+- energy $\psi$ of the invariants; neo-Hookean: $\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})$
+- fibres: $I_4 = \lambda_f^2$, J-shaped curve
+:::
+::: {}
+Growth, remodelling
+
+- residual stresses (opening angle)
+- $\tens{F} = \tens{F}_e\tens{F}_g$, homeostasis $\dot g = A(\sigma - \sigma_0)$
+:::
+:::
+
+::: {.qr-bloc .mt-20}
+![](../resources/images/qr-td-en.png)
+
+[Practice: [Exercise 5](../../mecencli/en/entrainement/td5-identification.qmd) (identifying a constitutive law), [Exercise 6](../../mecencli/en/entrainement/td6-concentration.qmd) (the screw in the bone)]{.font-bold}<br>[[Chapter 6](../../mecencli/en/06-comportement.qmd) and [chapter 7](../../mecencli/en/07-croissance-remodelage.qmd) of the online course]{.petit .muted}
+:::

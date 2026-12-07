@@ -67,7 +67,7 @@ html { font-size: 24px; }
   content: "✍ au tableau"; margin-left: 30px; font-size: 22px; font-weight: 400; letter-spacing: .03em;
   color: var(--chalk-yellow); border: 2px dashed var(--chalk-yellow); border-radius: 30px; padding: 2px 18px;
 }
-.reveal .slides section.tableau.en h2::after { content: "✍ on the board"; }
+.reveal .slides section.tableau.en h2::after, html:lang(en) .reveal .slides section.tableau h2::after { content: "✍ on the board"; }   /* English decks (en/) */
 .reveal .tableau strong, .reveal .tableau b { color: var(--chalk-yellow); }
 .reveal .tableau mjx-container { color: inherit; }
 .reveal .tableau .math.display { margin: 10px 0; }
@@ -191,6 +191,7 @@ html { font-size: 24px; }
 .reveal .section-toc .toc-item { font-size: 36px; }
 /* QCM in a slide */
 .reveal .qcm { max-width: 1600px; margin: 0; text-align: left; }
+html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* English decks (en/) */
 .reveal .qcm p, .reveal .qcm li { font-size: 36px !important; }
 .reveal .qcm ul.task-list li { margin: 10px 0; }
 .reveal .qcm .td-row .mw-btn { font-size: 26px; }
@@ -359,9 +360,16 @@ html { font-size: 24px; }
 .reveal .slides > section.slide:not(.scrollable) .mw[data-widget="elastographie"] { --mw-h: 720px; }
 .reveal .mw .el-fig figcaption, .reveal .mw .el-barlab { font-size: 20px; }
 
-/* ---------- "Retour au cours" button (script in _metadata.yml), next to the menu button ---------- */
-.reveal .retour-cours {
+/* ---------- "Retour au cours" button and FR | EN switch (script in _metadata.yml), next to the menu button ---------- */
+.reveal .slides-nav {
   position: fixed; left: 64px; bottom: 12px; z-index: 30;
+  display: flex; align-items: center; gap: 10px;
+}
+/* the footer text stays clear of the buttons (fixed size, not scaled with the slide); on the title page,
+   whose bottom holds the affiliations, the buttons go to the top */
+.reveal .footer { padding-left: 400px; padding-right: 400px; box-sizing: border-box; }
+.reveal:has(section.quarto-title-block.present) .slides-nav { top: 14px; bottom: auto; }
+.reveal .retour-cours {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 5px 14px; border-radius: 999px;
   font: 600 15px/1.2 'Source Sans 3', system-ui, sans-serif;
@@ -371,4 +379,11 @@ html { font-size: 24px; }
 }
 .reveal .retour-cours:hover { background: #031C59; color: #fff; }
 .reveal .retour-cours iconify-icon { font-size: 18px; }
-@media print { .reveal .retour-cours { display: none; } }
+.reveal .slides-nav .lang-switch {
+  margin: 0; background: rgba(255, 255, 255, .88); border-color: #c9d3ea; box-shadow: 0 1px 4px rgba(0, 0, 0, .12);
+  font: 600 15px/1.2 'Source Sans 3', system-ui, sans-serif;
+}
+.reveal .slides-nav .lang-switch > a, .reveal .slides-nav .lang-switch > span { padding: 5px 12px; color: #031C59; }
+.reveal .slides-nav .lang-switch > a:hover { background: #e8ecf6; }
+.reveal .slides-nav .lang-switch > [aria-current] { background: #031C59; color: #fff; }
+@media print { .reveal .slides-nav { display: none; } }

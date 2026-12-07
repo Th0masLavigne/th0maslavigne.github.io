@@ -1,0 +1,528 @@
+---
+title: "Introduction to continuum mechanics"
+subtitle: "Session 3 · Small transformations and the mechanical problem"
+title-image: "../resources/images/titre-seance-3.png"
+description: "Slides of session 3 of the MECENCLI course: small-transformation assumption, the strain tensor and its limits, mechanical problem, boundary conditions, tests and measurement of tissue properties."
+format:
+  revealjs:
+    footer: "MECENCLI · Session 3 · Small transformations and the mechanical problem"
+---
+
+## Learning objectives {data-menu-title="Objectives"}
+
+::: {.columns .v-center}
+::: {.column width="62%"}
+::: {.objectifs-slide}
+By the end of the session, you can:
+
+- obtain $\tens{\varepsilon}$ from the displacement and interpret it;
+- tell **small displacements** from **small strains**;
+- decide whether the small-transformation assumption is acceptable;
+- write the **boundary conditions** of a problem;
+- say how the properties of a tissue are **measured**, and with what limits.
+:::
+:::
+::: {.column width="34%"}
+::: {.qr-bloc}
+![](../resources/images/qr-ch4-en.png)
+
+[Chapters 4 and 5 online]{.font-bold}<br>[small transformations, mechanical problem]{.petit .muted}
+:::
+:::
+:::
+
+## Outline {data-menu-title="Outline"}
+
+::: {.section-toc}
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> The small-transformation assumption
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The strain tensor and its limits
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> The mechanical problem, boundary conditions
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Tests and measurements on tissues
+:::
+:::
+
+## The idea {.tableau background-color="#17352a" data-menu-title="1 · On the board: idea"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 470" width="100%">
+  <g>
+    <path class="axe" d="M30,450 L110,450 M30,450 L30,370"/>
+    <path class="axe-f" d="M124,450 l-18,-8 l0,16 z M30,356 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="460">x</text><text class="axe-t" x="22" y="346">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M80,240 C60,150 140,100 230,110 C320,120 380,170 370,250 C360,330 280,360 190,340 C120,325 90,290 80,240 Z"/>
+    <path class="trait-r pointille" d="M95,245 C78,160 155,112 240,122 C330,133 392,182 382,262 C372,340 290,370 198,350 C128,334 102,298 95,245 Z" />
+    <text x="400" y="200" class="r">current ≈ reference</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-b" d="M230,230 L252,243"/><path class="plein-b" d="M258,247 l-14,-2 l6,-10 z"/>
+    <text x="190" y="215" class="b math"><tspan class="vec">u</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+Bone, teeth, implants, lightly loaded cartilage: the current configuration is **almost** the reference configuration.
+:::
+
+::: {.fragment fragment-index=2}
+$$\grad\vect{u} = \grad\vect{x} - \grad\vect{X} = \tens{F} - \Id \quad\Longleftrightarrow\quad \tens{F} = \Id + \grad\vect{u}$$
+:::
+
+::: {.fragment fragment-index=3}
+[$$\lVert\grad\vect{u}\rVert \ll 1$$]{.encadre}
+
+[The object must **deform little** AND **rotate little**.]{.craie-jaune}
+:::
+:::
+:::
+
+## The small-strain tensor {.tableau background-color="#17352a" data-menu-title="2 · On the board: ε"}
+
+::: {.etapes .une-colonne}
+::: {}
+::: {.fragment}
+$$\tens{C} = \trans{\tens{F}}\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u}) = \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\color{#ffb3c7}{\trans{\grad\vect{u}}\,\grad\vect{u}}}_{\text{negligible}}$$
+:::
+
+::: {.fragment}
+A product of two small quantities: it is neglected. $\;\tens{C} \simeq \Id + 2\,\tens{\varepsilon}$ with
+:::
+
+::: {.fragment}
+[$$\tens{\varepsilon} = \tfrac12\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)$$]{.encadre} &nbsp; the **symmetric part** of $\grad\vect{u}$ (small-strain tensor)
+:::
+
+::: {.fragment}
+[The skew-symmetric part $\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})$: a small **rotation**, not a deformation.]{.craie-bleue} &nbsp; And $\tens{\varepsilon} \simeq \tfrac12(\tens{C} - \Id) = \tens{e}$.
+:::
+:::
+:::
+
+## From the displacement gradient to the strains {.figure data-menu-title="2 · Figure: symmetric part"}
+
+::: {.meca widget="gradient-symetrique"}
+:::
+
+## Interpreting the terms of ε {.tableau background-color="#17352a" data-menu-title="2 · On the board: interpretation"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 560 470" width="100%">
+  <g>
+    <path class="axe" d="M30,450 L110,450 M30,450 L30,370"/>
+    <path class="axe-f" d="M124,450 l-18,-8 l0,16 z M30,356 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="460">x</text><text class="axe-t" x="22" y="346">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M40,150 L240,150"/><path class="trait-r" d="M40,190 L300,190"/>
+    <text x="110" y="135" class="math">L<tspan baseline-shift="sub" font-size="20">x</tspan></text><text x="120" y="232" class="r math">L<tspan baseline-shift="sub" font-size="20">x</tspan> + ΔL<tspan baseline-shift="sub" font-size="20">x</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait" d="M320,380 L520,380 M320,380 L320,240"/>
+    <path class="trait-v" d="M320,380 L520,350 M320,380 L355,240"/>
+    <text x="355" y="320" class="v math">γ</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+$$C_{xx} = \left(1 + \frac{\Delta L_x}{L_x}\right)^2 = 1 + 2\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{negligible}}$$
+:::
+
+::: {.fragment fragment-index=2}
+[$\varepsilon_{xx} \simeq \dfrac{\Delta L_x}{L_x}$: **relative elongation**]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=3}
+[$2\,\varepsilon_{xy} \simeq \gamma$: **shear strain** (change of angle)]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+[$\dfrac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon}$: incompressible ⇔ $\tr\tens{\varepsilon} = 0$]{.craie-bleue}
+:::
+:::
+:::
+
+## Small displacements ≠ small strains {.tableau background-color="#17352a" data-menu-title="2 · On the board: two counter-examples"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 540" width="100%">
+  <g>
+    <path class="axe" d="M30,520 L110,520 M30,520 L30,440"/>
+    <path class="axe-f" d="M124,520 l-18,-8 l0,16 z M30,426 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="530">x</text><text class="axe-t" x="22" y="416">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <circle class="plein" cx="120" cy="230" r="7"/>
+    <path class="trait" d="M120,230 L360,230"/>
+    <path class="trait-r" d="M120,230 L327.8,110"/>
+    <path class="trait-j" d="M200,230 A80,80 0 0 0 189.3,190"/>
+    <text x="212" y="212" class="j">30°</text>
+    <path class="trait-b pointille" d="M327.8,110 L327.8,230"/>
+    <text x="370" y="240">before</text><text x="335" y="100" class="r">after</text>
+    <text x="70" y="60" class="j">large displacement</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="hachure" d="M110,300 L290,300 L290,340 L110,340 Z"/>
+    <rect class="trait" x="110" y="340" width="180" height="100"/>
+    <text x="160" y="400">2 mm</text>
+    <path class="hachure" d="M370,315 L560,315 L560,355 L370,355 Z"/>
+    <rect class="trait-r" x="365" y="355" width="200" height="85"/>
+    <text x="410" y="408" class="r">1.7 mm</text>
+    <path class="trait-j" d="M465,270 L465,300"/><path class="plein-j" d="M465,312 l-9,-18 l18,0 z"/>
+    <text x="210" y="272" class="j">small displacement</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+[Large displacement, **no** deformation]{.craie-jaune}: the forearm **rotates** by 30°, lengths and angles of the bone unchanged… yet
+
+$$\varepsilon_{xx} = \cos 30° - 1 \approx -0.13\,!$$
+:::
+
+::: {.fragment fragment-index=2}
+[Small displacement, **large** strain]{.craie-rose}: the knee cartilage (2 mm) is squashed by 0.3 mm. A **sub-millimetre** displacement… yet
+
+$$\varepsilon_{yy} = -\frac{0.3}{2} = -15\,\%$$
+:::
+
+::: {.fragment fragment-index=3}
+[$\tens{\varepsilon}$ goes wrong as soon as the object rotates: let us see it on the figure.]{.note-craie}
+:::
+:::
+:::
+
+## The rotation trap {.figure data-menu-title="2 · Figure: rotation"}
+
+::: {.meca widget="deformations-2d" epsilon="oui"}
+:::
+
+## How small is "small"? {data-menu-title="2 · Limits"}
+
+| Stretch $\lambda$ | 1.001 (bone) | 1.01 | 1.1 (artery, one heartbeat) | 1.5 (unloaded artery → systole, skin) |
+|:--|:-:|:-:|:-:|:-:|
+| $\varepsilon_{xx} = \lambda - 1$ | 0.001 | 0.01 | 0.1 | 0.5 |
+| $e_{xx} = \tfrac12(\lambda^2 - 1)$ | 0.0010005 | 0.01005 | 0.105 | 0.625 |
+| relative difference | 0.05% | 0.5% | 5% | 25% |
+
+::: {.columns .mt-20}
+::: {.column width="52%"}
+"Small" means below **0.1** (or even 0.01). Beyond that: $\tens{F}$, $\tens{C}$, $\tens{e}$ and a constitutive law for large transformations (session 4).
+:::
+::: {.column width="43%"}
+::: {.fil}
+[Case study: the artery]{.fil-titre}
+~10% per heartbeat, several tens of % from the unloaded state: **large transformations**. Cortical bone (a few ‰): $\tens{\varepsilon}$ is fine.
+:::
+:::
+:::
+
+## Outline {data-menu-title="3 · Mechanical problem"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> The small-transformation assumption
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The strain tensor and its limits
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> The mechanical problem, boundary conditions
+:::
+::: {.toc-item}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Tests and measurements on tissues
+:::
+:::
+
+## The mechanical problem, boundary conditions {.tableau background-color="#17352a" data-menu-title="3 · On the board: problem and boundary conditions"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 620 520" width="100%">
+  <g>
+    <path class="axe" d="M30,500 L110,500 M30,500 L30,420"/>
+    <path class="axe-f" d="M124,500 l-18,-8 l0,16 z M30,406 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="510">x</text><text class="axe-t" x="22" y="396">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M110,250 C90,140 200,70 330,90 C430,105 515,140 532,200 L532,360 C505,405 400,430 280,410 C170,395 125,330 110,250 Z"/>
+    <path class="trait-o" d="M330,230 L330,300"/><path class="plein-o" d="M330,312 l-9,-18 l18,0 z"/>
+    <text x="345" y="290" class="o math">ρ <tspan class="vec">g</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="hachure" d="M60,180 L105,180 L105,330 L60,330 Z"/><path class="trait-j" d="M105,170 L105,340"/>
+    <text x="0" y="122" class="j">① <tspan class="vec">u</tspan> = <tspan class="vec">0</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait-v" d="M330,30 L330,80"/><path class="plein-v" d="M330,90 l-9,-18 l18,0 z"/>
+    <path class="trait-v" d="M400,40 L392,92"/><path class="plein-v" d="M390,102 l-6,-19 l17,3 z"/>
+    <path class="trait-v" d="M260,40 L268,88"/><path class="plein-v" d="M270,98 l-12,-16 l17,-3 z"/>
+    <text x="420" y="45" class="v">② <tspan class="vec">T</tspan> = −p <tspan class="vec">n</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="4">
+    <circle class="trait-b" cx="541" cy="222" r="8"/><circle class="trait-b" cx="541" cy="262" r="8"/>
+    <circle class="trait-b" cx="541" cy="302" r="8"/><circle class="trait-b" cx="541" cy="342" r="8"/>
+    <path class="hachure" d="M550,190 L596,190 L596,372 L550,372 Z"/><path class="trait-b" d="M550,186 L550,376"/>
+    <path class="trait-b" d="M472,282 L512,282"/><path class="plein-b" d="M524,282 l-18,-8 l0,16 z"/>
+    <text x="478" y="270" class="b math"><tspan class="vec">n</tspan></text>
+    <text x="300" y="470" class="b">③ uₙ = 0, Tₜ = 0</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="5">
+    <text x="190" y="200">elsewhere: <tspan class="vec">T</tspan> = <tspan class="vec">0</tspan></text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=1}
+**Ingredients**: a geometry, a behaviour ($\psi(\tens{C})$ or $\tens{\sigma}(\tens{\varepsilon})$, session 4), body forces, conditions on the boundary… and equilibrium $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$.
+:::
+
+::: {.fragment fragment-index=2}
+[① **clamped**: prescribed displacement]{.craie-jaune}
+:::
+
+::: {.fragment fragment-index=3}
+[② fluid **pressure**: prescribed stress vector]{.craie-verte}
+:::
+
+::: {.fragment fragment-index=4}
+[③ **sliding support**: prescribed $u_n$, zero tangential force]{.craie-bleue}
+:::
+
+::: {.fragment fragment-index=5}
+[At each point of the boundary and **for each direction**: a displacement **OR** a stress vector — not both. Nothing prescribed: $\vect{T} = \vect{0}$.]{.encadre}
+:::
+
+::: {.fragment fragment-index=6}
+**Bonded interface** (two tissues, implant–bone): $\vect{u}$ continuous **and** $\vect{T}$ continuous.
+:::
+:::
+:::
+
+::: {.notes}
+The spring had a stiffness, a force, an elongation; the solid has a constitutive law, boundary conditions, strains. The "boundary conditions" figure of the online course covers these three cases.
+:::
+
+## The boundary conditions of an artery {data-menu-title="3 · Artery"}
+
+::: {.columns .v-center}
+::: {.column width="55%"}
+```{=html}
+<svg viewBox="0 0 760 460" width="100%" role="img" aria-label="Longitudinal section of an artery: blood pressure on the inner wall, outer wall almost free, axial stretch prescribed at the ends"><rect x="130" y="150" width="500" height="140" fill="#fbe9e7"/><rect x="130" y="110" width="500" height="40" fill="#f2c4c4" stroke="none"/><rect x="130" y="290" width="500" height="40" fill="#f2c4c4" stroke="none"/><path d="M130,110 L630,110" stroke="#8a94ad" stroke-width="3" stroke-dasharray="9 7"/><path d="M130,330 L630,330" stroke="#8a94ad" stroke-width="3" stroke-dasharray="9 7"/><path d="M130,150 L630,150" stroke="#031C59" stroke-width="2.5"/><path d="M130,290 L630,290" stroke="#031C59" stroke-width="2.5"/><path d="M300.0,220.0 L442.0,220.0" stroke="#c9463d" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M460.0,220.0 L442.0,228.1 L442.0,211.9 Z" fill="#c9463d"/><text x="288" y="228" fill="#c9463d" font-size="22" text-anchor="end" font-weight="400">blood</text><path d="M170.0,244.0 L170.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M170.0,286.0 L164.6,274.0 L175.4,274.0 Z" fill="#0F8B6E"/><path d="M225.0,244.0 L225.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M225.0,286.0 L219.6,274.0 L230.4,274.0 Z" fill="#0F8B6E"/><path d="M280.0,244.0 L280.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M280.0,286.0 L274.6,274.0 L285.4,274.0 Z" fill="#0F8B6E"/><path d="M335.0,196.0 L335.0,166.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M335.0,154.0 L340.4,166.0 L329.6,166.0 Z" fill="#0F8B6E"/><path d="M335.0,244.0 L335.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M335.0,286.0 L329.6,274.0 L340.4,274.0 Z" fill="#0F8B6E"/><path d="M390.0,196.0 L390.0,166.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M390.0,154.0 L395.4,166.0 L384.6,166.0 Z" fill="#0F8B6E"/><path d="M390.0,244.0 L390.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M390.0,286.0 L384.6,274.0 L395.4,274.0 Z" fill="#0F8B6E"/><path d="M445.0,196.0 L445.0,166.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M445.0,154.0 L450.4,166.0 L439.6,166.0 Z" fill="#0F8B6E"/><path d="M445.0,244.0 L445.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M445.0,286.0 L439.6,274.0 L450.4,274.0 Z" fill="#0F8B6E"/><path d="M500.0,196.0 L500.0,166.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M500.0,154.0 L505.4,166.0 L494.6,166.0 Z" fill="#0F8B6E"/><path d="M500.0,244.0 L500.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M500.0,286.0 L494.6,274.0 L505.4,274.0 Z" fill="#0F8B6E"/><path d="M555.0,196.0 L555.0,166.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M555.0,154.0 L560.4,166.0 L549.6,166.0 Z" fill="#0F8B6E"/><path d="M555.0,244.0 L555.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M555.0,286.0 L549.6,274.0 L560.4,274.0 Z" fill="#0F8B6E"/><path d="M610.0,196.0 L610.0,166.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M610.0,154.0 L615.4,166.0 L604.6,166.0 Z" fill="#0F8B6E"/><path d="M610.0,244.0 L610.0,274.0" stroke="#0F8B6E" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M610.0,286.0 L604.6,274.0 L615.4,274.0 Z" fill="#0F8B6E"/><text x="644" y="226" fill="#0F8B6E" font-size="30" text-anchor="start" font-weight="400" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif">p</text><path d="M150.0,162.0 L219.0,162.0" stroke="#8E44AD" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M230.0,162.0 L219.0,166.9 L219.0,157.1 Z" fill="#8E44AD"/><path d="M130,98 L130,342" stroke="#E07B00" stroke-width="5"/><path d="M130.0,375.0 L84.0,375.0" stroke="#E07B00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M70.0,375.0 L84.0,368.7 L84.0,381.3 Z" fill="#E07B00"/><path d="M630,98 L630,342" stroke="#E07B00" stroke-width="5"/><path d="M630.0,375.0 L676.0,375.0" stroke="#E07B00" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M690.0,375.0 L676.0,381.3 L676.0,368.7 Z" fill="#E07B00"/><text x="380.0" y="384" fill="#E07B00" font-size="26" text-anchor="middle" font-weight="400">λ<tspan font-size='17' dy='6'>z</tspan><tspan dy='-6'> prescribed</tspan></text><text x="380.0" y="96" fill="#8a94ad" font-size="22" text-anchor="middle" font-weight="400">outer wall: almost free</text><text x="380.0" y="356" fill="#8a94ad" font-size="22" text-anchor="middle" font-weight="400"></text><text x="150" y="192" fill="#8E44AD" font-size="20" text-anchor="start" font-weight="400">friction τ ≈ 1 Pa</text><path d="M40.0,440.0 L86.0,440.0" stroke="#031C59" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M98.0,440.0 L86.0,445.4 L86.0,434.6 Z" fill="#031C59"/><path d="M40.0,440.0 L40.0,394.0" stroke="#031C59" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M40.0,382.0 L45.4,394.0 L34.6,394.0 Z" fill="#031C59"/><text x="106" y="448" fill="#031C59" font-size="24" text-anchor="start" font-weight="400" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif">z</text><text x="40" y="374" fill="#031C59" font-size="24" text-anchor="middle" font-weight="400" font-style="italic" font-family="STIX Two Math, Cambria Math, Times New Roman, serif">r</text></svg>
+```
+:::
+::: {.column width="40%"}
+::: {.fil}
+[Case study: the artery]{.fil-titre}
+
+- [inner wall]{style="color:#0F8B6E; font-weight:800"}: $\vect{T} = -p\,\vect{n}$, the blood pressure (varying over the cycle); blood friction (~1 Pa) is negligible for the wall… but essential for the endothelium;
+- [outer wall]{style="color:#8a94ad; font-weight:800"}: almost free, $\vect{T} \approx \vect{0}$ (or elastic support from the surrounding tissues);
+- [ends]{style="color:#E07B00; font-weight:800"}: prescribed axial stretch $\lambda_z$.
+:::
+
+::: {.qbox}
+Which laboratory test reproduces these conditions?
+
+::: {.fragment}
+**Tube inflation**: $p$ and $\lambda_z$ are prescribed, the diameter is measured.
+:::
+:::
+:::
+:::
+
+::: {.notes}
+Same colours as in the tests figure: green = prescribed force, orange = prescribed displacement, grey = free boundary. Blood friction is tiny compared with the pressure (1 Pa versus ~13 kPa), but it is what the endothelial cells "feel".
+:::
+
+## Outline {data-menu-title="4 · Tests"}
+
+::: {.section-toc}
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> The small-transformation assumption
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> The strain tensor and its limits
+:::
+::: {.toc-item .past}
+<iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> The mechanical problem, boundary conditions
+:::
+::: {.toc-item .active}
+<iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Tests and measurements on tissues
+:::
+:::
+
+## Young's modulus, Poisson's ratio {data-menu-title="4 · E and ν"}
+
+::: {.columns .v-center}
+::: {.column width="55%"}
+**Linear elastic isotropic** material, small strains, uniaxial tension along $x$:
+
+$$\varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx}$$
+
+- $E$ (Pa): the **stiffness** of the material; a bar behaves like a spring $k = E\,S/L$;
+- $\nu$: the lateral **thinning**; $\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}$: $\nu = 0.5$ incompressible (soft tissues), $\nu \approx 0.3$ for bone;
+- shear: $\tau = \mu\,\gamma$, with $\mu = \dfrac{E}{2(1 + \nu)}$, so $E = 3\mu$ if $\nu = 0.5$.
+:::
+::: {.column width="40%"}
+```{=html}
+<img class="dessin" src="../resources/images/hooke-traction.svg" alt="Uniaxial tension: the square lengthens along x (modulus E) and gets thinner along y (Poisson's ratio ν)">
+```
+:::
+:::
+
+::: {.notes}
+Orders of magnitude of E: a few kPa (brain, liver), about 1 GPa (tendon), 20 GPa (cortical bone). The stiffness of an object depends on the material (E) and on its geometry (S, L).
+:::
+
+## Classical tests {.figure data-menu-title="4 · Figure: tests"}
+
+::: {.meca widget="essais" carte="sxx"}
+:::
+
+::: {.notes}
+For each test: spot the boundaries with prescribed displacement (hatching), prescribed forces (green arrows), free boundaries. Map of σ_xx: uniform in tension (homogeneous test), linear through the thickness in bending.
+:::
+
+## When the state is not homogeneous {.figure data-menu-title="4 · Figure: bending, contact"}
+
+::: {.meca widget="cartographie" cas="flexion"}
+:::
+
+::: {.notes}
+Bending: σ_xx changes sign, a model is needed to work back to the material. Switch to the "pressing a rounded bump" case: maximum compression at the surface, maximum shear below the surface (pressure ulcers).
+:::
+
+## Measuring the properties of a tissue {.figure data-menu-title="4 · Figure: measurements"}
+
+::: {.meca widget="mesures"}
+:::
+
+::: {.thread}
+Measuring always means <em>interpreting with a model</em>.
+:::
+
+::: {.notes}
+Each test can be replayed (▶ button). Tension: toe region = fibres unfolding, slope = tangent modulus, failure. Biaxial: two curves, the anisotropy; a model must fit both with the same parameters. Inflation: pressure–diameter curve, compliance in the physiological range. Indentation: F ∝ δ^{3/2} (Hertz); a straight line does not work: a contact model is needed. Values: orders of magnitude.
+:::
+
+## Elastography, quantified palpation {.tableau background-color="#17352a" data-menu-title="4 · On the board: elastography"}
+
+::: {.etapes}
+::: {}
+```{=html}
+<svg viewBox="0 0 600 460" width="100%">
+  <g>
+    <path class="axe" d="M30,440 L110,440 M30,440 L30,360"/>
+    <path class="axe-f" d="M124,440 l-18,-8 l0,16 z M30,346 l-8,18 l16,0 z"/>
+    <text class="axe-t" x="130" y="450">x</text><text class="axe-t" x="22" y="336">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M40,120 L560,120"/><text x="440" y="100">surface</text>
+    <path class="trait-j" d="M80,70 L80,118"/><path class="plein-j" d="M80,120 l-9,-18 l18,0 z"/><text x="95" y="80" class="j">push</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-v" d="M80,200 C120,170 160,230 200,200 C240,170 280,230 320,200 C360,170 400,230 440,200 C480,170 520,230 560,200"/>
+    <path class="trait-v" d="M480,280 L560,280"/><path class="plein-v" d="M570,280 l-18,-9 l0,18 z"/>
+    <text x="380" y="290" class="v math">c</text>
+  </g>
+</svg>
+```
+:::
+::: {}
+::: {.fragment fragment-index=2}
+Speed of a shear wave: $c = \sqrt{\mu/\rho}$
+:::
+
+::: {.fragment fragment-index=3}
+Nearly incompressible tissue ($\nu \approx 0.5$): $E = 2\mu(1 + \nu) \approx 3\mu$
+
+[$$E \approx 3\,\rho\,c^2$$]{.encadre}
+:::
+
+::: {.fragment fragment-index=4}
+Liver ($\rho \approx 1000$ kg/m³): $c = 1.2$ m/s ⇒ $E \approx 4.3$ kPa (healthy); $c = 2.5$ m/s ⇒ $E \approx 19$ kPa (advanced fibrosis).
+:::
+
+::: {.fragment fragment-index=5}
+[$E \propto c^2$: a 10% error on $c$ ⇒ 20% on $E$. And muscle and tendon are not isotropic…]{.craie-rose}
+:::
+:::
+:::
+
+## Strain elastography {.figure data-menu-title="4 · Figure: elastography"}
+
+::: {.meca widget="elastographie"}
+:::
+
+::: {.notes}
+Have the probe pushed in: the hard nodule, almost invisible in B-mode, stays barely deformed (blue). Then the soft lesion (red). The strain ratio does not depend on the indentation depth (linear elasticity) but only gives a relative stiffness: the stress under the probe is unknown. The shear wave (previous board) gives the modulus itself. Simplified, qualitative model.
+:::
+
+## Question {data-menu-title="Question"}
+
+::: {.qcm}
+Can both $u_x$ and $T_x$ be prescribed on the same boundary?
+
+- [ ] Yes, if the boundary is bonded.
+- [x] No: in a given direction, it is one **or** the other; $u_x$ and $T_y$ can be prescribed.
+- [ ] Yes, that is the clamped case.
+
+::: {.explication}
+Prescribing one determines the other (it is an unknown of the problem). The sliding support prescribes $u_n$ and $T_t = 0$: two different directions.
+:::
+:::
+
+## Key points {data-menu-title="Key points"}
+
+::: {.recap}
+::: {}
+Small transformations
+
+- $\tens{F} = \Id + \grad\vect{u}$, $\lVert\grad\vect{u}\rVert \ll 1$
+- $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$
+:::
+::: {.r}
+Limits
+
+- small strain **and** small rotation
+- small displacements ≠ small strains; gap $\varepsilon/e$: $\tfrac12\varepsilon$
+:::
+::: {.r}
+Mechanical problem
+
+- geometry + behaviour + boundary conditions + body forces + equilibrium
+- per direction: $\vect{u}$ **or** $\vect{T}$; nothing: free boundary
+:::
+::: {}
+Measurements
+
+- tests chosen to be homogeneous; otherwise, a model
+- elastography: $E \approx 3\rho c^2$
+:::
+:::
+
+::: {.qr-bloc .mt-20}
+![](../resources/images/qr-td-en.png)
+
+[Practice: [Exercise 3](../../mecencli/en/entrainement/td3-petites-grandes.qmd) (small or large transformations?), [Exercise 4](../../mecencli/en/entrainement/td4-artere.qmd) (the artery under pressure)]{.font-bold}<br>[[Chapter 4](../../mecencli/en/04-petites-transformations.qmd) and [chapter 5](../../mecencli/en/05-probleme-mecanique.qmd) of the online course]{.petit .muted}
+:::

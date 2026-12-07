@@ -6,6 +6,7 @@ Writes
   - slide-only figures (FR), in teaching/mecencli-slides/resources/images/:
       hooke-traction.svg, sym-iso.svg, sym-isotrans.svg, sym-ortho.svg, sym-aniso.svg,
       visco-fluage.svg, visco-relaxation.svg, visco-hysteresis.svg
+      (+ visco-hysteresis-en.svg for the English decks: the only one with words)
 Run:  python3 schemas_s4.py   (from any folder)
 """
 import math, os
@@ -171,15 +172,17 @@ def visco_relax():
     top = "M40,78 L70,78 L70,36 L280,36"
     bot = "M40,170 L70,170 L70,106 " + " ".join(f"L{f(70+u)},{f(152 - 46*math.exp(-u/45))}" for u in range(0, 211, 6))
     return two_panels("ε", ORANGE, top, "σ", RED, bot, "Relaxation : déformation constante (en haut), la contrainte diminue (en bas)")
-def visco_hyst():
+def visco_hyst(lang="fr"):
     s = mini_axes("ε", "σ")
     def loop(k, h, col):
         up = " ".join(f"L{f(40+u)},{f(160 - k*u - h*math.sin(math.pi*u/220))}" for u in range(0, 221, 5))
         dn = " ".join(f"L{f(40+u)},{f(160 - k*u + h*math.sin(math.pi*u/220))}" for u in range(220, -1, -5))
         return f'<path d="M40,160 {up} {dn} Z" fill="{col}" fill-opacity=".12" stroke="{col}" stroke-width="3" stroke-linejoin="round"/>'
     s += loop(0.36, 16, BLUE) + loop(0.58, 20, RED)
-    s += text(214, 34, "rapide", RED, 17, "end") + text(292, 132, "lent", BLUE, 17, "end")
-    return svg(300, 190, s, "Hystérésis : la charge et la décharge forment une boucle, plus raide si l'on va plus vite")
+    fast, slow = ("rapide", "lent") if lang == "fr" else ("fast", "slow")
+    s += text(214, 34, fast, RED, 17, "end") + text(292, 132, slow, BLUE, 17, "end")
+    return svg(300, 190, s, "Hystérésis : la charge et la décharge forment une boucle, plus raide si l'on va plus vite" if lang == "fr"
+               else "Hysteresis: loading and unloading form a loop, stiffer when going faster")
 
 if __name__ == "__main__":
     for lang, suf in (("fr", ""), ("en", "-en")):
@@ -188,4 +191,5 @@ if __name__ == "__main__":
                      ("sym-ortho.svg", sym_ortho), ("sym-aniso.svg", sym_aniso), ("visco-fluage.svg", visco_fluage),
                      ("visco-relaxation.svg", visco_relax), ("visco-hysteresis.svg", visco_hyst)):
         save(SLIDES, name, fn())
+    save(SLIDES, "visco-hysteresis-en.svg", visco_hyst("en"))
     print("ok")

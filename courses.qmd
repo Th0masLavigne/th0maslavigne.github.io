@@ -30,6 +30,7 @@ Introduction to stresses, strains, boundary conditions and constitutive laws of 
 [{{< iconify fa6-solid:language >}} English version](teaching/mecencli/en/index.qmd){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:pen-to-square >}} Exercises (FR)](teaching/mecencli/entrainement/index.qmd){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:person-chalkboard >}} Slides (FR)](teaching/mecencli-slides/seance-1.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Slides (EN)](teaching/mecencli-slides/en/seance-1.qmd){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
