@@ -1191,22 +1191,57 @@
     })();
     </script>
     <script>
-    // "Back to the course" button, on every slide: back to the course page the deck was opened from,
-    // otherwise to the chapter of the session.
+    // "Back to the course" button and FR ⇄ EN switch, on every slide (bottom left).
+    // The English decks have the same file names as the French ones, in en/:
+    //     mecencli-slides/seance-2.html  ⇄  mecencli-slides/en/seance-2.html
+    // "Back to the course": the course page the deck was opened from (same language),
+    // otherwise the chapter of the session. The switch keeps the current slide (#/n).
     (function () {
       var chap = { "seance-1": "01-introduction", "seance-2": "03-deformations",
                    "seance-3": "04-petites-transformations", "seance-4": "06-comportement" };
-      var deck = (location.pathname.match(/(seance-\d)/) || [])[1];
-      var href = "../mecencli/" + (chap[deck] || "index") + ".html";
+      var path = location.pathname;
+      var isEn = /\/mecencli-slides\/en\//.test(path);
+      var deck = (path.match(/(seance-\d)/) || [])[1];
+      var href = (isEn ? "../../mecencli/en/" : "../mecencli/") + (chap[deck] || "index") + ".html";
       try {
         var r = document.referrer ? new URL(document.referrer) : null;
-        if (r && r.origin === location.origin && /\/teaching\/mecencli\//.test(r.pathname)) href = r.href;
+        if (r && r.origin === location.origin && /\/teaching\/mecencli\//.test(r.pathname)
+            && /\/mecencli\/en\//.test(r.pathname) === isEn) href = r.href;
       } catch (e) { /* keep the chapter */ }
+      var nav = document.createElement("div");
+      nav.className = "slides-nav";
       var a = document.createElement("a");
       a.className = "retour-cours"; a.href = href;
-      a.title = "Revenir au support de cours en ligne";
-      a.innerHTML = '<iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon> Retour au cours';
-      (document.querySelector(".reveal") || document.body).appendChild(a);
+      a.title = isEn ? "Back to the online course" : "Revenir au support de cours en ligne";
+      a.innerHTML = '<iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon> ' + (isEn ? "Back to the course" : "Retour au cours");
+      nav.appendChild(a);
+      // FR | EN switch (same flags as the course pages, assets/lang-switch.js)
+      var FLAG = {
+        fr: '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
+        en: '<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="sl-uk-s"><path d="M0,0v30h60v-30z"/></clipPath><clipPath id="sl-uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#sl-uk-s)"><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#sl-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>'
+      };
+      var other = isEn ? path.replace(/\/en\/(seance-\d)/, "/$1") : path.replace(/\/(seance-\d)/, "/en/$1");
+      var sw = document.createElement("nav");
+      sw.className = "lang-switch";
+      sw.setAttribute("aria-label", isEn ? "Language" : "Langue");
+      ["fr", "en"].forEach(function (lang) {
+        var current = (lang === "en") === isEn;
+        var el = document.createElement(current ? "span" : "a");
+        el.setAttribute("lang", lang);
+        if (current) {
+          el.setAttribute("aria-current", "page");
+        } else {
+          el.href = other;
+          el.setAttribute("hreflang", lang);
+          el.title = lang === "en" ? "English version of these slides" : "Version française de ce diaporama";
+          // keep the current slide
+          el.addEventListener("click", function (e) { e.preventDefault(); location.href = other + location.hash; });
+        }
+        el.innerHTML = FLAG[lang] + "<span>" + lang.toUpperCase() + "</span>";
+        sw.appendChild(el);
+      });
+      if (deck) nav.appendChild(sw);
+      (document.querySelector(".reveal") || document.body).appendChild(nav);
     })();
     </script>
     

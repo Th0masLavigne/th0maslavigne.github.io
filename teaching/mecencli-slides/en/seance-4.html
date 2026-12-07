@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<link href="../../../resources/images/profile/favicon.png" rel="icon" type="image/png">
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-html/tabby.min.js"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.8.27">
+
+  <meta name="author" content="Thomas Lavigne">
+  <title>Thomas Lavigne, PhD – Introduction to continuum mechanics</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, minimal-ui">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/reveal.css">
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+  </style>
+  <link rel="stylesheet" href="../../../site_libs/revealjs/dist/theme/quarto-534cd8e3a96973385dffff3f4709048d.css">
+  <link rel="stylesheet" href="../resources/pages_style/styles.css">
+  <link rel="stylesheet" href="../../mecencli/assets/meca-widgets.css">
+  <link rel="stylesheet" href="../resources/pages_style/mecencli-slides.css">
+  <link href="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="../../../site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script type="text/x-mathjax-config">
+  // SVG output: the double underlines of the tensors are drawn by MathJax itself
+  // (the HTML output misplaced them in some browsers, e.g. Safari)
+  MathJax.Hub.Config({ menuSettings: { renderer: "SVG" }, SVG: { font: "TeX", blacker: 0 } });
+  MathJax.Hub.Config({ TeX: { Macros: {
+    vect: ["\\vec{#1}", 1], tens: ["\\underline{\\underline{#1}}", 1], Id: "\\underline{\\underline{1}}",
+    trans: ["{}^{t}\\mkern2mu #1", 1], grad: "\\nabla", dive: "\\operatorname{div}", tr: "\\operatorname{tr}"
+  } } });
+  </script>
+<meta property="og:title" content="Introduction to continuum mechanics – Thomas Lavigne, PhD">
+<meta property="og:description" content="Slides of session 4 of the MECENCLI course: reading a test curve, linear elasticity and symmetries, viscoelasticity, hyperelasticity, fibres, residual stresses, growth and remodelling.">
+<meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli-slides/en/resources/images/profile/profile_1200.jpg">
+<meta property="og:site_name" content="Thomas Lavigne, PhD">
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+
+<style>
+  :root {
+    /* Base Presentation Sizing */
+    --title-size: 58pt;
+    --header-size: 40pt;
+    --subtitle-size: 30pt;
+    --author-size: 24pt;
+    --footer-size: 16pt;
+    --title-image-size: 420px;
+    --logo-height: 65px;
+    --content-logo-height: 80px;
+    --sidebar-width: 100px;
+    
+    /* Core Identity Colors */
+    --title-color: #031C59;
+    --card-red: #D66547;
+    --card-blue: #031C59;
+    --sidebar-color: #D66547;
+    --orcid-color: #A6CE39;
+    --circle-header: #fff700;
+
+    /* Global System Colors */
+    --text-main: #1A1A1A;
+    --text-muted: #666666;
+    --bg-light: #F9F9F9;
+    --bg-light-red: #FFF5F5;
+    --border-main: #DDDDDD;
+    --success-green: #27AE60;
+    --error-red: #ff968e;
+    --subtitle-accent: #B08D07;
+    
+    /* CV Timeline Colors */
+    --cv-date-color: #EFA49B;
+    --cv-line-color: #6B7280;
+
+    /* Global Typography Scale */
+    --fs-tiny: 13pt;
+    --fs-footnote: 14pt;
+    --fs-small: 15pt;
+    --fs-p-sm: 16pt;
+    --fs-base: 20pt;
+    --fs-p-lg: 22pt;
+    --fs-h6: 24pt;
+    --fs-h5: 32pt;
+    --fs-h4: 26pt;
+    --fs-h3: 28pt;
+    --fs-h2: 30pt;
+    --fs-h1: 34pt;
+    --fs-display-xs: 36pt;
+    --fs-display-sm: 40pt;
+    --fs-display-md: 55pt;
+    --fs-display-lg: 60pt;
+    --fs-display-xl: 80pt;
+    --fs-display-xxl: 110pt;
+    --fs-subtitle-silde: 28pt;
+    /* Global Icon Scale */
+    --icon-sm: 24px;
+    --icon-md: 40px;
+    --icon-lg: 60px;
+    --icon-xl: 70px;
+    --icon-xxl: 80px;
+  }
+</style>
+
+<section class="quarto-title-block center" data-state="hide-ui">
+  <div class="custom-title-layout">
+    <div class="title-sidebar"></div>
+    <div class="title-main">
+      <div class="title-logos">
+                  <img src="../resources/logos/lms_alone.png" class="title-logo" alt="Logo">
+                  <img src="../resources/logos/cnrs.png" class="title-logo" alt="Logo">
+                  <img src="../resources/logos/ip_paris.png" class="title-logo" alt="Logo">
+              </div>
+
+      <div class="title-middle">
+        <div class="title-text-area">
+          <h1 class="title">Introduction to continuum mechanics</h1>
+          <p class="subtitle">Session 4 · Constitutive laws, growth and remodelling</p>
+
+          <div class="author-container">
+                        <div class="author-card">
+              <span class="author-name presenter">Thomas Lavigne</span>
+              <span class="author-meta">
+                1
+                                  <a href="https://orcid.org/0000-0003-2690-3542" target="_blank" class="orcid-link">
+                    <iconify-icon icon="academicons:orcid"></iconify-icon>
+                  </a>
+                              </span>
+            </div>
+                      </div>
+        </div>
+
+        <div class="title-image-area">
+          <img src="../resources/images/titre-seance-4.png" class="title-circle-img">
+        </div>
+      </div>
+
+      <div class="title-footer">
+        <div class="footer-affiliations">
+                      <div class="affil-line"><b>1</b>: Laboratoire de Mécanique des Solides, UMR 7649, CNRS, École polytechnique, Institut Polytechnique de Paris, Palaiseau, France</div>
+                  </div>
+        <div class="footer-meta">
+          <div class="funding-text">MECENCLI · clinical track · École polytechnique</div>
+          <div class="email-text"><iconify-icon icon="mdi:email-outline"></iconify-icon> thomas.lavigne@polytechnique.edu</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="slide level2" data-menu-title="Objectives">
+<h2>Learning objectives</h2>
+<div class="columns v-center">
+<div class="column" style="width:62%;">
+<div class="objectifs-slide">
+<p>By the end of the session, you can:</p>
+<ul>
+<li><strong>read a test curve</strong>: elasticity, nonlinearity, viscoelasticity, anisotropy, hysteresis;</li>
+<li>relate Hooke’s law to the <strong>symmetries</strong> of the material;</li>
+<li>describe <strong>creep</strong>, <strong>relaxation</strong>, <strong>hysteresis</strong>;</li>
+<li>build a <strong>hyperelastic</strong> law (invariants, fibres);</li>
+<li>explain <strong>residual stresses</strong>, growth, homeostasis.</li>
+</ul>
+</div>
+</div><div class="column" style="width:34%;">
+<div class="qr-bloc">
+<p><img data-src="../resources/images/qr-ch6-en.png"></p>
+<p><span class="font-bold">Chapters 6 and 7 online</span><br><span class="petit muted">constitutive behaviour, growth and remodelling</span></p>
+</div>
+</div></div>
+</section>
+<section class="slide level2" data-menu-title="Outline">
+<h2>Outline</h2>
+<div class="section-toc">
+<div class="toc-item">
+<p><iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Reading a test curve</p>
+</div>
+<div class="toc-item">
+<p><iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Linear elasticity and symmetries</p>
+</div>
+<div class="toc-item">
+<p><iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Viscoelasticity</p>
+</div>
+<div class="toc-item">
+<p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Large transformations, hyperelasticity</p>
+</div>
+<div class="toc-item">
+<p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Growth and remodelling</p>
+</div>
+</div>
+</section>
+<section class="slide level2" data-menu-title="1 · Reading a curve">
+<h2>Before the models: reading a curve</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Question</th>
+<th style="text-align: left;">If yes…</th>
+<th style="text-align: left;">On the curve</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Does it return to its initial shape?</td>
+<td style="text-align: left;"><strong>elastic</strong></td>
+<td style="text-align: left;">unloading returns to the origin</td>
+<td style="text-align: left;">skin, artery</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Does the stiffness change?</td>
+<td style="text-align: left;"><strong>nonlinear</strong></td>
+<td style="text-align: left;">varying slope: J-shaped curve</td>
+<td style="text-align: left;">tendon, vessel</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Does it depend on time, on rate?</td>
+<td style="text-align: left;"><strong>viscoelastic</strong></td>
+<td style="text-align: left;">creep, relaxation</td>
+<td style="text-align: left;">cartilage, disc</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Does it depend on direction?</td>
+<td style="text-align: left;"><strong>anisotropic</strong></td>
+<td style="text-align: left;">different curves depending on orientation</td>
+<td style="text-align: left;">tendon, arterial wall</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Do loading and unloading differ?</td>
+<td style="text-align: left;"><strong>dissipative</strong></td>
+<td style="text-align: left;">a loop (hysteresis)</td>
+<td style="text-align: left;">most soft tissues</td>
+</tr>
+</tbody>
+</table>
+<div class="warning-box fragment">
+<p><iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon></p>
+<div class="warning-content">
+<p><strong>Fitting is not identifying</strong>: a model with several parameters almost always matches a curve; it must <strong>predict other tests</strong> with the same parameters.</p>
+</div>
+</div>
+</section>
+<section class="slide level2" data-menu-title="2 · Hooke">
+<h2>Linear elasticity: Hooke’s law</h2>
+<div class="columns v-center">
+<div class="column" style="width:55%;">
+<p>In small transformations:</p>
+<p><span class="math display">\[\tens{\sigma} = \mathbb{C} : \tens{\varepsilon} \quad\Longleftrightarrow\quad \tens{\varepsilon} = \mathbb{S} : \tens{\sigma}\]</span></p>
+<p>In Voigt notation (6 components): a <strong>symmetric 6 × 6 matrix</strong>. Isotropic: two parameters, <span class="math inline">\(E\)</span> and <span class="math inline">\(\nu\)</span> (session 3):</p>
+<p><span class="math display">\[\tens{\varepsilon} = \frac{1+\nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id\]</span></p>
+</div><div class="column" style="width:40%;">
+<img class="dessin" src="../resources/images/hooke-traction.svg" alt="Uniaxial tension: the square lengthens along x (modulus E) and gets thinner along y (Poisson's ratio ν)">
+</div></div>
+<div class="sym-cartes">
+  <figure><img src="../resources/images/sym-iso.svg" alt="No preferred direction"><figcaption><b>isotropic</b><span>gels, matrix</span><em>2 parameters</em></figcaption></figure>
+  <figure><img src="../resources/images/sym-isotrans.svg" alt="One family of parallel fibres"><figcaption><b>transversely isotropic</b><span>tendon, long bone</span><em>5 parameters</em></figcaption></figure>
+  <figure><img src="../resources/images/sym-ortho.svg" alt="Two families of perpendicular fibres"><figcaption><b>orthotropic</b><span>2 families of ⊥ fibres</span><em>9 parameters</em></figcaption></figure>
+  <figure><img src="../resources/images/sym-aniso.svg" alt="Two families of oblique fibres"><figcaption><b>anisotropic</b><span>no symmetry</span><em>21 parameters</em></figcaption></figure>
+</div>
+<div class="warning-box fragment">
+<p><iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon></p>
+<div class="warning-content">
+<p><span class="math inline">\(\mathbb{C}\)</span> is written in the <strong>basis of the material</strong> (fibres, layers, axis of the bone): a misaligned test measures a mixture.</p>
+</div>
+</div>
+</section>
+<section class="slide level2 figure" data-menu-title="2 · Figure: symmetries">
+<h2>The symmetries of the material</h2>
+<div class="meca" data-widget="symetries-materiau">
+
+</div>
+</section>
+<section class="slide level2" data-menu-title="3 · Viscoelasticity">
+<h2>Time matters: viscoelasticity</h2>
+<div class="columns">
+<div class="column" style="width:31%;">
+<div class="encart">
+<p><span class="encart-titre">Creep</span></p>
+<img class="mini" src="../resources/images/visco-fluage.svg" alt="Constant stress, the strain keeps increasing">
+<p>constant stress ⇒ the strain <strong>keeps increasing</strong></p>
+<p><span class="muted">an intervertebral disc settles during the day</span></p>
+</div>
+</div><div class="column" style="width:31%;">
+<div class="encart">
+<p><span class="encart-titre">Relaxation</span></p>
+<img class="mini" src="../resources/images/visco-relaxation.svg" alt="Constant strain, the stress decreases">
+<p>constant strain ⇒ the stress <strong>decreases</strong></p>
+<p><span class="muted">skin expansion takes advantage of it</span></p>
+</div>
+</div><div class="column" style="width:31%;">
+<div class="encart">
+<p><span class="encart-titre">Hysteresis</span></p>
+<img class="mini" src="../resources/images/visco-hysteresis-en.svg" alt="Loading and unloading form a loop, stiffer when going faster">
+<p>loading–unloading: a <strong>loop</strong> = dissipated energy; <strong>stiffer</strong> when going <strong>faster</strong></p>
+<p><span class="muted">cartilage during an impact</span></p>
+</div>
+</div></div>
+<aside class="notes">
+<p>Same colour code as the course figures: green = prescribed force (stress), orange = prescribed displacement (strain), red = what is measured.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · On the board: creep">
+<h2>Kelvin–Voigt creep</h2>
+<div class="etapes">
+<div>
+<svg viewbox="0 0 600 470" width="100%">
+  <g class="fragment custom trace" data-fragment-index="1">
+    <path class="trait" d="M60,40 L180,40"></path>
+    <path class="trait" d="M120,40 L120,70 M80,70 L160,70 M80,70 L80,90 L92,100 L68,115 L92,130 L68,145 L80,155 L80,175 M160,70 L160,100 M148,100 L172,100 M142,92 L142,135 L178,135 L178,92 M160,135 L160,175 M80,175 L160,175 M120,175 L120,210"></path>
+    <text x="50" y="135" class="math">E</text><text x="185" y="125" class="math">η</text>
+    <path class="trait-v" d="M120,210 L120,250"></path><path class="plein-v" d="M120,260 l-9,-18 l18,0 z"></path><text x="135" y="250" class="v math">σ0</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <path class="trait" d="M260,420 L580,420 M260,420 L260,200"></path>
+    <text x="565" y="455" class="math">t</text><text x="235" y="215" class="math">ε</text>
+    <path class="trait-j pointille" d="M262,240 L580,240"></path><text x="470" y="230" class="j math">σ0 / E</text>
+    <path class="trait-r" d="M262,420 C300,330 340,290 400,265 C450,250 500,244 580,242"></path>
+    <path class="trait-b pointille" d="M330,420 L330,300"></path><text x="320" y="455" class="b math">τ</text>
+  </g>
+</svg>
+</div>
+<div>
+<div class="fragment" data-fragment-index="1">
+<p>Spring ∥ dashpot, stress <span class="math inline">\(\sigma_0\)</span> applied at <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(t = 0\)</span>:</span> <span class="math display">\[\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0, \qquad \varepsilon(0) = 0\]</span></p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p>Linear first-order equation:</p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p><span class="encadre"><span class="math display">\[\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}\]</span></span></p>
+</div>
+<div class="fragment" data-fragment-index="4">
+<p><span class="craie-jaune">63% after <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau\)</span>,</span> 95% after <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(3\tau\)</span>.</span></span> Maxwell (in series) flows endlessly; Zener (<span class="math inline">\(E_\infty\)</span> ∥ Maxwell) reproduces creep, relaxation <strong>and</strong> hysteresis.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2 figure" data-menu-title="3 · Figure: viscoelasticity">
+<h2>Creep, relaxation, hysteresis</h2>
+<div class="meca" data-widget="viscoelasticite">
+
+</div>
+</section>
+<section class="slide level2 figure" data-menu-title="4 · Figure: J-shaped curve">
+<h2>Large transformations: the J-shaped curve</h2>
+<div class="meca" data-widget="courbe-tissu">
+
+</div>
+<aside class="notes">
+<p>Toe region: the wavy fibres unfold; recruitment; linear region. Specify true (F/S) or nominal (F/S0) stress: in large strains, the cross-section changes a lot.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="4 · On the board: neo-Hookean">
+<h2>Hyperelasticity: starting from the energy</h2>
+<div class="etapes une-colonne">
+<div>
+<div class="fragment">
+<p>Like <span class="math inline">\(\tfrac12 k x^2\)</span> for the spring: an <strong>energy</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\psi\)</span>,</span> then differentiate. Isotropic ⇒ <span class="math inline">\(\psi\)</span> depends only on the <strong>invariants</strong> of <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(I_1 = \tr\tens{C}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\; I_2 = \tfrac12[(\tr\tens{C})^2 - \tr\tens{C}^2]\)</span>,</span> <span class="math inline">\(\; I_3 = \det\tens{C} = J^2\)</span></p>
+</div>
+<div class="fragment">
+<p><span class="craie-jaune">Incompressible neo-Hookean: <span class="math inline">\(\psi = c_1\,(I_1 - 3)\)</span></span></p>
+</div>
+<div class="fragment">
+<p>Uniaxial tension: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_1 = \lambda\)</span>,</span> <span class="math inline">\(\lambda_2 = \lambda_3 = 1/\sqrt\lambda\)</span> (since <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = 1\)</span>)</span> <span class="math inline">\(\;\Rightarrow\; I_1 = \lambda^2 + \dfrac{2}{\lambda}\)</span></p>
+</div>
+<div class="fragment">
+<p><span class="math display">\[\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = c_1\left(2\lambda - \frac{2}{\lambda^2}\right) = \bbox[10px, border: 3px solid #ffe680]{2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right)}\]</span></p>
+</div>
+<div class="fragment">
+<p><span class="craie-verte">Small strains, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma \approx 6\,c_1\,\varepsilon\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E = 6\,c_1\)</span>.</span></span> Connective tissues: an <strong>exponential</strong> for the J-shaped curve; fibres: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2\)</span>.</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2" data-menu-title="4 · Artery">
+<h2>The arterial wall: two families of fibres</h2>
+<div class="columns">
+<div class="column" style="width:55%;">
+<p>Holzapfel-Gasser-Ogden (HGO) model:</p>
+<p><span class="math display">\[\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[e^{k_2\,(\bar I_i - 1)^2} - 1\right] + K\,(J - 1)^2\]</span></p>
+<ul>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c_1\)</span>:</span> <strong>elastin</strong>, compliant, carries the load at low pressure;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I_4\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I_6\)</span>:</span> two helical families of <strong>collagen</strong>, at <span class="math inline">\(\pm\beta\)</span> from <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{e}_\theta\)</span>,</span> which only work in tension (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I_i &gt; 1\)</span>);</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_1\)</span>:</span> stiffness, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_2\)</span>:</span> stiffening;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(K \gg c_1\)</span>:</span> near-incompressibility; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I = J^{-2/3} I\)</span>:</span> isochoric invariants (the shape only).</li>
+</ul>
+</div><div class="column" style="width:40%;">
+<img class="dessin" src="../../mecencli/images/fibres-artere-en.svg" alt="The two families of fibres of the arterial wall, at plus or minus beta from the circumferential direction">
+<div class="fil">
+<p><span class="fil-titre">Case study: the artery</span> At low pressure, a compliant wall; once the fibres are recruited, it <strong>stiffens</strong> sharply — which protects it from excessive dilation. Nonlinear <strong>and</strong> anisotropic: linear elasticity only gives orders of magnitude.</p>
+</div>
+</div></div>
+</section>
+<section class="slide level2" data-menu-title="5 · Growth">
+<h2>Outline</h2>
+<div class="section-toc">
+<div class="toc-item past">
+<p><iconify-icon icon="mdi:numeric-1-circle-outline"></iconify-icon> Reading a test curve</p>
+</div>
+<div class="toc-item past">
+<p><iconify-icon icon="mdi:numeric-2-circle-outline"></iconify-icon> Linear elasticity and symmetries</p>
+</div>
+<div class="toc-item past">
+<p><iconify-icon icon="mdi:numeric-3-circle-outline"></iconify-icon> Viscoelasticity</p>
+</div>
+<div class="toc-item past">
+<p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Large transformations, hyperelasticity</p>
+</div>
+<div class="toc-item active">
+<p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Growth and remodelling</p>
+</div>
+</div>
+</section>
+<section class="slide level2" data-menu-title="5 · Wolff">
+<h2>Bone remodelling: Wolff’s law</h2>
+<div class="columns v-center">
+<div class="column" style="width:45%;">
+<img class="dessin" src="../../mecencli/images/femur-travees-en.svg" alt="Upper end of the femur: compression and tension trabeculae crossing at right angles">
+</div><div class="column" style="width:50%;">
+<p>Bone <strong>adapts to its load</strong>: when loaded, it densifies; when unloaded (bed rest, spaceflight), it is resorbed.</p>
+<div class="chaine"><span>strain ε</span><b>→</b><span>density ρ</span><b>→</b><span>stiffness E</span><b>→</b><span>strain ε</span><b>↺</b></div>
+<p>Cancellous bone organises itself along the <strong>principal stress directions</strong>: two families of trabeculae, compression and tension, crossing at <strong>right angles</strong>.</p>
+<div class="encart fragment">
+<p><span class="encart-titre">Culmann, the engineer and the crane</span> The femoral neck overhangs under body weight, like a <strong>cantilever</strong>: its trabeculae resemble the principal stress trajectories of a crane. That is the next figure.</p>
+</div>
+</div></div>
+<aside class="notes">
+<p>The remodelling loop: the strain, sensed by the osteocytes, slowly drives the density; the density quickly changes the stiffness, hence the strain. Wolff’s “law” (1892) is a guiding idea; the resemblance with the cantilever remains qualitative.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 figure" data-menu-title="5 · Figure: cantilever">
+<h2>Wolff: the principal directions of a cantilever</h2>
+<div class="meca" data-widget="cartographie" data-cas="console" data-encastrement="droite" data-champ="sxx" data-directions="oui" data-choix="non">
+
+</div>
+<aside class="notes">
+<p>Bone: the strain slowly drives the density, which quickly changes the stiffness (ε → ρ → E → ε). Cancellous bone organises itself along the principal stress directions (Wolff’s law, late 19th century). Culmann compared the upper end of the femur to a crane, a cantilever beam: the small segments (red = tension, blue = compression) cross at right angles, like the tension and compression trabeculae. A qualitative resemblance only.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 figure" data-menu-title="5 · Figure: prestress">
+<h2>Residual stresses</h2>
+<div class="meca" data-widget="etapes" data-scenario="precontrainte">
+
+</div>
+</section>
+<section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="5 · On the board: opening angle">
+<h2>The opening angle of an artery</h2>
+<div class="etapes">
+<div>
+<svg viewbox="0 0 640 500" width="100%">
+  <g>
+    <path class="axe" d="M30,480 L110,480 M30,480 L30,400"></path>
+    <path class="axe-f" d="M124,480 l-18,-8 l0,16 z M30,386 l-8,18 l16,0 z"></path>
+    <text class="axe-t" x="130" y="490">x</text><text class="axe-t" x="22" y="376">y</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="1">
+    <circle class="trait" cx="160" cy="220" r="110"></circle><circle class="trait" cx="160" cy="220" r="70"></circle>
+    <text x="85" y="390">closed ring, unloaded</text>
+    <circle class="plein-b" cx="255.3" cy="275" r="5"></circle>
+    <path class="trait-b" d="M255.3,275 L275.3,240.4"></path><path class="plein-b" d="M282.3,228.2 L280.2,247.8 L266.4,239.8 Z"></path>
+    <text x="290" y="252" class="b math"><tspan class="vec">e</tspan><tspan baseline-shift="sub" font-size="20">θ</tspan></text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="2">
+    <path class="trait-j" d="M160,110 L160,150" style="stroke-width:6"></path>
+    <path class="trait" d="M380,150 A120,120 0 1 0 590,150"></path>
+    <path class="trait" d="M415,170 A80,80 0 1 0 555,170"></path>
+    <path class="trait" d="M380,150 L415,170 M590,150 L555,170"></path>
+    <path class="trait-j pointille" d="M485,208.7 L380,150 M485,208.7 L590,150"></path>
+    <path class="trait-j" d="M450.1,189.2 A40,40 0 0 1 519.9,189.2"></path>
+    <circle class="plein-j" cx="485" cy="208.7" r="4"></circle>
+    <text x="485" y="158" class="j math" text-anchor="middle">α</text>
+  </g>
+  <g class="fragment custom trace" data-fragment-index="3">
+    <text x="470" y="405" class="b">inside compressed</text>
+    <text x="470" y="440" class="r">outside in tension</text>
+  </g>
+</svg>
+</div>
+<div>
+<div class="fragment" data-fragment-index="1">
+<p>An excised artery ring: neither pressure nor stretch.</p>
+</div>
+<div class="fragment" data-fragment-index="2">
+<p>Cut it radially: it <strong>springs open</strong>. <span class="craie-jaune">Opening angle <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\alpha\)</span>:</span> that of the missing sector, at the centre of the arc</span> (sometimes &gt; 100°).</p>
+</div>
+<div class="fragment" data-fragment-index="3">
+<p>In the closed ring: <span class="craie-bleue">inner wall <strong>in compression</strong></span>, <span class="craie-rose">outer wall <strong>in tension</strong></span>, with no load at all.</p>
+</div>
+<div class="fragment" data-fragment-index="4">
+<p>Under pressure, <span class="math inline">\(\sigma_{\theta\theta}\)</span> from the loading (higher on the inside) + residual stresses (negative on the inside) ⇒ <span class="encadre">a <strong>more uniform</strong> stress across the wall.</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2 figure" data-menu-title="5 · Figure: growth">
+<h2>Volumetric growth</h2>
+<div class="columns">
+<div class="column" style="width:30%;">
+<div class="moyen">
+<p><span class="math display">\[\tens{F} = \tens{F}_e\cdot\tens{F}_g\]</span></p>
+<ul>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>:</span> free growth, <strong>stress-free</strong>;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_e\)</span>:</span> compatible return, <strong>creates the stresses</strong>.</li>
+</ul>
+<p>⚠ A <strong>modelling framework</strong>: only <span class="math inline">\(\tens{F}\)</span> is observable; the intermediate state does not exist.</p>
+</div>
+</div><div class="column" style="width:68%;">
+<div class="meca" data-widget="etapes" data-scenario="croissance">
+
+</div>
+</div></div>
+</section>
+<section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="5 · On the board: homeostasis">
+<h2>Homeostasis and hypertension</h2>
+<div class="etapes une-colonne">
+<div>
+<div class="fragment">
+<p>Growth law (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(g\)</span>:</span> thickness; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_0\)</span>:</span> “target” stress; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(A &gt; 0\)</span>):</span> <span class="craie-jaune"><span class="math inline">\(\dot g = A\,(\sigma - \sigma_0)\)</span></span></p>
+</div>
+<div class="fragment">
+<p>Arterial wall: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}\)</span>.</span> Normally <span class="math inline">\(p = 16\)</span> kPa, <span class="math inline">\(r_i = 12\)</span> mm, <span class="math inline">\(h = 2\)</span> mm ⇒ <span class="math inline">\(\sigma_0 \approx 96\)</span> kPa.</p>
+</div>
+<div class="fragment">
+<p>Hypertension: <span class="math inline">\(p = 21.3\)</span> kPa (160 mmHg) ⇒ <span class="math inline">\(\sigma_{\theta\theta} \approx 128\)</span> kPa <span class="math inline">\(&gt; \sigma_0\)</span> ⇒ the wall <strong>grows</strong>:</p>
+</div>
+<div class="fragment">
+<p><span class="encadre"><span class="math display">\[h = \frac{p\,r_i}{\sigma_0} = \frac{21.3 \times 12}{96} \approx 2.7 \text{ mm}\]</span></span> &nbsp; thickening of the media</p>
+</div>
+<div class="fragment">
+<p><span class="craie-rose">Aneurysm: the wall weakens, <span class="math inline">\(r_i\)</span> increases ⇒ <span class="math inline">\(\sigma_{\theta\theta}\)</span> increases further: the mechanism becomes <strong>unstable</strong>.</span></p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level2" data-menu-title="Question">
+<h2>Question</h2>
+<div class="qcm">
+<p>In <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> which term enters the constitutive law?</p>
+<ul class="task-list">
+<li><label><input type="checkbox" checked=""><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_e\)</span>:</span> only the elastic part creates stresses.</label></li>
+<li><label><input type="checkbox"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>:</span> it is the one that changes the material.</label></li>
+<li><label><input type="checkbox"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> the total transformation.</label></li>
+</ul>
+<div class="explication">
+<p><span class="math inline">\(\tens{F}_g\)</span> describes the addition (or loss) of material, stress-free; <span class="math inline">\(\tens{F}_e\)</span> “glues” the pieces back together and it is what creates the stresses, residual ones included.</p>
+</div>
+</div>
+</section>
+<section class="slide level2" data-menu-title="Key points">
+<h2>Key points</h2>
+<div class="recap">
+<div>
+<p>Reading and modelling</p>
+<ul>
+<li>5 questions: elasticity, nonlinearity, time, direction, dissipation</li>
+<li>fitting ≠ identifying</li>
+</ul>
+</div>
+<div class="r">
+<p>Elasticity, viscoelasticity</p>
+<ul>
+<li>Hooke: 2, 5, 9 or 21 parameters, in the basis of the material</li>
+<li>creep, relaxation, hysteresis: Kelvin–Voigt, Maxwell, Zener</li>
+</ul>
+</div>
+<div class="r">
+<p>Hyperelasticity</p>
+<ul>
+<li>energy <span class="math inline">\(\psi\)</span> of the invariants; neo-Hookean: <span class="math inline">\(\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})\)</span></li>
+<li>fibres: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(I_4 = \lambda_f^2\)</span>,</span> J-shaped curve</li>
+</ul>
+</div>
+<div>
+<p>Growth, remodelling</p>
+<ul>
+<li>residual stresses (opening angle)</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\tens{F}_g\)</span>,</span> homeostasis <span class="math inline">\(\dot g = A(\sigma - \sigma_0)\)</span></li>
+</ul>
+</div>
+</div>
+<div class="qr-bloc mt-20">
+<p><img data-src="../resources/images/qr-td-en.png"></p>
+<p><span class="font-bold">Practice: <a href="../../../teaching/mecencli/en/entrainement/td5-identification.html">Exercise 5</a> (identifying a constitutive law), <a href="../../../teaching/mecencli/en/entrainement/td6-concentration.html">Exercise 6</a> (the screw in the bone)</span><br><span class="petit muted"><a href="../../../teaching/mecencli/en/06-comportement.html">Chapter 6</a> and <a href="../../../teaching/mecencli/en/07-croissance-remodelage.html">chapter 7</a> of the online course</span></p>
+</div>
+
+
+</section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<p><img src="../resources/logos/lms_alone.png" class="slide-logo"></p>
+<div class="footer footer-default">
+<p>MECENCLI · Session 4 · Constitutive laws, growth and remodelling</p>
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="../../../site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="../../../site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="../../../site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="../../../site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: 'c/t',
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'fade',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1920,
+
+        height: 1080,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 4.0e-2,
+
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.2,
+
+        maxScale: 2,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp("https:\/\/th0maslavigne\.github\.io\/");
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+         var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+            }
+          }
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    <script>
+    (function () {
+      var css = document.querySelector('link[href*="meca-widgets.css"]');
+      var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
+      var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
+        "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+        "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
+      window.MW_DEFER_START = true;
+      files.forEach(function (f, i) {
+        var s = document.createElement("script");
+        s.src = base + f; s.async = false;
+        if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+        document.body.appendChild(s);
+      });
+    })();
+    </script>
+    <script>
+    // Board drawings: arrow above the vectors (<tspan class="vec">) and double underline
+    // under the tensors (<tspan class="tens">), as in the notation of the course.
+    // The marks are measured on the rendered glyphs, once the slide is shown.
+    (function () {
+      var NS = "http://www.w3.org/2000/svg";
+      function charIndex(text, el) {
+        var w = document.createTreeWalker(text, NodeFilter.SHOW_TEXT), n, i = 0;
+        while ((n = w.nextNode())) { if (el.contains(n)) return i; i += n.textContent.length; }
+        return -1;
+      }
+      function mark(el) {
+        var text = el.closest("text"), len = el.textContent.length, i0 = text ? charIndex(text, el) : -1;
+        if (i0 < 0 || !len) return;
+        var a, b;
+        try { a = text.getExtentOfChar(i0); b = text.getExtentOfChar(i0 + len - 1); } catch (e) { return; }
+        if (!a.width) return;
+        var fs = parseFloat(getComputedStyle(el).fontSize) || 30, x0 = a.x + .1 * fs, x1 = b.x + b.width + .02 * fs, d;
+        var base = a.y + .8 * a.height;          // approximate baseline
+        if (el.classList.contains("tens")) {
+          var y = base + .16 * fs;
+          d = "M" + (a.x + .05 * fs) + "," + y + " L" + x1 + "," + y + " M" + (a.x + .05 * fs) + "," + (y + .13 * fs) + " L" + x1 + "," + (y + .13 * fs);
+        } else {
+          var ya = base - .78 * fs, h = .16 * fs;
+          d = "M" + x0 + "," + ya + " L" + x1 + "," + ya + " M" + (x1 - h) + "," + (ya - .7 * h) + " L" + x1 + "," + ya + " L" + (x1 - h) + "," + (ya + .7 * h);
+        }
+        var p = el._mark;
+        if (!p) { p = document.createElementNS(NS, "path"); p.setAttribute("class", "vecmark"); text.parentNode.insertBefore(p, text.nextSibling); el._mark = p; }
+        p.setAttribute("d", d);
+        p.style.stroke = getComputedStyle(text).fill;
+        p.style.strokeWidth = Math.max(1.5, .06 * fs) + "px";
+      }
+      function run(slide) {
+        if (!slide) return;
+        slide.querySelectorAll("svg .vec, svg .tens").forEach(mark);
+      }
+      function start() {
+        if (!window.Reveal) return setTimeout(start, 200);
+        var go = function () { run(Reveal.getCurrentSlide()); };
+        Reveal.on("ready", go); Reveal.on("slidechanged", function (e) { run(e.currentSlide); });
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+        go();
+      }
+      start();
+    })();
+    </script>
+    <script>
+    // "Back to the course" button and FR ⇄ EN switch, on every slide (bottom left).
+    // The English decks have the same file names as the French ones, in en/:
+    //     mecencli-slides/seance-2.html  ⇄  mecencli-slides/en/seance-2.html
+    // "Back to the course": the course page the deck was opened from (same language),
+    // otherwise the chapter of the session. The switch keeps the current slide (#/n).
+    (function () {
+      var chap = { "seance-1": "01-introduction", "seance-2": "03-deformations",
+                   "seance-3": "04-petites-transformations", "seance-4": "06-comportement" };
+      var path = location.pathname;
+      var isEn = /\/mecencli-slides\/en\//.test(path);
+      var deck = (path.match(/(seance-\d)/) || [])[1];
+      var href = (isEn ? "../../mecencli/en/" : "../mecencli/") + (chap[deck] || "index") + ".html";
+      try {
+        var r = document.referrer ? new URL(document.referrer) : null;
+        if (r && r.origin === location.origin && /\/teaching\/mecencli\//.test(r.pathname)
+            && /\/mecencli\/en\//.test(r.pathname) === isEn) href = r.href;
+      } catch (e) { /* keep the chapter */ }
+      var nav = document.createElement("div");
+      nav.className = "slides-nav";
+      var a = document.createElement("a");
+      a.className = "retour-cours"; a.href = href;
+      a.title = isEn ? "Back to the online course" : "Revenir au support de cours en ligne";
+      a.innerHTML = '<iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon> ' + (isEn ? "Back to the course" : "Retour au cours");
+      nav.appendChild(a);
+      // FR | EN switch (same flags as the course pages, assets/lang-switch.js)
+      var FLAG = {
+        fr: '<svg viewBox="0 0 3 2" aria-hidden="true"><rect width="1" height="2" fill="#002654"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#CE1126"/></svg>',
+        en: '<svg viewBox="0 0 60 30" aria-hidden="true"><clipPath id="sl-uk-s"><path d="M0,0v30h60v-30z"/></clipPath><clipPath id="sl-uk-t"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><g clip-path="url(#sl-uk-s)"><path d="M0,0v30h60v-30z" fill="#012169"/><path d="M0,0L60,30M60,0L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0L60,30M60,0L0,30" clip-path="url(#sl-uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#C8102E" stroke-width="6"/></g></svg>'
+      };
+      var other = isEn ? path.replace(/\/en\/(seance-\d)/, "/$1") : path.replace(/\/(seance-\d)/, "/en/$1");
+      var sw = document.createElement("nav");
+      sw.className = "lang-switch";
+      sw.setAttribute("aria-label", isEn ? "Language" : "Langue");
+      ["fr", "en"].forEach(function (lang) {
+        var current = (lang === "en") === isEn;
+        var el = document.createElement(current ? "span" : "a");
+        el.setAttribute("lang", lang);
+        if (current) {
+          el.setAttribute("aria-current", "page");
+        } else {
+          el.href = other;
+          el.setAttribute("hreflang", lang);
+          el.title = lang === "en" ? "English version of these slides" : "Version française de ce diaporama";
+          // keep the current slide
+          el.addEventListener("click", function (e) { e.preventDefault(); location.href = other + location.hash; });
+        }
+        el.innerHTML = FLAG[lang] + "<span>" + lang.toUpperCase() + "</span>";
+        sw.appendChild(el);
+      });
+      if (deck) nav.appendChild(sw);
+      (document.querySelector(".reveal") || document.body).appendChild(nav);
+    })();
+    </script>
+    
+
+</body></html>
