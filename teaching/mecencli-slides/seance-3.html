@@ -872,6 +872,7 @@
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
+'scrollActivationWidth': 0,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
 'smaller': false,
  
@@ -1026,7 +1027,7 @@
         margin: 4.0e-2,
 
         // Bounds for smallest/largest possible scale to apply to content
-        minScale: 0.2,
+        minScale: 0.15,
 
         maxScale: 2,
 
@@ -1311,7 +1312,8 @@
       var a = document.createElement("a");
       a.className = "retour-cours"; a.href = href;
       a.title = isEn ? "Back to the online course" : "Revenir au support de cours en ligne";
-      a.innerHTML = '<iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon> ' + (isEn ? "Back to the course" : "Retour au cours");
+      a.innerHTML = '<iconify-icon icon="mdi:book-open-page-variant-outline"></iconify-icon> <span class="label">' + (isEn ? "Back to the course" : "Retour au cours") + "</span>";
+      a.setAttribute("aria-label", isEn ? "Back to the course" : "Retour au cours");
       nav.appendChild(a);
       // FR | EN switch (same flags as the course pages, assets/lang-switch.js)
       var FLAG = {
@@ -1340,6 +1342,77 @@
       });
       if (deck) nav.appendChild(sw);
       (document.querySelector(".reveal") || document.body).appendChild(nav);
+    })();
+    </script>
+    <script>
+    // Phones and tablets (the clinicians read the decks on their phone).
+    //  - pinch-zoom allowed (Quarto sets user-scalable=no); while zoomed, a one-finger
+    //    move pans the page instead of changing slide;
+    //  - interactive figures: dragging a handle or a slider no longer changes slide;
+    //  - full-screen button (where the browser allows it: Android, iPad, desktop);
+    //  - portrait phone: a hint to turn the phone, or to read the online course instead.
+    (function () {
+      var isEn = /\/mecencli-slides\/en\//.test(location.pathname);
+      var vp = document.querySelector('meta[name="viewport"]');
+      if (vp) vp.setAttribute("content", "width=device-width, initial-scale=1.0, minimal-ui");
+      function start() {
+        if (!window.Reveal || !Reveal.isReady || !Reveal.isReady()) return setTimeout(start, 200);
+        var reveal = document.querySelector(".reveal");
+        // 1. zoom: no swipe navigation while the page is zoomed in
+        if (window.visualViewport) {
+          var zoomed = false;
+          visualViewport.addEventListener("resize", function () {
+            var z = visualViewport.scale > 1.05;
+            if (z !== zoomed) { zoomed = z; Reveal.configure({ touch: !z }); }
+          });
+        }
+        // 2. figures: reveal.js ignores swipes that start inside [data-prevent-swipe]
+        reveal.querySelectorAll(".slides .mw, .slides .meca, .slides input, .slides canvas, .slides select")
+          .forEach(function (el) { el.setAttribute("data-prevent-swipe", ""); });
+        // 3. full-screen button, next to « Retour au cours »
+        var nav = reveal.querySelector(".slides-nav");
+        var de = document.documentElement;
+        if (nav && document.fullscreenEnabled && de.requestFullscreen) {
+          var fs = document.createElement("button");
+          fs.type = "button"; fs.className = "plein-ecran";
+          var label = function () {
+            var on = !!document.fullscreenElement;
+            fs.innerHTML = '<iconify-icon icon="mdi:' + (on ? "fullscreen-exit" : "fullscreen") + '"></iconify-icon>';
+            fs.title = on ? (isEn ? "Exit full screen" : "Quitter le plein écran") : (isEn ? "Full screen" : "Plein écran");
+            fs.setAttribute("aria-label", fs.title);
+          };
+          label();
+          fs.addEventListener("click", function () {
+            if (document.fullscreenElement) { document.exitFullscreen(); return; }
+            de.requestFullscreen().then(function () {
+              // phones: turn the deck to landscape when the browser allows it (Android)
+              if (screen.orientation && screen.orientation.lock) screen.orientation.lock("landscape").catch(function () {});
+            }).catch(function () {});
+          });
+          document.addEventListener("fullscreenchange", function () { label(); setTimeout(function () { Reveal.layout(); }, 300); });
+          nav.insertBefore(fs, nav.firstChild);
+        }
+        // 4. portrait phone: hint (closed once → not shown again during the visit)
+        var KEY = "mecencli-slides-portrait-hint";
+        var closed = false;
+        try { closed = sessionStorage.getItem(KEY) === "1"; } catch (e) { /* private mode */ }
+        if (!closed) {
+          var back = reveal.querySelector(".retour-cours");
+          var hint = document.createElement("div");
+          hint.className = "astuce-portrait"; hint.setAttribute("role", "note");
+          hint.innerHTML = '<iconify-icon icon="mdi:phone-rotate-landscape"></iconify-icon><p>'
+            + (isEn ? "<strong>Turn your phone</strong> to see the slides in large."
+                    : "<strong>Tournez votre téléphone</strong> pour voir les diapositives en grand.")
+            + (back ? ' <a href="' + back.href + '">' + (isEn ? "Or read the online course, made for phones." : "Ou lisez le cours en ligne, adapté au téléphone.") + "</a>" : "")
+            + '</p><button type="button" aria-label="' + (isEn ? "Close" : "Fermer") + '">×</button>';
+          hint.querySelector("button").addEventListener("click", function () {
+            hint.remove();
+            try { sessionStorage.setItem(KEY, "1"); } catch (e) { /* private mode */ }
+          });
+          reveal.appendChild(hint);
+        }
+      }
+      start();
     })();
     </script>
     

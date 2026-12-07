@@ -430,3 +430,19 @@ body.quarto-dark .mw-btn.active { background: #99ddff; color: #031C59; }
 .mw .ms-info dd, .mw .el-read, .mw .mw-status { hyphens: manual; }
 .mw .ms-info dd { text-align: left; }
 .mw .el-note { font-size: .82rem; color: var(--mw-muted); }
+
+/* ---------- Course pages on phones (see assets/mobile.js) ----------
+   A wide table, or a long inline formula, scrolls sideways inside its own box
+   instead of making the whole page wider than the screen. */
+@media (max-width: 767.98px) {
+  #quarto-document-content table {
+    display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+  }
+  #quarto-document-content mjx-container.mw-math-large {
+    display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden;
+    vertical-align: middle; padding-bottom: 2px;
+  }
+  #quarto-document-content mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+  /* justified text on a narrow column left wide gaps between the words */
+  #quarto-document-content :is(p, li, figcaption) { text-align: left; hyphens: auto; }
+}
