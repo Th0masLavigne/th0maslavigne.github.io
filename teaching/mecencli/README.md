@@ -25,6 +25,7 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 | `assets/mw-i18n.js` | English texts of the figures: `MW.T("texte")` in a widget → looked up here on English pages |
 | `assets/mw-td.js` | QCM, numeric answers and toolbar of the problem sets |
 | `assets/lang-switch.js` | the FR ⇄ EN toggle (two flag buttons) at the top of the left sidebar; links to the same page in the other language |
+| `assets/mobile.js` | phones: a long inline formula wider than its paragraph gets its own horizontal scroll (with the table rules at the end of `meca-widgets.css`), so the page never becomes wider than the screen |
 | `assets/meca-widgets.css` | all the styles of the figures (colours = variables at the top, dark mode included) |
 | `assets/mw-core.js` | shared helpers + start-up (load first) |
 | `assets/mw-<name>.js` | one file per interactive figure |

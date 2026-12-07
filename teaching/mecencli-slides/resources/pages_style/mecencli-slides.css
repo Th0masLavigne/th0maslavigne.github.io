@@ -387,3 +387,44 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 .reveal .slides-nav .lang-switch > a:hover { background: #e8ecf6; }
 .reveal .slides-nav .lang-switch > [aria-current] { background: #031C59; color: #fff; }
 @media print { .reveal .slides-nav { display: none; } }
+
+/* ---------- Phones and tablets (script in _metadata.yml) ---------- */
+.reveal .plein-ecran {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 32px; height: 32px; padding: 0; border-radius: 50%;
+  color: #031C59; background: rgba(255, 255, 255, .88); border: 1px solid #c9d3ea;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .12); cursor: pointer; font-size: 20px;
+}
+.reveal .plein-ecran:hover { background: #031C59; color: #fff; }
+/* small screens: the fixed-size footer and button labels took the room of the slide
+   (the footer text, squeezed between its 400 px paddings, was wrapped word by word) */
+@media (max-width: 1100px), (max-height: 620px) {
+  .reveal .footer { display: none !important; }
+  .reveal .slide-logo { display: none !important; }   /* fixed size: it covered the figures */
+  .reveal .slides-nav { left: 48px; bottom: 6px; gap: 6px; }
+  .reveal:has(section.quarto-title-block.present) .slides-nav { top: 6px; }
+  .reveal .retour-cours { padding: 0; width: 32px; height: 32px; justify-content: center; }
+  .reveal .retour-cours .label { display: none; }
+  .reveal .slides-nav .lang-switch { font-size: 13px; }
+  .reveal .slides-nav .lang-switch > a, .reveal .slides-nav .lang-switch > span { padding: 4px 8px; }
+  .reveal .slides-nav .lang-switch svg { display: none; }
+  .reveal .slide-number { font-size: 12px !important; }
+}
+/* portrait phone: a hint to turn it (closed with ×) */
+.reveal .astuce-portrait { display: none; }
+@media (orientation: portrait) and (max-width: 600px) {
+  .reveal .astuce-portrait {
+    position: fixed; left: 12px; right: 12px; bottom: 56px; z-index: 40;
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 12px 14px; border-radius: 12px;
+    background: #031C59; color: #fff; box-shadow: 0 4px 16px rgba(0, 0, 0, .25);
+    font: 400 15px/1.35 'Source Sans 3', system-ui, sans-serif;
+  }
+  .reveal .astuce-portrait > iconify-icon { font-size: 28px; flex: none; color: #fff700; }
+  .reveal .astuce-portrait p { margin: 0; flex: 1; }
+  .reveal .astuce-portrait a { color: #fff; text-decoration: underline; display: block; margin-top: 4px; }
+  .reveal .astuce-portrait button {
+    flex: none; background: none; border: 0; color: #fff; font-size: 24px; line-height: 1; padding: 0 2px; cursor: pointer;
+  }
+}
+@media print { .reveal .astuce-portrait, .reveal .plein-ecran { display: none !important; } }
