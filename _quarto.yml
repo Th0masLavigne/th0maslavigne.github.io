@@ -156,7 +156,7 @@ website:
     left: |
       <small>
         &copy; 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br>
-        <a href="https://quarto.org/">Built with Quarto</a>
+        <a href="https://quarto.org/">Built with Quarto</a>, .css redesigned with help of Claude Opus 5.5 (2026)
       </small>
     center:
       - icon: github
