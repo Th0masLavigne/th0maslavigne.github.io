@@ -179,3 +179,16 @@
   hal: "tel-05351779v1"
   pdf: "resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf"
   keywords: "Human skin | Poromechanics | Micro-circulation | Pressure ulcer | FEniCSx | Skin"
+
+
+- id: "pub_pi_2026"
+  year: 2026
+  title: "Domain-scale transferability and hydraulic–spatial consistency of pore-scale simulations of immiscible drainage in a water-wet porous micromodel"
+  authors: "Haohong Pi, Giuseppe Sciumè, Shaolin Liu, Abdelaziz Omari, Thomas Lavigne"
+  journal: "Journal of Hydrology"
+  doi: "10.1016/j.jhydrol.2026.136955"
+  hal: ""
+  pdf: ""
+  keywords: "Immiscible drainage | Water-wet porous media | Capillary-controlled displacement | Microfluidic micromodel. | Phase-field simulation | Model transferability"
+  abstract: "Local agreement between pore-scale simulations and experiments does not necessarily demonstrate predictive capability beyond the local image window, particularly for immiscible displacement in heterogeneous porous media. Here, we test domain-scale transferability within the same physical micromodel through a multi-observable assessment of capillarity-controlled drainage in a water-wet glass micromodel. Low-rate drainage experiments were performed by injecting dyed rapeseed oil as a model non-wetting phase into an initially water-saturated, rock-like microfluidic porous medium. The experiments provided three complementary constraints for model assessment: pre-breakthrough pressure response, non-wetting-phase saturation evolution, and the spatial organization of the advancing front. A Cahn–Hilliard–Navier–Stokes phase-field model was implemented on geometries segmented from the experimental images. A local sensitivity analysis of the mobility coefficient was performed in a 2 mm × 2 mm domain by considering the pressure-rise trend and front progression, from which a reference mobility value was retained. The same parameter set was then transferred without further adjustment to a 5 mm × 5 mm image-derived domain extracted from the same physical micromodel and covering the experimental observation area. The transferred simulation preserved the main hydraulic and spatial signatures of drainage: pressure build-up remained comparable to the experimental pre-breakthrough trend, saturation evolution showed a maximum relative deviation below 5% within the predefined area of interest (AOI), excluding the entrance region, and the Dice similarity coefficient for experimental and simulated oil-occupied regions averaged 0.69 across four comparison times and 0.81 during developed invasion (15–20 s) within the same AOI. Sensitivity analysis further showed that the mobility coefficient mainly controls interfacial relaxation and local pressure excursions, whereas injection velocity primarily rescales drainage time without reorganizing the dominant invasion pathways. These results indicate that, under the present capillarity-dominated conditions, pore geometry and wettability can impose a stable invasion structure that allows locally evaluated pore-scale simulations to retain predictive capability after spatial transfer within the same micromodel. This provides a physically constrained framework for assessing domain-scale transferability before extending the model to different porous structures or wettability conditions."
+  image: "resources/images/publications/pietal2026.png"
