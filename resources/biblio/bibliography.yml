@@ -53,9 +53,9 @@
 
 - id: "pub_synthetic_2025"
   year: 2025
-  title: "[PREPRINT] Synthetic Porous Microstructures: Automatic Design, Simulation, and Permeability Analysis"
+  title: "[WORKING PAPER] Synthetic Porous Microstructures: Automatic Design, Simulation, and Permeability Analysis"
   authors: "Thomas Lavigne, Camilo Andrés Suarez Afanador, Anas Obeidat, Stéphane Urcun"
-  journal: "arXiv Preprint"
+  journal: "working paper available on arXiv"
   doi: "10.48550/arXiv.2502.14518"
   hal: "hal-05370488v1"
   keywords: "Porous Media | Permeability | Synthetic Microstructures | EDAC-DCPSE | Skin"
