@@ -19,6 +19,18 @@ listing:
 ::: {#pub-list}
 :::
 
+
+{{< iconify coolicons:certificate >}} **Patents** {.section-heading}
+
+::: {.wip-card}
+#### {{< iconify fa6-solid:brain >}} Neurosurgical Navigation System Using Physics-Informed Intraoperative Brain Deformation Tracking
+ID : LU509777 (Luxembourg) – Status : accepted – Inventors: A. Obeidat, T. Lavigne, M. Ayek, S. Urcun,
+M. Abbad Andaloussi. [EspaceNet](https://worldwide.espacenet.com/publicationDetails/biblio?II=0&ND=3&adjacent=true&locale=fr_EP&FT=D&date=20260720&CC=LU&NR=509777B1&KC=B1)
+:::
+
+
+
+
 ## {{< iconify fa6-regular:pen-to-square >}} Work in Progress {.section-heading}
 
 I am currently actively developing or collaborating on several exciting research avenues that are in preparation for submission and publication:
