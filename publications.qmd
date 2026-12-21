@@ -20,7 +20,7 @@ listing:
 :::
 
 
-{{< iconify coolicons:certificate >}} **Patents** {.section-heading}
+## {{< iconify coolicons:certificate >}} **Patents** {.section-heading}
 
 ::: {.wip-card}
 #### {{< iconify fa6-solid:brain >}} Neurosurgical Navigation System Using Physics-Informed Intraoperative Brain Deformation Tracking
