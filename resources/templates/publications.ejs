@@ -15,6 +15,32 @@ function doiUrl(d) {
   if (/^hal-/.test(d)) return 'https://hal.science/' + d;
   return '';
 }
+const plain = s => String(s || '').replace(/[{}]/g, '');   // braces of the family names are for BibTeX only
+/* BibTeX entry made from the fields of bibliography.yml (button "Copy BibTeX") */
+function bibtex(pub, status, title) {
+  const word = s => plain(s).normalize('NFD').replace(/[^A-Za-z0-9]/g, '').toLowerCase();
+  const tex = s => String(s).replace(/([&%$#_])/g, '\\$1');
+  const people = String(pub.authors || '').split(',').map(a => a.trim().replace(/([a-zà-ÿ]{2})\.$/, '$1')).filter(Boolean);
+  const first = people[0] || '', family = (/\{([^}]*)\}/.exec(first) || [0, first.split(' ').pop()])[1];
+  const lead = title.replace(/^Société de Biomécanique[^:]*:\s*/, '').split(/\s+/).find(w => !/^(a|an|the|on|of)$/i.test(w)) || '';
+  const inner = /\(([^)]*)\)/.exec(pub.journal || '');
+  const journal = pub['journal-full'] || String(pub.journal || '').replace(/\s*\([^)]*\)/, '');
+  const f = [['title', tex(title).replace(/[^\s:]*(?:[A-Z][^\s:]*[A-Z]|[a-z][A-Z])[^\s:]*/g, '{$&}')], ['author', people.join(' and ')]];
+  const note = [];
+  let type = 'article';
+  if (/thesis/i.test(status)) { type = 'phdthesis'; f.push(['school', tex(journal.replace(/^PhD thesis,\s*/i, ''))]); }
+  else if (/proceedings/i.test(status)) { type = 'inproceedings'; f.push(['booktitle', tex(journal)]); }
+  else if (/review|submitted|preprint|working/i.test(status)) { type = 'unpublished'; note.push(tex(journal)); }
+  else f.push(['journal', tex(journal)]);
+  for (const k of ['volume', 'number', 'pages']) if (pub[k]) f.push([k, String(pub[k]).replace(/(\d)[-–](\d)/, '$1--$2')]);
+  f.push(['year', pub.year]);
+  if (/accepted/i.test(status)) note.push('Accepted for publication');
+  if (inner) note.push(tex(inner[1]));
+  if (/^10\./.test(pub.doi || '')) f.push(['doi', pub.doi]);
+  else if (doiUrl(pub.doi) || pub.hal) f.push(['url', doiUrl(pub.doi) || 'https://hal.science/' + pub.hal]);
+  if (note.length) f.push(['note', note.join('; ')]);
+  return '@' + type + '{' + word(family.split(' ')[0]) + pub.year + word(lead.split('-')[0]) + ',\n' + f.map(([k, v]) => '  ' + k + ' = {' + v + '}').join(',\n') + '\n}';
+}
 const sorted = items.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
 %>
 <section id="pub-app" class="pub-app">
@@ -26,13 +52,13 @@ const sorted = items.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
 <div class="pub-folder">
 <div class="pub-grid">
 <div class="pub-filter-note" hidden>Showing publications related to <strong></strong> <button type="button" class="btn btn-outline-primary btn-sm">Clear filter ✕</button></div>
-<% for (const pub of sorted) { const [status, title] = split(pub.title); const url = doiUrl(pub.doi); const search = [pub.title, pub.authors, pub.journal, pub.keywords, pub.abstract, pub.year, pub.hal].join(' ').toLowerCase(); %>
+<% for (const pub of sorted) { const [status, title] = split(pub.title); const url = doiUrl(pub.doi); const search = [pub.title, plain(pub.authors), pub.journal, pub.keywords, pub.abstract, pub.year, pub.hal].join(' ').toLowerCase(); %>
 <article class="pub-card" id="<%- pub.id %>" data-year="<%- pub.year %>" data-search="<%- search %>" tabindex="0" role="button" aria-label="<%- title %>">
 <% if (pub.image) { %><img class="pub-card-img" src="<%- pub.image %>" alt="" loading="lazy"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal"><%- pub.journal %></span></div><% } %>
 <div class="pub-card-info">
 <% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
 <div class="pub-card-title"><%- title %></div>
-<div class="pub-card-authors"><%- pub.authors %></div>
+<div class="pub-card-authors"><%- plain(pub.authors) %></div>
 <div class="pub-card-journal"><%- pub.journal %> · <%- pub.year %></div>
 </div>
 <div class="pub-detail-content">
@@ -41,14 +67,16 @@ const sorted = items.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
 <div class="pub-detail-info">
 <% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
 <h3 class="pub-detail-title"><%- title %></h3>
-<p><strong>Authors:</strong> <%- pub.authors %></p>
+<p><strong>Authors:</strong> <%- plain(pub.authors) %></p>
 <p><span class="pub-tag"><%- pub.journal %></span><span class="pub-tag alt"><%- pub.year %></span></p>
 <% if (pub.keywords) { %><p style="font-size:.9rem"><strong>Keywords:</strong> <em><%- String(pub.keywords).split('|').map(k => k.trim()).join(' · ') %></em></p><% } %>
-<% if (url || pub.hal || pub.pdf) { %><div class="btn-row">
+<div class="btn-row">
 <% if (url) { %><a class="btn btn-primary btn-sm" href="<%- url %>" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (<%- pub.doi %>)</a><% } %>
 <% if (pub.hal) { %><a class="btn btn-outline-primary btn-sm" href="https://hal.science/<%- pub.hal %>" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (<%- pub.hal %>)</a><% } %>
 <% if (pub.pdf) { %><a class="btn btn-outline-primary btn-sm" href="<%- pub.pdf %>" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:file-pdf"></iconify-icon> PDF</a><% } %>
-</div><% } %>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="<%- encodeURIComponent(bibtex(pub, status, title)) %>"><iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span></button>
+</div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden></pre>
 <% if (pub.abstract) { %><h4 style="margin-top:1.4rem">Abstract</h4><p class="pub-abstract"><%- pub.abstract %></p><% } %>
 </div>
 </div>

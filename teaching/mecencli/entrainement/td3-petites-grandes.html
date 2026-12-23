@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-3ec93cb8ddcb192dbfa317a75bf448c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-45ca94e2784a4440687fb9d8b6b1da4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -273,7 +273,8 @@ window.Quarto = {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -286,6 +287,14 @@ window.Quarto = {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -752,7 +761,7 @@ window.Quarto = {
        1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
        2. navbar height (sticky offsets)      5. publications (#pub-app)
        3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
-                                              7. news post category links
+       8. printing in dark mode               7. news post category links
      You normally never need to edit this file.
      ===================================================================== -->
 <script>
@@ -1018,6 +1027,23 @@ window.Quarto = {
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
 
+    /* "Copy BibTeX": copies the entry and shows it (selected when the browser refuses to copy) */
+    dialog.addEventListener('click', function (e) {
+      var bt = e.target.closest('.pub-bib-btn');
+      if (!bt) return;
+      var text = decodeURIComponent(bt.dataset.bib), label = bt.querySelector('.lbl');
+      var pre = bt.closest('.pub-detail-info').querySelector('.pub-bib');
+      pre.textContent = text; pre.hidden = false;
+      function done(ok) {
+        label.textContent = ok ? 'Copied' : 'Press Ctrl/Cmd + C';
+        if (!ok) { var s = getSelection(); s.removeAllRanges(); s.selectAllChildren(pre); }
+        clearTimeout(bt._t);
+        bt._t = setTimeout(function () { label.textContent = 'Copy BibTeX'; }, 2500);
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+
     apply();
     function openFromHash() {                                       // publications.html#<id>
       var target = location.hash && document.getElementById(location.hash.slice(1));
@@ -1056,8 +1082,20 @@ window.Quarto = {
     });
   }
 
+  /* 8. Printing: always the light colours (dark text on white paper), then back to the reader's theme.
+        `toggleColorMode` is Quarto's own function; the saved choice of the reader is not changed. */
+  function initPrint() {
+    var dark = false;
+    window.addEventListener('beforeprint', function () {
+      dark = document.body.classList.contains('quarto-dark') && typeof toggleColorMode === 'function';
+      if (dark) toggleColorMode(false);
+    });
+    window.addEventListener('afterprint', function () { if (dark) toggleColorMode(true); });
+  }
+
   function init() {
     navHeight();
+    initPrint();
     linkPostCategories();
     document.querySelectorAll('.stm-carousel').forEach(initCarousel);
     document.querySelectorAll('.news-app').forEach(initTimeline);

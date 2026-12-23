@@ -45,9 +45,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="site_libs/bootstrap/bootstrap-dark-3ec93cb8ddcb192dbfa317a75bf448c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-45ca94e2784a4440687fb9d8b6b1da4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -86,9 +86,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-id','listing-year','listing-title','listing-authors','listing-journal','listing-doi','listing-keywords','listing-abstract','listing-image','listing-hal','listing-pdf',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-id','listing-year','listing-title','listing-authors','listing-journal','listing-journal-full','listing-doi','listing-keywords','listing-abstract','listing-image','listing-hal','listing-volume','listing-pages','listing-number','listing-pdf',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-id","listing-year","listing-title","listing-authors","listing-journal","listing-doi","listing-keywords","listing-abstract","listing-image","listing-hal","listing-pdf"],
+      searchColumns: ["listing-id","listing-year","listing-title","listing-authors","listing-journal","listing-journal-full","listing-doi","listing-keywords","listing-abstract","listing-image","listing-hal","listing-volume","listing-pages","listing-number","listing-pdf"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -290,7 +290,8 @@ window.Quarto = {
       }
     };
     const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
       document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
       document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
     let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
@@ -303,6 +304,14 @@ window.Quarto = {
       toggleGiscusIfUsed(toAlternate, darkModeDefault);
       window.dispatchEvent(new Event('resize'));
     };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
     // Switch to dark mode if need be
     if (hasAlternateSentinel()) {
       toggleColorMode(true);
@@ -463,7 +472,7 @@ window.Quarto = {
 <div class="pub-filter-note" hidden="">
 Showing publications related to <strong></strong> <button type="button" class="btn btn-outline-primary btn-sm">Clear filter ✕</button>
 </div>
-<article class="pub-card" id="pub_porous_liquid_2026" data-year="2026" data-search="[accepted 19-12] mechanics of porous liquids with strain-dependent porosity g. sciumè, t. lavigne, w. g. gray submitted to int. j. multiphase flow (ssrn preprint) porous liquids | poromechanics | thermodynamically constrained averaging theory (tcat) | biphasic flow the field of porous liquids (pls) has introduced materials that combine fluidity with permanent, intrinsic porosity, offering significant potential in several engineering applications such as gas separation and catalysis. current pl models assume a non-deforming porous architecture. this work broadens the concept to adaptive or dynamic porous liquids where internal porosity evolves dynamically under flow and deformation. to address this, we propose a physics-based, bi-phasic mathematical model founded on biot's poroelasticity, extended for a fluid-like porous scaffold using background provided by the thermodynamically constrained averaging theory (tcat). this framework explicitly couples the liquid scaffold deformation and interstitial fluid flow, providing a mechanistic explanation for the emergent apparent viscoelastic rheology. two illustrative applications are presented. in the first one the model demonstrates formal consistency by recovering the classical response of a poroelastic solid in a one-dimensional consolidation case. in the second application the numerical simulation of flow in a bifurcated channel reveal a unique capacity for transient infiltration into dead-end microchannels driven by coupled pressure redistribution and dynamic porosity changes. this work establishes a unified poromechanical formulation for pls, bridging the gap between molecular porous liquids and dynamic soft porous materials, and offering new insights into how microscale phase redistribution governs the macroscopic rheological behavior of the liquid. 2026 " tabindex="0" role="button" aria-label="Mechanics of porous liquids with strain-dependent porosity">
+<article class="pub-card" id="pub_porous_liquid_2026" data-year="2026" data-search="[accepted 19-12] mechanics of porous liquids with strain-dependent porosity g. sciumè, t. lavigne, w. g. gray int. j. multiphase flow (ssrn preprint) porous liquids | poromechanics | thermodynamically constrained averaging theory (tcat) | biphasic flow the field of porous liquids (pls) has introduced materials that combine fluidity with permanent, intrinsic porosity, offering significant potential in several engineering applications such as gas separation and catalysis. current pl models assume a non-deforming porous architecture. this work broadens the concept to adaptive or dynamic porous liquids where internal porosity evolves dynamically under flow and deformation. to address this, we propose a physics-based, bi-phasic mathematical model founded on biot's poroelasticity, extended for a fluid-like porous scaffold using background provided by the thermodynamically constrained averaging theory (tcat). this framework explicitly couples the liquid scaffold deformation and interstitial fluid flow, providing a mechanistic explanation for the emergent apparent viscoelastic rheology. two illustrative applications are presented. in the first one the model demonstrates formal consistency by recovering the classical response of a poroelastic solid in a one-dimensional consolidation case. in the second application the numerical simulation of flow in a bifurcated channel reveal a unique capacity for transient infiltration into dead-end microchannels driven by coupled pressure redistribution and dynamic porosity changes. this work establishes a unified poromechanical formulation for pls, bridging the gap between molecular porous liquids and dynamic soft porous materials, and offering new insights into how microscale phase redistribution governs the macroscopic rheological behavior of the liquid. 2026 " tabindex="0" role="button" aria-label="Mechanics of porous liquids with strain-dependent porosity">
 <img class="pub-card-img" src="resources/images/publications/review.png" alt="" loading="lazy">
 <div class="pub-card-info">
 <span class="pub-card-status">ACCEPTED 19-12</span>
@@ -474,7 +483,7 @@ Mechanics of porous liquids with strain-dependent porosity
 G. Sciumè, T. Lavigne, W. G. Gray
 </div>
 <div class="pub-card-journal">
-Submitted to Int. J. Multiphase Flow (SSRN preprint) · 2026
+Int. J. Multiphase Flow (SSRN preprint) · 2026
 </div>
 </div>
 <div class="pub-detail-content">
@@ -491,14 +500,18 @@ Mechanics of porous liquids with strain-dependent porosity
 <strong>Authors:</strong> G. Sciumè, T. Lavigne, W. G. Gray
 </p>
 <p>
-<span class="pub-tag">Submitted to Int. J. Multiphase Flow (SSRN preprint)</span><span class="pub-tag alt">2026</span>
+<span class="pub-tag">Int. J. Multiphase Flow (SSRN preprint)</span><span class="pub-tag alt">2026</span>
 </p>
 <p style="font-size:.9rem">
 <strong>Keywords:</strong> <em>Porous Liquids · Poromechanics · Thermodynamically Constrained Averaging Theory (TCAT) · Biphasic Flow</em>
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://dx.doi.org/10.2139/ssrn.7274320" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (https://dx.doi.org/10.2139/ssrn.7274320)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Bsciume2026mechanics%2C%0A%20%20title%20%3D%20%7BMechanics%20of%20porous%20liquids%20with%20strain-dependent%20porosity%7D%2C%0A%20%20author%20%3D%20%7BG.%20Scium%C3%A8%20and%20T.%20Lavigne%20and%20W.%20G.%20Gray%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20of%20Multiphase%20Flow%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fdx.doi.org%2F10.2139%2Fssrn.7274320%7D%2C%0A%20%20note%20%3D%20%7BAccepted%20for%20publication%3B%20SSRN%20preprint%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -509,14 +522,14 @@ The field of porous liquids (PLs) has introduced materials that combine fluidity
 </div>
 </div>
 </article>
-<article class="pub-card" id="pub_two_phase_2024" data-year="2026" data-search="a mathematical model for two-phase flow in confined environments: numerical solution and validation g. sciumé, haohong pi, abdelaziz omari, thomas lavigne int. j. numer. method. fluids cahn-hilliard-navier-stokes | finite element modeling | interfacialdynamics | microfluidics | matisse this study presents a numerical framework for modeling two-phase flow in confined environments, focusing on the interplay between capillary and viscous forces. the model integrates the cahn-hilliard and navier-stokes (ch-ns) equations, utilizing a diffuse-interface approach to capture interfacial dynamics without the limitations of sharp-interface models. implemented in the finite element platform fenics, the framework incorporates dirichlet boundary conditions to model a fully non-wetting phase. the validation of the proposed model is achieved through two applications: the retraction of an oil droplet from a capillary tube and the drainage of water-wet microfluidic chips. numerical results align with experimental data, demonstrating the framework’s ability to replicate interfacial behaviors, including capillary-driven dynamics and fingering phenomena. this work provides a versatile computational tool for studying immiscible fluid flow, offering potential for advancements in fundamental research on microfluidics, enhanced oil recovery, and remediation of contaminated soil. 2026 hal-05406151v1" tabindex="0" role="button" aria-label="A mathematical model for two-phase flow in confined environments: numerical solution and validation">
+<article class="pub-card" id="pub_two_phase_2024" data-year="2026" data-search="a mathematical model for two-phase flow in confined environments: numerical solution and validation g. sciumè, haohong pi, abdelaziz omari, thomas lavigne int. j. numer. method. fluids cahn-hilliard-navier-stokes | finite element modeling | interfacialdynamics | microfluidics | matisse this study presents a numerical framework for modeling two-phase flow in confined environments, focusing on the interplay between capillary and viscous forces. the model integrates the cahn-hilliard and navier-stokes (ch-ns) equations, utilizing a diffuse-interface approach to capture interfacial dynamics without the limitations of sharp-interface models. implemented in the finite element platform fenics, the framework incorporates dirichlet boundary conditions to model a fully non-wetting phase. the validation of the proposed model is achieved through two applications: the retraction of an oil droplet from a capillary tube and the drainage of water-wet microfluidic chips. numerical results align with experimental data, demonstrating the framework’s ability to replicate interfacial behaviors, including capillary-driven dynamics and fingering phenomena. this work provides a versatile computational tool for studying immiscible fluid flow, offering potential for advancements in fundamental research on microfluidics, enhanced oil recovery, and remediation of contaminated soil. 2026 hal-05406151v1" tabindex="0" role="button" aria-label="A mathematical model for two-phase flow in confined environments: numerical solution and validation">
 <img class="pub-card-img" src="resources/images/publications/sciume2025.png" alt="" loading="lazy">
 <div class="pub-card-info">
 <div class="pub-card-title">
 A mathematical model for two-phase flow in confined environments: numerical solution and validation
 </div>
 <div class="pub-card-authors">
-G. Sciumé, Haohong Pi, Abdelaziz Omari, Thomas Lavigne
+G. Sciumè, Haohong Pi, Abdelaziz Omari, Thomas Lavigne
 </div>
 <div class="pub-card-journal">
 Int. J. Numer. Method. Fluids · 2026
@@ -532,7 +545,7 @@ Int. J. Numer. Method. Fluids · 2026
 A mathematical model for two-phase flow in confined environments: numerical solution and validation
 </h3>
 <p>
-<strong>Authors:</strong> G. Sciumé, Haohong Pi, Abdelaziz Omari, Thomas Lavigne
+<strong>Authors:</strong> G. Sciumè, Haohong Pi, Abdelaziz Omari, Thomas Lavigne
 </p>
 <p>
 <span class="pub-tag">Int. J. Numer. Method. Fluids</span><span class="pub-tag alt">2026</span>
@@ -542,7 +555,11 @@ A mathematical model for two-phase flow in confined environments: numerical solu
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1002/fld.70030" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1002/fld.70030)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05406151v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05406151v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Bsciume2026mathematical%2C%0A%20%20title%20%3D%20%7BA%20mathematical%20model%20for%20two-phase%20flow%20in%20confined%20environments%3A%20numerical%20solution%20and%20validation%7D%2C%0A%20%20author%20%3D%20%7BG.%20Scium%C3%A8%20and%20Haohong%20Pi%20and%20Abdelaziz%20Omari%20and%20Thomas%20Lavigne%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20for%20Numerical%20Methods%20in%20Fluids%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20doi%20%3D%20%7B10.1002%2Ffld.70030%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -586,7 +603,11 @@ Non-invasive mapping of glioblastoma mass effect using digital volume correlatio
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.brainresbull.2026.111991" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.brainresbull.2026.111991)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05648161v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05648161v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Babbad2026non%2C%0A%20%20title%20%3D%20%7BNon-invasive%20mapping%20of%20glioblastoma%20mass%20effect%20using%20digital%20volume%20correlation%20combined%20with%20%7BMRI%7D%3A%20Proof-of-concept%7D%2C%0A%20%20author%20%3D%20%7BMeryem%20%7BAbbad%20Andaloussi%7D%20and%20M.%20%7BLontsie%20Zanmene%7D%20and%20Thomas%20Lavigne%20and%20V.%20Lubrano%20and%20St%C3%A9phane%20Urcun%20and%20Fran%C3%A7ois%20Hild%20and%20St%C3%A9phane%20P.A.%20Bordas%7D%2C%0A%20%20journal%20%3D%20%7BBrain%20Research%20Bulletin%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.brainresbull.2026.111991%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -632,7 +653,11 @@ Open-source MRI-informed computational model of human cortical folding
 </p>
 <div class="btn-row">
 <p><a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05370557v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05370557v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40unpublished%7Bkerachni2026open%2C%0A%20%20title%20%3D%20%7BOpen-source%20%7BMRI-informed%7D%20computational%20model%20of%20human%20cortical%20folding%7D%2C%0A%20%20author%20%3D%20%7BA.%20Kerachni%20and%20Thomas%20Lavigne%20and%20S.%20Urcun%20and%20M.%20Alenya%20and%20O.%20Camara%20and%20J.%20Lef%C3%A8vre%20and%20F.%20Rousseau%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fhal.science%2Fhal-05370557v1%7D%2C%0A%20%20note%20%3D%20%7BSubmitted%20to%20Journal%20of%20Biomechanics%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -676,7 +701,11 @@ Domain-scale transferability and hydraulic–spatial consistency of pore-scale s
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.jhydrol.2026.136955" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.jhydrol.2026.136955)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Bpi2026domain%2C%0A%20%20title%20%3D%20%7BDomain-scale%20transferability%20and%20hydraulic%E2%80%93spatial%20consistency%20of%20pore-scale%20simulations%20of%20immiscible%20drainage%20in%20a%20water-wet%20porous%20micromodel%7D%2C%0A%20%20author%20%3D%20%7BHaohong%20Pi%20and%20Giuseppe%20Scium%C3%A8%20and%20Shaolin%20Liu%20and%20Abdelaziz%20Omari%20and%20Thomas%20Lavigne%7D%2C%0A%20%20journal%20%3D%20%7BJournal%20of%20Hydrology%7D%2C%0A%20%20year%20%3D%20%7B2026%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.jhydrol.2026.136955%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -720,7 +749,11 @@ Hierarchical poromechanical approach to investigate the impact of mechanical loa
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1002/cnm.70066" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1002/cnm.70066)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05250618v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05250618v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Blavigne2025hierarchical%2C%0A%20%20title%20%3D%20%7BHierarchical%20poromechanical%20approach%20to%20investigate%20the%20impact%20of%20mechanical%20loading%20on%20human%20skin%20micro-circulation%7D%2C%0A%20%20author%20%3D%20%7BThomas%20Lavigne%20and%20St%C3%A9phane%20Urcun%20and%20B%C3%A9reng%C3%A8re%20Fromy%20and%20Audrey%20Josset-Lamaugarny%20and%20Alexandre%20Lagache%20and%20Camilo%20A.%20Suarez-Afanador%20and%20St%C3%A9phane%20P.%20A.%20Bordas%20and%20Pierre-Yves%20Rohan%20and%20Giuseppe%20Scium%C3%A8%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20for%20Numerical%20Methods%20in%20Biomedical%20Engineering%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20doi%20%3D%20%7B10.1002%2Fcnm.70066%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -764,7 +797,11 @@ Poromechanical modelling of the time-dependent response of in vivo human skin du
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1002/cnm.70111" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1002/cnm.70111)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05400221v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05400221v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Blavigne2025poromechanical%2C%0A%20%20title%20%3D%20%7BPoromechanical%20modelling%20of%20the%20time-dependent%20response%20of%20in%20vivo%20human%20skin%20during%20extension%7D%2C%0A%20%20author%20%3D%20%7BThomas%20Lavigne%20and%20St%C3%A9phane%20Urcun%20and%20Emmanuelle%20Jacquet%20and%20J%C3%A9r%C3%B4me%20Chambert%20and%20Aflah%20Elouneg%20and%20Camilo%20A.%20Suarez-Afanador%20and%20St%C3%A9phane%20P.%20A.%20Bordas%20and%20Giuseppe%20Scium%C3%A8%20and%20Pierre-Yves%20Rohan%7D%2C%0A%20%20journal%20%3D%20%7BInternational%20Journal%20for%20Numerical%20Methods%20in%20Biomedical%20Engineering%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20doi%20%3D%20%7B10.1002%2Fcnm.70111%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -813,8 +850,9 @@ Biomechanical response of human skin: a hierarchical porous media framework
 <strong>Keywords:</strong> <em>Human skin · Poromechanics · Micro-circulation · Pressure ulcer · FEniCSx · Skin</em>
 </p>
 <div class="btn-row">
-<p><a class="btn btn-outline-primary btn-sm" href="https://hal.science/tel-05351779v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (tel-05351779v1)</a> <a class="btn btn-outline-primary btn-sm" href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:file-pdf"></iconify-icon> PDF</a></p>
+<p><a class="btn btn-outline-primary btn-sm" href="https://hal.science/tel-05351779v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (tel-05351779v1)</a> <a class="btn btn-outline-primary btn-sm" href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:file-pdf"></iconify-icon> PDF</a> <button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40phdthesis%7Blavigne2025biomechanical%2C%0A%20%20title%20%3D%20%7BBiomechanical%20response%20of%20human%20skin%3A%20a%20hierarchical%20porous%20media%20framework%7D%2C%0A%20%20author%20%3D%20%7BThomas%20Lavigne%7D%2C%0A%20%20school%20%3D%20%7BArts%20et%20M%C3%A9tiers%20%2F%20Universit%C3%A9%20du%20Luxembourg%7D%2C%0A%20%20year%20%3D%20%7B2025%7D%2C%0A%20%20url%20%3D%20%7Bhttps%3A%2F%2Fhal.science%2Ftel-05351779v1%7D%0A%7D"><iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span></button></p>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 </div>
 </div>
 </div>
@@ -852,6 +890,12 @@ MRI-based computational modeling of human cortical folding
 <p style="font-size:.9rem">
 <strong>Keywords:</strong> <em>MRI, Computational Modeling · Human Cortical Folding · Brain Mechanics · Brain</em>
 </p>
+<div class="btn-row">
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40inproceedings%7Bkerachni2024mri%2C%0A%20%20title%20%3D%20%7B%7BMRI-based%7D%20computational%20modeling%20of%20human%20cortical%20folding%7D%2C%0A%20%20author%20%3D%20%7BA.%20Kerachni%20and%20Thomas%20Lavigne%20and%20S.%20Urcun%20and%20M.%20Alenya%20and%20O.%20Camara%20and%20J.%20Lef%C3%A8vre%20and%20F.%20Rousseau%7D%2C%0A%20%20booktitle%20%3D%20%7BScipedia%7D%2C%0A%20%20year%20%3D%20%7B2024%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
+</div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -895,7 +939,11 @@ Single and bi-compartment poro-elastic model of perfused biological soft tissues
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.jmbbm.2023.105902" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.jmbbm.2023.105902)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-04668801v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-04668801v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Blavigne2023single%2C%0A%20%20title%20%3D%20%7BSingle%20and%20bi-compartment%20poro-elastic%20model%20of%20perfused%20biological%20soft%20tissues%3A%20%7BFEniCSx%7D%20implementation%20and%20tutorial%7D%2C%0A%20%20author%20%3D%20%7BThomas%20Lavigne%20and%20St%C3%A9phane%20Urcun%20and%20Pierre-Yves%20Rohan%20and%20Giuseppe%20Scium%C3%A8%20and%20Davide%20Baroli%20and%20St%C3%A9phane%20P.A.%20Bordas%7D%2C%0A%20%20journal%20%3D%20%7BJournal%20of%20the%20Mechanical%20Behavior%20of%20Biomedical%20Materials%7D%2C%0A%20%20volume%20%3D%20%7B143%7D%2C%0A%20%20pages%20%3D%20%7B105902%7D%2C%0A%20%20year%20%3D%20%7B2023%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.jmbbm.2023.105902%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -939,7 +987,11 @@ Identification of material parameters and traction field for soft bodies in cont
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.cma.2023.115889" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.cma.2023.115889)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-05370526v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-05370526v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Blavigne2023identification%2C%0A%20%20title%20%3D%20%7BIdentification%20of%20material%20parameters%20and%20traction%20field%20for%20soft%20bodies%20in%20contact%7D%2C%0A%20%20author%20%3D%20%7BThomas%20Lavigne%20and%20St%C3%A9phane%20P.A.%20Bordas%20and%20Jakub%20Lengiewicz%7D%2C%0A%20%20journal%20%3D%20%7BComputer%20Methods%20in%20Applied%20Mechanics%20and%20Engineering%7D%2C%0A%20%20volume%20%3D%20%7B406%7D%2C%0A%20%20pages%20%3D%20%7B115889%7D%2C%0A%20%20year%20%3D%20%7B2023%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.cma.2023.115889%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -983,7 +1035,11 @@ Digital Volume Correlation for large deformations of soft tissues: Pipeline and 
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.jmbbm.2022.105490" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.jmbbm.2022.105490)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-03792835v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-03792835v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Blavigne2022digital%2C%0A%20%20title%20%3D%20%7BDigital%20Volume%20Correlation%20for%20large%20deformations%20of%20soft%20tissues%3A%20Pipeline%20and%20proof%20of%20concept%20for%20the%20application%20to%20breast%20ex%20vivo%20deformations%7D%2C%0A%20%20author%20%3D%20%7BThomas%20Lavigne%20and%20Antoine%20Mazier%20and%20A.%20Perney%20and%20St%C3%A9phane%20P.A.%20Bordas%20and%20Fran%C3%A7ois%20Hild%20and%20Jakub%20Lengiewicz%7D%2C%0A%20%20journal%20%3D%20%7BJournal%20of%20the%20Mechanical%20Behavior%20of%20Biomedical%20Materials%7D%2C%0A%20%20volume%20%3D%20%7B136%7D%2C%0A%20%20pages%20%3D%20%7B105490%7D%2C%0A%20%20year%20%3D%20%7B2022%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.jmbbm.2022.105490%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -1027,7 +1083,11 @@ Société de Biomécanique Young Investigator Award 2021: Numerical investigatio
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1016/j.clinbiomech.2022.105592" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1016/j.clinbiomech.2022.105592)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-03564324v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-03564324v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Blavigne2022numerical%2C%0A%20%20title%20%3D%20%7BSoci%C3%A9t%C3%A9%20de%20Biom%C3%A9canique%20Young%20Investigator%20Award%202021%3A%20Numerical%20investigation%20of%20the%20time-dependent%20stress-strain%20mechanical%20behaviour%20of%20skeletal%20muscle%20tissue%20in%20the%20context%20of%20pressure%20ulcer%20prevention%7D%2C%0A%20%20author%20%3D%20%7BThomas%20Lavigne%20and%20Giuseppe%20Scium%C3%A8%20and%20S%C3%A9verine%20Laporte%20and%20H%C3%A9l%C3%A8ne%20Pillet%20and%20St%C3%A9phane%20Urcun%20and%20Benjamin%20Wheatley%20and%20Pierre-Yves%20Rohan%7D%2C%0A%20%20journal%20%3D%20%7BClinical%20Biomechanics%7D%2C%0A%20%20volume%20%3D%20%7B93%7D%2C%0A%20%20pages%20%3D%20%7B105592%7D%2C%0A%20%20year%20%3D%20%7B2022%7D%2C%0A%20%20doi%20%3D%20%7B10.1016%2Fj.clinbiomech.2022.105592%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -1073,7 +1133,11 @@ Poynting effects in pantographic metamaterial captured via multiscale DVC
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="https://doi.org/10.1177/0309324720976625" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (10.1177/0309324720976625)</a> <a class="btn btn-outline-primary btn-sm" href="https://hal.science/hal-02974410v1" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (hal-02974410v1)</a></p>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="%40article%7Bauger2020poynting%2C%0A%20%20title%20%3D%20%7BPoynting%20effects%20in%20pantographic%20metamaterial%20captured%20via%20multiscale%20%7BDVC%7D%7D%2C%0A%20%20author%20%3D%20%7BPatrick%20Auger%20and%20Thomas%20Lavigne%20and%20Benjamin%20Smaniotto%20and%20Mario%20Spagnuolo%20and%20Francesco%20dell'Isola%20and%20Fran%C3%A7ois%20Hild%7D%2C%0A%20%20journal%20%3D%20%7BThe%20Journal%20of%20Strain%20Analysis%20for%20Engineering%20Design%7D%2C%0A%20%20volume%20%3D%20%7B56%7D%2C%0A%20%20number%20%3D%20%7B7%7D%2C%0A%20%20pages%20%3D%20%7B462--477%7D%2C%0A%20%20year%20%3D%20%7B2020%7D%2C%0A%20%20doi%20%3D%20%7B10.1177%2F0309324720976625%7D%0A%7D">
+<iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span>
+</button>
 </div>
+<pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden=""></pre>
 <h4 style="margin-top:1.4rem" class="anchored">
 Abstract
 </h4>
@@ -1100,8 +1164,8 @@ No publication matches your search.
 <p>ID : LU509777 (Luxembourg) – Status : accepted – Inventors: A. Obeidat, T. Lavigne, M. Ayek, S. Urcun, M. Abbad Andaloussi. <a href="https://worldwide.espacenet.com/publicationDetails/biblio?II=0&amp;ND=3&amp;adjacent=true&amp;locale=fr_EP&amp;FT=D&amp;date=20260720&amp;CC=LU&amp;NR=509777B1&amp;KC=B1">EspaceNet</a></p>
 </section>
 </section>
-<section id="work-in-progress" class="level2 section-heading">
-<h2 class="section-heading anchored" data-anchor-id="work-in-progress"><iconify-icon role="img" inline="" icon="fa6-regular:pen-to-square" aria-label="Icon pen-to-square from fa6-regular Iconify.design set." title="Icon pen-to-square from fa6-regular Iconify.design set."></iconify-icon> Work in Progress</h2>
+<section id="current-and-recent-work" class="level2 section-heading">
+<h2 class="section-heading anchored" data-anchor-id="current-and-recent-work"><iconify-icon role="img" inline="" icon="fa6-regular:pen-to-square" aria-label="Icon pen-to-square from fa6-regular Iconify.design set." title="Icon pen-to-square from fa6-regular Iconify.design set."></iconify-icon> Current and Recent Work</h2>
 <p>I am currently actively developing or collaborating on several exciting research avenues that are in preparation for submission and publication:</p>
 <div class="wip-grid">
 <section id="brain-mechanics" class="level4 wip-card">
@@ -1177,7 +1241,7 @@ No publication matches your search.
        1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
        2. navbar height (sticky offsets)      5. publications (#pub-app)
        3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
-                                              7. news post category links
+       8. printing in dark mode               7. news post category links
      You normally never need to edit this file.
      ===================================================================== -->
 <script>
@@ -1443,6 +1507,23 @@ No publication matches your search.
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
 
+    /* "Copy BibTeX": copies the entry and shows it (selected when the browser refuses to copy) */
+    dialog.addEventListener('click', function (e) {
+      var bt = e.target.closest('.pub-bib-btn');
+      if (!bt) return;
+      var text = decodeURIComponent(bt.dataset.bib), label = bt.querySelector('.lbl');
+      var pre = bt.closest('.pub-detail-info').querySelector('.pub-bib');
+      pre.textContent = text; pre.hidden = false;
+      function done(ok) {
+        label.textContent = ok ? 'Copied' : 'Press Ctrl/Cmd + C';
+        if (!ok) { var s = getSelection(); s.removeAllRanges(); s.selectAllChildren(pre); }
+        clearTimeout(bt._t);
+        bt._t = setTimeout(function () { label.textContent = 'Copy BibTeX'; }, 2500);
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+
     apply();
     function openFromHash() {                                       // publications.html#<id>
       var target = location.hash && document.getElementById(location.hash.slice(1));
@@ -1481,8 +1562,20 @@ No publication matches your search.
     });
   }
 
+  /* 8. Printing: always the light colours (dark text on white paper), then back to the reader's theme.
+        `toggleColorMode` is Quarto's own function; the saved choice of the reader is not changed. */
+  function initPrint() {
+    var dark = false;
+    window.addEventListener('beforeprint', function () {
+      dark = document.body.classList.contains('quarto-dark') && typeof toggleColorMode === 'function';
+      if (dark) toggleColorMode(false);
+    });
+    window.addEventListener('afterprint', function () { if (dark) toggleColorMode(true); });
+  }
+
   function init() {
     navHeight();
+    initPrint();
     linkPostCategories();
     document.querySelectorAll('.stm-carousel').forEach(initCarousel);
     document.querySelectorAll('.news-app').forEach(initTimeline);

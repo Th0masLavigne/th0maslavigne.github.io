@@ -29,8 +29,8 @@
   alt: "Artistic view of the porous microstructure of human skin"
   chip: "Poromechanics"
   text: "Think of the skin as a living sponge filled with tiny blood vessels, squeezed under load."
-  link: "publications.html?search=Skin"
-  link-text: "Related publications"
+  link: "projects.html#press-on-skin"
+  link-text: "Press on it yourself"
 
 - title: "Soft Matter & Numerical Methods"
   image: "resources/images/carousel/soft_matter_methods.jpg"

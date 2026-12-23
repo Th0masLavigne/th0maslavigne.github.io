@@ -34,11 +34,11 @@
   --mw-font-math: "STIX Two Math", "Cambria Math", "Latin Modern Math", "Times New Roman", serif;
 }
 body.quarto-dark {
-  --mw-ink: #f3f3f3;
-  --mw-muted: #9fb0d8;
-  --mw-grid: rgba(153, 221, 255, .18);
-  --mw-bg: #2d4180;
-  --mw-panel: #24366f;
+  --mw-ink: #eef2f9;
+  --mw-muted: #8f9dbb;
+  --mw-grid: rgba(160, 182, 224, .20);
+  --mw-bg: #182036;
+  --mw-panel: #212b47;
   --mw-pos: #ff8a6b;
   --mw-neg: #6cd0ff;
   --mw-shear: #d7a6f0;
@@ -47,7 +47,7 @@ body.quarto-dark {
   --mw-u: #ffad5c;
   --mw-a: #4fe0b4;
   --mw-b: #ff8fbd;
-  --mw-hl: #99ddff;
+  --mw-hl: #7cc4f0;
   --mw-c1: #8ab8ff;
   --mw-c2: #6fe0a0;
   --mw-c3: #ffd25e;
@@ -64,7 +64,7 @@ body.quarto-dark {
   text-align: left;
   overflow: hidden;
 }
-body.quarto-dark .mw { border-left-color: #99ddff; }
+body.quarto-dark .mw { border-left-color: var(--mw-hl); }
 .mw-head {
   display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
   padding: .7rem 1rem .5rem; border-bottom: 1px solid var(--mw-grid);
@@ -173,7 +173,7 @@ body.quarto-dark .mw { border-left-color: #99ddff; }
 }
 .mw-btn:hover { border-color: var(--mw-hl); transform: translateY(-1px); }
 .mw-btn.active { background: var(--mw-ink); color: var(--mw-bg); border-color: var(--mw-ink); }
-body.quarto-dark .mw-btn.active { background: #99ddff; color: #031C59; }
+body.quarto-dark .mw-btn.active { background: var(--mw-hl); color: #0b1220; }
 .mw-btn:disabled { opacity: .4; cursor: default; transform: none; }
 .mw-status {
   min-height: 2.6em; font-size: .93rem; text-align: center; line-height: 1.45;

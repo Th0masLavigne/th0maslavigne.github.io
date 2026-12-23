@@ -5,7 +5,7 @@
        1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
        2. navbar height (sticky offsets)      5. publications (#pub-app)
        3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
-                                              7. news post category links
+       8. printing in dark mode               7. news post category links
      You normally never need to edit this file.
      ===================================================================== -->
 <script>
@@ -271,6 +271,23 @@
     dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
     dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
 
+    /* "Copy BibTeX": copies the entry and shows it (selected when the browser refuses to copy) */
+    dialog.addEventListener('click', function (e) {
+      var bt = e.target.closest('.pub-bib-btn');
+      if (!bt) return;
+      var text = decodeURIComponent(bt.dataset.bib), label = bt.querySelector('.lbl');
+      var pre = bt.closest('.pub-detail-info').querySelector('.pub-bib');
+      pre.textContent = text; pre.hidden = false;
+      function done(ok) {
+        label.textContent = ok ? 'Copied' : 'Press Ctrl/Cmd + C';
+        if (!ok) { var s = getSelection(); s.removeAllRanges(); s.selectAllChildren(pre); }
+        clearTimeout(bt._t);
+        bt._t = setTimeout(function () { label.textContent = 'Copy BibTeX'; }, 2500);
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+
     apply();
     function openFromHash() {                                       // publications.html#<id>
       var target = location.hash && document.getElementById(location.hash.slice(1));
@@ -309,8 +326,20 @@
     });
   }
 
+  /* 8. Printing: always the light colours (dark text on white paper), then back to the reader's theme.
+        `toggleColorMode` is Quarto's own function; the saved choice of the reader is not changed. */
+  function initPrint() {
+    var dark = false;
+    window.addEventListener('beforeprint', function () {
+      dark = document.body.classList.contains('quarto-dark') && typeof toggleColorMode === 'function';
+      if (dark) toggleColorMode(false);
+    });
+    window.addEventListener('afterprint', function () { if (dark) toggleColorMode(true); });
+  }
+
   function init() {
     navHeight();
+    initPrint();
     linkPostCategories();
     document.querySelectorAll('.stm-carousel').forEach(initCarousel);
     document.querySelectorAll('.news-app').forEach(initTimeline);

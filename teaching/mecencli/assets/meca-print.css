@@ -12,6 +12,10 @@
     @bottom-right  { font: 8pt Helvetica, Arial, sans-serif; color: #5d6b85; content: counter(page) " / " counter(pages); }
   }
   html { font-size: 12.4px; }
+  /* no shadow on paper: Chrome prints a blurred shadow as a grey picture around the box */
+  *, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+  .mw svg * { filter: none !important; }
+  .etiquette.vu { border: 1px solid #c9cfdd; }
   body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 0 !important; }
 
   /* the page only: no menus, no buttons */

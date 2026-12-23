@@ -1,0 +1,34 @@
+/* =====================================================================
+   Interactive figure of the skin (skin-press): colours and layout.
+   It takes the place of the picture of a project, see
+   resources/templates/projects.ejs (field `demo` of projects/projects.yml).
+   ===================================================================== */
+.skin-demo {
+  --d-bg: var(--stm-surface); --d-air: #0b2566; --d-label: #e6edfa;
+  --d-pale: #f7ebdf; --d-rest: #eeb0a6; --d-flush: #de6a64; --d-epi: #c98374;
+  --d-vessel: #a51f34; --d-cell: #ff9a86; --d-bone: #efe6d2; --d-boneink: #4a4130;
+  --d-ink: var(--stm-strong); --d-muted: #5b6783; --d-band: #e1eaf6; --d-curve: #c8452c;
+  scroll-margin-top: calc(var(--stm-nav-h) + 70px);
+  overflow: hidden; text-align: left; background: var(--stm-surface);
+  border: 1px solid var(--stm-border); border-radius: var(--stm-radius); box-shadow: var(--stm-shadow);
+}
+body.quarto-dark .skin-demo {
+  --d-air: #0a0f1d; --d-pale: #e9dccf; --d-rest: #cf8f87; --d-flush: #c9524f; --d-epi: #a4675c;
+  --d-vessel: #8e1a2d; --d-cell: #ff917d; --d-bone: #c9bfa9; --d-muted: #a3b0cb; --d-band: #2a3553; --d-curve: #ee8f76;
+}
+.skin-demo canvas { display: block; width: 100%; }
+.skin-demo .stage { cursor: pointer; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.skin-demo > :not(canvas) { margin-left: 1rem; margin-right: 1rem; }
+.skin-demo p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.skin-demo .bar { display: flex; flex-wrap: wrap; gap: .5rem .7rem; align-items: center; margin-top: .8rem; }
+.skin-demo .press { min-height: 40px; padding: 0 1.1rem; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.skin-demo .press.on { transform: translateY(1px) scale(.98); box-shadow: none; }
+.skin-demo .seg { display: flex; margin: 0; padding: 0; border: 0; }
+.skin-demo .seg input { position: absolute; opacity: 0; }
+.skin-demo .seg span { display: grid; place-items: center; min-height: 40px; padding: 0 .9rem; border: 1px solid var(--stm-border); color: var(--stm-strong); font-weight: 600; font-size: .85rem; cursor: pointer; }
+.skin-demo .seg label:first-of-type span { border-radius: 999px 0 0 999px; border-right: 0; }
+.skin-demo .seg label:last-of-type span { border-radius: 0 999px 999px 0; }
+.skin-demo .seg input:checked + span { background: var(--stm-soft-2); box-shadow: inset 0 0 0 1px var(--stm-blue); }
+.skin-demo .seg input:focus-visible + span, .skin-demo .press:focus-visible { outline: 3px solid var(--stm-blue); outline-offset: 2px; }
+.skin-demo .say { min-height: 3em; margin-top: .6rem; margin-bottom: 0; font-weight: 600; color: var(--stm-strong); font-size: .92rem; line-height: 1.5; }
+.skin-demo .src { margin-top: .3rem; margin-bottom: .8rem; font-size: .82rem; line-height: 1.45; opacity: .85; }
