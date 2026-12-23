@@ -6,6 +6,10 @@ description: "Pourquoi étudier la biomécanique, du point matériel au milieu c
 lightbox: auto
 ---
 
+::: {.question-chapitre}
+**La question.** Un tissu est fait de cellules, de fibres et d'eau. Comment le décrire sans suivre chaque cellule ?
+:::
+
 ::: {.objectifs}
 À la fin de ce chapitre, vous savez :
 
@@ -40,12 +44,12 @@ Comprendre leur mécanique sert à :
 - **former aux gestes médicaux** : simulateurs réalistes ;
 - **comprendre la biologie** : le rôle de la microstructure (collagène, fibres musculaires) et le **remodelage**, c'est-à-dire la façon dont les cellules perçoivent et modifient leur environnement mécanique.
 
-::: {.galerie layout-ncol="4"}
-![Diagnostiquer : aorte normale et anévrisme de l'aorte abdominale.](images/intro/aorte-anevrisme.svg){fig-alt="Aorte abdominale normale, d'environ 2 cm de diamètre, et aorte dilatée par un anévrisme, de plus de 3 cm" loading="lazy"}
+::: {.galerie .grande layout-ncol="2"}
+![Diagnostiquer : aorte normale et anévrisme de l'aorte abdominale. *Image de synthèse ; anatomie d'après [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*](images/intro/aorte-anevrisme.svg){fig-alt="Aorte abdominale normale, d'environ 2 cm de diamètre, et aorte dilatée par un anévrisme, de plus de 3 cm" loading="lazy"}
 
-![Soigner : simuler avant d'intervenir. Maillage de la paroi d'un anévrisme, coloré selon $\sigma_{\theta\theta}$.](images/intro/simulation-maillage.svg){fig-alt="Maillage par éléments finis de la paroi d'un vaisseau dilaté sous pression : la contrainte circonférentielle est la plus forte au niveau de la dilatation" loading="lazy"}
+![Soigner : simuler avant d'intervenir. Maillage de la paroi d'un anévrisme (ouverte, vue de l'intérieur), coloré selon $\sigma_{\theta\theta}$.](images/intro/simulation-maillage.svg){fig-alt="Maillage par éléments finis de la paroi d'un vaisseau dilaté sous pression : la contrainte circonférentielle est la plus forte au niveau de la dilatation" loading="lazy"}
 
-![Comprendre les blessures : un os long en flexion casse du côté tendu.](images/intro/fracture-flexion.svg){fig-alt="Os long posé sur deux appuis et chargé en son milieu : comprimé en haut, tendu en bas, une fissure part du bas" loading="lazy"}
+![Comprendre les blessures : un os long en flexion casse du côté tendu. *Image de synthèse ; fémur d'après [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*](images/intro/fracture-flexion.svg){fig-alt="Fémur posé sur deux appuis et chargé en son milieu : comprimé en haut, tendu en bas. Une fissure part du bas et se divise en deux branches vers le haut" loading="lazy"}
 
 ![Remplacer : un greffon cultivé en bioréacteur. *Aoki et al., [Sci. Rep., 2019](https://doi.org/10.1038/s41598-019-48450-4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/greffe.jpg){fig-alt="Greffon dans un bioréacteur" loading="lazy"}
 :::
@@ -54,8 +58,8 @@ Comprendre leur mécanique sert à :
 
 Au repos, les fibres de collagène de la peau sont **ondulées** et orientées dans toutes les directions ; quand on étire le tissu, elles se déplient, se tendent et **s'alignent** avec la traction. C'est l'origine de la courbe en J… et d'un comportement qui **dépend de la direction**. Dans le myocarde, l'orientation des fibres tourne dans l'épaisseur de la paroi ; et sous charge, les cellules **remodèlent** leur environnement.
 
-::: {.galerie layout-ncol="3"}
-![Fibres de collagène de la peau au repos : ondulées, dans toutes les directions.](images/intro/collagene-repos.svg){fig-alt="Réseau de fibres ondulées orientées dans toutes les directions" loading="lazy"}
+::: {.galerie layout="[[1,1,1],[1,1,1.9]]"}
+![Fibres de collagène de la peau au repos : ondulées, dans toutes les directions. *Image de synthèse, dans le style de la microscopie électronique*](images/intro/collagene-repos.svg){fig-alt="Réseau de fibres ondulées orientées dans toutes les directions" loading="lazy"}
 
 ![Peau étirée en microscopie multiphoton : les fibres se tendent. *Bancelin et al., [Sci. Rep., 2015](https://doi.org/10.1038/srep17635), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/peau-shg-etirement.gif){fig-alt="Peau étirée observée en microscopie multiphoton" loading="lazy"}
 
@@ -65,7 +69,7 @@ Au repos, les fibres de collagène de la peau sont **ondulées** et orientées d
 
 ![Myocarde : la distribution des orientations change avec la déformation. *Tueni et al., [Sci. Rep., 2020](https://doi.org/10.1038/s41598-020-76820-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (extrait)*](images/intro/myocarde-distribution.png){fig-alt="Distribution des orientations pour des déformations de 0 à 44 %" loading="lazy"}
 
-![Remodelage : sous charge, les cellules réorganisent les fibres de collagène.](images/intro/remodelage.svg){fig-alt="Deux carrés de tissu : au repos, fibres en désordre et cellules rondes ; sous charge, fibres et cellules alignées avec l'effort" loading="lazy"}
+![Remodelage : sous charge, les cellules réorganisent les fibres de collagène.](images/intro/remodelage.svg){fig-alt="Deux vues d'un tissu : au repos, fibres en désordre et cellules étoilées ; sous charge, fibres et cellules allongées, alignées avec l'effort" loading="lazy"}
 :::
 
 La mécanique ne décrit pas chaque fibre : elle les **moyenne** dans les propriétés d'un **milieu continu** — qui devient non linéaire et anisotrope ([chapitre 6](06-comportement.qmd)).
@@ -101,7 +105,7 @@ En **mécanique des milieux continus**, on suit les **déformations d'un objet v
 
 [L'idée directrice du cours : comme pour un ressort $F = k\,x$, mais en trois dimensions.]{.mw-flow-cap}
 
-## Qu'est-ce qu'un milieu continu ?
+## Qu'est-ce qu'un milieu continu ? [en partie vu]{.etiquette .partiel}
 
 Un milieu continu est un milieu où **la matière remplit tout l'espace qu'elle occupe**. Mais la matière vivante est pleine de « trous » (pores, cellules, vaisseaux…). Que faire ?
 
@@ -109,9 +113,9 @@ Un milieu continu est un milieu où **la matière remplit tout l'espace qu'elle 
 - les trous **petits et invisibles** font partie de la matière : ils sont « moyennés » dans ses propriétés.
 
 ::: {.galerie layout-ncol="2"}
-![Poumon en coupe : bronches et vaisseaux, de quelques millimètres, sont des **bords**.](images/intro/poumon-coupe.svg){fig-alt="Coupe de poumon : un tissu percé de bronches et de vaisseaux de quelques millimètres" loading="lazy"}
+![Poumon en coupe : bronches et vaisseaux, de quelques millimètres, sont des **bords**. *Image de synthèse*](images/intro/poumon-coupe.svg){fig-alt="Coupe de poumon : un tissu percé de bronches et de vaisseaux de quelques millimètres" loading="lazy"}
 
-![Os cortical : des pores microscopiques, **moyennés**… qui s'agrandissent avec l'âge. *Schéma d'après Zebaze et al., [The Lancet, 2010](https://doi.org/10.1016/S0140-6736(10)60320-0)*](images/intro/os-pores.svg){fig-alt="Coupes d'os cortical d'un adulte jeune et d'une personne âgée : chez la personne âgée, les pores sont plus gros et plus nombreux, surtout près de la cavité médullaire" loading="lazy"}
+![Os cortical : des pores microscopiques, **moyennés**… qui s'agrandissent avec l'âge. *Image de synthèse, d'après Zebaze et al., [The Lancet, 2010](https://doi.org/10.1016/S0140-6736(10)60320-0)*](images/intro/os-pores.svg){fig-alt="Coupes d'os cortical d'un adulte jeune et d'une personne âgée : chez la personne âgée, les pores sont plus gros et plus nombreux, surtout près de la cavité médullaire" loading="lazy"}
 :::
 
 Où est la limite entre petit et gros ? C'est la question du **volume élémentaire représentatif** (VER, *representative volume element*) : le petit cube de matière qui joue le rôle du « point » de la mécanique du point.
@@ -123,9 +127,9 @@ Prenons l'exemple du **muscle cardiaque** (le myocarde) : on peut le regarder à
 ::: {.galerie layout-ncol="3"}
 ![Organe : la paroi du cœur, $L \sim$ cm. *Blausen.com staff, [Medical gallery of Blausen Medical 2014](https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Medical_gallery_of_Blausen_Medical_2014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)*](images/intro/coeur-paroi.jpg){fig-alt="Illustration de la paroi cardiaque" loading="lazy"}
 
-![Faisceaux de fibres, $d \sim 200$ µm. *Schéma d'après Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](images/intro/coeur-faisceaux.svg){fig-alt="Coupe transversale du myocarde : des cellules polygonales regroupées en faisceaux séparés par du tissu conjonctif" loading="lazy"}
+![Faisceaux de fibres, $d \sim 200$ µm. *Image de synthèse (coloration hématoxyline-éosine), d'après Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](images/intro/coeur-faisceaux.svg){fig-alt="Coupe transversale du myocarde : des cellules polygonales regroupées en faisceaux séparés par du tissu conjonctif" loading="lazy"}
 
-![Cellules (cardiomyocytes), $\ell \sim 10$ µm de diamètre. *Schéma d'après Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](images/intro/coeur-cardiomyocytes.svg){fig-alt="Cardiomyocytes allongés, striés, reliés bout à bout par des disques intercalaires" loading="lazy"}
+![Cellules (cardiomyocytes), $\ell \sim 10$ µm de diamètre. *Image de synthèse (coloration hématoxyline-éosine), d'après Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](images/intro/coeur-cardiomyocytes.svg){fig-alt="Cardiomyocytes allongés, striés, reliés bout à bout par des disques intercalaires" loading="lazy"}
 :::
 
 Si l'on choisit un cube de taille intermédiaire $d$ (ici, celle d'un faisceau) tel que
@@ -185,3 +189,16 @@ Non : un trou visible à l'échelle de l'objet (une cavité, un lumen vasculaire
 ## Pourquoi a-t-on besoin d'une loi de comportement en plus de l'équilibre ?
 L'équilibre relie les **forces** entre elles, la cinématique décrit les **déplacements**. Rien ne dit encore comment un matériau donné répond à une déformation : c'est le rôle de la loi de comportement, l'équivalent de la raideur $k$ du ressort.
 :::
+
+:::: {.suite}
+::: {}
+**Revoir la séance**
+
+[Diaporama de la séance 1](../mecencli-slides/seance-1.qmd)
+:::
+::: {.ensuite}
+**Ensuite : [2. Contraintes](02-contraintes.qmd)**
+
+On sait ce qu'est un « point » de tissu. Reste à décrire les efforts qu'il supporte.
+:::
+::::

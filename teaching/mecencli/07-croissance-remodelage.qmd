@@ -4,6 +4,10 @@ subtitle: "Quand la matière vivante change sous l'effet des contraintes"
 description: "Remodelage en petites et grandes transformations, contraintes résiduelles, croissance volumique, décomposition F = Fe·Fg, homéostasie, angle d'ouverture des artères, loi de Wolff."
 ---
 
+::: {.question-chapitre}
+**La question.** Pourquoi une artère coupée s'ouvre-t-elle toute seule ?
+:::
+
 ::: {.objectifs}
 À la fin de ce chapitre, vous savez :
 
@@ -31,7 +35,7 @@ Le remodelage se fait selon les directions les plus sollicitées : un matériau 
 
 C'est l'idée de la **loi de Wolff** (fin du XIX^e^ siècle) : l'architecture de l'os spongieux suit les **directions principales des contraintes**. L'ingénieur Culmann avait remarqué que les travées de l'extrémité supérieure du fémur dessinent des courbes semblables aux trajectoires des contraintes principales d'une grue, c'est-à-dire d'une poutre **en console**. Le col du fémur est lui aussi en porte-à-faux sous le poids du corps.
 
-![Extrémité supérieure du fémur : les travées de compression (bleu) descendent de la tête vers la corticale interne, les travées de traction (rouge) partent de la corticale externe et passent en arche au-dessus du col. Les deux familles se croisent à angle droit.](images/femur-travees.svg){fig-alt="Schéma de l'extrémité supérieure du fémur avec deux familles de travées, compression en bleu et traction en rouge, qui se croisent à angle droit" width="520"}
+![Extrémité supérieure du fémur : les travées de compression (bleu) descendent de la tête vers la corticale interne, les travées de traction (rouge) partent de la corticale externe et passent en arche au-dessus du col. Les deux familles se croisent à angle droit. Les lignes suivent les directions principales des contraintes, calculées sur cette coupe (modèle plan). *Image de synthèse ; fémur d'après [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*](images/femur-travees.svg){fig-alt="Coupe de l'extrémité supérieure du fémur montrant l'os spongieux, avec deux familles de travées, compression en bleu et traction en rouge, qui se croisent à angle droit" width="520"}
 
 Comparez avec les directions principales d'une console :
 
@@ -129,12 +133,25 @@ Oui : s'il contient des contraintes résiduelles. Les parties tendues et comprim
 $\sigma_{\theta\theta} \approx p\,r_i/h$ augmente au-dessus de la valeur « cible » $\sigma_0$. Pour la ramener à $\sigma_0$ (homéostasie), la paroi peut **s'épaissir** ($h$ augmente) : c'est l'épaississement de la paroi artérielle observé dans l'hypertension. À l'inverse, si la paroi s'affaiblit et que le rayon augmente (anévrisme), la contrainte augmente encore : le mécanisme devient instable.
 :::
 
-::: {.callout-tip}
-## Pour s'entraîner
-[TD 6 — la vis dans l'os : concentration de contraintes et remodelage](entrainement/td6-concentration.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## Dans $\tens{F} = \tens{F}_e\,\tens{F}_g$, quel terme entre dans la loi de comportement ?
 $\tens{F}_e$ : seule la partie élastique de la transformation crée des contraintes. $\tens{F}_g$ décrit l'ajout de matière, sans contrainte.
 :::
+
+:::: {.suite}
+::: {}
+**S'entraîner**
+
+[TD 6 — la vis dans l'os : concentration de contraintes et remodelage](entrainement/td6-concentration.qmd)
+:::
+::: {}
+**Revoir la séance**
+
+[Diaporama de la séance 4](../mecencli-slides/seance-4.qmd)
+:::
+::: {.ensuite}
+**Le parcours est terminé**
+
+Reprenez les mêmes objets avec vos propres valeurs dans le [labo numérique](labo.qmd), ou revenez à l'[accueil du cours](index.qmd).
+:::
+::::

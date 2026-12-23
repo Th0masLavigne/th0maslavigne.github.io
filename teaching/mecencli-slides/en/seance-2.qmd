@@ -48,6 +48,15 @@ By the end of the session, you can:
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="The four sessions">
+  <div class="etape fait"><img src="../../mecencli/images/cartes/2.svg" alt=""><b>Session 1</b><span>Stresses</span></div>
+  <div class="etape ici"><img src="../../mecencli/images/cartes/3.svg" alt=""><b>Session 2</b><span>Strains</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/4.svg" alt=""><b>Session 3</b><span>Small transformations, mechanical problem</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/6.svg" alt=""><b>Session 4</b><span>Constitutive laws, growth</span></div>
+</div>
+```
+
 ## Reminder: from the spring to the solid {data-menu-title="1 · Reminder"}
 
 ::: {.columns}
@@ -377,11 +386,11 @@ Local **volume** change:
   </g>
   <g class="fragment custom trace" data-fragment-index="1">
     <circle class="trait" cx="280" cy="240" r="120"/><circle class="trait" cx="280" cy="240" r="90"/>
-    <path class="trait" d="M280,240 L370,240"/><text x="300" y="228" class="math">R</text>
+    <path class="trait" d="M280,240 L370,240"/><text x="318" y="267" class="math">R</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="2">
     <circle class="trait-r" cx="280" cy="240" r="190"/><circle class="trait-r" cx="280" cy="240" r="170"/>
-    <path class="trait-r" d="M280,240 L400,108"/><text x="345" y="150" class="r math">r</text>
+    <path class="trait-r" d="M280,240 L400,108"/><text x="348" y="122" class="r math">r</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="3">
     <path class="trait-j" d="M280,240 L280,170"/><path class="plein-j" d="M280,160 l-9,18 l18,0 z"/>
@@ -479,8 +488,16 @@ Artery
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc .mt-20}
 ![](../resources/images/qr-td-en.png)
 
 [Practice: [Exercise 2](../../mecencli/en/entrainement/td2-deformations.qmd) (a skin patch tracked by three markers)]{.font-bold}<br>[[Chapter 3](../../mecencli/en/03-deformations.qmd) of the online course · [numerical lab "transformation"](../../mecencli/en/labo.qmd#transformation)]{.petit .muted}
 :::
+
+::: {.prochaine}
+[Next session]{.prochaine-titre}
+
+When the strain is small, everything becomes simpler. And what must be given to solve a problem?
+:::
+:::::

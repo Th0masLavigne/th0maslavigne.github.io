@@ -4,6 +4,10 @@ subtitle: "The forces inside matter"
 description: "Stress vector, stress tensor, symmetry, meaning of the components, principal directions, Mohr's circle, von Mises, colour maps, local equilibrium, Laplace's law."
 ---
 
+::: {.question-chapitre}
+**The question.** We pull on a tendon, we inflate an artery: what load does each point of the material carry?
+:::
+
 ::: {.objectifs}
 By the end of this chapter, you can:
 
@@ -14,7 +18,57 @@ By the end of this chapter, you can:
 - derive Laplace's law $\sigma_{\theta\theta} \approx p\,r_i/h$ for the wall of a vessel.
 :::
 
-## The stress vector
+## Before you start: three questions
+
+The start of this chapter goes over the essentials of the course *Continuum mechanics*, A. Benoit. Three questions to see where you stand: if you hesitate on one of them, take your time on the four sections marked "seen before". If everything is clear, browse their figures and go on to the [inclined facet](#facette).
+
+:::: {.panel-tabset}
+
+### Question 1
+
+::: {.qcm}
+How do you read $\sigma_{yx}$?
+
+- [ ] The force along $x$ on the face with normal $\vect{e}_y$, divided by its area.
+- [x] The force along $y$ on the face with normal $\vect{e}_x$, divided by its area.
+- [ ] A normal stress.
+
+::: {.explication}
+Row = direction of the force, column = orientation of the face. Since $\tens{\sigma}$ is symmetric, $\sigma_{yx} = \sigma_{xy}$: the first two answers have the same value, but not the same meaning.
+:::
+:::
+
+### Question 2
+
+::: {.qcm}
+A sample is pulled along $x$. What is the stress vector on a lateral face, with normal $\vect{e}_y$?
+
+- [x] $\vect{0}$
+- [ ] $\sigma\,\vect{e}_x$
+- [ ] $\sigma\,\vect{e}_y$
+
+::: {.explication}
+$\vect{T}(\vect{e}_y)$ is the second column of $\tens{\sigma}$, which is zero in uniaxial tension: the face is free.
+:::
+:::
+
+### Question 3
+
+::: {.qcm}
+In the principal basis, what are the off-diagonal terms of $\tens{\sigma}$?
+
+- [x] Zero: there is no shear on these facets.
+- [ ] They are at their maximum.
+- [ ] They are equal to the principal stresses.
+
+::: {.explication}
+The principal facets only carry a normal stress. The principal stresses are on the diagonal.
+:::
+:::
+
+::::
+
+## The stress vector [seen before]{.etiquette .vu}
 
 Let us cut (in thought) a loaded body into two pieces, and isolate one of them. On a small **facet** of the cut, of area $\mathrm{d}S$, the material of the other piece exerts a force $\mathrm{d}\vect{F}$ on the isolated piece. We define the **stress vector**:
 
@@ -27,20 +81,12 @@ The facet is identified by its **normal** $\vect{n}$: a vector perpendicular to 
 
 A stress is **not a force**: it is a force **per unit area** of the surface on which it acts. The same force on a thin tendon or on a thick one does not produce the same stress; it is the stress, not the force, that the material "feels" and that makes it break.
 
-| Situation | Order of magnitude |
-|:--|:--|
-| Blood pressure (120 mmHg) | 16 kPa |
-| Circumferential stress in the aortic wall | 100 kPa to 200 kPa |
-| Sustained pressure on the skin (buttock, sitting) | 10 kPa to 30 kPa |
-| Achilles tendon while running | a few tens of MPa |
-| Tensile failure of cortical bone | about 100 MPa |
-
-: Orders of magnitude (1 Pa = 1 N/m², 1 MPa = 1 N/mm²). {.striped}
-
 ::: {.meca widget="coupure"}
 :::
 
-### The stress tensor
+![Orders of magnitude, on a logarithmic scale (1 MPa = 1 N/mm²). Blood pressure (120 mmHg) is 16 kPa: the wall that contains it is six to twelve times more loaded.](../images/echelle-contraintes-en.svg){fig-alt="Logarithmic scale from 10 kPa to 100 MPa: blood pressure 16 kPa, sustained pressure on the skin 10 to 30 kPa, aortic wall 100 to 200 kPa, Achilles tendon while running a few tens of MPa, failure of cortical bone about 100 MPa" width="100%"}
+
+## The stress tensor [seen before]{.etiquette .vu}
 
 The stress vector depends on the orientation of the facet. Cauchy showed that this dependence is **linear**: there is a $3\times 3$ matrix, the **stress tensor** $\tens{\sigma}$, such that
 
@@ -54,17 +100,39 @@ $$
 \end{bmatrix}.
 $$
 
-Here $\vect{n}$ only indicates **a direction**: the result must not depend on the "length" of $\vect{n}$. This is why we require $\lVert\vect{n}\rVert = 1$: with $\vect{n} = 2\vect{e}_x$ we would find a stress vector twice too large.
+In this course, we identify the indices 1, 2, 3 with the axes $x$, $y$, $z$. The tensor is the same: $\sigma_{12}$ becomes $\sigma_{xy}$.
 
-::: {.callout-tip collapse="true"}
+::::: {.callout-note collapse="true"}
 ## Reminder: multiplying a matrix by a vector
+
 Each component of the result = one **row** of the matrix "times" the **column** of the vector, term by term, then add up.
 
 ::: {.meca widget="produit-matrice-vecteur"}
 :::
+
+Here $\vect{n}$ only indicates **a direction**: the result must not depend on the "length" of $\vect{n}$. This is why we require $\lVert\vect{n}\rVert = 1$: with $\vect{n} = 2\vect{e}_x$ we would find a stress vector twice too large.
+:::::
+
+## Reading the matrix [seen before]{.etiquette .vu}
+
+::: {.essentiel}
+**Reading rule.** $\sigma_{ij}$ is the component **along $\vect{e}_i$** of the stress vector, on the face **with normal $\vect{e}_j$**: the **row** gives the direction of the force, the **column** gives the face.
+
+- On the diagonal: **normal** stresses, positive in **tension**, negative in **compression**.
+- Off the diagonal: **shear stresses**.
 :::
 
-## Reading the matrix: the faces of a small cube
+::: {.meca widget="contraintes-2d" etat="traction"}
+**Try it.** Pull the right arrow to the right: only $\sigma_{xx}$ lights up. Now pull it upwards: $\sigma_{yx}$ appears… and the top and bottom faces get loaded **by themselves**. The balance of moments of the small cube requires it.
+:::
+
+::: {.callout-important}
+## $\tens{\sigma}$ is symmetric
+There are only **6 independent components**: 3 normal stresses ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) and 3 shear stresses ($\sigma_{xy}, \sigma_{xz}, \sigma_{yz}$).
+:::
+
+::::: {.callout-note collapse="true"}
+## The calculation, face by face
 
 Take a small cube whose faces are normal to the axes. On the face with normal $\vect{n} = \vect{e}_x$, the stress vector is obtained by multiplying $\tens{\sigma}$ by $\vect{e}_x$:
 
@@ -80,13 +148,11 @@ $$
 - $\sigma_{xx}$ is the **normal** part (perpendicular to the face): we write it $\sigma_n$;
 - $\sigma_{yx}$ and $\sigma_{zx}$ form the **tangential** part (in the plane of the face): the **shear** $\vect{\tau}$.
 
-On the opposite face, with normal $-\vect{e}_x$, we find $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$: the two faces are pulled in opposite directions and, for a homogeneous state, their forces cancel out. This is the balance of **forces**; the balance of **moments** imposes one more condition (next paragraph).
+On the opposite face, with normal $-\vect{e}_x$, we find $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$: the two faces are pulled in opposite directions and, for a homogeneous state, their forces cancel out. This is the balance of **forces**; the balance of **moments** imposes one more condition (next box).
+:::::
 
-::: {.meca widget="contraintes-2d"}
-**Try it.** Pull the right arrow to the right: only $\sigma_{xx}$ lights up. Now pull it upwards: $\sigma_{yx}$ appears… and the top and bottom faces get loaded **by themselves**. The balance of moments of the small cube requires it.
-:::
-
-### Why the matrix is symmetric
+::::: {.callout-note collapse="true"}
+## Why the matrix is symmetric
 
 If only the faces $\pm x$ carried vertical shear, these two forces would form a **couple** and make the cube rotate. For an elementary cube (size → 0), the balance of moments therefore requires a "complementary" shear on the faces $\pm y$:
 
@@ -94,17 +160,11 @@ $$
 \sigma_{xy} = \sigma_{yx}, \qquad \sigma_{xz} = \sigma_{zx}, \qquad \sigma_{yz} = \sigma_{zy}.
 $$
 
-::: {.callout-important}
-## $\tens{\sigma}$ is symmetric
-There are only **6 independent components**: 3 normal stresses ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) and 3 shear stresses ($\sigma_{xy}, \sigma_{xz}, \sigma_{yz}$).
-:::
+**A hidden assumption: no "couple stresses".** The reasoning assumes that the neighbouring material exerts on a facet **only forces** (the stress vector), not small distributed **couples**. This is the assumption of the classical (Cauchy) continuum, excellent for tissues on the scale of the organ. "Generalised" continua (Cosserat), in which the microstructure transmits moments (networks of fibres that are very stiff in bending, foams), do not have a symmetric stress tensor; they are not used in this course.
+:::::
 
-::: {.callout-note collapse="true"}
-## A hidden assumption: no "couple stresses"
-The reasoning assumes that the neighbouring material exerts on a facet **only forces** (the stress vector), not small distributed **couples**. This is the assumption of the classical (Cauchy) continuum, excellent for tissues on the scale of the organ. "Generalised" continua (Cosserat), in which the microstructure transmits moments (networks of fibres that are very stiff in bending, foams), do not have a symmetric stress tensor; they are not used in this course.
-:::
-
-## What does each term mean?
+::::: {.callout-note collapse="true"}
+## In 3D: the meaning of each term
 
 | Term | Meaning |
 |:--|:--|
@@ -113,14 +173,60 @@ The reasoning assumes that the neighbouring material exerts on a facet **only fo
 | $\sigma_{xz} = \sigma_{zx}$ | shear between the directions $x$ and $z$ |
 | $\sigma_{yz} = \sigma_{zy}$ | shear between the directions $y$ and $z$ |
 
-Reading rule: $\sigma_{ij}$ = component **along $\vect{e}_i$** of the stress vector on the facet **with normal $\vect{e}_j$** (row = direction of the force, column = orientation of the facet).
-
 ::: {.meca widget="composantes-3d"}
 :::
+:::::
 
-## A few stress states
+## Four states to recognise [seen before]{.etiquette .vu}
 
-The buttons of the figure above give these states. In two dimensions:
+The buttons of the previous figure give these states. In two dimensions:
+
+:::: {.parcours .quatre}
+
+::: {.carte}
+![](../images/cartes/etat-traction.svg){fig-alt="Uniaxial tension: stress arrows on the faces of a square"}
+
+[**Uniaxial tension**]{.titre}
+
+$\begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+
+**Example:** a tendon pulled by its muscle.
+:::
+
+::: {.carte}
+![](../images/cartes/etat-cisaillement.svg){fig-alt="Pure shear: stress arrows on the faces of a square"}
+
+[**Pure shear**]{.titre}
+
+$\begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}$
+
+**Example:** the shear part of the load on the skin over the sacrum, when the patient slides in bed.
+:::
+
+::: {.carte}
+![](../images/cartes/etat-biaxial.svg){fig-alt="Biaxial: stress arrows on the faces of a square"}
+
+[**Biaxial**]{.titre}
+
+$\begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+
+**Example:** the pericardium or the skin, stretched in their plane.
+:::
+
+::: {.carte}
+![](../images/cartes/etat-pression.svg){fig-alt="Pressure: stress arrows on the faces of a square"}
+
+[**Pressure**]{.titre}
+
+$\begin{bmatrix}-p & 0\\ 0 & -p\end{bmatrix}$
+
+**Example:** roughly, the nucleus of a healthy intervertebral disc.
+:::
+
+::::
+
+::::: {.callout-note collapse="true"}
+## The stress vectors of each state
 
 ::: {.panel-tabset}
 
@@ -166,8 +272,9 @@ $$
 The material is compressed in the same way in every direction: this is the state of a fluid at rest.
 
 :::
+:::::
 
-## Inclined facet: normal and shear parts depend on the orientation
+## Inclined facet {#facette}
 
 In the $(x, y)$ plane, a facet is located by the **angle $\theta$** between its normal and $\vect{e}_x$ (measured from $\vect{e}_x$ towards $\vect{e}_y$):
 
@@ -201,7 +308,7 @@ The stress state $\tens{\sigma}$ is the same; its **components** on a facet chan
 The [numerical lab](labo.qmd#contraintes) repeats this figure with values: type $\tens{\sigma}$ in kPa, rotate the facet, read $\sigma_n$, $\tau$, $\sigma_I$, $\sigma_{II}$ and $\sigma_{VM}$.
 :::
 
-## Principal directions
+## Principal directions [partly seen]{.etiquette .partiel}
 
 Since $\tens{\sigma}$ is **symmetric**, one can always find an orthonormal basis $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ in which it has **no off-diagonal term**:
 
@@ -244,7 +351,7 @@ where $\theta_I$ is the angle of $\vect{E}_I$ from $\vect{e}_x$; $\vect{E}_{II}$
 The two principal stresses of the plane are numbered so that $\sigma_I \ge \sigma_{II}$. But a plane stress state ($\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$) always has a **third** principal stress, $\sigma_{III} = \sigma_{zz} = 0$, along $\vect{e}_z$. It may be the largest, the smallest, or in between. For the maximum shear and for von Mises, all **three** must always be taken into account.
 :::
 
-## Mohr's circle and failure
+## Mohr's circle and failure [new]{.etiquette .neuf}
 
 Mohr's circle represents, in a $(\sigma_n, \tau)$ plane, **all the facets** through a point: each facet gives a point, its normal stress on the horizontal axis, its shear on the vertical axis.
 
@@ -348,7 +455,7 @@ positive outside the circle of diameter $[b, a]$, negative inside. With the sign
 The boundaries correspond to $n_1 = 0$, $n_2 = 0$ or $n_3 = 0$: they are the facets that **contain** a principal direction. For example, the facets that contain $\vect{E}_3 = \vect{e}_z$ (perpendicular to the $(x, y)$ plane) describe, in Exercise 1, the circle built on $[\sigma_2, \sigma_1]$: it is the Mohr circle of the plane, drawn above. The other facets fill the inside of the region. If two principal stresses are equal, a small circle shrinks to a point; if all three are (pressure), the whole region shrinks to a point: no shear, on any facet.
 :::
 
-## The von Mises stress
+## The von Mises stress [partly seen]{.etiquette .partiel}
 
 Simulation software often displays a single "stress map": the **von Mises equivalent stress**
 
@@ -372,7 +479,7 @@ $\sigma_{VM}$ indicates **where** the (shear) stresses are high, but **not their
 It is **not a universal failure criterion** for tissues. The von Mises criterion was built for the plasticity of metals, isotropic materials that are insensitive to pressure. A fibrous tissue fails mainly when its **fibres** are overstretched (a particular direction), bone breaks more easily in tension than in compression, a soft tissue can be injured by sustained compression. A von Mises map is a good starting point; it does not replace the principal stresses nor a failure law suited to the tissue.
 :::
 
-## When the stress varies from point to point: colour maps {#cartographies}
+## When the stress varies from point to point: colour maps [new]{.etiquette .neuf} {#cartographies}
 
 So far, the stress state was the same everywhere (homogeneous). In an organ, it varies from point to point: $\tens{\sigma}(\vect{x})$ is a **field**. It is represented by a **colour map**: we choose **one** component (or a quantity such as $\sigma_{VM}$) and colour each point according to its value. Choosing what to display is already interpreting.
 
@@ -462,12 +569,25 @@ Not on the faces normal to the axes, but **yes** on the inclined facets: at 45°
 The larger one: $\sigma_{\theta\theta} \approx p\,r_i/h$ is **twice as large**. This is one of the mechanisms by which an aneurysm, once formed, tends to keep dilating — together with the weakening of the wall itself (degradation of elastin and collagen).
 :::
 
-::: {.callout-tip}
-## Practice
-[Exercise 1 — the Achilles tendon and the inclined facet](entrainement/td1-contraintes.qmd); [Exercise 4 — the pressurised artery](entrainement/td4-artere.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## What is the von Mises stress in a tissue under uniform pressure?
 Zero: the three principal stresses are equal to $-p$. And yet the tissue is compressed — hence the value of looking at the principal stresses as well.
 :::
+
+:::: {.suite}
+::: {}
+**Practise**
+
+[Exercise 1 — the Achilles tendon and the inclined facet](entrainement/td1-contraintes.qmd); [Exercise 4 — the artery under pressure](entrainement/td4-artere.qmd)
+:::
+::: {}
+**Review the session**
+
+[Slides of session 1](../../mecencli-slides/en/seance-1.qmd)
+:::
+::: {.ensuite}
+**Next: [3. Strains](03-deformations.qmd)**
+
+We know the loads inside the material. How does its shape change?
+:::
+::::

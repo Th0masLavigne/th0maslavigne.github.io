@@ -4,6 +4,10 @@ subtitle: "The strain tensor ε and its limits"
 description: "Small-transformation assumption, displacement gradient, strain tensor, interpretation, change of volume, range of validity."
 ---
 
+::: {.question-chapitre}
+**The question.** Bone hardly deforms. Can the tools of chapter 3 be simplified?
+:::
+
 ::: {.objectifs}
 By the end of this chapter, you can:
 
@@ -40,16 +44,9 @@ $$\lVert\grad\vect{u}\rVert \ll 1 .$$
 The body must both **deform little** and **rotate little**.
 :::
 
-## The small-strain tensor
+## The small-strain tensor [partly seen]{.etiquette .partiel}
 
-Let us expand $\tens{C}$:
-
-$$
-\tens{C} = \trans{\tens{F}}\,\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u})
-= \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\trans{\grad\vect{u}}\,\grad\vect{u}}_{\text{negligible}} .
-$$
-
-The last term is a product of two small quantities: it is neglected compared with the others. What remains is $\tens{C} \simeq \Id + 2\,\tens{\varepsilon}$, with the **(small) strain tensor**:
+When the displacement gradient is small, $\tens{C} \simeq \Id + 2\,\tens{\varepsilon}$, with the **(small) strain tensor**:
 
 $$
 \boxed{\;\tens{\varepsilon} = \tfrac{1}{2}\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)\;}
@@ -60,11 +57,35 @@ It is the **symmetric part** of the displacement gradient:
 ::: {.meca widget="gradient-symetrique"}
 :::
 
+::::: {.callout-note collapse="true"}
+## The calculation: where does this formula come from?
+
+Let us expand $\tens{C}$:
+
+$$
+\tens{C} = \trans{\tens{F}}\,\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u})
+= \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\trans{\grad\vect{u}}\,\grad\vect{u}}_{\text{negligible}} .
+$$
+
+The last term is a product of two small quantities: it is neglected compared with the others. What remains is $\tens{C} \simeq \Id + 2\,\tens{\varepsilon}$.
+:::::
+
 We also have $\tens{\varepsilon} \simeq \tfrac{1}{2}(\tens{C} - \Id) = \tens{e}$: in small transformations, $\tens{\varepsilon}$ and the Green-Lagrange tensor coincide.
 
-## Interpreting the terms of $\tens{\varepsilon}$
+## Interpreting the terms of $\tens{\varepsilon}$ [partly seen]{.etiquette .partiel}
 
 ### Diagonal: relative elongations
+
+The term $\varepsilon_{xx}$ compares an elongation with the initial length:
+
+$$
+\varepsilon_{xx} \simeq \frac{\Delta L_x}{L_x}.
+$$
+
+$\varepsilon_{xx}$ is the **relative elongation** of a segment initially along $\vect{E}_x$ (positive if it lengthens, negative if it shortens). Likewise $\varepsilon_{yy} \simeq \Delta L_y / L_y$. From the definition of $\tens{\varepsilon}$, these are also the derivatives $\varepsilon_{xx} = \partial u_x/\partial X$ and $\varepsilon_{yy} = \partial u_y/\partial Y$.
+
+::::: {.callout-note collapse="true"}
+## The calculation: why a relative elongation?
 
 A segment of length $L_x$ along $\vect{E}_x$ becomes $\ell_x = L_x + \Delta L_x$ with $\Delta L_x \ll L_x$:
 
@@ -72,13 +93,8 @@ $$
 C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{negligible}}
 $$
 
-hence, with $C_{xx} \simeq 1 + 2\,\varepsilon_{xx}$:
-
-$$
-\varepsilon_{xx} \simeq \frac{\Delta L_x}{L_x}.
-$$
-
-$\varepsilon_{xx}$ is the **relative elongation** of a segment initially along $\vect{E}_x$ (positive if it lengthens, negative if it shortens). Likewise $\varepsilon_{yy} \simeq \Delta L_y / L_y$. From the definition of $\tens{\varepsilon}$, these are also the derivatives $\varepsilon_{xx} = \partial u_x/\partial X$ and $\varepsilon_{yy} = \partial u_y/\partial Y$.
+With $C_{xx} \simeq 1 + 2\,\varepsilon_{xx}$, what remains is $\varepsilon_{xx} \simeq \Delta L_x / L_x$.
+:::::
 
 ### Off the diagonal: half shear angles
 
@@ -164,12 +180,25 @@ Between diastole and systole, the wall of a young subject's aorta stretches by a
 Because it also contains the (small) **rotations**: its skew-symmetric part $\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})$ describes a rotation, not a deformation. Only the symmetric part is kept.
 :::
 
-::: {.callout-tip}
-## Practice
-[Exercise 3 — small or large transformations? Bone and artery](entrainement/td3-petites-grandes.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## A sample lengthens along $x$ and gets thinner along $y$ and $z$ so that $\tr\tens\varepsilon = 0$. What can be said?
 Its volume does not change (to first order): the material behaves as **incompressible**.
 :::
+
+:::: {.suite}
+::: {}
+**Practise**
+
+[Exercise 3 — small or large transformations? Bone and artery](entrainement/td3-petites-grandes.qmd)
+:::
+::: {}
+**Review the session**
+
+[Slides of session 3](../../mecencli-slides/en/seance-3.qmd)
+:::
+::: {.ensuite}
+**Next: [5. The mechanical problem](05-probleme-mecanique.qmd)**
+
+We can describe stresses and strains. What else is needed to compute the response of a tissue?
+:::
+::::

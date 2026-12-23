@@ -4,6 +4,10 @@ subtitle: "Ce qu'il faut donner pour pouvoir résoudre"
 description: "Ingrédients d'un problème de mécanique, conditions aux limites (déplacement ou vecteur contrainte), interfaces, essais classiques, mesure des propriétés des tissus."
 ---
 
+::: {.question-chapitre}
+**La question.** Que faut-il savoir d'une artère pour prévoir sa réponse à la pression ?
+:::
+
 ::: {.objectifs}
 À la fin de ce chapitre, vous savez :
 
@@ -30,7 +34,7 @@ Un **problème mécanique**, c'est donc :
 4. **des forces volumiques** éventuelles : gravité, forces magnétiques… ;
 5. et, implicitement, **l'équilibre** $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$ : l'équivalent de la loi de Newton ([chapitre 2](02-contraintes.qmd)).
 
-### Le comportement le plus simple : module d'Young et coefficient de Poisson {#module-young}
+### Le comportement le plus simple : module d'Young et coefficient de Poisson [déjà vu]{.etiquette .vu} {#module-young}
 
 Prenons le cas le plus simple : un matériau **élastique** (il reprend sa forme quand on le décharge), **linéaire** (la réponse est proportionnelle à la charge) et **isotrope** (la réponse est la même dans toutes les directions), en petites déformations. Tirons sur une barre selon $x$ ($\sigma_{xx} = \sigma$, faces latérales libres) :
 
@@ -55,7 +59,7 @@ Le plus souvent, il y a plus d'inconnues que d'équations d'équilibre : le prob
 
 En mécanique des milieux continus, presque tous les problèmes sont hyperstatiques : c'est pourquoi tous les ingrédients ci-dessus sont nécessaires.
 
-## Les conditions aux limites
+## Les conditions aux limites [en partie vu]{.etiquette .partiel}
 
 ::: {.meca widget="conditions-limites"}
 :::
@@ -76,7 +80,7 @@ En chaque point du bord et **pour chaque direction**, on impose **soit** un dép
 
 À l'interface entre deux parties **collées** d'un objet (deux tissus, un implant et l'os…), le déplacement $\vect{u}$ est **continu** (pas de décollement) **et** le vecteur contrainte $\vect{T}$ est **continu** (action–réaction).
 
-## Les essais classiques
+## Les essais classiques [en partie vu]{.etiquette .partiel}
 
 Pour caractériser un tissu, on réalise des essais dont les conditions aux limites créent un état de contrainte **simple et connu** :
 
@@ -96,7 +100,7 @@ Quand l'état n'est pas homogène (flexion, appui localisé), la mesure de la fo
 **À essayer.** En flexion, $\sigma_{xx}$ change de signe dans l'épaisseur et varie le long de la poutre. Passez au cas « Appui d'un relief arrondi » : sous un appui, la compression est maximale en surface mais le cisaillement maximal est **sous la surface**.
 :::
 
-## Mesurer les propriétés d'un tissu
+## Mesurer les propriétés d'un tissu [nouveau]{.etiquette .neuf}
 
 Les lois de comportement du [chapitre 6](06-comportement.qmd) contiennent des paramètres ($E$, $\nu$, $c_1$, $k_1$…) qu'il faut **mesurer**. Chaque méthode impose des conditions aux limites particulières et suppose un modèle pour interpréter la mesure.
 
@@ -160,3 +164,21 @@ Une vitesse d'onde qui dépend de la **direction** de propagation par rapport au
 ## Peut-on imposer à la fois $u_x$ et $T_x$ sur le même bord ?
 Non : dans une direction donnée, c'est l'un **ou** l'autre. On peut en revanche imposer $u_x$ et $T_y$ (appui glissant, par exemple).
 :::
+
+:::: {.suite}
+::: {}
+**S'entraîner**
+
+[TD 4 — l'artère sous pression](entrainement/td4-artere.qmd)
+:::
+::: {}
+**Revoir la séance**
+
+[Diaporama de la séance 3](../mecencli-slides/seance-3.qmd)
+:::
+::: {.ensuite}
+**Ensuite : [6. Lois de comportement](06-comportement.qmd)**
+
+Il manque le lien entre déformation et contrainte, propre à chaque tissu.
+:::
+::::

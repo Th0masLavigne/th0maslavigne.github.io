@@ -443,14 +443,15 @@
         const show = Math.abs(th) > 0.12 ? "" : "none"; thArc.style.display = show; thLab.style.display = show;
       }
       nHandle.at(cx + c * R, cy - sn * R);
-      U.moveSvgText(fnLab, cx + c * (R + 16), cy - sn * (R + 16));
       const T = [s.xx * c + s.xy * sn, s.xy * c + s.yy * sn];
       const Tn = T[0] * c + T[1] * sn, Tt = T[0] * t[0] + T[1] * t[1];
       fT.set(cx, cy, cx + T[0] * K, cy - T[1] * K);
       fN.color(Tn >= 0 ? "var(--mw-pos)" : "var(--mw-neg)").set(cx, cy, cx + c * Tn * K, cy - sn * Tn * K).show(Math.abs(Tn) > 1e-3);
       fTau.set(cx + c * Tn * K, cy - sn * Tn * K, cx + T[0] * K, cy - T[1] * K).show(Math.abs(Tt) > 1e-3);
       const mag = Math.hypot(T[0], T[1]);
-      U.moveSvgText(fTLab, cx + T[0] * K + (mag > 0 ? T[0] / mag * 14 : 0), cy - T[1] * K - (mag > 0 ? T[1] / mag * 14 : 0) - 4);
+      let pn = [cx + c * (R + 16), cy - sn * (R + 16)], pT = [cx + T[0] * K + (mag > 0 ? T[0] / mag * 14 : 0), cy - T[1] * K - (mag > 0 ? T[1] / mag * 14 : 0) - 4];
+      if (mag > 0.12) { const r = U.spreadLabels(pn, pT, [c, -sn], 26); pn = r[0]; pT = r[1]; }
+      U.moveSvgText(fnLab, pn[0], pn[1]); U.moveSvgText(fTLab, pT[0], pT[1]);
       fTLab.style.display = mag > 0.12 ? "" : "none"; if (fTLab._vec) fTLab._vec.style.display = fTLab.style.display;
 
       // principal directions
@@ -459,7 +460,9 @@
         const a = o[2];
         o[0].setAttribute("x1", cx - Math.cos(a) * H * 1.5); o[0].setAttribute("y1", cy + Math.sin(a) * H * 1.5);
         o[0].setAttribute("x2", cx + Math.cos(a) * H * 1.5); o[0].setAttribute("y2", cy - Math.sin(a) * H * 1.5);
-        U.moveSvgText(o[1], cx + Math.cos(a) * H * 1.62, cy - Math.sin(a) * H * 1.62);
+        // along x or y, the label would sit on the load arrow: beside it
+        const ca = Math.cos(a), sa = Math.sin(a), off = Math.min(Math.abs(ca), Math.abs(sa)) < 0.08 ? 15 : 0;
+        U.moveSvgText(o[1], cx + ca * H * 1.62 - Math.abs(sa) * off, cy - sa * H * 1.62 - Math.abs(ca) * off);
       });
 
       // symbolic product
@@ -503,7 +506,6 @@
         const zx = X(0);
         mohr.vaxis.set(zx, 200, zx, 8, { head: 8 });
         U.moveSvgText(mohr.tauLab, zx + 12, 14);
-        U.moveSvgText(mohr.zero, zx - 8, 118);
         mohr.circle.setAttribute("cx", X(cen)); mohr.circle.setAttribute("cy", oy); mohr.circle.setAttribute("r", Math.max(Rm * sc2, 0.01));
         mohr.circle.style.display = allZero ? "none" : "";
         const pxp = X(Tn), pyp = oy - Tt * sc2;
@@ -514,6 +516,9 @@
         const close = Math.abs(sI - sII) * sc2 < 26;
         U.moveSvgText(mohr.lI, X(sI) + (close ? 12 : 0), oy + 16);
         U.moveSvgText(mohr.lII, X(sII) - (close ? 14 : 0), oy + 16);
+        // a principal stress close to 0: the « 0 » goes above the axis, clear of its label
+        const near0 = !allZero && [X(sI) + (close ? 12 : 0), X(sII) - (close ? 14 : 0)].some(function (x) { return Math.abs(x - zx + 8) < 20; });
+        U.moveSvgText(mohr.zero, zx - 9, near0 ? oy - 13 : 118);
         [mohr.lI, mohr.lII, mohr.mI, mohr.mII].forEach(function (e) { e.style.display = allZero ? "none" : ""; });
         mohr.pt.style.stroke = tau0 && !allZero ? "var(--mw-T)" : "var(--mw-bg)";
       }

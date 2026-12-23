@@ -48,6 +48,15 @@ format:
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="Les quatre séances">
+  <div class="etape fait"><img src="../mecencli/images/cartes/2.svg" alt=""><b>Séance 1</b><span>Contraintes</span></div>
+  <div class="etape ici"><img src="../mecencli/images/cartes/3.svg" alt=""><b>Séance 2</b><span>Déformations</span></div>
+  <div class="etape"><img src="../mecencli/images/cartes/4.svg" alt=""><b>Séance 3</b><span>Petites transformations, problème mécanique</span></div>
+  <div class="etape"><img src="../mecencli/images/cartes/6.svg" alt=""><b>Séance 4</b><span>Comportement, croissance</span></div>
+</div>
+```
+
 ## Rappel : du ressort au solide {data-menu-title="1 · Rappel"}
 
 ::: {.columns}
@@ -377,11 +386,11 @@ Variation locale de **volume** :
   </g>
   <g class="fragment custom trace" data-fragment-index="1">
     <circle class="trait" cx="280" cy="240" r="120"/><circle class="trait" cx="280" cy="240" r="90"/>
-    <path class="trait" d="M280,240 L370,240"/><text x="300" y="228" class="math">R</text>
+    <path class="trait" d="M280,240 L370,240"/><text x="318" y="267" class="math">R</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="2">
     <circle class="trait-r" cx="280" cy="240" r="190"/><circle class="trait-r" cx="280" cy="240" r="170"/>
-    <path class="trait-r" d="M280,240 L400,108"/><text x="345" y="150" class="r math">r</text>
+    <path class="trait-r" d="M280,240 L400,108"/><text x="348" y="122" class="r math">r</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="3">
     <path class="trait-j" d="M280,240 L280,170"/><path class="plein-j" d="M280,160 l-9,18 l18,0 z"/>
@@ -479,8 +488,16 @@ Artère
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc .mt-20}
 ![](resources/images/qr-td.png)
 
 [Pour s'entraîner : [TD 2](../mecencli/entrainement/td2-deformations.qmd) (un patch de peau suivi par trois marqueurs)]{.font-bold}<br>[[Chapitre 3](../mecencli/03-deformations.qmd) du support en ligne · [labo numérique « transformation »](../mecencli/labo.qmd#transformation)]{.petit .muted}
 :::
+
+::: {.prochaine}
+[La prochaine séance]{.prochaine-titre}
+
+Quand la déformation est petite, tout se simplifie. Et que faut-il donner pour résoudre un problème ?
+:::
+:::::

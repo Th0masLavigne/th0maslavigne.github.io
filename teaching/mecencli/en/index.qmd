@@ -9,6 +9,142 @@ toc: false
 These notes accompany the continuum mechanics course of the clinical track. They follow the sessions: **stresses**, **strains**, **the mechanical problem**, **constitutive laws**, then **growth and remodelling** of living tissues.
 :::
 
+## The route
+
+The same object comes back at every step: **an artery**, pressurised at each heartbeat. The labels place each chapter with respect to A. Benoit basics course.
+
+:::: {.parcours}
+
+::: {.carte}
+![](../images/cartes/1.svg){fig-alt="" loading="lazy"}
+
+[[1 · Introduction](01-introduction.qmd)]{.titre}
+
+From the organ to the cell: what is the "point" of a tissue?
+
+**The artery:** the lumen is a boundary, the wall a continuum.
+
+[partly seen]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](../images/cartes/2.svg){fig-alt="" loading="lazy"}
+
+[[2 · Stresses](02-contraintes.qmd)]{.titre}
+
+Cut in thought, read $\tens{\sigma}$, turn the facet.
+
+**The artery:** the wall carries $\sigma_{\theta\theta} \approx p\,r_i/h$.
+
+[partly seen]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](../images/cartes/3.svg){fig-alt="" loading="lazy"}
+
+[[3 · Strains](03-deformations.qmd)]{.titre}
+
+Follow a small square of material: $\tens{F}$, then $\tens{C}$.
+
+**The artery:** it dilates and its wall gets thinner.
+
+[new]{.etiquette .neuf}
+:::
+
+::: {.carte}
+![](../images/cartes/4.svg){fig-alt="" loading="lazy"}
+
+[[4 · Small transformations](04-petites-transformations.qmd)]{.titre}
+
+When is $\tens{\varepsilon}$ enough?
+
+**The artery:** 10 to 50% of stretch is too much.
+
+[partly seen]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](../images/cartes/5.svg){fig-alt="" loading="lazy"}
+
+[[5 · The mechanical problem](05-probleme-mecanique.qmd)]{.titre}
+
+What to impose on the boundary, and how a tissue is measured.
+
+**The artery:** pressure inside, neighbouring tissues outside.
+
+[partly seen]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](../images/cartes/6.svg){fig-alt="" loading="lazy"}
+
+[[6 · Constitutive laws](06-comportement.qmd)]{.titre}
+
+From metal to the J-shaped curve: nonlinear, viscous, fibrous.
+
+**The artery:** two families of fibres stiffen it.
+
+[partly seen]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](../images/cartes/7.svg){fig-alt="" loading="lazy"}
+
+[[7 · Growth and remodelling](07-croissance-remodelage.qmd)]{.titre}
+
+A living tissue changes its shape and its material.
+
+**The artery:** when cut, it springs open.
+
+[new]{.etiquette .neuf}
+:::
+
+::: {.carte}
+![](../images/cartes/labo.svg){fig-alt="" loading="lazy"}
+
+[[Numerical lab](labo.qmd)]{.titre}
+
+Type your values into the matrices and read the response.
+:::
+
+::: {.carte}
+![](../images/cartes/td.svg){fig-alt="" loading="lazy"}
+
+[[Exercises](entrainement/index.qmd)]{.titre}
+
+Six problem sets with solutions, from the Achilles tendon to the screw in bone.
+:::
+
+::::
+
+## Download as PDF {#telecharger}
+
+Versions to print or annotate.
+
+:::: {.telecharger}
+::: {}
+**The course**
+
+[Complete course](../pdf/mecencli-en-cours-complet.pdf)
+
+Chapters 1 to 7, mathematical tools and glossary.
+:::
+::: {}
+**The exercises**
+
+[Problem sets](../pdf/mecencli-en-td-enonces.pdf) [With solutions](../pdf/mecencli-en-td-corriges.pdf)
+
+The six problem sets, without or with the answers.
+:::
+::: {}
+**The slides**
+
+[Session 1](../pdf/mecencli-en-seance-1.pdf) [Session 2](../pdf/mecencli-en-seance-2.pdf) [Session 3](../pdf/mecencli-en-seance-3.pdf) [Session 4](../pdf/mecencli-en-seance-4.pdf)
+
+One page per slide.
+:::
+::::
+
 ## How to use these notes
 
 The framed figures are **interactive**. In the chapters, you do not set numbers: you **pull on the arrows of the drawing** (forces or displacements imposed on the boundary) and watch **which terms of the matrix light up**. Only symbols ($\sigma_{xx}$, $C_{xy}$…), zeros and signs: the aim is to understand the structure before computing.
@@ -17,29 +153,7 @@ The framed figures are **interactive**. In the chapters, you do not set numbers:
 Try it now: pull the green arrow on the right to the right (tension), then upwards (shear).
 :::
 
-The **colour maps** show what stresses and strains become when they vary from point to point (pressurised artery, screw hole in bone, bending, pressing on soft tissue).
-
-To work with numbers:
-
-- the [numerical lab](labo.qmd): type values into the matrices and read the response;
-- [Exercises](entrainement/index.qmd): interactive problem sets (multiple-choice questions, calculations to fill in, checked answers, foldable solutions) built on clinical cases;
-- the **lecture slides** (left menu), with the parts worked out on the board.
-
-## Course outline
-
-| | Chapter | What you learn |
-|:-:|:--|:--|
-| 1 | [Introduction](01-introduction.qmd) | Why biomechanics; what a continuum is |
-| 2 | [Stresses](02-contraintes.qmd) | Stress vector, tensor $\tens{\sigma}$, principal directions, von Mises, colour maps |
-| 3 | [Strains](03-deformations.qmd) | Transformation, gradient $\tens{F}$, right Cauchy-Green tensor $\tens{C}$ |
-| 4 | [Small transformations](04-petites-transformations.qmd) | The strain tensor $\tens{\varepsilon}$ and its limits |
-| 5 | [The mechanical problem](05-probleme-mecanique.qmd) | Boundary conditions, tests, measuring the properties of a tissue |
-| 6 | [Constitutive laws](06-comportement.qmd) | Elasticity, J-shaped curve, viscoelasticity, anisotropy, hyperelasticity |
-| 7 | [Growth and remodelling](07-croissance-remodelage.qmd) | Residual stresses, volumetric growth, homeostasis |
-| L | [Numerical lab](labo.qmd) | The same objects with numbers: $\tens{\sigma}$, $\tens{F}$, Hooke's law |
-| Ex | [Exercises](entrainement/index.qmd) | Six interactive problem sets, from the Achilles tendon to the screw in bone |
-| A | [Mathematical tools](annexe-outils-math.qmd) | Vectors, matrices, matrix-vector product, gradient |
-| G | [French – English glossary](glossaire.qmd) | The terms of the course in both languages, false friends |
+Missing a term or a calculation? See the [mathematical tools](annexe-outils-math.qmd) and the [French – English glossary](glossaire.qmd).
 
 ## Notation
 
@@ -60,22 +174,10 @@ To work with numbers:
 Everything boils down to a few operations: dot product, product of a matrix by a vector, transpose, eigenvalues, derivative and divergence. They are recalled (and animated) in the [appendix](annexe-outils-math.qmd).
 :::
 
-## A case study: the artery
-
-From one chapter to the next, we come back to the same object: **an artery**, pressurised at every heartbeat.
-
-| Chapter | What the artery teaches us |
-|:--|:--|
-| 1 | The lumen is a **boundary**; the wall (intima, media, adventitia) is a continuum — provided the right scale is chosen |
-| 2 | The pressure is held by a **circumferential stress** $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace's law; $p$: pressure, $r_i$: inner radius, $h$: wall thickness) |
-| 3 | The radius increases, the wall gets thinner: stretches $\lambda_\theta$, $\lambda_r$, and $J \approx 1$ |
-| 4 | 10 to 50 % stretch: **small strains are no longer enough** |
-| 5 | Pressure on the inner wall, neighbouring tissues outside, axial stretch: the **boundary conditions** |
-| 6 | Two families of collagen fibres: **J-shaped** curve, **anisotropy**, **viscoelasticity** |
-| 7 | A cut artery **springs open**: residual stresses, growth and remodelling (hypertension, aneurysm) |
-
 ## Credits
 
 This material builds on the MECENCLI course of **Jean-Marc Allain** (Solid Mechanics Laboratory, École polytechnique), from which it takes its outline and the figures of the introduction. Figures redrawn from a publication, or reused under a free licence, give their source in their caption.
+
+**Realistic images.** The aorta, the femur, the tissue sections, the collagen fibres and the ultrasound image are **computer-generated images**, made for this course: they are neither photographs nor images of patients. The shapes of the skeleton, kidneys and vessels are adapted from [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Licence.** Unless otherwise noted, this material (text, original figures, interactive figures, slides) is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/): you may reuse and adapt it for non-commercial purposes, giving credit to the author and sharing your adaptations under the same licence. Third-party figures keep their own licence, given in their caption.

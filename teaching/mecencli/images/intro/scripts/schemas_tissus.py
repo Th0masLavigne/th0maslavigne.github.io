@@ -513,6 +513,8 @@ def body(lang):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) < 2:          # these line drawings were replaced by realistic images on 2026-12-23
+        sys.exit("Replaced by illustrations.py. To write the former line drawings elsewhere: python3 schemas_tissus.py FOLDER")
     for name, f in (("aorte-anevrisme", aorta), ("fracture-flexion", fracture),
                     ("remodelage", remodelling), ("os-pores", bone_pores), ("coeur-faisceaux", heart_bundles),
                     ("coeur-cardiomyocytes", cardiomyocytes), ("poumon-coupe", lung),

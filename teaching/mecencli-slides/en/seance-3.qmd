@@ -5,7 +5,7 @@ title-image: "../resources/images/titre-seance-3.png"
 description: "Slides of session 3 of the MECENCLI course: small-transformation assumption, the strain tensor and its limits, mechanical problem, boundary conditions, tests and measurement of tissue properties."
 format:
   revealjs:
-    footer: "MECENCLI · Session 3 · Small transformations and the mechanical problem"
+    footer: "MECENCLI · Session 3 · Small transformations, problem"
 ---
 
 ## Learning objectives {data-menu-title="Objectives"}
@@ -48,6 +48,15 @@ By the end of the session, you can:
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="The four sessions">
+  <div class="etape fait"><img src="../../mecencli/images/cartes/2.svg" alt=""><b>Session 1</b><span>Stresses</span></div>
+  <div class="etape fait"><img src="../../mecencli/images/cartes/3.svg" alt=""><b>Session 2</b><span>Strains</span></div>
+  <div class="etape ici"><img src="../../mecencli/images/cartes/4.svg" alt=""><b>Session 3</b><span>Small transformations, mechanical problem</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/6.svg" alt=""><b>Session 4</b><span>Constitutive laws, growth</span></div>
+</div>
+```
+
 ## The idea {.tableau background-color="#17352a" data-menu-title="1 · On the board: idea"}
 
 ::: {.etapes}
@@ -62,7 +71,7 @@ By the end of the session, you can:
   <g class="fragment custom trace" data-fragment-index="1">
     <path class="trait" d="M80,240 C60,150 140,100 230,110 C320,120 380,170 370,250 C360,330 280,360 190,340 C120,325 90,290 80,240 Z"/>
     <path class="trait-r pointille" d="M95,245 C78,160 155,112 240,122 C330,133 392,182 382,262 C372,340 290,370 198,350 C128,334 102,298 95,245 Z" />
-    <text x="400" y="200" class="r">current ≈ reference</text>
+    <text x="240" y="412" text-anchor="middle" class="r">current ≈ reference</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="2">
     <path class="trait-b" d="M230,230 L252,243"/><path class="plein-b" d="M258,247 l-14,-2 l6,-10 z"/>
@@ -252,6 +261,10 @@ $$\varepsilon_{yy} = -\frac{0.3}{2} = -15\,\%$$
 :::
 :::
 
+```{=html}
+<img class="picto-plan" src="../../mecencli/images/cartes/5.svg" alt="">
+```
+
 ## The mechanical problem, boundary conditions {.tableau background-color="#17352a" data-menu-title="3 · On the board: problem and boundary conditions"}
 
 ::: {.etapes}
@@ -371,7 +384,11 @@ Same colours as in the tests figure: green = prescribed force, orange = prescrib
 :::
 :::
 
-## Young's modulus, Poisson's ratio {data-menu-title="4 · E and ν"}
+```{=html}
+<img class="picto-plan" src="../../mecencli/images/cartes/essai.svg" alt="">
+```
+
+## Young's modulus, Poisson's ratio [seen before]{.etiquette .vu} {data-menu-title="4 · E and ν"}
 
 ::: {.columns .v-center}
 ::: {.column width="55%"}
@@ -391,6 +408,8 @@ $$\varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz
 :::
 
 ::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 31 to 46 of the PDF). Let the students give the answer before writing it.
+
 Orders of magnitude of E: a few kPa (brain, liver), about 1 GPa (tendon), 20 GPa (cortical bone). The stiffness of an object depends on the material (E) and on its geometry (S, L).
 :::
 
@@ -521,8 +540,16 @@ Measurements
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc .mt-20}
 ![](../resources/images/qr-td-en.png)
 
 [Practice: [Exercise 3](../../mecencli/en/entrainement/td3-petites-grandes.qmd) (small or large transformations?), [Exercise 4](../../mecencli/en/entrainement/td4-artere.qmd) (the artery under pressure)]{.font-bold}<br>[[Chapter 4](../../mecencli/en/04-petites-transformations.qmd) and [chapter 5](../../mecencli/en/05-probleme-mecanique.qmd) of the online course]{.petit .muted}
 :::
+
+::: {.prochaine}
+[Next session]{.prochaine-titre}
+
+The missing link: how each tissue responds, and how it adapts.
+:::
+:::::

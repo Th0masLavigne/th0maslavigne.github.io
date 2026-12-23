@@ -1,0 +1,59 @@
+/* =====================================================================
+   Meca-print — the course pages on paper (PDF made by tools/export_pdf.py,
+   or « Print » in the browser). Nothing here changes the screen.
+   ===================================================================== */
+.note-pdf, .titre-onglet { display: none; }
+
+@media print {
+  @page {
+    size: A4; margin: 15mm 15mm 17mm;
+    @bottom-left   { font: 8pt Helvetica, Arial, sans-serif; color: #5d6b85; }
+    @bottom-center { font: 8pt Helvetica, Arial, sans-serif; color: #5d6b85; }
+    @bottom-right  { font: 8pt Helvetica, Arial, sans-serif; color: #5d6b85; content: counter(page) " / " counter(pages); }
+  }
+  html { font-size: 12.4px; }
+  body { background: #fff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 0 !important; }
+
+  /* the page only: no menus, no buttons */
+  #quarto-header, #quarto-sidebar, #quarto-margin-sidebar, #quarto-sidebar-glass, .quarto-page-breadcrumbs, .page-navigation, .nav-footer, footer,
+  #quarto-back-to-top, .lang-switch, .etapes-cours, .boutons-pdf, .telecharger, #telecharger, #telecharger ~ .pdf-absent, .suite,
+  .mw-btns, .mw-hint, .mw-foot button, .mw-foot label, .mw-foot input, .td-row, .td-outils, .td-mini, .panel-tabset > .nav-tabs.nav, .callout-btn-toggle, .mw input[type="range"], .anchorjs-link { display: none !important; }
+  #quarto-content, #quarto-document-content, main.content { display: block !important; max-width: none !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  .note-pdf { display: block; font-size: .85rem; color: #5d6b85; margin: 0 0 1rem; }
+  section:has(> #telecharger), section#telecharger { display: none !important; }
+
+  /* text */
+  main p, main li { orphans: 3; widows: 3; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  h2 { margin-top: 1.6rem !important; }
+  main a { color: inherit; text-decoration: none; }
+  a.external::after { display: none !important; }
+  mjx-container[display="true"], table tr, figure, .quarto-figure, .mw, .carte, .qcm, .essentiel, .question-chapitre, .objectifs { break-inside: avoid; }
+  .callout { break-inside: auto; }
+  .callout-header { break-after: avoid; }
+
+  /* foldable boxes open, tabs one after the other */
+  .callout-collapse.collapse { display: block !important; height: auto !important; visibility: visible !important; }
+  .callout-header { opacity: 1 !important; }
+  .tab-content { border: 0 !important; padding: 0 !important; }
+  .panel-tabset > .tab-content > .tab-pane.tab-pane:not(#x) { display: block !important; opacity: 1 !important; }
+  .titre-onglet { display: block; font-weight: 700; margin: .8rem 0 .3rem; break-after: avoid; }
+  /* problem set without solutions: printed from the page as it is, or with ?pdf=enonce */
+  html:not(.pdf) .page-td .callout.solution .callout-collapse.collapse:not(.show),
+  .pdf-enonce .callout.solution { display: none !important; }
+  /* … and without the figures that compute the answers */
+  .pdf-enonce .mw[data-widget^="pg-"], .pdf-enonce .mw:has(.cm-params) { display: none !important; }
+  .td-in { border: 0 !important; border-bottom: 1px solid #1a1a1a !important; border-radius: 0 !important; background: none !important; width: 6.5rem !important; }
+
+  /* figures: drawing beside its matrix, at a size that suits the paper */
+  .mw { box-shadow: none !important; margin: 1rem 0 !important; }
+  .mw-body { flex-wrap: nowrap !important; align-items: center; }
+  .mw-body > .mw-draw { flex: 1.3 1 0 !important; min-width: 0; }
+  .mw-body > .mw-panel { flex: 1 1 0 !important; min-width: 0; }
+  .mw-body > .mw-draw:only-child { flex: 1 1 100% !important; max-width: 560px !important; margin: 0 auto; }
+  .mw-draw svg { max-height: 300px; }
+  .quarto-layout-row { display: flex !important; flex-wrap: nowrap !important; flex-direction: row !important; }
+  .parcours { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: .6rem; }
+  .parcours.quatre { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .table-responsive, table { overflow: visible !important; }
+}

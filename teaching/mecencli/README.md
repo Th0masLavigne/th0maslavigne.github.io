@@ -13,7 +13,7 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 
 | File | Role |
 |------|------|
-| `index.qmd` | course home page (plan, notations) |
+| `index.qmd` | course home page: one card per chapter (`.parcours` / `.carte`, pictures in `images/cartes/`), PDF downloads, notations |
 | `01-…qmd` → `07-…qmd`, `annexe-…qmd` | one page per chapter |
 | `labo.qmd` | « Labo numérique » page (formerly `playground.qmd`, the old URL redirects): the same objects with numbers typed by the student (widgets `pg-*`, numeric colour maps) |
 | `entrainement/` | « Je m'entraîne »: `index.qmd` + six problem sets `td1-…` → `td6-…` (QCM, checked numeric answers, solutions, colour maps) |
@@ -26,6 +26,10 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 | `assets/mw-td.js` | QCM, numeric answers and toolbar of the problem sets |
 | `assets/lang-switch.js` | the FR ⇄ EN toggle (two flag buttons) at the top of the left sidebar; links to the same page in the other language |
 | `assets/mobile.js` | phones: a long inline formula wider than its paragraph gets its own horizontal scroll (with the table rules at the end of `meca-widgets.css`), so the page never becomes wider than the screen |
+| `assets/parcours.js` | progress bar of the seven chapters under the title, « PDF » buttons, preparation of the page for printing (`?pdf=…`) |
+| `assets/meca-visuels.css` | visual layer on top of `meca-widgets.css`: larger drawings, cards, labels, question of the chapter, « what next » box, PDF buttons |
+| `assets/meca-print.css` | the pages on paper (PDF export, or « Print » in the browser) |
+| `tools/export_pdf.py` | makes the PDFs (see « PDF versions ») |
 | `assets/meca-widgets.css` | all the styles of the figures (colours = variables at the top, dark mode included) |
 | `assets/mw-core.js` | shared helpers + start-up (load first) |
 | `assets/mw-<name>.js` | one file per interactive figure |
@@ -50,6 +54,34 @@ loaded dynamically: Quarto cannot discover them in the pages.
   `visco-hysteresis-en.svg`, `images/intro/corps-tissus-en.svg`, `ingenierie-tissulaire-en.svg`). A FR | EN switch,
   next to « Retour au cours » at the bottom left of every slide, opens the same slide in the other language: keep
   the two decks slide for slide. The English sidebar links to the English decks.
+
+## PDF versions
+
+`tools/export_pdf.py` prints the rendered pages with Chrome (no LaTeX) into `docs/teaching/mecencli/pdf/`: one PDF per
+chapter, per problem set (statement and `-corrige`), per deck, plus the complete course and all the problem sets, FR and EN.
+The GitHub Action runs it at each publication and only prints again the pages that changed. Locally:
+
+```bash
+quarto render                                    # empties docs/, so the PDFs come after it
+python3 -m pip install pypdf                     # once, for the merged files
+python3 teaching/mecencli/tools/export_pdf.py    # about 2 minutes; add « 02 » or « seance-1 » for a part
+```
+
+Without the PDFs (`quarto preview`), the buttons of the pages open the print window instead. New chapter or problem set →
+add its name to the lists at the top of the script. The foldable boxes are printed open, the tabs one after the other;
+in a statement, the boxes titled « Solution » and the figures that compute the answers are left out.
+
+## Sequence of the course
+
+- Each chapter opens with `::: {.question-chapitre}` (one question the chapter answers) and ends with `:::: {.suite}`:
+  practice, slides of the session, next chapter and why.
+- Labels with respect to the December basics course (A. Benoit): `[déjà vu]{.etiquette .vu}`,
+  `[en partie vu]{.etiquette .partiel}`, `[nouveau]{.etiquette .neuf}` after a title (`seen before`, `partly seen`, `new`).
+- Audience: clinicians. The result, the figure and an example of tissue stay visible; calculations and proofs go in a
+  `::: {.callout-note collapse="true"}` box.
+- Slides: the first « Plan » slide shows the route of the four sessions (`.parcours-seances`), the others the picture of the
+  part that starts (`img.picto-plan`); the last slide announces the next session (`.fin-seance` / `.prochaine`). The notes of
+  the slides labelled « déjà vu » give the pages of the December PDF.
 
 ## Problem sets (« Je m'entraîne »)
 
@@ -121,7 +153,8 @@ Title images: `resources/scripts/title_images.py` (matplotlib, same colour maps 
 1. Create `teaching/mecencli/08-mon-chapitre.qmd` (copy an existing chapter: front matter + sections).
 2. Add it to the `sidebar` list in `_quarto.yml` (the order of the list = order of the menu and of the
    « previous / next » links).
-3. Optionally add a line in the table « Plan du cours » of `index.qmd`.
+3. Add a card in `index.qmd`, a picture `images/cartes/8.svg` (240 × 130), a line in `CH` (`assets/parcours.js`) and in
+   `CHAPTERS` (`tools/export_pdf.py`).
 
 Useful blocks inside a chapter:
 
@@ -187,6 +220,7 @@ widgets of the numerical lab**, where the student types numbers in the matrices 
 | `mesures` | four tests on tissues, animated: tendon traction, biaxial, inflation of an artery, indentation; the experiment and the curve are drawn together, then what is identified on the curve (toe, slope, rupture, model fit); « On impose / On mesure / On en tire / Limites » under it; replays when it comes into view (ch5, slides s3) | `essai="traction\|biaxial\|gonflement\|indentation"` |
 | `elastographie` | strain elastography: the probe presses (drag on the image, slider, ▶ palpate); B-mode speckle that follows the tissue and elastogram (strain in colour); stiff nodule (almost invisible in B mode), soft lesion (cyst), homogeneous tissue; strain ratio vs true contrast. Scalar model div(E grad u) = 0 solved once (SOR), qualitative (ch5, slides s3) | `cas="nodule\|kyste\|homogene"` |
 | `symetries-materiau` | switches isotropic / transversely isotropic / orthotropic / anisotropic: the 6×6 Hooke matrix (Voigt) fills with typical coefficients (1/E, −ν/E, 1/G… or λ+2μ, λ, μ, C_ij); hover a coefficient for its meaning | `classe="…"`, `forme="souplesse\|rigidite"` |
+| `pont-metal-tissu` | one slider stretches a metal and a tissue: tangent (stiffness) on both curves, then « Relâcher »: permanent strain vs hysteresis loop (ch6, slides s4) | — |
 | `courbe-tissu` | pulls a sample: collagen fibres uncrimp (J-curve) or, for an elastomer, coiled chains uncoil between cross-links (S-curve); point on the curve | `materiau="polymere"` |
 | `etapes` | step-by-step story; `croissance`: F_g (incompatible), F_e (residual stresses), then the growth law run in time until σ = σ0 | `scenario="precontrainte"` or `scenario="croissance"` |
 

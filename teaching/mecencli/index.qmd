@@ -9,6 +9,142 @@ toc: false
 Ce support accompagne le cours de mécanique des milieux continus de la filière clinique. Il suit le fil des séances : **contraintes**, **déformations**, **problème mécanique**, **lois de comportement**, puis **croissance et remodelage** des tissus vivants.
 :::
 
+## Le parcours
+
+Le même objet revient à chaque étape : **une artère**, mise sous pression à chaque battement. Les étiquettes situent chaque chapitre par rapport au cours de bases de A. Benoit.
+
+:::: {.parcours}
+
+::: {.carte}
+![](images/cartes/1.svg){fig-alt="" loading="lazy"}
+
+[[1 · Introduction](01-introduction.qmd)]{.titre}
+
+De l'organe à la cellule : quel est le « point » d'un tissu ?
+
+**L'artère :** la lumière du vaisseau est un bord, la paroi un milieu continu.
+
+[en partie vu]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](images/cartes/2.svg){fig-alt="" loading="lazy"}
+
+[[2 · Contraintes](02-contraintes.qmd)]{.titre}
+
+Couper par la pensée, lire $\tens{\sigma}$, tourner la facette.
+
+**L'artère :** la paroi porte $\sigma_{\theta\theta} \approx p\,r_i/h$.
+
+[en partie vu]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](images/cartes/3.svg){fig-alt="" loading="lazy"}
+
+[[3 · Déformations](03-deformations.qmd)]{.titre}
+
+Suivre un petit carré de matière : $\tens{F}$, puis $\tens{C}$.
+
+**L'artère :** elle se dilate et sa paroi s'amincit.
+
+[nouveau]{.etiquette .neuf}
+:::
+
+::: {.carte}
+![](images/cartes/4.svg){fig-alt="" loading="lazy"}
+
+[[4 · Petites transformations](04-petites-transformations.qmd)]{.titre}
+
+Quand peut-on se contenter de $\tens{\varepsilon}$ ?
+
+**L'artère :** 10 à 50 % d'étirement, c'est trop.
+
+[en partie vu]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](images/cartes/5.svg){fig-alt="" loading="lazy"}
+
+[[5 · Le problème mécanique](05-probleme-mecanique.qmd)]{.titre}
+
+Ce qu'il faut imposer au bord, et comment on mesure un tissu.
+
+**L'artère :** pression dedans, tissus voisins dehors.
+
+[en partie vu]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](images/cartes/6.svg){fig-alt="" loading="lazy"}
+
+[[6 · Lois de comportement](06-comportement.qmd)]{.titre}
+
+Du métal à la courbe en J : non linéaire, visqueux, fibreux.
+
+**L'artère :** deux familles de fibres la raidissent.
+
+[en partie vu]{.etiquette .partiel}
+:::
+
+::: {.carte}
+![](images/cartes/7.svg){fig-alt="" loading="lazy"}
+
+[[7 · Croissance et remodelage](07-croissance-remodelage.qmd)]{.titre}
+
+Un tissu vivant change de forme et de matière.
+
+**L'artère :** coupée, elle s'ouvre.
+
+[nouveau]{.etiquette .neuf}
+:::
+
+::: {.carte}
+![](images/cartes/labo.svg){fig-alt="" loading="lazy"}
+
+[[Labo numérique](labo.qmd)]{.titre}
+
+Tapez vos valeurs dans les matrices et lisez la réponse.
+:::
+
+::: {.carte}
+![](images/cartes/td.svg){fig-alt="" loading="lazy"}
+
+[[Je m'entraîne](entrainement/index.qmd)]{.titre}
+
+Six TD corrigés, du tendon d'Achille à la vis dans l'os.
+:::
+
+::::
+
+## Télécharger en PDF {#telecharger}
+
+Des versions à imprimer ou à annoter. 
+
+:::: {.telecharger}
+::: {}
+**Le cours**
+
+[Cours complet](pdf/mecencli-cours-complet.pdf)
+
+Chapitres 1 à 7, outils mathématiques et glossaire.
+:::
+::: {}
+**Les TD**
+
+[Énoncés](pdf/mecencli-td-enonces.pdf) [Corrigés](pdf/mecencli-td-corriges.pdf)
+
+Les six TD, sans ou avec les réponses.
+:::
+::: {}
+**Les diaporamas**
+
+[Séance 1](pdf/mecencli-seance-1.pdf) [Séance 2](pdf/mecencli-seance-2.pdf) [Séance 3](pdf/mecencli-seance-3.pdf) [Séance 4](pdf/mecencli-seance-4.pdf)
+
+Une page par diapositive.
+:::
+::::
+
 ## Comment utiliser ce support
 
 Les figures encadrées sont **interactives**. Dans les chapitres, on n'y règle pas des nombres : on **tire sur les flèches du schéma** (forces ou déplacements imposés au bord) et on regarde **quels termes de la matrice s'allument**. Seulement des symboles ($\sigma_{xx}$, $C_{xy}$…), des zéros et des signes : l'objectif est de comprendre la structure avant de calculer.
@@ -17,29 +153,7 @@ Les figures encadrées sont **interactives**. Dans les chapitres, on n'y règle 
 Essayez dès maintenant : tirez la flèche verte de droite vers la droite (traction), puis vers le haut (cisaillement).
 :::
 
-Les **cartographies** montrent ce que deviennent contraintes et déformations quand elles varient d'un point à l'autre (artère sous pression, trou de vis dans l'os, flexion, appui sur un tissu mou).
-
-Pour passer aux nombres :
-
-- le [labo numérique](labo.qmd) : on tape des valeurs dans les matrices et on lit la réponse ;
-- [Je m'entraîne](entrainement/index.qmd) : des TD interactifs (QCM, calculs à compléter, réponses vérifiées, solutions dépliables) sur des cas cliniques ;
-- les **diaporamas des séances** (menu de gauche), avec les parties faites au tableau.
-
-## Plan du cours
-
-| | Chapitre | Ce qu'on y apprend |
-|:-:|:--|:--|
-| 1 | [Introduction](01-introduction.qmd) | Pourquoi la biomécanique ; ce qu'est un milieu continu |
-| 2 | [Contraintes](02-contraintes.qmd) | Vecteur contrainte, tenseur $\tens{\sigma}$, directions principales, von Mises, cartographies |
-| 3 | [Déformations](03-deformations.qmd) | Transformation, gradient $\tens{F}$, tenseur des dilatations $\tens{C}$ |
-| 4 | [Petites transformations](04-petites-transformations.qmd) | Tenseur des déformations $\tens{\varepsilon}$ et ses limites |
-| 5 | [Le problème mécanique](05-probleme-mecanique.qmd) | Conditions aux limites, essais, mesurer les propriétés d'un tissu |
-| 6 | [Lois de comportement](06-comportement.qmd) | Élasticité, courbe en J, viscoélasticité, anisotropie, hyperélasticité |
-| 7 | [Croissance et remodelage](07-croissance-remodelage.qmd) | Contraintes résiduelles, croissance volumique, homéostasie |
-| L | [Labo numérique](labo.qmd) | Les mêmes objets avec des nombres : $\tens{\sigma}$, $\tens{F}$, loi de Hooke |
-| TD | [Je m'entraîne](entrainement/index.qmd) | Six TD interactifs, du tendon d'Achille à la vis dans l'os |
-| A | [Outils mathématiques](annexe-outils-math.qmd) | Vecteurs, matrices, produit matrice-vecteur, gradient |
-| G | [Glossaire français – anglais](glossaire.qmd) | Les termes du cours dans les deux langues, faux amis |
+Un terme ou un calcul vous échappe ? Voyez les [outils mathématiques](annexe-outils-math.qmd) et le [glossaire français – anglais](glossaire.qmd).
 
 ## Notations
 
@@ -60,22 +174,10 @@ Pour passer aux nombres :
 Tout tient en quelques opérations : produit scalaire, produit d'une matrice par un vecteur, transposée, valeurs propres, dérivée et divergence. Elles sont rappelées (et animées) dans l'[annexe](annexe-outils-math.qmd).
 :::
 
-## Un cas d'étude : l'artère
-
-D'un chapitre à l'autre, on revient sur le même objet : **une artère**, pressurisée à chaque battement cardiaque.
-
-| Chapitre | Ce que l'artère nous apprend |
-|:--|:--|
-| 1 | Le lumen est un **bord** ; la paroi (intima, média, adventice) est un milieu continu — à condition de choisir la bonne échelle |
-| 2 | La pression est tenue par une **contrainte circonférentielle** $\sigma_{\theta\theta} \approx p\,r_i/h$ (loi de Laplace ; $p$ : pression, $r_i$ : rayon intérieur, $h$ : épaisseur de la paroi) |
-| 3 | Le rayon augmente, la paroi s'amincit : dilatations $\lambda_\theta$, $\lambda_r$, et $J \approx 1$ |
-| 4 | 10 à 50 % d'étirement : les **petites déformations ne suffisent plus** |
-| 5 | Pression sur la paroi interne, tissus voisins à l'extérieur, étirement axial : les **conditions aux limites** |
-| 6 | Deux familles de fibres de collagène : courbe en **J**, **anisotropie**, **viscoélasticité** |
-| 7 | Une artère coupée **s'ouvre** : contraintes résiduelles, croissance et remodelage (hypertension, anévrisme) |
-
 ## Crédits
 
 Ce support s'appuie sur le cours MECENCLI de **Jean-Marc Allain** (Laboratoire de mécanique des solides, École polytechnique), dont il reprend la trame et les figures de l'introduction. Les figures redessinées d'après une publication, ou reprises sous licence libre, indiquent leur source dans leur légende.
+
+**Images réalistes.** L'aorte, le fémur, les coupes de tissu, les fibres de collagène et l'échographie sont des **images de synthèse**, calculées pour ce cours : ce ne sont ni des photographies, ni des images de patients. Les formes du squelette, des reins et des vaisseaux sont adaptées de [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 **Licence.** Sauf mention contraire, ce support (textes, figures originales, figures interactives, diaporamas) est sous licence [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) : vous pouvez le réutiliser et l'adapter, sans usage commercial, en citant l'auteur et en partageant vos adaptations sous la même licence. Les figures de tiers restent sous leur propre licence, indiquée dans leur légende.

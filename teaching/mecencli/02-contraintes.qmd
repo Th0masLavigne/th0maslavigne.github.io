@@ -4,6 +4,10 @@ subtitle: "Les efforts à l'intérieur de la matière"
 description: "Vecteur contrainte, tenseur des contraintes, symétrie, interprétation des composantes, directions principales, cercle de Mohr, von Mises, cartographies, équilibre local, loi de Laplace."
 ---
 
+::: {.question-chapitre}
+**La question.** On tire sur un tendon, on gonfle une artère : quel effort chaque point de la matière supporte-t-il ?
+:::
+
 ::: {.objectifs}
 À la fin de ce chapitre, vous savez :
 
@@ -14,7 +18,57 @@ description: "Vecteur contrainte, tenseur des contraintes, symétrie, interprét
 - retrouver la loi de Laplace $\sigma_{\theta\theta} \approx p\,r_i/h$ pour la paroi d'un vaisseau.
 :::
 
-## Le vecteur contrainte
+## Avant de commencer : trois questions
+
+Le début de ce chapitre reprend l'essentiel du cours *Continuum mechanics* de A. Benoit. Trois questions pour vous situer : si une réponse hésite, prenez le temps des quatre sections « déjà vu ». Si tout est clair, parcourez leurs figures et rejoignez la [facette inclinée](#facette).
+
+:::: {.panel-tabset}
+
+### Question 1
+
+::: {.qcm}
+Comment se lit $\sigma_{yx}$ ?
+
+- [ ] La force selon $x$ sur la face de normale $\vect{e}_y$, divisée par sa surface.
+- [x] La force selon $y$ sur la face de normale $\vect{e}_x$, divisée par sa surface.
+- [ ] Une contrainte normale.
+
+::: {.explication}
+Ligne = direction de la force, colonne = orientation de la face. Comme $\tens{\sigma}$ est symétrique, $\sigma_{yx} = \sigma_{xy}$ : les deux premières réponses ont la même valeur, mais pas la même lecture.
+:::
+:::
+
+### Question 2
+
+::: {.qcm}
+Un échantillon est tiré selon $x$. Que vaut le vecteur contrainte sur une face latérale, de normale $\vect{e}_y$ ?
+
+- [x] $\vect{0}$
+- [ ] $\sigma\,\vect{e}_x$
+- [ ] $\sigma\,\vect{e}_y$
+
+::: {.explication}
+$\vect{T}(\vect{e}_y)$ est la deuxième colonne de $\tens{\sigma}$, nulle en traction simple : la face est libre.
+:::
+:::
+
+### Question 3
+
+::: {.qcm}
+Dans la base principale, que valent les termes hors diagonale de $\tens{\sigma}$ ?
+
+- [x] Zéro : il n'y a pas de cisaillement sur ces facettes.
+- [ ] Ils sont maximaux.
+- [ ] Ils sont égaux aux contraintes principales.
+
+::: {.explication}
+Les facettes principales ne portent qu'une contrainte normale. Les contraintes principales sont sur la diagonale.
+:::
+:::
+
+::::
+
+## Le vecteur contrainte [déjà vu]{.etiquette .vu}
 
 Coupons (par la pensée) un objet chargé en deux morceaux, et isolons l'un d'eux. Sur une petite **facette** de la coupure, de surface $\mathrm{d}S$, la matière de l'autre morceau exerce une force $\mathrm{d}\vect{F}$ sur le morceau isolé. On définit le **vecteur contrainte** :
 
@@ -27,20 +81,12 @@ La facette est repérée par sa **normale** $\vect{n}$ : un vecteur perpendicula
 
 Une contrainte n'est **pas une force** : c'est une force **rapportée à la surface** sur laquelle elle s'exerce. La même force sur un tendon fin ou sur un tendon épais ne produit pas la même contrainte ; c'est la contrainte, et non la force, que le matériau « ressent » et qui le fait rompre.
 
-| Situation | Ordre de grandeur |
-|:--|:--|
-| Pression artérielle (120 mmHg) | 16 kPa |
-| Contrainte circonférentielle dans la paroi aortique | 100 kPa à 200 kPa |
-| Appui prolongé sur la peau (fesse en position assise) | 10 kPa à 30 kPa |
-| Tendon d'Achille en course | quelques dizaines de MPa |
-| Rupture de l'os cortical en traction | de l'ordre de 100 MPa |
-
-: Ordres de grandeur (1 Pa = 1 N/m², 1 MPa = 1 N/mm²). {.striped}
-
 ::: {.meca widget="coupure"}
 :::
 
-### Le tenseur des contraintes
+![Ordres de grandeur, sur une échelle logarithmique (1 MPa = 1 N/mm²). La pression artérielle (120 mmHg) vaut 16 kPa : la paroi qui la contient est six à douze fois plus chargée.](images/echelle-contraintes.svg){fig-alt="Échelle logarithmique de 10 kPa à 100 MPa : pression artérielle 16 kPa, appui prolongé sur la peau 10 à 30 kPa, paroi de l'aorte 100 à 200 kPa, tendon d'Achille en course quelques dizaines de MPa, rupture de l'os cortical environ 100 MPa" width="100%"}
+
+## Le tenseur des contraintes [déjà vu]{.etiquette .vu}
 
 Le vecteur contrainte dépend de l'orientation de la facette. Cauchy a montré que cette dépendance est **linéaire** : il existe une matrice $3\times 3$, le **tenseur des contraintes** $\tens{\sigma}$, telle que
 
@@ -54,17 +100,39 @@ $$
 \end{bmatrix}.
 $$
 
-Ici $\vect{n}$ indique **seulement une direction** : le résultat ne doit pas dépendre de la « longueur » de $\vect{n}$. C'est pour cela qu'on impose $\lVert\vect{n}\rVert = 1$ : avec $\vect{n} = 2\vect{e}_x$ on trouverait un vecteur contrainte deux fois trop grand.
+Dans ce cours, on confond les indices 1, 2, 3  avec les axes $x$, $y$, $z$. Le tenseur est le même : $\sigma_{12}$ devient $\sigma_{xy}$.
 
-::: {.callout-tip collapse="true"}
+::::: {.callout-note collapse="true"}
 ## Rappel : multiplier une matrice par un vecteur
+
 Chaque composante du résultat = une **ligne** de la matrice « fois » la **colonne** du vecteur, terme à terme, puis on additionne.
 
 ::: {.meca widget="produit-matrice-vecteur"}
 :::
+
+Ici $\vect{n}$ indique **seulement une direction** : le résultat ne doit pas dépendre de la « longueur » de $\vect{n}$. C'est pour cela qu'on impose $\lVert\vect{n}\rVert = 1$ : avec $\vect{n} = 2\vect{e}_x$ on trouverait un vecteur contrainte deux fois trop grand.
+:::::
+
+## Lire la matrice [déjà vu]{.etiquette .vu}
+
+::: {.essentiel}
+**Règle de lecture.** $\sigma_{ij}$ est la composante **selon $\vect{e}_i$** du vecteur contrainte, sur la face **de normale $\vect{e}_j$** : la **ligne** donne la direction de la force, la **colonne** donne la face.
+
+- Sur la diagonale : contraintes **normales**, positives en **traction**, négatives en **compression**.
+- Hors diagonale : **cisaillements**.
 :::
 
-## Lire la matrice : les faces d'un petit cube
+::: {.meca widget="contraintes-2d" etat="traction"}
+**À essayer.** Tirez la flèche de droite vers la droite : seul $\sigma_{xx}$ s'allume. Tirez-la maintenant vers le haut : $\sigma_{yx}$ apparaît… et les faces du haut et du bas se chargent **toutes seules**. L'équilibre des moments du petit cube l'impose.
+:::
+
+::: {.callout-important}
+## $\tens{\sigma}$ est symétrique
+Il n'y a que **6 composantes indépendantes** : 3 contraintes normales ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) et 3 cisaillements ($\sigma_{xy}, \sigma_{xz}, \sigma_{yz}$).
+:::
+
+::::: {.callout-note collapse="true"}
+## Le calcul, face par face
 
 Prenons un petit cube dont les faces sont normales aux axes. Sur la face de normale $\vect{n} = \vect{e}_x$, le vecteur contrainte s'obtient en multipliant $\tens{\sigma}$ par $\vect{e}_x$ :
 
@@ -80,13 +148,11 @@ $$
 - $\sigma_{xx}$ est la partie **normale** (perpendiculaire à la face) : on la note $\sigma_n$ ;
 - $\sigma_{yx}$ et $\sigma_{zx}$ forment la partie **tangentielle** (dans le plan de la face) : le **cisaillement** $\vect{\tau}$.
 
-Sur la face opposée, de normale $-\vect{e}_x$, on trouve $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$ : les deux faces sont tirées en sens opposés et, pour un état homogène, leurs forces s'annulent. C'est l'équilibre des **forces** ; celui des **moments** impose une condition de plus (paragraphe suivant).
+Sur la face opposée, de normale $-\vect{e}_x$, on trouve $\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$ : les deux faces sont tirées en sens opposés et, pour un état homogène, leurs forces s'annulent. C'est l'équilibre des **forces** ; celui des **moments** impose une condition de plus (encadré suivant).
+:::::
 
-::: {.meca widget="contraintes-2d"}
-**À essayer.** Tirez la flèche de droite vers la droite : seul $\sigma_{xx}$ s'allume. Tirez-la maintenant vers le haut : $\sigma_{yx}$ apparaît… et les faces du haut et du bas se chargent **toutes seules**. L'équilibre des moments du petit cube l'impose.
-:::
-
-### Pourquoi la matrice est symétrique
+::::: {.callout-note collapse="true"}
+## Pourquoi la matrice est symétrique
 
 Si seules les faces $\pm x$ portaient du cisaillement vertical, ces deux forces formeraient un **couple** et feraient tourner le cube. Pour un cube élémentaire (taille → 0), l'équilibre des moments impose donc un cisaillement « complémentaire » sur les faces $\pm y$ :
 
@@ -94,17 +160,11 @@ $$
 \sigma_{xy} = \sigma_{yx}, \qquad \sigma_{xz} = \sigma_{zx}, \qquad \sigma_{yz} = \sigma_{zy}.
 $$
 
-::: {.callout-important}
-## $\tens{\sigma}$ est symétrique
-Il n'y a que **6 composantes indépendantes** : 3 contraintes normales ($\sigma_{xx}, \sigma_{yy}, \sigma_{zz}$) et 3 cisaillements ($\sigma_{xy}, \sigma_{xz}, \sigma_{yz}$).
-:::
+**Une hypothèse cachée : pas de « couples de contrainte ».** Le raisonnement suppose que la matière voisine n'exerce sur une facette **que des forces** (le vecteur contrainte), pas de petits **couples** répartis. C'est l'hypothèse du milieu continu classique (de Cauchy), excellente pour les tissus à l'échelle de l'organe. Des milieux « généralisés » (Cosserat), où la microstructure transmet des moments (réseaux de fibres très rigides en flexion, mousses), n'ont pas un tenseur des contraintes symétrique ; on ne les utilise pas dans ce cours.
+:::::
 
-::: {.callout-note collapse="true"}
-## Une hypothèse cachée : pas de « couples de contrainte »
-Le raisonnement suppose que la matière voisine n'exerce sur une facette **que des forces** (le vecteur contrainte), pas de petits **couples** répartis. C'est l'hypothèse du milieu continu classique (de Cauchy), excellente pour les tissus à l'échelle de l'organe. Des milieux « généralisés » (Cosserat), où la microstructure transmet des moments (réseaux de fibres très rigides en flexion, mousses), n'ont pas un tenseur des contraintes symétrique ; on ne les utilise pas dans ce cours.
-:::
-
-## Que signifie chaque terme ?
+::::: {.callout-note collapse="true"}
+## En 3D : la signification de chaque terme
 
 | Terme | Signification |
 |:--|:--|
@@ -113,14 +173,60 @@ Le raisonnement suppose que la matière voisine n'exerce sur une facette **que d
 | $\sigma_{xz} = \sigma_{zx}$ | cisaillement entre les directions $x$ et $z$ |
 | $\sigma_{yz} = \sigma_{zy}$ | cisaillement entre les directions $y$ et $z$ |
 
-Règle de lecture : $\sigma_{ij}$ = composante **selon $\vect{e}_i$** du vecteur contrainte sur la facette **de normale $\vect{e}_j$** (ligne = direction de la force, colonne = orientation de la facette).
-
 ::: {.meca widget="composantes-3d"}
 :::
+:::::
 
-## Quelques états de contrainte
+## Quatre états à reconnaître [déjà vu]{.etiquette .vu}
 
-Les boutons de la figure plus haut donnent ces états. En deux dimensions :
+Les boutons de la figure précédente donnent ces états. En deux dimensions :
+
+:::: {.parcours .quatre}
+
+::: {.carte}
+![](images/cartes/etat-traction.svg){fig-alt="Traction simple : flèches de contrainte sur les faces d'un carré"}
+
+[**Traction simple**]{.titre}
+
+$\begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+
+**Exemple :** un tendon tiré par son muscle.
+:::
+
+::: {.carte}
+![](images/cartes/etat-cisaillement.svg){fig-alt="Cisaillement pur : flèches de contrainte sur les faces d'un carré"}
+
+[**Cisaillement pur**]{.titre}
+
+$\begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}$
+
+**Exemple :** la part de cisaillement dans la peau du sacrum, quand le patient glisse dans son lit.
+:::
+
+::: {.carte}
+![](images/cartes/etat-biaxial.svg){fig-alt="Biaxial : flèches de contrainte sur les faces d'un carré"}
+
+[**Biaxial**]{.titre}
+
+$\begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+
+**Exemple :** le péricarde ou la peau, étirés dans leur plan.
+:::
+
+::: {.carte}
+![](images/cartes/etat-pression.svg){fig-alt="Pression : flèches de contrainte sur les faces d'un carré"}
+
+[**Pression**]{.titre}
+
+$\begin{bmatrix}-p & 0\\ 0 & -p\end{bmatrix}$
+
+**Exemple :** à peu près, le noyau d'un disque intervertébral sain.
+:::
+
+::::
+
+::::: {.callout-note collapse="true"}
+## Les vecteurs contrainte de chaque état
 
 ::: {.panel-tabset}
 
@@ -166,8 +272,9 @@ $$
 La matière est comprimée de la même façon dans toutes les directions : c'est l'état d'un fluide au repos.
 
 :::
+:::::
 
-## Facette inclinée : normale et cisaillement dépendent de l'orientation
+## Facette inclinée {#facette}
 
 Dans le plan $(x, y)$, une facette est repérée par l'**angle $\theta$** que fait sa normale avec $\vect{e}_x$ (compté de $\vect{e}_x$ vers $\vect{e}_y$) :
 
@@ -201,7 +308,7 @@ L'état de contrainte $\tens{\sigma}$ est le même ; ce sont ses **composantes**
 Le [labo numérique](labo.qmd#contraintes) reprend cette figure avec des valeurs : tapez $\tens{\sigma}$ en kPa, tournez la facette, lisez $\sigma_n$, $\tau$, $\sigma_I$, $\sigma_{II}$ et $\sigma_{VM}$.
 :::
 
-## Directions principales
+## Directions principales [en partie vu]{.etiquette .partiel}
 
 Comme $\tens{\sigma}$ est **symétrique**, on peut toujours trouver une base orthonormée $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ dans laquelle il n'a **plus de terme hors diagonale** :
 
@@ -244,7 +351,7 @@ où $\theta_I$ est l'angle de $\vect{E}_I$ avec $\vect{e}_x$ ; $\vect{E}_{II}$ l
 On numérote les deux contraintes principales du plan de sorte que $\sigma_I \ge \sigma_{II}$. Mais un état de contraintes planes ($\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$) a toujours une **troisième** contrainte principale, $\sigma_{III} = \sigma_{zz} = 0$, selon $\vect{e}_z$. Elle peut être la plus grande, la plus petite, ou entre les deux. Pour le cisaillement maximal et pour von Mises, il faut toujours tenir compte des **trois**.
 :::
 
-## Cercle de Mohr et rupture
+## Cercle de Mohr et rupture [nouveau]{.etiquette .neuf}
 
 Le cercle de Mohr représente, dans un plan $(\sigma_n, \tau)$, **toutes les facettes** passant par un point : chaque facette donne un point, sa contrainte normale en abscisse, son cisaillement en ordonnée.
 
@@ -348,7 +455,7 @@ positif à l'extérieur du cercle de diamètre $[b, a]$, négatif à l'intérieu
 Les bords correspondent à $n_1 = 0$, $n_2 = 0$ ou $n_3 = 0$ : ce sont les facettes qui **contiennent** une direction principale. Par exemple, les facettes qui contiennent $\vect{E}_3 = \vect{e}_z$ (perpendiculaires au plan $(x, y)$) décrivent, dans le TD 1, le cercle construit sur $[\sigma_2, \sigma_1]$ : c'est le cercle de Mohr du plan, tracé plus haut. Les autres facettes remplissent l'intérieur de la zone. Si deux contraintes principales sont égales, un petit cercle se réduit à un point ; si les trois le sont (pression), toute la zone se réduit à un point : aucun cisaillement, sur aucune facette.
 :::
 
-## La contrainte de von Mises
+## La contrainte de von Mises [en partie vu]{.etiquette .partiel}
 
 Les logiciels de simulation affichent souvent une seule « carte de contrainte » : la **contrainte équivalente de von Mises**
 
@@ -372,7 +479,7 @@ $\sigma_{VM}$ indique **où** les contraintes (de cisaillement) sont fortes, mai
 Ce n'est **pas un critère universel de rupture** des tissus. Le critère de von Mises a été construit pour la plasticité des métaux, matériaux isotropes qui ne sont pas sensibles à la pression. Un tissu fibreux rompt surtout lorsque ses **fibres** sont trop étirées (une direction particulière), l'os casse plus facilement en traction qu'en compression, un tissu mou peut être lésé par une compression prolongée. Une carte de von Mises est un bon point de départ ; elle ne remplace pas les contraintes principales ni une loi de rupture adaptée au tissu.
 :::
 
-## Quand la contrainte varie d'un point à l'autre : les cartographies {#cartographies}
+## Quand la contrainte varie d'un point à l'autre : les cartographies [nouveau]{.etiquette .neuf} {#cartographies}
 
 Jusqu'ici, l'état de contrainte était le même partout (homogène). Dans un organe, il varie d'un point à l'autre : $\tens{\sigma}(\vect{x})$ est un **champ**. On le représente par une **cartographie** : on choisit **une** composante (ou une grandeur comme $\sigma_{VM}$) et on colore chaque point selon sa valeur. Choisir quoi afficher, c'est déjà interpréter.
 
@@ -462,12 +569,25 @@ Pas sur les faces normales aux axes, mais **oui** sur les facettes inclinées : 
 La plus grosse : $\sigma_{\theta\theta} \approx p\,r_i/h$ est **deux fois plus grande**. C'est l'un des mécanismes qui font qu'un anévrisme, une fois formé, tend à continuer de se dilater — avec l'affaiblissement de la paroi elle-même (dégradation de l'élastine et du collagène).
 :::
 
-::: {.callout-tip}
-## Pour s'entraîner
-[TD 1 — le tendon d'Achille et la facette inclinée](entrainement/td1-contraintes.qmd) ; [TD 4 — l'artère sous pression](entrainement/td4-artere.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## Que vaut la contrainte de von Mises dans un tissu soumis à une pression uniforme ?
 Zéro : les trois contraintes principales sont égales à $-p$. Pourtant le tissu est comprimé — d'où l'intérêt de regarder aussi les contraintes principales.
 :::
+
+:::: {.suite}
+::: {}
+**S'entraîner**
+
+[TD 1 — le tendon d'Achille et la facette inclinée](entrainement/td1-contraintes.qmd) ; [TD 4 — l'artère sous pression](entrainement/td4-artere.qmd)
+:::
+::: {}
+**Revoir la séance**
+
+[Diaporama de la séance 1](../mecencli-slides/seance-1.qmd)
+:::
+::: {.ensuite}
+**Ensuite : [3. Déformations](03-deformations.qmd)**
+
+On connaît les efforts à l'intérieur de la matière. Comment change-t-elle de forme ?
+:::
+::::

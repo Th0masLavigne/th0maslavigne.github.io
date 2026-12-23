@@ -33,6 +33,7 @@ format:
     hash-type: number
     menu:
       numbers: true
+    pdf-max-pages-per-slide: 1 # PDF export: one page per slide (../mecencli/tools/export_pdf.py)
     chalkboard: false          # the chalkboard layer would block the interactive figures
     # Phones: reveal.js switches by itself to its "scroll view" under 435 px of width
     # (portrait phone), and back to slides in landscape: the layout jumped at each
@@ -63,13 +64,16 @@ format:
             var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
             var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
               "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-              "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+              "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
               "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
             window.MW_DEFER_START = true;
             files.forEach(function (f, i) {
               var s = document.createElement("script");
               s.src = base + f; s.async = false;
-              if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+              if (i === files.length - 1) s.onload = function () {
+                if (window.MW && window.MW.start) window.MW.start();
+                if (window.MW && /print-pdf/.test(location.search)) window.MW.printState();   // PDF export
+              };
               document.body.appendChild(s);
             });
           })();
@@ -116,6 +120,12 @@ format:
               Reveal.on("ready", go); Reveal.on("slidechanged", function (e) { run(e.currentSlide); });
               if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
               go();
+              // print view (PDF export): every slide is on the page, not only the current one
+              if (/print-pdf/.test(location.search)) {
+                var all = function () { document.querySelectorAll(".reveal .slides section.slide").forEach(run); };
+                Reveal.on("pdf-ready", all);
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(all, 300); });
+              }
             }
             start();
           })();
@@ -172,6 +182,25 @@ format:
               sw.appendChild(el);
             });
             if (deck) nav.appendChild(sw);
+            // PDF of the deck, made when the site is published (../mecencli/tools/export_pdf.py);
+            // without it (local preview), the print view of the deck opens (then: Print → Save as PDF)
+            if (deck) {
+              var pdf = document.createElement("a");
+              pdf.className = "retour-cours pdf-deck";
+              pdf.href = path.replace(/mecencli-slides\/.*$/, "mecencli/pdf/mecencli-" + (isEn ? "en-" : "") + deck + ".pdf");
+              pdf.setAttribute("download", "");
+              pdf.textContent = "PDF";
+              pdf.title = isEn ? "Download these slides as a PDF" : "Télécharger ce diaporama en PDF";
+              pdf.addEventListener("click", function (e) {
+                if (pdf.dataset.ok) return;
+                e.preventDefault();
+                fetch(pdf.href, { method: "HEAD" }).then(function (r) {
+                  if (!r.ok) throw 0;
+                  pdf.dataset.ok = "1"; pdf.click();
+                }).catch(function () { window.open(path + "?print-pdf"); });
+              });
+              nav.appendChild(pdf);
+            }
             (document.querySelector(".reveal") || document.body).appendChild(nav);
           })();
           </script>

@@ -18,7 +18,7 @@ crossref:
   eq-prefix: "éq."
 format:
   html:
-    css: assets/meca-widgets.css
+    css: [assets/meca-widgets.css, assets/meca-visuels.css, assets/meca-print.css]
     # Notations shared by all pages (vectors, tensors), usable in $…$ everywhere,
     # including headings and the table of contents. Defined in the MathJax
     # configuration so that they are known before anything is typeset.
@@ -48,8 +48,8 @@ format:
             var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
             var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
               "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-              "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
-              "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "mobile.js"];
+              "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+              "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
             window.MW_DEFER_START = true;
             files.forEach(function (f, i) {
               var s = document.createElement("script");

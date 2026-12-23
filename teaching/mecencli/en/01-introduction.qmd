@@ -6,6 +6,10 @@ description: "Why study biomechanics, from the material point to the continuum, 
 lightbox: auto
 ---
 
+::: {.question-chapitre}
+**The question.** A tissue is made of cells, fibres and water. How can we describe it without following every cell?
+:::
+
 ::: {.objectifs}
 By the end of this chapter, you can:
 
@@ -40,12 +44,12 @@ Understanding their mechanics helps to:
 - **train for medical procedures**: realistic simulators;
 - **understand biology**: the role of the microstructure (collagen, muscle fibres) and **remodelling**, that is, the way cells sense and modify their mechanical environment.
 
-::: {.galerie layout-ncol="4"}
-![Diagnose: normal aorta and abdominal aortic aneurysm.](../images/intro/aorte-anevrisme-en.svg){fig-alt="Normal abdominal aorta, about 2 cm in diameter, and aorta dilated by an aneurysm, more than 3 cm" loading="lazy"}
+::: {.galerie .grande layout-ncol="2"}
+![Diagnose: normal aorta and abdominal aortic aneurysm. *Computer-generated image; anatomy after [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*](../images/intro/aorte-anevrisme-en.svg){fig-alt="Normal abdominal aorta, about 2 cm in diameter, and aorta dilated by an aneurysm, more than 3 cm" loading="lazy"}
 
-![Treat: simulate before intervening. Mesh of an aneurysm wall, coloured by $\sigma_{\theta\theta}$.](../images/intro/simulation-maillage.svg){fig-alt="Finite element mesh of the wall of a dilated vessel under pressure: the hoop stress is largest at the dilatation" loading="lazy"}
+![Treat: simulate before intervening. Mesh of an aneurysm wall (cut open, seen from inside), coloured by $\sigma_{\theta\theta}$.](../images/intro/simulation-maillage.svg){fig-alt="Finite element mesh of the wall of a dilated vessel under pressure: the hoop stress is largest at the dilatation" loading="lazy"}
 
-![Understand injuries: a long bone in bending breaks on the tension side.](../images/intro/fracture-flexion-en.svg){fig-alt="Long bone on two supports loaded at mid-span: compressed at the top, stretched at the bottom, a crack starts from the bottom" loading="lazy"}
+![Understand injuries: a long bone in bending breaks on the tension side. *Computer-generated image; femur after [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*](../images/intro/fracture-flexion-en.svg){fig-alt="Femur on two supports loaded at mid-span: compressed at the top, stretched at the bottom. A crack starts from the bottom and splits into two branches towards the top" loading="lazy"}
 
 ![Replace: a graft grown in a bioreactor. *Aoki et al., [Sci. Rep., 2019](https://doi.org/10.1038/s41598-019-48450-4), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/greffe.jpg){fig-alt="Graft in a bioreactor" loading="lazy"}
 :::
@@ -54,8 +58,8 @@ Understanding their mechanics helps to:
 
 At rest, the collagen fibres of skin are **crimped** and oriented in all directions; when the tissue is stretched, they uncrimp, become taut and **align** with the load. This is the origin of the J-shaped curve… and of a behaviour that **depends on the direction**. In the myocardium, the fibre orientation rotates through the thickness of the wall; and under load, cells **remodel** their environment.
 
-::: {.galerie layout-ncol="3"}
-![Collagen fibres of skin at rest: wavy, in all directions.](../images/intro/collagene-repos.svg){fig-alt="Network of wavy fibres oriented in all directions" loading="lazy"}
+::: {.galerie layout="[[1,1,1],[1,1,1.9]]"}
+![Collagen fibres of skin at rest: wavy, in all directions. *Computer-generated image, in the style of electron microscopy*](../images/intro/collagene-repos.svg){fig-alt="Network of wavy fibres oriented in all directions" loading="lazy"}
 
 ![Stretched skin under multiphoton microscopy: the fibres become taut. *Bancelin et al., [Sci. Rep., 2015](https://doi.org/10.1038/srep17635), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/peau-shg-etirement.gif){fig-alt="Stretched skin observed under multiphoton microscopy" loading="lazy"}
 
@@ -65,7 +69,7 @@ At rest, the collagen fibres of skin are **crimped** and oriented in all directi
 
 ![Myocardium: the orientation distribution changes with strain. *Tueni et al., [Sci. Rep., 2020](https://doi.org/10.1038/s41598-020-76820-w), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (excerpt)*](../images/intro/myocarde-distribution.png){fig-alt="Orientation distributions for strains from 0 to 44 %" loading="lazy"}
 
-![Remodelling: under load, the cells reorganise the collagen fibres.](../images/intro/remodelage-en.svg){fig-alt="Two squares of tissue: at rest, disordered fibres and round cells; under load, fibres and cells aligned with the load" loading="lazy"}
+![Remodelling: under load, the cells reorganise the collagen fibres.](../images/intro/remodelage-en.svg){fig-alt="Two views of a tissue: at rest, disordered fibres and star-shaped cells; under load, elongated cells and fibres aligned with the load" loading="lazy"}
 :::
 
 Mechanics does not describe every fibre: it **averages** them into the properties of a **continuum** — which becomes nonlinear and anisotropic ([chapter 6](06-comportement.qmd)).
@@ -99,7 +103,7 @@ In **continuum mechanics**, one follows the **deformation of a three-dimensional
 
 [The guiding idea of the course: like a spring $F = k\,x$, but in three dimensions.]{.mw-flow-cap}
 
-## What is a continuum?
+## What is a continuum? [partly seen]{.etiquette .partiel}
 
 A continuum is a medium in which **matter fills all the space it occupies**. But living matter is full of "holes" (pores, cells, vessels…). What should we do?
 
@@ -107,9 +111,9 @@ A continuum is a medium in which **matter fills all the space it occupies**. But
 - **small, invisible** holes are part of the material: they are "averaged" into its properties.
 
 ::: {.galerie layout-ncol="2"}
-![Lung in cross-section: bronchi and vessels, a few millimetres wide, are **boundaries**.](../images/intro/poumon-coupe-en.svg){fig-alt="Cross-section of a lung: a tissue pierced by bronchi and vessels a few millimetres wide" loading="lazy"}
+![Lung in cross-section: bronchi and vessels, a few millimetres wide, are **boundaries**. *Computer-generated image*](../images/intro/poumon-coupe-en.svg){fig-alt="Cross-section of a lung: a tissue pierced by bronchi and vessels a few millimetres wide" loading="lazy"}
 
-![Cortical bone: microscopic pores, **averaged**… that widen with age. *Schematic after Zebaze et al., [The Lancet, 2010](https://doi.org/10.1016/S0140-6736(10)60320-0)*](../images/intro/os-pores-en.svg){fig-alt="Cross-sections of cortical bone of a young adult and an elderly person: in the elderly person, the pores are larger and more numerous, especially near the marrow cavity" loading="lazy"}
+![Cortical bone: microscopic pores, **averaged**… that widen with age. *Computer-generated image, after Zebaze et al., [The Lancet, 2010](https://doi.org/10.1016/S0140-6736(10)60320-0)*](../images/intro/os-pores-en.svg){fig-alt="Cross-sections of cortical bone of a young adult and an elderly person: in the elderly person, the pores are larger and more numerous, especially near the marrow cavity" loading="lazy"}
 :::
 
 Where is the limit between small and large? This is the question of the **representative volume element** (RVE): the small cube of material that plays the role of the "point" of point mechanics.
@@ -121,9 +125,9 @@ Take **cardiac muscle** (the myocardium) as an example: it can be looked at on t
 ::: {.galerie layout-ncol="3"}
 ![Organ: the heart wall, $L \sim$ cm. *Blausen.com staff, [Medical gallery of Blausen Medical 2014](https://en.wikiversity.org/wiki/WikiJournal_of_Medicine/Medical_gallery_of_Blausen_Medical_2014), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)*](../images/intro/coeur-paroi.jpg){fig-alt="Illustration of the heart wall" loading="lazy"}
 
-![Fibre bundles, $d \sim 200$ µm. *Schematic after Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](../images/intro/coeur-faisceaux-en.svg){fig-alt="Cross-section of the myocardium: polygonal cells grouped in bundles separated by connective tissue" loading="lazy"}
+![Fibre bundles, $d \sim 200$ µm. *Computer-generated image (haematoxylin and eosin stain), after Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](../images/intro/coeur-faisceaux-en.svg){fig-alt="Cross-section of the myocardium: polygonal cells grouped in bundles separated by connective tissue" loading="lazy"}
 
-![Cells (cardiomyocytes), $\ell \sim 10$ µm in diameter. *Schematic after Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](../images/intro/coeur-cardiomyocytes-en.svg){fig-alt="Elongated, striated cardiomyocytes joined end to end by intercalated discs" loading="lazy"}
+![Cells (cardiomyocytes), $\ell \sim 10$ µm in diameter. *Computer-generated image (haematoxylin and eosin stain), after Kanzaki et al., [Circulation, 2010](https://doi.org/10.1161/CIRCULATIONAHA.110.979815)*](../images/intro/coeur-cardiomyocytes-en.svg){fig-alt="Elongated, striated cardiomyocytes joined end to end by intercalated discs" loading="lazy"}
 :::
 
 If we choose a cube of intermediate size $d$ (here, that of a bundle) such that
@@ -183,3 +187,16 @@ No: a hole visible on the scale of the body (a cavity, a vascular lumen) is trea
 ## Why do we need a constitutive law in addition to equilibrium?
 Equilibrium relates the **forces** to one another, kinematics describes the **displacements**. Nothing yet tells how a given material responds to a strain: this is the role of the constitutive law, the equivalent of the stiffness $k$ of the spring.
 :::
+
+:::: {.suite}
+::: {}
+**Review the session**
+
+[Slides of session 1](../../mecencli-slides/en/seance-1.qmd)
+:::
+::: {.ensuite}
+**Next: [2. Stresses](02-contraintes.qmd)**
+
+We know what a "point" of tissue is. We now need to describe the loads it carries.
+:::
+::::

@@ -5,7 +5,7 @@ title-image: "resources/images/titre-seance-4.png"
 description: "Diaporama de la séance 4 du cours MECENCLI : lire une courbe d'essai, élasticité linéaire et symétries, viscoélasticité, hyperélasticité, fibres, contraintes résiduelles, croissance et remodelage."
 format:
   revealjs:
-    footer: "MECENCLI · Séance 4 · Lois de comportement, croissance et remodelage"
+    footer: "MECENCLI · Séance 4 · Comportement, croissance"
 ---
 
 ## Objectifs de la séance {data-menu-title="Objectifs"}
@@ -51,6 +51,24 @@ format:
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="Les quatre séances">
+  <div class="etape fait"><img src="../mecencli/images/cartes/2.svg" alt=""><b>Séance 1</b><span>Contraintes</span></div>
+  <div class="etape fait"><img src="../mecencli/images/cartes/3.svg" alt=""><b>Séance 2</b><span>Déformations</span></div>
+  <div class="etape fait"><img src="../mecencli/images/cartes/4.svg" alt=""><b>Séance 3</b><span>Petites transformations, problème mécanique</span></div>
+  <div class="etape ici"><img src="../mecencli/images/cartes/6.svg" alt=""><b>Séance 4</b><span>Comportement, croissance</span></div>
+</div>
+```
+
+## Du métal au tissu {.figure data-menu-title="1 · Figure : métal et tissu"}
+
+::: {.meca widget="pont-metal-tissu"}
+:::
+
+::: {.notes}
+En décembre : la courbe de traction du métal. Tirer jusqu'à la zone de plasticité, demander où va la pente de chaque courbe, puis relâcher : le métal garde une déformation permanente, le tissu revient par un autre chemin.
+:::
+
 ## Avant les modèles : lire une courbe {data-menu-title="1 · Lire une courbe"}
 
 | Question | Si oui… | Sur la courbe | Exemple |
@@ -69,7 +87,7 @@ format:
 :::
 :::
 
-## Élasticité linéaire : la loi de Hooke {data-menu-title="2 · Hooke"}
+## Élasticité linéaire : la loi de Hooke [en partie vu]{.etiquette .partiel} {data-menu-title="2 · Hooke"}
 
 ::: {.columns .v-center}
 ::: {.column width="55%"}
@@ -105,12 +123,16 @@ $\mathbb{C}$ s'écrit dans la **base du matériau** (fibres, couches, axe de l'o
 :::
 :::
 
+::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 44 à 46 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+:::
+
 ## Les symétries du matériau {.figure data-menu-title="2 · Figure : symétries"}
 
 ::: {.meca widget="symetries-materiau"}
 :::
 
-## Le temps compte : viscoélasticité {data-menu-title="3 · Viscoélasticité"}
+## Le temps compte : viscoélasticité [en partie vu]{.etiquette .partiel} {data-menu-title="3 · Viscoélasticité"}
 
 ::: {.columns}
 ::: {.column width="31%"}
@@ -155,10 +177,12 @@ charge–décharge : une **boucle** = énergie dissipée ; plus **raide** si on 
 :::
 
 ::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 60 à 66 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+
 Même code couleur que les figures du cours : vert = force (contrainte) imposée, orange = déplacement (déformation) imposé, rouge = ce qu'on mesure.
 :::
 
-## Le fluage de Kelvin–Voigt {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : fluage"}
+## Le fluage de Kelvin–Voigt [déjà vu]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : fluage"}
 
 ::: {.etapes}
 ::: {}
@@ -198,6 +222,10 @@ $$\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0, \qquad \varepsilon(0) = 0$$
 [63 % au bout de $\tau$, 95 % au bout de $3\tau$.]{.craie-jaune} Maxwell (en série) s'écoule sans fin ; Zener ($E_\infty$ ∥ Maxwell) reproduit fluage, relaxation **et** hystérésis.
 :::
 :::
+:::
+
+::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 68 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
 :::
 
 ## Fluage, relaxation, hystérésis {.figure data-menu-title="3 · Figure : viscoélasticité"}
@@ -285,12 +313,17 @@ $$\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[e^{k_2\,(\
 :::
 :::
 
+```{=html}
+<img class="picto-plan" src="../mecencli/images/cartes/7.svg" alt="">
+```
+
 ## Remodelage osseux : la loi de Wolff {data-menu-title="5 · Wolff"}
 
 ::: {.columns .v-center}
 ::: {.column width="45%"}
 ```{=html}
 <img class="dessin" src="../mecencli/images/femur-travees.svg" alt="Extrémité supérieure du fémur : travées de compression et de traction qui se croisent à angle droit">
+<span class="source">image de synthèse ; fémur : BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0)</span>
 ```
 :::
 ::: {.column width="50%"}
@@ -469,8 +502,16 @@ Croissance, remodelage
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc .mt-20}
 ![](resources/images/qr-td.png)
 
 [Pour s'entraîner : [TD 5](../mecencli/entrainement/td5-identification.qmd) (identifier une loi de comportement), [TD 6](../mecencli/entrainement/td6-concentration.qmd) (la vis dans l'os)]{.font-bold}<br>[[Chapitre 6](../mecencli/06-comportement.qmd) et [chapitre 7](../mecencli/07-croissance-remodelage.qmd) du support en ligne]{.petit .muted}
 :::
+
+::: {.prochaine}
+[Le parcours est terminé]{.prochaine-titre}
+
+À vous : les six TD et le labo numérique reprennent chaque étape avec des nombres.
+:::
+:::::

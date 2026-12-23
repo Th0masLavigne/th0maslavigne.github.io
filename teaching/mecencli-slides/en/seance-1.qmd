@@ -56,6 +56,15 @@ The online course covers everything said here, with interactive figures. The "on
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="The four sessions">
+  <div class="etape ici"><img src="../../mecencli/images/cartes/2.svg" alt=""><b>Session 1</b><span>Stresses</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/3.svg" alt=""><b>Session 2</b><span>Strains</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/4.svg" alt=""><b>Session 3</b><span>Small transformations, mechanical problem</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/6.svg" alt=""><b>Session 4</b><span>Constitutive laws, growth</span></div>
+</div>
+```
+
 <!-- =====================================================================
      1. WHY BIOMECHANICS?
      Figures: original drawings (images/intro/*.svg, see
@@ -77,6 +86,7 @@ bone · teeth · calcified cartilage
 ```{=html}
 <figure class="photo">
   <img src="../../mecencli/images/intro/corps-tissus-en.svg" alt="The human body: stiff tissues in blue (bone, teeth), soft tissues in red (brain, liver, vessels, muscle, tendon, skin)">
+  <figcaption><span class="source">computer-generated image; anatomy: BodyParts3D 4.0, © The Database Center for Life Science, DBCLS (CC BY 4.0)</span></figcaption>
 </figure>
 ```
 
@@ -120,7 +130,7 @@ A **J-shaped** curve: very compliant at first, then stiffer and stiffer, up to f
 <div class="cartes-photo">
   <div class="carte-photo">
     <div class="visuel"><img src="../../mecencli/images/intro/aorte-anevrisme-en.svg" alt="Normal aorta and aorta with an abdominal aneurysm"></div>
-    <div class="texte"><span class="carte-titre">Diagnose</span><span class="carte-ligne">a disease changes shape and stiffness: aneurysm, fibrosis, palpation, elastography</span></div>
+    <div class="texte"><span class="carte-titre">Diagnose</span><span class="carte-ligne">a disease changes shape and stiffness: aneurysm, fibrosis, palpation, elastography</span><span class="source">computer-generated, after BodyParts3D 4.0, © DBCLS (CC BY 4.0)</span></div>
   </div>
   <div class="carte-photo r">
     <div class="visuel"><img src="../../mecencli/images/intro/simulation-maillage.svg" alt="Finite-element mesh of an aneurysm wall, coloured by the circumferential stress"></div>
@@ -128,7 +138,7 @@ A **J-shaped** curve: very compliant at first, then stiffer and stiffer, up to f
   </div>
   <div class="carte-photo">
     <div class="visuel"><img src="../../mecencli/images/intro/fracture-flexion-en.svg" alt="Long bone in bending: compressed on top, stretched at the bottom, the crack starts on the tension side"></div>
-    <div class="texte"><span class="carte-titre">Understand injuries</span><span class="carte-ligne">fractures, ruptures, impacts, pressure ulcers: mechanisms and prevention</span></div>
+    <div class="texte"><span class="carte-titre">Understand injuries</span><span class="carte-ligne">fractures, ruptures, impacts, pressure ulcers: mechanisms and prevention</span><span class="source">computer-generated, after BodyParts3D 4.0, © DBCLS (CC BY 4.0)</span></div>
   </div>
   <div class="carte-photo r">
     <div class="visuel">
@@ -160,7 +170,7 @@ A **J-shaped** curve: very compliant at first, then stiffer and stiffer, up to f
       <img src="../../mecencli/images/intro/collagene-faisceaux.svg" alt="Bundles of wavy collagen fibrils">
       <img src="../../mecencli/images/intro/collagene-repos.svg" alt="Wavy collagen fibres, in all directions">
     </div>
-    <figcaption><span class="photo-texte">wavy collagen fibres, in all directions</span></figcaption>
+    <figcaption><span class="photo-texte">wavy collagen fibres, in all directions</span><span class="source">computer-generated image</span></figcaption>
   </figure>
   <figure class="photo">
     <span class="photo-titre">During stretching</span>
@@ -228,6 +238,10 @@ We do not describe each fibre: we **average** them into the properties of a **co
 <iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace's law, stress maps
 :::
 :::
+
+```{=html}
+<img class="picto-plan" src="../../mecencli/images/cartes/1.svg" alt="">
+```
 
 ## How is it different from point mechanics? {data-menu-title="2 · Point / continuum"}
 
@@ -322,11 +336,11 @@ We do not describe each fibre: we **average** them into the properties of a **co
 <div class="photos c2">
   <figure class="photo">
     <img src="../../mecencli/images/intro/poumon-coupe-en.svg" alt="Lung section: bronchi and vessels">
-    <figcaption><span class="photo-texte">lung section: bronchi and vessels, a few millimetres wide</span></figcaption>
+    <figcaption><span class="photo-texte">lung section: bronchi and vessels, a few millimetres wide</span><span class="source">computer-generated image</span></figcaption>
   </figure>
   <figure class="photo">
     <img src="../../mecencli/images/intro/os-pores-en.svg" alt="Sections of cortical bone of a young adult and of an elderly person: the pores grow larger">
-    <figcaption><span class="photo-texte">cortical bone: microscopic pores, which grow larger with age</span><span class="source">sketch after Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">cortical bone: microscopic pores, which grow larger with age</span><span class="source">computer-generated image, after Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
   </figure>
 </div>
 ```
@@ -418,13 +432,13 @@ On the board: draw an organ (a "potato") with a cavity (boundary) and pores (ave
   <figure class="photo">
     <span class="echelle">bundles: d ~ 200 µm</span>
     <img src="../../mecencli/images/intro/coeur-faisceaux-en.svg" alt="Section of the myocardium: cells grouped in bundles">
-    <figcaption><span class="photo-texte">bundles of fibres</span><span class="source">sketch after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">bundles of fibres</span><span class="source">computer-generated image, after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
   </figure>
   <div class="fleche">→</div>
   <figure class="photo">
     <span class="echelle">cells: ℓ ~ 10 µm</span>
     <img src="../../mecencli/images/intro/coeur-cardiomyocytes-en.svg" alt="Elongated cardiomyocytes, linked by intercalated discs">
-    <figcaption><span class="photo-texte">cardiomyocytes</span><span class="source">sketch after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">cardiomyocytes</span><span class="source">computer-generated image, after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
   </figure>
 </div>
 ```
@@ -485,7 +499,11 @@ Only what is small compared with the RVE is averaged. A cavity, a vascular lumen
 :::
 :::
 
-## The stress vector {.tableau background-color="#17352a" data-menu-title="3 · On the board: T"}
+```{=html}
+<img class="picto-plan" src="../../mecencli/images/cartes/2.svg" alt="">
+```
+
+## The stress vector [seen before]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · On the board: T"}
 
 ::: {.etapes}
 ::: {}
@@ -524,7 +542,7 @@ A small **facet** $\mathrm{d}S$, identified by its **normal** $\vect{n}$: [perpe
 :::
 
 ::: {.fragment fragment-index=3}
-[$$\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad \text{(in Pa = N/m²)}$$]{.craie-verte}
+[$$\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad (\text{in Pa} = \text{N/m}^2)$$]{.craie-verte}
 :::
 
 ::: {.fragment fragment-index=4}
@@ -540,10 +558,12 @@ Cauchy: $\vect{T}$ depends **linearly** on $\vect{n}$
 :::
 
 ::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 8 to 20 of the PDF). Let the students give the answer before writing it.
+
 On the board: draw the axes, the cut potato, the facet dS, the normal n (unit: otherwise T would depend on the "length" of n), dF, then T = dF/dS and T = σ·n. Stress the point: the material feels the stress, not the force.
 :::
 
-## Reading the matrix: the faces of a cube {.tableau background-color="#17352a" data-menu-title="3 · On the board: columns"}
+## Reading the matrix: the faces of a cube [seen before]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · On the board: columns"}
 
 ::: {.etapes}
 ::: {}
@@ -601,13 +621,27 @@ It **picks out the first column**: [$\sigma_{xx}$ = **normal** part]{.craie-jaun
 :::
 :::
 
+::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 21 and 22 of the PDF). Let the students give the answer before writing it.
+:::
+
+## What orders of magnitude? {data-menu-title="3 · Orders of magnitude"}
+
+```{=html}
+<img class="echelle-contraintes" src="../../mecencli/images/echelle-contraintes-en.svg" alt="Stresses in tissues, from 10 kPa to 100 MPa: blood pressure, pressure on the skin, aortic wall, Achilles tendon, failure of bone">
+```
+
+::: {.fragment .thread}
+The wall of the aorta is **six to twelve times** more loaded than the blood it contains. Why? Answer with Laplace's law, at the end of the session.
+:::
+
 ## Loading the square {.figure data-menu-title="3 · Figure: loading the square"}
 
 ::: {.meca widget="contraintes-2d"}
 Drag the right-hand arrow to the right: only $\sigma_{xx}$ lights up. Upwards: $\sigma_{yx}$… and the top and bottom faces get loaded **by themselves**.
 :::
 
-## Why the stress tensor is symmetric {.tableau background-color="#17352a" data-menu-title="3 · On the board: symmetry"}
+## Why the stress tensor is symmetric [seen before]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · On the board: symmetry"}
 
 ::: {.etapes}
 ::: {}
@@ -660,7 +694,11 @@ $$(\sigma_{yx}\,\mathrm{d}y)\,\mathrm{d}x - (\sigma_{xy}\,\mathrm{d}x)\,\mathrm{
 :::
 :::
 
-## Four states of stress {.tableau background-color="#17352a" data-menu-title="3 · On the board: states"}
+::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 19 of the PDF). Let the students give the answer before writing it.
+:::
+
+## Four states of stress [seen before]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · On the board: states"}
 
 ```{=html}
 <svg viewBox="0 0 1760 420" width="100%">
@@ -705,25 +743,35 @@ $$(\sigma_{yx}\,\mathrm{d}y)\,\mathrm{d}x - (\sigma_{xy}\,\mathrm{d}x)\,\mathrm{
 uniaxial tension
 
 $\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+
+[a tendon pulled by its muscle]{.note-craie}
 :::
 ::: {.fragment fragment-index=2}
 pure shear
 
 $\tens{\sigma} = \begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}$
+
+[the skin over the sacrum when the patient slides (with pressure)]{.note-craie}
 :::
 ::: {.fragment fragment-index=3}
-equibiaxial (skin)
+equibiaxial
 
 $\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+
+[the pericardium, stretched skin]{.note-craie}
 :::
 ::: {.fragment fragment-index=4}
 [fluid pressure]{.craie-bleue}
 
 $\tens{\sigma} = -p\,\Id$
+
+[roughly, the nucleus of a healthy disc]{.note-craie}
 :::
 :::
 
 ::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 24 to 27 of the PDF). Let the students give the answer before writing it.
+
 For each one: write σ, compute T(e_x) and T(e_y). Tension: T(e_y) = 0, free lateral faces. Shear: stress vectors in the plane of the faces. Biaxial: membranes (skin, pericardium). Pressure: T = −p n on every facet (fluid at rest).
 :::
 
@@ -751,7 +799,11 @@ For each one: write σ, compute T(e_x) and T(e_y). Tension: T(e_y) = 0, free lat
 :::
 :::
 
-## A facet at 45° in uniaxial tension {.tableau background-color="#17352a" data-menu-title="4 · On the board: 45°"}
+```{=html}
+<img class="picto-plan" src="../../mecencli/images/cartes/facette.svg" alt="">
+```
+
+## A facet at 45° in uniaxial tension [seen before]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="4 · On the board: 45°"}
 
 ::: {.etapes}
 ::: {}
@@ -807,10 +859,12 @@ A "pure" tension gives **shear** on inclined facets — maximal at 45°, equal t
 :::
 
 ::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 90 to 93 of the PDF). Let the students give the answer before writing it.
+
 Do the full calculation. Then the converse case: in pure shear, on the facet at 45°, T = τ n (purely normal!). The next figure rotates θ.
 :::
 
-## Rotating the facet {.figure .scrollable data-menu-title="4 · Figure: facet and Mohr"}
+## Rotating the facet {.figure data-menu-title="4 · Figure: facet and Mohr"}
 
 ::: {.meca widget="contraintes-2d" facette="oui" mohr="oui"}
 Rotate the normal (yellow dot): $\tens{\sigma}\cdot\vect{n}$ updates, the point $(\sigma_n, \tau)$ travels around **Mohr's circle**. "Principal directions": a facet with no shear.
@@ -1031,7 +1085,11 @@ Example drawn to scale: σ1 = 25, σ2 = −5, σ3 = −20 kPa (tension and compr
 :::
 :::
 
-## The von Mises stress {data-menu-title="5 · von Mises"}
+```{=html}
+<img class="picto-plan" src="../../mecencli/images/cartes/laplace.svg" alt="">
+```
+
+## The von Mises stress [partly seen]{.etiquette .partiel} {data-menu-title="5 · von Mises"}
 
 The "stress map" of software packages: **one** positive value per point, computed from the three principal stresses.
 
@@ -1081,6 +1139,8 @@ It is **not** a failure criterion for tissues: overstretched fibres, bone weaker
 :::
 
 ::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 52 and 53 of the PDF). Let the students give the answer before writing it.
+
 Compute the three values with them. Tension: $\sigma_I = \sigma$, the other two zero, so $\sigma_{VM} = \sigma$; same in compression. Pure shear: $\sigma_I = \tau$, $\sigma_{II} = -\tau$, $\sigma_{III} = 0$, so $\sigma_{VM} = \sqrt{3}\,\tau$. Pressure: the three principal stresses are equal, all the differences vanish. Beware: an equal compression in the plane only ($\sigma_{zz} = 0$) does **not** give zero. Question of chapter 2 online: von Mises under uniform pressure.
 :::
 
@@ -1269,8 +1329,16 @@ Artery
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc}
 ![](../resources/images/qr-td-en.png)
 
 [Practice: [Exercise 1](../../mecencli/en/entrainement/td1-contraintes.qmd) (the Achilles tendon), [Exercise 4](../../mecencli/en/entrainement/td4-artere.qmd) (the artery under pressure)]{.font-bold}<br>[[Chapter 1](../../mecencli/en/01-introduction.qmd) and [chapter 2](../../mecencli/en/02-contraintes.qmd) of the online course]{.petit .muted}
 :::
+
+::: {.prochaine}
+[Next session]{.prochaine-titre}
+
+How does a tissue change its shape? A square of material is enough: $\tens{F}$, then $\tens{C}$.
+:::
+:::::

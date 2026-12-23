@@ -185,8 +185,7 @@ def visco_hyst(lang="fr"):
                else "Hysteresis: loading and unloading form a loop, stiffer when going faster")
 
 if __name__ == "__main__":
-    for lang, suf in (("fr", ""), ("en", "-en")):
-        save(COURSE, f"femur-travees{suf}.svg", femur(lang))
+    # femur-travees.svg is now a realistic image: see illustrations.py (femur() above is the former line drawing)
     for name, fn in (("hooke-traction.svg", hooke), ("sym-iso.svg", sym_iso), ("sym-isotrans.svg", sym_isotrans),
                      ("sym-ortho.svg", sym_ortho), ("sym-aniso.svg", sym_aniso), ("visco-fluage.svg", visco_fluage),
                      ("visco-relaxation.svg", visco_relax), ("visco-hysteresis.svg", visco_hyst)):

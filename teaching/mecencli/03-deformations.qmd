@@ -4,6 +4,10 @@ subtitle: "Décrire un changement de forme"
 description: "Configurations, transformation, déplacement, gradient de la transformation F, tenseur des dilatations C, interprétation, volume, Green-Lagrange."
 ---
 
+::: {.question-chapitre}
+**La question.** Un tissu s'étire, glisse et tourne à la fois. Comment ne mesurer que ce qui le déforme vraiment ?
+:::
+
 ::: {.objectifs}
 À la fin de ce chapitre, vous savez :
 
@@ -245,12 +249,25 @@ Pas forcément : $C_{xx} = 1$ dit seulement que sa **longueur** n'a pas changé.
 $\lambda_\theta = 11/10 = 1{,}1$, $\lambda_z = 1$, donc, sur la paroi interne, $\lambda_r \approx 1/1{,}1 \approx 0{,}91$ : la paroi s'y amincit d'environ 9 %. Le carré de l'étirement circonférentiel, $C_{\theta\theta} = 1{,}21$.
 :::
 
-::: {.callout-tip}
-## Pour s'entraîner
-[TD 2 — un patch de peau suivi par trois marqueurs](entrainement/td2-deformations.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## Pourquoi $J$ ne peut-il pas être négatif ?
 $J < 0$ voudrait dire qu'un petit volume a été « retourné » (traversé par lui-même), ce qui est physiquement impossible. $J = 0$ voudrait dire qu'il a été écrasé à volume nul.
 :::
+
+:::: {.suite}
+::: {}
+**S'entraîner**
+
+[TD 2 — un patch de peau suivi par trois marqueurs](entrainement/td2-deformations.qmd)
+:::
+::: {}
+**Revoir la séance**
+
+[Diaporama de la séance 2](../mecencli-slides/seance-2.qmd)
+:::
+::: {.ensuite}
+**Ensuite : [4. Petites transformations](04-petites-transformations.qmd)**
+
+Ces outils valent pour toutes les déformations. Ils se simplifient quand le tissu se déforme très peu.
+:::
+::::

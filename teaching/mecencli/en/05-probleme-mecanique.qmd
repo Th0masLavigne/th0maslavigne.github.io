@@ -4,6 +4,10 @@ subtitle: "What must be given to be able to solve"
 description: "Ingredients of a mechanical problem, boundary conditions (displacement or stress vector), interfaces, classical tests, measuring the properties of tissues."
 ---
 
+::: {.question-chapitre}
+**The question.** What do we need to know about an artery to predict its response to pressure?
+:::
+
 ::: {.objectifs}
 By the end of this chapter, you can:
 
@@ -30,7 +34,7 @@ A **mechanical problem** is therefore:
 4. possible **body forces**: gravity, magnetic forces…;
 5. and, implicitly, **equilibrium** $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$: the equivalent of Newton's law ([chapter 2](02-contraintes.qmd)).
 
-### The simplest behaviour: Young's modulus and Poisson's ratio {#module-young}
+### The simplest behaviour: Young's modulus and Poisson's ratio [seen before]{.etiquette .vu} {#module-young}
 
 Take the simplest case: a material that is **elastic** (it recovers its shape when unloaded), **linear** (the response is proportional to the load) and **isotropic** (the response is the same in all directions), under small strains. Pull on a bar along $x$ ($\sigma_{xx} = \sigma$, free lateral faces):
 
@@ -55,7 +59,7 @@ Most often, there are more unknowns than equilibrium equations: the problem is *
 
 In continuum mechanics, almost all problems are statically indeterminate: this is why all the ingredients above are needed.
 
-## Boundary conditions
+## Boundary conditions [partly seen]{.etiquette .partiel}
 
 ::: {.meca widget="conditions-limites"}
 :::
@@ -76,7 +80,7 @@ At each point of the boundary and **for each direction**, one imposes **either**
 
 At the interface between two **bonded** parts of a body (two tissues, an implant and bone…), the displacement $\vect{u}$ is **continuous** (no debonding) **and** the stress vector $\vect{T}$ is **continuous** (action–reaction).
 
-## Classical tests
+## Classical tests [partly seen]{.etiquette .partiel}
 
 To characterise a tissue, tests are performed whose boundary conditions create a **simple and known** stress state:
 
@@ -96,7 +100,7 @@ When the state is not homogeneous (bending, localised pressure), measuring the f
 **Try it.** In bending, $\sigma_{xx}$ changes sign across the thickness and varies along the beam. Switch to "Pressing with a rounded body": under a localised load, compression is maximal at the surface but the maximum shear is **below the surface**.
 :::
 
-## Measuring the properties of a tissue
+## Measuring the properties of a tissue [new]{.etiquette .neuf}
 
 The constitutive laws of [chapter 6](06-comportement.qmd) contain parameters ($E$, $\nu$, $c_1$, $k_1$…) that must be **measured**. Each method imposes particular boundary conditions and assumes a model to interpret the measurement.
 
@@ -160,3 +164,21 @@ A wave speed that depends on the **direction** of propagation relative to the fi
 ## Can both $u_x$ and $T_x$ be imposed on the same edge?
 No: in a given direction, it is one **or** the other. One can, however, impose $u_x$ and $T_y$ (sliding support, for example).
 :::
+
+:::: {.suite}
+::: {}
+**Practise**
+
+[Exercise 4 — the artery under pressure](entrainement/td4-artere.qmd)
+:::
+::: {}
+**Review the session**
+
+[Slides of session 3](../../mecencli-slides/en/seance-3.qmd)
+:::
+::: {.ensuite}
+**Next: [6. Constitutive laws](06-comportement.qmd)**
+
+The link between strain and stress, specific to each tissue, is still missing.
+:::
+::::

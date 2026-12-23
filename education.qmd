@@ -190,10 +190,9 @@ Intensive two-year academic program in advanced mathematics, physics, and engine
 -   [2025]{.year} **Excellent Thesis Award**, University of Luxembourg — best 10% of doctoral theses of the Faculty of Science, Technology and Medicine. [Read the news](posts/2025/2025-10-12-ETA/index.qmd)
 -   [2025]{.year} **PhD Graduation Talk**, University of Luxembourg — one of 5 graduates selected to give a pitch at the PhD graduation ceremony
 -   [2024]{.year} **Best Poster Award** (2nd place), PhD Day, Luxembourg
--   [2024]{.year} **Most Cited Paper Prize**, *Journal of Strain Analysis* (2020 paper on pantographic metamaterials). [Read the news](posts/2024/2024-02-06-Most_Cited/index.qmd)
+-   [2024]{.year} **Most Cited Paper**, *Journal of Strain Analysis* (2020 paper on pantographic metamaterials). [Read the news](posts/2024/2024-02-06-Most_Cited/index.qmd)
 -   [2022]{.year} **AFR-FNR Doctoral Fellowship** N°17013812
 -   [2022]{.year} Contrat Doctoral Spécifique Normalien (**CDSN**, ENS) — declined in favour of the AFR-FNR
--   [2021]{.year} Contribution (as intern) to the supervisor's **Société de Biomécanique Young Investigator Award**
 :::
 
 ## {{< iconify fa6-solid:screwdriver-wrench >}} Skills & Languages {.section-heading}

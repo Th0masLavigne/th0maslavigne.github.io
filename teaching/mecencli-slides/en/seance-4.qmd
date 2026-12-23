@@ -5,7 +5,7 @@ title-image: "../resources/images/titre-seance-4.png"
 description: "Slides of session 4 of the MECENCLI course: reading a test curve, linear elasticity and symmetries, viscoelasticity, hyperelasticity, fibres, residual stresses, growth and remodelling."
 format:
   revealjs:
-    footer: "MECENCLI · Session 4 · Constitutive laws, growth and remodelling"
+    footer: "MECENCLI · Session 4 · Constitutive laws, growth"
 ---
 
 ## Learning objectives {data-menu-title="Objectives"}
@@ -51,6 +51,24 @@ By the end of the session, you can:
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="The four sessions">
+  <div class="etape fait"><img src="../../mecencli/images/cartes/2.svg" alt=""><b>Session 1</b><span>Stresses</span></div>
+  <div class="etape fait"><img src="../../mecencli/images/cartes/3.svg" alt=""><b>Session 2</b><span>Strains</span></div>
+  <div class="etape fait"><img src="../../mecencli/images/cartes/4.svg" alt=""><b>Session 3</b><span>Small transformations, mechanical problem</span></div>
+  <div class="etape ici"><img src="../../mecencli/images/cartes/6.svg" alt=""><b>Session 4</b><span>Constitutive laws, growth</span></div>
+</div>
+```
+
+## From metal to tissue {.figure data-menu-title="1 · Figure: metal and tissue"}
+
+::: {.meca widget="pont-metal-tissu"}
+:::
+
+::: {.notes}
+In December: the tensile curve of the metal. Pull into the plastic range, ask where the slope of each curve goes, then release: the metal keeps a permanent strain, the tissue comes back along another path.
+:::
+
 ## Before the models: reading a curve {data-menu-title="1 · Reading a curve"}
 
 | Question | If yes… | On the curve | Example |
@@ -69,7 +87,7 @@ By the end of the session, you can:
 :::
 :::
 
-## Linear elasticity: Hooke's law {data-menu-title="2 · Hooke"}
+## Linear elasticity: Hooke's law [partly seen]{.etiquette .partiel} {data-menu-title="2 · Hooke"}
 
 ::: {.columns .v-center}
 ::: {.column width="55%"}
@@ -105,12 +123,16 @@ $\mathbb{C}$ is written in the **basis of the material** (fibres, layers, axis o
 :::
 :::
 
+::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 44 to 46 of the PDF). Let the students give the answer before writing it.
+:::
+
 ## The symmetries of the material {.figure data-menu-title="2 · Figure: symmetries"}
 
 ::: {.meca widget="symetries-materiau"}
 :::
 
-## Time matters: viscoelasticity {data-menu-title="3 · Viscoelasticity"}
+## Time matters: viscoelasticity [partly seen]{.etiquette .partiel} {data-menu-title="3 · Viscoelasticity"}
 
 ::: {.columns}
 ::: {.column width="31%"}
@@ -155,10 +177,12 @@ loading–unloading: a **loop** = dissipated energy; **stiffer** when going **fa
 :::
 
 ::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 60 to 66 of the PDF). Let the students give the answer before writing it.
+
 Same colour code as the course figures: green = prescribed force (stress), orange = prescribed displacement (strain), red = what is measured.
 :::
 
-## Kelvin–Voigt creep {.tableau background-color="#17352a" data-menu-title="3 · On the board: creep"}
+## Kelvin–Voigt creep [seen before]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · On the board: creep"}
 
 ::: {.etapes}
 ::: {}
@@ -198,6 +222,10 @@ Linear first-order equation:
 [63% after $\tau$, 95% after $3\tau$.]{.craie-jaune} Maxwell (in series) flows endlessly; Zener ($E_\infty$ ∥ Maxwell) reproduces creep, relaxation **and** hysteresis.
 :::
 :::
+:::
+
+::: {.notes}
+Reminder of the December basics course (A. Benoit, pages 68 of the PDF). Let the students give the answer before writing it.
 :::
 
 ## Creep, relaxation, hysteresis {.figure data-menu-title="3 · Figure: viscoelasticity"}
@@ -285,12 +313,17 @@ At low pressure, a compliant wall; once the fibres are recruited, it **stiffens*
 :::
 :::
 
+```{=html}
+<img class="picto-plan" src="../../mecencli/images/cartes/7.svg" alt="">
+```
+
 ## Bone remodelling: Wolff's law {data-menu-title="5 · Wolff"}
 
 ::: {.columns .v-center}
 ::: {.column width="45%"}
 ```{=html}
 <img class="dessin" src="../../mecencli/images/femur-travees-en.svg" alt="Upper end of the femur: compression and tension trabeculae crossing at right angles">
+<span class="source">computer-generated image; femur: BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0)</span>
 ```
 :::
 ::: {.column width="50%"}
@@ -469,8 +502,16 @@ Growth, remodelling
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc .mt-20}
 ![](../resources/images/qr-td-en.png)
 
 [Practice: [Exercise 5](../../mecencli/en/entrainement/td5-identification.qmd) (identifying a constitutive law), [Exercise 6](../../mecencli/en/entrainement/td6-concentration.qmd) (the screw in the bone)]{.font-bold}<br>[[Chapter 6](../../mecencli/en/06-comportement.qmd) and [chapter 7](../../mecencli/en/07-croissance-remodelage.qmd) of the online course]{.petit .muted}
 :::
+
+::: {.prochaine}
+[You have completed the route]{.prochaine-titre}
+
+Your turn: the six problem sets and the numerical lab go through each step with numbers.
+:::
+:::::

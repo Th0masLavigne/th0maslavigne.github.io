@@ -56,6 +56,15 @@ Le support en ligne reprend tout ce qui est dit ici, avec des figures interactiv
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="Les quatre séances">
+  <div class="etape ici"><img src="../mecencli/images/cartes/2.svg" alt=""><b>Séance 1</b><span>Contraintes</span></div>
+  <div class="etape"><img src="../mecencli/images/cartes/3.svg" alt=""><b>Séance 2</b><span>Déformations</span></div>
+  <div class="etape"><img src="../mecencli/images/cartes/4.svg" alt=""><b>Séance 3</b><span>Petites transformations, problème mécanique</span></div>
+  <div class="etape"><img src="../mecencli/images/cartes/6.svg" alt=""><b>Séance 4</b><span>Comportement, croissance</span></div>
+</div>
+```
+
 <!-- =====================================================================
      1. POURQUOI LA BIOMÉCANIQUE ?
      Figures : schémas originaux (images/intro/*.svg, voir
@@ -77,6 +86,7 @@ os · dents · cartilage calcifié
 ```{=html}
 <figure class="photo">
   <img src="../mecencli/images/intro/corps-tissus.svg" alt="Le corps humain : en bleu les tissus raides (os, dents), en rouge les tissus mous (cerveau, foie, vaisseaux, muscle, tendon, peau)">
+  <figcaption><span class="source">image de synthèse ; anatomie : BodyParts3D 4.0, © The Database Center for Life Science, DBCLS (CC BY 4.0)</span></figcaption>
 </figure>
 ```
 
@@ -120,7 +130,7 @@ Une courbe **en J** : très souple au départ, de plus en plus raide ensuite, ju
 <div class="cartes-photo">
   <div class="carte-photo">
     <div class="visuel"><img src="../mecencli/images/intro/aorte-anevrisme.svg" alt="Aorte normale et aorte avec un anévrisme abdominal"></div>
-    <div class="texte"><span class="carte-titre">Diagnostiquer</span><span class="carte-ligne">une pathologie change la forme et la rigidité : anévrisme, fibrose, palpation, élastographie</span></div>
+    <div class="texte"><span class="carte-titre">Diagnostiquer</span><span class="carte-ligne">une pathologie change la forme et la rigidité : anévrisme, fibrose, palpation, élastographie</span><span class="source">image de synthèse, d'après BodyParts3D 4.0, © DBCLS (CC BY 4.0)</span></div>
   </div>
   <div class="carte-photo r">
     <div class="visuel"><img src="../mecencli/images/intro/simulation-maillage.svg" alt="Maillage par éléments finis de la paroi d'un anévrisme, coloré selon la contrainte circonférentielle"></div>
@@ -128,7 +138,7 @@ Une courbe **en J** : très souple au départ, de plus en plus raide ensuite, ju
   </div>
   <div class="carte-photo">
     <div class="visuel"><img src="../mecencli/images/intro/fracture-flexion.svg" alt="Os long en flexion : comprimé en haut, tendu en bas, la fissure part du côté tendu"></div>
-    <div class="texte"><span class="carte-titre">Comprendre les blessures</span><span class="carte-ligne">fractures, ruptures, chocs, escarres : mécanismes et prévention</span></div>
+    <div class="texte"><span class="carte-titre">Comprendre les blessures</span><span class="carte-ligne">fractures, ruptures, chocs, escarres : mécanismes et prévention</span><span class="source">image de synthèse, d'après BodyParts3D 4.0, © DBCLS (CC BY 4.0)</span></div>
   </div>
   <div class="carte-photo r">
     <div class="visuel">
@@ -160,7 +170,7 @@ Une courbe **en J** : très souple au départ, de plus en plus raide ensuite, ju
       <img src="../mecencli/images/intro/collagene-faisceaux.svg" alt="Faisceaux de fibrilles de collagène ondulées">
       <img src="../mecencli/images/intro/collagene-repos.svg" alt="Fibres de collagène ondulées, dans toutes les directions">
     </div>
-    <figcaption><span class="photo-texte">fibres de collagène ondulées, dans toutes les directions</span></figcaption>
+    <figcaption><span class="photo-texte">fibres de collagène ondulées, dans toutes les directions</span><span class="source">image de synthèse</span></figcaption>
   </figure>
   <figure class="photo">
     <span class="photo-titre">Pendant l'étirement</span>
@@ -228,6 +238,10 @@ On ne décrit pas chaque fibre : on les **moyenne** dans les propriétés d'un *
 <iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, loi de Laplace, cartographies
 :::
 :::
+
+```{=html}
+<img class="picto-plan" src="../mecencli/images/cartes/1.svg" alt="">
+```
 
 ## Quelle différence avec la mécanique du point ? {data-menu-title="2 · Point / continu"}
 
@@ -322,11 +336,11 @@ On ne décrit pas chaque fibre : on les **moyenne** dans les propriétés d'un *
 <div class="photos c2">
   <figure class="photo">
     <img src="../mecencli/images/intro/poumon-coupe.svg" alt="Coupe de poumon : bronches et vaisseaux">
-    <figcaption><span class="photo-texte">poumon en coupe : bronches et vaisseaux, de quelques millimètres</span></figcaption>
+    <figcaption><span class="photo-texte">poumon en coupe : bronches et vaisseaux, de quelques millimètres</span><span class="source">image de synthèse</span></figcaption>
   </figure>
   <figure class="photo">
     <img src="../mecencli/images/intro/os-pores.svg" alt="Coupes d'os cortical d'un adulte jeune et d'une personne âgée : les pores s'agrandissent">
-    <figcaption><span class="photo-texte">os cortical : des pores microscopiques, qui s'agrandissent avec l'âge</span><span class="source">schéma d'après Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">os cortical : des pores microscopiques, qui s'agrandissent avec l'âge</span><span class="source">image de synthèse, d'après Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
   </figure>
 </div>
 ```
@@ -418,13 +432,13 @@ Au tableau : dessiner un organe (« patate ») avec une cavité (bord) et des po
   <figure class="photo">
     <span class="echelle">faisceaux : d ~ 200 µm</span>
     <img src="../mecencli/images/intro/coeur-faisceaux.svg" alt="Coupe du myocarde : des cellules regroupées en faisceaux">
-    <figcaption><span class="photo-texte">des faisceaux de fibres</span><span class="source">schéma d'après Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">des faisceaux de fibres</span><span class="source">image de synthèse, d'après Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
   </figure>
   <div class="fleche">→</div>
   <figure class="photo">
     <span class="echelle">cellules : ℓ ~ 10 µm</span>
     <img src="../mecencli/images/intro/coeur-cardiomyocytes.svg" alt="Cardiomyocytes allongés, reliés par des disques intercalaires">
-    <figcaption><span class="photo-texte">les cardiomyocytes</span><span class="source">schéma d'après Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">les cardiomyocytes</span><span class="source">image de synthèse, d'après Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
   </figure>
 </div>
 ```
@@ -485,7 +499,11 @@ On ne moyenne que ce qui est petit devant le VER. Une cavité, un lumen vasculai
 :::
 :::
 
-## Le vecteur contrainte {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : T"}
+```{=html}
+<img class="picto-plan" src="../mecencli/images/cartes/2.svg" alt="">
+```
+
+## Le vecteur contrainte [déjà vu]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : T"}
 
 ::: {.etapes}
 ::: {}
@@ -524,7 +542,7 @@ Une petite **facette** $\mathrm{d}S$, repérée par sa **normale** $\vect{n}$ : 
 :::
 
 ::: {.fragment fragment-index=3}
-[$$\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad \text{(en Pa = N/m²)}$$]{.craie-verte}
+[$$\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad (\text{en Pa} = \text{N/m}^2)$$]{.craie-verte}
 :::
 
 ::: {.fragment fragment-index=4}
@@ -540,10 +558,12 @@ Cauchy : $\vect{T}$ dépend **linéairement** de $\vect{n}$
 :::
 
 ::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 8 à 20 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+
 Au tableau : poser les axes, la patate coupée, la facette dS, la normale n (unitaire : sinon T dépendrait de la « longueur » de n), dF, puis T = dF/dS et T = σ·n. Insister : c'est la contrainte, pas la force, que ressent le matériau.
 :::
 
-## Lire la matrice : les faces d'un cube {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : colonnes"}
+## Lire la matrice : les faces d'un cube [déjà vu]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : colonnes"}
 
 ::: {.etapes}
 ::: {}
@@ -601,13 +621,27 @@ On **extrait la première colonne** : [$\sigma_{xx}$ = partie **normale**]{.crai
 :::
 :::
 
+::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 21 et 22 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+:::
+
+## Quels ordres de grandeur ? {data-menu-title="3 · Ordres de grandeur"}
+
+```{=html}
+<img class="echelle-contraintes" src="../mecencli/images/echelle-contraintes.svg" alt="Contraintes dans les tissus, de 10 kPa à 100 MPa : pression artérielle, appui sur la peau, paroi de l'aorte, tendon d'Achille, rupture de l'os">
+```
+
+::: {.fragment .thread}
+La paroi de l'aorte est **six à douze fois** plus chargée que le sang qu'elle contient. Pourquoi ? Réponse avec la loi de Laplace, en fin de séance.
+:::
+
 ## Charger le carré {.figure data-menu-title="3 · Figure : charger le carré"}
 
 ::: {.meca widget="contraintes-2d"}
 Tirez la flèche de droite vers la droite : seul $\sigma_{xx}$ s'allume. Vers le haut : $\sigma_{yx}$… et les faces du haut et du bas se chargent **toutes seules**.
 :::
 
-## Pourquoi le tenseur des contraintes est symétrique {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : symétrie"}
+## Pourquoi le tenseur des contraintes est symétrique [déjà vu]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : symétrie"}
 
 ::: {.etapes}
 ::: {}
@@ -660,7 +694,11 @@ $$(\sigma_{yx}\,\mathrm{d}y)\,\mathrm{d}x - (\sigma_{xy}\,\mathrm{d}x)\,\mathrm{
 :::
 :::
 
-## Quatre états de contrainte {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : états"}
+::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 19 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+:::
+
+## Quatre états de contrainte [déjà vu]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : états"}
 
 ```{=html}
 <svg viewBox="0 0 1760 420" width="100%">
@@ -705,25 +743,35 @@ $$(\sigma_{yx}\,\mathrm{d}y)\,\mathrm{d}x - (\sigma_{xy}\,\mathrm{d}x)\,\mathrm{
 traction simple
 
 $\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & 0\end{bmatrix}$
+
+[un tendon tiré par son muscle]{.note-craie}
 :::
 ::: {.fragment fragment-index=2}
 cisaillement pur
 
 $\tens{\sigma} = \begin{bmatrix}0 & \tau\\ \tau & 0\end{bmatrix}$
+
+[la peau du sacrum quand le patient glisse (avec la pression)]{.note-craie}
 :::
 ::: {.fragment fragment-index=3}
-biaxial égal (peau)
+biaxial égal
 
 $\tens{\sigma} = \begin{bmatrix}\sigma & 0\\ 0 & \sigma\end{bmatrix}$
+
+[le péricarde, la peau étirée]{.note-craie}
 :::
 ::: {.fragment fragment-index=4}
 [pression d'un fluide]{.craie-bleue}
 
 $\tens{\sigma} = -p\,\Id$
+
+[à peu près, le noyau d'un disque sain]{.note-craie}
 :::
 :::
 
 ::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 24 à 27 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+
 Pour chacun : écrire σ, calculer T(e_x) et T(e_y). Traction : T(e_y) = 0, faces latérales libres. Cisaillement : vecteurs contrainte dans le plan des faces. Biaxial : membranes (peau, péricarde). Pression : T = −p n pour toute facette (fluide au repos).
 :::
 
@@ -751,7 +799,11 @@ Pour chacun : écrire σ, calculer T(e_x) et T(e_y). Traction : T(e_y) = 0, face
 :::
 :::
 
-## Une facette à 45° en traction simple {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : 45°"}
+```{=html}
+<img class="picto-plan" src="../mecencli/images/cartes/facette.svg" alt="">
+```
+
+## Une facette à 45° en traction simple [déjà vu]{.etiquette .vu} {.tableau background-color="#17352a" data-menu-title="4 · Au tableau : 45°"}
 
 ::: {.etapes}
 ::: {}
@@ -807,10 +859,12 @@ Une traction « pure » donne **du cisaillement** sur les facettes inclinées �
 :::
 
 ::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 90 à 93 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+
 Faire le calcul en entier. Puis le cas réciproque : en cisaillement pur, sur la facette à 45°, T = τ n (purement normal !). La figure suivante fait tourner θ.
 :::
 
-## Tourner la facette {.figure .scrollable data-menu-title="4 · Figure : facette et Mohr"}
+## Tourner la facette {.figure data-menu-title="4 · Figure : facette et Mohr"}
 
 ::: {.meca widget="contraintes-2d" facette="oui" mohr="oui"}
 Faites tourner la normale (point jaune) : $\tens{\sigma}\cdot\vect{n}$ se met à jour, le point $(\sigma_n, \tau)$ parcourt le **cercle de Mohr**. « Directions principales » : une facette sans cisaillement.
@@ -1031,7 +1085,11 @@ Exemple dessiné à l'échelle : σ1 = 25, σ2 = −5, σ3 = −20 kPa (traction
 :::
 :::
 
-## La contrainte de von Mises {data-menu-title="5 · von Mises"}
+```{=html}
+<img class="picto-plan" src="../mecencli/images/cartes/laplace.svg" alt="">
+```
+
+## La contrainte de von Mises [en partie vu]{.etiquette .partiel} {data-menu-title="5 · von Mises"}
 
 La « carte de contrainte » des logiciels : **une** valeur positive par point, calculée avec les trois contraintes principales.
 
@@ -1081,6 +1139,8 @@ Ce n'est **pas** un critère de rupture des tissus : fibres trop étirées, os p
 :::
 
 ::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 52 et 53 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+
 Calculer avec eux les trois valeurs. Traction : $\sigma_I = \sigma$, les deux autres nulles, donc $\sigma_{VM} = \sigma$ ; idem en compression. Cisaillement pur : $\sigma_I = \tau$, $\sigma_{II} = -\tau$, $\sigma_{III} = 0$, donc $\sigma_{VM} = \sqrt{3}\,\tau$. Pression : les trois contraintes principales sont égales, tous les écarts sont nuls. Attention : une compression égale dans le plan seulement ($\sigma_{zz} = 0$) ne donne **pas** zéro. Question du chapitre 2 en ligne : von Mises sous pression uniforme.
 :::
 
@@ -1269,8 +1329,16 @@ Artère
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc}
 ![](resources/images/qr-td.png)
 
 [Pour s'entraîner : [TD 1](../mecencli/entrainement/td1-contraintes.qmd) (le tendon d'Achille), [TD 4](../mecencli/entrainement/td4-artere.qmd) (l'artère sous pression)]{.font-bold}<br>[[Chapitre 1](../mecencli/01-introduction.qmd) et [chapitre 2](../mecencli/02-contraintes.qmd) du support en ligne]{.petit .muted}
 :::
+
+::: {.prochaine}
+[La prochaine séance]{.prochaine-titre}
+
+Comment un tissu change-t-il de forme ? Un carré de matière suffit : $\tens{F}$, puis $\tens{C}$.
+:::
+:::::

@@ -48,7 +48,7 @@
 - id: matisse
   title: "ANR MATISSE: Porous Liquids & HPC"
   emoji: "💻"
-  status: "Ongoing"
+  status: "Past"
   role: "Lead PostDoc"
   funding: "ANR MATISSE"
   themes: "Poromechanics"
@@ -63,7 +63,7 @@
 - id: brain
   title: "Brain Tissue: Cortical Folding & Oncology"
   emoji: "🧠"
-  status: "Ongoing"
+  status: "Past"
   role: "Collab"
   funding: "NS"
   themes: "Brain Mechanics, Digital Volume Correlation"
@@ -74,18 +74,18 @@
     By implementing robust contact methods, we aim to accurately simulate the complex interactions during fetal brain development and tumor growth, providing crucial insights for neurodevelopmental studies and surgical planning.
   publications: "Brain"
 
-- id: patent
-  title: "Patent: Neurosurgical Navigation System"
-  emoji: "📜"
-  status: "Ongoing"
-  role: "Co-Inventor"
-  funding: "Patent LU509777 (accepted)"
-  themes: "Patent, Brain Mechanics, Surgical Navigation"
-  summary: "Accepted patent for a neurosurgical navigation system using physics-informed intraoperative brain deformation tracking."
-  description: |
-    This patent (application LU509777, Luxembourg — status: accepted) covers a novel neurosurgical navigation system designed to accurately track intraoperative brain deformation (commonly known as 'brain shift'). By integrating physics-informed computational modeling, the system dynamically updates the brain's geometric and mechanical state during surgery.
+# - id: patent
+#   title: "Patent: Neurosurgical Navigation System"
+#   emoji: "📜"
+#   status: "Past"
+#   role: "Co-Inventor"
+#   funding: "Patent LU509777 (accepted)"
+#   themes: "Patent, Brain Mechanics, Surgical Navigation"
+#   summary: "Accepted patent for a neurosurgical navigation system using physics-informed intraoperative brain deformation tracking."
+#   description: |
+#     This patent (application LU509777, Luxembourg — status: accepted) covers a novel neurosurgical navigation system designed to accurately track intraoperative brain deformation (commonly known as 'brain shift'). By integrating physics-informed computational modeling, the system dynamically updates the brain's geometric and mechanical state during surgery.
 
-    This approach bridges advanced biomechanics and clinical practice, enhancing surgical precision and safety by providing surgeons with real-time, highly accurate navigational guidance.
+#     This approach bridges advanced biomechanics and clinical practice, enhancing surgical precision and safety by providing surgeons with real-time, highly accurate navigational guidance.
 
 - id: skin
   title: "Unraveling Mechano-Biological Couplings"

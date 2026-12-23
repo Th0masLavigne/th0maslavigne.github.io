@@ -10,6 +10,8 @@ quarto preview          # live preview while editing (http://localhost:XXXX)
 quarto render           # full build into docs/ (not committed)
 ```
 
+The PDFs of the MECENCLI course are made by the Action too (`teaching/mecencli/tools/export_pdf.py`, see `teaching/mecencli/README.md`).
+
 Most updates only touch **one data file** — no HTML, no CSS:
 
 | I want to…                         | Edit                                                     |
@@ -143,6 +145,9 @@ Exceptions, which keep their own licence or copyright:
 
 - third-party figures, credited in their caption with their licence
   (list in `teaching/mecencli/images/intro/README.md`);
+- the anatomical shapes used in some computer-generated images of the course, adapted from
+  [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html),
+  © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
 - published articles, posters and conference papers under `resources/`, whose rights may belong
   to the publisher or co-authors;
 - Quarto extensions under `_extensions/`, which keep the licence of their authors.

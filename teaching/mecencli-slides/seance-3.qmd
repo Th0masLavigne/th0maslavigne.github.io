@@ -5,7 +5,7 @@ title-image: "resources/images/titre-seance-3.png"
 description: "Diaporama de la séance 3 du cours MECENCLI : hypothèse des petites transformations, tenseur des déformations et ses limites, problème mécanique, conditions aux limites, essais et mesure des propriétés des tissus."
 format:
   revealjs:
-    footer: "MECENCLI · Séance 3 · Petites transformations et problème mécanique"
+    footer: "MECENCLI · Séance 3 · Petites transformations, problème"
 ---
 
 ## Objectifs de la séance {data-menu-title="Objectifs"}
@@ -48,6 +48,15 @@ format:
 :::
 :::
 
+```{=html}
+<div class="parcours-seances" role="group" aria-label="Les quatre séances">
+  <div class="etape fait"><img src="../mecencli/images/cartes/2.svg" alt=""><b>Séance 1</b><span>Contraintes</span></div>
+  <div class="etape fait"><img src="../mecencli/images/cartes/3.svg" alt=""><b>Séance 2</b><span>Déformations</span></div>
+  <div class="etape ici"><img src="../mecencli/images/cartes/4.svg" alt=""><b>Séance 3</b><span>Petites transformations, problème mécanique</span></div>
+  <div class="etape"><img src="../mecencli/images/cartes/6.svg" alt=""><b>Séance 4</b><span>Comportement, croissance</span></div>
+</div>
+```
+
 ## L'idée {.tableau background-color="#17352a" data-menu-title="1 · Au tableau : idée"}
 
 ::: {.etapes}
@@ -62,7 +71,7 @@ format:
   <g class="fragment custom trace" data-fragment-index="1">
     <path class="trait" d="M80,240 C60,150 140,100 230,110 C320,120 380,170 370,250 C360,330 280,360 190,340 C120,325 90,290 80,240 Z"/>
     <path class="trait-r pointille" d="M95,245 C78,160 155,112 240,122 C330,133 392,182 382,262 C372,340 290,370 198,350 C128,334 102,298 95,245 Z" />
-    <text x="400" y="200" class="r">actuelle ≈ référence</text>
+    <text x="240" y="412" text-anchor="middle" class="r">actuelle ≈ référence</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="2">
     <path class="trait-b" d="M230,230 L252,243"/><path class="plein-b" d="M258,247 l-14,-2 l6,-10 z"/>
@@ -93,7 +102,7 @@ $$\grad\vect{u} = \grad\vect{x} - \grad\vect{X} = \tens{F} - \Id \quad\Longleftr
 ::: {.etapes .une-colonne}
 ::: {}
 ::: {.fragment}
-$$\tens{C} = \trans{\tens{F}}\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u}) = \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\color{#ffb3c7}{\trans{\grad\vect{u}}\,\grad\vect{u}}}_{\text{négligeable}}$$
+$$\tens{C} = \trans{\tens{F}}\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u}) = \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\color{#ffb3c7}{\trans{\grad\vect{u}}\,\grad\vect{u}}}_{\text{n}\acute{\text{e}}\text{gligeable}}$$
 :::
 
 ::: {.fragment}
@@ -140,7 +149,7 @@ Produit de deux petites quantités : on le néglige. $\;\tens{C} \simeq \Id + 2\
 :::
 ::: {}
 ::: {.fragment fragment-index=1}
-$$C_{xx} = \left(1 + \frac{\Delta L_x}{L_x}\right)^2 = 1 + 2\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{négligeable}}$$
+$$C_{xx} = \left(1 + \frac{\Delta L_x}{L_x}\right)^2 = 1 + 2\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{n}\acute{\text{e}}\text{gligeable}}$$
 :::
 
 ::: {.fragment fragment-index=2}
@@ -251,6 +260,10 @@ On parle de « petit » en dessous de **0,1** (voire 0,01). Au-delà : $\tens{F}
 <iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Essais et mesures sur les tissus
 :::
 :::
+
+```{=html}
+<img class="picto-plan" src="../mecencli/images/cartes/5.svg" alt="">
+```
 
 ## Le problème mécanique, les conditions aux limites {.tableau background-color="#17352a" data-menu-title="3 · Au tableau : problème et conditions aux limites"}
 
@@ -371,7 +384,11 @@ Mêmes couleurs que la figure des essais : vert = force imposée, orange = dépl
 :::
 :::
 
-## Module d'Young, coefficient de Poisson {data-menu-title="4 · E et ν"}
+```{=html}
+<img class="picto-plan" src="../mecencli/images/cartes/essai.svg" alt="">
+```
+
+## Module d'Young, coefficient de Poisson [déjà vu]{.etiquette .vu} {data-menu-title="4 · E et ν"}
 
 ::: {.columns .v-center}
 ::: {.column width="55%"}
@@ -391,6 +408,8 @@ $$\varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz
 :::
 
 ::: {.notes}
+Rappel du cours de bases de décembre (A. Benoit, pages 31 à 46 du PDF). Faire dire la réponse aux étudiants avant de l'écrire.
+
 Ordres de grandeur de E : quelques kPa (cerveau, foie), environ 1 GPa (tendon), 20 GPa (os cortical). La raideur d'un objet dépend du matériau (E) et de sa géométrie (S, L).
 :::
 
@@ -521,8 +540,16 @@ Mesures
 :::
 :::
 
+::::: {.fin-seance}
 ::: {.qr-bloc .mt-20}
 ![](resources/images/qr-td.png)
 
 [Pour s'entraîner : [TD 3](../mecencli/entrainement/td3-petites-grandes.qmd) (petites ou grandes transformations ?), [TD 4](../mecencli/entrainement/td4-artere.qmd) (l'artère sous pression)]{.font-bold}<br>[[Chapitre 4](../mecencli/04-petites-transformations.qmd) et [chapitre 5](../mecencli/05-probleme-mecanique.qmd) du support en ligne]{.petit .muted}
 :::
+
+::: {.prochaine}
+[La prochaine séance]{.prochaine-titre}
+
+Le lien qui manque : comment chaque tissu répond, et comment il s'adapte.
+:::
+:::::

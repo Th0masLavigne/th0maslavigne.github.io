@@ -6,6 +6,10 @@ description: "Reading a test curve, linear elasticity and material symmetries, v
 
 The constitutive law relates stresses and strains: it is the equivalent of the stiffness $k$ of the spring. It is specific to each material, and it is often what we want to **measure**.
 
+::: {.question-chapitre}
+**The question.** Why does a tendon, so compliant at first, become so stiff?
+:::
+
 ::: {.objectifs}
 By the end of this chapter, you can:
 
@@ -14,6 +18,14 @@ By the end of this chapter, you can:
 - describe creep, relaxation and hysteresis with spring-and-dashpot models;
 - explain the J-shaped curve of connective tissues and how a hyperelastic law is built (invariants, fibres);
 - distinguish "fitting a curve" from "identifying a constitutive law".
+:::
+
+## From metal to tissue: what changes
+
+A tensile curve of a **metal** has a constant slope $E$, then plasticity. Run the same test again, watching the **slope**: it is the stiffness.
+
+::: {.meca widget="pont-metal-tissu"}
+**Try it.** Pull a little, release. Then pull far, release: which of the two returns to its initial shape? The scales differ: a steel leaves the elastic range at about 0.2% strain, while the toe region of a tendon extends to about 3%.
 :::
 
 ## Before the models: reading a test curve
@@ -35,7 +47,7 @@ The same tissue often ticks **several** boxes: a tendon is nonlinear, anisotropi
 A law with several parameters can almost always **match** a test curve. This does not prove that it describes the tissue: it must also predict **other** tests (another direction, another type of loading, another rate) with the **same** parameters, and these parameters must have a physical meaning (fibre stiffness, collagen fraction…). Two very different sets of parameters may fit the same curve equally well: the identification is then said to be **ill-posed**.
 :::
 
-## Small transformations: linear elasticity
+## Small transformations: linear elasticity [partly seen]{.etiquette .partiel}
 
 In small transformations, the simplest choice is a **linear** relation between $\tens{\sigma}$ and $\tens{\varepsilon}$ (generalised Hooke's law):
 
@@ -80,7 +92,7 @@ The [numerical lab](labo.qmd#loi-de-comportement) applies this law: choose $E$ a
 The material has **natural directions** (fibres, layers, axis of the bone) that are not necessarily those of the frame in which we work. The constitutive law must then be "rotated" — and a badly oriented test measures a mixture of properties.
 :::
 
-## Viscoelasticity: time matters
+## Viscoelasticity: time matters [partly seen]{.etiquette .partiel}
 
 Biological tissues are full of water and made of networks that reorganise: their response depends on **time** and on the loading **rate**. Three observations characterise it:
 
@@ -117,7 +129,7 @@ $$
 After $\tau$, 63 % of the final strain is reached; after $3\tau$, 95 %.
 :::
 
-## Large transformations: two families of behaviour
+## Large transformations: two families of behaviour [partly seen]{.etiquette .partiel}
 
 Two broad categories are distinguished by the shape of their tensile curve:
 
@@ -152,7 +164,7 @@ The three are related by $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$
 - that a **pressure** (blood, air) acts on the current surface and stays normal to the deformed wall: in large strains it is a "follower" load, to be declared as such.
 :::
 
-## Hyperelasticity {#hyperelasticite}
+## Hyperelasticity [new]{.etiquette .neuf} {#hyperelasticite}
 
 Writing $\tens{\sigma}(\tens{e})$ directly is complicated. We rather start from the **elastic energy** stored per unit volume (of the reference configuration), $\psi$ — the equivalent of $\tfrac12 k x^2$ for the spring. The stresses are obtained by **differentiating** this energy with respect to the strain (just as $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$). This derivative gives a stress referred to the **reference** configuration — in simple tension, the **nominal** stress $F/S_0$ (see the calculation below) — and not $\tens{\sigma}$ directly.
 
@@ -176,7 +188,11 @@ $$
 \bar I_1 = J^{-2/3}\,I_1, \qquad \bar I_2 = J^{-4/3}\,I_2 .
 $$
 
+::::: {.callout-note collapse="true"}
+## Why these "isochoric" invariants?
+
 A uniform swelling ($\tens{F} = \alpha\,\Id$) does not change them (they remain equal to 3): they only see the shape. This is not a detail. With $I_1$ instead of $\bar I_1$, the term $c_1\,(I_1 - 3)$ would also react to volume, and the reference state would no longer be stress-free: at rest, this term would produce an equal tension in all directions, of $2\,c_1$ instead of 0.
+:::::
 
 A few classical models:
 
@@ -297,12 +313,25 @@ Because the collagen fibres are initially **crimped**: they are first uncrimped,
 At each step, the force rises then **decreases** (relaxation) before levelling off: the "staircase" force–elongation curve depends on the waiting time. A curve obtained at constant rate depends on that rate: it must always be stated.
 :::
 
-::: {.callout-tip}
-## Practice
-[Exercise 5 — identifying a constitutive law from a tensile test](entrainement/td5-identification.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## What happens if a fibrous tissue is measured in a direction that is not that of the fibres?
 One measures a mixture of the response of the matrix and of the fibres, which depends on the angle: the parameters obtained are not those of the material in its natural basis.
 :::
+
+:::: {.suite}
+::: {}
+**Practise**
+
+[Exercise 5 — identifying a constitutive law from a tensile test](entrainement/td5-identification.qmd)
+:::
+::: {}
+**Review the session**
+
+[Slides of session 4](../../mecencli-slides/en/seance-4.qmd)
+:::
+::: {.ensuite}
+**Next: [7. Growth and remodelling](07-croissance-remodelage.qmd)**
+
+So far, the material did not change. A living tissue adapts.
+:::
+::::

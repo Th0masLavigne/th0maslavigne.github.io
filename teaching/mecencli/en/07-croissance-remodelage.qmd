@@ -4,6 +4,10 @@ subtitle: "When living matter changes under the effect of stresses"
 description: "Remodelling in small and large transformations, residual stresses, volumetric growth, decomposition F = Fe·Fg, homeostasis, opening angle of arteries, Wolff's law."
 ---
 
+::: {.question-chapitre}
+**The question.** Why does a cut artery spring open by itself?
+:::
+
 ::: {.objectifs}
 By the end of this chapter, you can:
 
@@ -31,7 +35,7 @@ Remodelling follows the most loaded directions: an initially isotropic material 
 
 This is the idea of **Wolff's law** (late 19^th^ century): the architecture of cancellous bone follows the **principal stress directions**. The engineer Culmann had noticed that the trabeculae of the upper end of the femur draw curves similar to the principal stress trajectories of a crane, i.e. of a **cantilever** beam. The femoral neck also overhangs under the body weight.
 
-![Upper end of the femur: the compressive trabeculae (blue) run from the head down to the inner cortex, the tensile trabeculae (red) start from the outer cortex and arch over the neck. The two families cross at right angles.](../images/femur-travees-en.svg){fig-alt="Drawing of the upper end of the femur with two families of trabeculae, compression in blue and tension in red, crossing at right angles" width="520"}
+![Upper end of the femur: the compressive trabeculae (blue) run from the head down to the inner cortex, the tensile trabeculae (red) start from the outer cortex and arch over the neck. The two families cross at right angles. The lines follow the principal directions of the stress, computed on this section (plane model). *Computer-generated image; femur after [BodyParts3D 4.0](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html), © The Database Center for Life Science, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)*](../images/femur-travees-en.svg){fig-alt="Section of the upper end of the femur showing the cancellous bone, with two families of trabeculae, compression in blue and tension in red, crossing at right angles" width="520"}
 
 Compare with the principal directions of a cantilever:
 
@@ -129,12 +133,25 @@ Yes: if it contains residual stresses. The stretched and compressed parts balanc
 $\sigma_{\theta\theta} \approx p\,r_i/h$ rises above the "target" value $\sigma_0$. To bring it back to $\sigma_0$ (homeostasis), the wall can **thicken** ($h$ increases): this is the thickening of the arterial wall observed in hypertension. Conversely, if the wall weakens and the radius increases (aneurysm), the stress increases further: the mechanism becomes unstable.
 :::
 
-::: {.callout-tip}
-## Practice
-[Exercise 6 — the screw in bone: stress concentration and remodelling](entrainement/td6-concentration.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## In $\tens{F} = \tens{F}_e\,\tens{F}_g$, which term enters the constitutive law?
 $\tens{F}_e$: only the elastic part of the transformation creates stresses. $\tens{F}_g$ describes the addition of material, without stress.
 :::
+
+:::: {.suite}
+::: {}
+**Practise**
+
+[Exercise 6 — the screw in bone: stress concentration and remodelling](entrainement/td6-concentration.qmd)
+:::
+::: {}
+**Review the session**
+
+[Slides of session 4](../../mecencli-slides/en/seance-4.qmd)
+:::
+::: {.ensuite}
+**You have completed the route**
+
+Go through the same objects with your own values in the [numerical lab](labo.qmd), or go back to the [course home](index.qmd).
+:::
+::::

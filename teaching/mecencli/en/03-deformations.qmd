@@ -4,6 +4,10 @@ subtitle: "Describing a change of shape"
 description: "Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange."
 ---
 
+::: {.question-chapitre}
+**The question.** A tissue stretches, shears and rotates all at once. How can we measure only what really deforms it?
+:::
+
 ::: {.objectifs}
 By the end of this chapter, you can:
 
@@ -245,12 +249,25 @@ Not necessarily: $C_{xx} = 1$ only says that its **length** has not changed. It 
 $\lambda_\theta = 11/10 = 1.1$, $\lambda_z = 1$, so, on the inner wall, $\lambda_r \approx 1/1.1 \approx 0.91$: the wall gets about 9 % thinner there. The square of the circumferential stretch is $C_{\theta\theta} = 1.21$.
 :::
 
-::: {.callout-tip}
-## Practice
-[Exercise 2 — a patch of skin tracked by three markers](entrainement/td2-deformations.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## Why can $J$ not be negative?
 $J < 0$ would mean that a small volume has been "turned inside out" (passed through itself), which is physically impossible. $J = 0$ would mean that it has been crushed to zero volume.
 :::
+
+:::: {.suite}
+::: {}
+**Practise**
+
+[Exercise 2 — a patch of skin tracked by three markers](entrainement/td2-deformations.qmd)
+:::
+::: {}
+**Review the session**
+
+[Slides of session 2](../../mecencli-slides/en/seance-2.qmd)
+:::
+::: {.ensuite}
+**Next: [4. Small transformations](04-petites-transformations.qmd)**
+
+These tools hold for any deformation. They become simpler when the tissue deforms very little.
+:::
+::::

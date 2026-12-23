@@ -1,0 +1,81 @@
+/* =====================================================================
+   Meca-visuels — visual layer added on top of meca-widgets.css
+   Remove this file from _metadata.yml to go back to the previous look.
+     1. Interactive figures: larger drawings   3. « Déjà vu » recaps
+     2. Reading comfort                        4. Course home: cards
+   ===================================================================== */
+
+/* 1. FIGURES: the drawing first, the matrix beside it ------------------ */
+.mw { display: flex; flex-direction: column; border-left: 1px solid var(--mw-grid); }
+body.quarto-dark .mw { border-left-color: var(--mw-grid); }
+.mw-head { order: 0; } .mw-caption { order: 1; padding: .6rem 1rem 0; }
+.mw-body { order: 2; padding: .4rem 1rem; } .mw-foot { order: 3; }
+/* only the figures « drawing + matrix »; the others keep their own layout */
+@media (min-width: 992px) {
+  .mw:is([data-widget="contraintes-2d"], [data-widget="composantes-3d"], [data-widget="deformations-2d"],
+         [data-widget="essais"], [data-widget="viscoelasticite"], [data-widget="cartographie"]):not(:has(.cm-params)) .mw-body {
+    flex-wrap: nowrap;
+    > .mw-draw { flex: 1.6 1 0; max-width: 540px; }
+    > .mw-panel { flex: 1 1 0; min-width: 0; }
+  }
+}
+.mw svg text { font-size: 16px; }
+.mw svg text.small { font-size: 14px; }
+.mw svg text.ui { font-size: 13px; opacity: 1; }
+.mw svg text.pont-titre { font: 600 16px system-ui, sans-serif; }
+
+/* 2. READING ----------------------------------------------------------- */
+main .description, main .quarto-title-meta:empty { display: none; }   /* repeats the subtitle and objectives */
+main li, main td, .mw-caption { text-align: left; }
+main table { width: auto; min-width: 60%; }
+
+/* 3. DÉJÀ VU ----------------------------------------------------------- */
+.etiquette { font: 600 .74rem/1.5 system-ui, sans-serif; padding: .12rem .55rem; border-radius: 6px; white-space: nowrap; }
+.etiquette.vu { background: var(--mw-panel); color: var(--mw-ink); box-shadow: 0 0 0 1px var(--mw-grid) inset; }
+.etiquette.partiel { background: color-mix(in srgb, var(--mw-n) 20%, var(--mw-bg)); color: var(--mw-ink); }
+.etiquette.neuf { background: var(--mw-ink); color: var(--mw-bg); }
+h2 .etiquette { vertical-align: .28em; margin-left: .5rem; }
+.essentiel { background: var(--mw-panel); border-radius: 10px; padding: .9rem 1.1rem .2rem; margin: 1rem 0; }
+
+/* 4. HOME: CARDS ------------------------------------------------------- */
+.parcours { display: grid; grid-template-columns: repeat(auto-fill, minmax(228px, 1fr)); gap: 1rem; margin: 1.2rem 0 2rem; }
+.carte { position: relative; border: 1px solid var(--mw-grid); border-radius: 10px; background: var(--mw-bg); padding: 0 .95rem .9rem; display: flex; flex-direction: column; transition: border-color .15s; }
+.carte:hover, .carte:focus-within { border-color: var(--mw-hl); }
+.carte p { margin: 0 0 .45rem; text-align: left; font-size: .92rem; line-height: 1.45; }
+.carte p:has(> img) { margin: 0 -.95rem .8rem; background: #f4f8fc; border-radius: 10px 10px 0 0; overflow: hidden; }
+.carte img { width: 100%; display: block; }
+.carte .titre a { font-weight: 600; font-size: 1.08rem; color: var(--mw-ink); text-decoration: none; }
+.carte .titre a::after { content: ""; position: absolute; inset: 0; }
+.carte p:has(> .etiquette) { margin: auto 0 0; padding-top: .35rem; }
+.parcours.quatre { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 1200px) { .parcours.quatre { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.parcours.quatre .carte:hover { border-color: var(--mw-grid); }
+
+/* 5. SEQUENCE: question of the chapter, progress bar, what next ---------- */
+.question-chapitre { font-size: 1.16rem; line-height: 1.45; color: var(--mw-ink); margin: 1.2rem 0 1.4rem; }
+.question-chapitre p { text-align: left; margin: 0; }
+.etapes-cours { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; margin: .4rem 0 1.4rem; }
+.etapes-cours > * { display: block; text-align: center; text-decoration: none; color: var(--mw-muted); border-bottom: 3px solid var(--mw-grid); padding-bottom: .35rem; opacity: .62; transition: opacity .15s; }
+.etapes-cours > a:hover, .etapes-cours > a:focus-visible { opacity: 1; color: var(--mw-ink); }
+.etapes-cours > .fait { border-bottom-color: var(--mw-neg); }
+.etapes-cours > .ici { opacity: 1; color: var(--mw-ink); border-bottom-color: var(--mw-pos); }
+.etapes-cours img { width: 100%; max-width: 96px; display: block; margin: 0 auto .15rem; background: #f4f8fc; border-radius: 6px; }
+.etapes-cours .nom { font: 500 .72rem/1.25 system-ui, sans-serif; display: block; }
+.etapes-cours > .ici .nom { font-weight: 700; }
+@media (max-width: 767px) { .etapes-cours { gap: .3rem; } .etapes-cours .nom { display: none; } .etapes-cours > .ici { position: relative; } }
+.suite { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin: 2.4rem 0 1rem; }
+.suite > div { border: 1px solid var(--mw-grid); border-radius: 10px; padding: .9rem 1.1rem; }
+.suite > .ensuite { background: var(--mw-panel); border-color: transparent; }
+.suite p { text-align: left; margin: 0 0 .4rem; }
+
+/* 6. PDF ------------------------------------------------------------------ */
+.boutons-pdf { display: inline-flex; gap: .4rem; margin-left: .9rem; vertical-align: middle; }
+#title-block-header .quarto-title > h1.title { display: inline; }
+.bouton-pdf, .telecharger a { font: 600 .84rem/1.4 system-ui, sans-serif; color: var(--mw-ink); text-decoration: none; border: 1px solid var(--mw-ink); border-radius: 8px; padding: .3rem .7rem; display: inline-block; white-space: nowrap; }
+.bouton-pdf::before, .telecharger a::before { content: "↓\00a0"; }
+.bouton-pdf:hover, .telecharger a:hover { background: var(--mw-ink); color: var(--mw-bg); }
+.telecharger { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1rem; margin: 1rem 0 1.6rem; }
+.telecharger > div { border: 1px solid var(--mw-grid); border-radius: 10px; padding: .9rem 1.1rem .5rem; }
+.telecharger p { text-align: left; margin: 0 0 .6rem; }
+.telecharger a { margin: 0 .25rem .4rem 0; }
+.pdf-absent { font-size: .9rem; color: var(--mw-muted); }

@@ -127,12 +127,13 @@
       if (mat === "tissu") {
         zone1.setAttribute("x", px0); zone1.setAttribute("width", 0.45 * pw);
         zone2.setAttribute("x", px0 + 0.45 * pw); zone2.setAttribute("width", 0.55 * pw);
-        U.setSvgText(z1Lab, MW.T("pied de courbe")); U.moveSvgText(z1Lab, px0 + 0.225 * pw, py0 - ph + 10);
-        U.setSvgText(z2Lab, MW.T("zone « linéaire »")); U.moveSvgText(z2Lab, px0 + 0.72 * pw, py0 - ph + 10);
+        // the two names do not fit side by side: one at the top of its zone, the other under the curve
+        z1Lab.style.textAnchor = "start"; U.setSvgText(z1Lab, MW.T("pied de courbe")); U.moveSvgText(z1Lab, px0 + 7, py0 - ph + 12);
+        U.setSvgText(z2Lab, MW.T("zone « linéaire »")); U.moveSvgText(z2Lab, px0 + 0.735 * pw, py0 - 13);
       } else {
         zone1.setAttribute("x", px0 + 0.3 * pw); zone1.setAttribute("width", 0.4 * pw);
         zone2.setAttribute("x", px0 + 0.7 * pw); zone2.setAttribute("width", 0.3 * pw);
-        U.setSvgText(z1Lab, MW.T("plateau")); U.moveSvgText(z1Lab, px0 + 0.5 * pw, py0 - ph + 10);
+        z1Lab.style.textAnchor = ""; U.setSvgText(z1Lab, MW.T("plateau")); U.moveSvgText(z1Lab, px0 + 0.5 * pw, py0 - ph + 10);
         U.setSvgText(z2Lab, MW.T("rigidification")); U.moveSvgText(z2Lab, px0 + 0.85 * pw, py0 - ph + 10);
       }
       fibers.forEach(function (fb) { fb.el.style.display = mat === "tissu" ? "" : "none"; });

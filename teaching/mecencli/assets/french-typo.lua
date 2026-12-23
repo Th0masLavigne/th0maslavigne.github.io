@@ -84,7 +84,7 @@ local function glue_math(inlines)
         end
       end
       if #group > 1 then
-        out:insert(pandoc.Span(group, pandoc.Attr("", { "math-punct" }, { style = "display:inline-block;white-space:nowrap" })))
+        out:insert(pandoc.Span(group, pandoc.Attr("", { "math-punct" }, { style = "display:inline-block;white-space:nowrap;text-indent:0" })))
       else
         out:insert(el)
       end

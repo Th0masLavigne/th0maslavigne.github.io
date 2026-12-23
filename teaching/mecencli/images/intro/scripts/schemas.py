@@ -1,7 +1,7 @@
 """Schematic figures of the MECENCLI course (they replace images that were not under a free licence).
 Every figure is drawn from scratch; labels exist in French and English.
 Output: <out>/<name>.svg (French) and <out>/<name>-en.svg (English); mohr-construction goes one folder up (images/).
-Usage:  python3 schemas.py && python3 schemas_tissus.py     (needs numpy and scipy)"""
+Usage:  python3 schemas.py     (needs numpy and scipy); the realistic images come from illustrations.py"""
 import math, os, sys, random
 import numpy as np
 

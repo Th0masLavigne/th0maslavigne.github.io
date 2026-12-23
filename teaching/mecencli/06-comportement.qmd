@@ -6,6 +6,10 @@ description: "Lire une courbe d'essai, élasticité linéaire et symétries mat�
 
 La loi de comportement relie contraintes et déformations : c'est l'équivalent de la raideur $k$ du ressort. Elle est propre à chaque matériau, et c'est souvent ce que l'on cherche à **mesurer**.
 
+::: {.question-chapitre}
+**La question.** Pourquoi un tendon, si souple au début, devient-il si raide ?
+:::
+
 ::: {.objectifs}
 À la fin de ce chapitre, vous savez :
 
@@ -14,6 +18,14 @@ La loi de comportement relie contraintes et déformations : c'est l'équivalent 
 - décrire fluage, relaxation et hystérésis avec des modèles à ressorts et amortisseurs ;
 - expliquer la courbe en J des tissus conjonctifs et la construction d'une loi hyperélastique (invariants, fibres) ;
 - distinguer « ajuster une courbe » et « identifier une loi de comportement ».
+:::
+
+## Du métal au tissu : ce qui change
+
+La courbe de traction d'un **métal** présente une pente constante $E$, puis la plasticité. Refaites le même essai, en regardant la **pente** : c'est la raideur.
+
+::: {.meca widget="pont-metal-tissu"}
+**À essayer.** Tirez un peu, relâchez. Puis tirez loin, relâchez : lequel des deux revient à sa forme initiale ? Les échelles diffèrent : un acier quitte l'élasticité vers 0,2 % de déformation, le pied de courbe d'un tendon va jusqu'à 3 % environ.
 :::
 
 ## Avant les modèles : lire une courbe d'essai
@@ -35,7 +47,7 @@ Un même tissu coche souvent **plusieurs** cases : un tendon est non linéaire, 
 Une loi à plusieurs paramètres peut presque toujours **épouser** une courbe d'essai. Cela ne prouve pas qu'elle décrit le tissu : il faut qu'elle prédise aussi d'**autres** essais (une autre direction, un autre type de chargement, une autre vitesse) avec les **mêmes** paramètres, et que ces paramètres aient un sens physique (raideur des fibres, fraction de collagène…). Deux jeux de paramètres très différents peuvent ajuster aussi bien la même courbe : on dit que l'identification est **mal posée**.
 :::
 
-## Petites transformations : élasticité linéaire
+## Petites transformations : élasticité linéaire [en partie vu]{.etiquette .partiel}
 
 En petites transformations, le plus simple est une relation **linéaire** entre $\tens{\sigma}$ et $\tens{\varepsilon}$ (loi de Hooke généralisée) :
 
@@ -80,7 +92,7 @@ Le [labo numérique](labo.qmd#loi-de-comportement) applique cette loi : choisiss
 Le matériau a des **directions naturelles** (fibres, couches, axe de l'os) qui ne sont pas forcément celles du repère dans lequel on travaille. Il faut alors « tourner » la loi de comportement — et un essai mal orienté mesure un mélange de propriétés.
 :::
 
-## Viscoélasticité : le temps compte
+## Viscoélasticité : le temps compte [en partie vu]{.etiquette .partiel}
 
 Les tissus biologiques sont gorgés d'eau et faits de réseaux qui se réorganisent : leur réponse dépend du **temps** et de la **vitesse** de chargement. Trois observations la caractérisent :
 
@@ -117,7 +129,7 @@ $$
 Au bout de $\tau$, on a atteint 63 % de la déformation finale ; au bout de $3\tau$, 95 %.
 :::
 
-## Grandes transformations : deux familles de comportement
+## Grandes transformations : deux familles de comportement [en partie vu]{.etiquette .partiel}
 
 Deux grandes catégories se distinguent par la forme de leur courbe de traction :
 
@@ -152,7 +164,7 @@ Les trois sont reliés par $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1
 - qu'une **pression** (sang, air) agit sur la surface actuelle et reste normale à la paroi déformée : en grandes transformations, c'est un chargement « suiveur », à déclarer comme tel.
 :::
 
-## Hyperélasticité {#hyperelasticite}
+## Hyperélasticité [nouveau]{.etiquette .neuf} {#hyperelasticite}
 
 Écrire directement $\tens{\sigma}(\tens{e})$ est compliqué. On part plutôt de l'**énergie élastique** stockée par unité de volume (de la configuration de référence), $\psi$ — l'équivalent de $\tfrac12 k x^2$ pour le ressort. Les contraintes s'obtiennent en **dérivant** cette énergie par rapport à la déformation (comme $F = \mathrm{d}(\tfrac12 kx^2)/\mathrm{d}x = kx$). Cette dérivée donne une contrainte rapportée à la configuration de **référence** — en traction simple, la contrainte **nominale** $F/S_0$ (voir le calcul plus bas) — et non directement $\tens{\sigma}$.
 
@@ -176,7 +188,11 @@ $$
 \bar I_1 = J^{-2/3}\,I_1, \qquad \bar I_2 = J^{-4/3}\,I_2 .
 $$
 
+::::: {.callout-note collapse="true"}
+## Pourquoi ces invariants « isochores » ?
+
 Un simple gonflement uniforme ($\tens{F} = \alpha\,\Id$) ne les change pas (ils restent égaux à 3) : ils ne voient que la forme. Ce n'est pas un détail. Avec $I_1$ au lieu de $\bar I_1$, le terme $c_1\,(I_1 - 3)$ réagirait aussi au volume, et l'état de référence ne serait plus libre de contraintes : au repos, ce terme produirait une traction égale dans toutes les directions, de $2\,c_1$ au lieu de 0.
+:::::
 
 Quelques modèles classiques :
 
@@ -297,12 +313,25 @@ Parce que les fibres de collagène sont initialement **ondulées** : on commence
 À chaque palier, la force monte puis **diminue** (relaxation) avant de se stabiliser : la courbe force–allongement « en escalier » dépend du temps d'attente. Une courbe obtenue à vitesse constante dépend de cette vitesse : il faut toujours la préciser.
 :::
 
-::: {.callout-tip}
-## Pour s'entraîner
-[TD 5 — identifier une loi de comportement à partir d'un essai de traction](entrainement/td5-identification.qmd).
-:::
-
 ::: {.callout-note collapse="true"}
 ## Que se passe-t-il si l'on mesure un tissu fibreux dans une direction qui n'est pas celle des fibres ?
 On mesure un mélange de la réponse de la matrice et des fibres, qui dépend de l'angle : les paramètres obtenus ne sont pas ceux du matériau dans sa base naturelle.
 :::
+
+:::: {.suite}
+::: {}
+**S'entraîner**
+
+[TD 5 — identifier une loi de comportement à partir d'un essai de traction](entrainement/td5-identification.qmd)
+:::
+::: {}
+**Revoir la séance**
+
+[Diaporama de la séance 4](../mecencli-slides/seance-4.qmd)
+:::
+::: {.ensuite}
+**Ensuite : [7. Croissance et remodelage](07-croissance-remodelage.qmd)**
+
+Jusqu'ici, la matière ne changeait pas. Un tissu vivant, lui, s'adapte.
+:::
+::::

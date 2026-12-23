@@ -23,9 +23,25 @@ jobs:
         with:
           version: 1.8.27
 
-      - name: Render and Publish
+      - name: Render
+        run: quarto render
+
+      # PDFs of the MECENCLI course (chapters, problem sets, slides), printed from the
+      # rendered pages by the Chrome of the runner. The PDFs of the pages that did not
+      # change are taken back from the published site. If this step fails, the site is
+      # published all the same, without the new PDFs.
+      - name: PDF versions of the MECENCLI course
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet --break-system-packages pypdf
+          mkdir -p /tmp/published
+          git fetch --depth 1 origin gh-pages && git archive FETCH_HEAD teaching/mecencli/pdf | tar -x -C /tmp/published || true
+          python3 teaching/mecencli/tools/export_pdf.py --reuse /tmp/published/teaching/mecencli/pdf
+
+      - name: Publish
         uses: quarto-dev/quarto-actions/publish@v2
         with:
           target: gh-pages
+          render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
