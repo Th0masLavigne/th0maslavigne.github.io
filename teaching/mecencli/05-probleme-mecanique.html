@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-dfce35c0ed2628c837fe772e378d6f6e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-3ec93cb8ddcb192dbfa317a75bf448c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -122,6 +122,8 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../../resources/style_css_files/styles.css">
 <link rel="stylesheet" href="assets/meca-widgets.css">
+<link rel="stylesheet" href="assets/meca-visuels.css">
+<link rel="stylesheet" href="assets/meca-print.css">
 <meta property="og:title" content="5. Le problème mécanique – Thomas Lavigne, PhD">
 <meta property="og:description" content="Ingrédients d’un problème de mécanique, conditions aux limites (déplacement ou vecteur contrainte), interfaces, essais classiques, mesure des propriétés des tissus.">
 <meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/resources/images/profile/profile_1200.jpg">
@@ -600,9 +602,9 @@ window.Quarto = {
    
   <ul class="collapse">
   <li><a href="#les-ingrédients" id="toc-les-ingrédients" class="nav-link active" data-scroll-target="#les-ingrédients">Les ingrédients</a></li>
-  <li><a href="#les-conditions-aux-limites" id="toc-les-conditions-aux-limites" class="nav-link" data-scroll-target="#les-conditions-aux-limites">Les conditions aux limites</a></li>
-  <li><a href="#les-essais-classiques" id="toc-les-essais-classiques" class="nav-link" data-scroll-target="#les-essais-classiques">Les essais classiques</a></li>
-  <li><a href="#mesurer-les-propriétés-dun-tissu" id="toc-mesurer-les-propriétés-dun-tissu" class="nav-link" data-scroll-target="#mesurer-les-propriétés-dun-tissu">Mesurer les propriétés d’un tissu</a></li>
+  <li><a href="#les-conditions-aux-limites-en-partie-vu" id="toc-les-conditions-aux-limites-en-partie-vu" class="nav-link" data-scroll-target="#les-conditions-aux-limites-en-partie-vu">Les conditions aux limites <span class="etiquette partiel">en partie vu</span></a></li>
+  <li><a href="#les-essais-classiques-en-partie-vu" id="toc-les-essais-classiques-en-partie-vu" class="nav-link" data-scroll-target="#les-essais-classiques-en-partie-vu">Les essais classiques <span class="etiquette partiel">en partie vu</span></a></li>
+  <li><a href="#mesurer-les-propriétés-dun-tissu-nouveau" id="toc-mesurer-les-propriétés-dun-tissu-nouveau" class="nav-link" data-scroll-target="#mesurer-les-propriétés-dun-tissu-nouveau">Mesurer les propriétés d’un tissu <span class="etiquette neuf">nouveau</span></a></li>
   <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
   <li><a href="#pour-vérifier" id="toc-pour-vérifier" class="nav-link" data-scroll-target="#pour-vérifier">Pour vérifier</a></li>
   </ul>
@@ -637,6 +639,9 @@ window.Quarto = {
 </header>
 
 
+<div class="question-chapitre">
+<p><strong>La question.</strong> Que faut-il savoir d’une artère pour prévoir sa réponse à la pression ?</p>
+</div>
 <div class="objectifs">
 <p>À la fin de ce chapitre, vous savez&nbsp;:</p>
 <ul>
@@ -680,34 +685,34 @@ window.Quarto = {
 <li><strong>un comportement</strong>&nbsp;: comment les contraintes dépendent des déformations, <span class="math inline">\(\psi(\tens{C})\)</span> ou <span class="math inline">\(\tens{\sigma}(\tens{\varepsilon})\)</span> (<a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a>) ;</li>
 <li><strong>des conditions au bord</strong> du solide&nbsp;: des forces (vecteurs contrainte) appliquées et des déplacements imposés ;</li>
 <li><strong>des forces volumiques</strong> éventuelles&nbsp;: gravité, forces magnétiques… ;</li>
-<li>et, implicitement, <strong>l’équilibre</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>&nbsp;:</span> l’équivalent de la loi de Newton (<a href="../../teaching/mecencli/02-contraintes.html">chapitre 2</a>).</li>
+<li>et, implicitement, <strong>l’équilibre</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>&nbsp;:</span> l’équivalent de la loi de Newton (<a href="../../teaching/mecencli/02-contraintes.html">chapitre 2</a>).</li>
 </ol>
 <section id="module-young" class="level3">
-<h3 class="anchored" data-anchor-id="module-young">Le comportement le plus simple&nbsp;: module d’Young et coefficient de Poisson</h3>
-<p>Prenons le cas le plus simple&nbsp;: un matériau <strong>élastique</strong> (il reprend sa forme quand on le décharge), <strong>linéaire</strong> (la réponse est proportionnelle à la charge) et <strong>isotrope</strong> (la réponse est la même dans toutes les directions), en petites déformations. Tirons sur une barre selon <span class="math inline">\(x\)</span> (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xx} = \sigma\)</span>,</span> faces latérales libres)&nbsp;:</p>
+<h3 class="anchored" data-anchor-id="module-young">Le comportement le plus simple&nbsp;: module d’Young et coefficient de Poisson <span class="etiquette vu">déjà vu</span></h3>
+<p>Prenons le cas le plus simple&nbsp;: un matériau <strong>élastique</strong> (il reprend sa forme quand on le décharge), <strong>linéaire</strong> (la réponse est proportionnelle à la charge) et <strong>isotrope</strong> (la réponse est la même dans toutes les directions), en petites déformations. Tirons sur une barre selon <span class="math inline">\(x\)</span> (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{xx} = \sigma\)</span>,</span> faces latérales libres)&nbsp;:</p>
 <p><span class="math display">\[
 \varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx} .
 \]</span></p>
 <ul>
-<li>Le <strong>module d’Young</strong> <span class="math inline">\(E\)</span> (en pascals) est la <strong>raideur</strong> du matériau en traction&nbsp;: la contrainte qu’il faut pour obtenir un allongement relatif donné, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma = E\,\varepsilon_{xx}\)</span>.</span> C’est l’équivalent du <span class="math inline">\(k\)</span> du ressort, mais pour la matière seule&nbsp;: une barre de section <span class="math inline">\(S\)</span> et de longueur <span class="math inline">\(L\)</span> se comporte comme un ressort de raideur <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k = E\,S/L\)</span>.</span> La raideur d’un objet dépend donc de son matériau (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>)</span> <strong>et</strong> de sa géométrie (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(S\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(L\)</span>).</span> Ordres de grandeur&nbsp;: quelques kilopascals pour le cerveau ou le foie, environ 1 GPa pour le tendon, 20 GPa pour l’os cortical.</li>
-<li>Le <strong>coefficient de Poisson</strong> <span class="math inline">\(\nu\)</span> (sans unité) dit de combien la barre <strong>s’amincit</strong> quand on l’allonge&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = -\varepsilon_{yy}/\varepsilon_{xx}\)</span>.</span> Il fixe la variation de volume, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}\)</span>.</span> Avec <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = 0{,}5\)</span>,</span> le volume ne change pas&nbsp;: le matériau est <strong>incompressible</strong>, comme les tissus mous gorgés d’eau (<span class="math inline">\(\nu \approx 0{,}45\)</span> à <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(0{,}5\)</span>).</span> L’os et les métaux ont <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu \approx 0{,}3\)</span>.</span> Pour un matériau isotrope, <span class="math inline">\(\nu\)</span> est compris entre <span class="math inline">\(-1\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(0{,}5\)</span>.</span></li>
-<li>En <strong>cisaillement</strong>, le glissement <span class="math inline">\(\gamma\)</span> est proportionnel au cisaillement <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau\)</span>&nbsp;:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau = \mu\,\gamma\)</span>,</span> où <span class="math inline">\(\mu\)</span> est le <strong>module de cisaillement</strong>. Pour un matériau isotrope, il se déduit des deux autres&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\mu = E/[2(1 + \nu)]\)</span>,</span> donc <span class="math inline">\(E = 3\mu\)</span> pour un matériau incompressible.</li>
+<li>Le <strong>module d’Young</strong> <span class="math inline">\(E\)</span> (en pascals) est la <strong>raideur</strong> du matériau en traction&nbsp;: la contrainte qu’il faut pour obtenir un allongement relatif donné, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma = E\,\varepsilon_{xx}\)</span>.</span> C’est l’équivalent du <span class="math inline">\(k\)</span> du ressort, mais pour la matière seule&nbsp;: une barre de section <span class="math inline">\(S\)</span> et de longueur <span class="math inline">\(L\)</span> se comporte comme un ressort de raideur <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k = E\,S/L\)</span>.</span> La raideur d’un objet dépend donc de son matériau (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span>)</span> <strong>et</strong> de sa géométrie (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(S\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(L\)</span>).</span> Ordres de grandeur&nbsp;: quelques kilopascals pour le cerveau ou le foie, environ 1 GPa pour le tendon, 20 GPa pour l’os cortical.</li>
+<li>Le <strong>coefficient de Poisson</strong> <span class="math inline">\(\nu\)</span> (sans unité) dit de combien la barre <strong>s’amincit</strong> quand on l’allonge&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu = -\varepsilon_{yy}/\varepsilon_{xx}\)</span>.</span> Il fixe la variation de volume, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}\)</span>.</span> Avec <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu = 0{,}5\)</span>,</span> le volume ne change pas&nbsp;: le matériau est <strong>incompressible</strong>, comme les tissus mous gorgés d’eau (<span class="math inline">\(\nu \approx 0{,}45\)</span> à <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(0{,}5\)</span>).</span> L’os et les métaux ont <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu \approx 0{,}3\)</span>.</span> Pour un matériau isotrope, <span class="math inline">\(\nu\)</span> est compris entre <span class="math inline">\(-1\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(0{,}5\)</span>.</span></li>
+<li>En <strong>cisaillement</strong>, le glissement <span class="math inline">\(\gamma\)</span> est proportionnel au cisaillement <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau\)</span>&nbsp;:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau = \mu\,\gamma\)</span>,</span> où <span class="math inline">\(\mu\)</span> est le <strong>module de cisaillement</strong>. Pour un matériau isotrope, il se déduit des deux autres&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\mu = E/[2(1 + \nu)]\)</span>,</span> donc <span class="math inline">\(E = 3\mu\)</span> pour un matériau incompressible.</li>
 </ul>
-<p>Deux nombres, <span class="math inline">\(E\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu\)</span>,</span> suffisent ainsi à décrire un matériau élastique linéaire isotrope. Les tissus sont rarement aussi simples (courbe en J, anisotropie, dépendance au temps), mais ces deux nombres servent partout comme ordres de grandeur.</p>
+<p>Deux nombres, <span class="math inline">\(E\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu\)</span>,</span> suffisent ainsi à décrire un matériau élastique linéaire isotrope. Les tissus sont rarement aussi simples (courbe en J, anisotropie, dépendance au temps), mais ces deux nombres servent partout comme ordres de grandeur.</p>
 </section>
 <section id="léquilibre-suffit-il" class="level3">
 <h3 class="anchored" data-anchor-id="léquilibre-suffit-il">L’équilibre suffit-il ?</h3>
 <p>Parfois, l’équilibre seul donne les efforts&nbsp;: le problème est <strong>isostatique</strong> (statiquement déterminé). C’est le cas de la loi de Laplace&nbsp;: la résultante des efforts dans la paroi d’un vaisseau est fixée par la pression et la géométrie, quel que soit le matériau (<a href="../../teaching/mecencli/02-contraintes.html">chapitre 2</a>).</p>
 <p>Le plus souvent, il y a plus d’inconnues que d’équations d’équilibre&nbsp;: le problème est <strong>hyperstatique</strong>. Il faut alors aussi la loi de comportement, et la façon dont les morceaux se déforment ensemble, pour savoir comment les efforts se répartissent. Deux exemples&nbsp;:</p>
 <ul>
-<li>dans un tube <strong>épais</strong>, l’équilibre ne donne qu’une relation entre <span class="math inline">\(\sigma_{rr}\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span> ;</span> leur répartition dans l’épaisseur (solution de Lamé, <a href="../../teaching/mecencli/entrainement/td4-artere.html">TD 4</a>) dépend de la loi de comportement et de la compatibilité des déformations. Pour un tube homogène élastique linéaire, elle ne dépend pas de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span> ;</span> mais dans une paroi en couches, une couche plus raide porterait davantage ;</li>
+<li>dans un tube <strong>épais</strong>, l’équilibre ne donne qu’une relation entre <span class="math inline">\(\sigma_{rr}\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{\theta\theta}\)</span> ;</span> leur répartition dans l’épaisseur (solution de Lamé, <a href="../../teaching/mecencli/entrainement/td4-artere.html">TD 4</a>) dépend de la loi de comportement et de la compatibilité des déformations. Pour un tube homogène élastique linéaire, elle ne dépend pas de <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span> ;</span> mais dans une paroi en couches, une couche plus raide porterait davantage ;</li>
 <li>un os et la plaque vissée dessus s’allongent ensemble&nbsp;: l’équilibre dit seulement que leurs forces s’additionnent, ce sont leurs <strong>raideurs</strong> qui fixent le partage (<a href="../../teaching/mecencli/entrainement/td6-concentration.html">TD 6</a>).</li>
 </ul>
 <p>En mécanique des milieux continus, presque tous les problèmes sont hyperstatiques&nbsp;: c’est pourquoi tous les ingrédients ci-dessus sont nécessaires.</p>
 </section>
 </section>
-<section id="les-conditions-aux-limites" class="level2">
-<h2 class="anchored" data-anchor-id="les-conditions-aux-limites">Les conditions aux limites</h2>
+<section id="les-conditions-aux-limites-en-partie-vu" class="level2">
+<h2 class="anchored" data-anchor-id="les-conditions-aux-limites-en-partie-vu">Les conditions aux limites <span class="etiquette partiel">en partie vu</span></h2>
 <div class="meca" data-widget="conditions-limites">
 
 </div>
@@ -765,27 +770,27 @@ window.Quarto = {
 <p>À l’interface entre deux parties <strong>collées</strong> d’un objet (deux tissus, un implant et l’os…), le déplacement <span class="math inline">\(\vect{u}\)</span> est <strong>continu</strong> (pas de décollement) <strong>et</strong> le vecteur contrainte <span class="math inline">\(\vect{T}\)</span> est <strong>continu</strong> (action–réaction).</p>
 </section>
 </section>
-<section id="les-essais-classiques" class="level2">
-<h2 class="anchored" data-anchor-id="les-essais-classiques">Les essais classiques</h2>
+<section id="les-essais-classiques-en-partie-vu" class="level2">
+<h2 class="anchored" data-anchor-id="les-essais-classiques-en-partie-vu">Les essais classiques <span class="etiquette partiel">en partie vu</span></h2>
 <p>Pour caractériser un tissu, on réalise des essais dont les conditions aux limites créent un état de contrainte <strong>simple et connu</strong>&nbsp;:</p>
 <ol type="1">
 <li><strong>traction / compression uniaxiale</strong>&nbsp;: on mesure la force <span class="math inline">\(F_x\)</span> en fonction de l’allongement ;</li>
-<li><strong>biaxial</strong>&nbsp;: deux directions tirées indépendamment (cas particulier&nbsp;: <strong>équibiaxial</strong>, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_x = \lambda_y\)</span>)</span> — adapté aux membranes ;</li>
+<li><strong>biaxial</strong>&nbsp;: deux directions tirées indépendamment (cas particulier&nbsp;: <strong>équibiaxial</strong>, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_x = \lambda_y\)</span>)</span> — adapté aux membranes ;</li>
 <li><strong>tube</strong> (vaisseau, œsophage…)&nbsp;: pression interne et traction axiale ;</li>
 <li><strong>cisaillement</strong> ;</li>
 <li><strong>flexion 3 ou 4 points</strong>&nbsp;: une partie en traction, une partie en compression → l’analyse est plus complexe, <strong>il faut un modèle</strong>.</li>
 </ol>
 <div class="meca" data-widget="essais">
-<p><strong>À essayer.</strong> Pour chaque essai, repérez les bords à déplacement imposé (hachures), les forces imposées (flèches vertes, à tirer) et les bords libres. Quand la force change, l’échantillon prend la forme donnée par la <strong>solution analytique</strong> (matériau élastique linéaire isotrope, <a href="#module-young">défini plus haut</a> ; théorie des poutres pour la flexion)&nbsp;: la configuration de référence reste en pointillés, les flèches orange montrent le déplacement <span class="math inline">\(\vect{u}\)</span> (exagéré) de quelques points, partis des petits cercles. Inversez le sens de la force&nbsp;: le signe de <span class="math inline">\(\sigma_{xx}\)</span> change. Affichez la <strong>carte de couleur</strong> de <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xx}\)</span>&nbsp;:</span> uniforme en traction (l’essai est homogène), elle varie dans l’épaisseur en flexion.</p>
+<p><strong>À essayer.</strong> Pour chaque essai, repérez les bords à déplacement imposé (hachures), les forces imposées (flèches vertes, à tirer) et les bords libres. Quand la force change, l’échantillon prend la forme donnée par la <strong>solution analytique</strong> (matériau élastique linéaire isotrope, <a href="#module-young">défini plus haut</a> ; théorie des poutres pour la flexion)&nbsp;: la configuration de référence reste en pointillés, les flèches orange montrent le déplacement <span class="math inline">\(\vect{u}\)</span> (exagéré) de quelques points, partis des petits cercles. Inversez le sens de la force&nbsp;: le signe de <span class="math inline">\(\sigma_{xx}\)</span> change. Affichez la <strong>carte de couleur</strong> de <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{xx}\)</span>&nbsp;:</span> uniforme en traction (l’essai est homogène), elle varie dans l’épaisseur en flexion.</p>
 </div>
 <p>Quand l’état n’est pas homogène (flexion, appui localisé), la mesure de la force et du déplacement ne donne pas directement le comportement&nbsp;: il faut <strong>résoudre le problème</strong> (analytiquement ou par éléments finis) pour remonter au matériau. La cartographie montre pourquoi&nbsp;:</p>
 <div class="meca" data-widget="cartographie" data-cas="flexion">
 <p><strong>À essayer.</strong> En flexion, <span class="math inline">\(\sigma_{xx}\)</span> change de signe dans l’épaisseur et varie le long de la poutre. Passez au cas «&nbsp;Appui d’un relief arrondi&nbsp;»&nbsp;: sous un appui, la compression est maximale en surface mais le cisaillement maximal est <strong>sous la surface</strong>.</p>
 </div>
 </section>
-<section id="mesurer-les-propriétés-dun-tissu" class="level2">
-<h2 class="anchored" data-anchor-id="mesurer-les-propriétés-dun-tissu">Mesurer les propriétés d’un tissu</h2>
-<p>Les lois de comportement du <a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a> contiennent des paramètres (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c_1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_1\)</span>…)</span> qu’il faut <strong>mesurer</strong>. Chaque méthode impose des conditions aux limites particulières et suppose un modèle pour interpréter la mesure.</p>
+<section id="mesurer-les-propriétés-dun-tissu-nouveau" class="level2">
+<h2 class="anchored" data-anchor-id="mesurer-les-propriétés-dun-tissu-nouveau">Mesurer les propriétés d’un tissu <span class="etiquette neuf">nouveau</span></h2>
+<p>Les lois de comportement du <a href="../../teaching/mecencli/06-comportement.html">chapitre 6</a> contiennent des paramètres (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(c_1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k_1\)</span>…)</span> qu’il faut <strong>mesurer</strong>. Chaque méthode impose des conditions aux limites particulières et suppose un modèle pour interpréter la mesure.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -829,7 +834,7 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;">Élastographie (ultrasons, IRM)</td>
 <td style="text-align: left;">onde de cisaillement / sa vitesse <span class="math inline">\(c\)</span></td>
-<td style="text-align: left;">module de cisaillement <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\mu \approx \rho\,c^2\)</span>,</span> donc <span class="math inline">\(E \approx 3\rho\,c^2\)</span> (tissu incompressible)</td>
+<td style="text-align: left;">module de cisaillement <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\mu \approx \rho\,c^2\)</span>,</span> donc <span class="math inline">\(E \approx 3\rho\,c^2\)</span> (tissu incompressible)</td>
 <td style="text-align: left;">suppose un milieu élastique, isotrope, homogène à l’échelle de l’onde</td>
 </tr>
 </tbody>
@@ -847,7 +852,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Le foie a une masse volumique <span class="math inline">\(\rho \approx 1000\)</span> kg/m³. Une onde de cisaillement qui se propage à <span class="math inline">\(c = 1{,}2\)</span> m/s donne <span class="math inline">\(\mu \approx 1000 \times 1{,}2^2 \approx 1{,}4\)</span> kPa et <span class="math inline">\(E \approx 3\mu \approx 4{,}3\)</span> kPa, une valeur de foie sain. À <span class="math inline">\(c = 2{,}5\)</span> m/s, <span class="math inline">\(E \approx 19\)</span> kPa&nbsp;: plus de quatre fois plus raide, une valeur compatible avec une fibrose avancée. C’est la <strong>palpation</strong>, quantifiée — et la vitesse entre au carré&nbsp;: une petite erreur sur <span class="math inline">\(c\)</span> devient une grosse erreur sur <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>.</span></p>
+<p>Le foie a une masse volumique <span class="math inline">\(\rho \approx 1000\)</span> kg/m³. Une onde de cisaillement qui se propage à <span class="math inline">\(c = 1{,}2\)</span> m/s donne <span class="math inline">\(\mu \approx 1000 \times 1{,}2^2 \approx 1{,}4\)</span> kPa et <span class="math inline">\(E \approx 3\mu \approx 4{,}3\)</span> kPa, une valeur de foie sain. À <span class="math inline">\(c = 2{,}5\)</span> m/s, <span class="math inline">\(E \approx 19\)</span> kPa&nbsp;: plus de quatre fois plus raide, une valeur compatible avec une fibrose avancée. C’est la <strong>palpation</strong>, quantifiée — et la vitesse entre au carré&nbsp;: une petite erreur sur <span class="math inline">\(c\)</span> devient une grosse erreur sur <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span>.</span></p>
 </div>
 </div>
 <p>Il existe une autre élastographie, plus ancienne, <strong>de compression</strong>&nbsp;: on appuie doucement avec la sonde et on compare les déformations des différentes régions. Une zone raide se déforme moins que ses voisines. On ne connaît pas la contrainte sous la sonde&nbsp;: on obtient une raideur <strong>relative</strong> (le «&nbsp;rapport des déformations&nbsp;»), pas un module.</p>
@@ -857,11 +862,11 @@ window.Quarto = {
 <div class="fil-rouge">
 <p>Cas d’étude&nbsp;: les conditions aux limites d’une artère</p>
 <ul>
-<li><strong>Paroi interne</strong>&nbsp;: le sang exerce une pression, <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span> (vecteur contrainte imposé, qui varie au cours du cycle cardiaque) ; on néglige souvent le frottement du sang (contrainte de cisaillement de l’ordre du pascal, très petite devant <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p\)</span>…</span> mais essentielle pour les cellules endothéliales).</li>
-<li><strong>Paroi externe</strong>&nbsp;: les tissus voisins retiennent un peu l’artère ; on la suppose souvent libre (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = \vect{0}\)</span>),</span> ou portée par un appui élastique.</li>
+<li><strong>Paroi interne</strong>&nbsp;: le sang exerce une pression, <span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span> (vecteur contrainte imposé, qui varie au cours du cycle cardiaque) ; on néglige souvent le frottement du sang (contrainte de cisaillement de l’ordre du pascal, très petite devant <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(p\)</span>…</span> mais essentielle pour les cellules endothéliales).</li>
+<li><strong>Paroi externe</strong>&nbsp;: les tissus voisins retiennent un peu l’artère ; on la suppose souvent libre (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T} = \vect{0}\)</span>),</span> ou portée par un appui élastique.</li>
 <li><strong>Extrémités</strong>&nbsp;: l’artère est attachée et étirée axialement&nbsp;: on impose un allongement <span class="math inline">\(\lambda_z\)</span> (déplacement imposé selon l’axe).</li>
 </ul>
-<p>L’essai de <strong>gonflement</strong> reproduit ces conditions en laboratoire&nbsp;: on impose <span class="math inline">\(p\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_z\)</span>,</span> on mesure le diamètre.</p>
+<p>L’essai de <strong>gonflement</strong> reproduit ces conditions en laboratoire&nbsp;: on impose <span class="math inline">\(p\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_z\)</span>,</span> on mesure le diamètre.</p>
 </div>
 </section>
 <section id="à-retenir" class="level2">
@@ -934,6 +939,20 @@ window.Quarto = {
 <div class="callout-body-container callout-body">
 <p>Non&nbsp;: dans une direction donnée, c’est l’un <strong>ou</strong> l’autre. On peut en revanche imposer <span class="math inline">\(u_x\)</span> et <span class="math inline">\(T_y\)</span> (appui glissant, par exemple).</p>
 </div>
+</div>
+</div>
+<div class="suite">
+<div>
+<p><strong>S’entraîner</strong></p>
+<p><a href="../../teaching/mecencli/entrainement/td4-artere.html">TD 4 — l’artère sous pression</a></p>
+</div>
+<div>
+<p><strong>Revoir la séance</strong></p>
+<p><a href="../../teaching/mecencli-slides/seance-3.html">Diaporama de la séance 3</a></p>
+</div>
+<div class="ensuite">
+<p><strong>Ensuite&nbsp;: <a href="../../teaching/mecencli/06-comportement.html">6. Lois de comportement</a></strong></p>
+<p>Il manque le lien entre déformation et contrainte, propre à chaque tissu.</p>
 </div>
 </div>
 
@@ -1757,8 +1776,8 @@ window.Quarto = {
   var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
   var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
     "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
-    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "mobile.js"];
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
   window.MW_DEFER_START = true;
   files.forEach(function (f, i) {
     var s = document.createElement("script");

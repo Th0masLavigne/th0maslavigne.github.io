@@ -265,7 +265,7 @@
 <ul>
 <li>say what biomechanics is used for;</li>
 <li>explain what a <strong>continuum</strong> and an <strong>RVE</strong> are;</li>
-<li>tell <strong>force</strong> from <strong>stress</strong>, read the tensor <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>;</span></li>
+<li>tell <strong>force</strong> from <strong>stress</strong>, read the tensor <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\sigma}\)</span>;</span></li>
 <li>compute the stress vector on <strong>any facet</strong>;</li>
 <li>find the <strong>principal directions</strong>, read a <strong>stress map</strong>;</li>
 <li>derive <strong>Laplace’s law</strong> for an artery.</li>
@@ -310,6 +310,12 @@
 <p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace’s law, stress maps</p>
 </div>
 </div>
+<div class="parcours-seances" role="group" aria-label="The four sessions">
+  <div class="etape ici"><img src="../../mecencli/images/cartes/2.svg" alt=""><b>Session 1</b><span>Stresses</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/3.svg" alt=""><b>Session 2</b><span>Strains</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/4.svg" alt=""><b>Session 3</b><span>Small transformations, mechanical problem</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/6.svg" alt=""><b>Session 4</b><span>Constitutive laws, growth</span></div>
+</div>
 <!-- =====================================================================
      1. WHY BIOMECHANICS?
      Figures: original drawings (images/intro/*.svg, see
@@ -327,6 +333,7 @@
 </div>
 <figure class="photo">
   <img src="../../mecencli/images/intro/corps-tissus-en.svg" alt="The human body: stiff tissues in blue (bone, teeth), soft tissues in red (brain, liver, vessels, muscle, tendon, skin)">
+  <figcaption><span class="source">computer-generated image; anatomy: BodyParts3D 4.0, © The Database Center for Life Science, DBCLS (CC BY 4.0)</span></figcaption>
 </figure>
 <div class="data-card red-card">
 <p><span class="card-big-text">Soft</span></p>
@@ -361,7 +368,7 @@
 <div class="cartes-photo">
   <div class="carte-photo">
     <div class="visuel"><img src="../../mecencli/images/intro/aorte-anevrisme-en.svg" alt="Normal aorta and aorta with an abdominal aneurysm"></div>
-    <div class="texte"><span class="carte-titre">Diagnose</span><span class="carte-ligne">a disease changes shape and stiffness: aneurysm, fibrosis, palpation, elastography</span></div>
+    <div class="texte"><span class="carte-titre">Diagnose</span><span class="carte-ligne">a disease changes shape and stiffness: aneurysm, fibrosis, palpation, elastography</span><span class="source">computer-generated, after BodyParts3D 4.0, © DBCLS (CC BY 4.0)</span></div>
   </div>
   <div class="carte-photo r">
     <div class="visuel"><img src="../../mecencli/images/intro/simulation-maillage.svg" alt="Finite-element mesh of an aneurysm wall, coloured by the circumferential stress"></div>
@@ -369,7 +376,7 @@
   </div>
   <div class="carte-photo">
     <div class="visuel"><img src="../../mecencli/images/intro/fracture-flexion-en.svg" alt="Long bone in bending: compressed on top, stretched at the bottom, the crack starts on the tension side"></div>
-    <div class="texte"><span class="carte-titre">Understand injuries</span><span class="carte-ligne">fractures, ruptures, impacts, pressure ulcers: mechanisms and prevention</span></div>
+    <div class="texte"><span class="carte-titre">Understand injuries</span><span class="carte-ligne">fractures, ruptures, impacts, pressure ulcers: mechanisms and prevention</span><span class="source">computer-generated, after BodyParts3D 4.0, © DBCLS (CC BY 4.0)</span></div>
   </div>
   <div class="carte-photo r">
     <div class="visuel">
@@ -398,7 +405,7 @@
       <img src="../../mecencli/images/intro/collagene-faisceaux.svg" alt="Bundles of wavy collagen fibrils">
       <img src="../../mecencli/images/intro/collagene-repos.svg" alt="Wavy collagen fibres, in all directions">
     </div>
-    <figcaption><span class="photo-texte">wavy collagen fibres, in all directions</span></figcaption>
+    <figcaption><span class="photo-texte">wavy collagen fibres, in all directions</span><span class="source">computer-generated image</span></figcaption>
   </figure>
   <figure class="photo">
     <span class="photo-titre">During stretching</span>
@@ -458,6 +465,7 @@
 <p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace’s law, stress maps</p>
 </div>
 </div>
+<img class="picto-plan" src="../../mecencli/images/cartes/1.svg" alt="">
 </section>
 <section class="slide level2" data-menu-title="2 · Point / continuum">
 <h2>How is it different from point mechanics?</h2>
@@ -549,11 +557,11 @@
 <div class="photos c2">
   <figure class="photo">
     <img src="../../mecencli/images/intro/poumon-coupe-en.svg" alt="Lung section: bronchi and vessels">
-    <figcaption><span class="photo-texte">lung section: bronchi and vessels, a few millimetres wide</span></figcaption>
+    <figcaption><span class="photo-texte">lung section: bronchi and vessels, a few millimetres wide</span><span class="source">computer-generated image</span></figcaption>
   </figure>
   <figure class="photo">
     <img src="../../mecencli/images/intro/os-pores-en.svg" alt="Sections of cortical bone of a young adult and of an elderly person: the pores grow larger">
-    <figcaption><span class="photo-texte">cortical bone: microscopic pores, which grow larger with age</span><span class="source">sketch after Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">cortical bone: microscopic pores, which grow larger with age</span><span class="source">computer-generated image, after Zebaze et al., <em>The Lancet</em>, 2010</span></figcaption>
   </figure>
 </div>
 <div class="fragment thread">
@@ -612,8 +620,8 @@
 <div style="text-align: center;">
 <p><span class="encadre"><span class="math display">\[\Large \color{#a6eda6}{\ell} \;\ll\; \color{#ffe680}{d} \;\ll\; L\]</span></span></p>
 </div>
-<p><span class="craie-verte"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\ell\)</span>:</span> size of the small holes (cells, pores)</span>; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(L\)</span>:</span> size of the organ.</p>
-<p><span class="note-craie"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d \ll L\)</span>:</span> a point at the scale of the organ; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d \gg \ell\)</span>:</span> it looks homogeneous.</span></p>
+<p><span class="craie-verte"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ell\)</span>:</span> size of the small holes (cells, pores)</span>; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(L\)</span>:</span> size of the organ.</p>
+<p><span class="note-craie"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(d \ll L\)</span>:</span> a point at the scale of the organ; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(d \gg \ell\)</span>:</span> it looks homogeneous.</span></p>
 </div>
 </div>
 </div>
@@ -643,13 +651,13 @@
   <figure class="photo">
     <span class="echelle">bundles: d ~ 200 µm</span>
     <img src="../../mecencli/images/intro/coeur-faisceaux-en.svg" alt="Section of the myocardium: cells grouped in bundles">
-    <figcaption><span class="photo-texte">bundles of fibres</span><span class="source">sketch after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">bundles of fibres</span><span class="source">computer-generated image, after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
   </figure>
   <div class="fleche">→</div>
   <figure class="photo">
     <span class="echelle">cells: ℓ ~ 10 µm</span>
     <img src="../../mecencli/images/intro/coeur-cardiomyocytes-en.svg" alt="Elongated cardiomyocytes, linked by intercalated discs">
-    <figcaption><span class="photo-texte">cardiomyocytes</span><span class="source">sketch after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
+    <figcaption><span class="photo-texte">cardiomyocytes</span><span class="source">computer-generated image, after Kanzaki et al., <em>Circulation</em>, 2010</span></figcaption>
   </figure>
 </div>
 <div class="columns mt-20">
@@ -702,9 +710,10 @@
 <p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace’s law, stress maps</p>
 </div>
 </div>
+<img class="picto-plan" src="../../mecencli/images/cartes/2.svg" alt="">
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · On the board: T">
-<h2>The stress vector</h2>
+<h2>The stress vector <span class="etiquette vu">seen before</span></h2>
 <div class="etapes">
 <div>
 <svg viewbox="0 0 600 520" width="100%">
@@ -735,10 +744,10 @@
 <p>We isolate part I: part II acts on it through the cut.</p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p>A small <strong>facet</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\mathrm{d}S\)</span>,</span> identified by its <strong>normal</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{n}\)</span>:</span> <span class="craie-jaune">perpendicular, outward, <strong>unit</strong> <span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span></span>.</p>
+<p>A small <strong>facet</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\mathrm{d}S\)</span>,</span> identified by its <strong>normal</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{n}\)</span>:</span> <span class="craie-jaune">perpendicular, outward, <strong>unit</strong> <span class="math inline">\(\lVert\vect{n}\rVert = 1\)</span></span>.</p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p><span class="craie-verte"><span class="math display">\[\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad \text{(in Pa = N/m²)}\]</span></span></p>
+<p><span class="craie-verte"><span class="math display">\[\vect{T} = \frac{\mathrm{d}\vect{F}}{\mathrm{d}S} \quad (\text{in Pa} = \text{N/m}^2)\]</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
 <p>Cauchy: <span class="math inline">\(\vect{T}\)</span> depends <strong>linearly</strong> on <span class="math inline">\(\vect{n}\)</span></p>
@@ -750,6 +759,7 @@
 </div>
 </div>
 <aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 8 to 20 of the PDF). Let the students give the answer before writing it.</p>
 <p>On the board: draw the axes, the cut potato, the facet dS, the normal n (unit: otherwise T would depend on the “length” of n), dF, then T = dF/dS and T = σ·n.&nbsp;Stress the point: the material feels the stress, not the force.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -764,7 +774,7 @@
       }</style></aside>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · On the board: columns">
-<h2>Reading the matrix: the faces of a cube</h2>
+<h2>Reading the matrix: the faces of a cube <span class="etiquette vu">seen before</span></h2>
 <div class="etapes">
 <div>
 <svg viewbox="0 0 620 520" width="100%">
@@ -793,7 +803,7 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p>On the face with normal <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{e}_x\)</span>:</span></p>
+<p>On the face with normal <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{e}_x\)</span>:</span></p>
 <p><span class="math display">\[
 \vect{T}(\vect{e}_x) = \begin{bmatrix}\sigma_{xx} &amp; \sigma_{xy} &amp; \sigma_{xz}\\ \sigma_{yx} &amp; \sigma_{yy} &amp; \sigma_{yz}\\ \sigma_{zx} &amp; \sigma_{zy} &amp; \sigma_{zz}\end{bmatrix}\begin{pmatrix}1\\0\\0\end{pmatrix}
 = \begin{pmatrix}\color{#ffe680}{\sigma_{xx}}\\ \color{#ffb3c7}{\sigma_{yx}}\\ \color{#ffb3c7}{\sigma_{zx}}\end{pmatrix}
@@ -806,22 +816,42 @@
 <p><span class="craie-rose"><span class="math inline">\(\sigma_{yx}, \sigma_{zx}\)</span> = <strong>shear</strong>, in the plane of the face</span>.</p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="encadre"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{ij}\)</span>:</span> component <strong>along</strong> <span class="math inline">\(\vect{e}_i\)</span> on the facet <strong>with normal</strong> <span class="math inline">\(\vect{e}_j\)</span> — row = direction of the force, column = orientation of the facet.</span></p>
+<p><span class="encadre"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{ij}\)</span>:</span> component <strong>along</strong> <span class="math inline">\(\vect{e}_i\)</span> on the facet <strong>with normal</strong> <span class="math inline">\(\vect{e}_j\)</span> — row = direction of the force, column = orientation of the facet.</span></p>
 </div>
 <div class="fragment" data-fragment-index="5">
-<p><span class="note-craie">Opposite face: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)\)</span>,</span> the cube is pulled on both sides.</span></p>
+<p><span class="note-craie">Opposite face: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T}(-\vect{e}_x) = -\vect{T}(\vect{e}_x)\)</span>,</span> the cube is pulled on both sides.</span></p>
 </div>
 </div>
+</div>
+<aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 21 and 22 of the PDF). Let the students give the answer before writing it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2" data-menu-title="3 · Orders of magnitude">
+<h2>What orders of magnitude?</h2>
+<img class="echelle-contraintes" src="../../mecencli/images/echelle-contraintes-en.svg" alt="Stresses in tissues, from 10 kPa to 100 MPa: blood pressure, pressure on the skin, aortic wall, Achilles tendon, failure of bone">
+<div class="fragment thread">
+<p>The wall of the aorta is <strong>six to twelve times</strong> more loaded than the blood it contains. Why? Answer with Laplace’s law, at the end of the session.</p>
 </div>
 </section>
 <section class="slide level2 figure" data-menu-title="3 · Figure: loading the square">
 <h2>Loading the square</h2>
 <div class="meca" data-widget="contraintes-2d">
-<p>Drag the right-hand arrow to the right: only <span class="math inline">\(\sigma_{xx}\)</span> lights up. Upwards: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{yx}\)</span>…</span> and the top and bottom faces get loaded <strong>by themselves</strong>.</p>
+<p>Drag the right-hand arrow to the right: only <span class="math inline">\(\sigma_{xx}\)</span> lights up. Upwards: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{yx}\)</span>…</span> and the top and bottom faces get loaded <strong>by themselves</strong>.</p>
 </div>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · On the board: symmetry">
-<h2>Why the stress tensor is symmetric</h2>
+<h2>Why the stress tensor is symmetric <span class="etiquette vu">seen before</span></h2>
 <div class="etapes">
 <div>
 <svg viewbox="0 0 560 540" width="100%">
@@ -865,9 +895,22 @@
 </div>
 </div>
 </div>
+<aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 19 of the PDF). Let the students give the answer before writing it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · On the board: states">
-<h2>Four states of stress</h2>
+<h2>Four states of stress <span class="etiquette vu">seen before</span></h2>
 <svg viewbox="0 0 1760 420" width="100%">
   <g>
     <path class="axe" d="M30,400 L100,400 M30,400 L30,330"></path>
@@ -907,21 +950,26 @@
 <div class="fragment" data-fragment-index="1">
 <p>uniaxial tension</p>
 <p><span class="math inline">\(\tens{\sigma} = \begin{bmatrix}\sigma &amp; 0\\ 0 &amp; 0\end{bmatrix}\)</span></p>
+<p><span class="note-craie">a tendon pulled by its muscle</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
 <p>pure shear</p>
 <p><span class="math inline">\(\tens{\sigma} = \begin{bmatrix}0 &amp; \tau\\ \tau &amp; 0\end{bmatrix}\)</span></p>
+<p><span class="note-craie">the skin over the sacrum when the patient slides (with pressure)</span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p>equibiaxial (skin)</p>
+<p>equibiaxial</p>
 <p><span class="math inline">\(\tens{\sigma} = \begin{bmatrix}\sigma &amp; 0\\ 0 &amp; \sigma\end{bmatrix}\)</span></p>
+<p><span class="note-craie">the pericardium, stretched skin</span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
 <p><span class="craie-bleue">fluid pressure</span></p>
 <p><span class="math inline">\(\tens{\sigma} = -p\,\Id\)</span></p>
+<p><span class="note-craie">roughly, the nucleus of a healthy disc</span></p>
 </div>
 </div>
 <aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 24 to 27 of the PDF). Let the students give the answer before writing it.</p>
 <p>For each one: write σ, compute T(e_x) and T(e_y). Tension: T(e_y) = 0, free lateral faces. Shear: stress vectors in the plane of the faces. Biaxial: membranes (skin, pericardium). Pressure: T = −p n on every facet (fluid at rest).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -957,9 +1005,10 @@
 <p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace’s law, stress maps</p>
 </div>
 </div>
+<img class="picto-plan" src="../../mecencli/images/cartes/facette.svg" alt="">
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="4 · On the board: 45°">
-<h2>A facet at 45° in uniaxial tension</h2>
+<h2>A facet at 45° in uniaxial tension <span class="etiquette vu">seen before</span></h2>
 <div class="etapes">
 <div>
 <svg viewbox="0 0 560 520" width="100%">
@@ -990,7 +1039,7 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p>A facet is identified by the angle <span class="math inline">\(\theta\)</span> of its normal with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{e}_x\)</span>:</span> <span class="math display">\[\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y\]</span> <span class="craie-jaune">Here <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\theta = 45°\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\)</span>,</span> <span class="math inline">\(\;\vect{t} = \tfrac{1}{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix}\)</span></span></p>
+<p>A facet is identified by the angle <span class="math inline">\(\theta\)</span> of its normal with <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{e}_x\)</span>:</span> <span class="math display">\[\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y, \qquad \vect{t} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y\]</span> <span class="craie-jaune">Here <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\theta = 45°\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{n} = \tfrac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix}\)</span>,</span> <span class="math inline">\(\;\vect{t} = \tfrac{1}{\sqrt2}\begin{pmatrix}-1\\1\end{pmatrix}\)</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
 <p><span class="math display">\[\vect{T} = \begin{bmatrix}\sigma &amp; 0\\ 0 &amp; 0\end{bmatrix}\frac{1}{\sqrt2}\begin{pmatrix}1\\1\end{pmatrix} = \frac{\sigma}{\sqrt2}\,\vect{e}_x\]</span></p>
@@ -999,12 +1048,13 @@
 <p><span class="math display">\[\vect{T} = \underbrace{\color{#ffe680}{\frac{\sigma}{2}}}_{\sigma_n}\,\vect{n} \;\underbrace{-\;\color{#9fd3ff}{\frac{\sigma}{2}}}_{\tau}\,\vect{t}\]</span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p>A “pure” tension gives <strong>shear</strong> on inclined facets — maximal at 45°, equal to <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma/2\)</span>.</span></p>
+<p>A “pure” tension gives <strong>shear</strong> on inclined facets — maximal at 45°, equal to <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma/2\)</span>.</span></p>
 <p><span class="encadre">Normal or shear? <strong>It depends on the facet.</strong></span></p>
 </div>
 </div>
 </div>
 <aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 90 to 93 of the PDF). Let the students give the answer before writing it.</p>
 <p>Do the full calculation. Then the converse case: in pure shear, on the facet at 45°, T = τ n (purely normal!). The next figure rotates θ.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -1018,7 +1068,7 @@
           display:block!important;
       }</style></aside>
 </section>
-<section class="slide level2 figure scrollable" data-menu-title="4 · Figure: facet and Mohr">
+<section class="slide level2 figure" data-menu-title="4 · Figure: facet and Mohr">
 <h2>Rotating the facet</h2>
 <div class="meca" data-widget="contraintes-2d" data-facette="oui" data-mohr="oui">
 <p>Rotate the normal (yellow dot): <span class="math inline">\(\tens{\sigma}\cdot\vect{n}\)</span> updates, the point <span class="math inline">\((\sigma_n, \tau)\)</span> travels around <strong>Mohr’s circle</strong>. “Principal directions”: a facet with no shear.</p>
@@ -1034,7 +1084,7 @@
 \]</span></p>
 <ul>
 <li>on these facets: <strong>no shear</strong>;</li>
-<li>the basis depends on <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>:</span> it changes from one point to another;</li>
+<li>the basis depends on <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\sigma}\)</span>:</span> it changes from one point to another;</li>
 <li>in 2D: <span class="math inline">\(\displaystyle \sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\left(\frac{\sigma_{xx} - \sigma_{yy}}{2}\right)^2 + \sigma_{xy}^2}\)</span></li>
 </ul>
 </div><div class="column" style="width:40%;">
@@ -1065,7 +1115,7 @@
 </tbody>
 </table>
 <div class="fil fragment">
-<p><span class="fil-titre">Mohr’s circle</span> All the pairs <span class="math inline">\((\sigma_n, \tau)\)</span> at a point lie on circles built on <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_I, \sigma_{II}, \sigma_{III}\)</span>;</span> <strong>maximum shear</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau_{\max} = \tfrac12(\sigma_{\max} - \sigma_{\min})\)</span>.</span></p>
+<p><span class="fil-titre">Mohr’s circle</span> All the pairs <span class="math inline">\((\sigma_n, \tau)\)</span> at a point lie on circles built on <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_I, \sigma_{II}, \sigma_{III}\)</span>;</span> <strong>maximum shear</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau_{\max} = \tfrac12(\sigma_{\max} - \sigma_{\min})\)</span>.</span></p>
 </div>
 </div></div>
 </section>
@@ -1129,20 +1179,20 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p>Each facet ↦ a point <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\((\sigma_n, \tau)\)</span>,</span> with <span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span> counted upwards.</p>
-<p><span class="craie-jaune">Face with normal <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{e}_x\)</span>:</span> <span class="math inline">\(X = (\sigma_{xx},\ \sigma_{xy})\)</span></span></p>
+<p>Each facet ↦ a point <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\((\sigma_n, \tau)\)</span>,</span> with <span class="math inline">\(\tau = \vect{T}\cdot\vect{t}\)</span> counted upwards.</p>
+<p><span class="craie-jaune">Face with normal <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{e}_x\)</span>:</span> <span class="math inline">\(X = (\sigma_{xx},\ \sigma_{xy})\)</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p><span class="craie-bleue">Face with normal <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{e}_y\)</span>:</span> <span class="math inline">\(Y = (\sigma_{yy},\ -\sigma_{xy})\)</span></span> <span class="note-craie">since <span class="math inline">\(\vect{t} = -\vect{e}_x\)</span> on this face</span></p>
+<p><span class="craie-bleue">Face with normal <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{e}_y\)</span>:</span> <span class="math inline">\(Y = (\sigma_{yy},\ -\sigma_{xy})\)</span></span> <span class="note-craie">since <span class="math inline">\(\vect{t} = -\vect{e}_x\)</span> on this face</span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p><span class="math inline">\(XY\)</span> is a <strong>diameter</strong>: centre <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c = \dfrac{\sigma_{xx} + \sigma_{yy}}{2}\)</span>,</span> radius <span class="math inline">\(R = \sqrt{\Big(\dfrac{\sigma_{xx} - \sigma_{yy}}{2}\Big)^2 + \sigma_{xy}^2}\)</span></p>
+<p><span class="math inline">\(XY\)</span> is a <strong>diameter</strong>: centre <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(c = \dfrac{\sigma_{xx} + \sigma_{yy}}{2}\)</span>,</span> radius <span class="math inline">\(R = \sqrt{\Big(\dfrac{\sigma_{xx} - \sigma_{yy}}{2}\Big)^2 + \sigma_{xy}^2}\)</span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="craie-rose">On the axis, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau = 0\)</span>:</span> <span class="math inline">\(\sigma_{I,II} = c \pm R\)</span></span>, the principal directions; the angle <span class="math inline">\(2\theta_I\)</span> gives that of <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_I\)</span>.</span></p>
+<p><span class="craie-rose">On the axis, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau = 0\)</span>:</span> <span class="math inline">\(\sigma_{I,II} = c \pm R\)</span></span>, the principal directions; the angle <span class="math inline">\(2\theta_I\)</span> gives that of <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{E}_I\)</span>.</span></p>
 </div>
 <div class="fragment" data-fragment-index="5">
-<p><span class="craie-orange">Facet rotated by <span class="math inline">\(\theta\)</span> ⇒ point rotated by <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(2\theta\)</span>,</span> <strong>the opposite way</strong>.</span> At the top: the largest <strong>in-plane</strong> shear, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau = R\)</span>,</span> on the facets at 45° from the principal directions.</p>
+<p><span class="craie-orange">Facet rotated by <span class="math inline">\(\theta\)</span> ⇒ point rotated by <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(2\theta\)</span>,</span> <strong>the opposite way</strong>.</span> At the top: the largest <strong>in-plane</strong> shear, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau = R\)</span>,</span> on the facets at 45° from the principal directions.</p>
 </div>
 </div>
 </div>
@@ -1203,15 +1253,15 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\)</span>,</span> facet <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{n} = \sum_i n_i\,\vect{E}_i\)</span>,</span> shear <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau = \lVert\vect{\tau}\rVert \ge 0\)</span>:</span></p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_1 \ge \sigma_2 \ge \sigma_3\)</span>,</span> facet <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{n} = \sum_i n_i\,\vect{E}_i\)</span>,</span> shear <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau = \lVert\vect{\tau}\rVert \ge 0\)</span>:</span></p>
 <p><span class="craie-bleue"><span class="math display">\[\sum_i n_i^2 = 1, \qquad \sum_i \sigma_i\,n_i^2 = \sigma_n, \qquad \sum_i \sigma_i^2\,n_i^2 = \sigma_n^2 + \tau^2\]</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
 <p><span class="math display">\[n_3^2 = \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)} \;\ge 0\]</span></p>
-<p><span class="note-craie">⇒ <strong>outside</strong> the circle on <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\([\sigma_2, \sigma_1]\)</span>;</span> likewise, outside the one on <span class="math inline">\([\sigma_3, \sigma_2]\)</span> and <strong>inside</strong> the large one.</span></p>
+<p><span class="note-craie">⇒ <strong>outside</strong> the circle on <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\([\sigma_2, \sigma_1]\)</span>;</span> likewise, outside the one on <span class="math inline">\([\sigma_3, \sigma_2]\)</span> and <strong>inside</strong> the large one.</span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p><span class="craie-jaune"><strong>Yellow area</strong>: all the facets; edges: facets containing one <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{E}_i\)</span>.</span></span></p>
+<p><span class="craie-jaune"><strong>Yellow area</strong>: all the facets; edges: facets containing one <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{E}_i\)</span>.</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
 <p><span class="craie-verte">Left: <strong>compression</strong>; right: <strong>tension</strong>; height: <strong>shear</strong>.</span></p>
@@ -1257,9 +1307,10 @@
 <p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> von Mises, Laplace’s law, stress maps</p>
 </div>
 </div>
+<img class="picto-plan" src="../../mecencli/images/cartes/laplace.svg" alt="">
 </section>
 <section class="slide level2" data-menu-title="5 · von Mises">
-<h2>The von Mises stress</h2>
+<h2>The von Mises stress <span class="etiquette partiel">partly seen</span></h2>
 <p>The “stress map” of software packages: <strong>one</strong> positive value per point, computed from the three principal stresses.</p>
 <p><span class="math display">\[
 \sigma_{VM} = \sqrt{\tfrac{1}{2}\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]}
@@ -1300,7 +1351,8 @@
 </div>
 </div>
 <aside class="notes">
-<p>Compute the three values with them. Tension: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_I = \sigma\)</span>,</span> the other two zero, so <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{VM} = \sigma\)</span>;</span> same in compression. Pure shear: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_I = \tau\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{II} = -\tau\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{III} = 0\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{VM} = \sqrt{3}\,\tau\)</span>.</span> Pressure: the three principal stresses are equal, all the differences vanish. Beware: an equal compression in the plane only (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{zz} = 0\)</span>)</span> does <strong>not</strong> give zero. Question of chapter 2 online: von Mises under uniform pressure.</p>
+<p>Reminder of the December basics course (A. Benoit, pages 52 and 53 of the PDF). Let the students give the answer before writing it.</p>
+<p>Compute the three values with them. Tension: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_I = \sigma\)</span>,</span> the other two zero, so <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{VM} = \sigma\)</span>;</span> same in compression. Pure shear: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_I = \tau\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{II} = -\tau\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{III} = 0\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{VM} = \sqrt{3}\,\tau\)</span>.</span> Pressure: the three principal stresses are equal, all the differences vanish. Beware: an equal compression in the plane only (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{zz} = 0\)</span>)</span> does <strong>not</strong> give zero. Question of chapter 2 online: von Mises under uniform pressure.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1358,22 +1410,22 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p>A tube of axis <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(z\)</span>,</span> inner radius <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r_i\)</span>,</span> thickness <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(h \ll r_i\)</span>,</span> length <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(L\)</span>:</span> we isolate the <strong>upper half</strong> (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(y &gt; 0\)</span>).</span></p>
+<p>A tube of axis <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(z\)</span>,</span> inner radius <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(r_i\)</span>,</span> thickness <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(h \ll r_i\)</span>,</span> length <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(L\)</span>:</span> we isolate the <strong>upper half</strong> (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(y &gt; 0\)</span>).</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p><span class="craie-bleue">Polar coordinates <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\((r, \theta)\)</span>;</span> local basis <span class="math inline">\(\vect{e}_r\)</span> (radial), <span class="math inline">\(\vect{e}_\theta\)</span> (circumferential): <span class="math inline">\(\sigma_{\theta\theta}\)</span> is the <strong>circumferential</strong> (hoop) stress.</span></p>
+<p><span class="craie-bleue">Polar coordinates <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\((r, \theta)\)</span>;</span> local basis <span class="math inline">\(\vect{e}_r\)</span> (radial), <span class="math inline">\(\vect{e}_\theta\)</span> (circumferential): <span class="math inline">\(\sigma_{\theta\theta}\)</span> is the <strong>circumferential</strong> (hoop) stress.</span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p><span class="craie-verte">The blood pushes: resultant along <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(y\)</span>,</span> <span class="math inline">\(p \times 2r_i \times L\)</span> (the pressure “sees” the projection).</span></p>
+<p><span class="craie-verte">The blood pushes: resultant along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(y\)</span>,</span> <span class="math inline">\(p \times 2r_i \times L\)</span> (the pressure “sees” the projection).</span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="craie-rose">The two cuts hold it back: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>.</span></span></p>
+<p><span class="craie-rose">The two cuts hold it back: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(2\,\sigma_{\theta\theta}\,h\,L\)</span>.</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="5">
 <p><span class="math display">\[2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L \quad\Longrightarrow\quad \boxed{\;\sigma_{\theta\theta} \approx \frac{p\,r_i}{h}\;}\]</span></p>
 </div>
 <div class="fragment" data-fragment-index="6">
-<p>Aorta (<span class="math inline">\(p = 16\)</span> kPa, <span class="math inline">\(r_i = 12\)</span> mm, <span class="math inline">\(h = 2\)</span> mm): <span class="math inline">\(\sigma_{\theta\theta} \approx 96\)</span> kPa, <strong>six times</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p\)</span>.</span> Aneurysm: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r_i \nearrow\)</span>,</span> <span class="math inline">\(h \searrow\)</span> ⇒ <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta} \nearrow\nearrow\)</span>.</span></p>
+<p>Aorta (<span class="math inline">\(p = 16\)</span> kPa, <span class="math inline">\(r_i = 12\)</span> mm, <span class="math inline">\(h = 2\)</span> mm): <span class="math inline">\(\sigma_{\theta\theta} \approx 96\)</span> kPa, <strong>six times</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(p\)</span>.</span> Aneurysm: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(r_i \nearrow\)</span>,</span> <span class="math inline">\(h \searrow\)</span> ⇒ <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{\theta\theta} \nearrow\nearrow\)</span>.</span></p>
 </div>
 </div>
 </div>
@@ -1394,7 +1446,7 @@
 <section class="slide level2 figure" data-menu-title="5 · Figure: stress maps">
 <h2>When the stress varies: stress maps</h2>
 <div class="meca" data-widget="cartographie" data-cas="artere">
-<p>Artery: compare <span class="math inline">\(\sigma_{\theta\theta}\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{rr}\)</span>,</span> then <span class="math inline">\(\sigma_{xx}\)</span> — the <strong>components</strong> change with the basis, not the state. Plate with a hole: the stress is <strong>tripled</strong> at the edge of the hole.</p>
+<p>Artery: compare <span class="math inline">\(\sigma_{\theta\theta}\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{rr}\)</span>,</span> then <span class="math inline">\(\sigma_{xx}\)</span> — the <strong>components</strong> change with the basis, not the state. Plate with a hole: the stress is <strong>tripled</strong> at the edge of the hole.</p>
 </div>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="5 · On the board: equilibrium">
@@ -1429,13 +1481,13 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p>Material point: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{neighbours}}\)</span>.</span> A small box <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\mathrm{d}V\)</span>:</span> the neighbours act through the <strong>stress vectors</strong> on its faces.</p>
+<p>Material point: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(m\,\ddot{\vect{x}} = \vect{F}_{\text{vol}} + \vect{F}_{\text{neighbours}}\)</span>.</span> A small box <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\mathrm{d}V\)</span>:</span> the neighbours act through the <strong>stress vectors</strong> on its faces.</p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p><span class="craie-rose">Faces <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\pm x\)</span>,</span> along <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(x\)</span>:</span> <span class="math inline">\(\big[\sigma_{xx}(x+\mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial\sigma_{xx}}{\partial x}\,\mathrm{d}V\)</span></span></p>
+<p><span class="craie-rose">Faces <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\pm x\)</span>,</span> along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(x\)</span>:</span> <span class="math inline">\(\big[\sigma_{xx}(x+\mathrm{d}x) - \sigma_{xx}(x)\big]\,\mathrm{d}y\,\mathrm{d}z \simeq \dfrac{\partial\sigma_{xx}}{\partial x}\,\mathrm{d}V\)</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p><span class="craie-verte">Faces <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\pm y\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dfrac{\partial\sigma_{xy}}{\partial y}\,\mathrm{d}V\)</span>;</span> faces <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\pm z\)</span>:</span> <span class="math inline">\(\dfrac{\partial\sigma_{xz}}{\partial z}\,\mathrm{d}V\)</span></span></p>
+<p><span class="craie-verte">Faces <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\pm y\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dfrac{\partial\sigma_{xy}}{\partial y}\,\mathrm{d}V\)</span>;</span> faces <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\pm z\)</span>:</span> <span class="math inline">\(\dfrac{\partial\sigma_{xz}}{\partial z}\,\mathrm{d}V\)</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
 <p><span class="encadre"><span class="math display">\[\rho\,a_x = f_x + \frac{\partial \sigma_{xx}}{\partial x} + \frac{\partial \sigma_{xy}}{\partial y} + \frac{\partial \sigma_{xz}}{\partial z} \quad\text{i.e.}\quad \rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}\]</span></span></p>
@@ -1469,7 +1521,7 @@
 <li><label><input type="checkbox" checked="">0: the three principal stresses are equal</label></li>
 </ul>
 <div class="explication">
-<p><span class="math inline">\(\sigma_I = \sigma_{II} = \sigma_{III} = -30\)</span> kPa, so <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{VM} = 0\)</span>.</span> Yet the tissue is compressed: the principal stresses must be looked at too.</p>
+<p><span class="math inline">\(\sigma_I = \sigma_{II} = \sigma_{III} = -30\)</span> kPa, so <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{VM} = 0\)</span>.</span> Yet the tissue is compressed: the principal stresses must be looked at too.</p>
 </div>
 </div>
 </section>
@@ -1480,7 +1532,7 @@
 <p>Stresses</p>
 <ul>
 <li>force per unit area (Pa); it is what the material “feels”</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>;</span> column <span class="math inline">\(j\)</span> = facet with normal <span class="math inline">\(\vect{e}_j\)</span></li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T} = \tens{\sigma}\cdot\vect{n}\)</span>;</span> column <span class="math inline">\(j\)</span> = facet with normal <span class="math inline">\(\vect{e}_j\)</span></li>
 <li><span class="math inline">\(\tens{\sigma}\)</span> symmetric: 6 components; equilibrium <span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span></li>
 </ul>
 </div>
@@ -1495,7 +1547,7 @@
 <p>Stress maps</p>
 <ul>
 <li>one map = <strong>one</strong> quantity; choosing it is interpreting</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{VM}\)</span>:</span> intensity, neither direction nor sign; not a failure criterion for tissues</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{VM}\)</span>:</span> intensity, neither direction nor sign; not a failure criterion for tissues</li>
 </ul>
 </div>
 <div>
@@ -1506,9 +1558,15 @@
 </ul>
 </div>
 </div>
+<div class="fin-seance">
 <div class="qr-bloc">
 <p><img data-src="../resources/images/qr-td-en.png"></p>
 <p><span class="font-bold">Practice: <a href="../../../teaching/mecencli/en/entrainement/td1-contraintes.html">Exercise 1</a> (the Achilles tendon), <a href="../../../teaching/mecencli/en/entrainement/td4-artere.html">Exercise 4</a> (the artery under pressure)</span><br><span class="petit muted"><a href="../../../teaching/mecencli/en/01-introduction.html">Chapter 1</a> and <a href="../../../teaching/mecencli/en/02-contraintes.html">chapter 2</a> of the online course</span></p>
+</div>
+<div class="prochaine">
+<p><span class="prochaine-titre">Next session</span></p>
+<p>How does a tissue change its shape? A square of material is enough: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}\)</span>,</span> then <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>.</span></p>
+</div>
 </div>
 
 
@@ -1549,6 +1607,7 @@
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
+'pdfMaxPagesPerSlide': 1,
 'scrollActivationWidth': 0,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
 'smaller': false,
@@ -1909,13 +1968,16 @@
       var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
       var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
         "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
         "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
       window.MW_DEFER_START = true;
       files.forEach(function (f, i) {
         var s = document.createElement("script");
         s.src = base + f; s.async = false;
-        if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+        if (i === files.length - 1) s.onload = function () {
+          if (window.MW && window.MW.start) window.MW.start();
+          if (window.MW && /print-pdf/.test(location.search)) window.MW.printState();   // PDF export
+        };
         document.body.appendChild(s);
       });
     })();
@@ -1962,6 +2024,12 @@
         Reveal.on("ready", go); Reveal.on("slidechanged", function (e) { run(e.currentSlide); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
         go();
+        // print view (PDF export): every slide is on the page, not only the current one
+        if (/print-pdf/.test(location.search)) {
+          var all = function () { document.querySelectorAll(".reveal .slides section.slide").forEach(run); };
+          Reveal.on("pdf-ready", all);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(all, 300); });
+        }
       }
       start();
     })();
@@ -2018,6 +2086,25 @@
         sw.appendChild(el);
       });
       if (deck) nav.appendChild(sw);
+      // PDF of the deck, made when the site is published (../mecencli/tools/export_pdf.py);
+      // without it (local preview), the print view of the deck opens (then: Print → Save as PDF)
+      if (deck) {
+        var pdf = document.createElement("a");
+        pdf.className = "retour-cours pdf-deck";
+        pdf.href = path.replace(/mecencli-slides\/.*$/, "mecencli/pdf/mecencli-" + (isEn ? "en-" : "") + deck + ".pdf");
+        pdf.setAttribute("download", "");
+        pdf.textContent = "PDF";
+        pdf.title = isEn ? "Download these slides as a PDF" : "Télécharger ce diaporama en PDF";
+        pdf.addEventListener("click", function (e) {
+          if (pdf.dataset.ok) return;
+          e.preventDefault();
+          fetch(pdf.href, { method: "HEAD" }).then(function (r) {
+            if (!r.ok) throw 0;
+            pdf.dataset.ok = "1"; pdf.click();
+          }).catch(function () { window.open(path + "?print-pdf"); });
+        });
+        nav.appendChild(pdf);
+      }
       (document.querySelector(".reveal") || document.body).appendChild(nav);
     })();
     </script>

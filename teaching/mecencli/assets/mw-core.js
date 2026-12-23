@@ -182,6 +182,16 @@
     if (t._vec) U.placeVecMark(t);
   };
 
+  /* two labels carried by the same direction d (unit vector, screen axes), e.g. n and T on a principal
+     facet: move them apart, on either side of the direction, so that they stay "need" px apart */
+  U.spreadLabels = function (p, q, d, need) {
+    const u = [-d[1], d[0]], dx = q[0] - p[0], dy = q[1] - p[1];
+    const a = dx * d[0] + dy * d[1], b = dx * u[0] + dy * u[1];
+    if (a * a + b * b >= need * need) return [p, q];
+    const s = (b < 0 ? -1 : 1) * (Math.sqrt(need * need - a * a) - Math.abs(b)) / 2;
+    return [[p[0] - s * u[0], p[1] - s * u[1]], [q[0] + s * u[0], q[1] + s * u[1]]];
+  };
+
   /* ---------- arrows in SVG ---------- */
   U.defs = function (svg) {
     if (svg._defs) return svg._defs;
@@ -537,6 +547,19 @@
     });
   }
   MW.start = start;
+  /* PDF export (assets/parcours.js, slides ?print-pdf): step-by-step figures go to their
+     last step (« Suivant », « Pas suivant »…); the others may listen to the event "mw:pdf". */
+  MW.printState = function () {
+    let turns = 14;
+    const timer = setInterval(function () {
+      document.querySelectorAll(".mw").forEach(function (m) {
+        const b = Array.prototype.find.call(m.querySelectorAll("button"), function (x) { return /^(Suivant|Pas suivant|Étape suivante|Next)/.test(x.textContent.trim()); });
+        if (b && !b.disabled) b.click();
+        if (turns === 1) m.dispatchEvent(new CustomEvent("mw:pdf"));
+      });
+      if (--turns === 0) clearInterval(timer);
+    }, 700);
+  };
   // pages that load the scripts one by one (loader in _metadata.yml) call MW.start() at the end
   if (!window.MW_DEFER_START) {
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);

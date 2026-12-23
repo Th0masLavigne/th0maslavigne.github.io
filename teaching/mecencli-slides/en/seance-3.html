@@ -293,6 +293,12 @@
 <p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Tests and measurements on tissues</p>
 </div>
 </div>
+<div class="parcours-seances" role="group" aria-label="The four sessions">
+  <div class="etape fait"><img src="../../mecencli/images/cartes/2.svg" alt=""><b>Session 1</b><span>Stresses</span></div>
+  <div class="etape fait"><img src="../../mecencli/images/cartes/3.svg" alt=""><b>Session 2</b><span>Strains</span></div>
+  <div class="etape ici"><img src="../../mecencli/images/cartes/4.svg" alt=""><b>Session 3</b><span>Small transformations, mechanical problem</span></div>
+  <div class="etape"><img src="../../mecencli/images/cartes/6.svg" alt=""><b>Session 4</b><span>Constitutive laws, growth</span></div>
+</div>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="1 · On the board: idea">
 <h2>The idea</h2>
@@ -307,7 +313,7 @@
   <g class="fragment custom trace" data-fragment-index="1">
     <path class="trait" d="M80,240 C60,150 140,100 230,110 C320,120 380,170 370,250 C360,330 280,360 190,340 C120,325 90,290 80,240 Z"></path>
     <path class="trait-r pointille" d="M95,245 C78,160 155,112 240,122 C330,133 392,182 382,262 C372,340 290,370 198,350 C128,334 102,298 95,245 Z"></path>
-    <text x="400" y="200" class="r">current ≈ reference</text>
+    <text x="240" y="412" text-anchor="middle" class="r">current ≈ reference</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="2">
     <path class="trait-b" d="M230,230 L252,243"></path><path class="plein-b" d="M258,247 l-14,-2 l6,-10 z"></path>
@@ -343,7 +349,7 @@
 <p><span class="encadre"><span class="math display">\[\tens{\varepsilon} = \tfrac12\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)\]</span></span> &nbsp; the <strong>symmetric part</strong> of <span class="math inline">\(\grad\vect{u}\)</span> (small-strain tensor)</p>
 </div>
 <div class="fragment">
-<p><span class="craie-bleue">The skew-symmetric part <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})\)</span>:</span> a small <strong>rotation</strong>, not a deformation.</span> &nbsp; And <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} \simeq \tfrac12(\tens{C} - \Id) = \tens{e}\)</span>.</span></p>
+<p><span class="craie-bleue">The skew-symmetric part <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})\)</span>:</span> a small <strong>rotation</strong>, not a deformation.</span> &nbsp; And <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon} \simeq \tfrac12(\tens{C} - \Id) = \tens{e}\)</span>.</span></p>
 </div>
 </div>
 </div>
@@ -380,13 +386,13 @@
 <p><span class="math display">\[C_{xx} = \left(1 + \frac{\Delta L_x}{L_x}\right)^2 = 1 + 2\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{negligible}}\]</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p><span class="craie-jaune"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{xx} \simeq \dfrac{\Delta L_x}{L_x}\)</span>:</span> <strong>relative elongation</strong></span></p>
+<p><span class="craie-jaune"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} \simeq \dfrac{\Delta L_x}{L_x}\)</span>:</span> <strong>relative elongation</strong></span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p><span class="craie-verte"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(2\,\varepsilon_{xy} \simeq \gamma\)</span>:</span> <strong>shear strain</strong> (change of angle)</span></p>
+<p><span class="craie-verte"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(2\,\varepsilon_{xy} \simeq \gamma\)</span>:</span> <strong>shear strain</strong> (change of angle)</span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="craie-bleue"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dfrac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon}\)</span>:</span> incompressible ⇔ <span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span></span></p>
+<p><span class="craie-bleue"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dfrac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon}\)</span>:</span> incompressible ⇔ <span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span></span></p>
 </div>
 </div>
 </div>
@@ -489,7 +495,7 @@
 </table>
 <div class="columns mt-20">
 <div class="column" style="width:52%;">
-<p>“Small” means below <strong>0.1</strong> (or even 0.01). Beyond that: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> and a constitutive law for large transformations (session 4).</p>
+<p>“Small” means below <strong>0.1</strong> (or even 0.01). Beyond that: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> and a constitutive law for large transformations (session 4).</p>
 </div><div class="column" style="width:43%;">
 <div class="fil">
 <p><span class="fil-titre">Case study: the artery</span> ~10% per heartbeat, several tens of % from the unloaded state: <strong>large transformations</strong>. Cortical bone (a few ‰): <span class="math inline">\(\tens{\varepsilon}\)</span> is fine.</p>
@@ -512,6 +518,7 @@
 <p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Tests and measurements on tissues</p>
 </div>
 </div>
+<img class="picto-plan" src="../../mecencli/images/cartes/5.svg" alt="">
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · On the board: problem and boundary conditions">
 <h2>The mechanical problem, boundary conditions</h2>
@@ -553,7 +560,7 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p><strong>Ingredients</strong>: a geometry, a behaviour (<span class="math inline">\(\psi(\tens{C})\)</span> or <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}(\tens{\varepsilon})\)</span>,</span> session 4), body forces, conditions on the boundary… and equilibrium <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>.</span></p>
+<p><strong>Ingredients</strong>: a geometry, a behaviour (<span class="math inline">\(\psi(\tens{C})\)</span> or <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\sigma}(\tens{\varepsilon})\)</span>,</span> session 4), body forces, conditions on the boundary… and equilibrium <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>.</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
 <p><span class="craie-jaune">① <strong>clamped</strong>: prescribed displacement</span></p>
@@ -562,10 +569,10 @@
 <p><span class="craie-verte">② fluid <strong>pressure</strong>: prescribed stress vector</span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="craie-bleue">③ <strong>sliding support</strong>: prescribed <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(u_n\)</span>,</span> zero tangential force</span></p>
+<p><span class="craie-bleue">③ <strong>sliding support</strong>: prescribed <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(u_n\)</span>,</span> zero tangential force</span></p>
 </div>
 <div class="fragment" data-fragment-index="5">
-<p><span class="encadre">At each point of the boundary and <strong>for each direction</strong>: a displacement <strong>OR</strong> a stress vector — not both. Nothing prescribed: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = \vect{0}\)</span>.</span></span></p>
+<p><span class="encadre">At each point of the boundary and <strong>for each direction</strong>: a displacement <strong>OR</strong> a stress vector — not both. Nothing prescribed: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T} = \vect{0}\)</span>.</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="6">
 <p><strong>Bonded interface</strong> (two tissues, implant–bone): <span class="math inline">\(\vect{u}\)</span> continuous <strong>and</strong> <span class="math inline">\(\vect{T}\)</span> continuous.</p>
@@ -595,9 +602,9 @@
 <div class="fil">
 <p><span class="fil-titre">Case study: the artery</span></p>
 <ul>
-<li><span style="color:#0F8B6E; font-weight:800">inner wall</span>: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>,</span> the blood pressure (varying over the cycle); blood friction (~1 Pa) is negligible for the wall… but essential for the endothelium;</li>
+<li><span style="color:#0F8B6E; font-weight:800">inner wall</span>: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>,</span> the blood pressure (varying over the cycle); blood friction (~1 Pa) is negligible for the wall… but essential for the endothelium;</li>
 <li><span style="color:#8a94ad; font-weight:800">outer wall</span>: almost free, <span class="math inline">\(\vect{T} \approx \vect{0}\)</span> (or elastic support from the surrounding tissues);</li>
-<li><span style="color:#E07B00; font-weight:800">ends</span>: prescribed axial stretch <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_z\)</span>.</span></li>
+<li><span style="color:#E07B00; font-weight:800">ends</span>: prescribed axial stretch <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_z\)</span>.</span></li>
 </ul>
 </div>
 <div class="qbox">
@@ -637,22 +644,24 @@
 <p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Tests and measurements on tissues</p>
 </div>
 </div>
+<img class="picto-plan" src="../../mecencli/images/cartes/essai.svg" alt="">
 </section>
 <section class="slide level2" data-menu-title="4 · E and ν">
-<h2>Young’s modulus, Poisson’s ratio</h2>
+<h2>Young’s modulus, Poisson’s ratio <span class="etiquette vu">seen before</span></h2>
 <div class="columns v-center">
 <div class="column" style="width:55%;">
-<p><strong>Linear elastic isotropic</strong> material, small strains, uniaxial tension along <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(x\)</span>:</span></p>
+<p><strong>Linear elastic isotropic</strong> material, small strains, uniaxial tension along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(x\)</span>:</span></p>
 <p><span class="math display">\[\varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx}\]</span></p>
 <ul>
-<li><span class="math inline">\(E\)</span> (Pa): the <strong>stiffness</strong> of the material; a bar behaves like a spring <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k = E\,S/L\)</span>;</span></li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu\)</span>:</span> the lateral <strong>thinning</strong>; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}\)</span>:</span> <span class="math inline">\(\nu = 0.5\)</span> incompressible (soft tissues), <span class="math inline">\(\nu \approx 0.3\)</span> for bone;</li>
-<li>shear: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau = \mu\,\gamma\)</span>,</span> with <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\mu = \dfrac{E}{2(1 + \nu)}\)</span>,</span> so <span class="math inline">\(E = 3\mu\)</span> if <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = 0.5\)</span>.</span></li>
+<li><span class="math inline">\(E\)</span> (Pa): the <strong>stiffness</strong> of the material; a bar behaves like a spring <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k = E\,S/L\)</span>;</span></li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu\)</span>:</span> the lateral <strong>thinning</strong>; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}\)</span>:</span> <span class="math inline">\(\nu = 0.5\)</span> incompressible (soft tissues), <span class="math inline">\(\nu \approx 0.3\)</span> for bone;</li>
+<li>shear: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau = \mu\,\gamma\)</span>,</span> with <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\mu = \dfrac{E}{2(1 + \nu)}\)</span>,</span> so <span class="math inline">\(E = 3\mu\)</span> if <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu = 0.5\)</span>.</span></li>
 </ul>
 </div><div class="column" style="width:40%;">
 <img class="dessin" src="../resources/images/hooke-traction.svg" alt="Uniaxial tension: the square lengthens along x (modulus E) and gets thinner along y (Poisson's ratio ν)">
 </div></div>
 <aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 31 to 46 of the PDF). Let the students give the answer before writing it.</p>
 <p>Orders of magnitude of E: a few kPa (brain, liver), about 1 GPa (tendon), 20 GPa (cortical bone). The stiffness of an object depends on the material (E) and on its geometry (S, L).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -752,14 +761,14 @@
 <p>Speed of a shear wave: <span class="math inline">\(c = \sqrt{\mu/\rho}\)</span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p>Nearly incompressible tissue (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu \approx 0.5\)</span>):</span> <span class="math inline">\(E = 2\mu(1 + \nu) \approx 3\mu\)</span></p>
+<p>Nearly incompressible tissue (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu \approx 0.5\)</span>):</span> <span class="math inline">\(E = 2\mu(1 + \nu) \approx 3\mu\)</span></p>
 <p><span class="encadre"><span class="math display">\[E \approx 3\,\rho\,c^2\]</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
 <p>Liver (<span class="math inline">\(\rho \approx 1000\)</span> kg/m³): <span class="math inline">\(c = 1.2\)</span> m/s ⇒ <span class="math inline">\(E \approx 4.3\)</span> kPa (healthy); <span class="math inline">\(c = 2.5\)</span> m/s ⇒ <span class="math inline">\(E \approx 19\)</span> kPa (advanced fibrosis).</p>
 </div>
 <div class="fragment" data-fragment-index="5">
-<p><span class="craie-rose"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E \propto c^2\)</span>:</span> a 10% error on <span class="math inline">\(c\)</span> ⇒ 20% on <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>.</span> And muscle and tendon are not isotropic…</span></p>
+<p><span class="craie-rose"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E \propto c^2\)</span>:</span> a 10% error on <span class="math inline">\(c\)</span> ⇒ 20% on <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span>.</span> And muscle and tendon are not isotropic…</span></p>
 </div>
 </div>
 </div>
@@ -793,7 +802,7 @@
 <li><label><input type="checkbox">Yes, that is the clamped case.</label></li>
 </ul>
 <div class="explication">
-<p>Prescribing one determines the other (it is an unknown of the problem). The sliding support prescribes <span class="math inline">\(u_n\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(T_t = 0\)</span>:</span> two different directions.</p>
+<p>Prescribing one determines the other (it is an unknown of the problem). The sliding support prescribes <span class="math inline">\(u_n\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(T_t = 0\)</span>:</span> two different directions.</p>
 </div>
 </div>
 </section>
@@ -803,7 +812,7 @@
 <div>
 <p>Small transformations</p>
 <ul>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span>,</span> <span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span></li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span>,</span> <span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span></li>
 <li><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span></li>
 </ul>
 </div>
@@ -811,14 +820,14 @@
 <p>Limits</p>
 <ul>
 <li>small strain <strong>and</strong> small rotation</li>
-<li>small displacements ≠ small strains; gap <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon/e\)</span>:</span> <span class="math inline">\(\tfrac12\varepsilon\)</span></li>
+<li>small displacements ≠ small strains; gap <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon/e\)</span>:</span> <span class="math inline">\(\tfrac12\varepsilon\)</span></li>
 </ul>
 </div>
 <div class="r">
 <p>Mechanical problem</p>
 <ul>
 <li>geometry + behaviour + boundary conditions + body forces + equilibrium</li>
-<li>per direction: <span class="math inline">\(\vect{u}\)</span> <strong>or</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T}\)</span>;</span> nothing: free boundary</li>
+<li>per direction: <span class="math inline">\(\vect{u}\)</span> <strong>or</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T}\)</span>;</span> nothing: free boundary</li>
 </ul>
 </div>
 <div>
@@ -829,9 +838,15 @@
 </ul>
 </div>
 </div>
+<div class="fin-seance">
 <div class="qr-bloc mt-20">
 <p><img data-src="../resources/images/qr-td-en.png"></p>
 <p><span class="font-bold">Practice: <a href="../../../teaching/mecencli/en/entrainement/td3-petites-grandes.html">Exercise 3</a> (small or large transformations?), <a href="../../../teaching/mecencli/en/entrainement/td4-artere.html">Exercise 4</a> (the artery under pressure)</span><br><span class="petit muted"><a href="../../../teaching/mecencli/en/04-petites-transformations.html">Chapter 4</a> and <a href="../../../teaching/mecencli/en/05-probleme-mecanique.html">chapter 5</a> of the online course</span></p>
+</div>
+<div class="prochaine">
+<p><span class="prochaine-titre">Next session</span></p>
+<p>The missing link: how each tissue responds, and how it adapts.</p>
+</div>
 </div>
 
 
@@ -840,7 +855,7 @@
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="../resources/logos/lms_alone.png" class="slide-logo"></p>
 <div class="footer footer-default">
-<p>MECENCLI · Session 3 · Small transformations and the mechanical problem</p>
+<p>MECENCLI · Session 3 · Small transformations, problem</p>
 </div>
 </div></div>
 
@@ -872,6 +887,7 @@
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
+'pdfMaxPagesPerSlide': 1,
 'scrollActivationWidth': 0,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
 'smaller': false,
@@ -1232,13 +1248,16 @@
       var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
       var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
         "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
         "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
       window.MW_DEFER_START = true;
       files.forEach(function (f, i) {
         var s = document.createElement("script");
         s.src = base + f; s.async = false;
-        if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+        if (i === files.length - 1) s.onload = function () {
+          if (window.MW && window.MW.start) window.MW.start();
+          if (window.MW && /print-pdf/.test(location.search)) window.MW.printState();   // PDF export
+        };
         document.body.appendChild(s);
       });
     })();
@@ -1285,6 +1304,12 @@
         Reveal.on("ready", go); Reveal.on("slidechanged", function (e) { run(e.currentSlide); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
         go();
+        // print view (PDF export): every slide is on the page, not only the current one
+        if (/print-pdf/.test(location.search)) {
+          var all = function () { document.querySelectorAll(".reveal .slides section.slide").forEach(run); };
+          Reveal.on("pdf-ready", all);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(all, 300); });
+        }
       }
       start();
     })();
@@ -1341,6 +1366,25 @@
         sw.appendChild(el);
       });
       if (deck) nav.appendChild(sw);
+      // PDF of the deck, made when the site is published (../mecencli/tools/export_pdf.py);
+      // without it (local preview), the print view of the deck opens (then: Print → Save as PDF)
+      if (deck) {
+        var pdf = document.createElement("a");
+        pdf.className = "retour-cours pdf-deck";
+        pdf.href = path.replace(/mecencli-slides\/.*$/, "mecencli/pdf/mecencli-" + (isEn ? "en-" : "") + deck + ".pdf");
+        pdf.setAttribute("download", "");
+        pdf.textContent = "PDF";
+        pdf.title = isEn ? "Download these slides as a PDF" : "Télécharger ce diaporama en PDF";
+        pdf.addEventListener("click", function (e) {
+          if (pdf.dataset.ok) return;
+          e.preventDefault();
+          fetch(pdf.href, { method: "HEAD" }).then(function (r) {
+            if (!r.ok) throw 0;
+            pdf.dataset.ok = "1"; pdf.click();
+          }).catch(function () { window.open(path + "?print-pdf"); });
+        });
+        nav.appendChild(pdf);
+      }
       (document.querySelector(".reveal") || document.body).appendChild(nav);
     })();
     </script>

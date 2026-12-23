@@ -443,13 +443,17 @@
       hatch.setAttribute("d", d);
       fn.set(cx, cy, cx + n[0] * R, cy - n[1] * R, { head: 9 });
       nHandle.at(cx + n[0] * R, cy - n[1] * R);
-      U.moveSvgText(fnLab, cx + n[0] * (R + 17), cy - n[1] * (R + 17));
+      let pn = [cx + n[0] * (R + 17), cy - n[1] * (R + 17)];
       fT.set(cx, cy, cx + T[0] * kN, cy - T[1] * kN, { head: 10 });
       if (snD === 0) fN.hide(); else fN.color(snD > 0 ? "var(--mw-pos)" : "var(--mw-neg)").set(cx, cy, cx + n[0] * snD * kN, cy - n[1] * snD * kN, { head: 8 });
       if (tauD === 0) fTau.hide(); else fTau.set(cx + n[0] * snD * kN, cy - n[1] * snD * kN, cx + T[0] * kN, cy - T[1] * kN, { head: 8 });
       const Tm = Math.hypot(T[0], T[1]) * kN;
       fTLab.style.display = Tm > 12 ? "" : "none"; if (fTLab._vec) fTLab._vec.style.display = fTLab.style.display;
-      if (Tm > 12) U.moveSvgText(fTLab, cx + T[0] * kN * (1 + 16 / Tm), cy - T[1] * kN * (1 + 16 / Tm) - 3);
+      if (Tm > 12) {
+        const r = U.spreadLabels(pn, [cx + T[0] * kN * (1 + 16 / Tm), cy - T[1] * kN * (1 + 16 / Tm) - 3], [n[0], -n[1]], 26);
+        pn = r[0]; U.moveSvgText(fTLab, r[1][0], r[1][1]);
+      }
+      U.moveSvgText(fnLab, pn[0], pn[1]);
 
       // principal directions
       const showP = !allZero && P.R > 1e-9 * m;
@@ -458,7 +462,9 @@
         const a = o[2], c = Math.cos(a), sn2 = Math.sin(a), L = h * 1.45;
         o[0].setAttribute("x1", cx - c * L); o[0].setAttribute("y1", cy + sn2 * L);
         o[0].setAttribute("x2", cx + c * L); o[0].setAttribute("y2", cy - sn2 * L);
-        U.moveSvgText(o[1], cx + c * (L + 13), cy - sn2 * (L + 13));
+        // along x or y, the label would sit on the load arrow: beside it
+        const off = Math.min(Math.abs(c), Math.abs(sn2)) < 0.08 ? 15 : 0;
+        U.moveSvgText(o[1], cx + c * (L + 13) - Math.abs(sn2) * off, cy - sn2 * (L + 13) - Math.abs(c) * off);
       });
 
       // panel values
@@ -492,7 +498,9 @@
         // "x" / "y" next to the face points, radially outside the circle
         [[mo.labX, px], [mo.labY, py]].forEach(function (o) {
           const dx = o[1][0] - X(P.c), dy = o[1][1] - oy, L = Math.hypot(dx, dy) || 1;
-          U.moveSvgText(o[0], o[1][0] + dx / L * 13, o[1][1] + dy / L * 13);
+          const lx = o[1][0] + dx / L * 13, ly = o[1][1] + dy / L * 13;
+          U.moveSvgText(o[0], lx, ly);
+          if (P.R > 1e-9 * m && Math.abs(lx - zx + 7) < 13 && Math.abs(ly - oy + 9) < 13) U.moveSvgText(mo.zero, zx - 7, oy - 21);   // clear of the « 0 »
         });
         const pf = [X(snD), oy - tauD * sc];
         mo.pt.setAttribute("cx", pf[0]); mo.pt.setAttribute("cy", pf[1]);

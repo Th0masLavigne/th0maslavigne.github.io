@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-dfce35c0ed2628c837fe772e378d6f6e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-3ec93cb8ddcb192dbfa317a75bf448c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -122,11 +122,13 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../../resources/style_css_files/styles.css">
 <link rel="stylesheet" href="assets/meca-widgets.css">
+<link rel="stylesheet" href="assets/meca-visuels.css">
+<link rel="stylesheet" href="assets/meca-print.css">
 <meta property="og:title" content="7. Croissance et remodelage – Thomas Lavigne, PhD">
 <meta property="og:description" content="Remodelage en petites et grandes transformations, contraintes résiduelles, croissance volumique, décomposition F = Fe·Fg, homéostasie, angle d’ouverture des artères, loi de Wolff.">
 <meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/images/femur-travees.svg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
-<meta property="og:image:alt" content="Schéma de l'extrémité supérieure du fémur avec deux familles de travées, compression en bleu et traction en rouge, qui se croisent à angle droit">
+<meta property="og:image:alt" content="Coupe de l'extrémité supérieure du fémur montrant l'os spongieux, avec deux familles de travées, compression en bleu et traction en rouge, qui se croisent à angle droit">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -637,6 +639,9 @@ window.Quarto = {
 </header>
 
 
+<div class="question-chapitre">
+<p><strong>La question.</strong> Pourquoi une artère coupée s’ouvre-t-elle toute seule ?</p>
+</div>
 <div class="objectifs">
 <p>À la fin de ce chapitre, vous savez&nbsp;:</p>
 <ul>
@@ -650,7 +655,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="remodelage">Remodelage</h2>
 <section id="en-petites-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="en-petites-transformations">En petites transformations</h3>
-<p>L’exemple typique est l’os&nbsp;: la déformation <span class="math inline">\(\tens{\varepsilon}\)</span> pilote, <strong>lentement</strong> (en semaines ou en mois), l’évolution de la densité <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\rho\)</span>,</span> qui modifie la rigidité <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>,</span> qui modifie à son tour <strong>rapidement</strong> la déformation sous un même chargement&nbsp;:</p>
+<p>L’exemple typique est l’os&nbsp;: la déformation <span class="math inline">\(\tens{\varepsilon}\)</span> pilote, <strong>lentement</strong> (en semaines ou en mois), l’évolution de la densité <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\rho\)</span>,</span> qui modifie la rigidité <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span>,</span> qui modifie à son tour <strong>rapidement</strong> la déformation sous un même chargement&nbsp;:</p>
 <p><span class="math display">\[
 \tens{\varepsilon} \;\xrightarrow{\ \text{lent}\ }\; \rho \;\longrightarrow\; E \;\xrightarrow{\ \text{rapide}\ }\; \tens{\varepsilon} .
 \]</span></p>
@@ -670,8 +675,8 @@ window.Quarto = {
 <p>C’est l’idée de la <strong>loi de Wolff</strong> (fin du XIX<sup>e</sup> siècle)&nbsp;: l’architecture de l’os spongieux suit les <strong>directions principales des contraintes</strong>. L’ingénieur Culmann avait remarqué que les travées de l’extrémité supérieure du fémur dessinent des courbes semblables aux trajectoires des contraintes principales d’une grue, c’est-à-dire d’une poutre <strong>en console</strong>. Le col du fémur est lui aussi en porte-à-faux sous le poids du corps.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="images/femur-travees.svg" class="img-fluid figure-img" alt="Schéma de l'extrémité supérieure du fémur avec deux familles de travées, compression en bleu et traction en rouge, qui se croisent à angle droit" width="520"></p>
-<figcaption>Extrémité supérieure du fémur&nbsp;: les travées de compression (bleu) descendent de la tête vers la corticale interne, les travées de traction (rouge) partent de la corticale externe et passent en arche au-dessus du col.&nbsp;Les deux familles se croisent à angle droit.</figcaption>
+<p><img src="images/femur-travees.svg" class="img-fluid figure-img" alt="Coupe de l'extrémité supérieure du fémur montrant l'os spongieux, avec deux familles de travées, compression en bleu et traction en rouge, qui se croisent à angle droit" width="520"></p>
+<figcaption>Extrémité supérieure du fémur&nbsp;: les travées de compression (bleu) descendent de la tête vers la corticale interne, les travées de traction (rouge) partent de la corticale externe et passent en arche au-dessus du col.&nbsp;Les deux familles se croisent à angle droit. Les lignes suivent les directions principales des contraintes, calculées sur cette coupe (modèle plan). <em>Image de synthèse ; fémur d’après <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D 4.0</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></em></figcaption>
 </figure>
 </div>
 <p>Comparez avec les directions principales d’une console&nbsp;:</p>
@@ -681,7 +686,7 @@ window.Quarto = {
 </section>
 <section id="en-grandes-transformations" class="level3">
 <h3 class="anchored" data-anchor-id="en-grandes-transformations">En grandes transformations</h3>
-<p>Dans les tissus mous, la déformation (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{e}\)</span>)</span> fait évoluer lentement les <strong>paramètres</strong> de la loi de comportement (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c_1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_1\)</span>…),</span> et les cellules peuvent aussi <strong>déposer de nouvelles fibres</strong>.</p>
+<p>Dans les tissus mous, la déformation (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e}\)</span>)</span> fait évoluer lentement les <strong>paramètres</strong> de la loi de comportement (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(c_1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k_1\)</span>…),</span> et les cellules peuvent aussi <strong>déposer de nouvelles fibres</strong>.</p>
 </section>
 </section>
 <section id="contraintes-résiduelles" class="level2">
@@ -720,7 +725,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Les deux étapes n’existent pas dans le temps&nbsp;: le tissu ne grossit pas «&nbsp;d’abord librement&nbsp;» puis «&nbsp;se recolle&nbsp;». Seul <span class="math inline">\(\tens{F}\)</span> est observable ; <span class="math inline">\(\tens{F}_g\)</span> et <span class="math inline">\(\tens{F}_e\)</span> sont des outils de <strong>modélisation</strong> qui séparent ce qui change la quantité de matière de ce qui crée des contraintes. L’état intermédiaire (après <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>)</span> n’est en général même pas réalisable géométriquement&nbsp;: c’est précisément cette incompatibilité qui crée les contraintes résiduelles.</p>
+<p>Les deux étapes n’existent pas dans le temps&nbsp;: le tissu ne grossit pas «&nbsp;d’abord librement&nbsp;» puis «&nbsp;se recolle&nbsp;». Seul <span class="math inline">\(\tens{F}\)</span> est observable ; <span class="math inline">\(\tens{F}_g\)</span> et <span class="math inline">\(\tens{F}_e\)</span> sont des outils de <strong>modélisation</strong> qui séparent ce qui change la quantité de matière de ce qui crée des contraintes. L’état intermédiaire (après <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}_g\)</span>)</span> n’est en général même pas réalisable géométriquement&nbsp;: c’est précisément cette incompatibilité qui crée les contraintes résiduelles.</p>
 </div>
 </div>
 <div class="meca" data-widget="etapes" data-scenario="croissance">
@@ -728,11 +733,11 @@ window.Quarto = {
 </div>
 <section id="une-loi-de-croissance-lhoméostasie" class="level3">
 <h3 class="anchored" data-anchor-id="une-loi-de-croissance-lhoméostasie">Une loi de croissance&nbsp;: l’homéostasie</h3>
-<p>Quand est-ce que le tissu croît ? Une hypothèse classique est l’<strong>homéostasie</strong>&nbsp;: il existe un état mécanique «&nbsp;optimal&nbsp;», et le tissu croît (ou se résorbe) tant qu’il s’en écarte. Par exemple, si <span class="math inline">\(g\)</span> mesure la croissance accumulée (l’épaisseur d’une paroi artérielle, ou l’étirement de croissance contenu dans <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>)&nbsp;:</span></p>
+<p>Quand est-ce que le tissu croît ? Une hypothèse classique est l’<strong>homéostasie</strong>&nbsp;: il existe un état mécanique «&nbsp;optimal&nbsp;», et le tissu croît (ou se résorbe) tant qu’il s’en écarte. Par exemple, si <span class="math inline">\(g\)</span> mesure la croissance accumulée (l’épaisseur d’une paroi artérielle, ou l’étirement de croissance contenu dans <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}_g\)</span>)&nbsp;:</span></p>
 <p><span class="math display">\[
 \dot g = \frac{\mathrm{d}g}{\mathrm{d}t} = A\,(\sigma - \sigma_0),
 \]</span></p>
-<p>où <span class="math inline">\(\sigma\)</span> est une contrainte représentative du tissu (pour l’artère, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>),</span> <span class="math inline">\(\sigma_0\)</span> la contrainte «&nbsp;cible&nbsp;» et <span class="math inline">\(A &gt; 0\)</span> règle la vitesse d’adaptation&nbsp;: le tissu croît (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dot g &gt; 0\)</span>)</span> quand il est trop sollicité, et se résorbe (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dot g &lt; 0\)</span>)</span> quand il ne l’est pas assez.</p>
+<p>où <span class="math inline">\(\sigma\)</span> est une contrainte représentative du tissu (pour l’artère, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{\theta\theta}\)</span>),</span> <span class="math inline">\(\sigma_0\)</span> la contrainte «&nbsp;cible&nbsp;» et <span class="math inline">\(A &gt; 0\)</span> règle la vitesse d’adaptation&nbsp;: le tissu croît (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dot g &gt; 0\)</span>)</span> quand il est trop sollicité, et se résorbe (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dot g &lt; 0\)</span>)</span> quand il ne l’est pas assez.</p>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -759,11 +764,11 @@ window.Quarto = {
 </div>
 <div id="callout-4" class="callout-4-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Une tige B est collée au centre d’un tube A (même module <span class="math inline">\(E = 100\)</span> kPa, même section&nbsp;: la symétrie évite la flexion). Aucune force n’est appliquée. B croît selon l’axe&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_g^B = \lambda_g = 1{,}10\)</span> ;</span> A ne croît pas, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_g^A = 1\)</span>.</span> Collés, ils ont la même longueur finale, donc le même étirement total <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda\)</span>.</span></p>
+<p>Une tige B est collée au centre d’un tube A (même module <span class="math inline">\(E = 100\)</span> kPa, même section&nbsp;: la symétrie évite la flexion). Aucune force n’est appliquée. B croît selon l’axe&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_g^B = \lambda_g = 1{,}10\)</span> ;</span> A ne croît pas, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_g^A = 1\)</span>.</span> Collés, ils ont la même longueur finale, donc le même étirement total <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda\)</span>.</span></p>
 <ul>
-<li>Décomposition&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>,</span> donc <span class="math inline">\(F_e^A = \lambda\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F_e^B = \lambda/1{,}10\)</span>.</span></li>
-<li>Contraintes (élasticité linéaire, petites déformations élastiques)&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_B = E\,(\lambda/1{,}10 - 1)\)</span>.</span></li>
-<li>Pas de force extérieure, sections égales&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>,</span> d’où <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1{,}10} \approx 1{,}048\)</span>.</span></li>
+<li>Décomposition&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda = F_e^A\,F_g^A = F_e^B\,F_g^B\)</span>,</span> donc <span class="math inline">\(F_e^A = \lambda\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_e^B = \lambda/1{,}10\)</span>.</span></li>
+<li>Contraintes (élasticité linéaire, petites déformations élastiques)&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_A = E\,(\lambda - 1)\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_B = E\,(\lambda/1{,}10 - 1)\)</span>.</span></li>
+<li>Pas de force extérieure, sections égales&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_A + \sigma_B = 0\)</span>,</span> d’où <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda = \dfrac{2}{1 + 1/1{,}10} \approx 1{,}048\)</span>.</span></li>
 </ul>
 <p>Résultat&nbsp;: l’ensemble s’allonge de 4,8 % (B aurait voulu 10 %, A 0 %). A est <strong>tendu</strong>, <span class="math inline">\(\sigma_A \approx +4{,}8\)</span> kPa ; B est <strong>comprimé</strong>, <span class="math inline">\(\sigma_B \approx -4{,}8\)</span> kPa. La force totale est nulle, mais aucun des deux tissus n’est au repos&nbsp;: ce sont des <strong>contraintes résiduelles</strong>, créées par <span class="math inline">\(\tens{F}_g\)</span> seul, sans aucun chargement.</p>
 <p>Si l’on décolle A et B, A revient à sa longueur et B s’allonge jusqu’à 1,10&nbsp;: les contraintes disparaissent. C’est le principe de l’expérience de l’angle d’ouverture de l’artère (plus haut).</p>
@@ -817,43 +822,44 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Une hypertension chronique augmente <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p\)</span>.</span> D’après la loi de Laplace et l’homéostasie, comment la paroi peut-elle réagir ?
+<span class="screen-reader-only">Note</span>Une hypertension chronique augmente <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(p\)</span>.</span> D’après la loi de Laplace et l’homéostasie, comment la paroi peut-elle réagir ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> augmente au-dessus de la valeur «&nbsp;cible&nbsp;» <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_0\)</span>.</span> Pour la ramener à <span class="math inline">\(\sigma_0\)</span> (homéostasie), la paroi peut <strong>s’épaissir</strong> (<span class="math inline">\(h\)</span> augmente)&nbsp;: c’est l’épaississement de la paroi artérielle observé dans l’hypertension. À l’inverse, si la paroi s’affaiblit et que le rayon augmente (anévrisme), la contrainte augmente encore&nbsp;: le mécanisme devient instable.</p>
+<p><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> augmente au-dessus de la valeur «&nbsp;cible&nbsp;» <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_0\)</span>.</span> Pour la ramener à <span class="math inline">\(\sigma_0\)</span> (homéostasie), la paroi peut <strong>s’épaissir</strong> (<span class="math inline">\(h\)</span> augmente)&nbsp;: c’est l’épaississement de la paroi artérielle observé dans l’hypertension. À l’inverse, si la paroi s’affaiblit et que le rayon augmente (anévrisme), la contrainte augmente encore&nbsp;: le mécanisme devient instable.</p>
 </div>
-</div>
-</div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Astuce</span>Pour s’entraîner
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p><a href="../../teaching/mecencli/entrainement/td6-concentration.html">TD 6 — la vis dans l’os&nbsp;: concentration de contraintes et remodelage</a>.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Dans <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> quel terme entre dans la loi de comportement ?
+<span class="screen-reader-only">Note</span>Dans <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> quel terme entre dans la loi de comportement ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_e\)</span>&nbsp;:</span> seule la partie élastique de la transformation crée des contraintes. <span class="math inline">\(\tens{F}_g\)</span> décrit l’ajout de matière, sans contrainte.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}_e\)</span>&nbsp;:</span> seule la partie élastique de la transformation crée des contraintes. <span class="math inline">\(\tens{F}_g\)</span> décrit l’ajout de matière, sans contrainte.</p>
 </div>
+</div>
+</div>
+<div class="suite">
+<div>
+<p><strong>S’entraîner</strong></p>
+<p><a href="../../teaching/mecencli/entrainement/td6-concentration.html">TD 6 — la vis dans l’os&nbsp;: concentration de contraintes et remodelage</a></p>
+</div>
+<div>
+<p><strong>Revoir la séance</strong></p>
+<p><a href="../../teaching/mecencli-slides/seance-4.html">Diaporama de la séance 4</a></p>
+</div>
+<div class="ensuite">
+<p><strong>Le parcours est terminé</strong></p>
+<p>Reprenez les mêmes objets avec vos propres valeurs dans le <a href="../../teaching/mecencli/labo.html">labo numérique</a>, ou revenez à l’<a href="../../teaching/mecencli/index.html">accueil du cours</a>.</p>
 </div>
 </div>
 
@@ -1677,8 +1683,8 @@ window.Quarto = {
   var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
   var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
     "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
-    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "mobile.js"];
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
   window.MW_DEFER_START = true;
   files.forEach(function (f, i) {
     var s = document.createElement("script");

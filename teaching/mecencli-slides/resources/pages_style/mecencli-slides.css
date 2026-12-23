@@ -31,9 +31,9 @@
 html { font-size: 24px; }
 
 /* ---------- 0. ONE GRID FOR EVERY SLIDE ---------- */
-.reveal .slides > section.slide { padding: 0 44px 0 var(--inset) !important; box-sizing: border-box; }
+.reveal :is(.slides, .pdf-page) > section.slide { padding: 0 44px 0 var(--inset) !important; box-sizing: border-box; }
 /* the title (and its yellow tab) stays where the template puts it; same height on every slide */
-.reveal .slides > section.slide > h2 { margin: 40px 0 30px calc(-1 * var(--inset)) !important; }
+.reveal :is(.slides, .pdf-page) > section.slide > h2 { margin: 40px 0 30px calc(-1 * var(--inset)) !important; }
 /* body text */
 .reveal .slides section.slide p, .reveal .slides section.slide li { font-size: var(--fs-text); line-height: 1.42; }
 .reveal .slides section.slide > p:first-of-type { margin-top: 0; }
@@ -240,7 +240,7 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 .reveal .carte-photo { background: white; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,.10); border-top: 7px solid var(--title-color);
   overflow: hidden; display: flex; flex-direction: column; text-align: left; }
 .reveal .carte-photo.r { border-top-color: var(--card-red); }
-.reveal .carte-photo .visuel { height: 250px; display: flex; gap: 6px; background: white; align-items: stretch; justify-content: center; padding: 8px; box-sizing: border-box; border-bottom: 1px solid #eceef2; }
+.reveal .carte-photo .visuel { height: 240px; display: flex; gap: 6px; background: white; align-items: stretch; justify-content: center; padding: 8px; box-sizing: border-box; border-bottom: 1px solid #eceef2; }
 .reveal .carte-photo .visuel img { flex: 1 1 0; min-width: 0; width: 100%; height: 100%; object-fit: contain; margin: 0 !important; border-radius: 0; box-shadow: none; max-height: none; }
 .reveal .carte-photo .visuel .icone { display: flex; align-items: center; justify-content: center; flex: 1; }
 .reveal .carte-photo .visuel iconify-icon { font-size: 120px; color: var(--title-color); }
@@ -288,7 +288,7 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 /* Title page: Quarto drops the id "title-slide" of the partial's <section>, so the rules of
    styles.css on #title-slide never apply; target its class instead (full height, flush with
    the edges, logos at the top and affiliations at the bottom, in full screen too). */
-.reveal .slides > section.quarto-title-block { padding: 0 !important; margin: 0 !important; top: 0 !important; left: 0 !important;
+.reveal :is(.slides, .pdf-page) > section.quarto-title-block { padding: 0 !important; margin: 0 !important; top: 0 !important; left: 0 !important;
   height: 100% !important; width: 100% !important; box-sizing: border-box; }
 /* no footer, page number or corner logo on the title page (data-state="hide-ui" is set on the viewport) */
 .reveal-viewport.hide-ui .reveal .footer, .reveal-viewport.hide-ui .reveal .slide-number, .reveal-viewport.hide-ui .reveal .slide-logo,
@@ -296,18 +296,18 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 .reveal:has(section.quarto-title-block.present) .slide-logo { display: none !important; }
 /* Every slide: the title stays at the same place, the content is centred vertically
    between the title and the footer (equal auto margins above and below it). */
-.reveal .slides > section.slide:not([style*="display: none"]) { display: flex !important; flex-direction: column; }
-.reveal .slides > section.slide { height: 100% !important; box-sizing: border-box; padding-bottom: 70px !important; }
-.reveal .slides > section.slide > h2 { flex: none; }
+.reveal :is(.slides, .pdf-page) > section.slide:not([style*="display: none"]) { display: flex !important; flex-direction: column; }
+.reveal :is(.slides, .pdf-page) > section.slide { height: 100% !important; box-sizing: border-box; padding-bottom: 70px !important; }
+.reveal :is(.slides, .pdf-page) > section.slide > h2 { flex: none; }
 /* in a flex column, a child with auto side margins (e.g. .mw) would shrink to its content:
    give every child the full width, as in the normal flow (zero specificity: explicit widths win) */
-:where(.reveal .slides > section.slide) > * { width: 100%; box-sizing: border-box; flex: none; }
-.reveal .slides > section.slide > h2 + * { margin-top: auto !important; }
-.reveal .slides > section.slide::after { content: ""; display: block; margin-top: auto; }
+:where(.reveal :is(.slides, .pdf-page) > section.slide) > * { width: 100%; box-sizing: border-box; flex: none; }
+.reveal :is(.slides, .pdf-page) > section.slide > h2 + * { margin-top: auto !important; }
+.reveal :is(.slides, .pdf-page) > section.slide::after { content: ""; display: block; margin-top: auto; }
 /* interactive figures change height while one plays with them: anchor them under the title,
    so that they never move (no re-centring) */
-.reveal .slides > section.slide:is(.figure, :has(> .meca, > .mw)) > h2 + * { margin-top: 0 !important; }
-.reveal .slides > section.slide:is(.figure, :has(> .meca, > .mw))::after { display: none; }
+.reveal :is(.slides, .pdf-page) > section.slide:is(.figure, :has(> .meca, > .mw)) > h2 + * { margin-top: 0 !important; }
+.reveal :is(.slides, .pdf-page) > section.slide:is(.figure, :has(> .meca, > .mw))::after { display: none; }
 /* « À retenir »: boxes as high as their content, smaller QR code, so that everything fits above the footer */
 .reveal .recap { grid-auto-rows: auto; }
 .reveal .qr-bloc { margin-top: 24px; }
@@ -316,20 +316,31 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
    symmetries, viscoelasticity, growth): a box of fixed height, so that the buttons and the
    drawing never move, and that the whole box stays above the footer. The drawing is capped,
    the side panel scrolls in the rare case where it would be longer than the box. */
-.reveal .slides > section.slide:not(.scrollable) .mw:is([data-widget="cartographie"], [data-widget="essais"],
+.reveal :is(.slides, .pdf-page) > section.slide:not(.scrollable) .mw:is([data-widget="cartographie"], [data-widget="essais"],
   [data-widget="symetries-materiau"], [data-widget="viscoelasticite"], [data-scenario="croissance"], [data-widget="mesures"], [data-widget="elastographie"]) {
   height: var(--mw-h, 856px); display: flex; flex-direction: column; }
-.reveal .slides > section.slide:not(.scrollable) .mw[data-scenario="croissance"] { --mw-h: 600px; }
-.reveal .slides > section.slide .mw:is([data-widget="cartographie"], [data-widget="essais"],
+.reveal :is(.slides, .pdf-page) > section.slide:not(.scrollable) .mw[data-scenario="croissance"] { --mw-h: 600px; }
+.reveal :is(.slides, .pdf-page) > section.slide .mw:is([data-widget="cartographie"], [data-widget="essais"],
   [data-widget="symetries-materiau"], [data-widget="viscoelasticite"], [data-scenario="croissance"], [data-widget="mesures"], [data-widget="elastographie"]) > :is(.mw-head, .mw-foot) { flex: none; }
-.reveal .slides > section.slide .mw:is([data-widget="cartographie"], [data-widget="essais"],
+.reveal :is(.slides, .pdf-page) > section.slide .mw:is([data-widget="cartographie"], [data-widget="essais"],
   [data-widget="symetries-materiau"], [data-widget="viscoelasticite"], [data-scenario="croissance"], [data-widget="mesures"], [data-widget="elastographie"]) > .mw-body {
   flex: 1 1 auto; min-height: 0; align-items: flex-start; overflow: hidden; }
-.reveal .slides > section.slide .mw:is([data-widget="cartographie"], [data-widget="essais"],
+.reveal :is(.slides, .pdf-page) > section.slide .mw:is([data-widget="cartographie"], [data-widget="essais"],
   [data-widget="symetries-materiau"], [data-widget="viscoelasticite"]) .mw-panel { max-height: 100%; overflow-y: auto; box-sizing: border-box; }
 .reveal .mw[data-widget="cartographie"] .mw-draw svg { max-height: 540px; }
 .reveal .mw[data-widget="viscoelasticite"] .mw-draw svg { max-height: 500px; }
 .reveal .mw:is([data-widget="essais"], [data-widget="symetries-materiau"]) .mw-panel { font-size: 20px; }
+/* a panel longer than the box scrolls: its blocks are never squeezed (the text of a squeezed block runs over the next one) */
+.reveal .mw .mw-panel > * { flex-shrink: 0; }
+/* facet and Mohr's circle side by side: one above the other, the circle went under the footer */
+.reveal .mw[data-widget="contraintes-2d"][data-mohr="oui"] .mw-body > .mw-draw { flex: 1 1 900px; max-width: 970px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 10px; align-items: center; }
+.reveal .mw[data-widget="contraintes-2d"][data-mohr="oui"] .mw-body > .mw-panel { flex: 1 1 660px; font-size: 20px; gap: .42rem; padding: .5rem .9rem 0; }
+.reveal .mw[data-widget="contraintes-2d"][data-mohr="oui"] .mw-draw > div { max-width: none !important; }
+.reveal .mw[data-widget="contraintes-2d"][data-mohr="oui"] .mw-draw svg { max-height: 540px; }
+.reveal .mw[data-widget="essais"] .mw-draw .mw-status { font-size: 22px; margin-top: 10px; }
+.reveal .mw[data-widget="essais"] .mw-draw .mw-legend { margin-top: 10px; }
+.reveal .mw[data-widget="essais"] .mw-draw svg { max-height: 520px; }
+.reveal .mw[data-widget="cartographie"] .mw-panel { gap: .38rem; padding-top: .5rem; padding-bottom: .5rem; }
 
 /* ---------- 8. Animated tests (widget "mesures") and strain elastography (widget "elastographie") ---------- */
 .reveal .mw[data-widget="mesures"] .ms-info dt, .reveal .mw[data-widget="mesures"] .ms-info dd { font-size: 22px; }
@@ -356,8 +367,8 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 .reveal .mw[data-widget="mesures"] :is(.mw-draw, .mw-panel) svg { max-height: 490px; }
 .reveal .mw[data-widget="elastographie"] .mw-body > .mw-draw { flex: 3 1 1200px; max-width: 1400px; }
 .reveal .mw[data-widget="elastographie"] .mw-body > .mw-panel { flex: 1 1 380px; }
-.reveal .slides > section.slide:not(.scrollable) .mw[data-widget="mesures"] { --mw-h: 760px; }
-.reveal .slides > section.slide:not(.scrollable) .mw[data-widget="elastographie"] { --mw-h: 720px; }
+.reveal :is(.slides, .pdf-page) > section.slide:not(.scrollable) .mw[data-widget="mesures"] { --mw-h: 760px; }
+.reveal :is(.slides, .pdf-page) > section.slide:not(.scrollable) .mw[data-widget="elastographie"] { --mw-h: 720px; }
 .reveal .mw .el-fig figcaption, .reveal .mw .el-barlab { font-size: 20px; }
 
 /* ---------- "Retour au cours" button and FR | EN switch (script in _metadata.yml), next to the menu button ---------- */
@@ -367,7 +378,7 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 }
 /* the footer text stays clear of the buttons (fixed size, not scaled with the slide); on the title page,
    whose bottom holds the affiliations, the buttons go to the top */
-.reveal .footer { padding-left: 400px; padding-right: 400px; box-sizing: border-box; }
+.reveal .footer { padding-left: 510px; padding-right: 160px; box-sizing: border-box; }
 .reveal:has(section.quarto-title-block.present) .slides-nav { top: 14px; bottom: auto; }
 .reveal .retour-cours {
   display: inline-flex; align-items: center; gap: 6px;
@@ -397,7 +408,7 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 }
 .reveal .plein-ecran:hover { background: #031C59; color: #fff; }
 /* small screens: the fixed-size footer and button labels took the room of the slide
-   (the footer text, squeezed between its 400 px paddings, was wrapped word by word) */
+   (the footer text, squeezed between its paddings, was wrapped word by word) */
 @media (max-width: 1100px), (max-height: 620px) {
   .reveal .footer { display: none !important; }
   .reveal .slide-logo { display: none !important; }   /* fixed size: it covered the figures */
@@ -428,3 +439,42 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
   }
 }
 @media print { .reveal .astuce-portrait, .reveal .plein-ecran { display: none !important; } }
+
+/* ---------- 8. SEQUENCE: route of the sessions, outline pictures, « déjà vu » labels, next session ---------- */
+.reveal .parcours-seances { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; margin-top: 44px; }
+.reveal .parcours-seances .etape { border-radius: 14px; background: #f4f8fc; padding: 14px 20px 18px; text-align: center; border-bottom: 8px solid var(--border-main); opacity: .6; }
+.reveal .parcours-seances .etape.fait { border-bottom-color: #008BD2; }
+.reveal .parcours-seances .etape.ici { opacity: 1; border-bottom-color: var(--card-red); box-shadow: 0 8px 24px rgba(0,0,0,.10); }
+.reveal .parcours-seances img { display: block; width: 100%; height: 170px; object-fit: contain; margin: 0 auto 8px !important; }
+.reveal .parcours-seances b { display: block; font-size: 28px; color: var(--title-color); }
+.reveal .parcours-seances span { display: block; font-size: 25px; line-height: 1.25; }
+/* first outline of a deck: compact list above the route */
+.reveal section.slide:has(.parcours-seances) .section-toc { padding: 22px 40px; }
+.reveal section.slide:has(.parcours-seances) .section-toc .toc-item { margin-bottom: 10px; font-size: 33px; }
+/* other outlines: the list, and the picture of the part that starts */
+.reveal section.slide:has(> .picto-plan) .section-toc { width: 54%; }
+.reveal .picto-plan { position: absolute; right: 44px; top: 50%; transform: translateY(-50%); width: 660px; height: auto; margin: 0 !important; background: #f4f8fc; border-radius: 18px; max-width: none !important; max-height: none !important; }
+.reveal .etiquette { font: 600 21px/1.4 'Source Sans 3', system-ui, sans-serif; padding: 3px 14px; border-radius: 8px; vertical-align: middle; margin-left: 14px; color: #031C59; background: #dfeaf5; white-space: nowrap; }
+.reveal .etiquette.partiel { background: #f8ebc8; }
+.reveal .echelle-contraintes { display: block; width: 1500px; height: auto; max-height: none !important; max-width: none !important; margin: 0 auto !important; }
+.reveal .fin-seance { display: grid; grid-template-columns: 1.35fr 1fr; gap: 40px; align-items: center; margin-top: 26px; }
+.reveal .fin-seance .qr-bloc { margin-top: 0; }
+.reveal .fin-seance .qr-bloc img { width: 170px !important; height: 170px !important; }
+.reveal .fin-seance .qr-bloc p { font-size: 27px !important; }
+.reveal .prochaine { background: var(--title-color); border-radius: 14px; padding: 20px 30px; text-align: left; }
+.reveal .prochaine p { color: #fff; font-size: 28px !important; line-height: 1.35; margin: 0; }
+.reveal .prochaine .prochaine-titre { font-weight: 800; color: #ffe680; }
+.reveal .pdf-deck::before { content: "↓"; }
+/* texts of the figures: a little larger, they are read from the back of the room */
+.reveal .mw svg text.pont-titre { font: 700 17px 'Source Sans 3', system-ui, sans-serif; }
+
+/* the result line of a figure stays inside its frame */
+.reveal .mw .mw-status { box-sizing: border-box; max-width: 100%; }
+
+/* ---------- 9. PDF EXPORT (…?print-pdf, see ../mecencli/tools/export_pdf.py) ---------- */
+@media print { html.print-pdf { font-size: 24px !important; } }     /* the figures are sized in rem */
+html.reveal-print.print-pdf .reveal .pdf-page > section.slide { left: 0 !important; top: 0 !important; width: 1996px !important; padding: 0 82px 70px 98px !important; }
+html.reveal-print.print-pdf .reveal .pdf-page > section.slide.scrollable .mw { zoom: .72; }
+html.reveal-print.print-pdf .reveal :is(.td-row, .mw-btns, .mw-hint) { display: none !important; }
+html.reveal-print.print-pdf .reveal .fin-seance a { color: inherit; }
+html.reveal-print.print-pdf .slide-number-pdf { display: block !important; left: auto; right: 40px; bottom: 26px; width: auto; }

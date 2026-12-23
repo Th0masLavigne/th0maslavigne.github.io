@@ -293,6 +293,12 @@
 <p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Essais et mesures sur les tissus</p>
 </div>
 </div>
+<div class="parcours-seances" role="group" aria-label="Les quatre séances">
+  <div class="etape fait"><img src="../mecencli/images/cartes/2.svg" alt=""><b>Séance 1</b><span>Contraintes</span></div>
+  <div class="etape fait"><img src="../mecencli/images/cartes/3.svg" alt=""><b>Séance 2</b><span>Déformations</span></div>
+  <div class="etape ici"><img src="../mecencli/images/cartes/4.svg" alt=""><b>Séance 3</b><span>Petites transformations, problème mécanique</span></div>
+  <div class="etape"><img src="../mecencli/images/cartes/6.svg" alt=""><b>Séance 4</b><span>Comportement, croissance</span></div>
+</div>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="1 · Au tableau : idée">
 <h2>L’idée</h2>
@@ -307,7 +313,7 @@
   <g class="fragment custom trace" data-fragment-index="1">
     <path class="trait" d="M80,240 C60,150 140,100 230,110 C320,120 380,170 370,250 C360,330 280,360 190,340 C120,325 90,290 80,240 Z"></path>
     <path class="trait-r pointille" d="M95,245 C78,160 155,112 240,122 C330,133 392,182 382,262 C372,340 290,370 198,350 C128,334 102,298 95,245 Z"></path>
-    <text x="400" y="200" class="r">actuelle ≈ référence</text>
+    <text x="240" y="412" text-anchor="middle" class="r">actuelle ≈ référence</text>
   </g>
   <g class="fragment custom trace" data-fragment-index="2">
     <path class="trait-b" d="M230,230 L252,243"></path><path class="plein-b" d="M258,247 l-14,-2 l6,-10 z"></path>
@@ -334,7 +340,7 @@
 <div class="etapes une-colonne">
 <div>
 <div class="fragment">
-<p><span class="math display">\[\tens{C} = \trans{\tens{F}}\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u}) = \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\color{#ffb3c7}{\trans{\grad\vect{u}}\,\grad\vect{u}}}_{\text{négligeable}}\]</span></p>
+<p><span class="math display">\[\tens{C} = \trans{\tens{F}}\tens{F} = (\Id + \trans{\grad\vect{u}})(\Id + \grad\vect{u}) = \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\color{#ffb3c7}{\trans{\grad\vect{u}}\,\grad\vect{u}}}_{\text{n}\acute{\text{e}}\text{gligeable}}\]</span></p>
 </div>
 <div class="fragment">
 <p>Produit de deux petites quantités&nbsp;: on le néglige. <span class="math inline">\(\;\tens{C} \simeq \Id + 2\,\tens{\varepsilon}\)</span> avec</p>
@@ -343,7 +349,7 @@
 <p><span class="encadre"><span class="math display">\[\tens{\varepsilon} = \tfrac12\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)\]</span></span> &nbsp; la <strong>partie symétrique</strong> de <span class="math inline">\(\grad\vect{u}\)</span> (<em>strain tensor</em>)</p>
 </div>
 <div class="fragment">
-<p><span class="craie-bleue">La partie antisymétrique <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})\)</span>&nbsp;:</span> une petite <strong>rotation</strong>, pas une déformation.</span> &nbsp; Et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\varepsilon} \simeq \tfrac12(\tens{C} - \Id) = \tens{e}\)</span>.</span></p>
+<p><span class="craie-bleue">La partie antisymétrique <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})\)</span>&nbsp;:</span> une petite <strong>rotation</strong>, pas une déformation.</span> &nbsp; Et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon} \simeq \tfrac12(\tens{C} - \Id) = \tens{e}\)</span>.</span></p>
 </div>
 </div>
 </div>
@@ -377,16 +383,16 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p><span class="math display">\[C_{xx} = \left(1 + \frac{\Delta L_x}{L_x}\right)^2 = 1 + 2\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{négligeable}}\]</span></p>
+<p><span class="math display">\[C_{xx} = \left(1 + \frac{\Delta L_x}{L_x}\right)^2 = 1 + 2\frac{\Delta L_x}{L_x} + \underbrace{\left(\frac{\Delta L_x}{L_x}\right)^2}_{\text{n}\acute{\text{e}}\text{gligeable}}\]</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p><span class="craie-jaune"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon_{xx} \simeq \dfrac{\Delta L_x}{L_x}\)</span>&nbsp;:</span> <strong>allongement relatif</strong></span></p>
+<p><span class="craie-jaune"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} \simeq \dfrac{\Delta L_x}{L_x}\)</span>&nbsp;:</span> <strong>allongement relatif</strong></span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p><span class="craie-verte"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(2\,\varepsilon_{xy} \simeq \gamma\)</span>&nbsp;:</span> <strong>glissement</strong> (variation d’angle)</span></p>
+<p><span class="craie-verte"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(2\,\varepsilon_{xy} \simeq \gamma\)</span>&nbsp;:</span> <strong>glissement</strong> (variation d’angle)</span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="craie-bleue"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dfrac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon}\)</span>&nbsp;:</span> incompressible ⇔ <span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span></span></p>
+<p><span class="craie-bleue"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dfrac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon}\)</span>&nbsp;:</span> incompressible ⇔ <span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span></span></p>
 </div>
 </div>
 </div>
@@ -489,7 +495,7 @@
 </table>
 <div class="columns mt-20">
 <div class="column" style="width:52%;">
-<p>On parle de «&nbsp;petit&nbsp;» en dessous de <strong>0,1</strong> (voire 0,01). Au-delà&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> et une loi de comportement en grandes transformations (séance 4).</p>
+<p>On parle de «&nbsp;petit&nbsp;» en dessous de <strong>0,1</strong> (voire 0,01). Au-delà&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> et une loi de comportement en grandes transformations (séance 4).</p>
 </div><div class="column" style="width:43%;">
 <div class="fil">
 <p><span class="fil-titre">Cas d’étude&nbsp;: l’artère</span> ~10 % par battement, plusieurs dizaines de % depuis l’état non chargé&nbsp;: <strong>grandes transformations</strong>. L’os cortical (quelques ‰)&nbsp;: <span class="math inline">\(\tens{\varepsilon}\)</span> convient.</p>
@@ -512,6 +518,7 @@
 <p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Essais et mesures sur les tissus</p>
 </div>
 </div>
+<img class="picto-plan" src="../mecencli/images/cartes/5.svg" alt="">
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · Au tableau : problème et conditions aux limites">
 <h2>Le problème mécanique, les conditions aux limites</h2>
@@ -553,7 +560,7 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p><strong>Ingrédients</strong>&nbsp;: une géométrie, un comportement (<span class="math inline">\(\psi(\tens{C})\)</span> ou <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}(\tens{\varepsilon})\)</span>,</span> séance 4), des forces volumiques, des conditions au bord… et l’équilibre <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>.</span></p>
+<p><strong>Ingrédients</strong>&nbsp;: une géométrie, un comportement (<span class="math inline">\(\psi(\tens{C})\)</span> ou <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\sigma}(\tens{\varepsilon})\)</span>,</span> séance 4), des forces volumiques, des conditions au bord… et l’équilibre <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}\)</span>.</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
 <p><span class="craie-jaune">① <strong>encastrement</strong>&nbsp;: déplacement imposé</span></p>
@@ -565,7 +572,7 @@
 <p><span class="craie-bleue">③ <strong>appui glissant</strong>&nbsp;: <span class="math inline">\(u_n\)</span> imposé, effort tangentiel nul</span></p>
 </div>
 <div class="fragment" data-fragment-index="5">
-<p><span class="encadre">En chaque point du bord et <strong>pour chaque direction</strong>&nbsp;: un déplacement <strong>OU</strong> un vecteur contrainte — pas les deux. Rien d’imposé&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = \vect{0}\)</span>.</span></span></p>
+<p><span class="encadre">En chaque point du bord et <strong>pour chaque direction</strong>&nbsp;: un déplacement <strong>OU</strong> un vecteur contrainte — pas les deux. Rien d’imposé&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T} = \vect{0}\)</span>.</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="6">
 <p><strong>Interface collée</strong> (deux tissus, implant–os)&nbsp;: <span class="math inline">\(\vect{u}\)</span> continu <strong>et</strong> <span class="math inline">\(\vect{T}\)</span> continu.</p>
@@ -595,7 +602,7 @@
 <div class="fil">
 <p><span class="fil-titre">Cas d’étude&nbsp;: l’artère</span></p>
 <ul>
-<li><span style="color:#0F8B6E; font-weight:800">paroi interne</span>&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>,</span> la pression du sang (variable au cours du cycle) ; le frottement du sang (~1 Pa) est négligeable pour la paroi… mais essentiel pour l’endothélium ;</li>
+<li><span style="color:#0F8B6E; font-weight:800">paroi interne</span>&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T} = -p\,\vect{n}\)</span>,</span> la pression du sang (variable au cours du cycle) ; le frottement du sang (~1 Pa) est négligeable pour la paroi… mais essentiel pour l’endothélium ;</li>
 <li><span style="color:#8a94ad; font-weight:800">paroi externe</span>&nbsp;: presque libre, <span class="math inline">\(\vect{T} \approx \vect{0}\)</span> (ou appui élastique des tissus voisins) ;</li>
 <li><span style="color:#E07B00; font-weight:800">extrémités</span>&nbsp;: étirement axial <span class="math inline">\(\lambda_z\)</span> imposé.</li>
 </ul>
@@ -603,7 +610,7 @@
 <div class="qbox">
 <p>Quel essai de laboratoire reproduit ces conditions ?</p>
 <div class="fragment">
-<p><strong>Le gonflement d’un tube</strong>&nbsp;: on impose <span class="math inline">\(p\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_z\)</span>,</span> on mesure le diamètre.</p>
+<p><strong>Le gonflement d’un tube</strong>&nbsp;: on impose <span class="math inline">\(p\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_z\)</span>,</span> on mesure le diamètre.</p>
 </div>
 </div>
 </div></div>
@@ -637,22 +644,24 @@
 <p><iconify-icon icon="mdi:numeric-4-circle-outline"></iconify-icon> Essais et mesures sur les tissus</p>
 </div>
 </div>
+<img class="picto-plan" src="../mecencli/images/cartes/essai.svg" alt="">
 </section>
 <section class="slide level2" data-menu-title="4 · E et ν">
-<h2>Module d’Young, coefficient de Poisson</h2>
+<h2>Module d’Young, coefficient de Poisson <span class="etiquette vu">déjà vu</span></h2>
 <div class="columns v-center">
 <div class="column" style="width:55%;">
-<p>Matériau <strong>élastique linéaire isotrope</strong>, petites déformations, traction simple selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(x\)</span>&nbsp;:</span></p>
+<p>Matériau <strong>élastique linéaire isotrope</strong>, petites déformations, traction simple selon <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(x\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[\varepsilon_{xx} = \frac{\sigma}{E}, \qquad \varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx}\]</span></p>
 <ul>
-<li><span class="math inline">\(E\)</span> (Pa)&nbsp;: la <strong>raideur</strong> du matériau ; une barre se comporte comme un ressort <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k = E\,S/L\)</span> ;</span></li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu\)</span>&nbsp;:</span> l’<strong>amincissement</strong> latéral ; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}\)</span>&nbsp;:</span> <span class="math inline">\(\nu = 0{,}5\)</span> incompressible (tissus mous), <span class="math inline">\(\nu \approx 0{,}3\)</span> pour l’os ;</li>
-<li>cisaillement&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau = \mu\,\gamma\)</span>,</span> avec <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\mu = \dfrac{E}{2(1 + \nu)}\)</span>,</span> donc <span class="math inline">\(E = 3\mu\)</span> si <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu = 0{,}5\)</span>.</span></li>
+<li><span class="math inline">\(E\)</span> (Pa)&nbsp;: la <strong>raideur</strong> du matériau ; une barre se comporte comme un ressort <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k = E\,S/L\)</span> ;</span></li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu\)</span>&nbsp;:</span> l’<strong>amincissement</strong> latéral ; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tr\tens{\varepsilon} = (1 - 2\nu)\,\varepsilon_{xx}\)</span>&nbsp;:</span> <span class="math inline">\(\nu = 0{,}5\)</span> incompressible (tissus mous), <span class="math inline">\(\nu \approx 0{,}3\)</span> pour l’os ;</li>
+<li>cisaillement&nbsp;: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau = \mu\,\gamma\)</span>,</span> avec <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\mu = \dfrac{E}{2(1 + \nu)}\)</span>,</span> donc <span class="math inline">\(E = 3\mu\)</span> si <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu = 0{,}5\)</span>.</span></li>
 </ul>
 </div><div class="column" style="width:40%;">
 <img class="dessin" src="resources/images/hooke-traction.svg" alt="Traction simple : le carré s'allonge selon x (module E) et s'amincit selon y (coefficient de Poisson ν)">
 </div></div>
 <aside class="notes">
+<p>Rappel du cours de bases de décembre (A. Benoit, pages 31 à 46 du PDF). Faire dire la réponse aux étudiants avant de l’écrire.</p>
 <p>Ordres de grandeur de E&nbsp;: quelques kPa (cerveau, foie), environ 1 GPa (tendon), 20 GPa (os cortical). La raideur d’un objet dépend du matériau (E) et de sa géométrie (S, L).</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -752,14 +761,14 @@
 <p>Vitesse d’une onde de cisaillement&nbsp;: <span class="math inline">\(c = \sqrt{\mu/\rho}\)</span></p>
 </div>
 <div class="fragment" data-fragment-index="3">
-<p>Tissu quasi incompressible (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\nu \approx 0{,}5\)</span>)&nbsp;:</span> <span class="math inline">\(E = 2\mu(1 + \nu) \approx 3\mu\)</span></p>
+<p>Tissu quasi incompressible (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu \approx 0{,}5\)</span>)&nbsp;:</span> <span class="math inline">\(E = 2\mu(1 + \nu) \approx 3\mu\)</span></p>
 <p><span class="encadre"><span class="math display">\[E \approx 3\,\rho\,c^2\]</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
 <p>Foie (<span class="math inline">\(\rho \approx 1000\)</span> kg/m³)&nbsp;: <span class="math inline">\(c = 1{,}2\)</span> m/s ⇒ <span class="math inline">\(E \approx 4{,}3\)</span> kPa (sain) ; <span class="math inline">\(c = 2{,}5\)</span> m/s ⇒ <span class="math inline">\(E \approx 19\)</span> kPa (fibrose avancée).</p>
 </div>
 <div class="fragment" data-fragment-index="5">
-<p><span class="craie-rose"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E \propto c^2\)</span>&nbsp;:</span> 10 % d’erreur sur <span class="math inline">\(c\)</span> ⇒ 20 % sur <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>.</span> Et le muscle, le tendon ne sont pas isotropes…</span></p>
+<p><span class="craie-rose"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E \propto c^2\)</span>&nbsp;:</span> 10 % d’erreur sur <span class="math inline">\(c\)</span> ⇒ 20 % sur <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span>.</span> Et le muscle, le tendon ne sont pas isotropes…</span></p>
 </div>
 </div>
 </div>
@@ -789,11 +798,11 @@
 <p>Peut-on imposer à la fois <span class="math inline">\(u_x\)</span> et <span class="math inline">\(T_x\)</span> sur le même bord ?</p>
 <ul class="task-list">
 <li><label><input type="checkbox">Oui, si le bord est collé.</label></li>
-<li><label><input type="checkbox" checked="">Non&nbsp;: dans une direction donnée, c’est l’un <strong>ou</strong> l’autre ; on peut imposer <span class="math inline">\(u_x\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(T_y\)</span>.</span></label></li>
+<li><label><input type="checkbox" checked="">Non&nbsp;: dans une direction donnée, c’est l’un <strong>ou</strong> l’autre ; on peut imposer <span class="math inline">\(u_x\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(T_y\)</span>.</span></label></li>
 <li><label><input type="checkbox">Oui, c’est le cas de l’encastrement.</label></li>
 </ul>
 <div class="explication">
-<p>Imposer l’un détermine l’autre (c’est une inconnue du problème). L’appui glissant impose <span class="math inline">\(u_n\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(T_t = 0\)</span>&nbsp;:</span> deux directions différentes.</p>
+<p>Imposer l’un détermine l’autre (c’est une inconnue du problème). L’appui glissant impose <span class="math inline">\(u_n\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(T_t = 0\)</span>&nbsp;:</span> deux directions différentes.</p>
 </div>
 </div>
 </section>
@@ -803,7 +812,7 @@
 <div>
 <p>Petites transformations</p>
 <ul>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span>,</span> <span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span></li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F} = \Id + \grad\vect{u}\)</span>,</span> <span class="math inline">\(\lVert\grad\vect{u}\rVert \ll 1\)</span></li>
 <li><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span></li>
 </ul>
 </div>
@@ -811,14 +820,14 @@
 <p>Limites</p>
 <ul>
 <li>petite déformation <strong>et</strong> petite rotation</li>
-<li>petits déplacements ≠ petites déformations ; écart <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\varepsilon/e\)</span>&nbsp;:</span> <span class="math inline">\(\tfrac12\varepsilon\)</span></li>
+<li>petits déplacements ≠ petites déformations ; écart <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon/e\)</span>&nbsp;:</span> <span class="math inline">\(\tfrac12\varepsilon\)</span></li>
 </ul>
 </div>
 <div class="r">
 <p>Problème mécanique</p>
 <ul>
 <li>géométrie + comportement + conditions aux limites + forces volumiques + équilibre</li>
-<li>par direction&nbsp;: <span class="math inline">\(\vect{u}\)</span> <strong>ou</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T}\)</span> ;</span> rien&nbsp;: bord libre</li>
+<li>par direction&nbsp;: <span class="math inline">\(\vect{u}\)</span> <strong>ou</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T}\)</span> ;</span> rien&nbsp;: bord libre</li>
 </ul>
 </div>
 <div>
@@ -829,9 +838,15 @@
 </ul>
 </div>
 </div>
+<div class="fin-seance">
 <div class="qr-bloc mt-20">
 <p><img data-src="resources/images/qr-td.png"></p>
 <p><span class="font-bold">Pour s’entraîner&nbsp;: <a href="../../teaching/mecencli/entrainement/td3-petites-grandes.html">TD 3</a> (petites ou grandes transformations ?), <a href="../../teaching/mecencli/entrainement/td4-artere.html">TD 4</a> (l’artère sous pression)</span><br><span class="petit muted"><a href="../../teaching/mecencli/04-petites-transformations.html">Chapitre 4</a> et <a href="../../teaching/mecencli/05-probleme-mecanique.html">chapitre 5</a> du support en ligne</span></p>
+</div>
+<div class="prochaine">
+<p><span class="prochaine-titre">La prochaine séance</span></p>
+<p>Le lien qui manque&nbsp;: comment chaque tissu répond, et comment il s’adapte.</p>
+</div>
 </div>
 
 
@@ -840,7 +855,7 @@
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="resources/logos/lms_alone.png" class="slide-logo"></p>
 <div class="footer footer-default">
-<p>MECENCLI · Séance 3 · Petites transformations et problème mécanique</p>
+<p>MECENCLI · Séance 3 · Petites transformations, problème</p>
 </div>
 </div></div>
 
@@ -872,6 +887,7 @@
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
+'pdfMaxPagesPerSlide': 1,
 'scrollActivationWidth': 0,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
 'smaller': false,
@@ -1232,13 +1248,16 @@
       var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
       var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
         "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
         "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
       window.MW_DEFER_START = true;
       files.forEach(function (f, i) {
         var s = document.createElement("script");
         s.src = base + f; s.async = false;
-        if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+        if (i === files.length - 1) s.onload = function () {
+          if (window.MW && window.MW.start) window.MW.start();
+          if (window.MW && /print-pdf/.test(location.search)) window.MW.printState();   // PDF export
+        };
         document.body.appendChild(s);
       });
     })();
@@ -1285,6 +1304,12 @@
         Reveal.on("ready", go); Reveal.on("slidechanged", function (e) { run(e.currentSlide); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
         go();
+        // print view (PDF export): every slide is on the page, not only the current one
+        if (/print-pdf/.test(location.search)) {
+          var all = function () { document.querySelectorAll(".reveal .slides section.slide").forEach(run); };
+          Reveal.on("pdf-ready", all);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(all, 300); });
+        }
       }
       start();
     })();
@@ -1341,6 +1366,25 @@
         sw.appendChild(el);
       });
       if (deck) nav.appendChild(sw);
+      // PDF of the deck, made when the site is published (../mecencli/tools/export_pdf.py);
+      // without it (local preview), the print view of the deck opens (then: Print → Save as PDF)
+      if (deck) {
+        var pdf = document.createElement("a");
+        pdf.className = "retour-cours pdf-deck";
+        pdf.href = path.replace(/mecencli-slides\/.*$/, "mecencli/pdf/mecencli-" + (isEn ? "en-" : "") + deck + ".pdf");
+        pdf.setAttribute("download", "");
+        pdf.textContent = "PDF";
+        pdf.title = isEn ? "Download these slides as a PDF" : "Télécharger ce diaporama en PDF";
+        pdf.addEventListener("click", function (e) {
+          if (pdf.dataset.ok) return;
+          e.preventDefault();
+          fetch(pdf.href, { method: "HEAD" }).then(function (r) {
+            if (!r.ok) throw 0;
+            pdf.dataset.ok = "1"; pdf.click();
+          }).catch(function () { window.open(path + "?print-pdf"); });
+        });
+        nav.appendChild(pdf);
+      }
       (document.querySelector(".reveal") || document.body).appendChild(nav);
     })();
     </script>

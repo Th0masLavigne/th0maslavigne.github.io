@@ -40,10 +40,12 @@
     F.panel.appendChild(bcBox);
     F.panel.appendChild(M.el);
     F.panel.appendChild(uBox);
-    const status = F.status();
+    // the comment and the legend go under the drawing: in the panel, the long comments (shear, bending)
+    // did not fit in the slides and ran over the legend
+    const status = F.status(F.draw);
     const legend = U.h("div", { class: "mw-legend", html:
       MW.T("<span style='--c:var(--mw-muted)'>configuration de référence (pointillés)</span><span style='--c:var(--mw-u)'>déplacement ") + U.fm("\\vec{u}") + MW.T(" de quelques points (○ : position initiale)</span>") });
-    F.panel.appendChild(legend);
+    F.draw.appendChild(legend);
     // colour map: which component is painted on the sample
     let mapField = U.attr(root, "carte", "aucune");
     const mapRow = U.h("div", { class: "mw-map-sel" }, [U.h("span", { class: "pg-rowlab", text: MW.T("Carte de couleur :", "Colour map:") })]);
@@ -255,12 +257,14 @@
           } });
           wall(95, 230, 220, 18);
           TESTS.cisaillement.plate = U.s("rect", { y: 122, width: 160, height: 18, class: "wall" }, gDeco);
-          label(108, 185, MW.T("libre"), "end"); label(300, 185, MW.T("libre"), "start");
+          TESTS.cisaillement.libres = [label(108, 185, MW.T("libre"), "end"), label(300, 185, MW.T("libre"), "start")];
           forces = [force([205, 140], [1, 0], "a", 80, { offsetY: -18 })];
           forces[0].handle.ring();
         },
         update: function () {
           TESTS.cisaillement.plate.setAttribute("x", 125 + 0.5 * v.a * 90);
+          const dx = 0.5 * v.a * 45;                              // the labels follow the sides
+          U.moveSvgText(TESTS.cisaillement.libres[0], 108 + Math.min(0, dx), 185); U.moveSvgText(TESTS.cisaillement.libres[1], 300 + Math.max(0, dx), 185);
           bcBox.innerHTML = li(MW.T("bord bas"), U.fm("\\vec{u} = \\vec{0}"), "u") + li(MW.T("bord haut (plaque collée)"), U.fm("\\vec{T} = (F/S) \\vec{e}_x") + ", " + U.fm("u_y = 0"), "T") + li(MW.T("côtés"), U.fm("\\vec{T} = \\vec{0}"), "0");
           cell(0, 0, 0, "n"); cell(0, 1, v.a, "s", "σ_xy"); cell(1, 0, v.a, "s", "σ_yx"); cell(1, 1, 0, "n");
           uBox.innerHTML = "<div>" + U.fm("u_x = \\frac{τ}{μ} y") + " &nbsp; " + U.fm("u_y = 0") + "</div>" +
@@ -294,7 +298,7 @@
           TESTS.flexion.reac = [xs1, xs2].map(function (x) {
             return { x: x, ar: U.arrow(gDeco, "", "var(--mw-T)"), lab: U.svgText(gDeco, x + 12, 236, "F/2", { color: "var(--mw-T)", anchor: "start" }) };
           });
-          label(120, 138, MW.T("haut")); label(120, 202, MW.T("bas"));
+          label(66, 152, MW.T("haut"), "end"); label(66, 183, MW.T("bas"), "end");      // beside the beam, clear of the support
           forces = [force([220, 150], [0, 1], "a", 70, { push: true })];
           forces[0].handle.ring();
         },

@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-dfce35c0ed2628c837fe772e378d6f6e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-3ec93cb8ddcb192dbfa317a75bf448c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script src="../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
 <link href="../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
@@ -125,6 +125,8 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../../resources/style_css_files/styles.css">
 <link rel="stylesheet" href="assets/meca-widgets.css">
+<link rel="stylesheet" href="assets/meca-visuels.css">
+<link rel="stylesheet" href="assets/meca-print.css">
 <meta property="og:title" content="1. Introduction – Thomas Lavigne, PhD">
 <meta property="og:description" content="Pourquoi étudier la biomécanique, du point matériel au milieu continu, volume élémentaire représentatif.">
 <meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/images/intro/echelle-raideur.svg">
@@ -605,7 +607,7 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#pourquoi-étudier-la-biomécanique" id="toc-pourquoi-étudier-la-biomécanique" class="nav-link active" data-scroll-target="#pourquoi-étudier-la-biomécanique">Pourquoi étudier la biomécanique ?</a></li>
   <li><a href="#du-point-matériel-au-milieu-continu" id="toc-du-point-matériel-au-milieu-continu" class="nav-link" data-scroll-target="#du-point-matériel-au-milieu-continu">Du point matériel au milieu continu</a></li>
-  <li><a href="#quest-ce-quun-milieu-continu" id="toc-quest-ce-quun-milieu-continu" class="nav-link" data-scroll-target="#quest-ce-quun-milieu-continu">Qu’est-ce qu’un milieu continu ?</a></li>
+  <li><a href="#quest-ce-quun-milieu-continu-en-partie-vu" id="toc-quest-ce-quun-milieu-continu-en-partie-vu" class="nav-link" data-scroll-target="#quest-ce-quun-milieu-continu-en-partie-vu">Qu’est-ce qu’un milieu continu ? <span class="etiquette partiel">en partie vu</span></a></li>
   <li><a href="#à-retenir" id="toc-à-retenir" class="nav-link" data-scroll-target="#à-retenir">À retenir</a></li>
   <li><a href="#pour-vérifier" id="toc-pour-vérifier" class="nav-link" data-scroll-target="#pour-vérifier">Pour vérifier</a></li>
   </ul>
@@ -640,6 +642,9 @@ window.Quarto = {
 </header>
 
 
+<div class="question-chapitre">
+<p><strong>La question.</strong> Un tissu est fait de cellules, de fibres et d’eau. Comment le décrire sans suivre chaque cellule ?</p>
+</div>
 <div class="objectifs">
 <p>À la fin de ce chapitre, vous savez&nbsp;:</p>
 <ul>
@@ -655,7 +660,7 @@ window.Quarto = {
 <li>certains sont <strong>raides</strong> (os, dents), d’autres <strong>mous</strong> (peau, vaisseaux, cerveau, foie) ;</li>
 <li>beaucoup de tissus mous supportent de <strong>grandes déformations sous de faibles forces</strong> avant de rompre (peau, vaisseaux) ; d’autres, comme le tendon, sont très souples au début puis se rigidifient vite — un comportement très différent de celui des matériaux d’ingénieur.</li>
 </ul>
-<p>Pour comparer leur raideur, on utilise le <strong>module d’Young</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E\)</span>,</span> en pascals&nbsp;: quand on tire sur un échantillon, c’est le rapport entre la force par unité de surface et l’allongement relatif. Plus <span class="math inline">\(E\)</span> est grand, plus le matériau est raide&nbsp;: allonger un échantillon de 1 % demande une force par unité de surface égale à <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E/100\)</span>.</span></p>
+<p>Pour comparer leur raideur, on utilise le <strong>module d’Young</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E\)</span>,</span> en pascals&nbsp;: quand on tire sur un échantillon, c’est le rapport entre la force par unité de surface et l’allongement relatif. Plus <span class="math inline">\(E\)</span> est grand, plus le matériau est raide&nbsp;: allonger un échantillon de 1 % demande une force par unité de surface égale à <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E/100\)</span>.</span></p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="images/intro/echelle-raideur.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="Des tissus mous aux tissus raides&nbsp;: du cerveau (≈ 1 kPa) à l’émail dentaire (≈ 100 GPa), huit ordres de grandeur."><img src="images/intro/echelle-raideur.svg" class="img-fluid figure-img" loading="lazy" alt="Module d'Young des tissus sur une échelle logarithmique : cerveau, foie, muscle, peau et artère, cartilage, tendon, os spongieux, os cortical, émail dentaire, comparés au caoutchouc, au polyéthylène, au titane et à l'acier" width="440"></a></p>
@@ -691,33 +696,35 @@ window.Quarto = {
 <li><strong>former aux gestes médicaux</strong>&nbsp;: simulateurs réalistes ;</li>
 <li><strong>comprendre la biologie</strong>&nbsp;: le rôle de la microstructure (collagène, fibres musculaires) et le <strong>remodelage</strong>, c’est-à-dire la façon dont les cellules perçoivent et modifient leur environnement mécanique.</li>
 </ul>
-<div class="galerie quarto-layout-panel" data-layout-ncol="4">
+<div class="galerie grande quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/aorte-anevrisme.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Diagnostiquer&nbsp;: aorte normale et anévrisme de l’aorte abdominale."><img src="images/intro/aorte-anevrisme.svg" class="img-fluid figure-img" loading="lazy" alt="Aorte abdominale normale, d'environ 2 cm de diamètre, et aorte dilatée par un anévrisme, de plus de 3 cm"></a></p>
-<figcaption>Diagnostiquer&nbsp;: aorte normale et anévrisme de l’aorte abdominale.</figcaption>
+<p><a href="images/intro/aorte-anevrisme.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Diagnostiquer&nbsp;: aorte normale et anévrisme de l’aorte abdominale. Image de synthèse ; anatomie d’après BodyParts3D 4.0, © The Database Center for Life Science, CC BY 4.0"><img src="images/intro/aorte-anevrisme.svg" class="img-fluid figure-img" loading="lazy" alt="Aorte abdominale normale, d'environ 2 cm de diamètre, et aorte dilatée par un anévrisme, de plus de 3 cm"></a></p>
+<figcaption>Diagnostiquer&nbsp;: aorte normale et anévrisme de l’aorte abdominale. <em>Image de synthèse ; anatomie d’après <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D 4.0</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></em></figcaption>
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/simulation-maillage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme, coloré selon \sigma_{\theta\theta}."><img src="images/intro/simulation-maillage.svg" class="img-fluid figure-img" loading="lazy" alt="Maillage par éléments finis de la paroi d'un vaisseau dilaté sous pression : la contrainte circonférentielle est la plus forte au niveau de la dilatation"></a></p>
-<figcaption>Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme, coloré selon <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta}\)</span>.</span></figcaption>
+<p><a href="images/intro/simulation-maillage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme (ouverte, vue de l’intérieur), coloré selon \sigma_{\theta\theta}."><img src="images/intro/simulation-maillage.svg" class="img-fluid figure-img" loading="lazy" alt="Maillage par éléments finis de la paroi d'un vaisseau dilaté sous pression : la contrainte circonférentielle est la plus forte au niveau de la dilatation"></a></p>
+<figcaption>Soigner&nbsp;: simuler avant d’intervenir. Maillage de la paroi d’un anévrisme (ouverte, vue de l’intérieur), coloré selon <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{\theta\theta}\)</span>.</span></figcaption>
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+</div>
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/fracture-flexion.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Comprendre les blessures&nbsp;: un os long en flexion casse du côté tendu."><img src="images/intro/fracture-flexion.svg" class="img-fluid figure-img" loading="lazy" alt="Os long posé sur deux appuis et chargé en son milieu : comprimé en haut, tendu en bas, une fissure part du bas"></a></p>
-<figcaption>Comprendre les blessures&nbsp;: un os long en flexion casse du côté tendu.</figcaption>
+<p><a href="images/intro/fracture-flexion.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="Comprendre les blessures&nbsp;: un os long en flexion casse du côté tendu. Image de synthèse ; fémur d’après BodyParts3D 4.0, © The Database Center for Life Science, CC BY 4.0"><img src="images/intro/fracture-flexion.svg" class="img-fluid figure-img" loading="lazy" alt="Fémur posé sur deux appuis et chargé en son milieu : comprimé en haut, tendu en bas. Une fissure part du bas et se divise en deux branches vers le haut"></a></p>
+<figcaption>Comprendre les blessures&nbsp;: un os long en flexion casse du côté tendu. <em>Image de synthèse ; fémur d’après <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D 4.0</a>, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></em></figcaption>
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 25.0%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="images/intro/greffe.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="Remplacer&nbsp;: un greffon cultivé en bioréacteur. Aoki et al., Sci. Rep., 2019, CC BY 4.0 (extrait)"><img src="images/intro/greffe.jpg" class="img-fluid figure-img" loading="lazy" alt="Greffon dans un bioréacteur"></a></p>
@@ -730,13 +737,13 @@ window.Quarto = {
 <section id="la-microstructure-compte" class="level3">
 <h3 class="anchored" data-anchor-id="la-microstructure-compte">La microstructure compte</h3>
 <p>Au repos, les fibres de collagène de la peau sont <strong>ondulées</strong> et orientées dans toutes les directions ; quand on étire le tissu, elles se déplient, se tendent et <strong>s’alignent</strong> avec la traction. C’est l’origine de la courbe en J… et d’un comportement qui <strong>dépend de la direction</strong>. Dans le myocarde, l’orientation des fibres tourne dans l’épaisseur de la paroi ; et sous charge, les cellules <strong>remodèlent</strong> leur environnement.</p>
-<div class="galerie quarto-layout-panel" data-layout-ncol="3">
+<div class="galerie quarto-layout-panel" data-layout="[[1,1,1],[1,1,1.9]]">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/collagene-repos.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Fibres de collagène de la peau au repos&nbsp;: ondulées, dans toutes les directions."><img src="images/intro/collagene-repos.svg" class="img-fluid figure-img" loading="lazy" alt="Réseau de fibres ondulées orientées dans toutes les directions"></a></p>
-<figcaption>Fibres de collagène de la peau au repos&nbsp;: ondulées, dans toutes les directions.</figcaption>
+<p><a href="images/intro/collagene-repos.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-8" title="Fibres de collagène de la peau au repos&nbsp;: ondulées, dans toutes les directions. Image de synthèse, dans le style de la microscopie électronique"><img src="images/intro/collagene-repos.svg" class="img-fluid figure-img" loading="lazy" alt="Réseau de fibres ondulées orientées dans toutes les directions"></a></p>
+<figcaption>Fibres de collagène de la peau au repos&nbsp;: ondulées, dans toutes les directions. <em>Image de synthèse, dans le style de la microscopie électronique</em></figcaption>
 </figure>
 </div>
 </div>
@@ -758,7 +765,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 25.6%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="images/intro/myocarde-orientation.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-11" title="Myocarde&nbsp;: carte de l’orientation des fibres. Tueni et al., Sci. Rep., 2020, CC BY 4.0 (extrait)"><img src="images/intro/myocarde-orientation.jpg" class="img-fluid figure-img" loading="lazy" alt="Carte d'orientation des fibres du myocarde"></a></p>
@@ -766,7 +773,7 @@ window.Quarto = {
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 25.6%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><a href="images/intro/myocarde-distribution.png" class="lightbox" data-gallery="quarto-lightbox-gallery-12" title="Myocarde&nbsp;: la distribution des orientations change avec la déformation. Tueni et al., Sci. Rep., 2020, CC BY 4.0 (extrait)"><img src="images/intro/myocarde-distribution.png" class="img-fluid figure-img" loading="lazy" alt="Distribution des orientations pour des déformations de 0 à 44 %"></a></p>
@@ -774,10 +781,10 @@ window.Quarto = {
 </figure>
 </div>
 </div>
-<div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
+<div class="quarto-layout-cell" style="flex-basis: 48.7%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/remodelage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Remodelage&nbsp;: sous charge, les cellules réorganisent les fibres de collagène."><img src="images/intro/remodelage.svg" class="img-fluid figure-img" loading="lazy" alt="Deux carrés de tissu : au repos, fibres en désordre et cellules rondes ; sous charge, fibres et cellules alignées avec l'effort"></a></p>
+<p><a href="images/intro/remodelage.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-13" title="Remodelage&nbsp;: sous charge, les cellules réorganisent les fibres de collagène."><img src="images/intro/remodelage.svg" class="img-fluid figure-img" loading="lazy" alt="Deux vues d'un tissu : au repos, fibres en désordre et cellules étoilées ; sous charge, fibres et cellules allongées, alignées avec l'effort"></a></p>
 <figcaption>Remodelage&nbsp;: sous charge, les cellules réorganisent les fibres de collagène.</figcaption>
 </figure>
 </div>
@@ -830,10 +837,10 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <div class="mw-flow">
 <p><span class="box f">Forces appliquées</span> <span class="arr a1">→</span> <span class="box s">Contraintes <span class="math inline">\(\tens{\sigma}\)</span> <small>chap.&nbsp;2</small></span> <span class="law"><span class="arr">⇅</span> <span>loi de comportement <small>chap.&nbsp;6</small></span></span> <span class="box d">Déplacements imposés</span> <span class="arr a2">→</span> <span class="box e">Déformations <span class="math inline">\(\tens{C}, \tens{\varepsilon}\)</span> <small>chap.&nbsp;3–4</small></span></p>
 </div>
-<p><span class="mw-flow-cap">L’idée directrice du cours&nbsp;: comme pour un ressort <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(F = k\,x\)</span>,</span> mais en trois dimensions.</span></p>
+<p><span class="mw-flow-cap">L’idée directrice du cours&nbsp;: comme pour un ressort <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F = k\,x\)</span>,</span> mais en trois dimensions.</span></p>
 </section>
-<section id="quest-ce-quun-milieu-continu" class="level2">
-<h2 class="anchored" data-anchor-id="quest-ce-quun-milieu-continu">Qu’est-ce qu’un milieu continu ?</h2>
+<section id="quest-ce-quun-milieu-continu-en-partie-vu" class="level2">
+<h2 class="anchored" data-anchor-id="quest-ce-quun-milieu-continu-en-partie-vu">Qu’est-ce qu’un milieu continu ? <span class="etiquette partiel">en partie vu</span></h2>
 <p>Un milieu continu est un milieu où <strong>la matière remplit tout l’espace qu’elle occupe</strong>. Mais la matière vivante est pleine de «&nbsp;trous&nbsp;» (pores, cellules, vaisseaux…). Que faire ?</p>
 <ul>
 <li>les trous <strong>gros et visibles</strong> sont traités comme tels&nbsp;: ce sont des <strong>bords</strong> de l’objet ;</li>
@@ -844,16 +851,16 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/poumon-coupe.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Poumon en coupe&nbsp;: bronches et vaisseaux, de quelques millimètres, sont des bords."><img src="images/intro/poumon-coupe.svg" class="img-fluid figure-img" loading="lazy" alt="Coupe de poumon : un tissu percé de bronches et de vaisseaux de quelques millimètres"></a></p>
-<figcaption>Poumon en coupe&nbsp;: bronches et vaisseaux, de quelques millimètres, sont des <strong>bords</strong>.</figcaption>
+<p><a href="images/intro/poumon-coupe.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-14" title="Poumon en coupe&nbsp;: bronches et vaisseaux, de quelques millimètres, sont des bords. Image de synthèse"><img src="images/intro/poumon-coupe.svg" class="img-fluid figure-img" loading="lazy" alt="Coupe de poumon : un tissu percé de bronches et de vaisseaux de quelques millimètres"></a></p>
+<figcaption>Poumon en coupe&nbsp;: bronches et vaisseaux, de quelques millimètres, sont des <strong>bords</strong>. <em>Image de synthèse</em></figcaption>
 </figure>
 </div>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/os-pores.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Os cortical&nbsp;: des pores microscopiques, moyennés… qui s’agrandissent avec l’âge. Schéma d’après Zebaze et al., The Lancet, 2010"><img src="images/intro/os-pores.svg" class="img-fluid figure-img" loading="lazy" alt="Coupes d'os cortical d'un adulte jeune et d'une personne âgée : chez la personne âgée, les pores sont plus gros et plus nombreux, surtout près de la cavité médullaire"></a></p>
-<figcaption>Os cortical&nbsp;: des pores microscopiques, <strong>moyennés</strong>… qui s’agrandissent avec l’âge. <em>Schéma d’après Zebaze et al., <a href="https://doi.org/10.1016/S0140-6736(10)60320-0">The Lancet, 2010</a></em></figcaption>
+<p><a href="images/intro/os-pores.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-15" title="Os cortical&nbsp;: des pores microscopiques, moyennés… qui s’agrandissent avec l’âge. Image de synthèse, d’après Zebaze et al., The Lancet, 2010"><img src="images/intro/os-pores.svg" class="img-fluid figure-img" loading="lazy" alt="Coupes d'os cortical d'un adulte jeune et d'une personne âgée : chez la personne âgée, les pores sont plus gros et plus nombreux, surtout près de la cavité médullaire"></a></p>
+<figcaption>Os cortical&nbsp;: des pores microscopiques, <strong>moyennés</strong>… qui s’agrandissent avec l’âge. <em>Image de synthèse, d’après Zebaze et al., <a href="https://doi.org/10.1016/S0140-6736(10)60320-0">The Lancet, 2010</a></em></figcaption>
 </figure>
 </div>
 </div>
@@ -862,7 +869,7 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <p>Où est la limite entre petit et gros ? C’est la question du <strong>volume élémentaire représentatif</strong> (VER, <em>representative volume element</em>)&nbsp;: le petit cube de matière qui joue le rôle du «&nbsp;point&nbsp;» de la mécanique du point.</p>
 <section id="une-question-déchelles" class="level3">
 <h3 class="anchored" data-anchor-id="une-question-déchelles">Une question d’échelles</h3>
-<p>Prenons l’exemple du <strong>muscle cardiaque</strong> (le myocarde)&nbsp;: on peut le regarder à l’échelle de l’organe (taille <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(L\)</span>,</span> de l’ordre du centimètre), à l’échelle des faisceaux de fibres (taille <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d\)</span>,</span> quelques centaines de micromètres), ou à l’échelle des cellules (taille <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\ell\)</span>,</span> de l’ordre de la dizaine de micromètres).</p>
+<p>Prenons l’exemple du <strong>muscle cardiaque</strong> (le myocarde)&nbsp;: on peut le regarder à l’échelle de l’organe (taille <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(L\)</span>,</span> de l’ordre du centimètre), à l’échelle des faisceaux de fibres (taille <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(d\)</span>,</span> quelques centaines de micromètres), ou à l’échelle des cellules (taille <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ell\)</span>,</span> de l’ordre de la dizaine de micromètres).</p>
 <div class="galerie quarto-layout-panel" data-layout-ncol="3">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
@@ -876,16 +883,16 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/coeur-faisceaux.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Faisceaux de fibres, d \sim 200 µm. Schéma d’après Kanzaki et al., Circulation, 2010"><img src="images/intro/coeur-faisceaux.svg" class="img-fluid figure-img" loading="lazy" alt="Coupe transversale du myocarde : des cellules polygonales regroupées en faisceaux séparés par du tissu conjonctif"></a></p>
-<figcaption>Faisceaux de fibres, <span class="math inline">\(d \sim 200\)</span> µm. <em>Schéma d’après Kanzaki et al., <a href="https://doi.org/10.1161/CIRCULATIONAHA.110.979815">Circulation, 2010</a></em></figcaption>
+<p><a href="images/intro/coeur-faisceaux.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-17" title="Faisceaux de fibres, d \sim 200 µm. Image de synthèse (coloration hématoxyline-éosine), d’après Kanzaki et al., Circulation, 2010"><img src="images/intro/coeur-faisceaux.svg" class="img-fluid figure-img" loading="lazy" alt="Coupe transversale du myocarde : des cellules polygonales regroupées en faisceaux séparés par du tissu conjonctif"></a></p>
+<figcaption>Faisceaux de fibres, <span class="math inline">\(d \sim 200\)</span> µm. <em>Image de synthèse (coloration hématoxyline-éosine), d’après Kanzaki et al., <a href="https://doi.org/10.1161/CIRCULATIONAHA.110.979815">Circulation, 2010</a></em></figcaption>
 </figure>
 </div>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 33.3%;justify-content: flex-start;">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><a href="images/intro/coeur-cardiomyocytes.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Cellules (cardiomyocytes), \ell \sim 10 µm de diamètre. Schéma d’après Kanzaki et al., Circulation, 2010"><img src="images/intro/coeur-cardiomyocytes.svg" class="img-fluid figure-img" loading="lazy" alt="Cardiomyocytes allongés, striés, reliés bout à bout par des disques intercalaires"></a></p>
-<figcaption>Cellules (cardiomyocytes), <span class="math inline">\(\ell \sim 10\)</span> µm de diamètre. <em>Schéma d’après Kanzaki et al., <a href="https://doi.org/10.1161/CIRCULATIONAHA.110.979815">Circulation, 2010</a></em></figcaption>
+<p><a href="images/intro/coeur-cardiomyocytes.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-18" title="Cellules (cardiomyocytes), \ell \sim 10 µm de diamètre. Image de synthèse (coloration hématoxyline-éosine), d’après Kanzaki et al., Circulation, 2010"><img src="images/intro/coeur-cardiomyocytes.svg" class="img-fluid figure-img" loading="lazy" alt="Cardiomyocytes allongés, striés, reliés bout à bout par des disques intercalaires"></a></p>
+<figcaption>Cellules (cardiomyocytes), <span class="math inline">\(\ell \sim 10\)</span> µm de diamètre. <em>Image de synthèse (coloration hématoxyline-éosine), d’après Kanzaki et al., <a href="https://doi.org/10.1161/CIRCULATIONAHA.110.979815">Circulation, 2010</a></em></figcaption>
 </figure>
 </div>
 </div>
@@ -897,8 +904,8 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 \]</span></p>
 <p>alors&nbsp;:</p>
 <ul>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d \ll L\)</span>&nbsp;:</span> le cube est trop petit pour être «&nbsp;vu&nbsp;» à l’échelle de l’organe → c’est un <strong>point</strong> ;</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(d \gg \ell\)</span>&nbsp;:</span> il contient beaucoup de cellules → il paraît <strong>homogène</strong>.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(d \ll L\)</span>&nbsp;:</span> le cube est trop petit pour être «&nbsp;vu&nbsp;» à l’échelle de l’organe → c’est un <strong>point</strong> ;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(d \gg \ell\)</span>&nbsp;:</span> il contient beaucoup de cellules → il paraît <strong>homogène</strong>.</li>
 </ul>
 <p>Ce cube est un <strong>VER</strong>.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
@@ -998,6 +1005,16 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
 <div class="callout-body-container callout-body">
 <p>L’équilibre relie les <strong>forces</strong> entre elles, la cinématique décrit les <strong>déplacements</strong>. Rien ne dit encore comment un matériau donné répond à une déformation&nbsp;: c’est le rôle de la loi de comportement, l’équivalent de la raideur <span class="math inline">\(k\)</span> du ressort.</p>
 </div>
+</div>
+</div>
+<div class="suite">
+<div>
+<p><strong>Revoir la séance</strong></p>
+<p><a href="../../teaching/mecencli-slides/seance-1.html">Diaporama de la séance 1</a></p>
+</div>
+<div class="ensuite">
+<p><strong>Ensuite&nbsp;: <a href="../../teaching/mecencli/02-contraintes.html">2. Contraintes</a></strong></p>
+<p>On sait ce qu’est un «&nbsp;point&nbsp;» de tissu. Reste à décrire les efforts qu’il supporte.</p>
 </div>
 </div>
 
@@ -1821,8 +1838,8 @@ m\,\frac{\mathrm{d}^2\vect{x}}{\mathrm{d}t^2} = \vect{F}.
   var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
   var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
     "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
-    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "mobile.js"];
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
   window.MW_DEFER_START = true;
   files.forEach(function (f, i) {
     var s = document.createElement("script");

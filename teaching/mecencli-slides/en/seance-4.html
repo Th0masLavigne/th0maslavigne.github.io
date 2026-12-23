@@ -296,6 +296,31 @@
 <p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Growth and remodelling</p>
 </div>
 </div>
+<div class="parcours-seances" role="group" aria-label="The four sessions">
+  <div class="etape fait"><img src="../../mecencli/images/cartes/2.svg" alt=""><b>Session 1</b><span>Stresses</span></div>
+  <div class="etape fait"><img src="../../mecencli/images/cartes/3.svg" alt=""><b>Session 2</b><span>Strains</span></div>
+  <div class="etape fait"><img src="../../mecencli/images/cartes/4.svg" alt=""><b>Session 3</b><span>Small transformations, mechanical problem</span></div>
+  <div class="etape ici"><img src="../../mecencli/images/cartes/6.svg" alt=""><b>Session 4</b><span>Constitutive laws, growth</span></div>
+</div>
+</section>
+<section class="slide level2 figure" data-menu-title="1 · Figure: metal and tissue">
+<h2>From metal to tissue</h2>
+<div class="meca" data-widget="pont-metal-tissu">
+
+</div>
+<aside class="notes">
+<p>In December: the tensile curve of the metal. Pull into the plastic range, ask where the slope of each curve goes, then release: the metal keeps a permanent strain, the tissue comes back along another path.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2" data-menu-title="1 · Reading a curve">
 <h2>Before the models: reading a curve</h2>
@@ -355,7 +380,7 @@
 </div>
 </section>
 <section class="slide level2" data-menu-title="2 · Hooke">
-<h2>Linear elasticity: Hooke’s law</h2>
+<h2>Linear elasticity: Hooke’s law <span class="etiquette partiel">partly seen</span></h2>
 <div class="columns v-center">
 <div class="column" style="width:55%;">
 <p>In small transformations:</p>
@@ -377,6 +402,19 @@
 <p><span class="math inline">\(\mathbb{C}\)</span> is written in the <strong>basis of the material</strong> (fibres, layers, axis of the bone): a misaligned test measures a mixture.</p>
 </div>
 </div>
+<aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 44 to 46 of the PDF). Let the students give the answer before writing it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2 figure" data-menu-title="2 · Figure: symmetries">
 <h2>The symmetries of the material</h2>
@@ -385,7 +423,7 @@
 </div>
 </section>
 <section class="slide level2" data-menu-title="3 · Viscoelasticity">
-<h2>Time matters: viscoelasticity</h2>
+<h2>Time matters: viscoelasticity <span class="etiquette partiel">partly seen</span></h2>
 <div class="columns">
 <div class="column" style="width:31%;">
 <div class="encart">
@@ -410,6 +448,7 @@
 </div>
 </div></div>
 <aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 60 to 66 of the PDF). Let the students give the answer before writing it.</p>
 <p>Same colour code as the course figures: green = prescribed force (stress), orange = prescribed displacement (strain), red = what is measured.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -424,7 +463,7 @@
       }</style></aside>
 </section>
 <section class="slide level2 tableau" data-background-color="#17352a" data-menu-title="3 · On the board: creep">
-<h2>Kelvin–Voigt creep</h2>
+<h2>Kelvin–Voigt creep <span class="etiquette vu">seen before</span></h2>
 <div class="etapes">
 <div>
 <svg viewbox="0 0 600 470" width="100%">
@@ -445,7 +484,7 @@
 </div>
 <div>
 <div class="fragment" data-fragment-index="1">
-<p>Spring ∥ dashpot, stress <span class="math inline">\(\sigma_0\)</span> applied at <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(t = 0\)</span>:</span> <span class="math display">\[\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0, \qquad \varepsilon(0) = 0\]</span></p>
+<p>Spring ∥ dashpot, stress <span class="math inline">\(\sigma_0\)</span> applied at <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(t = 0\)</span>:</span> <span class="math display">\[\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0, \qquad \varepsilon(0) = 0\]</span></p>
 </div>
 <div class="fragment" data-fragment-index="2">
 <p>Linear first-order equation:</p>
@@ -454,10 +493,23 @@
 <p><span class="encadre"><span class="math display">\[\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = \frac{\eta}{E}\]</span></span></p>
 </div>
 <div class="fragment" data-fragment-index="4">
-<p><span class="craie-jaune">63% after <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tau\)</span>,</span> 95% after <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(3\tau\)</span>.</span></span> Maxwell (in series) flows endlessly; Zener (<span class="math inline">\(E_\infty\)</span> ∥ Maxwell) reproduces creep, relaxation <strong>and</strong> hysteresis.</p>
+<p><span class="craie-jaune">63% after <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tau\)</span>,</span> 95% after <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(3\tau\)</span>.</span></span> Maxwell (in series) flows endlessly; Zener (<span class="math inline">\(E_\infty\)</span> ∥ Maxwell) reproduces creep, relaxation <strong>and</strong> hysteresis.</p>
 </div>
 </div>
 </div>
+<aside class="notes">
+<p>Reminder of the December basics course (A. Benoit, pages 68 of the PDF). Let the students give the answer before writing it.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section class="slide level2 figure" data-menu-title="3 · Figure: viscoelasticity">
 <h2>Creep, relaxation, hysteresis</h2>
@@ -489,19 +541,19 @@
 <div class="etapes une-colonne">
 <div>
 <div class="fragment">
-<p>Like <span class="math inline">\(\tfrac12 k x^2\)</span> for the spring: an <strong>energy</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\psi\)</span>,</span> then differentiate. Isotropic ⇒ <span class="math inline">\(\psi\)</span> depends only on the <strong>invariants</strong> of <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{C}\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(I_1 = \tr\tens{C}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\; I_2 = \tfrac12[(\tr\tens{C})^2 - \tr\tens{C}^2]\)</span>,</span> <span class="math inline">\(\; I_3 = \det\tens{C} = J^2\)</span></p>
+<p>Like <span class="math inline">\(\tfrac12 k x^2\)</span> for the spring: an <strong>energy</strong> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\psi\)</span>,</span> then differentiate. Isotropic ⇒ <span class="math inline">\(\psi\)</span> depends only on the <strong>invariants</strong> of <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(I_1 = \tr\tens{C}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\; I_2 = \tfrac12[(\tr\tens{C})^2 - \tr\tens{C}^2]\)</span>,</span> <span class="math inline">\(\; I_3 = \det\tens{C} = J^2\)</span></p>
 </div>
 <div class="fragment">
 <p><span class="craie-jaune">Incompressible neo-Hookean: <span class="math inline">\(\psi = c_1\,(I_1 - 3)\)</span></span></p>
 </div>
 <div class="fragment">
-<p>Uniaxial tension: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_1 = \lambda\)</span>,</span> <span class="math inline">\(\lambda_2 = \lambda_3 = 1/\sqrt\lambda\)</span> (since <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J = 1\)</span>)</span> <span class="math inline">\(\;\Rightarrow\; I_1 = \lambda^2 + \dfrac{2}{\lambda}\)</span></p>
+<p>Uniaxial tension: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_1 = \lambda\)</span>,</span> <span class="math inline">\(\lambda_2 = \lambda_3 = 1/\sqrt\lambda\)</span> (since <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = 1\)</span>)</span> <span class="math inline">\(\;\Rightarrow\; I_1 = \lambda^2 + \dfrac{2}{\lambda}\)</span></p>
 </div>
 <div class="fragment">
 <p><span class="math display">\[\sigma_{\text{nom}} = \frac{\mathrm{d}\psi}{\mathrm{d}\lambda} = c_1\left(2\lambda - \frac{2}{\lambda^2}\right) = \bbox[10px, border: 3px solid #ffe680]{2\,c_1\left(\lambda - \frac{1}{\lambda^2}\right)}\]</span></p>
 </div>
 <div class="fragment">
-<p><span class="craie-verte">Small strains, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma \approx 6\,c_1\,\varepsilon\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(E = 6\,c_1\)</span>.</span></span> Connective tissues: an <strong>exponential</strong> for the J-shaped curve; fibres: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2\)</span>.</span></p>
+<p><span class="craie-verte">Small strains, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda = 1 + \varepsilon\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma \approx 6\,c_1\,\varepsilon\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E = 6\,c_1\)</span>.</span></span> Connective tissues: an <strong>exponential</strong> for the J-shaped curve; fibres: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2\)</span>.</span></p>
 </div>
 </div>
 </div>
@@ -513,9 +565,9 @@
 <p>Holzapfel-Gasser-Ogden (HGO) model:</p>
 <p><span class="math display">\[\psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6} \frac{k_1}{2k_2}\left[e^{k_2\,(\bar I_i - 1)^2} - 1\right] + K\,(J - 1)^2\]</span></p>
 <ul>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(c_1\)</span>:</span> <strong>elastin</strong>, compliant, carries the load at low pressure;</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I_4\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I_6\)</span>:</span> two helical families of <strong>collagen</strong>, at <span class="math inline">\(\pm\beta\)</span> from <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{e}_\theta\)</span>,</span> which only work in tension (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I_i &gt; 1\)</span>);</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_1\)</span>:</span> stiffness, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(k_2\)</span>:</span> stiffening;</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(K \gg c_1\)</span>:</span> near-incompressibility; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\bar I = J^{-2/3} I\)</span>:</span> isochoric invariants (the shape only).</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(c_1\)</span>:</span> <strong>elastin</strong>, compliant, carries the load at low pressure;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I_4\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I_6\)</span>:</span> two helical families of <strong>collagen</strong>, at <span class="math inline">\(\pm\beta\)</span> from <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{e}_\theta\)</span>,</span> which only work in tension (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I_i &gt; 1\)</span>);</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k_1\)</span>:</span> stiffness, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k_2\)</span>:</span> stiffening;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(K \gg c_1\)</span>:</span> near-incompressibility; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I = J^{-2/3} I\)</span>:</span> isochoric invariants (the shape only).</li>
 </ul>
 </div><div class="column" style="width:40%;">
 <img class="dessin" src="../../mecencli/images/fibres-artere-en.svg" alt="The two families of fibres of the arterial wall, at plus or minus beta from the circumferential direction">
@@ -543,12 +595,14 @@
 <p><iconify-icon icon="mdi:numeric-5-circle-outline"></iconify-icon> Growth and remodelling</p>
 </div>
 </div>
+<img class="picto-plan" src="../../mecencli/images/cartes/7.svg" alt="">
 </section>
 <section class="slide level2" data-menu-title="5 · Wolff">
 <h2>Bone remodelling: Wolff’s law</h2>
 <div class="columns v-center">
 <div class="column" style="width:45%;">
 <img class="dessin" src="../../mecencli/images/femur-travees-en.svg" alt="Upper end of the femur: compression and tension trabeculae crossing at right angles">
+<span class="source">computer-generated image; femur: BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0)</span>
 </div><div class="column" style="width:50%;">
 <p>Bone <strong>adapts to its load</strong>: when loaded, it densifies; when unloaded (bed rest, spaceflight), it is resorbed.</p>
 <div class="chaine"><span>strain ε</span><b>→</b><span>density ρ</span><b>→</b><span>stiffness E</span><b>→</b><span>strain ε</span><b>↺</b></div>
@@ -634,7 +688,7 @@
 <p>An excised artery ring: neither pressure nor stretch.</p>
 </div>
 <div class="fragment" data-fragment-index="2">
-<p>Cut it radially: it <strong>springs open</strong>. <span class="craie-jaune">Opening angle <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\alpha\)</span>:</span> that of the missing sector, at the centre of the arc</span> (sometimes &gt; 100°).</p>
+<p>Cut it radially: it <strong>springs open</strong>. <span class="craie-jaune">Opening angle <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\alpha\)</span>:</span> that of the missing sector, at the centre of the arc</span> (sometimes &gt; 100°).</p>
 </div>
 <div class="fragment" data-fragment-index="3">
 <p>In the closed ring: <span class="craie-bleue">inner wall <strong>in compression</strong></span>, <span class="craie-rose">outer wall <strong>in tension</strong></span>, with no load at all.</p>
@@ -652,8 +706,8 @@
 <div class="moyen">
 <p><span class="math display">\[\tens{F} = \tens{F}_e\cdot\tens{F}_g\]</span></p>
 <ul>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>:</span> free growth, <strong>stress-free</strong>;</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_e\)</span>:</span> compatible return, <strong>creates the stresses</strong>.</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}_g\)</span>:</span> free growth, <strong>stress-free</strong>;</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}_e\)</span>:</span> compatible return, <strong>creates the stresses</strong>.</li>
 </ul>
 <p>⚠ A <strong>modelling framework</strong>: only <span class="math inline">\(\tens{F}\)</span> is observable; the intermediate state does not exist.</p>
 </div>
@@ -668,10 +722,10 @@
 <div class="etapes une-colonne">
 <div>
 <div class="fragment">
-<p>Growth law (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(g\)</span>:</span> thickness; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_0\)</span>:</span> “target” stress; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(A &gt; 0\)</span>):</span> <span class="craie-jaune"><span class="math inline">\(\dot g = A\,(\sigma - \sigma_0)\)</span></span></p>
+<p>Growth law (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(g\)</span>:</span> thickness; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_0\)</span>:</span> “target” stress; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(A &gt; 0\)</span>):</span> <span class="craie-jaune"><span class="math inline">\(\dot g = A\,(\sigma - \sigma_0)\)</span></span></p>
 </div>
 <div class="fragment">
-<p>Arterial wall: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}\)</span>.</span> Normally <span class="math inline">\(p = 16\)</span> kPa, <span class="math inline">\(r_i = 12\)</span> mm, <span class="math inline">\(h = 2\)</span> mm ⇒ <span class="math inline">\(\sigma_0 \approx 96\)</span> kPa.</p>
+<p>Arterial wall: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}\)</span>.</span> Normally <span class="math inline">\(p = 16\)</span> kPa, <span class="math inline">\(r_i = 12\)</span> mm, <span class="math inline">\(h = 2\)</span> mm ⇒ <span class="math inline">\(\sigma_0 \approx 96\)</span> kPa.</p>
 </div>
 <div class="fragment">
 <p>Hypertension: <span class="math inline">\(p = 21.3\)</span> kPa (160 mmHg) ⇒ <span class="math inline">\(\sigma_{\theta\theta} \approx 128\)</span> kPa <span class="math inline">\(&gt; \sigma_0\)</span> ⇒ the wall <strong>grows</strong>:</p>
@@ -688,11 +742,11 @@
 <section class="slide level2" data-menu-title="Question">
 <h2>Question</h2>
 <div class="qcm">
-<p>In <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> which term enters the constitutive law?</p>
+<p>In <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F} = \tens{F}_e\,\tens{F}_g\)</span>,</span> which term enters the constitutive law?</p>
 <ul class="task-list">
-<li><label><input type="checkbox" checked=""><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_e\)</span>:</span> only the elastic part creates stresses.</label></li>
-<li><label><input type="checkbox"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}_g\)</span>:</span> it is the one that changes the material.</label></li>
-<li><label><input type="checkbox"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> the total transformation.</label></li>
+<li><label><input type="checkbox" checked=""><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}_e\)</span>:</span> only the elastic part creates stresses.</label></li>
+<li><label><input type="checkbox"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}_g\)</span>:</span> it is the one that changes the material.</label></li>
+<li><label><input type="checkbox"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}\)</span>,</span> the total transformation.</label></li>
 </ul>
 <div class="explication">
 <p><span class="math inline">\(\tens{F}_g\)</span> describes the addition (or loss) of material, stress-free; <span class="math inline">\(\tens{F}_e\)</span> “glues” the pieces back together and it is what creates the stresses, residual ones included.</p>
@@ -720,20 +774,26 @@
 <p>Hyperelasticity</p>
 <ul>
 <li>energy <span class="math inline">\(\psi\)</span> of the invariants; neo-Hookean: <span class="math inline">\(\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})\)</span></li>
-<li>fibres: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(I_4 = \lambda_f^2\)</span>,</span> J-shaped curve</li>
+<li>fibres: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(I_4 = \lambda_f^2\)</span>,</span> J-shaped curve</li>
 </ul>
 </div>
 <div>
 <p>Growth, remodelling</p>
 <ul>
 <li>residual stresses (opening angle)</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F} = \tens{F}_e\tens{F}_g\)</span>,</span> homeostasis <span class="math inline">\(\dot g = A(\sigma - \sigma_0)\)</span></li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F} = \tens{F}_e\tens{F}_g\)</span>,</span> homeostasis <span class="math inline">\(\dot g = A(\sigma - \sigma_0)\)</span></li>
 </ul>
 </div>
 </div>
+<div class="fin-seance">
 <div class="qr-bloc mt-20">
 <p><img data-src="../resources/images/qr-td-en.png"></p>
 <p><span class="font-bold">Practice: <a href="../../../teaching/mecencli/en/entrainement/td5-identification.html">Exercise 5</a> (identifying a constitutive law), <a href="../../../teaching/mecencli/en/entrainement/td6-concentration.html">Exercise 6</a> (the screw in the bone)</span><br><span class="petit muted"><a href="../../../teaching/mecencli/en/06-comportement.html">Chapter 6</a> and <a href="../../../teaching/mecencli/en/07-croissance-remodelage.html">chapter 7</a> of the online course</span></p>
+</div>
+<div class="prochaine">
+<p><span class="prochaine-titre">You have completed the route</span></p>
+<p>Your turn: the six problem sets and the numerical lab go through each step with numbers.</p>
+</div>
 </div>
 
 
@@ -742,7 +802,7 @@
   <div class="quarto-auto-generated-content" style="display: none;">
 <p><img src="../resources/logos/lms_alone.png" class="slide-logo"></p>
 <div class="footer footer-default">
-<p>MECENCLI · Session 4 · Constitutive laws, growth and remodelling</p>
+<p>MECENCLI · Session 4 · Constitutive laws, growth</p>
 </div>
 </div></div>
 
@@ -774,6 +834,7 @@
 'autoAnimateDuration': 1,
 'autoAnimateUnmatched': true,
 'jumpToSlide': true,
+'pdfMaxPagesPerSlide': 1,
 'scrollActivationWidth': 0,
 'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"<i class=\"fas fa-gear\"></i>","content":"<ul class=\"slide-menu-items\">\n<li class=\"slide-tool-item active\" data-item=\"0\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\"><kbd>f</kbd> Fullscreen</a></li>\n<li class=\"slide-tool-item\" data-item=\"1\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\"><kbd>s</kbd> Speaker View</a></li>\n<li class=\"slide-tool-item\" data-item=\"2\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\"><kbd>o</kbd> Slide Overview</a></li>\n<li class=\"slide-tool-item\" data-item=\"3\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\"><kbd>e</kbd> PDF Export Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"4\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\"><kbd>r</kbd> Scroll View Mode</a></li>\n<li class=\"slide-tool-item\" data-item=\"5\"><a href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\"><kbd>?</kbd> Keyboard Help</a></li>\n</ul>"}],"openButton":true,"numbers":true},
 'smaller': false,
@@ -1134,13 +1195,16 @@
       var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
       var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
         "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+        "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
         "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
       window.MW_DEFER_START = true;
       files.forEach(function (f, i) {
         var s = document.createElement("script");
         s.src = base + f; s.async = false;
-        if (i === files.length - 1) s.onload = function () { if (window.MW && window.MW.start) window.MW.start(); };
+        if (i === files.length - 1) s.onload = function () {
+          if (window.MW && window.MW.start) window.MW.start();
+          if (window.MW && /print-pdf/.test(location.search)) window.MW.printState();   // PDF export
+        };
         document.body.appendChild(s);
       });
     })();
@@ -1187,6 +1251,12 @@
         Reveal.on("ready", go); Reveal.on("slidechanged", function (e) { run(e.currentSlide); });
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
         go();
+        // print view (PDF export): every slide is on the page, not only the current one
+        if (/print-pdf/.test(location.search)) {
+          var all = function () { document.querySelectorAll(".reveal .slides section.slide").forEach(run); };
+          Reveal.on("pdf-ready", all);
+          if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { setTimeout(all, 300); });
+        }
       }
       start();
     })();
@@ -1243,6 +1313,25 @@
         sw.appendChild(el);
       });
       if (deck) nav.appendChild(sw);
+      // PDF of the deck, made when the site is published (../mecencli/tools/export_pdf.py);
+      // without it (local preview), the print view of the deck opens (then: Print → Save as PDF)
+      if (deck) {
+        var pdf = document.createElement("a");
+        pdf.className = "retour-cours pdf-deck";
+        pdf.href = path.replace(/mecencli-slides\/.*$/, "mecencli/pdf/mecencli-" + (isEn ? "en-" : "") + deck + ".pdf");
+        pdf.setAttribute("download", "");
+        pdf.textContent = "PDF";
+        pdf.title = isEn ? "Download these slides as a PDF" : "Télécharger ce diaporama en PDF";
+        pdf.addEventListener("click", function (e) {
+          if (pdf.dataset.ok) return;
+          e.preventDefault();
+          fetch(pdf.href, { method: "HEAD" }).then(function (r) {
+            if (!r.ok) throw 0;
+            pdf.dataset.ok = "1"; pdf.click();
+          }).catch(function () { window.open(path + "?print-pdf"); });
+        });
+        nav.appendChild(pdf);
+      }
       (document.querySelector(".reveal") || document.body).appendChild(nav);
     })();
     </script>

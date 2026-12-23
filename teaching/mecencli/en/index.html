@@ -45,9 +45,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../../site_libs/bootstrap/bootstrap-dark-dfce35c0ed2628c837fe772e378d6f6e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-3ec93cb8ddcb192dbfa317a75bf448c7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -121,10 +121,13 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../../../resources/style_css_files/styles.css">
 <link rel="stylesheet" href="../assets/meca-widgets.css">
+<link rel="stylesheet" href="../assets/meca-visuels.css">
+<link rel="stylesheet" href="../assets/meca-print.css">
 <meta property="og:title" content="Introduction to Continuum Mechanics – Thomas Lavigne, PhD">
 <meta property="og:description" content="Interactive course notes: an introduction to continuum mechanics (stresses, strains, constitutive laws) for students of the clinical track.">
-<meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/en/resources/images/profile/profile_1200.jpg">
+<meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/images/cartes/1.svg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
+<meta property="og:image:alt" content="">
 </head>
 
 <body class="nav-sidebar docked nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -626,88 +629,99 @@ window.Quarto = {
 <div class="page-intro">
 <p>These notes accompany the continuum mechanics course of the clinical track. They follow the sessions: <strong>stresses</strong>, <strong>strains</strong>, <strong>the mechanical problem</strong>, <strong>constitutive laws</strong>, then <strong>growth and remodelling</strong> of living tissues.</p>
 </div>
+<section id="the-route" class="level2">
+<h2 class="anchored" data-anchor-id="the-route">The route</h2>
+<p>The same object comes back at every step: <strong>an artery</strong>, pressurised at each heartbeat. The labels place each chapter with respect to A. Benoit basics course.</p>
+<div class="parcours">
+<div class="carte">
+<p><img src="../images/cartes/1.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/01-introduction.html">1 · Introduction</a></span></p>
+<p>From the organ to the cell: what is the “point” of a tissue?</p>
+<p><strong>The artery:</strong> the lumen is a boundary, the wall a continuum.</p>
+<p><span class="etiquette partiel">partly seen</span></p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/2.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/02-contraintes.html">2 · Stresses</a></span></p>
+<p>Cut in thought, read <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\sigma}\)</span>,</span> turn the facet.</p>
+<p><strong>The artery:</strong> the wall carries <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span>.</span></p>
+<p><span class="etiquette partiel">partly seen</span></p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/3.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/03-deformations.html">3 · Strains</a></span></p>
+<p>Follow a small square of material: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}\)</span>,</span> then <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>.</span></p>
+<p><strong>The artery:</strong> it dilates and its wall gets thinner.</p>
+<p><span class="etiquette neuf">new</span></p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/4.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/04-petites-transformations.html">4 · Small transformations</a></span></p>
+<p>When is <span class="math inline">\(\tens{\varepsilon}\)</span> enough?</p>
+<p><strong>The artery:</strong> 10 to 50% of stretch is too much.</p>
+<p><span class="etiquette partiel">partly seen</span></p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/5.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/05-probleme-mecanique.html">5 · The mechanical problem</a></span></p>
+<p>What to impose on the boundary, and how a tissue is measured.</p>
+<p><strong>The artery:</strong> pressure inside, neighbouring tissues outside.</p>
+<p><span class="etiquette partiel">partly seen</span></p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/6.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/06-comportement.html">6 · Constitutive laws</a></span></p>
+<p>From metal to the J-shaped curve: nonlinear, viscous, fibrous.</p>
+<p><strong>The artery:</strong> two families of fibres stiffen it.</p>
+<p><span class="etiquette partiel">partly seen</span></p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/7.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/07-croissance-remodelage.html">7 · Growth and remodelling</a></span></p>
+<p>A living tissue changes its shape and its material.</p>
+<p><strong>The artery:</strong> when cut, it springs open.</p>
+<p><span class="etiquette neuf">new</span></p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/labo.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/labo.html">Numerical lab</a></span></p>
+<p>Type your values into the matrices and read the response.</p>
+</div>
+<div class="carte">
+<p><img src="../images/cartes/td.svg" class="img-fluid" loading="lazy" alt=""></p>
+<p><span class="titre"><a href="../../../teaching/mecencli/en/entrainement/index.html">Exercises</a></span></p>
+<p>Six problem sets with solutions, from the Achilles tendon to the screw in bone.</p>
+</div>
+</div>
+</section>
+<section id="telecharger" class="level2">
+<h2 class="anchored" data-anchor-id="telecharger">Download as PDF</h2>
+<p>Versions to print or annotate.</p>
+<div class="telecharger">
+<div>
+<p><strong>The course</strong></p>
+<p><a href="../pdf/mecencli-en-cours-complet.pdf">Complete course</a></p>
+<p>Chapters 1 to 7, mathematical tools and glossary.</p>
+</div>
+<div>
+<p><strong>The exercises</strong></p>
+<p><a href="../pdf/mecencli-en-td-enonces.pdf">Problem sets</a> <a href="../pdf/mecencli-en-td-corriges.pdf">With solutions</a></p>
+<p>The six problem sets, without or with the answers.</p>
+</div>
+<div>
+<p><strong>The slides</strong></p>
+<p><a href="../pdf/mecencli-en-seance-1.pdf">Session 1</a> <a href="../pdf/mecencli-en-seance-2.pdf">Session 2</a> <a href="../pdf/mecencli-en-seance-3.pdf">Session 3</a> <a href="../pdf/mecencli-en-seance-4.pdf">Session 4</a></p>
+<p>One page per slide.</p>
+</div>
+</div>
+</section>
 <section id="how-to-use-these-notes" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-use-these-notes">How to use these notes</h2>
-<p>The framed figures are <strong>interactive</strong>. In the chapters, you do not set numbers: you <strong>pull on the arrows of the drawing</strong> (forces or displacements imposed on the boundary) and watch <strong>which terms of the matrix light up</strong>. Only symbols (<span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\sigma_{xx}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(C_{xy}\)</span>…),</span> zeros and signs: the aim is to understand the structure before computing.</p>
+<p>The framed figures are <strong>interactive</strong>. In the chapters, you do not set numbers: you <strong>pull on the arrows of the drawing</strong> (forces or displacements imposed on the boundary) and watch <strong>which terms of the matrix light up</strong>. Only symbols (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{xx}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(C_{xy}\)</span>…),</span> zeros and signs: the aim is to understand the structure before computing.</p>
 <div class="meca" data-widget="contraintes-2d" data-boutons="non">
 <p>Try it now: pull the green arrow on the right to the right (tension), then upwards (shear).</p>
 </div>
-<p>The <strong>colour maps</strong> show what stresses and strains become when they vary from point to point (pressurised artery, screw hole in bone, bending, pressing on soft tissue).</p>
-<p>To work with numbers:</p>
-<ul>
-<li>the <a href="../../../teaching/mecencli/en/labo.html">numerical lab</a>: type values into the matrices and read the response;</li>
-<li><a href="../../../teaching/mecencli/en/entrainement/index.html">Exercises</a>: interactive problem sets (multiple-choice questions, calculations to fill in, checked answers, foldable solutions) built on clinical cases;</li>
-<li>the <strong>lecture slides</strong> (left menu), with the parts worked out on the board.</li>
-</ul>
-</section>
-<section id="course-outline" class="level2">
-<h2 class="anchored" data-anchor-id="course-outline">Course outline</h2>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th style="text-align: center;"></th>
-<th style="text-align: left;">Chapter</th>
-<th style="text-align: left;">What you learn</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;">1</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/01-introduction.html">Introduction</a></td>
-<td style="text-align: left;">Why biomechanics; what a continuum is</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">2</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/02-contraintes.html">Stresses</a></td>
-<td style="text-align: left;">Stress vector, tensor <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> principal directions, von Mises, colour maps</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">3</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/03-deformations.html">Strains</a></td>
-<td style="text-align: left;">Transformation, gradient <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> right Cauchy-Green tensor <span class="math inline">\(\tens{C}\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">4</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/04-petites-transformations.html">Small transformations</a></td>
-<td style="text-align: left;">The strain tensor <span class="math inline">\(\tens{\varepsilon}\)</span> and its limits</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">5</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/05-probleme-mecanique.html">The mechanical problem</a></td>
-<td style="text-align: left;">Boundary conditions, tests, measuring the properties of a tissue</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">6</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/06-comportement.html">Constitutive laws</a></td>
-<td style="text-align: left;">Elasticity, J-shaped curve, viscoelasticity, anisotropy, hyperelasticity</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">7</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/07-croissance-remodelage.html">Growth and remodelling</a></td>
-<td style="text-align: left;">Residual stresses, volumetric growth, homeostasis</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">L</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/labo.html">Numerical lab</a></td>
-<td style="text-align: left;">The same objects with numbers: <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> Hooke’s law</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">Ex</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/entrainement/index.html">Exercises</a></td>
-<td style="text-align: left;">Six interactive problem sets, from the Achilles tendon to the screw in bone</td>
-</tr>
-<tr class="even">
-<td style="text-align: center;">A</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/annexe-outils-math.html">Mathematical tools</a></td>
-<td style="text-align: left;">Vectors, matrices, matrix-vector product, gradient</td>
-</tr>
-<tr class="odd">
-<td style="text-align: center;">G</td>
-<td style="text-align: left;"><a href="../../../teaching/mecencli/en/glossaire.html">French – English glossary</a></td>
-<td style="text-align: left;">The terms of the course in both languages, false friends</td>
-</tr>
-</tbody>
-</table>
+<p>Missing a term or a calculation? See the <a href="../../../teaching/mecencli/en/annexe-outils-math.html">mathematical tools</a> and the <a href="../../../teaching/mecencli/en/glossaire.html">French – English glossary</a>.</p>
 </section>
 <section id="notation" class="level2">
 <h2 class="anchored" data-anchor-id="notation">Notation</h2>
@@ -728,22 +742,22 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;">Scalar</td>
 <td style="text-align: left;">plain letter</td>
-<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(J\)</span>,</span> <span class="math inline">\(\lambda\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J\)</span>,</span> <span class="math inline">\(\lambda\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Vector</td>
 <td style="text-align: left;">arrow</td>
-<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{n}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{T}\)</span>,</span> <span class="math inline">\(\vect{u}\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{n}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{T}\)</span>,</span> <span class="math inline">\(\vect{u}\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Second-order tensor (<span class="math inline">\(3\times3\)</span> matrix)</td>
 <td style="text-align: left;">double underline</td>
-<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{\sigma}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\sigma}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F}\)</span>,</span> <span class="math inline">\(\tens{C}\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Component</td>
 <td style="text-align: left;">indices</td>
-<td style="text-align: left;"><span class="math inline">\(\sigma_{xy}\)</span> = row <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(x\)</span>,</span> column <span class="math inline">\(y\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\sigma_{xy}\)</span> = row <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(x\)</span>,</span> column <span class="math inline">\(y\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Transpose</td>
@@ -758,12 +772,12 @@ window.Quarto = {
 <tr class="odd">
 <td style="text-align: left;">Reference / current configuration</td>
 <td style="text-align: left;">capitals / lower case</td>
-<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{X}\)</span>,</span> <span class="math inline">\(\vect{E}_x\)</span> / <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{x}\)</span>,</span> <span class="math inline">\(\vect{e}_x\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{X}\)</span>,</span> <span class="math inline">\(\vect{E}_x\)</span> / <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{x}\)</span>,</span> <span class="math inline">\(\vect{e}_x\)</span></td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Angles</td>
-<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\theta\)</span>:</span> orientation of a facet, polar coordinate; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\gamma\)</span>:</span> shear</td>
-<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y\)</span>;</span> <span class="math inline">\(2\varepsilon_{xy} \simeq \gamma\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\theta\)</span>:</span> orientation of a facet, polar coordinate; <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\gamma\)</span>:</span> shear</td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{n} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y\)</span>;</span> <span class="math inline">\(2\varepsilon_{xy} \simeq \gamma\)</span></td>
 </tr>
 <tr class="odd">
 <td style="text-align: left;">Acceleration</td>
@@ -786,55 +800,10 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="a-case-study-the-artery" class="level2">
-<h2 class="anchored" data-anchor-id="a-case-study-the-artery">A case study: the artery</h2>
-<p>From one chapter to the next, we come back to the same object: <strong>an artery</strong>, pressurised at every heartbeat.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th style="text-align: left;">Chapter</th>
-<th style="text-align: left;">What the artery teaches us</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: left;">1</td>
-<td style="text-align: left;">The lumen is a <strong>boundary</strong>; the wall (intima, media, adventitia) is a continuum — provided the right scale is chosen</td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">2</td>
-<td style="text-align: left;">The pressure is held by a <strong>circumferential stress</strong> <span class="math inline">\(\sigma_{\theta\theta} \approx p\,r_i/h\)</span> (Laplace’s law; <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(p\)</span>:</span> pressure, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(r_i\)</span>:</span> inner radius, <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(h\)</span>:</span> wall thickness)</td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">3</td>
-<td style="text-align: left;">The radius increases, the wall gets thinner: stretches <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_\theta\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap"><span class="math inline">\(\lambda_r\)</span>,</span> and <span class="math inline">\(J \approx 1\)</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">4</td>
-<td style="text-align: left;">10 to 50 % stretch: <strong>small strains are no longer enough</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">5</td>
-<td style="text-align: left;">Pressure on the inner wall, neighbouring tissues outside, axial stretch: the <strong>boundary conditions</strong></td>
-</tr>
-<tr class="even">
-<td style="text-align: left;">6</td>
-<td style="text-align: left;">Two families of collagen fibres: <strong>J-shaped</strong> curve, <strong>anisotropy</strong>, <strong>viscoelasticity</strong></td>
-</tr>
-<tr class="odd">
-<td style="text-align: left;">7</td>
-<td style="text-align: left;">A cut artery <strong>springs open</strong>: residual stresses, growth and remodelling (hypertension, aneurysm)</td>
-</tr>
-</tbody>
-</table>
-</section>
 <section id="credits" class="level2">
 <h2 class="anchored" data-anchor-id="credits">Credits</h2>
 <p>This material builds on the MECENCLI course of <strong>Jean-Marc Allain</strong> (Solid Mechanics Laboratory, École polytechnique), from which it takes its outline and the figures of the introduction. Figures redrawn from a publication, or reused under a free licence, give their source in their caption.</p>
+<p><strong>Realistic images.</strong> The aorta, the femur, the tissue sections, the collagen fibres and the ultrasound image are <strong>computer-generated images</strong>, made for this course: they are neither photographs nor images of patients. The shapes of the skeleton, kidneys and vessels are adapted from <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html">BodyParts3D 4.0</a>, © The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
 <p><strong>Licence.</strong> Unless otherwise noted, this material (text, original figures, interactive figures, slides) is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>: you may reuse and adapt it for non-commercial purposes, giving credit to the author and sharing your adaptations under the same licence. Third-party figures keep their own licence, given in their caption.</p>
 
 
@@ -1654,8 +1623,8 @@ window.Quarto = {
   var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
   var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
     "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
-    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
-    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "mobile.js"];
+    "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
+    "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
   window.MW_DEFER_START = true;
   files.forEach(function (f, i) {
     var s = document.createElement("script");

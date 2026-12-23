@@ -569,7 +569,7 @@
           U.arrow(gDeco, "", "var(--mw-T)").set(a[0], a[1], b[0], b[1], { head: 8 });
         });
         const c = toSvg(0, 0);
-        U.svgText(gDeco, c[0], c[1], "p", { color: "var(--mw-T)" });
+        U.svgText(gDeco, c[0] - 14, c[1] + 16, "p", { color: "var(--mw-T)" });
         const it = list[1];
         dragInfo = { anchor: [it.p[0] - it.d[0] * 2, it.p[1] - it.d[1] * 2], dir: [-it.d[0], -it.d[1]], len: len, mode: "pressure" };
       } else if (ld.kind === "remote") {
