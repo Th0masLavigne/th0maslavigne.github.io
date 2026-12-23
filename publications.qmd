@@ -31,7 +31,7 @@ M. Abbad Andaloussi. [EspaceNet](https://worldwide.espacenet.com/publicationDeta
 
 
 
-## {{< iconify fa6-regular:pen-to-square >}} Work in Progress {.section-heading}
+## {{< iconify fa6-regular:pen-to-square >}} Current and Recent Work {.section-heading}
 
 I am currently actively developing or collaborating on several exciting research avenues that are in preparation for submission and publication:
 

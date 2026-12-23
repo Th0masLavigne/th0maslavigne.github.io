@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """PDF versions of the course, the problem sets and the slides.
 
-The PDFs are printed from the rendered pages by Chrome (no LaTeX): formulas, colours and figures
+The French course notes are not made here: they are compiled with LaTeX (../poly/) before the render, and
+Quarto copies their PDF (../pdf/mecencli-cours-complet.pdf) to the site.
+The other PDFs are printed from the rendered pages by Chrome (no LaTeX): formulas, colours and figures
 are those of the site. They go to <site>/teaching/mecencli/pdf/, where the « PDF » buttons
 (assets/parcours.js) and the « Télécharger en PDF » section of the home page look for them.
 
@@ -55,9 +57,10 @@ def jobs():
     """(name of the PDF, page to print)"""
     for lang, prefix in (("", "mecencli-"), ("en/", "mecencli-en-")):
         page = f"teaching/mecencli/{lang}"
-        yield prefix + "accueil", page + "index.html?pdf=cours"
-        for p in CHAPTERS + APPENDIX:
-            yield prefix + p, page + p + ".html?pdf=cours"
+        if lang:                                 # French: the course notes of ../poly/
+            yield prefix + "accueil", page + "index.html?pdf=cours"
+            for p in CHAPTERS + APPENDIX:
+                yield prefix + p, page + p + ".html?pdf=cours"
         for t in TDS:
             yield prefix + t, page + f"entrainement/{t}.html?pdf=enonce"
             yield prefix + t + "-corrige", page + f"entrainement/{t}.html?pdf=corrige"
@@ -69,7 +72,8 @@ def merged():
     """(name of the PDF, its title, the PDFs it holds)"""
     for p, course, sets, sol in (("mecencli-", "Introduction à la mécanique des milieux continus", "TD, énoncés", "TD, corrigés"),
                                  ("mecencli-en-", "Introduction to Continuum Mechanics", "Problem sets", "Problem sets with solutions")):
-        yield p + "cours-complet", course, [p + x for x in ["accueil"] + CHAPTERS + APPENDIX]
+        if p != "mecencli-":
+            yield p + "cours-complet", course, [p + x for x in ["accueil"] + CHAPTERS + APPENDIX]
         yield p + "td-enonces", f"{course} — {sets}", [p + t for t in TDS]
         yield p + "td-corriges", f"{course} — {sol}", [p + t + "-corrige" for t in TDS]
 
@@ -123,23 +127,24 @@ def main():
     def print_page(job):
         name, page = job
         target = OUT / f"{name}.pdf"
-        profile = tempfile.mkdtemp()
-        try:
+        for _ in range(8):                           # Chrome sometimes prints an empty page, at once: try again,
+            profile = tempfile.mkdtemp()             # with a new profile (with the same one, it fails again)
             cmd = [chrome, "--headless=new", "--disable-gpu", "--no-first-run", "--no-pdf-header-footer", "--hide-scrollbars",
                    "--virtual-time-budget=45000", f"--user-data-dir={profile}", f"--print-to-pdf={target}", url + page]
             if hasattr(os, "geteuid") and os.geteuid() == 0:
                 cmd.insert(1, "--no-sandbox")
-            for _ in range(2):                       # one more try if Chrome fails or hangs
-                target.unlink(missing_ok=True)
-                try:
-                    subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=150)
-                except subprocess.TimeoutExpired:
-                    pass
-                if target.exists() and target.stat().st_size > 10_000:
-                    print(f"  {name}.pdf  {target.stat().st_size // 1024} KB", flush=True)
-                    return None
-        finally:
+            target.unlink(missing_ok=True)
+            try:
+                subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=150)
+            except subprocess.TimeoutExpired:
+                pass
             shutil.rmtree(profile, ignore_errors=True)
+            if target.exists() and target.stat().st_size > 10_000:
+                print(f"  {name}.pdf  {target.stat().st_size // 1024} KB", flush=True)
+                return None
+        target.unlink(missing_ok=True)               # never publish an empty PDF: keep the one that is online
+        if reuse and (reuse / f"{name}.pdf").exists():
+            shutil.copy2(reuse / f"{name}.pdf", OUT)
         print(f"  {name}.pdf  FAILED", flush=True)
         return name
 

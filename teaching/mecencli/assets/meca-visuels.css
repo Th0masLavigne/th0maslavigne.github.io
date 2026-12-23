@@ -79,3 +79,15 @@ h2 .etiquette { vertical-align: .28em; margin-left: .5rem; }
 .telecharger p { text-align: left; margin: 0 0 .6rem; }
 .telecharger a { margin: 0 .25rem .4rem 0; }
 .pdf-absent { font-size: .9rem; color: var(--mw-muted); }
+
+/* 7. DARK MODE: PICTURES --------------------------------------------------
+   Line drawings (navy on white): lightness reversed, hues kept (red stays red),
+   and the white background takes the colour of the page. The other pictures
+   (renders, photographs) are only slightly dimmed.
+   New line drawing → add the start of its name to the list. */
+body.quarto-dark main figure img { filter: brightness(.9); }
+body.quarto-dark main img:is([src*="/cartes/"], [src*="/echelle-"], [src*="/courbe-"], [src*="/mohr-"], [src*="/laplace-"],
+  [src*="/von-mises-"], [src*="/equilibre-local"], [src*="/td2-marqueurs"], [src*="/artere-gonflement"],
+  [src*="/fibres-artere"], [src*="/angle-ouverture"]) { filter: invert(1) hue-rotate(180deg); mix-blend-mode: screen; }
+body.quarto-dark .carte p:has(> img) { background: var(--mw-panel); }
+body.quarto-dark .etapes-cours img { background: transparent; }

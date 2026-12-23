@@ -1,0 +1,10 @@
+# fichiers intermédiaires de LaTeX ; le PDF publié est ../pdf/mecencli-cours-complet.pdf
+/poly.pdf
+/poly.aux
+/poly.log
+/poly.out
+/poly.toc
+/poly.fil?
+/poly.fls
+/poly.fdb_latexmk
+/poly.synctex.gz

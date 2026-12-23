@@ -1,0 +1,61 @@
+% !TEX root = ../poly.tex
+\thispagestyle{empty}\noindent
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,font=\sansbold\fontsize{34}{41}\selectfont,align=flush left,text width=165mm]at([xshift=21mm,yshift=-34mm]current page.north west){Introduction à la mécanique des milieux continus};
+\draw[encre,line width=1.2pt]([xshift=21mm,yshift=-68mm]current page.north west)--++(168mm,0);
+\node[anchor=north west,text=gris,font=\sffamily\Large,align=flush left,text width=160mm]at([xshift=21mm,yshift=-72mm]current page.north west){Contraintes, déformations et comportement des tissus};
+\begin{scope}[shift={(current page.center)},yshift=-14mm,x=8.6mm,y=8.6mm,>={Stealth[length=3.6mm,width=2.7mm]}]
+% la même patate que dans tout le cours : charges, coupure, facette, n et T
+\draw[encre,line width=1pt,fill=mat]plot[smooth cycle,tension=.8]coordinates{(-6.6,-1.0)(-5.4,2.9)(-1.6,4.3)(3.0,3.8)(6.4,1.8)(6.2,-2.0)(2.8,-3.9)(-3.4,-3.7)};
+\draw[encre,line width=.8pt,dashed](1.05,4.25)--(-.35,-4.05);
+\foreach \x/\y/\a in {-6.35/.9/174,-5.6/2.6/150,-5.9/-2.3/206}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.35);
+\foreach \x/\y/\a in {6.45/1.1/12,6.6/-.4/0,6.25/-1.9/-14}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.5);
+\begin{scope}[shift={(.32,-.1)},rotate=-9.6]\fill[encre](-.07,-.75)rectangle(.07,.75);
+\draw[->,encre,line width=1.3pt](0,0)--(2.2,0)node[below=2pt]{\LARGE$\vect{n}$};
+\draw[->,accent,line width=2pt](0,0)--(38:3.0)node[above=1pt,text=accent]{\LARGE$\vect{T} = \tens{\sigma}\cdot\vect{n}$};\end{scope}
+\end{scope}
+\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20mm,yshift=26mm]current page.south west){\textbf{Polycopié du cours MECENCLI}\\[2pt]Filière clinique, École polytechnique\\[7pt]Thomas Lavigne};
+\node[anchor=south east,inner sep=0pt]at([xshift=-21mm,yshift=27mm]current page.south east){\qrcode[height=22mm]{\urlsite/mecencli/index.html}};
+\node[anchor=south east,text=gris,font=\sffamily\small,align=right]at([xshift=-47mm,yshift=26mm]current page.south east){en ligne : figures interactives,\\labo numérique et TD corrigés};
+\end{tikzpicture}
+
+\hors{Mode d'emploi}
+Ce polycopié suit \textbf{pas à pas les quatre séances} du cours : ce qui s'écrit au tableau, dans l'ordre, avec les calculs intermédiaires, et ce qui est projeté à l'écran. Il contient tout le texte du site ; les figures interactives y sont remplacées par des schémas à lire ou à refaire à la main.
+
+\begin{description}[font=\sffamily\bfseries,leftmargin=32mm,style=sameline,labelsep=2mm,itemsep=3pt]
+\item[Au tableau 1.4] Entre deux filets, \textbf{ce qui s'écrit au tableau}. Le schéma et les étapes numérotées \nb{1}, \nb{2}, \nb{3} se refont à la craie.
+\item[\badge{1}{3 · Au tableau : T}] \textbf{Ce qui est à l'écran} pendant ce paragraphe : le numéro de la diapositive dans le diaporama de la séance. Dans la version numérique, un clic ouvre la diapositive. À côté du titre d'un tableau, c'est la diapositive qui le récapitule.
+\item[Encadré] Les résultats à \textbf{retenir}.
+\item[Cas d'étude] Le même objet revient à chaque étape : une \textbf{artère}, mise sous pression à chaque battement.
+\item[Attention] Les erreurs classiques et les limites des modèles.
+\item[Pour aller plus loin] En petits caractères : utile, mais on peut le sauter en première lecture.
+\item[Q1.3] Une question pour vérifier. Les réponses sont à la fin de la séance.
+\end{description}
+
+Après les titres, « déjà vu », « en partie vu » ou « nouveau » situe chaque partie par rapport au cours de bases de A. Benoit, dont les pages sont rappelées en fin de paragraphe.
+
+Dans les schémas, le noir dessine l'objet et la couleur montre la grandeur que l'on regarde : une force, une contrainte, un déplacement. Rien ne dépend de la couleur seule : le document se lit aussi imprimé en noir et blanc.
+
+\subsection*{Notations}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\makebox[\linewidth][l]{%
+\begin{tabular}{@{}p{56mm}p{36mm}p{67mm}@{}}\toprule
+\textbf{Objet} & \textbf{Notation} & \textbf{Exemple}\\\midrule
+Scalaire & lettre simple & $J$, $\lambda$\\
+Vecteur & flèche & $\vect{n}$, $\vect{T}$, $\vect{u}$\\
+Tenseur d'ordre 2 (matrice $3\times3$) & double soulignement & $\tens{\sigma}$, $\tens{F}$, $\tens{C}$\\
+Composante & indices & $\sigma_{xy}$ : ligne $x$, colonne $y$\\
+Transposée & exposant à gauche & $\trans{\tens{F}}$\\
+Identité & $\Id$ & $\diag(1, 1, 1)$\\
+Référence / configuration actuelle & majuscules / minuscules & $\vect{X}$, $\vect{E}_x$ / $\vect{x}$, $\vect{e}_x$\\
+Angles & $\theta$, $\gamma$ & $\theta$ : orientation d'une facette, coordonnée polaire ; $\gamma$ : glissement\\
+Accélération & $\vect{a}$ & $\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}$\\\bottomrule
+\end{tabular}}\end{center}
+
+\clearpage\phantomsection\markboth{Table des matières}{}\thispagestyle{plain}
+{\sansbold\fontsize{24}{28}\selectfont Table des matières\par}\vskip3mm\hrule height .9pt\vskip2mm
+{\makeatletter\setlength{\parskip}{0pt}\lineskiplimit=-3pt\@starttoc{toc}\makeatother}
+
+\vskip18pt
+\subsection*{Crédits et licence}
+{\small Ce cours s'appuie sur le cours MECENCLI de \textbf{Jean-Marc Allain} (Laboratoire de mécanique des solides, École polytechnique), dont il reprend la trame. Les figures redessinées d'après une publication, ou reprises sous licence libre, indiquent leur source dans leur légende. L'aorte, le fémur, les coupes de tissu et les fibres de collagène sont des \textbf{images de synthèse}, calculées pour ce cours : ni photographies, ni images de patients. Les formes du squelette, des reins et des vaisseaux sont adaptées de BodyParts3D 4.0, © The Database Center for Life Science, CC BY 4.0. Sauf mention contraire, ce document est sous licence \textbf{CC BY-NC-SA 4.0} : vous pouvez le réutiliser et l'adapter, sans usage commercial, en citant l'auteur et en partageant vos adaptations sous la même licence.\par}
+

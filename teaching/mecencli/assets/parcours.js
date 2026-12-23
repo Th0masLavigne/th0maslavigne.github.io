@@ -4,9 +4,11 @@
    1. Chapters 01 → 07: a row of seven small pictures under the title
       (images/cartes/1.svg …), the current one highlighted.
       New chapter → add a line to CH and a picture N.svg.
-   2. « PDF » button next to the title: opens ../pdf/mecencli-….pdf, made
-      by tools/export_pdf.py when the site is published. When the file does
-      not exist (local preview), the print window of the browser opens
+   2. « PDF » button next to the title. French chapters: the course notes
+      ../pdf/mecencli-cours-complet.pdf (LaTeX, see ../poly/), opened at the
+      right session (POLY). English chapters and problem sets:
+      ../pdf/mecencli-….pdf, made by tools/export_pdf.py when the site is
+      published. When the file does not exist (local preview), the print window of the browser opens
       instead: « Save as PDF » gives nearly the same document.
    3. ?pdf (used by tools/export_pdf.py) prepares the page for printing:
       ?pdf=cours   answers of the questions shown
@@ -25,6 +27,9 @@
     ["06-comportement", "Comportement", "Constitutive laws"],
     ["07-croissance-remodelage", "Croissance", "Growth"]
   ];
+  // French chapters: where they are in the course notes (pdf/mecencli-cours-complet.pdf, made in ../poly/)
+  const POLY = { "01": "seance-1", "02": "seance-1", "03": "seance-2", "04": "seance-3", "05": "seance-3",
+    "06": "seance-4", "07": "seance-4", an: "maths", gl: "glossaire" };
   const SITE = "https://th0maslavigne.github.io/teaching/mecencli/";
   const css = document.querySelector('link[href*="meca-widgets.css"]');
   const root = css ? css.href.replace(/assets\/meca-widgets\.css.*$/, "") : "";
@@ -61,6 +66,13 @@
     a.setAttribute("download", "");
     return a;
   }
+  function polyLink() {
+    const a = el("a", "bouton-pdf", "PDF du cours");
+    a.href = root + "pdf/mecencli-cours-complet.pdf#nameddest=" + (POLY[page.slice(0, 2)] || "seance-1");
+    a.target = "_blank"; a.rel = "noopener";
+    a.title = "Polycopié : les séances pas à pas, avec les calculs détaillés";
+    return a;
+  }
   function fallback(a) {
     a.addEventListener("click", function (e) {
       if (a.dataset.ok) return;
@@ -83,7 +95,7 @@
       if (isTd) {
         box.appendChild(pdfLink(page, T("PDF énoncé", "PDF problem set")));
         box.appendChild(pdfLink(page + "-corrige", T("PDF corrigé", "PDF with solutions")));
-      } else box.appendChild(pdfLink(page, "PDF"));
+      } else box.appendChild(isEn ? pdfLink(page, "PDF") : polyLink());
       header.querySelector("h1.title").insertAdjacentElement("afterend", box);
     }
     document.querySelectorAll('.bouton-pdf, .telecharger a[href*="pdf/"]').forEach(fallback);

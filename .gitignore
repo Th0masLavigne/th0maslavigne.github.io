@@ -5,3 +5,5 @@ docs/*
 old/*
 *.DS_Store*
 **/*.quarto_ipynb
+# compiled at each publication (teaching/mecencli/poly)
+/teaching/mecencli/pdf/

@@ -1,0 +1,42 @@
+% !TEX root = ../poly.tex
+\hors[Le minimum nécessaire, avec un exemple pour chaque outil.]{Outils mathématiques}\hypertarget{maths}{}
+\subsection*{Vecteurs}
+Dans une base orthonormée, $\vect{V} = V_x\,\vect{e}_x + V_y\,\vect{e}_y + V_z\,\vect{e}_z = \col{V_x\\V_y\\V_z}$. Sa \textbf{norme} (longueur) est $\norm{\vect{V}} = \sqrt{V_x^2 + V_y^2 + V_z^2}$. Un vecteur \textbf{unitaire}, $\norm{\vect{n}} = 1$, n'indique qu'une direction ; pour rendre un vecteur unitaire, on le divise par sa norme.\\ \textbf{Exemple} : $\col{1\\1}$ a pour norme $\sqrt2$ ; $\ \dfrac{1}{\sqrt2}\col{1\\1}$ est unitaire.
+
+\subsection*{Produit scalaire}
+\[ \vect{A}\cdot\vect{B} = A_xB_x + A_yB_y + A_zB_z = \norm{\vect{A}}\,\norm{\vect{B}}\cos\alpha = \trans{\vect{A}}\,\vect{B} \]
+où $\alpha$ est l'angle entre les deux vecteurs. Trois usages :
+\begin{itemize}
+\item \textbf{longueur au carré} : $\vect{V}\cdot\vect{V} = \norm{\vect{V}}^2$ ;
+\item \textbf{perpendicularité} : $\vect{A}\cdot\vect{B} = 0 \iff \vect{A} \perp \vect{B}$ ;
+\item \textbf{projection} : $\vect{T}\cdot\vect{n}$ est la composante de $\vect{T}$ selon la direction unitaire $\vect{n}$.
+\end{itemize}
+
+\subsection*{Matrices}
+$M_{ij}$ est le terme de la ligne $i$ et de la colonne $j$. Le \textbf{produit par un vecteur} se fait « ligne fois colonne » :
+\[ \mat{M_{11} & M_{12} & M_{13}\\ M_{21} & M_{22} & M_{23}\\ M_{31} & M_{32} & M_{33}}\col{V_1\\V_2\\V_3} = \col{M_{11}V_1 + M_{12}V_2 + M_{13}V_3\\ M_{21}V_1 + M_{22}V_2 + M_{23}V_3\\ M_{31}V_1 + M_{32}V_2 + M_{33}V_3}. \]
+Multiplier par un \textbf{vecteur de base} extrait une \textbf{colonne} : $\tens{M}\,\vect{e}_2 = \col{M_{12}\\M_{22}\\M_{32}}$.
+
+Le \textbf{produit de deux matrices} suit la même règle : le terme $(i, j)$ de $\tens{A}\,\tens{B}$ est la ligne $i$ de $\tens{A}$ fois la colonne $j$ de $\tens{B}$.
+\[ \mat{1 & 2\\ 0 & 3}\mat{4 & 1\\ 5 & 0} = \mat{1\times4 + 2\times5 & 1\times1 + 2\times0\\ 0\times4 + 3\times5 & 0\times1 + 3\times0} = \mat{14 & 1\\ 15 & 0}\qquad\text{(l'ordre compte !)} \]
+Le \textbf{produit doublement contracté} « : » multiplie terme à terme et additionne tout : $\ \tens{A} : \tens{B} = \sum_{i,j}A_{ij}B_{ij}$, un nombre. Exemple : l'énergie $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$.
+
+\subsection*{Transposée et symétrie}
+La \textbf{transposée} échange lignes et colonnes : $\ \tens{M} = \mat{a & b\\ c & d} \to \trans{\tens{M}} = \mat{a & c\\ b & d}$, et $\trans{(\tens{A}\,\tens{B})} = \trans{\tens{B}}\,\trans{\tens{A}}$. Une matrice est \textbf{symétrique} si $\tens{M} = \trans{\tens{M}}$. $\tens{\sigma}$, $\tens{C}$, $\tens{e}$ et $\tens{\varepsilon}$ le sont ; $\tens{F}$ et $\grad\vect{u}$ ne le sont pas en général.
+
+\subsection*{Trace, déterminant, valeurs propres}
+\textbf{Trace} : la somme des termes diagonaux. \textbf{Déterminant} : en 2D, $\det\tens{M} = M_{11}M_{22} - M_{12}M_{21}$ ; pour $\tens{F}$, le facteur de changement de volume (de surface en 2D). Ces deux nombres ne dépendent pas de la base : ce sont des \textbf{invariants}.
+
+Un \textbf{vecteur propre} de $\tens{M}$ est une direction qu'elle ne fait pas tourner : $\tens{M}\,\vect{V} = s\,\vect{V}$, où $s$ est la \textbf{valeur propre}. On les trouve avec $\det(\tens{M} - s\,\Id) = 0$, soit $s^2 - (\tr\tens{M})\,s + \det\tens{M} = 0$ en 2D. Pour une matrice symétrique :
+\[ s_{1,2} = \frac{M_{11} + M_{22}}{2} \pm \sqrt{\Big(\frac{M_{11} - M_{22}}{2}\Big)^2 + M_{12}^2},\qquad \tan2\alpha_1 = \frac{2M_{12}}{M_{11} - M_{22}} . \]
+\textbf{Vérifications rapides} : $s_1 + s_2 = \tr\tens{M}$ et $s_1s_2 = \det\tens{M}$. Toute matrice symétrique est diagonalisable dans une base orthonormée : c'est ce qui permet de parler de contraintes principales ($\tens{\sigma}$) et de dilatations principales au carré ($\tens{C}$).
+
+\subsection*{Dérivée, gradient, divergence}
+La dérivée décrit la variation locale : $f(x + \dd x) \simeq f(x) + f'(x)\,\dd x$. Pour un champ de vecteurs, la même idée donne une matrice, le \textbf{gradient} : ligne $i$, la composante dérivée ; colonne $j$, la direction dans laquelle on dérive.
+\[ \phib(\vect{X} + \Delta\vect{X}) \simeq \phib(\vect{X}) + \grad\phib\cdot\Delta\vect{X},\qquad (\grad\phib)_{ij} = \dpart{\phi_i}{X_j} \]
+La \textbf{divergence} d'un tenseur dérive chaque ligne selon la direction de sa colonne et additionne :
+\[ (\dive\tens{\sigma})_x = \dpart{\sigma_{xx}}{x} + \dpart{\sigma_{xy}}{y} + \dpart{\sigma_{xz}}{z} . \]
+Elle mesure le déséquilibre des efforts sur les faces opposées d'un petit cube : si $\tens{\sigma}$ est le même partout, $\dive\tens{\sigma} = \vect{0}$.
+
+\subsection*{Trigonométrie utile}
+$\cos^2\theta + \sin^2\theta = 1$ ;\quad $\cos2\theta = \cos^2\theta - \sin^2\theta$ ;\quad $\sin2\theta = 2\sin\theta\cos\theta$. Pour un petit angle (en radians) : $\sin\theta \simeq \theta$, $\ \cos\theta \simeq 1 - \theta^2/2$.

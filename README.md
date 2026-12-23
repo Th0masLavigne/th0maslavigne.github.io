@@ -10,7 +10,8 @@ quarto preview          # live preview while editing (http://localhost:XXXX)
 quarto render           # full build into docs/ (not committed)
 ```
 
-The PDFs of the MECENCLI course are made by the Action too (`teaching/mecencli/tools/export_pdf.py`, see `teaching/mecencli/README.md`).
+The PDFs of the MECENCLI course are made by the Action too: the French course notes with LaTeX (`teaching/mecencli/poly/README.md`),
+the others with Chrome (`teaching/mecencli/tools/export_pdf.py`, see `teaching/mecencli/README.md`).
 
 Most updates only touch **one data file** — no HTML, no CSS:
 
@@ -67,7 +68,8 @@ Several presentations at the same event → list them under `talks:` (see *Inter
 
 Add an entry to `resources/biblio/bibliography.yml` (`id`, `year`, `title`, `authors`, `journal`,
 `doi`, `keywords`, `abstract`, `image`). Start a title with `[PREPRINT]` or `[SUBMITTED]` to show a
-red label. Useful links:
+red label. The "Copy BibTeX" button builds its entry from these fields; add `journal-full`, `volume`,
+`number` and `pages` once they are known. Useful links:
 
 - `publications.html?search=Skin` → page filtered on "Skin" (used by the project pages)
 - `publications.html#pub_skin_2025` → opens that paper directly
@@ -76,7 +78,9 @@ red label. Useful links:
 
 Edit `projects/projects.yml`. Each project has an `id`, so `projects.html#skin` links straight to it
 (the carousel uses this). `publications: "Skin"` adds a "Related publications" button that opens
-`publications.html?search=Skin`; put that word in the papers' `keywords`.
+`publications.html?search=Skin`; put that word in the papers' `keywords`. `demo: "skin-press"` shows the
+interactive figure of the skin (`resources/demos/skin-press/`) in place of the picture; remove the line to
+get the picture back.
 
 ## Home carousel
 

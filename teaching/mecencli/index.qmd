@@ -123,11 +123,11 @@ Des versions à imprimer ou à annoter.
 
 :::: {.telecharger}
 ::: {}
-**Le cours**
+**Le polycopié**
 
 [Cours complet](pdf/mecencli-cours-complet.pdf)
 
-Chapitres 1 à 7, outils mathématiques et glossaire.
+Les quatre séances pas à pas : ce qui s'écrit au tableau, les calculs détaillés, les six TD corrigés.
 :::
 ::: {}
 **Les TD**

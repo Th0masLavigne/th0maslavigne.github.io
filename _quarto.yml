@@ -12,6 +12,8 @@ project:
     - "teaching/mecencli/images/**/*.png"
     - "teaching/mecencli/images/**/*.gif"
     - "teaching/mecencli/images/**/*.svg"
+    # course notes in French, compiled with LaTeX (see teaching/mecencli/poly/README.md)
+    - "teaching/mecencli/pdf/mecencli-cours-complet.*"
 
 # Icons: https://icon-sets.iconify.design  (e.g. {{< iconify fa6-solid:book >}})
 website:
@@ -189,7 +191,7 @@ format:
     theme:
       light: [flatly, resources/style_css_files/style_site.scss]
       dark: [darkly, resources/style_css_files/style_site_dark.scss]
-    respect-user-color-scheme: false
+    respect-user-color-scheme: true   # first visit: theme of the visitor's computer; then their choice (button)
     css: resources/style_css_files/styles.css
     # Global JavaScript (carousel, news/talks timeline, publications, animations)
     include-after-body: resources/style_css_files/site-scripts.html

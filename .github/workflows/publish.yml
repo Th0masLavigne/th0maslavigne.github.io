@@ -23,6 +23,16 @@ jobs:
         with:
           version: 1.8.27
 
+      # French course notes of MECENCLI, written in LaTeX (teaching/mecencli/poly). They are compiled
+      # only when their sources or the slides changed: otherwise the PDF comes back from the published
+      # site. If LaTeX fails, the site is published with the previous PDF, and the run ends in error
+      # (last step). Before the render, because Quarto copies the PDF to the site.
+      - name: Course notes of MECENCLI (LaTeX)
+        id: poly
+        continue-on-error: true
+        timeout-minutes: 20
+        run: bash teaching/mecencli/poly/outils/publier.sh
+
       - name: Render
         run: quarto render
 
@@ -45,3 +55,10 @@ jobs:
           render: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      # The site is online at this point: this step only makes the failure visible.
+      - name: Did the course notes compile?
+        if: steps.poly.outcome != 'success'
+        run: |
+          echo "::error::The MECENCLI course notes did not compile: the site shows the previous PDF. See the step « Course notes of MECENCLI »."
+          exit 1

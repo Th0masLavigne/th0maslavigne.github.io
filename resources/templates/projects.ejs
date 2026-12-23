@@ -51,7 +51,19 @@ const pad = n => (n < 10 ? '0' : '') + n;
 <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a>
 </div>
 </div>
-<% if (p.image) { %><div class="project-media reveal">
+<% if (p.demo === 'skin-press') { %><div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/skin-press/demo.css">
+<div class="skin-demo" id="press-on-skin">
+<canvas class="stage" role="img" aria-label="Slice of skin with its blood vessels, over the bone, under a laser probe. The vessels pinch when the probe presses."></canvas>
+<div class="bar"><button class="btn btn-primary btn-sm press" type="button">Hold to press</button>
+<fieldset class="seg" aria-label="Pressure"><label><input type="radio" name="load" value="15.8"><span>Light</span></label><label><input type="radio" name="load" value="31.6" checked><span>Firm</span></label></fieldset></div>
+<p class="say" role="status"></p>
+<canvas class="trace" role="img" aria-label="Curve of the blood flow under the probe: it stops during the press, exceeds its resting level on release, then settles back."></canvas>
+<p class="src">Qualitative illustration: simplified 2D version of the model of <a href="publications.html#pub_skin_2025">Lavigne et al., 2025</a>.</p>
+</div>
+<script src="resources/demos/skin-press/model.js" defer></script>
+<script src="resources/demos/skin-press/demo.js" defer></script>
+</div><% } else if (p.image) { %><div class="project-media reveal">
 <div class="project-figure<%= p['image-fit'] === 'cover' ? ' cover' : '' %>"><img src="<%- p.image %>" alt="<%- p.title %>" loading="lazy"></div>
 </div><% } %>
 </div>

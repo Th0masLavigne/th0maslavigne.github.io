@@ -14,6 +14,7 @@
 #   description  : full text (Markdown: paragraphs, **bold**, lists, [links](url))
 #   publications : word used to filter the publications page
 #                  (button "Related publications" → publications.html?search=<word>)
+#   demo         : "skin-press" shows the interactive figure of the skin in place of the picture (optional)
 # =====================================================================
 
 - id: rosaly
@@ -26,7 +27,7 @@
   image: "resources/images/misc/ROSALY_logos.png"
   summary: "Simulation of the mechanical behavior of collagen hydrogels embedded with contractile cells for understanding aneurysms."
   description: |
-    During my postdoctoral position, I will focus on simulating the mechanical behavior of collagen hydrogels using poroelasticity models implemented in FEniCS. The core work involves using experimental data to identify the material’s mechanical properties based on its fabrication conditions.
+    During my postdoctoral position, I focus on simulating the mechanical behavior of collagen hydrogels using poroelasticity models implemented in FEniCS. The core work involves using experimental data to identify the material’s mechanical properties based on its fabrication conditions.
 
     A key objective is the enhancement of these models to incorporate the complex influence of contractile cells within the gel, specifically including their mechanoperception response. Further development will integrate microstructural information to accurately describe how the collagen fibers move and reorient under mechanical load.
 
@@ -108,6 +109,7 @@
     -   **Numerical phantom:** synthetic 3D porous microstructures and EDAC-DCPSE flow simulations to compute effective permeability tensors *in silico*.
     -   **Open science:** monolithic FEniCSx implementation run on HPC clusters; codes and anonymized data are public.
   publications: "Skin"
+  demo: "skin-press"
 
 - id: breast-oncology
   title: "Breast Oncology & Chemotherapy"

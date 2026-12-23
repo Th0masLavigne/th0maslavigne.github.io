@@ -3,21 +3,43 @@
    Only theme variables and a few global rules live here.
    Component styles (cards, buttons, carousel, news…) → styles.css
    (dark variants there use `body.quarto-dark`).
+
+   Principle: very dark, slightly blue background; the closer a block is to
+   the reader, the lighter it is (bar < page < card < chip). Light blue is
+   kept for what can be clicked; titles are off-white.
+   The same colours are the variables of `body.quarto-dark` in styles.css.
    ===================================================================== */
 
 /*-- scss:defaults --*/
 
-$body-bg: #263770;     /* dark IP Paris navy */
-$body-color: #f3f3f3;
-$primary: #99ddff;
-$link-color: #99ddff;
-$navbar-bg: #031C59;
-$footer-bg: #031C59;
+$body-bg: #0f1526;       /* page */
+$body-color: #d7deec;    /* text (off-white: less glare than #fff) */
+$primary: #7cc4f0;       /* IP Paris light blue, lightened */
+$link-color: #7cc4f0;
+$border-color: #2b3652;
+
+$navbar-bg: #0a0f1d;     /* bar and footer: darker than the page */
+$navbar-fg: #d7deec;
+$navbar-hl: #7cc4f0;
+$footer-bg: #0a0f1d;
+$footer-fg: #a9b5cd;
+
+$dropdown-bg: #182036;
+$dropdown-border-color: #2b3652;
+$dropdown-link-color: #d7deec;
+$dropdown-link-hover-color: #ffffff;
+$dropdown-link-hover-bg: #26314e;
+$input-bg: #182036;
+$input-color: #d7deec;
+$input-border-color: #2b3652;
+$code-bg: #1d2640;
+$code-color: #c3d3f2;
+$code-block-bg: #141b2f;
 
 /*-- scss:rules --*/
 
 h1, h2, h3 {
-  color: $link-color;
+  color: #f1f4fa;
 }
 
 body {
@@ -29,13 +51,52 @@ body {
 .navbar {
   display: flex;
   align-items: center;
+  border-bottom: 1px solid #1f2942;
+}
+
+.nav-footer {
+  border-top: 1px solid #1f2942;
 }
 
 .nav-footer,
 .nav-footer a {
-  color: white !important;
+  color: #a9b5cd !important;
+}
+.nav-footer a:hover {
+  color: #fff !important;
 }
 
 .page-footer .footer-center {
   align-items: center;
+}
+
+/* secondary text: breadcrumbs, captions, previous / next links */
+.quarto-page-breadcrumbs .breadcrumb {
+  background-color: transparent;
+  padding-left: 0;
+}
+.quarto-page-breadcrumbs .breadcrumb-item,
+.quarto-page-breadcrumbs .breadcrumb-item a,
+.page-navigation a,
+.page-navigation .nav-page-text,
+.figure-caption,
+figcaption {
+  color: #a3b0cb;
+}
+.quarto-page-breadcrumbs .breadcrumb-item a {
+  opacity: 1;
+}
+
+/* search window: dark veil, readable selected result */
+.aa-DetachedOverlay {
+  background-color: rgba(5, 8, 16, .72) !important;
+}
+.aa-DetachedOverlay li.aa-Item[aria-selected="true"] .search-item,
+.aa-DetachedOverlay li.aa-Item[aria-selected="true"] .search-item :not(mark):not(svg):not(path) {
+  background-color: #2f3d61 !important;
+  color: #fff !important;
+}
+.aa-DetachedOverlay li.aa-Item[aria-selected="true"] mark {
+  background-color: #1b6f9e;
+  color: #fff;
 }

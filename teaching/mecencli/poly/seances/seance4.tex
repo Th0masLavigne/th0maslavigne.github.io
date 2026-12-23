@@ -1,0 +1,465 @@
+% !TEX root = ../poly.tex
+\seance{Lois de comportement, croissance et remodelage}
+{Pourquoi un tendon, si souple au début, devient-il si raide ? Et pourquoi une artère coupée s'ouvre-t-elle toute seule ?}
+{Chapitres 6 et 7}{06-comportement.html}
+{\begin{itemize}
+\item \textbf{lire une courbe d'essai} : élasticité, non-linéarité, viscoélasticité, anisotropie, hystérésis ;
+\item écrire la loi de Hooke et relier le nombre de paramètres aux \textbf{symétries} du matériau ;
+\item décrire \textbf{fluage}, \textbf{relaxation}, \textbf{hystérésis} avec des ressorts et des amortisseurs ;
+\item construire une loi \textbf{hyperélastique} à partir d'une énergie (invariants, fibres) ;
+\item expliquer les \textbf{contraintes résiduelles}, la croissance et l'homéostasie.
+\end{itemize}}
+
+% ===========================================================================
+\partie{Lire une courbe d'essai}
+\ecran{4}{1 · Figure : métal et tissu}{Tirer un métal, puis un tissu}La courbe de traction d'un \textbf{métal} a une pente constante $E$, puis vient la plasticité : relâché, il garde une déformation permanente. Un \textbf{tissu} commence très souple, se raidit, et revient presque à sa forme initiale, par un autre chemin.
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=m,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.2},xticklabel={0{,}2\,\%},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries un métal}]
+\addplot[marine]coordinates{(0,0)(.2,.72)};\addplot[marine,smooth]coordinates{(.2,.72)(.28,.81)(.45,.9)(.7,.97)(.85,1.0)};\addplot[marine,dashed]coordinates{(.85,1.0)(.57,0)};
+\node[leg,anchor=west]at(axis cs:.2,.42){pente $E$};\draw[vu,<->](axis cs:0,-.2)--(axis cs:.57,-.2)node[midway,below=-1pt,font=\sffamily\footnotesize]{\cde{déformation permanente}};\node[leg]at(axis cs:.88,.45){décharge};
+\end{axis}
+\begin{axis}[poly,at={(m.south east)},anchor=south west,xshift=16mm,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.35,.85},xticklabels={{3\,\%},{8\,\%}},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries un tendon}]
+\addplot[trac,smooth]coordinates{(0,0)(.12,.012)(.22,.045)(.32,.115)(.42,.24)(.52,.40)(.62,.575)(.74,.785)(.85,.98)};
+\addplot[trac,dashed,smooth]coordinates{(.85,.98)(.76,.70)(.66,.45)(.55,.255)(.42,.115)(.28,.04)(.14,.008)(0,0)};
+\node[leg]at(axis cs:.2,.33){pied de courbe};\node[leg,anchor=west]at(axis cs:.74,.42){décharge};
+\end{axis}
+\end{tikzpicture}
+\caption{Le même essai sur deux matériaux (schéma). La \textbf{pente} est la raideur : constante puis presque nulle pour le métal, croissante pour le tissu. Les échelles diffèrent : un acier quitte l'élasticité vers 0,2\,\% de déformation, le pied de courbe d'un tendon va jusqu'à 3\,\% environ.}
+\end{figlarge}
+
+\ecran{4}{1 · Lire une courbe}{Cinq questions à poser à une courbe}Une loi de comportement est d'abord une façon de \textbf{résumer des observations}. Avant toute équation, on pose cinq questions.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}\makebox[\linewidth][l]{%
+\begin{tabular}{@{}G{48mm}G{24mm}G{47mm}G{35mm}@{}}\toprule
+\textbf{Question} & \textbf{Si oui, il est\dots} & \textbf{Sur la courbe} & \textbf{Exemple}\\\midrule
+Revient-il à sa forme initiale ? & \textbf{élastique} & la décharge revient à l'origine & peau, artère\\
+La raideur change-t-elle ? & \textbf{non linéaire} & la pente $\dd\sigma/\dd\varepsilon$ varie : courbe en J & tendon, vaisseau\\
+Dépend-il du temps, de la vitesse ? & \textbf{viscoélastique} & fluage, relaxation & cartilage, disque\\
+Dépend-il de la direction ? & \textbf{anisotrope} & courbes différentes selon l'orientation & tendon, muscle, paroi artérielle\\
+Charge et décharge diffèrent-elles ? & \textbf{dissipatif} & une boucle (hystérésis) ; son aire est l'énergie dissipée & la plupart des tissus mous\\\bottomrule
+\end{tabular}}\end{center}
+
+Un même tissu coche souvent plusieurs cases : un tendon est non linéaire, anisotrope et viscoélastique. Le modèle dépend de la \textbf{question posée} : pour une marche lente sur un os, l'élasticité linéaire isotrope suffit souvent ; pour la paroi d'un anévrisme, il faut au moins la non-linéarité et l'anisotropie.
+
+\begin{attention}[Ajuster une courbe n'est pas identifier un matériau]
+Une loi à plusieurs paramètres épouse presque toujours une courbe. Il faut qu'elle \textbf{prédise d'autres essais} (autre direction, autre chargement, autre vitesse) avec les \emph{mêmes} paramètres. Deux jeux de paramètres très différents peuvent ajuster aussi bien la même courbe : l'identification est alors \emph{mal posée}.
+\end{attention}
+
+% ===========================================================================
+\partie[en partie vu]{Élasticité linéaire et symétries}
+\subsection{La loi de Hooke}
+En petites transformations, le plus simple est une relation \textbf{linéaire}. À la séance 3, on ne tirait que dans une direction ; il suffit d'additionner les effets.\benoit{p. 44 à 46}
+
+\begin{tableau}{De la traction simple à la loi de Hooke}{2 · Hooke}
+\begin{etapes}
+\item Chaque contrainte normale allonge sa direction de $\sigma/E$ et raccourcit les deux autres de $\nu\sigma/E$. Selon $x$, on additionne les trois effets :
+\[ \varepsilon_{xx} = \frac{\sigma_{xx}}{E} - \frac{\nu}{E}\,\sigma_{yy} - \frac{\nu}{E}\,\sigma_{zz} \]
+\item On ajoute et on retranche $\dfrac{\nu}{E}\,\sigma_{xx}$ pour faire apparaître la trace :
+\[ \varepsilon_{xx} = \frac{1 + \nu}{E}\,\sigma_{xx} - \frac{\nu}{E}\,(\sigma_{xx} + \sigma_{yy} + \sigma_{zz}) = \frac{1 + \nu}{E}\,\sigma_{xx} - \frac{\nu}{E}\,\tr\tens{\sigma} \]
+\item Pour le cisaillement, $\ \varepsilon_{xy} = \dfrac{\gamma}{2} = \dfrac{\sigma_{xy}}{2\mu} = \dfrac{1 + \nu}{E}\,\sigma_{xy}$. Tout tient donc en une ligne :
+\[ \cadre{\tens{\varepsilon} = \frac{1 + \nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id}\qquad\text{matériau \textbf{isotrope}, deux paramètres} \]
+\item \textbf{Exemple} : une membrane tirée également dans deux directions ($\sigma_{xx} = \sigma_{yy} = \sigma$, $\sigma_{zz} = 0$) : $\ \varepsilon_{xx} = \dfrac{(1 - \nu)\,\sigma}{E}$. Avec $\nu = 0{,}5$, $\varepsilon_{xx} = \dfrac{\sigma}{2E}$ : elle paraît \textbf{deux fois plus raide} qu'en traction simple.
+\end{etapes}
+\end{tableau}
+
+Dans le cas général, $\ \tens{\sigma} = \Hooke : \tens{\varepsilon}$ (\textbf{rigidité}) ou $\tens{\varepsilon} = \mathbb{S} : \tens{\sigma}$ (\textbf{souplesse}). On range les 6 composantes dans un vecteur (notation de Voigt, avec $2\varepsilon_{yz}$, $2\varepsilon_{xz}$, $2\varepsilon_{xy}$) : la loi devient une \textbf{matrice $6\times6$ symétrique}.
+
+\subsection{Compter les paramètres}
+\ecran{4}{2 · Figure : symétries}{2, 5, 9 puis 21 paramètres}Le nombre de paramètres dépend des \textbf{symétries} du matériau : plus il en a, moins il faut de mesures.
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=.5]
+% \cel{ligne}{colonne}{numéro du coefficient} remplit la case et sa symétrique
+\newcommand{\casem}[3]{\fill[matb](#2-1,6-#1)rectangle++(1,1);\node[font=\sffamily\fontsize{6.8}{7}\selectfont]at(#2-.5,6.5-#1){#3};}
+\newcommand{\cel}[3]{\casem{#1}{#2}{#3}\ifnum#1=#2\else\casem{#2}{#1}{#3}\fi}
+\newcommand{\celh}[2]{\fill[pattern={Lines[angle=45,distance=2.4pt,line width=.5pt]},pattern color=gris](#2-1,6-#1)rectangle++(1,1);}
+\newcommand{\gri}[2]{\draw[filet,line width=.4pt](0,0)grid(6,6);\draw[encre,line width=.7pt](0,0)rectangle(6,6);\draw[encre,line width=.4pt](3,0)--(3,6)(0,3)--(6,3);\node[font=\sffamily\bfseries\small]at(3,6.8){#1};\node[font=\sffamily\bfseries\large]at(3,-.9){#2};}
+\begin{scope}\cel111\cel221\cel331\cel122\cel132\cel232\foreach \i in {4,5,6}{\celh{\i}{\i}}\gri{isotrope}{2}\node[leg,align=flush center]at(3,-2.4){gels, matrice\\peu organisée};\end{scope}
+\begin{scope}[shift={(9,0)}]\cel111\cel222\cel332\cel123\cel133\cel234\celh44\cel555\cel665\gri{isotrope transverse}{5}\node[leg,align=flush center]at(3,-2.4){tendon, os long :\\une famille de fibres};\end{scope}
+\begin{scope}[shift={(18,0)}]\cel111\cel222\cel333\cel124\cel135\cel236\cel447\cel558\cel669\gri{orthotrope}{9}\node[leg,align=flush center]at(3,-2.4){deux familles de\\fibres perpendiculaires};\end{scope}
+\begin{scope}[shift={(27,0)}]\setcounter{casenb}{0}\foreach \i in {1,...,6}{\foreach \j in {\i,...,6}{\stepcounter{casenb}\cel{\i}{\j}{\thecasenb}}}\gri{anisotrope}{21}\node[leg,align=flush center]at(3,-2.4){aucune symétrie, ou\\matériau vu hors de ses axes};\end{scope}
+\end{tikzpicture}
+\caption{La matrice de souplesse, dans l'ordre $xx, yy, zz, yz, xz, xy$. Même numéro : même coefficient. Hachures : un coefficient qui se déduit des autres, comme $\mu = E/[2(1 + \nu)]$. Blanc : zéro ; dans les trois premiers cas, une traction selon les axes du matériau ne crée pas de glissement.}
+\end{figlarge}
+
+\begin{attention}[$\Hooke$ s'écrit dans la base du matériau]
+Un tissu a des \textbf{directions naturelles} (fibres, couches, axe de l'os). Un essai mal orienté mesure un mélange de propriétés : il faut « tourner » la loi de comportement.
+\end{attention}
+
+\begin{tableau}{L'énergie élastique}{}
+On étire lentement un cube unité jusqu'à $\varepsilon$. Le travail de la contrainte, par unité de volume, est stocké :
+\[ \psi = \int_0^{\varepsilon}\sigma\,\dd\varepsilon' = \int_0^{\varepsilon}E\,\varepsilon'\,\dd\varepsilon' = \tfrac12\,E\,\varepsilon^2 = \tfrac12\,\sigma\,\varepsilon ,\qquad\text{et, à l'envers,}\qquad \sigma = \frac{\dd\psi}{\dd\varepsilon} . \]
+C'est le $\tfrac12kx^2$ du ressort. En 3D : $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$ (somme des produits terme à terme). \textbf{Partir de l'énergie et dériver} : c'est ce que l'on fera en grandes transformations.
+\end{tableau}
+
+% ===========================================================================
+\partie[en partie vu]{Viscoélasticité : le temps compte}
+\subsection{Trois observations}
+\ecran{4}{3 · Viscoélasticité}{Fluage, relaxation, hystérésis}Les tissus sont gorgés d'eau et faits de réseaux qui se réorganisent : leur réponse dépend du \textbf{temps} et de la \textbf{vitesse}.
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=a,width=52mm,height=42mm,xmin=0,xmax=5.2,ymin=0,ymax=1.35,xtick=\empty,ytick=\empty,xlabel={$t$},title={\sffamily\small\bfseries fluage}]
+\addplot[encre,line width=1pt]coordinates{(0,1.15)(5,1.15)}node[pos=.75,above=-1pt,font=\sffamily\footnotesize]{$\sigma$ imposée};\addplot[trac,domain=0:5,samples=40]{.45+.42*(1-exp(-x/1.1))}node[pos=.7,below=1pt,font=\sffamily\footnotesize]{\ctr{$\varepsilon$ augmente}};
+\end{axis}
+\begin{axis}[poly,name=b,at={(a.south east)},anchor=south west,xshift=9mm,width=52mm,height=42mm,xmin=0,xmax=5.2,ymin=0,ymax=1.35,xtick=\empty,ytick=\empty,xlabel={$t$},title={\sffamily\small\bfseries relaxation}]
+\addplot[encre,line width=1pt]coordinates{(0,.35)(5,.35)}node[pos=.75,below=-1pt,font=\sffamily\footnotesize]{$\varepsilon$ imposée};\addplot[trac,domain=0:5,samples=40]{.62+.55*exp(-x/1.1)}node[pos=.6,above=1pt,font=\sffamily\footnotesize]{\ctr{$\sigma$ diminue}};
+\end{axis}
+\begin{axis}[poly,at={(b.south east)},anchor=south west,xshift=9mm,width=52mm,height=42mm,xmin=-.08,xmax=1.15,ymin=-.62,ymax=1.75,xtick=\empty,ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries hystérésis}]
+\addplot[gris,smooth,line width=.7pt]coordinates{(0.000,-0.001)(0.067,0.078)(0.250,0.271)(0.500,0.525)(0.750,0.772)(0.933,0.947)(1.000,1.001)(0.933,0.922)(0.750,0.729)(0.500,0.475)(0.250,0.228)(0.067,0.053)(0,-0.001)};
+\addplot[trac,smooth,fill=trac!10]coordinates{(0.000,-0.250)(0.017,-0.160)(0.067,-0.025)(0.146,0.146)(0.250,0.342)(0.371,0.547)(0.500,0.750)(0.629,0.936)(0.750,1.092)(0.854,1.207)(0.933,1.275)(0.983,1.289)(1.000,1.250)(0.983,1.160)(0.933,1.025)(0.854,0.854)(0.750,0.658)(0.629,0.453)(0.500,0.250)(0.371,0.064)(0.250,-0.092)(0.146,-0.207)(0.067,-0.275)(0.017,-0.289)(0.000,-0.250)};
+\addplot[encre,smooth,line width=.8pt]coordinates{(0.000,-0.497)(0.067,-0.342)(0.250,0.038)(0.500,0.541)(0.750,1.034)(0.933,1.384)(1.000,1.497)(0.933,1.342)(0.750,0.962)(0.500,0.459)(0.250,-0.034)(0.067,-0.384)(0,-0.497)};
+\node[font=\sffamily\footnotesize]at(axis cs:1.13,.92){\ccp{lent}};\node[font=\sffamily\footnotesize]at(axis cs:.78,1.52){\cci{rapide}};
+\end{axis}
+\end{tikzpicture}
+\caption{Fluage : un disque intervertébral se tasse au cours de la journée. Relaxation : une peau étirée par un expanseur « se détend ». Hystérésis (cycles établis autour d'une déformation moyenne, modèle de Zener) : le tissu paraît plus \textbf{raide} quand on va \textbf{vite} (un choc), et l'aire de la boucle, l'énergie dissipée, est la plus grande pour une vitesse intermédiaire.}
+\end{figlarge}
+
+\subsection{Des ressorts et des amortisseurs}
+Le modèle le plus simple ajoute à l'élasticité un terme proportionnel à la \textbf{vitesse de déformation}\benoit{p. 60 à 68} :
+\[ \tens{\sigma} = \underbrace{\Hooke : \tens{\varepsilon}}_{\text{élasticité}} + \underbrace{\mathbb{V} : \dot{\tens{\varepsilon}}}_{\text{viscosité}}\qquad\text{souvent}\quad \mathbb{V}\to\eta\ \text{(un seul nombre)} . \]
+En une dimension, on assemble des ressorts ($\sigma = E\,\varepsilon$) et des amortisseurs ($\sigma = \eta\,\dot\varepsilon$). \textbf{En parallèle}, les déformations sont égales et les contraintes s'ajoutent ; \textbf{en série}, c'est l'inverse.
+
+\begin{figlarge}
+\newcommand{\ressort}[4]{\draw[marine,line width=.9pt,decorate,decoration={zigzag,segment length=2.2mm,amplitude=1.3mm,pre length=1.5mm,post length=1.5mm}](#1)--(#2)node[midway,above=3pt,font=\sffamily\footnotesize]{#3};}
+\newcommand{\amort}[4]{\draw[marine,line width=.9pt](#1)--($(#1)+(.55,0)$)($(#1)+(1.25,.2)$)--($(#1)+(.55,.2)$)--($(#1)+(.55,-.2)$)--($(#1)+(1.25,-.2)$);\draw[marine,line width=.9pt]($(#1)+(.95,.15)$)--($(#1)+(.95,-.15)$)($(#1)+(.95,0)$)--(#2);\node[font=\sffamily\footnotesize]at($(#1)+(.9,.45)$){#3};}
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\draw[marine,line width=.9pt](-.4,.5)--(0,.5)(0,0)--(0,1)(1.8,0)--(1.8,1)(1.8,.5)--(2.2,.5);\ressort{0,1}{1.8,1}{$E$}{}\amort{0,0}{1.8,0}{$\eta$}{}\node[font=\sffamily\bfseries\small,text=marine]at(.9,2.0){Kelvin–Voigt};
+\node[align=flush center,font=\small]at(.9,-1.25){$\sigma = E\,\varepsilon + \eta\,\dot\varepsilon$\\[2pt]$\tau = \eta/E$};\end{scope}
+\begin{scope}[shift={(5.3,0)}]\draw[marine,line width=.9pt](-.3,.5)--(0,.5)(3.2,.5)--(3.5,.5);\ressort{0,.5}{1.5,.5}{$E$}{}\amort{1.5,.5}{3.2,.5}{$\eta$}{}\node[font=\sffamily\bfseries\small,text=marine]at(1.6,2.0){Maxwell};
+\node[align=flush center,font=\small]at(1.6,-1.25){$\dot\varepsilon = \dfrac{\dot\sigma}{E} + \dfrac{\sigma}{\eta}$\quad$\tau = \eta/E$};\end{scope}
+\begin{scope}[shift={(11.8,0)}]\draw[marine,line width=.9pt](-.4,.5)--(0,.5)(0,0)--(0,1.1)(3.4,0)--(3.4,1.1)(3.4,.5)--(3.8,.5);\draw[marine,line width=.9pt](0,1.1)--(.8,1.1)(2.6,1.1)--(3.4,1.1);\ressort{.8,1.1}{2.6,1.1}{$E_\infty$}{}\ressort{0,0}{1.6,0}{$E_1$}{}\amort{1.6,0}{3.4,0}{$\eta$}{}\node[font=\sffamily\bfseries\small,text=marine]at(1.7,2.0){Zener (solide standard)};
+\node[align=flush center,font=\small]at(1.7,-1.25){$\sigma + \tau\dot\sigma = E_\infty\varepsilon + (E_\infty + E_1)\,\tau\dot\varepsilon$\\[2pt]$\tau = \eta/E_1$};\end{scope}
+\end{tikzpicture}
+\caption{Les trois modèles classiques et leur temps caractéristique $\tau$.}
+\end{figlarge}
+
+\begin{tableau}{Le fluage de Kelvin–Voigt, la relaxation de Zener}{3 · Au tableau : fluage}
+\begin{minipage}[t]{80mm}
+\textbf{Fluage de Kelvin–Voigt}\\ $\sigma = \sigma_0$ dès $t = 0$, avec $\varepsilon(0) = 0$.
+\begin{etapes}
+\item Équation : $\ \eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0$.
+\item On divise par $E$, avec $\tau = \eta/E$ : $\ \tau\,\dot\varepsilon + \varepsilon = \dfrac{\sigma_0}{E}$.
+\item Solution particulière (constante) : $\varepsilon = \sigma_0/E$.\\ Sans second membre : $\varepsilon = B\,e^{-t/\tau}$.\\[4pt] Donc $\ \varepsilon(t) = \dfrac{\sigma_0}{E} + B\,e^{-t/\tau}$.
+\item $\varepsilon(0) = 0$ impose $B = -\sigma_0/E$ :
+\[ \cadre{\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right)} \]
+\item À $t = \tau$ : $1 - e^{-1} = 63\,\%$ ; à $3\tau$ : $1 - e^{-3} = 95\,\%$.
+\end{etapes}
+\end{minipage}\hfill
+\begin{minipage}[t]{80mm}
+\textbf{Relaxation de Zener}\\ $\varepsilon = \varepsilon_0$ dès $t = 0$, puis constante.
+\begin{etapes}
+\item Ressort $E_\infty$ : $\ \sigma_\infty = E_\infty\,\varepsilon_0$, constante.
+\item Branche de Maxwell, contrainte $\sigma_1$. Déformation constante : $\ 0 = \dfrac{\dot\sigma_1}{E_1} + \dfrac{\sigma_1}{\eta}$, soit $\dot\sigma_1 = -\dfrac{\sigma_1}{\tau}$, $\ \tau = \dfrac{\eta}{E_1}$.
+\item À $t = 0^+$, l'amortisseur n'a pas eu le temps de bouger : $\sigma_1(0) = E_1\varepsilon_0$. Donc $\sigma_1 = E_1\varepsilon_0\,e^{-t/\tau}$.
+\item En parallèle, les contraintes s'ajoutent :
+\[ \cadre{\sigma(t) = \varepsilon_0\left(E_\infty + E_1\,e^{-t/\tau}\right)} \]
+\item Elle passe de $(E_\infty + E_1)\,\varepsilon_0$ à $E_\infty\,\varepsilon_0$.
+\end{etapes}
+\end{minipage}
+\end{tableau}
+
+\ecran{4}{3 · Figure : viscoélasticité}{Comparer les trois modèles}\textbf{Quel modèle choisir ?} En fluage, seul Maxwell s'écoule sans fin ($\dot\varepsilon = \sigma_0/\eta$) : c'est un fluide. En relaxation, Kelvin–Voigt ne relaxe pas. \textbf{Zener} est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques, de la seconde à l'heure : on combine plusieurs branches, ou l'on utilise la \textbf{poroélasticité} (un squelette traversé par un fluide), très utilisée pour le cartilage.
+
+\question{On étire un ligament par paliers, en attendant à chaque palier. Que voit-on sur la force ?}
+
+% ===========================================================================
+\partie[en partie vu]{Grandes transformations}
+\subsection{La courbe en J}
+\ecran{4}{4 · Figure : courbe en J}{Fibres ondulées, recrutées, tendues}Deux familles de matériaux se distinguent par leur courbe de traction : les \textbf{polymères} (élastomères), en « S », et les \textbf{tissus conjonctifs} (peau, tendon, vaisseaux), en « J ».
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=j,width=84mm,height=56mm,xmin=1,xmax=1.72,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={étirement $\lambda$},xlabel style={yshift=-8.5mm},ylabel={$\sigma$}]
+\addplot[trac,domain=1:1.6,samples=60]{x<1.42?.0045*(exp(9.3*(x-1))-1):.2192+2.08*(x-1.42)+2.2*(x-1.42)^2+.0}node[pos=.93,left=5pt]{\ctr{tissu conjonctif : J}};\addplot[only marks,mark=x,mark size=3.5pt,trac,line width=1.3pt]coordinates{(1.6,.665)};
+\addplot[comp,domain=1:1.66,samples=60]{.62*(1-exp(-7.5*(x-1)))*.55+.9*max(0,x-1.42)^1.5*3.0}node[pos=.42,above=1pt]{\ccp{élastomère : S}};
+\node[leg]at(axis cs:1.17,.06){};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.0,-.05)--(axis cs:1.26,-.05)node[midway,below=3pt,leg]{pied};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.27,-.05)--(axis cs:1.43,-.05)node[midway,below=3pt,leg]{recrutement};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.44,-.05)--(axis cs:1.6,-.05)node[midway,below=3pt,leg]{linéaire};
+\end{axis}
+\begin{scope}[shift={(9.3,.1)}]
+\foreach \y/\n/\amp/\len/\lab in {2.9/7/.13/3.0/{pied : on déplie les fibres},1.55/5/.06/3.9/{recrutement : certaines sont tendues},.2/3/.0/4.9/{linéaire : toutes s'étirent}}{
+\draw[mat](0,\y)rectangle(\len,\y+.95);\foreach \k in {.2,.475,.75}{\pgfmathsetmacro{\am}{\amp*(1+(\k>.5?.35:-.25))}\draw[trac,line width=1.1pt]plot[domain=0:\len,samples=60](\x,{\y+\k+\am*sin(360*\x/\len*\n)});}
+\node[leg,anchor=west]at(\len+.1,\y+.48){};\node[leg,anchor=south west]at(-.05,\y+.93){\lab};}
+\end{scope}
+\end{tikzpicture}
+\caption{À gauche, les deux formes de courbe (schéma). À droite, ce qui se passe dans le tissu : les fibres de collagène ondulées se déplient presque sans effort, puis elles sont \textbf{recrutées} une à une, enfin toutes s'étirent.}
+\end{figlarge}
+
+\begin{tableau}{Quelle contrainte trace-t-on ?}{}
+En grandes déformations la section change beaucoup. Éprouvette de section initiale $S_0$, longueur $L_0$, étirée à $L = \lambda L_0$ :
+\begin{etapes}
+\item \textbf{Contrainte nominale} : $\ \sigma_{\text{nom}} = F/S_0$, facile à mesurer. \textbf{Contrainte vraie} : $\ \sigma_{\text{vraie}} = F/S$, celle que ressent la matière.
+\item Si le tissu est incompressible, le volume se conserve : $\ S\,L = S_0\,L_0$, donc $\ S = \dfrac{S_0\,L_0}{\lambda\,L_0} = \dfrac{S_0}{\lambda}$.
+\item D'où $\quad\cadre{\sigma_{\text{vraie}} = \dfrac{F}{S_0/\lambda} = \lambda\,\sigma_{\text{nom}}}\quad$ : \ 7\,\% d'écart pour un tendon à $\lambda = 1{,}07$, \textbf{50\,\%} pour une peau à $\lambda = 1{,}5$.
+\end{etapes}
+\end{tableau}
+
+\begin{plusloin}{Trois tenseurs pour une force : Cauchy, Piola–Kirchhoff 1 et 2}
+Une force s'exerce toujours dans la configuration \textbf{actuelle} ; la question est par quelle surface on la divise, et où l'on écrit le résultat.
+\begin{itemize}
+\item \textbf{Cauchy} $\tens{\sigma}$ : force actuelle, surface actuelle. Sert à l'équilibre, aux cartes, à la comparaison avec une résistance.
+\item \textbf{Piola–Kirchhoff 1} $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$ : force actuelle, surface initiale. C'est ce que mesure un essai.
+\item \textbf{Piola–Kirchhoff 2} $\tens{S} = \tens{F}^{-1}\cdot\tens{P}$ : tout est ramené dans la référence. C'est celui des lois hyperélastiques, $\tens{S} = 2\,\dpart{\psi}{\tens{C}} = \dpart{\psi}{\tens{e}}$.
+\end{itemize}
+En traction simple d'un matériau incompressible, $\sigma = \lambda P = \lambda^2S$ : à $\lambda = 1{,}5$, $S$ est 2,25 fois plus petite que la contrainte vraie. En simulation, toujours vérifier \textbf{quelle contrainte est exportée}, et déclarer la pression du sang comme un chargement « suiveur », normal à la paroi déformée. En petites transformations, les trois se confondent.
+\end{plusloin}
+
+\question{Pourquoi le pied de courbe d'un tendon est-il si souple ?}
+
+\subsection{Hyperélasticité : partir de l'énergie}
+Écrire directement une contrainte en fonction de $\tens{e}$ est compliqué. On se donne plutôt l'\textbf{énergie} $\psi$ stockée par unité de volume initial, et on dérive, comme $F = \dd(\tfrac12kx^2)/\dd x = kx$.
+
+\begin{tableau}{Les invariants, puis le modèle néo-hookéen}{4 · Au tableau : néo-hookéen}
+\begin{etapes}
+\item \textbf{De quoi dépend $\psi$ ?} De $\tens{C}$, qui ne voit pas les rotations. Si le matériau est \textbf{isotrope}, $\psi$ ne peut dépendre que de quantités qui ne changent pas quand on tourne le repère, les \textbf{invariants} :
+\[ I_1 = \tr\tens{C} = \lambda_I^2 + \lambda_{II}^2 + \lambda_{III}^2,\qquad I_2 = \tfrac12\big[(\tr\tens{C})^2 - \tr(\tens{C}^2)\big],\qquad I_3 = \det\tens{C} = J^2 . \]
+Au repos, $\tens{C} = \Id$ : $\ I_1 = 3$, $\ I_2 = \tfrac12(9 - 3) = 3$, $\ I_3 = 1$.
+\item \textbf{Le plus simple}, néo-hookéen incompressible : $\ \cadre{\psi = c_1\,(I_1 - 3)}$, nul au repos ; $c_1$ en pascals.
+\item \textbf{Traction simple} : $\lambda_I = \lambda$. L'incompressibilité donne $\lambda\,\lambda_{II}^2 = 1$, donc $\lambda_{II} = \lambda_{III} = 1/\sqrt\lambda$, et
+\[ I_1 = \lambda^2 + \frac1\lambda + \frac1\lambda = \lambda^2 + \frac2\lambda ,\qquad \psi(\lambda) = c_1\Big(\lambda^2 + \frac2\lambda - 3\Big) . \]
+\item \textbf{Pourquoi $\dd\psi/\dd\lambda$ est la contrainte nominale.} Pour allonger l'éprouvette de $L_0\,\dd\lambda$, la force fournit $F\,L_0\,\dd\lambda$ ; divisé par le volume initial $S_0L_0$, cela fait $\dfrac{F}{S_0}\,\dd\lambda = \dd\psi$. Donc $\ \sigma_{\text{nom}} = \dfrac{\dd\psi}{\dd\lambda}$ :
+\[ \sigma_{\text{nom}} = c_1\Big(2\lambda - \frac{2}{\lambda^2}\Big)\qquad \cadre{\sigma_{\text{nom}} = 2\,c_1\Big(\lambda - \frac{1}{\lambda^2}\Big)}\qquad \sigma_{\text{vraie}} = \lambda\,\sigma_{\text{nom}} = 2\,c_1\Big(\lambda^2 - \frac1\lambda\Big) \]
+\item \textbf{Petites déformations}, $\lambda = 1 + \varepsilon$ : $\ \dfrac{1}{(1 + \varepsilon)^2} \simeq 1 - 2\varepsilon$, donc $\lambda - \dfrac{1}{\lambda^2} \simeq (1 + \varepsilon) - (1 - 2\varepsilon) = 3\varepsilon$ et
+\[ \sigma \simeq 6\,c_1\,\varepsilon\qquad\Rightarrow\qquad E = 6\,c_1 ,\quad \mu = \frac{E}{3} = 2\,c_1 . \]
+\end{etapes}
+\end{tableau}
+
+\subsection{Retrouver la courbe en J}
+Le néo-hookéen donne une courbe qui \emph{s'assouplit}, en début de « S ». Pour un « J », on met l'invariant dans une \textbf{exponentielle}.
+
+\begin{tableau}{Une énergie exponentielle}{}
+\begin{minipage}[c]{100mm}
+\[ \psi = \frac{k_1}{2k_2}\Big[e^{k_2(I_1 - 3)} - 1\Big] \]
+On dérive en deux temps, $\dfrac{\dd\psi}{\dd\lambda} = \dfrac{\dd\psi}{\dd I_1}\,\dfrac{\dd I_1}{\dd\lambda}$ :
+\[ \frac{\dd\psi}{\dd I_1} = \frac{k_1}{2k_2}\,k_2\,e^{k_2(I_1 - 3)} = \frac{k_1}{2}\,e^{k_2(I_1 - 3)},\qquad \frac{\dd I_1}{\dd\lambda} = 2\Big(\lambda - \frac{1}{\lambda^2}\Big) \]
+\[ \cadre{\sigma_{\text{nom}} = k_1\Big(\lambda - \frac{1}{\lambda^2}\Big)\,e^{k_2(I_1 - 3)}} \]
+$k_1$ (en Pa) fixe la raideur au départ, comme $2c_1$ ; $k_2$ (sans unité) la rapidité de la rigidification.
+\end{minipage}\hfill
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=62mm,height=52mm,xmin=1,xmax=1.66,ymin=0,ymax=4.3,xtick={1,1.2,1.4,1.6},xticklabels={1,{1,2},{1,4},{1,6}},ytick=\empty,xlabel={$\lambda$},xlabel style={yshift=-3mm},ylabel={$\sigma_{\text{nom}}/k_1$}]
+\addplot[comp,domain=1:1.62]{x-1/x^2}node[pos=.88,below right=-1pt]{\ccp{$k_2 = 0$}};\addplot[trac!60,domain=1:1.6]{(x-1/x^2)*exp(1*(x^2+2/x-3))};\addplot[trac,domain=1:1.52]{(x-1/x^2)*exp(2.6*(x^2+2/x-3))};
+\node[font=\sffamily\footnotesize]at(axis cs:1.32,3.3){\ctr{$k_2 = 2{,}6$}};\node[font=\sffamily\footnotesize]at(axis cs:1.62,2.0){\ctr{1}};
+\end{axis}\end{tikzpicture}\end{minipage}
+\end{tableau}
+
+\begin{plusloin}{Séparer la forme et le volume : les invariants « isochores »}
+Les tissus sont \emph{presque} incompressibles. On sépare le changement de volume, mesuré par $J$, du changement de forme, mesuré par $\bar I_1 = J^{-2/3}I_1$ et $\bar I_2 = J^{-4/3}I_2$. Vérification sur un gonflement uniforme $\tens{F} = \alpha\,\Id$ : $J = \alpha^3$, $I_1 = 3\alpha^2$, donc $\bar I_1 = \alpha^{-2}\times3\alpha^2 = 3$, inchangé. On ajoute alors un terme de volume :
+\[ \begin{aligned}\text{néo-hookéen : } & \psi = c_1(\bar I_1 - 3) + K(J - 1)^2\\ \text{Mooney–Rivlin : } & \psi = \sum_{i,j}c_{ij}(\bar I_1 - 3)^i(\bar I_2 - 3)^j + K(J - 1)^2\end{aligned} \]
+Avec $K \gg c_1$, changer de volume coûte très cher : le matériau est quasi incompressible.
+\end{plusloin}
+
+\subsection{Ajouter des fibres : la paroi artérielle}
+\ecran{4}{4 · Artère}{Le modèle de Holzapfel-Gasser-Ogden}Une paroi d'artère contient deux familles de fibres de collagène enroulées en hélice. Il faut un invariant qui voie leur étirement.
+
+\begin{tableau}{L'invariant des fibres}{}
+\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\clip(0,0)rectangle(3.1,3);\fill[mat](0,0)rectangle(3.1,3);\foreach \k in {-3,-2.5,...,5}{\draw[trac!85,line width=.9pt]({\k},0)--({\k+3*tan(32)},3);\draw[comp!85,line width=.9pt]({\k+1.2},0)--({\k+1.2-3*tan(32)},3);}\end{scope}
+\draw[marine,line width=.8pt](0,0)rectangle(3.1,3);
+\begin{scope}[shift={(4.85,.9)}]\draw[vk](0,0)--(0,1.7)node[above]{$\vect{e}_\theta$};\draw[vk](0,0)--(1.0,0)node[right=-1pt]{$\vect{e}_z$};\draw[vtr](0,0)--(58:1.5)node[right=-1pt]{\ctr{$\vect{a}_0$}};\draw[vco](0,0)--(122:1.5)node[left=-1pt]{\ccp{$\vect{g}_0$}};\draw[gris](0,.7)arc(90:58:.7);\node[gris]at(74:.92){$\beta$};\end{scope}
+\node[leg]at(1.55,-.35){paroi déroulée};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{96mm}
+\begin{etapes}
+\item Direction \textbf{unitaire} des fibres au repos, dans $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$ : $\ \vect{a}_0 = (0, \cos\beta, \sin\beta)$, $\ \vect{g}_0 = (0, \cos\beta, -\sin\beta)$.
+\item Un segment $L\,\vect{a}_0$ devient de longueur $\ell$, avec $\ell^2 = L^2\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0$ (séance 2). L'étirement \textbf{dans la direction des fibres} est donc
+\[ \cadre{I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2} \]
+\item Pour l'artère, $\tens{C} = \diag(\lambda_r^2, \lambda_\theta^2, \lambda_z^2)$ :
+\[ I_4 = \lambda_\theta^2\cos^2\beta + \lambda_z^2\sin^2\beta \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[start=4]
+\item \textbf{Exemple} : $\lambda_\theta = 1{,}1$, $\lambda_z = 1$, $\beta = 30°$ : $\ I_4 = 1{,}21\times0{,}75 + 1\times0{,}25 = 1{,}1575$, donc $\lambda_f \approx 1{,}076$. Les fibres s'étirent de 7,6\,\% quand la circonférence s'étire de 10\,\%.
+\item Énergie de la paroi (Holzapfel-Gasser-Ogden) : l'\textbf{élastine}, puis les deux familles de \textbf{collagène}, puis le volume :
+\[ \psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6}\frac{k_1}{2k_2}\Big[e^{k_2(\bar I_i - 1)^2} - 1\Big] + K\,(J - 1)^2 \]
+Le terme des fibres n'agit qu'en \textbf{tension} ($\bar I_i > 1$) : comprimée, une fibre flambe et ne porte presque rien.
+\end{etapes}
+\end{tableau}
+
+\begin{cas}{la loi de comportement de la paroi artérielle}
+À faible pression, l'élastine porte la charge et la paroi est \textbf{souple}. Quand les fibres sont recrutées, elle se \textbf{rigidifie} fortement, ce qui protège le vaisseau d'une dilatation excessive. Une estimation par l'élasticité linéaire (TD 4) donne les bons ordres de grandeur des \emph{contraintes}, pas de la déformation.
+\end{cas}
+
+\begin{plusloin}{$\bar I_4$ ou $I_4$ ? Et la dispersion des fibres ?}
+Ici $J \approx 1$ et $\bar I_4 \approx I_4$. Mais si le volume peut vraiment changer, $\bar I_4$ ne voit pas l'allongement des fibres dû au changement de volume ; on utilise alors $I_4$ complet dans le terme des fibres (Sansour, 2008 ; Vergori et al., 2013). Le modèle de Gasser-Ogden-Holzapfel (GOH) ajoute la \textbf{dispersion} des orientations des fibres autour de leur direction moyenne.
+\end{plusloin}
+
+\question{Que se passe-t-il si l'on mesure un tissu fibreux dans une direction qui n'est pas celle des fibres ?}
+
+% ===========================================================================
+\partie[nouveau]{Croissance et remodelage}
+Un tissu vivant n'est pas un matériau figé : ses cellules \textbf{perçoivent} leur environnement mécanique et le \textbf{modifient}. Deux phénomènes : le \textbf{remodelage} (les propriétés changent) et la \textbf{croissance} (la quantité de matière change).
+
+\subsection{Le remodelage}
+\ecran{4}{5 · Wolff}{Les travées du fémur}L'exemple typique est l'os. La déformation pilote \textbf{lentement} (semaines, mois) la densité $\rho$, qui modifie la raideur $E$, qui modifie \textbf{aussitôt} la déformation sous la même charge.
+
+\begin{tableau}{Deux boucles de remodelage}{}
+\centering\begin{tikzpicture}[scale=1]
+\node(a)at(0,0){$\tens{\varepsilon}$};\node(b)at(2.4,0){$\rho$};\node(c)at(4.6,0){$E$};
+\draw[->,marine,line width=1pt](a)--node[above,leg]{lent}(b);\draw[->,marine,line width=1pt](b)--(c);\draw[->,trac,line width=1pt](c)to[bend left=38]node[below,leg,text=trac]{rapide}(a);
+\node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){os (petites transformations)};
+\begin{scope}[shift={(8.2,0)}]\node(d)at(0,0){$\tens{e}$};\node[align=flush center](f)at(4.2,0){$c_1$, $k_1$, $k_2$\\+ dépôt de fibres};\draw[->,marine,line width=1pt](d)--node[above,leg]{lent}(f);\draw[->,trac,line width=1pt](f)to[bend left=36]node[below,leg,text=trac]{rapide}(d);\node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){tissu mou (grandes transformations)};\end{scope}
+\end{tikzpicture}\par\smallskip\RaggedRight
+Le remodelage suit les directions les plus sollicitées : un matériau isotrope au départ peut devenir \textbf{anisotrope}.
+\end{tableau}
+
+\ecran{4}{5 · Figure : console}{Directions principales d'une console}C'est l'idée de la \textbf{loi de Wolff} (fin du XIX\textsuperscript{e} siècle) : l'os spongieux s'organise selon les \textbf{directions principales des contraintes}. L'ingénieur Culmann avait remarqué que les travées du fémur ressemblent aux trajectoires des contraintes dans une grue, c'est-à-dire une poutre en console ; le col du fémur est lui aussi en porte-à-faux sous le poids du corps.
+
+\begin{figlarge}
+\begin{minipage}[c]{74mm}\centering\includegraphics[width=\linewidth]{figures/site/femur-travees.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{90mm}\centering\includegraphics[width=\linewidth]{figures/carte-console.pdf}\end{minipage}
+\caption{À gauche, travées de compression (noir) et de traction (rouge) du fémur. À droite, directions principales dans une console (théorie des poutres), traction en rouge et compression en noir : les deux familles se croisent aussi à angle droit. La ressemblance reste qualitative ; la « loi » de Wolff est une idée directrice. \credit{Image de synthèse ; fémur d'après BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
+\end{figlarge}
+
+\subsection{Les contraintes résiduelles}
+\ecran{4}{5 · Figure : précontraintes}{Un tissu qui dépose des fibres sous charge}Les cellules déposent des fibres alors que le tissu est \textbf{en charge}. Conséquence étonnante : une fois la charge retirée, le tissu n'est \textbf{pas} libre de contraintes.
+
+\begin{tableau}{Quatre étapes avec deux ressorts}{}
+\noindent\begin{tikzpicture}[scale=.95]
+\newcommand{\rs}[4]{\draw[#4,line width=1.1pt,decorate,decoration={zigzag,segment length=#3,amplitude=1.4mm,pre length=1.4mm,post length=1.4mm}](0,#1)--(#2,#1);}
+\newcommand{\murs}[1]{\fill[hach](-.22,-.35)rectangle(0,1.25);\draw[marine,line width=1pt](0,-.35)--(0,1.25);\draw[marine,line width=1.6pt](#1,-.25)--(#1,1.15);}
+\begin{scope}\murs{2.0}\rs{.85}{2.0}{2.4mm}{marine}\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{1} au repos};\draw[cote](0,-.55)--(2.0,-.55)node[midway,below]{$L_0$};\end{scope}
+\begin{scope}[shift={(3.9,0)}]\murs{2.8}\rs{.85}{2.8}{3.4mm}{marine}\draw[vT](2.8,.45)--(3.4,.45)node[above=-1pt]{$F$};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{2} en charge};\draw[cote](0,-.55)--(2.8,-.55)node[midway,below]{$L_1$};\end{scope}
+\begin{scope}[shift={(8.2,0)}]\murs{2.8}\rs{.85}{2.8}{3.4mm}{marine}\rs{.1}{2.8}{2.4mm}{dep}\draw[vT](2.8,.45)--(3.4,.45)node[above=-1pt]{$F$};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{3} une fibre se dépose};\draw[cote](0,-.55)--(2.8,-.55)node[midway,below]{$L_1$};\end{scope}
+\begin{scope}[shift={(12.6,0)}]\murs{2.4}\rs{.85}{2.4}{2.9mm}{marine}\rs{.1}{2.4}{2.05mm}{dep}\node[font=\sffamily\footnotesize,anchor=west]at(2.45,.85){tendue};\node[font=\sffamily\footnotesize,anchor=west,text=dep]at(2.45,.1){comprimée};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{4} on décharge};\draw[cote](0,-.55)--(2.4,-.55)node[midway,below]{$L$};\end{scope}
+\end{tikzpicture}
+
+\begin{etapes}
+\item Une fibre de raideur $k$, longueur au repos $L_0 = 10$ mm.
+\item On tire avec $F$ : $\ L_1 = L_0 + F/k$. Pour $k = 1$ N/mm et $F = 2$ N, $\ L_1 = 12$ mm.
+\item Une cellule dépose une fibre identique, \textbf{sans tension} : sa longueur au repos est $L_1$. Rien ne change encore.
+\item On retire $F$. L'équilibre du bord droit : la somme des forces des deux fibres est nulle.
+\[ k\,(L - L_0) + k\,(L - L_1) = 0\qquad\Rightarrow\qquad L = \frac{L_0 + L_1}{2} = 11\ \text{mm} \]
+\[ \ctr{f_{\text{ancienne}} = k\,(L - L_0) = +1\ \text{N (tendue)}},\qquad \ccp{f_{\text{nouvelle}} = k\,(L - L_1) = -1\ \text{N (comprimée)}} \]
+\end{etapes}
+Le tissu a grandi ($L > L_0$) et il reste des \textbf{forces intérieures qui s'auto-équilibrent} : les \textbf{contraintes résiduelles}. Invisibles de l'extérieur, on les \textbf{révèle en coupant}.
+\end{tableau}
+
+\begin{tableau}{L'angle d'ouverture d'une artère}{5 · Au tableau : angle d'ouverture}
+\begin{minipage}[c]{84mm}\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\draw[mat,even odd rule](0,0)circle(1.55)(0,0)circle(.93);
+\foreach \q in {90,180,270}{\draw[vco,line width=.9pt](\q-24:1.06)arc(\q-24:\q-3:1.06);\draw[vco,line width=.9pt](\q+24:1.06)arc(\q+24:\q+3:1.06);\draw[vtr,line width=1.1pt](\q+2:1.41)arc(\q+2:\q+21:1.41);\draw[vtr,line width=1.1pt](\q-2:1.41)arc(\q-2:\q-21:1.41);}\draw[encre,line width=1.2pt,dashed](.95,0)--(1.8,0);\node[leg]at(0,-1.85){anneau fermé, sans charge};\node[font=\sffamily\footnotesize,align=flush center]at(0,0){\ccp{intérieur}\\\ccp{comprimé}};\node[font=\sffamily\footnotesize]at(0,1.75){\ctr{extérieur tendu}};\end{scope}
+\draw[->,marine,line width=.9pt](2.0,0)--(2.9,0)node[midway,above,leg]{on coupe};
+\begin{scope}[shift={(4.9,0)}]\fill[mat,draw=marine,line width=.8pt](50:1.75)arc(50:310:1.75)--(310:1.2)arc(310:50:1.2)--cycle;\draw[tir](0,0)--(50:2.0)(0,0)--(-50:2.0);\draw[dep,<->,line width=1pt](50:.75)arc(50:-50:.75)node[midway,right=1pt]{\cde{$\alpha$}};\fill[marine](0,0)circle(.045);\node[leg]at(0,-2.1){presque libre de contraintes};\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{78mm}
+\begin{etapes}
+\item Un anneau prélevé : ni pression, ni étirement.
+\item On le coupe radialement : il \textbf{s'ouvre}. L'\textbf{angle d'ouverture} $\alpha$ est celui du secteur manquant, au centre de l'arc ; il peut dépasser 100°.
+\item Pour refermer le secteur, il faut le plier : l'intérieur se comprime, l'extérieur se tend.
+\item Sous pression, $\sigma_{\theta\theta}$ du chargement est plus forte à l'intérieur ; les contraintes résiduelles y sont négatives. La somme est \textbf{plus uniforme} dans la paroi.
+\end{etapes}
+\end{minipage}
+\end{tableau}
+
+Tout se passe comme si la paroi avait « appris » à répartir l'effort. L'angle d'ouverture change d'ailleurs en quelques jours lors d'une hypertension, signe d'un remodelage. De la même façon, une incision cutanée bâille.
+
+\subsection{La croissance}
+\ecran{4}{5 · Figure : croissance}{Grossir, puis recoller}Si une partie du tissu \textbf{grossit}, elle n'est en général plus compatible avec ses voisins. On décompose alors la transformation en deux étapes \textbf{fictives} : une croissance libre, sans contrainte, puis une transformation élastique qui « recolle » le tout.
+\[ \text{petites transformations : } \tens{\varepsilon} = \tens{\varepsilon}_g + \tens{\varepsilon}_e\qquad\qquad \text{grandes transformations : }\ \tens{F} = \tens{F}_e\cdot\tens{F}_g \]
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=.9]
+\begin{scope}\draw[mat](0,0)rectangle(1.6,1.6);\draw[mat,fill=matb](1.6,0)rectangle(3.2,1.6);\node at(.8,.8){A};\node at(2.4,.8){B};\node[leg]at(1.6,-.4){référence : collés};\end{scope}
+\draw[->,marine,line width=1pt](3.6,.8)--(4.9,.8)node[midway,above]{$\tens{F}_g$};\node[leg]at(4.25,.45){B grossit};
+\begin{scope}[shift={(5.3,0)}]\draw[mat](0,0)rectangle(1.6,1.6);\draw[mat,fill=matb](2.0,-.25)rectangle(4.1,1.85);\node at(.8,.8){A};\node at(3.05,.8){B};\node[leg]at(2.05,-.65){croissance libre : plus compatibles,};\node[leg]at(2.05,-1.05){aucune contrainte};\end{scope}
+\draw[->,marine,line width=1pt](9.8,.8)--(11.1,.8)node[midway,above]{$\tens{F}_e$};\node[leg]at(10.45,.45){on recolle};
+\begin{scope}[shift={(11.5,0)}]\draw[mat](0,0)--(1.55,-.12)--(1.55,1.72)--(0,1.6)--cycle;\draw[mat,fill=matb](1.55,-.12)--(3.6,-.22)--(3.6,1.82)--(1.55,1.72)--cycle;\node at(.8,.8){A};\node at(2.6,.8){B};\draw[vtr,line width=1pt](1.25,.8)--(1.25,1.45);\draw[vtr,line width=1pt](1.25,.8)--(1.25,.15);\draw[vco,line width=1pt](1.9,1.5)--(1.9,.95);\draw[vco,line width=1pt](1.9,.1)--(1.9,.65);\node[leg]at(1.8,-.65){A tendu, B comprimé};\node[leg]at(1.8,-1.05){le long de l'interface};\end{scope}
+\draw[->,gris,line width=.8pt](1.6,2.0)to[bend left=13]node[midway,above]{$\tens{F} = \tens{F}_e\cdot\tens{F}_g$ : la seule transformation observable}(13.2,2.1);
+\end{tikzpicture}
+\caption{La croissance de B crée des contraintes par incompatibilité avec A. L'ordre se lit de droite à gauche : $\tens{F}_g$ d'abord, puis $\tens{F}_e$. Seule $\tens{F}_e$ entre dans la loi de comportement.}
+\end{figlarge}
+
+\begin{attention}[Une décomposition fictive]
+Le tissu ne grossit pas « d'abord librement » puis « se recolle ». Seul $\tens{F}$ est observable ; $\tens{F}_g$ et $\tens{F}_e$ séparent ce qui change la quantité de matière de ce qui crée des contraintes. C'est un cadre de \textbf{modélisation}.
+\end{attention}
+
+\begin{tableau}{Deux tissus qui poussent : résiduel ou confiné ?}{}
+Deux tissus A et B, même module $E = 100$ kPa, même section, même longueur au départ. B pousse de 10\,\% : $F_g^B = 1{,}10$ ; A ne pousse pas : $F_g^A = 1$. On note $\lambda_A$, $\lambda_B$ les étirements totaux ; la partie élastique est $F_e = \lambda/F_g$, et $\sigma = E\,(F_e - 1)$.
+
+\smallskip
+\begin{minipage}[t]{80mm}
+\textbf{Collés côte à côte}, aucune force extérieure
+
+\centering\begin{tikzpicture}[scale=.8]\draw[mat](0,.75)rectangle(3.4,1.25);\draw[mat,fill=matb](0,.25)rectangle(3.4,.75);\draw[mat](0,-.25)rectangle(3.4,.25);\node[font=\sffamily\footnotesize]at(.35,1){A/2};\node[font=\sffamily\footnotesize]at(.35,.5){B};\node[font=\sffamily\footnotesize]at(.35,0){A/2};\draw[vtr,line width=1pt](1.9,1)--(2.9,1);\draw[vtr,line width=1pt](1.9,0)--(2.9,0);\draw[vco,line width=1pt](3.1,.5)--(2.1,.5);\end{tikzpicture}
+
+\RaggedRight\begin{etapes}
+\item Même longueur : $\lambda_A = \lambda_B = \lambda$.
+\item Pas de force extérieure : $\sigma_A + \sigma_B = 0$,
+\[ (\lambda - 1) + \Big(\frac{\lambda}{1{,}1} - 1\Big) = 0 \]
+\item $\lambda = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, d'où\\[5pt] $\ctr{\sigma_A \approx +4{,}8}$ kPa et $\ccp{\sigma_B \approx -4{,}8}$ kPa.
+\end{etapes}
+\textbf{Contraintes résiduelles} : A tendu, B comprimé, somme nulle. Si on décolle, elles disparaissent.
+\end{minipage}\hfill
+\begin{minipage}[t]{80mm}
+\textbf{Bout à bout entre deux murs rigides}
+
+\centering\begin{tikzpicture}[scale=.8]\fill[hach](-.3,-.25)rectangle(0,1.25);\fill[hach](4,-.25)rectangle(4.3,1.25);\draw[marine,line width=1pt](0,-.25)--(0,1.25)(4,-.25)--(4,1.25);\draw[mat](0,.1)rectangle(1.9,.9);\draw[mat,fill=matb](1.9,.1)rectangle(4,.9);\node at(.95,.5){A};\node at(2.95,.5){B};\draw[vco,line width=1pt](.1,.5)--(.6,.5);\draw[vco,line width=1pt](3.9,.5)--(3.4,.5);\end{tikzpicture}
+
+\RaggedRight\begin{etapes}
+\item La longueur totale est bloquée : $\lambda_A + \lambda_B = 2$.
+\item Même force dans les deux : $\sigma_A = \sigma_B$, donc $\lambda_A = \lambda_B/1{,}1$.
+\item $\lambda_B = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, $\ \lambda_A \approx 0{,}952$, d'où\\[5pt] $\ccp{\sigma_A = \sigma_B \approx -4{,}8}$ kPa.
+\end{etapes}
+\textbf{Contraintes de confinement} : les deux sont comprimés, parce que les murs poussent. Sans les murs, elles disparaissent.
+\end{minipage}
+\end{tableau}
+
+Les deux mécanismes comptent dans le développement des organes et dans certaines maladies : une tumeur qui croît est comprimée par les tissus voisins.
+
+\subsection{L'homéostasie}
+Quand le tissu croît-il ? Une hypothèse classique : il existe un état mécanique « cible », et le tissu s'adapte tant qu'il s'en écarte.
+
+\begin{tableau}{Homéostasie et hypertension}{5 · Au tableau : homéostasie}
+\begin{minipage}[c]{98mm}
+\begin{etapes}
+\item \textbf{Loi de croissance}, avec $g$ l'épaisseur de la paroi, $\sigma_0$ la contrainte cible et $A > 0$ :
+\[ \cadre{\dot g = \frac{\dd g}{\dd t} = A\,(\sigma - \sigma_0)} \]
+$\sigma > \sigma_0$ : le tissu \textbf{croît} ; $\sigma < \sigma_0$ : il se \textbf{résorbe} ; $\sigma = \sigma_0$ : équilibre.
+\item \textbf{Artère saine.} Laplace : $\sigma_{\theta\theta} \approx p\,r_i/h$ avec $p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm : $\ \sigma_0 = 96$ kPa.
+\item \textbf{Hypertension.} $p = 21{,}3$ kPa (160 mmHg) : $\ \sigma_{\theta\theta} = 21{,}3\times12/2 \approx 128$ kPa $> \sigma_0$, la paroi s'épaissit.
+\item \textbf{Nouvel équilibre}, $\sigma_{\theta\theta} = \sigma_0$ :
+\[ h = \frac{p\,r_i}{\sigma_0} = \frac{21{,}3\times12}{96} \approx 2{,}7\ \text{mm}\qquad\text{: un tiers de plus.} \]
+\end{etapes}
+\end{minipage}\hfill
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=64mm,height=54mm,xmin=0,xmax=8.4,ymin=1.9,ymax=2.85,xtick=\empty,ytick={2,2.667},yticklabels={2,{2,7}},xlabel={temps},ylabel={$h$ (mm)}]
+\addplot[trac,smooth]coordinates{(0.00,2.000)(0.50,2.138)(1.00,2.242)(1.50,2.323)(2.00,2.386)(2.50,2.437)(3.00,2.478)(3.50,2.511)(4.00,2.538)(4.50,2.560)(5.00,2.578)(5.50,2.593)(6.00,2.606)(6.50,2.616)(7.00,2.624)(7.50,2.631)(8.00,2.637)};
+\addplot[gris,dashed,line width=.8pt]coordinates{(0,2.667)(8.2,2.667)};\node[leg]at(axis cs:2.6,2.74){$\sigma_{\theta\theta} = \sigma_0$};\node[leg,align=flush left]at(axis cs:5.0,2.25){d'abord vite, puis de plus\\en plus lentement};
+\end{axis}\end{tikzpicture}\end{minipage}
+
+\smallskip
+\ctr{\textbf{Anévrisme}} : la paroi s'affaiblit et $r_i$ augmente, donc $\sigma_{\theta\theta}$ augmente encore, donc $r_i$ augmente : le mécanisme devient \textbf{instable}.
+\end{tableau}
+
+\question{\ecran{4}{Question}{Quel terme entre dans la loi ?}Dans $\tens{F} = \tens{F}_e\cdot\tens{F}_g$, quel terme entre dans la loi de comportement ?}
+\begin{choix}\item $\tens{F}_e$\item $\tens{F}_g$\item $\tens{F}$, la transformation totale\end{choix}
+
+\question{Un tissu au repos, sans aucune force extérieure, peut-il être sous contrainte ?}
+
+% ===========================================================================
+\place{95mm}\partie{À retenir et réponses}
+\ecran{4}{À retenir}{Le résumé}Lire d'abord, modéliser ensuite, et se rappeler que la matière vivante s'adapte.
+\begin{essentiel}[À retenir de la séance 4]
+\begin{itemize}
+\item Cinq questions à une courbe : élasticité, non-linéarité, temps, direction, dissipation. \textbf{Ajuster n'est pas identifier.}
+\item Hooke isotrope : $\tens{\varepsilon} = \tfrac{1 + \nu}{E}\,\tens{\sigma} - \tfrac{\nu}{E}(\tr\tens{\sigma})\,\Id$. Selon les symétries : 2, 5, 9 ou 21 paramètres, \textbf{dans la base du matériau}.
+\item Viscoélasticité : fluage, relaxation, hystérésis. Zener reproduit les trois.
+\item Tissus conjonctifs : courbe en J (recrutement des fibres). Préciser contrainte \textbf{vraie} ou \textbf{nominale}, $\sigma_{\text{vraie}} = \lambda\,\sigma_{\text{nom}}$.
+\item Hyperélasticité : une énergie $\psi$ des invariants, puis on dérive. Néo-hookéen : $\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})$, $E = 6c_1$. Fibres : $I_4 = \lambda_f^2$.
+\item Contraintes résiduelles : auto-équilibrées, révélées en coupant (angle d'ouverture).
+\item Croissance : $\tens{F} = \tens{F}_e\cdot\tens{F}_g$, seule $\tens{F}_e$ crée des contraintes. Homéostasie : $\dot g = A(\sigma - \sigma_0)$.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{À chaque palier, la force monte puis \textbf{diminue} (relaxation) avant de se stabiliser. La courbe « en escalier » dépend du temps d'attente, et une courbe à vitesse constante dépend de cette vitesse : il faut toujours la préciser.}
+\reponse{2}{Parce que les fibres de collagène sont initialement \textbf{ondulées} : on commence par les déplier, presque sans effort. La raideur augmente à mesure qu'elles deviennent droites et s'étirent.}
+\reponse{3}{On mesure un \textbf{mélange} de la réponse de la matrice et des fibres, qui dépend de l'angle : les paramètres obtenus ne sont pas ceux du matériau dans sa base naturelle.}
+\reponse{4}{\textbf{$\tens{F}_e$} : seule la partie élastique crée des contraintes, résiduelles comprises. $\tens{F}_g$ décrit l'ajout de matière, sans contrainte.}
+\reponse{5}{\textbf{Oui}, s'il contient des contraintes résiduelles : les parties tendues et comprimées s'équilibrent entre elles, la résultante est nulle.}
+\suite{\textbf{Pour s'entraîner :} TD 5 (identifier une loi de comportement, p.~\pageref{td5}) et TD 6 (la vis dans l'os, p.~\pageref{td6}).}
+\end{reponses}
+\notes
