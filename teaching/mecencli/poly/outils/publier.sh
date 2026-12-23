@@ -33,7 +33,7 @@ if ! command -v latexmk >/dev/null; then
     texlive-lang-french texlive-pictures tex-gyre fonts-texgyre fonts-texgyre-math >/dev/null || exit 1
 fi
 
-if bash teaching/mecencli/poly/outils/compiler.sh; then
+if bash teaching/mecencli/poly/outils/compiler.sh etudiant; then
   echo "$cle" >"$CLE"
 else
   # montre l'erreur dans le résumé de la publication, au bon fichier et à la bonne ligne

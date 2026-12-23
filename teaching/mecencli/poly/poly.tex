@@ -1,16 +1,20 @@
 % !TEX TS-program = lualatex
 % !TeX program = lualatex
-% Polycopié du cours MECENCLI. Compiler avec :  latexmk -lualatex poly.tex
-% (voir README.md pour l'organisation et la mise en ligne)
+% Polycopié du cours MECENCLI, version des étudiants. Compiler avec outils/compiler.sh (voir README.md).
+% Version du professeur (numéros des diapositives, trame des séances) : prof.tex
 \documentclass[10pt,a4paper,oneside,openany]{book}
 \usepackage{poly}
-\hypersetup{pdftitle={Introduction à la mécanique des milieux continus -- polycopié MECENCLI},pdfauthor={Thomas Lavigne},pdflang={fr},bookmarksnumbered}
+\hypersetup{pdftitle={Introduction à la mécanique des milieux continus},pdfauthor={Thomas Lavigne},pdflang={fr},bookmarksnumbered}
 \begin{document}
+\ifprof\trame\fi
 \input{annexes/avant}
-\input{seances/seance1}
-\input{seances/seance2}
-\input{seances/seance3}
-\input{seances/seance4}
+\input{chapitres/1-introduction}
+\input{chapitres/2-contraintes}
+\input{chapitres/3-deformations}
+\input{chapitres/4-petites-transformations}
+\input{chapitres/5-probleme-mecanique}
+\input{chapitres/6-comportement}
+\input{chapitres/7-croissance-remodelage}
 \input{td/enonces}
 \input{td/corriges}
 \input{annexes/maths}

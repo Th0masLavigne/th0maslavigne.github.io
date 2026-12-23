@@ -127,7 +127,7 @@ Des versions à imprimer ou à annoter.
 
 [Cours complet](pdf/mecencli-cours-complet.pdf)
 
-Les quatre séances pas à pas : ce qui s'écrit au tableau, les calculs détaillés, les six TD corrigés.
+Tout le cours en sept chapitres : schémas, calculs détaillés pas à pas, six TD corrigés.
 :::
 ::: {}
 **Les TD**

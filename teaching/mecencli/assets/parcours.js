@@ -6,7 +6,7 @@
       New chapter → add a line to CH and a picture N.svg.
    2. « PDF » button next to the title. French chapters: the course notes
       ../pdf/mecencli-cours-complet.pdf (LaTeX, see ../poly/), opened at the
-      right session (POLY). English chapters and problem sets:
+      right chapter (POLY). English chapters and problem sets:
       ../pdf/mecencli-….pdf, made by tools/export_pdf.py when the site is
       published. When the file does not exist (local preview), the print window of the browser opens
       instead: « Save as PDF » gives nearly the same document.
@@ -28,8 +28,8 @@
     ["07-croissance-remodelage", "Croissance", "Growth"]
   ];
   // French chapters: where they are in the course notes (pdf/mecencli-cours-complet.pdf, made in ../poly/)
-  const POLY = { "01": "seance-1", "02": "seance-1", "03": "seance-2", "04": "seance-3", "05": "seance-3",
-    "06": "seance-4", "07": "seance-4", an: "maths", gl: "glossaire" };
+  const POLY = { an: "maths", gl: "glossaire" };
+  CH.forEach(function (c, i) { POLY[c[0].slice(0, 2)] = "chapitre-" + (i + 1); });
   const SITE = "https://th0maslavigne.github.io/teaching/mecencli/";
   const css = document.querySelector('link[href*="meca-widgets.css"]');
   const root = css ? css.href.replace(/assets\/meca-widgets\.css.*$/, "") : "";
@@ -68,9 +68,9 @@
   }
   function polyLink() {
     const a = el("a", "bouton-pdf", "PDF du cours");
-    a.href = root + "pdf/mecencli-cours-complet.pdf#nameddest=" + (POLY[page.slice(0, 2)] || "seance-1");
+    a.href = root + "pdf/mecencli-cours-complet.pdf#nameddest=" + (POLY[page.slice(0, 2)] || "chapitre-1");
     a.target = "_blank"; a.rel = "noopener";
-    a.title = "Polycopié : les séances pas à pas, avec les calculs détaillés";
+    a.title = "Polycopié : tout le cours, avec les calculs détaillés pas à pas";
     return a;
   }
   function fallback(a) {

@@ -1,0 +1,175 @@
+% !TEX root = ../poly.tex
+\chapitre{Croissance et remodelage}{croissance}{07-croissance-remodelage.html}
+{Pourquoi une artère coupée s'ouvre-t-elle toute seule ?}
+{\begin{itemize}
+\item expliquer comment la mécanique modifie les tissus vivants (\textbf{remodelage}) ;
+\item dire pourquoi un tissu au repos peut être sous contrainte (\textbf{contraintes résiduelles}), et ce que montre l'ouverture d'une artère coupée ;
+\item utiliser la décomposition $\tens{F} = \tens{F}_e\cdot\tens{F}_g$ et une loi de croissance de type \textbf{homéostasie}.
+\end{itemize}}
+
+Un tissu vivant n'est pas un matériau figé : ses cellules \textbf{perçoivent} leur environnement mécanique et le \textbf{modifient}. Deux phénomènes : le \textbf{remodelage} (les propriétés changent) et la \textbf{croissance} (la quantité de matière change).
+
+\partie{Le remodelage}
+\ecran{4}{5 · Wolff}{Les travées du fémur}L'exemple typique est l'os. La déformation pilote \textbf{lentement} (semaines, mois) la densité $\rho$, qui modifie la raideur $E$, qui modifie \textbf{aussitôt} la déformation sous la même charge.
+
+\begin{pasapas}{Deux boucles de remodelage}{}
+\centering\begin{tikzpicture}[scale=1]
+\node(a)at(0,0){$\tens{\varepsilon}$};\node(b)at(2.4,0){$\rho$};\node(c)at(4.6,0){$E$};
+\draw[->,marine,line width=1pt](a)--node[above,leg]{lent}(b);\draw[->,marine,line width=1pt](b)--(c);\draw[->,trac,line width=1pt](c)to[bend left=38]node[below,leg,text=trac]{rapide}(a);
+\node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){os (petites transformations)};
+\begin{scope}[shift={(8.2,0)}]\node(d)at(0,0){$\tens{e}$};\node[align=flush center](f)at(4.2,0){$c_1$, $k_1$, $k_2$\\+ dépôt de fibres};\draw[->,marine,line width=1pt](d)--node[above,leg]{lent}(f);\draw[->,trac,line width=1pt](f)to[bend left=36]node[below,leg,text=trac]{rapide}(d);\node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){tissu mou (grandes transformations)};\end{scope}
+\end{tikzpicture}\par\smallskip\RaggedRight
+Le remodelage suit les directions les plus sollicitées : un matériau isotrope au départ peut devenir \textbf{anisotrope}.
+\end{pasapas}
+
+\ecran{4}{5 · Figure : console}{Directions principales d'une console}C'est l'idée de la \textbf{loi de Wolff} (fin du XIX\textsuperscript{e} siècle) : l'os spongieux s'organise selon les \textbf{directions principales des contraintes}. L'ingénieur Culmann avait remarqué que les travées du fémur ressemblent aux trajectoires des contraintes dans une grue, c'est-à-dire une poutre en console ; le col du fémur est lui aussi en porte-à-faux sous le poids du corps.
+
+\begin{figlarge}
+\begin{minipage}[c]{74mm}\centering\includegraphics[width=\linewidth]{figures/site/femur-travees.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{90mm}\centering\includegraphics[width=\linewidth]{figures/carte-console.pdf}\end{minipage}
+\caption{À gauche, travées de compression (noir) et de traction (rouge) du fémur. À droite, directions principales dans une console (théorie des poutres), traction en rouge et compression en noir : les deux familles se croisent aussi à angle droit. La ressemblance reste qualitative ; la « loi » de Wolff est une idée directrice. \credit{Image de synthèse ; fémur d'après BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
+\end{figlarge}
+
+\partie{Les contraintes résiduelles}
+\ecran{4}{5 · Figure : précontraintes}{Un tissu qui dépose des fibres sous charge}Les cellules déposent des fibres alors que le tissu est \textbf{en charge}. Conséquence étonnante : une fois la charge retirée, le tissu n'est \textbf{pas} libre de contraintes.
+
+\begin{pasapas}{Quatre étapes avec deux ressorts}{}
+\noindent\begin{tikzpicture}[scale=.95]
+\newcommand{\rs}[4]{\draw[#4,line width=1.1pt,decorate,decoration={zigzag,segment length=#3,amplitude=1.4mm,pre length=1.4mm,post length=1.4mm}](0,#1)--(#2,#1);}
+\newcommand{\murs}[1]{\fill[hach](-.22,-.35)rectangle(0,1.25);\draw[marine,line width=1pt](0,-.35)--(0,1.25);\draw[marine,line width=1.6pt](#1,-.25)--(#1,1.15);}
+\begin{scope}\murs{2.0}\rs{.85}{2.0}{2.4mm}{marine}\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{1} au repos};\draw[cote](0,-.55)--(2.0,-.55)node[midway,below]{$L_0$};\end{scope}
+\begin{scope}[shift={(3.9,0)}]\murs{2.8}\rs{.85}{2.8}{3.4mm}{marine}\draw[vT](2.8,.45)--(3.4,.45)node[above=-1pt]{$F$};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{2} en charge};\draw[cote](0,-.55)--(2.8,-.55)node[midway,below]{$L_1$};\end{scope}
+\begin{scope}[shift={(8.2,0)}]\murs{2.8}\rs{.85}{2.8}{3.4mm}{marine}\rs{.1}{2.8}{2.4mm}{dep}\draw[vT](2.8,.45)--(3.4,.45)node[above=-1pt]{$F$};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{3} une fibre se dépose};\draw[cote](0,-.55)--(2.8,-.55)node[midway,below]{$L_1$};\end{scope}
+\begin{scope}[shift={(12.6,0)}]\murs{2.4}\rs{.85}{2.4}{2.9mm}{marine}\rs{.1}{2.4}{2.05mm}{dep}\node[font=\sffamily\footnotesize,anchor=west]at(2.45,.85){tendue};\node[font=\sffamily\footnotesize,anchor=west,text=dep]at(2.45,.1){comprimée};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{4} on décharge};\draw[cote](0,-.55)--(2.4,-.55)node[midway,below]{$L$};\end{scope}
+\end{tikzpicture}
+
+\begin{etapes}
+\item Une fibre de raideur $k$, longueur au repos $L_0 = 10$ mm.
+\item On tire avec $F$ : $\ L_1 = L_0 + F/k$. Pour $k = 1$ N/mm et $F = 2$ N, $\ L_1 = 12$ mm.
+\item Une cellule dépose une fibre identique, \textbf{sans tension} : sa longueur au repos est $L_1$. Rien ne change encore.
+\item On retire $F$. L'équilibre du bord droit : la somme des forces des deux fibres est nulle.
+\[ k\,(L - L_0) + k\,(L - L_1) = 0\qquad\Rightarrow\qquad L = \frac{L_0 + L_1}{2} = 11\ \text{mm} \]
+\[ \ctr{f_{\text{ancienne}} = k\,(L - L_0) = +1\ \text{N (tendue)}},\qquad \ccp{f_{\text{nouvelle}} = k\,(L - L_1) = -1\ \text{N (comprimée)}} \]
+\end{etapes}
+Le tissu a grandi ($L > L_0$) et il reste des \textbf{forces intérieures qui s'auto-équilibrent} : les \textbf{contraintes résiduelles}. Invisibles de l'extérieur, on les \textbf{révèle en coupant}.
+\end{pasapas}
+
+\begin{pasapas}{L'angle d'ouverture d'une artère}{5 · Au tableau : angle d'ouverture}
+\begin{minipage}[c]{84mm}\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\draw[mat,even odd rule](0,0)circle(1.55)(0,0)circle(.93);
+\foreach \q in {90,180,270}{\draw[vco,line width=.9pt](\q-24:1.06)arc(\q-24:\q-3:1.06);\draw[vco,line width=.9pt](\q+24:1.06)arc(\q+24:\q+3:1.06);\draw[vtr,line width=1.1pt](\q+2:1.41)arc(\q+2:\q+21:1.41);\draw[vtr,line width=1.1pt](\q-2:1.41)arc(\q-2:\q-21:1.41);}\draw[encre,line width=1.2pt,dashed](.95,0)--(1.8,0);\node[leg]at(0,-1.85){anneau fermé, sans charge};\node[font=\sffamily\footnotesize,align=flush center]at(0,0){\ccp{intérieur}\\\ccp{comprimé}};\node[font=\sffamily\footnotesize]at(0,1.75){\ctr{extérieur tendu}};\end{scope}
+\draw[->,marine,line width=.9pt](2.0,0)--(2.9,0)node[midway,above,leg]{on coupe};
+\begin{scope}[shift={(4.9,0)}]\fill[mat,draw=marine,line width=.8pt](50:1.75)arc(50:310:1.75)--(310:1.2)arc(310:50:1.2)--cycle;\draw[tir](0,0)--(50:2.0)(0,0)--(-50:2.0);\draw[dep,<->,line width=1pt](50:.75)arc(50:-50:.75)node[midway,right=1pt]{\cde{$\alpha$}};\fill[marine](0,0)circle(.045);\node[leg]at(0,-2.1){presque libre de contraintes};\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{78mm}
+\begin{etapes}
+\item Un anneau prélevé : ni pression, ni étirement.
+\item On le coupe radialement : il \textbf{s'ouvre}. L'\textbf{angle d'ouverture} $\alpha$ est celui du secteur manquant, au centre de l'arc ; il peut dépasser 100°.
+\item Pour refermer le secteur, il faut le plier : l'intérieur se comprime, l'extérieur se tend.
+\item Sous pression, $\sigma_{\theta\theta}$ du chargement est plus forte à l'intérieur ; les contraintes résiduelles y sont négatives. La somme est \textbf{plus uniforme} dans la paroi.
+\end{etapes}
+\end{minipage}
+\end{pasapas}
+
+Tout se passe comme si la paroi avait « appris » à répartir l'effort. L'angle d'ouverture change d'ailleurs en quelques jours lors d'une hypertension, signe d'un remodelage. De la même façon, une incision cutanée bâille.
+
+\partie{La croissance}
+\ecran{4}{5 · Figure : croissance}{Grossir, puis recoller}Si une partie du tissu \textbf{grossit}, elle n'est en général plus compatible avec ses voisins. On décompose alors la transformation en deux étapes \textbf{fictives} : une croissance libre, sans contrainte, puis une transformation élastique qui « recolle » le tout.
+\[ \text{petites transformations : } \tens{\varepsilon} = \tens{\varepsilon}_g + \tens{\varepsilon}_e\qquad\qquad \text{grandes transformations : }\ \tens{F} = \tens{F}_e\cdot\tens{F}_g \]
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=.9]
+\begin{scope}\draw[mat](0,0)rectangle(1.6,1.6);\draw[mat,fill=matb](1.6,0)rectangle(3.2,1.6);\node at(.8,.8){A};\node at(2.4,.8){B};\node[leg]at(1.6,-.4){référence : collés};\end{scope}
+\draw[->,marine,line width=1pt](3.6,.8)--(4.9,.8)node[midway,above]{$\tens{F}_g$};\node[leg]at(4.25,.45){B grossit};
+\begin{scope}[shift={(5.3,0)}]\draw[mat](0,0)rectangle(1.6,1.6);\draw[mat,fill=matb](2.0,-.25)rectangle(4.1,1.85);\node at(.8,.8){A};\node at(3.05,.8){B};\node[leg]at(2.05,-.65){croissance libre : plus compatibles,};\node[leg]at(2.05,-1.05){aucune contrainte};\end{scope}
+\draw[->,marine,line width=1pt](9.8,.8)--(11.1,.8)node[midway,above]{$\tens{F}_e$};\node[leg]at(10.45,.45){on recolle};
+\begin{scope}[shift={(11.5,0)}]\draw[mat](0,0)--(1.55,-.12)--(1.55,1.72)--(0,1.6)--cycle;\draw[mat,fill=matb](1.55,-.12)--(3.6,-.22)--(3.6,1.82)--(1.55,1.72)--cycle;\node at(.8,.8){A};\node at(2.6,.8){B};\draw[vtr,line width=1pt](1.25,.8)--(1.25,1.45);\draw[vtr,line width=1pt](1.25,.8)--(1.25,.15);\draw[vco,line width=1pt](1.9,1.5)--(1.9,.95);\draw[vco,line width=1pt](1.9,.1)--(1.9,.65);\node[leg]at(1.8,-.65){A tendu, B comprimé};\node[leg]at(1.8,-1.05){le long de l'interface};\end{scope}
+\draw[->,gris,line width=.8pt](1.6,2.0)to[bend left=13]node[midway,above]{$\tens{F} = \tens{F}_e\cdot\tens{F}_g$ : la seule transformation observable}(13.2,2.1);
+\end{tikzpicture}
+\caption{La croissance de B crée des contraintes par incompatibilité avec A. L'ordre se lit de droite à gauche : $\tens{F}_g$ d'abord, puis $\tens{F}_e$. Seule $\tens{F}_e$ entre dans la loi de comportement.}
+\end{figlarge}
+
+\begin{attention}[Une décomposition fictive]
+Le tissu ne grossit pas « d'abord librement » puis « se recolle ». Seul $\tens{F}$ est observable ; $\tens{F}_g$ et $\tens{F}_e$ séparent ce qui change la quantité de matière de ce qui crée des contraintes. C'est un cadre de \textbf{modélisation}.
+\end{attention}
+
+\begin{pasapas}{Deux tissus qui poussent : résiduel ou confiné ?}{}
+Deux tissus A et B, même module $E = 100$ kPa, même section, même longueur au départ. B pousse de 10\,\% : $F_g^B = 1{,}10$ ; A ne pousse pas : $F_g^A = 1$. On note $\lambda_A$, $\lambda_B$ les étirements totaux ; la partie élastique est $F_e = \lambda/F_g$, et $\sigma = E\,(F_e - 1)$.
+
+\smallskip
+\begin{minipage}[t]{80mm}
+\textbf{Collés côte à côte}, aucune force extérieure
+
+\centering\begin{tikzpicture}[scale=.8]\draw[mat](0,.75)rectangle(3.4,1.25);\draw[mat,fill=matb](0,.25)rectangle(3.4,.75);\draw[mat](0,-.25)rectangle(3.4,.25);\node[font=\sffamily\footnotesize]at(.35,1){A/2};\node[font=\sffamily\footnotesize]at(.35,.5){B};\node[font=\sffamily\footnotesize]at(.35,0){A/2};\draw[vtr,line width=1pt](1.9,1)--(2.9,1);\draw[vtr,line width=1pt](1.9,0)--(2.9,0);\draw[vco,line width=1pt](3.1,.5)--(2.1,.5);\end{tikzpicture}
+
+\RaggedRight\begin{etapes}
+\item Même longueur : $\lambda_A = \lambda_B = \lambda$.
+\item Pas de force extérieure : $\sigma_A + \sigma_B = 0$,
+\[ (\lambda - 1) + \Big(\frac{\lambda}{1{,}1} - 1\Big) = 0 \]
+\item $\lambda = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, d'où\\[5pt] $\ctr{\sigma_A \approx +4{,}8}$ kPa et $\ccp{\sigma_B \approx -4{,}8}$ kPa.
+\end{etapes}
+\textbf{Contraintes résiduelles} : A tendu, B comprimé, somme nulle. Si on décolle, elles disparaissent.
+\end{minipage}\hfill
+\begin{minipage}[t]{80mm}
+\textbf{Bout à bout entre deux murs rigides}
+
+\centering\begin{tikzpicture}[scale=.8]\fill[hach](-.3,-.25)rectangle(0,1.25);\fill[hach](4,-.25)rectangle(4.3,1.25);\draw[marine,line width=1pt](0,-.25)--(0,1.25)(4,-.25)--(4,1.25);\draw[mat](0,.1)rectangle(1.9,.9);\draw[mat,fill=matb](1.9,.1)rectangle(4,.9);\node at(.95,.5){A};\node at(2.95,.5){B};\draw[vco,line width=1pt](.1,.5)--(.6,.5);\draw[vco,line width=1pt](3.9,.5)--(3.4,.5);\end{tikzpicture}
+
+\RaggedRight\begin{etapes}
+\item La longueur totale est bloquée : $\lambda_A + \lambda_B = 2$.
+\item Même force dans les deux : $\sigma_A = \sigma_B$, donc $\lambda_A = \lambda_B/1{,}1$.
+\item $\lambda_B = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, $\ \lambda_A \approx 0{,}952$, d'où\\[5pt] $\ccp{\sigma_A = \sigma_B \approx -4{,}8}$ kPa.
+\end{etapes}
+\textbf{Contraintes de confinement} : les deux sont comprimés, parce que les murs poussent. Sans les murs, elles disparaissent.
+\end{minipage}
+\end{pasapas}
+
+Les deux mécanismes comptent dans le développement des organes et dans certaines maladies : une tumeur qui croît est comprimée par les tissus voisins.
+
+\partie{L'homéostasie}
+Quand le tissu croît-il ? Une hypothèse classique : il existe un état mécanique « cible », et le tissu s'adapte tant qu'il s'en écarte.
+
+\begin{pasapas}{Homéostasie et hypertension}{5 · Au tableau : homéostasie}
+\begin{minipage}[c]{98mm}
+\begin{etapes}
+\item \textbf{Loi de croissance}, avec $g$ l'épaisseur de la paroi, $\sigma_0$ la contrainte cible et $A > 0$ :
+\[ \cadre{\dot g = \frac{\dd g}{\dd t} = A\,(\sigma - \sigma_0)} \]
+$\sigma > \sigma_0$ : le tissu \textbf{croît} ; $\sigma < \sigma_0$ : il se \textbf{résorbe} ; $\sigma = \sigma_0$ : équilibre.
+\item \textbf{Artère saine.} Laplace : $\sigma_{\theta\theta} \approx p\,r_i/h$ avec $p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm : $\ \sigma_0 = 96$ kPa.
+\item \textbf{Hypertension.} $p = 21{,}3$ kPa (160 mmHg) : $\ \sigma_{\theta\theta} = 21{,}3\times12/2 \approx 128$ kPa $> \sigma_0$, la paroi s'épaissit.
+\item \textbf{Nouvel équilibre}, $\sigma_{\theta\theta} = \sigma_0$ :
+\[ h = \frac{p\,r_i}{\sigma_0} = \frac{21{,}3\times12}{96} \approx 2{,}7\ \text{mm}\qquad\text{: un tiers de plus.} \]
+\end{etapes}
+\end{minipage}\hfill
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=64mm,height=54mm,xmin=0,xmax=8.4,ymin=1.9,ymax=2.85,xtick=\empty,ytick={2,2.667},yticklabels={2,{2,7}},xlabel={temps},ylabel={$h$ (mm)}]
+\addplot[trac,smooth]coordinates{(0.00,2.000)(0.50,2.138)(1.00,2.242)(1.50,2.323)(2.00,2.386)(2.50,2.437)(3.00,2.478)(3.50,2.511)(4.00,2.538)(4.50,2.560)(5.00,2.578)(5.50,2.593)(6.00,2.606)(6.50,2.616)(7.00,2.624)(7.50,2.631)(8.00,2.637)};
+\addplot[gris,dashed,line width=.8pt]coordinates{(0,2.667)(8.2,2.667)};\node[leg]at(axis cs:2.6,2.74){$\sigma_{\theta\theta} = \sigma_0$};\node[leg,align=flush left]at(axis cs:5.0,2.25){d'abord vite, puis de plus\\en plus lentement};
+\end{axis}\end{tikzpicture}\end{minipage}
+
+\smallskip
+\ctr{\textbf{Anévrisme}} : la paroi s'affaiblit et $r_i$ augmente, donc $\sigma_{\theta\theta}$ augmente encore, donc $r_i$ augmente : le mécanisme devient \textbf{instable}.
+\end{pasapas}
+
+\question{\ecran{4}{Question}{Quel terme entre dans la loi ?}Dans $\tens{F} = \tens{F}_e\cdot\tens{F}_g$, quel terme entre dans la loi de comportement ?}
+\begin{choix}\item $\tens{F}_e$\item $\tens{F}_g$\item $\tens{F}$, la transformation totale\end{choix}
+
+\question{Un tissu au repos, sans aucune force extérieure, peut-il être sous contrainte ?}
+
+% ===========================================================================
+\place{60mm}\partie{À retenir et réponses}
+\ecranmuet{4}{À retenir}{Le résumé}%
+\begin{essentiel}[À retenir]
+\begin{itemize}
+\item Contraintes résiduelles : auto-équilibrées, révélées en coupant (angle d'ouverture).
+\item Croissance : $\tens{F} = \tens{F}_e\cdot\tens{F}_g$, seule $\tens{F}_e$ crée des contraintes. Homéostasie : $\dot g = A(\sigma - \sigma_0)$.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{\textbf{$\tens{F}_e$} : seule la partie élastique crée des contraintes, résiduelles comprises. $\tens{F}_g$ décrit l'ajout de matière, sans contrainte.}
+\reponse{2}{\textbf{Oui}, s'il contient des contraintes résiduelles : les parties tendues et comprimées s'équilibrent entre elles, la résultante est nulle.}
+\suite{\textbf{Pour s'entraîner :} TD 4 (l'artère sous pression, p.~\pageref{td4}) ; TD 6 (la vis dans l'os, p.~\pageref{td6}).}
+\end{reponses}
+\notes

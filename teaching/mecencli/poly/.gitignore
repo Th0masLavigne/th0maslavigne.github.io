@@ -1,4 +1,4 @@
-# fichiers intermédiaires de LaTeX ; le PDF publié est ../pdf/mecencli-cours-complet.pdf
+# fichiers intermédiaires de LaTeX ; les PDF sont rangés dans ../pdf/
 /poly.pdf
 /poly.aux
 /poly.log
@@ -8,3 +8,12 @@
 /poly.fls
 /poly.fdb_latexmk
 /poly.synctex.gz
+/prof.pdf
+/prof.aux
+/prof.log
+/prof.out
+/prof.toc
+/prof.fil?
+/prof.fls
+/prof.fdb_latexmk
+/prof.synctex.gz

@@ -1,10 +1,10 @@
 % !TEX root = ../poly.tex
-\hors[Six situations, du tendon d'Achille à la vis dans l'os. Les corrigés détaillés suivent, page~\pageref{corriges}.]{Travaux dirigés}
+\hors[Six situations, du tendon d'Achille à la vis dans l'os. Les corrigés détaillés suivent, page~\pageref{corriges}.]{Travaux dirigés}\label{enonces}
 \setcounter{figure}{0}\renewcommand{\thefigure}{TD.\arabic{figure}}Chaque TD part d'un cas concret, demande un calcul à la main, puis une question d'\textbf{interprétation} : que peut-on conclure, et que ne peut-on pas conclure ? Prenez l'habitude d'écrire les \textbf{unités} à chaque ligne (1 N/mm² = 1 MPa ; 1 mmHg $\approx$ 133,3 Pa).
 
 \begin{minipage}[c]{20mm}\qrcode[height=17mm]{\urlsite/mecencli/entrainement/index.html}\end{minipage}\begin{minipage}[c]{140mm}Les mêmes TD existent en version interactive sur le site, avec correction immédiate.\end{minipage}
 
-\td{Le tendon d'Achille}{Contrainte, facette inclinée, contraintes principales}{Séance 1}{45 min}
+\td{Le tendon d'Achille}{Contrainte, facette inclinée, contraintes principales}{Chapitre~\ref{ch:contraintes}}
 \begin{situation}
 Pendant la course, à chaque appui, le tendon d'Achille transmet au calcanéum une force de l'ordre de six fois le poids du corps. Pour un coureur de 70 kg, on retient $F = 4$ kN. L'échographie donne une section $S = 70$ mm². On assimile le tendon à une barre tirée selon son axe $x$.
 \end{situation}
@@ -27,7 +27,7 @@ Dans un échantillon chargé dans son plan, on mesure (en kPa) $\sigma_{xx} = 30
 \tdqn Quel est le plus grand cisaillement, \textbf{toutes facettes confondues} ?
 \tdqn Existe-t-il une facette sans aucun cisaillement ?
 
-\td{Un patch de peau suivi par trois marqueurs}{Du déplacement mesuré au gradient $\tens{F}$ et au tenseur $\tens{C}$}{Séance 2}{45 min}
+\td{Un patch de peau suivi par trois marqueurs}{Du déplacement mesuré au gradient $\tens{F}$ et au tenseur $\tens{C}$}{Chapitre~\ref{ch:deformations}}
 \begin{situation}
 Pour étudier comment la peau de l'avant-bras se déforme quand on fléchit le poignet, on dessine trois points sur la peau. Poignet neutre (\textbf{référence}) : $A(0, 0)$, $B(10, 0)$, $C(0, 10)$ en mm. Poignet fléchi (\textbf{configuration actuelle}) : $a(2, 1)$, $b(13, 2)$, $c(3{,}5\,;10{,}5)$. On suppose la transformation \textbf{homogène} sur ce petit patch.
 \end{situation}
@@ -54,7 +54,7 @@ Pour étudier comment la peau de l'avant-bras se déforme quand on fléchit le p
 \tdqn Calculez $\tens{e}$, puis les dilatations principales $\lambda_I$, $\lambda_{II}$ et la direction de $\vect{E}_I$. Vérifiez que $\lambda_I\lambda_{II} = J$.
 \tdqn Le chirurgien veut une incision dont les bords bâillent le moins possible quand le poignet est fléchi. Dans quelle direction la tracer, d'après ce patch ? Quelles sont les limites de ce raisonnement ?
 
-\td{Petites ou grandes transformations ?}{L'os, l'avant-bras qui tourne, le cartilage et l'artère}{Séance 3}{40 min}
+\td{Petites ou grandes transformations ?}{L'os, l'avant-bras qui tourne, le cartilage et l'artère}{Chapitre~\ref{ch:petites}}
 \begin{situation}
 Le tenseur $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$ est simple et linéaire : c'est lui qu'utilisent la plupart des logiciels « par défaut ». Quand a-t-on le droit de s'en servir ?
 \end{situation}
@@ -70,7 +70,7 @@ L'avant-bras tourne de 30° (pronation) sans se déformer : $\tens{F} = \mat{\co
 Rayon intérieur : $R_0 = 7$ mm à pression nulle (artère prélevée), $r_d = 10$ mm en diastole, $r_s = 11$ mm en systole.
 \tdqn Calculez l'étirement circonférentiel entre diastole et systole, puis depuis l'état non chargé. Dans le second cas, comparez $\varepsilon$ et $e$. Que conclure pour modéliser la paroi ?
 
-\td{L'artère sous pression}{Conditions aux limites, Laplace, Lamé, hypertension et anévrisme}{Séances 1, 3 et 4}{1 h}
+\td{L'artère sous pression}{Conditions aux limites, Laplace, Lamé, hypertension et anévrisme}{Chapitres~\ref{ch:contraintes}, \ref{ch:probleme} et~\ref{ch:croissance}}
 \begin{situation}
 Aorte thoracique descendante d'un adulte : rayon intérieur $r_i = 12$ mm, épaisseur $h = 2$ mm, pression systolique $p = 120$ mmHg. On s'intéresse à une section droite, loin des branches.
 \end{situation}
@@ -90,7 +90,7 @@ Pour un tube élastique de rayons $r_i$ et $r_e = r_i + h$, au rayon $r$ :
 \tdqn Un anévrisme de l'aorte abdominale a un rayon $r_i = 25$ mm et une paroi de 1,5 mm, à 120 mmHg. Calculez $\sigma_{\theta\theta} =$ \trou~kPa.
 \tdqn On opère en général à partir d'un \textbf{diamètre} d'environ 5,5 cm. Que dit la mécanique de ce critère ?
 
-\td{Identifier une loi de comportement}{Courbe en J d'un tendon, contrainte vraie, néo-hookéen, relaxation}{Séance 4}{1 h}
+\td{Identifier une loi de comportement}{Courbe en J d'un tendon, contrainte vraie, néo-hookéen, relaxation}{Chapitre~\ref{ch:comportement}}
 \begin{situation}
 Un échantillon de tendon ($L_0 = 50$ mm, $S_0 = 10$ mm²) est tiré lentement (données d'exercice, représentatives d'un tendon) :
 
@@ -114,7 +114,7 @@ On impose brusquement $\varepsilon_0 = 0{,}1$ à du cartilage. La contrainte vau
 \tdqn Avec $\sigma(t) = \varepsilon_0(E_\infty + E_1e^{-t/\tau})$, calculez $E_\infty$, $E_1$ et $\tau$.
 \tdqn On refait l'essai en imposant la même déformation en 1 s, puis en 10 min. Le pic de contrainte est-il le même ?
 
-\td{La vis dans l'os}{Concentration de contraintes, déviation des contraintes et remodelage}{Séances 1, 3 et 4}{45 min}
+\td{La vis dans l'os}{Concentration de contraintes, déviation des contraintes et remodelage}{Chapitres~\ref{ch:contraintes}, \ref{ch:probleme} et~\ref{ch:croissance}}
 \begin{situation}
 Une fracture du tibia a été fixée par une plaque vissée. Après consolidation, on retire la plaque : il reste des \textbf{trous de vis} de rayon $a = 2$ mm dans la corticale. Pendant la marche, loin des trous, la corticale est en traction $\sigma_\infty = 20$ MPa selon l'axe de l'os.
 \end{situation}

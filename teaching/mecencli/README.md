@@ -29,7 +29,7 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 | `assets/parcours.js` | progress bar of the seven chapters under the title, « PDF » buttons, preparation of the page for printing (`?pdf=…`) |
 | `assets/meca-visuels.css` | visual layer on top of `meca-widgets.css`: larger drawings, cards, labels, question of the chapter, « what next » box, PDF buttons |
 | `assets/meca-print.css` | the pages on paper (PDF export, or « Print » in the browser) |
-| `poly/` | the **course notes on paper** (French, LaTeX): the four sessions as they are given at the board, with every step of the calculations, the numbers of the slides, the problem sets and their solutions (see `poly/README.md`) |
+| `poly/` | the **course notes on paper** (French, LaTeX): the seven chapters with every step of the calculations, the problem sets and their solutions; a second version, for the teacher only, adds the numbers of the slides and the outline of the four sessions (see `poly/README.md`) |
 | `pdf/` | not in the repository: the course notes compiled from `poly/`, that Quarto copies to the site |
 | `tools/export_pdf.py` | makes the other PDFs (see « PDF versions ») |
 | `assets/meca-widgets.css` | all the styles of the figures (colours = variables at the top, dark mode included) |
@@ -62,10 +62,11 @@ loaded dynamically: Quarto cannot discover them in the pages.
 **French course notes.** `pdf/mecencli-cours-complet.pdf` is written in LaTeX, in `poly/`. Edit the
 `.tex` files and push: the GitHub Action compiles them (`poly/outils/publier.sh`), only when `poly/` or a French deck changed.
 If LaTeX fails, the site goes online with the previous PDF and the run ends in error, with the file and the line. The PDF is
-not committed; to read it before pushing, `poly/outils/compiler.sh`. The notes have their own text: a correction made in a
-page of the site must be made there too. The « PDF du cours » button of a French chapter opens it at the right session
-(`POLY` in `assets/parcours.js`, named destinations `seance-1` … `seance-4`, `td-1` …, `maths`, `glossaire`). The slide
-numbers are read from the decks at each compilation.
+not committed; to read it before pushing, `poly/outils/compiler.sh`, which also makes the teacher's version, `pdf/mecencli-cours-prof.pdf`
+(never published). The notes have their own text: a correction made in a
+page of the site must be made there too. The « PDF du cours » button of a French chapter opens it at the right chapter
+(`POLY` in `assets/parcours.js`, named destinations `chapitre-1` … `chapitre-7`, `td-1` …, `maths`, `glossaire`). The slide
+numbers are read from the decks at each compilation, and `compiler.sh` warns when the notes no longer follow the decks.
 
 **The others.** `tools/export_pdf.py` prints the rendered pages with Chrome (no LaTeX) into `docs/teaching/mecencli/pdf/`: one PDF per
 problem set (statement and `-corrige`) and per deck, all the problem sets, FR and EN, plus the chapters and the complete course in English.

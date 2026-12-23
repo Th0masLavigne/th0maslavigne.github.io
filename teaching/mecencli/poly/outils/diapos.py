@@ -1,6 +1,6 @@
 """Numéros des diapositives, lus dans les diaporamas (mecencli-slides/seance-N.qmd).
 
-Écrit poly/diapos.tex, que le polycopié utilise pour ses renvois « écran N ».
+Écrit poly/diapos.tex, que la version du professeur utilise pour ses renvois « diapo N ».
 À relancer après avoir ajouté, retiré ou déplacé une diapositive :
     python outils/diapos.py
 """
