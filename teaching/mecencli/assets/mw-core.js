@@ -548,16 +548,18 @@
   }
   MW.start = start;
   /* PDF export (assets/parcours.js, slides ?print-pdf): step-by-step figures go to their
-     last step (« Suivant », « Pas suivant »…); the others may listen to the event "mw:pdf". */
+     last step (« Suivant », « Pas suivant »…); the others may listen to the event "mw:pdf".
+     MW.printing: true, then false at the end (tools/export_pdf.py waits for it). */
   MW.printState = function () {
     let turns = 14;
+    MW.printing = true;
     const timer = setInterval(function () {
       document.querySelectorAll(".mw").forEach(function (m) {
         const b = Array.prototype.find.call(m.querySelectorAll("button"), function (x) { return /^(Suivant|Pas suivant|Étape suivante|Next)/.test(x.textContent.trim()); });
         if (b && !b.disabled) b.click();
         if (turns === 1) m.dispatchEvent(new CustomEvent("mw:pdf"));
       });
-      if (--turns === 0) clearInterval(timer);
+      if (--turns === 0) { clearInterval(timer); MW.printing = false; }
     }, 700);
   };
   // pages that load the scripts one by one (loader in _metadata.yml) call MW.start() at the end
