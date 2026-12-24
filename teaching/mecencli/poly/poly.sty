@@ -3,12 +3,16 @@
 %  - texte : TeX Gyre Pagella ; titres et schémas : Source Sans ; maths : Pagella Math
 %  - noir, gris et UNE couleur (accent) : tout doit rester lisible en noir et blanc
 %  - blocs : pasapas (calcul détaillé), essentiel, attention, cas, plusloin
+%  - deux langues : poly.tex (français), poly-en.tex (anglais, textes dans en/)
 %  - deux versions, mêmes pages : poly.tex pour les étudiants ; prof.tex y ajoute le numéro des
-%    diapositives dans la marge et, au début, la trame des quatre séances
+%    diapositives dans la marge et, à la fin, la trame des quatre séances
 % ============================================================================
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesPackage{poly}
 \newif\ifprof \ifdefined\versionprof\proftrue\fi
+\newif\ifen \ifdefined\versionen\entrue\fi
+\newcommand{\dire}[2]{\ifen#2\else#1\fi}          % \dire{français}{anglais} : les mots fixes de la mise en page
+\newcommand{\dossier}{\ifen en/\fi}               % le texte anglais est dans en/
 \RequirePackage[a4paper,left=21mm,textwidth=168mm,top=24mm,bottom=22mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \RequirePackage{amsmath,mathtools}
 \RequirePackage{fontspec}
@@ -18,8 +22,8 @@
 \setsansfont{SourceSansPro}[Extension=.otf,UprightFont=*-Regular,ItalicFont=*-RegularIt,BoldFont=*-Semibold,BoldItalicFont=*-SemiboldIt,Scale=MatchLowercase]
 \newfontfamily\sanslight{SourceSansPro-Light.otf}[Ligatures=TeX,Scale=MatchLowercase,BoldFont=SourceSansPro-Bold.otf]
 \newfontfamily\sansbold{SourceSansPro-Bold.otf}[Ligatures=TeX,Scale=MatchLowercase]
-\RequirePackage[french]{babel}
-\frenchsetup{og=«,fg=»,StandardLists=true,SmallCapsFigTabCaptions=false}
+\ifen\RequirePackage[english]{babel}\else\RequirePackage[french]{babel}
+\frenchsetup{og=«,fg=»,StandardLists=true,SmallCapsFigTabCaptions=false}\FBsetspaces{colon}{1}{0}{1}\fi % l'espace avant « : » ne s'étire pas
 \RequirePackage{microtype,xcolor,graphicx,booktabs,array,tabularx,multirow,enumitem,multicol,ragged2e,etoolbox}
 \RequirePackage{fontawesome5,qrcode,titlesec,titletoc,fancyhdr,cancel}
 \RequirePackage[most]{tcolorbox}
@@ -38,6 +42,7 @@
 % accent : la grandeur que l'on regarde (forces, contraintes, courbe étudiée). En noir et blanc, elle devient
 % un gris moyen ; elle est donc toujours accompagnée d'une étiquette, d'un trait plus épais ou d'un tireté.
 \definecolor{accent}{HTML}{B5391F}
+\definecolor{raide}{HTML}{1F6E9C}   % tissus raides, figure 1.1 seulement
 \definecolor{encre}{HTML}{161616}
 \definecolor{gris}{HTML}{6A6A6A}
 \definecolor{filet}{HTML}{CFCFCF}
@@ -60,7 +65,7 @@
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\phib}{\vect{\mathrm{ϕ}}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
-\newcolumntype{G}[1]{>{\RaggedRight\arraybackslash}p{#1}} % colonne de texte, sans justification
+\newcolumntype{G}[1]{>{\RaggedRight\hyphenpenalty10000 \arraybackslash}p{#1}} % colonne de texte, sans justification ni mot coupé
 \newcommand{\mat}[1]{\begin{bmatrix}#1\end{bmatrix}}
 \newcommand{\col}[1]{\begin{pmatrix}#1\end{pmatrix}}
 \newcommand{\dpart}[2]{\dfrac{\partial #1}{\partial #2}}
@@ -83,7 +88,51 @@
 \setlist[itemize,1]{label={\raisebox{.15ex}{\footnotesize\textbullet}}}
 \setlist[itemize,2]{label={\color{gris}--}}
 \setlength{\emergencystretch}{2em}
-\clubpenalty=9000 \widowpenalty=9000
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=5000 \brokenpenalty=5000
+% dans une ligne, une formule ne se coupe ni après « = » ni après « + »
+\relpenalty=10000 \binoppenalty=10000
+% l'espace en trop d'une ligne va entre les mots, pas dans les formules
+\AtBeginDocument{\thickmuskip=5mu plus 1mu \medmuskip=4mu plus 1mu minus 3mu}
+% et trois règles que TeX n'a pas : la dernière ligne d'un paragraphe fait au moins 16 mm (pas de mot seul), une ligne
+% ne commence pas par un signe (=, +, :…) et ne finit pas par « = », et une formule de moins de 7 mm (un symbole) reste avec le mot qui la précède
+\RequirePackage{luacode}
+\begin{luacode*}
+local GLUE, MATH, DISC, MIN, COURT = node.id("glue"), node.id("math"), node.id("disc"), tex.sp("16mm"), tex.sp("7mm")
+local GLYPH, KERN, PEN, SIGNES, FINS = node.id("glyph"), node.id("kern"), node.id("penalty"), {}, {}
+for _, c in utf8.codes("=+<>≈≃≤≥×→–:;?!»%") do SIGNES[c] = true end
+for _, c in utf8.codes("=≈≃≤≥") do FINS[c] = true end
+local function colle(head, g, p)
+  local n = node.new("penalty"); n.penalty = p
+  return (node.insert_before(head, g, n))
+end
+luatexbase.add_to_callback("pre_linebreak_filter", function(head)
+  local fin = node.tail(head)
+  local n = fin.prev
+  while n do
+    local avant = n.prev
+    if n.id == DISC then
+      if node.dimensions(n, fin) < MIN then n.penalty = 10000 end
+    elseif n.id == GLUE and avant and n.width > 0 then
+      if node.dimensions(n, fin) >= MIN then break end
+      head = colle(head, n, 10000)
+    end
+    n = avant
+  end
+  for g in node.traverse_id(GLUE, head) do                -- pas de signe en début de ligne, ni de « = » à la fin
+    local a, c = g.prev, g.next
+    while a and (a.id == MATH or a.id == KERN or a.id == PEN) do a = a.prev end
+    if (c and c.id == GLYPH and SIGNES[c.char]) or (a and a.id == GLYPH and FINS[a.char]) then head = colle(head, g, 10000) end
+  end
+  for m in node.traverse_id(MATH, head) do
+    if m.subtype == 0 and m.prev and m.prev.id == GLUE and m.prev.prev then
+      local e = m.next
+      while e and not (e.id == MATH and e.subtype == 1) do e = e.next end
+      if e and node.dimensions(m, e) < COURT then head = colle(head, m.prev, 5000) end
+    end
+  end
+  return head
+end, "poly.lignes")
+\end{luacode*}
 \raggedbottom
 \AtBeginDocument{\@secpenalty=0 \@beginparpenalty=10000 }% sinon, avec \raggedbottom, LaTeX coupe avant chaque titre
 
@@ -93,20 +142,21 @@
 
 % étapes numérotées d'un calcul au tableau
 % le nom des calculs détaillés, écrit dans leur titre et dans les renvois « (pas à pas 2.4) »
-\newcommand{\nompasapas}{Pas à pas}
+\newcommand{\nompasapas}{\dire{Pas à pas}{Step by step}}
 \newcommand{\pastille}[1]{\tikz[baseline=(p.base)]\node[circle,draw=encre,text=encre,line width=.45pt,inner sep=0pt,minimum size=4.3mm,font=\sffamily\bfseries\scriptsize](p){#1};}
 \newlist{etapes}{enumerate}{1}
-\setlist[etapes]{label=\protect\pastille{\arabic*},leftmargin=6.6mm,labelsep=2.2mm,itemsep=4.5pt,topsep=2pt}
+\setlist[etapes]{label=\protect\pastille{\arabic*},leftmargin=6.6mm,labelsep=2.2mm,itemsep=4.5pt,topsep=2pt,
+  first={\ifdim\linewidth<130mm \rightskip=0pt plus 15mm\relax\fi}}% colonne étroite : sans justification forcée, pas de trous entre les mots
 
 % --- diaporama : visible dans la version du professeur seulement ----------------
 \input{diapos.tex}      % engendré par outils/diapos.py
 \newcommand{\urlsite}{https://th0maslavigne.github.io/teaching}
 \newcommand{\numdiapo}[2]{\ifcsname dia@#1@#2\endcsname\csname dia@#1@#2\endcsname\else\PackageError{poly}{Diapositive inconnue : seance #1, "#2"}{}??\fi}
-\newcommand{\liendiapo}[3]{\edef\@dian{\numdiapo{#1}{#2}}\href{\urlsite/mecencli-slides/seance-#1.html\#/\the\numexpr\@dian-1\relax}{#3}}
-\newcommand{\badge}[2]{\liendiapo{#1}{#2}{\tikz[baseline=(b.base)]\node[rounded corners=1pt,draw=gris,text=encre,line width=.4pt,inner xsep=2.2pt,inner ysep=1.6pt,font=\sffamily\fontsize{6.5}{7}\selectfont\bfseries](b){diapo \numdiapo{#1}{#2}};}}
-\ifprof\RequirePackage{marginnote}\reversemarginpar\marginparsep=2.5mm\marginparwidth=15mm
-  \newcommand{\@margediapo}[2]{\marginnote{\hfill\badge{#1}{#2}}}
-\else\newcommand{\@margediapo}[2]{}\fi
+\newcommand{\liendiapo}[3]{\edef\@dian{\numdiapo{#1}{#2}}\href{\urlsite/mecencli-slides/\dossier seance-#1.html\#/\the\numexpr\@dian-1\relax}{#3}}
+\newcommand{\badge}[2]{\liendiapo{#1}{#2}{\tikz[baseline=(b.base)]\node[rounded corners=1pt,draw=gris,text=encre,line width=.4pt,inner xsep=2.2pt,inner ysep=1.6pt,font=\sffamily\fontsize{6.5}{7}\selectfont\bfseries](b){\dire{diapo}{slide} \numdiapo{#1}{#2}};}}
+% le numéro est posé dans la marge après la ligne, dans une boîte sans dimension : les pages sont les mêmes dans les deux versions
+\providecommand{\newmarginnote}[2]{}% (anciens fichiers .aux)
+\newcommand{\@margediapo}[2]{\ifprof\vadjust{\vbox to 0pt{\vss\hbox to 0pt{\hss\badge{#1}{#2}\hspace{2.5mm}}\kern1.6pt}}\fi}
 % \seance{n} : les chapitres qui suivent sont traités à la séance n (pour la trame du professeur)
 \newcommand{\laseance}{0}
 \newcommand{\seance}[1]{\gdef\laseance{#1}}
@@ -119,17 +169,18 @@
 \newcommand{\@filbox}[3]{\makebox[#1][l]{\parbox[t]{#1}{\RaggedRight\setlength{\parskip}{0pt}\hangindent=#2\hangafter=1 #3\strut}}}
 \newcommand{\@filnum}[2]{\makebox[#1][l]{\bfseries#2}}
 \newcommand{\filE}[2]{\makebox[\filg]{}\hspace{4mm}\@filbox{\fild}{6mm}{\@filnum{6mm}{#1}#2}}
-\newcommand{\filT}[3]{\@filbox{\filg}{8mm}{\@filnum{8mm}{#1}#2}\hspace{4mm}\ifx\relax#3\relax\else\@filbox{\fild}{6mm}{\@filnum{6mm}{#3}récapitulatif}\fi}
+\newcommand{\filT}[3]{\@filbox{\filg}{8mm}{\@filnum{8mm}{#1}#2}\hspace{4mm}\ifx\relax#3\relax\else\@filbox{\fild}{6mm}{\@filnum{6mm}{#3}\dire{récapitulatif}{summary}}\fi}
 \newcommand{\l@filchap}[2]{\par\addvspace{9pt}{\sffamily\bfseries #1}\par\nobreak}
 \newcommand{\l@filsec}[2]{\par\addvspace{3.2pt}{\sffamily\bfseries\footnotesize #1}\par\nobreak}
 \newcommand{\l@filecran}[2]{\@filligne{#1}{#2}}
 \newcommand{\l@filtab}[2]{\@filligne{#1}{#2}}
 \newcommand{\@filligne}[2]{\par{\sffamily\fontsize{8.4}{10.8}\selectfont\noindent\hspace*{2mm}#1\nobreak\hfill{\color{gris}#2}\par}}
-\newcommand{\trame}{\pagenumbering{roman}\@for\@sn:=1,2,3,4\do{\clearpage\thispagestyle{plain}%
-  {\sansbold\fontsize{24}{28}\selectfont Trame de la séance \@sn\par}\vskip3mm\hrule height .9pt\vskip4mm
+\newcommand{\trame}{\@for\@sn:=1,2,3,4\do{\clearpage\markboth{\dire{Trame des séances}{Outline of the sessions}}{}\thispagestyle{plain}%
+  \ifnum\@sn=1 \phantomsection\hypertarget{trame}{}\addcontentsline{toc}{chapter}{\dire{Trame des quatre séances}{Outline of the four sessions}}\fi
+  {\sansbold\fontsize{24}{28}\selectfont \dire{Trame de la séance}{Outline of session} \@sn\par}\vskip3mm\hrule height .9pt\vskip4mm
   {\setlength{\parskip}{.7pt}\setlength{\lineskip}{0pt}\linespread{1}\lineskiplimit=-3pt\selectfont
-  \noindent{\sffamily\footnotesize\hspace*{2mm}\makebox[\filg][l]{\itshape au tableau : pas à pas}\hspace{4mm}\makebox[\fild][l]{\itshape à l'écran (numéro de la diapositive)}\hfill\itshape page}\strut\par\nobreak\hrule height .4pt\vskip1pt
-  \@starttoc{fil\@sn}}}\clearpage\pagenumbering{arabic}}
+  \noindent{\sffamily\footnotesize\hspace*{2mm}\makebox[\filg][l]{\itshape \dire{au tableau : pas à pas}{on the board: step by step}}\hspace{4mm}\makebox[\fild][l]{\itshape \dire{à l'écran (numéro de la diapositive)}{on screen (slide number)}}\hfill\itshape page}\strut\par\nobreak\hrule height .4pt\vskip1pt
+  \@starttoc{fil\@sn}}}\clearpage}
 
 % --- blocs --------------------------------------------------------------------
 \tcbset{polybase/.style={enhanced,breakable,frame hidden,colback=white,boxrule=0pt,arc=0pt,outer arc=0pt,
@@ -155,9 +206,9 @@
 \DeclareTColorBox{essentiel}{O{L'essentiel} O{}}{enhanced,colback=white,colframe=encre,boxrule=.5pt,arc=0pt,left=3.5mm,right=3.5mm,top=2.4mm,bottom=2mm,
   before skip=12pt,after skip=11pt,parbox=false,attach boxed title to top left={xshift=3mm,yshift=-2.6mm},boxed title style={colback=white,frame hidden,boxrule=0pt,left=1.2mm,right=1.2mm,top=0pt,bottom=0pt},
   coltitle=encre,fonttitle=\sffamily\bfseries,title={#1},#2}
-\newtcolorbox{attention}[1][]{filetgauche,title={Attention\enspace\textperiodcentered\enspace #1}}
-\newtcolorbox{cas}[1]{filetgauche,title={Cas d'étude\enspace\textperiodcentered\enspace #1}}
-\newtcolorbox{plusloin}[1]{polybase,fontupper=\small,title={{\small Pour aller plus loin\enspace\textperiodcentered\enspace #1}}}
+\newtcolorbox{attention}[1][]{filetgauche,title={\dire{Attention}{Caution}\enspace\textperiodcentered\enspace #1}}
+\newtcolorbox{cas}[1]{filetgauche,title={\dire{Cas d'étude}{Case study}\enspace\textperiodcentered\enspace #1}}
+\newtcolorbox{plusloin}[1]{polybase,fontupper=\small,title={{\small \dire{Pour aller plus loin}{Going further}\enspace\textperiodcentered\enspace #1}}}
 
 % questions et réponses (les réponses sont regroupées en fin de chapitre)
 \newcounter{quest}[chapter]
@@ -166,15 +217,34 @@
 \newlist{choix}{itemize}{1}
 \setlist[choix]{label={\small\faSquare[regular]},beginpenalty=10000,midpenalty=10000,leftmargin=12mm,itemsep=1pt,topsep=2pt}
 \newcommand{\bonne}{}
-\newenvironment{reponses}{\subsection*{Réponses aux questions}\begingroup\setlength{\columnsep}{8mm}\small\RaggedRight\begin{multicols}{2}}{\end{multicols}\@suite\par\endgroup}
+% \begin{reponses} : deux colonnes séparées par un filet ; \begin{reponses}[1] : pleine largeur, pour une seule réponse
+\newenvironment{reponses}[1][2]{\subsection*{\dire{Réponses aux questions}{Answers to the questions}}\begingroup\setlength{\columnsep}{9mm}\setlength{\columnseprule}{.3pt}\renewcommand{\columnseprulecolor}{\color{gris!70}}\small\RaggedRight
+  \def\@ncol{#1}\ifnum\@ncol>1 \begin{multicols}{\@ncol}\raggedcolumns\fi}{\ifnum\@ncol>1 \end{multicols}\fi\@suite\par\endgroup}
 \def\@suite{}\newcommand{\suite}[1]{\gdef\@suite{#1}}
-\newcommand{\reponse}[2]{\par\vskip3pt{\sffamily\bfseries Q\thechapter.#1}\enspace #2\par}
+\newcommand{\reponse}[2]{\par\vskip3pt{\interlinepenalty10000{\sffamily\bfseries Q\thechapter.#1}\enspace #2\par}}
 
-% « Mes notes » : remplit la fin de la page de lignes pointillées, s'il reste assez de place
-\newcommand{\notes}{\par\penalty0 \begingroup\dimen0=\pagegoal\advance\dimen0-\pagetotal\advance\dimen0-32mm
-  \ifdim\dimen0>30mm \setlength{\parskip}{0pt}\vskip12pt{\sffamily\bfseries Mes notes}\par\nobreak\offinterlineskip
-  \count0=\numexpr\dimen0/\dimexpr8mm\relax-1\relax
-  \loop\ifnum\count0>0 \nobreak\vskip8mm\nobreak\hbox to \linewidth{\color{gris!55}\leaders\hbox to 1.6mm{\hss.\hss}\hfill}\par\nobreak\advance\count0-1 \repeat\fi\endgroup}
+% pages de notes, en lignes pointillées, tous les 8 mm
+\newcount\@nl \newcount\@np \newcount\@nq
+\newcommand{\@lignes}[1]{\offinterlineskip\@nl=\numexpr#1\relax
+  \loop\ifnum\@nl>0 \nobreak\vskip8mm\nobreak\hbox{\smash{\hbox to \linewidth{\color{gris!70}\leaders\hbox to 1.6mm{\hss.\hss}\hfill}}}\nobreak\advance\@nl-1 \repeat}
+\newcommand{\@pagelignes}{\clearpage\hrule height 0pt\@lignes{\dimexpr\textheight-4mm\relax/\dimexpr8mm\relax-1}}
+\newcommand{\@titrenotes}{{\sffamily\bfseries \dire{Mes notes}{My notes}}\par\nobreak}
+\newcommand{\@pagetitree}{\clearpage\@titrenotes\@lignes{\dimexpr\textheight-10mm\relax/\dimexpr8mm\relax-1}}
+% \notes, à la fin d'un chapitre : la fin de la page, puis des pages entières, en nombre tel que le chapitre suivant commence
+% à droite : une si le chapitre finit à droite ; s'il finit à gauche, deux, ou aucune quand il reste déjà une demi-page
+\newcommand{\notes}{\par\penalty0 \begingroup\setlength{\parskip}{0pt}\dimen0=\pagegoal\advance\dimen0-\pagetotal\advance\dimen0-20mm
+  \@np=1 \ifodd\value{page}\else\ifdim\dimen0>.5\textheight\@np=0 \else\@np=2 \fi\fi
+  \ifdim\dimen0>24mm \vskip12pt\@titrenotes\@lignes{\dimen0/\dimexpr8mm\relax-1}\else\@pagetitree\advance\@np-1 \fi
+  \loop\ifnum\@np>0 {\@pagelignes}\advance\@np-1 \repeat\endgroup}
+% \droite : la suite commence sur une page de droite (impaire) ; la page de gauche sautée porte des lignes pour les notes
+\newcommand{\droite}{\clearpage\ifodd\value{page}\else{\setlength{\parskip}{0pt}\@pagetitree}\clearpage\fi}
+% \notesfin, à la fin du document : quatre à sept pages, pour que le nombre total de pages, avec la quatrième de couverture,
+% soit un multiple de quatre (impression en livret). La trame du professeur a quatre pages : le compte reste bon.
+\newcommand{\notesfin}{\hors*{Notes}\begingroup\setlength{\parskip}{0pt}\@np=4
+  \loop\@nq=\numexpr\value{page}+\@np\relax\@tempcnta=\@nq\divide\@tempcnta4 \multiply\@tempcnta4
+  \ifnum\@tempcnta=\@nq\else\advance\@np1 \repeat
+  \@lignes{\dimexpr\textheight-24mm\relax/\dimexpr8mm\relax-1}%
+  \loop\advance\@np-1 \ifnum\@np>0 {\@pagelignes}\repeat\endgroup}
 
 \newcounter{casenb}
 % --- figures ------------------------------------------------------------------
@@ -201,7 +271,7 @@
   leg/.style={font=\sffamily\footnotesize,text=gris},
 }
 \newcommand{\repere}[4][]{\begin{scope}[shift={#2},#1]\draw[axe](0,0)--(.75,0)node[right=-1pt]{$#3$};\draw[axe](0,0)--(0,.75)node[above=-1pt]{$#4$};\end{scope}}
-\pgfplotsset{poly/.style={axis lines=left,axis line style={gris,line width=.7pt,->},tick style={gris},ticklabel style={font=\sffamily\footnotesize,text=gris,/pgf/number format/assume math mode=true,/pgf/number format/use comma,/pgf/number format/1000 sep={\,}},
+\pgfplotsset{poly/.style={axis lines=left,axis line style={gris,line width=.7pt,->},tick style={gris},ticklabel style={font=\sffamily\footnotesize,text=gris,/pgf/number format/assume math mode=true,/pgf/number format/use \dire{comma}{period},/pgf/number format/1000 sep={\,}},
   label style={font=\sffamily\footnotesize},every axis plot/.append style={line width=1.3pt},clip=false,enlargelimits=false,
   xlabel style={at={(ticklabel* cs:1)},anchor=north east},ylabel style={at={(ticklabel* cs:1)},anchor=south west,rotate=-90},legend style={draw=none,fill=none,font=\sffamily\footnotesize,cells={anchor=west}}}}
 
@@ -216,27 +286,29 @@
 \let\polysection\section
 \newcommand{\nb}[1]{\pastille{#1}}
 % section avec inscription dans le fil de la séance
-\preto{\subsection}{\place{9\baselineskip}}
-\newcommand{\partie}[1]{\place{13\baselineskip}\section{#1}\addcontentsline{fil\laseance}{filsec}{\thesection\enspace #1}}
+\preto{\subsection}{\place{8\baselineskip}}
+\newcommand{\partie}[2][13\baselineskip]{\place{#1}\section{#2}\addcontentsline{fil\laseance}{filsec}{\thesection\enspace #2}}% [hauteur] : la place à garder sous le titre
 
 % \chapitre{titre}{clé du label}{page du site}{question}{objectifs}
 \newcommand{\chapitre}[5]{%
-  \clearpage\refstepcounter{chapter}\label{ch:#2}\setcounter{figure}{0}%
-  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}\addcontentsline{fil\laseance}{filchap}{Chapitre \thechapter\enspace\textperiodcentered\enspace #1}%
-  \markboth{Chapitre \thechapter\enspace·\enspace #1}{}\thispagestyle{plain}\hypertarget{chapitre-\thechapter}{}%
-  \noindent\begin{minipage}[t]{138mm}\vspace{0pt}\RaggedRight{\sffamily\large\color{gris}Chapitre \thechapter\par}\vskip1mm
+  \droite\refstepcounter{chapter}\label{ch:#2}\setcounter{figure}{0}%
+  \addcontentsline{toc}{chapter}{\protect\numberline{\thechapter}#1}\addcontentsline{fil\laseance}{filchap}{\dire{Chapitre}{Chapter} \thechapter\enspace\textperiodcentered\enspace #1}%
+  \markboth{\dire{Chapitre}{Chapter} \thechapter\enspace·\enspace #1}{}\thispagestyle{plain}\hypertarget{chapitre-\thechapter}{}%
+  \noindent\begin{minipage}[t]{138mm}\vspace{0pt}\RaggedRight{\sffamily\large\color{gris}\dire{Chapitre}{Chapter} \thechapter\par}\vskip1mm
   {\sansbold\fontsize{24}{28}\selectfont #1\par}\end{minipage}\hfill
-  \begin{minipage}[t]{26mm}\vspace{0pt}\RaggedLeft\qrcode[height=17mm]{\urlsite/mecencli/#3}\\[2pt]{\sffamily\fontsize{6.5}{7.6}\selectfont\color{gris}les figures interactives\par}\end{minipage}\par
+  \begin{minipage}[t]{26mm}\vspace{0pt}\RaggedLeft\qrcode[height=17mm]{\urlsite/mecencli/\dossier#3}\\[2pt]{\sffamily\fontsize{6.5}{7.6}\selectfont\color{gris}\dire{les figures interactives}{the interactive figures}\par}\end{minipage}\par
   \vskip3mm\hrule height .9pt\vskip3.5mm
   {\itshape #4\par}\vskip2.5mm
-  {\sffamily\bfseries Objectifs}\par\nobreak{\small\lineskiplimit=-3pt\setlength{\parskip}{0pt}#5}\vskip2mm}
+  {\sffamily\bfseries \dire{Objectifs}{Objectives}}\par\nobreak{\small\lineskiplimit=-3pt\setlength{\parskip}{0pt}#5}\vskip2mm}
 
 % chapitres non numérotés (avant-propos, annexes, TD)
-\newcommand{\hors}[2][]{\clearpage\phantomsection\addcontentsline{toc}{chapter}{#2}\markboth{#2}{}\thispagestyle{plain}%
+% \hors[sous-titre]{titre} : une partie sans numéro, qui commence à droite elle aussi ; \hors*, à la page suivante
+\newcommand{\hors}{\@ifstar{\clearpage\@hors}{\droite\@hors}}
+\newcommand{\@hors}[2][]{\phantomsection\addcontentsline{toc}{chapter}{#2}\markboth{#2}{}\thispagestyle{plain}%
   {\sansbold\fontsize{24}{28}\selectfont #2\par}\ifstrempty{#1}{}{\vskip2pt{\sffamily\color{gris}#1\par}}\vskip3mm\hrule height .9pt\vskip4mm}
 
 % --- table des matières ----------------------------------------------------------
-\titlecontents{chapter}[8mm]{\addvspace{10pt}\sffamily\bfseries}{\contentslabel[\thecontentslabel]{8mm}}{\hspace*{-8mm}}{\hfill\contentspage}[\vskip1pt]
+\titlecontents{chapter}[8mm]{\addvspace{8pt}\sffamily\bfseries}{\contentslabel[\thecontentslabel]{8mm}}{\hspace*{-8mm}}{\hfill\contentspage}[\vskip1pt]
 \titlecontents{section}[8mm]{\sffamily\small}{\contentslabel[\thecontentslabel]{8mm}\hspace*{2mm}}{\hspace*{2mm}}{\titlerule*[.7pc]{\color{gris}.}\contentspage}
 \titlecontents{subsection}[19mm]{\sffamily\footnotesize\color{gris}}{}{}{\titlerule*[.7pc]{.}\contentspage}
 
@@ -245,18 +317,22 @@
 \pagestyle{fancy}\fancyhf{}
 \renewcommand{\headrulewidth}{.4pt}\renewcommand{\headrule}{\color{filet}\hrule width\headwidth height\headrulewidth}
 \fancyhead[L]{\sffamily\footnotesize\color{gris}\leftmark}
-\fancyhead[R]{\sffamily\footnotesize\color{gris}MECENCLI · Mécanique des milieux continus}
-\fancyfoot[L]{\sffamily\footnotesize\color{gris}T. Lavigne · CC BY-NC-SA 4.0}
-\fancyfoot[R]{\sffamily\small\bfseries\thepage{\color{gris}\mdseries\footnotesize\ / \pageref{LastPage}}}
-\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[L]{\sffamily\footnotesize\color{gris}T. Lavigne · CC BY-NC-SA 4.0}\fancyfoot[R]{\sffamily\small\bfseries\thepage{\color{gris}\mdseries\footnotesize\ / \pageref{LastPage}}}}
+\fancyhead[R]{\sffamily\footnotesize\color{gris}MECENCLI · \dire{Mécanique des milieux continus}{Continuum mechanics}}
+% le numéro est du côté extérieur : à droite sur les pages impaires, à gauche sur les pages paires
+\newcommand{\@numpage}{\sffamily\small\bfseries\thepage{\color{gris}\mdseries\footnotesize\ / \pageref{LastPage}}}
+\newcommand{\@auteur}{\sffamily\footnotesize\color{gris}T. Lavigne · CC BY-NC-SA 4.0}
+\newcommand{\@pied}{\fancyfoot[L]{\ifodd\value{page}\@auteur\else\@numpage\fi}\fancyfoot[R]{\ifodd\value{page}\@numpage\else\@auteur\fi}}
+\@pied
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\@pied}
 % --- travaux dirigés ------------------------------------------------------------
+\newcommand{\nomtd}{\dire{TD}{Exercise}}
 \newcounter{tdnb}\newcounter{tdq}[tdnb]
-\newcommand{\td}[3]{\par\place{16\baselineskip}\addvspace{18pt}\refstepcounter{tdnb}\setcounter{tdq}{0}\phantomsection\label{td\thetdnb}\hypertarget{td-\thetdnb}{}%
-  \addcontentsline{toc}{section}{\protect\numberline{TD \thetdnb}#1}%
-  \hrule height .9pt\nobreak\vskip2mm\noindent{\sansbold\Large TD \thetdnb\enspace #1}\par\nobreak\vskip1pt{\sffamily\small\color{gris}#2\enspace\textperiodcentered\enspace #3}\par\nobreak\vskip5pt}
+\newcommand{\td}[3]{\par\place{12\baselineskip}\addvspace{18pt}\refstepcounter{tdnb}\setcounter{tdq}{0}\phantomsection\label{td\thetdnb}\hypertarget{td-\thetdnb}{}%
+  \addcontentsline{toc}{section}{\protect\numberline{\dire{TD}{Ex.} \thetdnb}#1}%
+  \hrule height .9pt\nobreak\vskip2mm\noindent{\sansbold\Large \nomtd\ \thetdnb\enspace #1}\par\nobreak\vskip1pt{\sffamily\small\color{gris}#2\enspace\textperiodcentered\enspace #3}\par\nobreak\vskip5pt}
 \newcommand{\corrige}[2]{\par\place{12\baselineskip}\addvspace{16pt}\phantomsection\label{cor#1}\hypertarget{corrige-#1}{}%
-  \addcontentsline{toc}{section}{\protect\numberline{TD #1}#2 : corrigé}%
-  \hrule height .9pt\nobreak\vskip2mm\noindent{\sansbold\Large TD #1\enspace #2}\enspace{\sffamily\small\color{gris}(énoncé p.~\pageref{td#1})}\par\nobreak\vskip4pt}
+  \addcontentsline{toc}{section}{\protect\numberline{\dire{TD}{Ex.} #1}#2\dire{ : corrigé}{: solution}}%
+  \hrule height .9pt\nobreak\vskip2mm\noindent{\sansbold\Large \nomtd\ #1\enspace #2}\enspace{\sffamily\small\color{gris}(\dire{énoncé}{statement} p.~\pageref{td#1})}\par\nobreak\vskip4pt}
 \newcommand{\etape}[1]{\par\place{5\baselineskip}\addvspace{8pt}{\sffamily\bfseries#1}\par\nobreak\vskip1pt}
 \newcommand{\tdqn}{\refstepcounter{tdq}\par\vskip3pt{\sffamily\bfseries\alph{tdq})}\enspace}
 \newcommand{\trou}[1][16mm]{\makebox[#1]{\color{gris}\dotfill}}

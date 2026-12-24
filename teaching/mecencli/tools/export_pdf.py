@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""PDF versions of the course, the problem sets and the slides.
+"""PDF versions of the problem sets and the slides.
 
-The French course notes are not made here: they are compiled with LaTeX (../poly/) before the render, and
-Quarto copies their PDF (../pdf/mecencli-cours-complet.pdf) to the site.
+The course notes, in French and in English, are not made here: they are compiled with LaTeX (../poly/) before
+the render, and Quarto copies their PDFs (../pdf/mecencli-cours-complet.pdf, mecencli-en-…) to the site.
 The other PDFs are printed from the rendered pages by Chrome (no LaTeX): formulas, colours and figures
 are those of the site. They go to <site>/teaching/mecencli/pdf/, where the « PDF » buttons
 (assets/parcours.js) and the « Télécharger en PDF » section of the home page look for them.
@@ -19,7 +19,7 @@ By hand, from the root of the repository:
     python3 teaching/mecencli/tools/export_pdf.py --reuse DIR  # copy the unchanged PDFs from DIR
 
 Needs Chrome, Chromium or Edge (131 or later for the page numbers), found automatically or given
-by the CHROME environment variable. The merged files (complete course, all problem sets) also need
+by the CHROME environment variable. The merged files (all problem sets) also need
 `pip install pypdf`; without it, they are skipped.
 """
 import functools, hashlib, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading
@@ -29,9 +29,6 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[3]
 SITE = Path(os.environ.get("SITE_DIR", REPO / "docs"))
 OUT = SITE / "teaching" / "mecencli" / "pdf"
-CHAPTERS = ["01-introduction", "02-contraintes", "03-deformations", "04-petites-transformations",
-            "05-probleme-mecanique", "06-comportement", "07-croissance-remodelage"]
-APPENDIX = ["annexe-outils-math", "glossaire"]
 TDS = ["td1-contraintes", "td2-deformations", "td3-petites-grandes", "td4-artere",
        "td5-identification", "td6-concentration"]
 
@@ -57,10 +54,6 @@ def jobs():
     """(name of the PDF, page to print)"""
     for lang, prefix in (("", "mecencli-"), ("en/", "mecencli-en-")):
         page = f"teaching/mecencli/{lang}"
-        if lang:                                 # French: the course notes of ../poly/
-            yield prefix + "accueil", page + "index.html?pdf=cours"
-            for p in CHAPTERS + APPENDIX:
-                yield prefix + p, page + p + ".html?pdf=cours"
         for t in TDS:
             yield prefix + t, page + f"entrainement/{t}.html?pdf=enonce"
             yield prefix + t + "-corrige", page + f"entrainement/{t}.html?pdf=corrige"
@@ -72,8 +65,6 @@ def merged():
     """(name of the PDF, its title, the PDFs it holds)"""
     for p, course, sets, sol in (("mecencli-", "Introduction à la mécanique des milieux continus", "TD, énoncés", "TD, corrigés"),
                                  ("mecencli-en-", "Introduction to Continuum Mechanics", "Problem sets", "Problem sets with solutions")):
-        if p != "mecencli-":
-            yield p + "cours-complet", course, [p + x for x in ["accueil"] + CHAPTERS + APPENDIX]
         yield p + "td-enonces", f"{course} — {sets}", [p + t for t in TDS]
         yield p + "td-corriges", f"{course} — {sol}", [p + t + "-corrige" for t in TDS]
 
@@ -149,8 +140,6 @@ def main():
         return name
 
     todo = [j for j in jobs() if j[0] not in kept and (not only or any(o in j[0] for o in only))]
-    missing = {p for name, _, parts in merged() if name not in kept for p in parts}
-    todo = [j for j in todo if not j[0].endswith("accueil") or j[0] in missing]
     print(f"{len(todo)} PDFs to print with {chrome}, {len(kept)} unchanged")
     with ThreadPoolExecutor(max_workers=max(2, min(4, os.cpu_count() or 2))) as pool:
         failed = [f for f in pool.map(print_page, todo) if f]
@@ -175,8 +164,6 @@ def main():
                 w.compress_identical_objects()
                 w.write(OUT / f"{name}.pdf")
                 print(f"  {name}.pdf  {len(w.pages)} pages")
-        for p in OUT.glob("*accueil.pdf"):           # only used as the first pages of the complete course
-            p.unlink()
         done = {n: k for n, k in key.items() if (OUT / f"{n}.pdf").exists() and n not in failed}
         (OUT / "manifest.json").write_text(json.dumps(done, indent=1))
     if failed:

@@ -48,7 +48,7 @@ Coupons par la pensée un objet chargé en deux morceaux, et isolons l'un d'eux.
 
 Avec une normale sortante, $\vect{T}\cdot\vect{n} > 0$ signifie que le morceau isolé est tiré vers l'extérieur (\ctr{traction}), et $\vect{T}\cdot\vect{n} < 0$ qu'il est poussé (\ccp{compression}).
 
-\begin{pasapas}{Matrice fois vecteur, et pourquoi la normale est unitaire}{}
+\begin{pasapas}{Produit matrice-vecteur, et pourquoi la normale est unitaire}{}
 Chaque composante du résultat est une \textbf{ligne} de la matrice « fois » la \textbf{colonne} du vecteur :
 \[
 \mat{\cma{\sigma_{xx}} & \cma{\sigma_{xy}} & \cma{\sigma_{xz}}\\ \cT{\sigma_{yx}} & \cT{\sigma_{yy}} & \cT{\sigma_{yz}}\\ \ctr{\sigma_{zx}} & \ctr{\sigma_{zy}} & \ctr{\sigma_{zz}}}
@@ -57,7 +57,7 @@ Chaque composante du résultat est une \textbf{ligne} de la matrice « fois » l
 \cT{\sigma_{yx}}\,\cn{n_x} + \cT{\sigma_{yy}}\,\cn{n_y} + \cT{\sigma_{yz}}\,\cn{n_z}\\
 \ctr{\sigma_{zx}}\,\cn{n_x} + \ctr{\sigma_{zy}}\,\cn{n_y} + \ctr{\sigma_{zz}}\,\cn{n_z}}
 \]
-\textbf{Pourquoi $\norm{\vect{n}} = 1$ ?} $\vect{n}$ n'indique qu'une \emph{direction} ; le résultat ne doit pas dépendre de sa longueur. Regardons la traction simple.
+\textbf{Pourquoi $\norm{\vect{n}} = 1$ ?} $\vect{n}$ n'indique qu'une \emph{direction} : sa longueur ne doit pas compter. En traction simple :
 \[
 \vect{n} = \vect{e}_x:\ \ \vect{T} = \mat{\sigma & 0\\ 0 & 0}\col{1\\0} = \sigma\,\vect{e}_x
 \qquad\text{mais}\qquad
@@ -66,11 +66,11 @@ Chaque composante du résultat est une \textbf{ligne} de la matrice « fois » l
 \end{pasapas}
 
 \subsection{Lire la matrice}
-Prenons un petit cube dont les faces sont normales aux axes, et calculons le vecteur contrainte sur chaque face.
+Prenons un petit cube, de faces normales aux axes, et calculons le vecteur contrainte sur chacune.
 
 \begin{pasapas}{Les faces d'un cube, une par une}{3 · Au tableau : colonnes}
 \begin{minipage}[c]{58mm}\centering
-\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-.46cm,-.38cm)},scale=2]
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-.46cm,-.38cm)},scale=1.7]
 \fill[mat](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;\fill[mat!60](0,1,0)--(0,1,1)--(1,1,1)--(1,1,0)--cycle;\fill[nor!18](1,0,0)--(1,0,1)--(1,1,1)--(1,1,0)--cycle;
 \draw[matl](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle(1,0,1)--(1,0,0)--(1,1,0)--(1,1,1)(1,1,0)--(0,1,0)--(0,1,1);
 \draw[tir](0,0,1)--(0,0,0)--(1,0,0)(0,0,0)--(0,1,0);
@@ -85,14 +85,13 @@ Prenons un petit cube dont les faces sont normales aux axes, et calculons le vec
 \begin{etapes}
 \item Face de normale $\vect{e}_x$ : on \textbf{extrait la première colonne}.
 \[ \vect{T}(\vect{e}_x) = \mat{\sigma_{xx} & \sigma_{xy} & \sigma_{xz}\\ \sigma_{yx} & \sigma_{yy} & \sigma_{yz}\\ \sigma_{zx} & \sigma_{zy} & \sigma_{zz}}\col{1\\0\\0} = \col{\cn{\sigma_{xx}}\\ \cci{\sigma_{yx}}\\ \cci{\sigma_{zx}}} \]
-\item $\cn{\sigma_{xx}}$ : partie \textbf{normale}, perpendiculaire à la face, notée $\sigma_n$.\\ $\cci{\sigma_{yx}}, \cci{\sigma_{zx}}$ : partie \textbf{tangentielle}, le \textbf{cisaillement} $\vect{\tau}$.
-\[ \vect{T}(\vect{e}_x) = \cn{\sigma_n}\,\vect{n} + \cci{\vect{\tau}} \]
-\item Face opposée, de normale $-\vect{e}_x$ :
-\[ \vect{T}(-\vect{e}_x) = \tens{\sigma}\cdot(-\vect{e}_x) = -\col{\sigma_{xx}\\ \sigma_{yx}\\ \sigma_{zx}} = -\vect{T}(\vect{e}_x) \]
-Le cube est tiré des deux côtés : les \textbf{forces} se compensent.
-\item De même, \ $\vect{T}(\vect{e}_y) = \col{\sigma_{xy}\\ \sigma_{yy}\\ \sigma_{zy}}$ (2\textsuperscript{e}~col.) et $\vect{T}(\vect{e}_z) = \col{\sigma_{xz}\\ \sigma_{yz}\\ \sigma_{zz}}$ (3\textsuperscript{e}~col.).
+\item $\cn{\sigma_{xx}}$ : partie \textbf{normale}, perpendiculaire à la face, notée $\sigma_n$.\\ $\cci{\sigma_{yx}}, \cci{\sigma_{zx}}$ : partie \textbf{tangentielle}, le \textbf{cisaillement} $\vect{\tau}$.\\ Donc $\vect{T}(\vect{e}_x) = \cn{\sigma_n}\,\vect{n} + \cci{\vect{\tau}}$.
 \end{etapes}
 \end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item Face opposée, de normale $-\vect{e}_x$ : $\ \vect{T}(-\vect{e}_x) = \tens{\sigma}\cdot(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$. Les \textbf{forces} se compensent.
+\item De même, \ $\vect{T}(\vect{e}_y) = \col{\sigma_{xy}\\ \sigma_{yy}\\ \sigma_{zy}}$ (2\textsuperscript{e}~col.) et $\vect{T}(\vect{e}_z) = \col{\sigma_{xz}\\ \sigma_{yz}\\ \sigma_{zz}}$ (3\textsuperscript{e}~col.).
+\end{etapes}
 \end{pasapas}
 
 \begin{essentiel}[Règle de lecture]
@@ -100,27 +99,26 @@ $\sigma_{ij}$ est la composante \textbf{selon} $\vect{e}_i$ du vecteur contraint
 \end{essentiel}
 
 \begin{fig}
-\begin{tikzpicture}[scale=1.05]
+\begin{tikzpicture}[scale=.95]
 \newcommand{\petitcube}{\draw[matl,fill=mat](0,0)rectangle(1,1);}
-\foreach \k/\lab/\t in {0/$\sigma_{xx}$/n,1/$\sigma_{yy}$/n,2/$\sigma_{xy}=\sigma_{yx}$/c}{
-\begin{scope}[shift={(3.9*\k,0)}]\petitcube\node at(.5,-.78){\lab};\end{scope}}
+\foreach \k in {0,1,2}{\begin{scope}[shift={(4.6*\k,0)}]\petitcube\end{scope}}
 \draw[vtr](1,.5)--(1.55,.5);\draw[vtr](0,.5)--(-.55,.5);
-\begin{scope}[shift={(3.9,0)}]\draw[vtr](.5,1)--(.5,1.55);\draw[vtr](.5,0)--(.5,-.5);\end{scope}
-\begin{scope}[shift={(7.8,0)}]\draw[vci](1.12,.1)--(1.12,.9);\draw[vci](-.12,.9)--(-.12,.1);\draw[vci](.1,1.12)--(.9,1.12);\draw[vci](.9,-.12)--(.1,-.12);\end{scope}
-\node[leg]at(.5,-1.2){normale sur la face $x$};\node[leg]at(4.4,-1.2){normale sur la face $y$};\node[leg]at(8.3,-1.2){cisaillement entre $x$ et $y$};
+\begin{scope}[shift={(4.6,0)}]\draw[vtr](.5,1)--(.5,1.55);\draw[vtr](.5,0)--(.5,-.5);\end{scope}
+\begin{scope}[shift={(9.2,0)}]\draw[vci](1.12,.1)--(1.12,.9);\draw[vci](-.12,.9)--(-.12,.1);\draw[vci](.1,1.12)--(.9,1.12);\draw[vci](.9,-.12)--(.1,-.12);\end{scope}
+\node[leg]at(.5,-.8){$\sigma_{xx}$ : normale sur la face $x$};\node[leg]at(5.1,-.8){$\sigma_{yy}$ : normale sur la face $y$};\node[leg]at(9.7,-.8){$\sigma_{xy} = \sigma_{yx}$ : cisaillement entre $x$ et $y$};
 \end{tikzpicture}
 \caption{Les trois composantes dans le plan. En 3D s'ajoutent $\sigma_{zz}$ (normale sur la face $z$), $\sigma_{xz}$ (cisaillement entre $x$ et $z$) et $\sigma_{yz}$ (entre $y$ et $z$).}
 \end{fig}
 
-\ecran{1}{3 · Ordres de grandeur}{De 10 kPa à 100 MPa}Une contrainte n'est \textbf{pas une force} : c'est elle, et non la force, que le matériau « ressent ». La même force de 4 kN dans un tendon de 70 mm² donne $4000/70 \approx 57$ MPa ; dans un tendon de 105 mm², $38$ MPa.
+\ecran{1}{3 · Ordres de grandeur}{De 10~kPa à 100~MPa}Une contrainte n'est \textbf{pas une force} : c'est elle, et non la force, que le matériau « ressent ». La même force de 4~kN dans un tendon de 70~mm² donne $4000/70 \approx 57$~MPa ; dans un tendon de 105~mm², $38$~MPa.
 
 \begin{fig}
-\begin{tikzpicture}[x=17mm,y=5.4mm]
+\begin{tikzpicture}[x=17mm,y=4.4mm]
 \foreach \d/\t in {4/10 kPa,5/100 kPa,6/1 MPa,7/10 MPa,8/100 MPa}{\draw[filet,line width=.5pt](\d,.6)--(\d,-4.7);\node[leg]at(\d,-5.2){\t};}
 \foreach \y/\t/\a/\b in {1/Appui prolongé sur la peau/4/4.48,2/Paroi de l'aorte/5/5.3,3/Tendon d'Achille en course/7.3/7.9}{\node[anchor=east,font=\sffamily\small]at(3.8,-\y){\t};\draw[fill=encre,draw=encre,rounded corners=1mm](\a,-\y-.2)rectangle(\b,-\y+.2);}
 \foreach \y/\t/\a in {0/Pression artérielle/4.2,4/Rupture de l'os cortical/8}{\node[anchor=east,font=\sffamily\small]at(3.8,-\y){\t};\fill[encre](\a,-\y)circle(1.1mm);}
 \end{tikzpicture}
-\caption{Ordres de grandeur (échelle logarithmique). La pression artérielle, 120 mmHg, vaut 16 kPa : la paroi de l'aorte est six à douze fois plus chargée que le sang qu'elle contient. Pourquoi ? Réponse avec la loi de Laplace.}
+\caption{Ordres de grandeur (échelle logarithmique). La pression artérielle, 120~mmHg, vaut 16~kPa : la paroi de l'aorte est six à douze fois plus chargée que le sang qu'elle contient. Pourquoi ? Réponse avec la loi de Laplace.}
 \end{fig}
 
 \subsection{Pourquoi la matrice est symétrique}
@@ -140,13 +138,14 @@ $\sigma_{ij}$ est la composante \textbf{selon} $\vect{e}_i$ du vecteur contraint
 \item Du cisaillement sur les faces $\pm x$ seulement : deux forces opposées mais \textbf{décalées}. Elles forment un \textbf{couple}, le cube tournerait.
 \item Force sur la face $+x$ (aire $\dd y\,\dd z$) : $\sigma_{yx}\,\dd y\,\dd z$, avec un bras de levier $\dd x/2$ autour de $O$. Pour les deux faces $\pm x$ :
 \[ 2\times\sigma_{yx}\,\dd y\,\dd z\times\frac{\dd x}{2} = \sigma_{yx}\,\dd x\,\dd y\,\dd z \]
-\item Force sur la face $+y$ (aire $\dd x\,\dd z$) : $\sigma_{xy}\,\dd x\,\dd z$, bras de levier $\dd y/2$, en sens \textbf{inverse}. Pour les deux faces $\pm y$ :
-\[ -\,2\times\sigma_{xy}\,\dd x\,\dd z\times\frac{\dd y}{2} = -\,\sigma_{xy}\,\dd x\,\dd y\,\dd z \]
-\item Somme des moments nulle, on simplifie par $\dd x\,\dd y\,\dd z$ :
-\[ \cci{\sigma_{yx}} - \ctr{\sigma_{xy}} = 0 \]
-\[ \cadre{\sigma_{xy} = \sigma_{yx}\qquad \sigma_{xz} = \sigma_{zx}\qquad \sigma_{yz} = \sigma_{zy}} \]
 \end{etapes}
 \end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item Force sur la face $+y$ (aire $\dd x\,\dd z$) : $\sigma_{xy}\,\dd x\,\dd z$, bras de levier $\dd y/2$, en sens \textbf{inverse}. Pour les deux faces $\pm y$ :
+\[ -\,2\times\sigma_{xy}\,\dd x\,\dd z\times\frac{\dd y}{2} = -\,\sigma_{xy}\,\dd x\,\dd y\,\dd z \]
+\item Somme des moments nulle, on simplifie par $\dd x\,\dd y\,\dd z$ : $\ \cci{\sigma_{yx}} - \ctr{\sigma_{xy}} = 0$. De même sur les autres faces :
+\[ \cadre{\sigma_{xy} = \sigma_{yx}\qquad \sigma_{xz} = \sigma_{zx}\qquad \sigma_{yz} = \sigma_{zy}} \]
+\end{etapes}
 \end{pasapas}
 
 $\tens{\sigma}$ n'a donc que \textbf{6 composantes indépendantes} : 3 contraintes normales et 3 cisaillements. Les contraintes normales n'interviennent pas dans ce bilan : leurs résultantes passent par $O$.
@@ -171,16 +170,21 @@ Quatre états simples reviennent dans tout le cours. Pour chacun, on calcule $\v
 \textbf{\nb{1} Traction simple} (un tendon tiré par son muscle)
 \[ \vect{T}(\vect{e}_x) = \mat{\sigma & 0\\ 0 & 0}\col{1\\0} = \col{\sigma\\0} \quad \vect{T}(\vect{e}_y) = \mat{\sigma & 0\\ 0 & 0}\col{0\\1} = \col{0\\0} \]
 Les faces latérales sont \textbf{libres}.
-
-\smallskip\textbf{\nb{2} Cisaillement pur} (une part de l'état de la peau du sacrum quand le patient glisse dans son lit)
-\[ \vect{T}(\vect{e}_x) = \mat{0 & \tau\\ \tau & 0}\col{1\\0} = \col{0\\ \tau} \quad \vect{T}(\vect{e}_y) = \mat{0 & \tau\\ \tau & 0}\col{0\\1} = \col{\tau\\0} \]
-$\vect{T}$ est \textbf{dans le plan} des faces.
 \end{minipage}\hfill
 \begin{minipage}[t]{70mm}\RaggedRight\setlength{\arraycolsep}{3.5pt}
 \textbf{\nb{3} Biaxial égal} (péricarde, peau étirée ; \mbox{$\sigma_{zz} = 0$})
 \[ \vect{T}(\vect{e}_x) = \mat{\sigma & 0\\ 0 & \sigma}\col{1\\0} = \col{\sigma\\0} \]
 \[ \vect{T}(\vect{e}_y) = \mat{\sigma & 0\\ 0 & \sigma}\col{0\\1} = \col{0\\ \sigma} \]
-\smallskip\textbf{\nb{4} Pression} (un fluide au repos ; à peu près, le noyau d'un disque intervertébral sain)
+\end{minipage}
+
+\smallskip
+\begin{minipage}[t]{90mm}\RaggedRight\setlength{\arraycolsep}{3.5pt}
+\textbf{\nb{2} Cisaillement pur} (une part de l'état de la peau du sacrum quand le patient glisse dans son lit)
+\[ \vect{T}(\vect{e}_x) = \mat{0 & \tau\\ \tau & 0}\col{1\\0} = \col{0\\ \tau} \quad \vect{T}(\vect{e}_y) = \mat{0 & \tau\\ \tau & 0}\col{0\\1} = \col{\tau\\0} \]
+$\vect{T}$ est \textbf{dans le plan} des faces.
+\end{minipage}\hfill
+\begin{minipage}[t]{70mm}\RaggedRight\setlength{\arraycolsep}{3.5pt}
+\textbf{\nb{4} Pression} (un fluide au repos ; à peu près, le noyau d'un disque intervertébral sain)
 \[ \vect{T}(\vect{n}) = -p\,\Id\cdot\vect{n} = -p\,\vect{n}\quad\text{pour \textbf{toute} facette} \]
 \end{minipage}
 \end{pasapas}
@@ -214,11 +218,13 @@ Les faces $x$ et $y$ n'ont rien de spécial : la matière, elle, peut casser le 
 Ici $\theta = 45°$ : $\quad \cn{\vect{n}} = \dfrac{1}{\sqrt2}\col{1\\1},\quad \cci{\vect{t}} = \dfrac{1}{\sqrt2}\col{-1\\1}$ \quad (unitaires).
 \item Le vecteur contrainte :
 \[ \cT{\vect{T}} = \mat{\sigma & 0\\ 0 & 0}\frac{1}{\sqrt2}\col{1\\1} = \frac{1}{\sqrt2}\col{\sigma\times 1 + 0\times 1\\ 0} = \frac{\sigma}{\sqrt2}\,\vect{e}_x \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
 \item On projette sur $\vect{n}$ et sur $\vect{t}$ :
 \[ \sigma_n = \vect{T}\cdot\vect{n} = \frac{\sigma}{\sqrt2}\times\frac{1}{\sqrt2} = \frac{\sigma}{2},\quad \tau = \vect{T}\cdot\vect{t} = \frac{\sigma}{\sqrt2}\times\Big(-\frac{1}{\sqrt2}\Big) = \cci{-\frac{\sigma}{2}} \]
 \item D'où \quad $\cadre{\vect{T} = \cn{\dfrac{\sigma}{2}}\,\vect{n}\;\cci{-\;\dfrac{\sigma}{2}}\,\vect{t}}$ \quad du cisaillement !
 \end{etapes}
-\end{minipage}
 
 \smallskip
 \textbf{Vérification par la force.} Une barre de section carrée $L\times L$ est tirée avec la force $F = \sigma L^2$. Coupe droite : aire $L^2$, contrainte $\sigma$. Coupe à 45° : l'aire est plus grande, $\sqrt2\,L\times L = \sqrt2\,L^2$, et la force transmise est la même :
@@ -317,21 +323,18 @@ Le cercle de Mohr représente, dans un plan $(\sigma_n, \tau)$, \textbf{toutes l
 \sigma_n = \vect{T}\cdot\vect{n} &= \sigma_{xx}\,c_\theta^2 + \sigma_{yy}\,s_\theta^2 + 2\,\sigma_{xy}\,s_\theta c_\theta \\
 \tau = \vect{T}\cdot\vect{t} &= (\sigma_{yy} - \sigma_{xx})\,s_\theta c_\theta + \sigma_{xy}\,(c_\theta^2 - s_\theta^2)
 \end{align*}
-\item On passe à l'angle double : $c_\theta^2 = \tfrac12(1 + \cos2\theta)$, $\ s_\theta^2 = \tfrac12(1 - \cos2\theta)$, $\ 2s_\theta c_\theta = \sin2\theta$. Deux nombres apparaissent, qui ne dépendent pas de la facette :
+\item On passe à l'angle double : $c_\theta^2 = \tfrac12(1 + \cos2\theta)$, $\ s_\theta^2 = \tfrac12(1 - \cos2\theta)$, $\ 2s_\theta c_\theta = \sin2\theta$. On pose
 \[ c = \frac{\sigma_{xx} + \sigma_{yy}}{2}\ \text{(la moyenne)}\qquad \Delta = \frac{\sigma_{xx} - \sigma_{yy}}{2}\ \text{(la demi-différence)} \]
-\begin{align*}
-\sigma_n - c &= \phantom{-}\Delta\cos2\theta + \sigma_{xy}\sin2\theta\\
-\tau &= -\Delta\sin2\theta + \sigma_{xy}\cos2\theta
-\end{align*}
-\item On élève au carré et on additionne. Les doubles produits $\pm2\Delta\,\sigma_{xy}\cos2\theta\sin2\theta$ se compensent, et $\cos^2 + \sin^2 = 1$ :
+\[ \sigma_n - c = \Delta\cos2\theta + \sigma_{xy}\sin2\theta,\qquad \tau = -\Delta\sin2\theta + \sigma_{xy}\cos2\theta \]
+\item On élève au carré et on additionne : les doubles produits se compensent, et $\cos^2 + \sin^2 = 1$.
 \[ (\sigma_n - c)^2 + \tau^2 = \Delta^2(\cos^2 2\theta + \sin^2 2\theta) + \sigma_{xy}^2(\sin^2 2\theta + \cos^2 2\theta) = \Delta^2 + \sigma_{xy}^2 \]
-\[ \cadre{(\sigma_n - c)^2 + \tau^2 = R^2,\qquad R = \sqrt{\Delta^2 + \sigma_{xy}^2}}\qquad\text{un cercle de centre $(c, 0)$ et de rayon $R$.} \]
+\[ \cadre{(\sigma_n - c)^2 + \tau^2 = R^2,\qquad R = \sqrt{\Delta^2 + \sigma_{xy}^2}}\qquad\text{un cercle fixe, de centre $(c, 0)$ et de rayon $R$.} \]
 \end{etapes}
 \end{pasapas}
 
 \begin{pasapas}{Tracer le cercle à la main}{4 · Au tableau : Mohr}
 \begin{minipage}[c]{88mm}\centering
-\begin{tikzpicture}[scale=.178]
+\begin{tikzpicture}[scale=.158]
 \draw[axe](-2,0)--(43,0)node[below=1pt]{$\sigma_n$};\draw[axe](0,-17)--(0,18)node[left]{$\tau$};\node[leg]at(-1.4,-1.6){0};
 \draw[marine,line width=1.2pt](20,0)circle(14.142);
 \coordinate(X)at(30,10);\coordinate(Y)at(10,-10);\coordinate(C)at(20,0);
@@ -347,12 +350,11 @@ Le cercle de Mohr représente, dans un plan $(\sigma_n, \tau)$, \textbf{toutes l
 \fill[cis](20,14.142)circle(.5)node[above=0pt]{\cci{$\tau = R$}};
 \end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{74mm}
-Exemple : $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$ kPa.
+Exemple : $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$~kPa.
 \begin{etapes}
 \item Face $\vect{e}_x$ : $\cn{X} = (\sigma_{xx},\,\sigma_{xy}) = (30, 10)$.
 \item Face $\vect{e}_y$ : $\ccp{Y} = (\sigma_{yy},\,-\sigma_{xy}) = (10, -10)$.\\ Le signe $-$ : sur cette face, $\vect{t} = -\vect{e}_x$.
-\item $XY$ est un \textbf{diamètre} :
-\[ c = \tfrac{30 + 10}{2} = 20,\quad R = \sqrt{10^2 + 10^2} \approx 14{,}1 \]
+\item $XY$ est un \textbf{diamètre} : $c = \tfrac{30 + 10}{2} = 20$,\\ et $R = \sqrt{10^2 + 10^2} \approx 14{,}1$.
 \item Sur l'axe, $\tau = 0$ : les contraintes principales
 \[ \ctr{\sigma_{I}} = c + R \approx 34{,}1,\quad \ctr{\sigma_{II}} = c - R \approx 5{,}9\ \text{kPa} \]
 \item $\tan2\theta_I = \tfrac{10}{10} = 1$ : $\ 2\theta_I = 45°$, $\ \theta_I = 22{,}5°$.
@@ -360,17 +362,17 @@ Exemple : $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$ kPa.
 \end{minipage}
 
 \smallskip
-Une facette tournée de $\theta = 30°$ : son point $Z$ a tourné de $60°$ \textbf{en sens inverse}. Vérification avec les formules : $\sigma_n = 20 + 10\cos60° + 10\sin60° \approx 33{,}7$ ; $\tau = -10\sin60° + 10\cos60° \approx -3{,}7$ kPa.
+Une facette tournée de $\theta = 30°$ : son point $Z$ a tourné de $60°$ \textbf{en sens inverse}. Vérification avec les formules : $\sigma_n = 20 + 10\cos60° + 10\sin60° \approx 33{,}7$ ; $\tau = -10\sin60° + 10\cos60° \approx -3{,}7$~kPa.
 \end{pasapas}
 
 \textbf{Le lire.} Deux facettes perpendiculaires sont diamétralement opposées. Le \textbf{centre} dit si l'état est plutôt de la traction ($c > 0$) ou de la compression ($c < 0$) ; le \textbf{rayon} mesure l'intensité du cisaillement dans le plan, maximal ($\tau = \pm R$) sur les facettes à 45° des directions principales.
 
 \subsection{En 3D : trois cercles}
-Rangeons les trois contraintes principales : $\sigma_1 \ge \sigma_2 \ge \sigma_3$. Toutes les facettes possibles tombent dans une zone limitée par \textbf{trois cercles}.
+Avec $\sigma_1 \ge \sigma_2 \ge \sigma_3$, toutes les facettes possibles tombent dans une zone limitée par \textbf{trois cercles}.
 
 \begin{pasapas}{Les trois cercles de Mohr}{4 · Au tableau : Mohr 3D}
-\begin{center}
-\begin{tikzpicture}[scale=.2]
+\begin{minipage}[c]{81mm}\centering
+\begin{tikzpicture}[scale=.125]
 \fill[matb](25,0)arc(0:180:22.5)--(-5,0)--(-5,0)arc(180:0:15)--cycle;\fill[matb](-20,0)arc(180:0:22.5)--(-5,0)arc(0:180:7.5)--cycle;
 \fill[white](25,0)arc(0:180:15)--cycle;\fill[white](-5,0)arc(0:180:7.5)--cycle;
 \draw[marine,line width=1.1pt](25,0)arc(0:180:22.5)(25,0)arc(0:180:15)(-5,0)arc(0:180:7.5);
@@ -378,17 +380,25 @@ Rangeons les trois contraintes principales : $\sigma_1 \ge \sigma_2 \ge \sigma_3
 \foreach \x/\n in {-20/3,-5/2,25/1}{\fill[trac](\x,0)circle(.5)node[below=2pt]{\ctr{$\sigma_{\n}$}};}\node[leg]at(.9,-1.7){0};
 \fill[cis](2.5,22.5)circle(.5);\draw[tir](2.5,22.5)--(33,22.5)node[right]{\cci{$\tau_{\max}$}};
 \draw[decorate,decoration={brace,amplitude=4pt,mirror},comp](-23,-4)--(-.3,-4)node[midway,below=4pt]{\ccp{compression}};\draw[decorate,decoration={brace,amplitude=4pt,mirror},trac](.3,-4)--(29,-4)node[midway,below=4pt]{\ctr{traction}};
-\draw[<->,cis,line width=.6pt](32,.3)--(32,22.2)node[midway,right]{\cci{cisaillement}};
-\end{tikzpicture}\end{center}
+\draw[<->,cis,line width=.6pt](32,.3)--(32,22.2)node[midway,below,sloped]{\cci{cisaillement}};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{84mm}
 \begin{etapes}
-\item Dans la base principale, $\vect{n} = (n_1, n_2, n_3)$ et $\vect{T} = (\sigma_1n_1,\ \sigma_2n_2,\ \sigma_3n_3)$. Trois relations :
-\[ \sum_i n_i^2 = 1\ \text{(unitaire)},\qquad \sum_i\sigma_i\,n_i^2 = \sigma_n\ (= \vect{T}\cdot\vect{n}),\qquad \sum_i\sigma_i^2\,n_i^2 = \sigma_n^2 + \tau^2\ (= \norm{\vect{T}}^2) \]
-\item On élimine $n_1$ et $n_2$ : on forme (3\textsuperscript{e}) $- (\sigma_1 + \sigma_2)\times$(2\textsuperscript{e}) $+\ \sigma_1\sigma_2\times$(1\textsuperscript{re}).
+\item Dans la base principale, $\vect{n} = (n_1, n_2, n_3)$ et $\vect{T} = (\sigma_1n_1,\,\sigma_2n_2,\,\sigma_3n_3)$ :
+\[\begin{aligned}
+\textbf{(a)}\quad & \sum_i n_i^2 = 1 && \text{($\vect{n}$ est unitaire)}\\
+\textbf{(b)}\quad & \sum_i\sigma_i\,n_i^2 = \sigma_n && \text{($= \vect{T}\cdot\vect{n}$)}\\
+\textbf{(c)}\quad & \sum_i\sigma_i^2\,n_i^2 = \sigma_n^2 + \tau^2 && \text{($= \norm{\vect{T}}^2$)}
+\end{aligned}\]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=2]
+\item Pour éliminer $n_1$ et $n_2$, on combine ces trois égalités : \ \textbf{(c)} $-\ (\sigma_1 + \sigma_2)\times$\textbf{(b)} $+\ \sigma_1\sigma_2\times$\textbf{(a)}. Les membres de gauche et de droite deviennent
 \begin{align*}
-\text{à droite : } & \sigma_n^2 + \tau^2 - (\sigma_1 + \sigma_2)\,\sigma_n + \sigma_1\sigma_2 = \tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)\\
-\text{à gauche : } & \sum_i\big[\sigma_i^2 - (\sigma_1 + \sigma_2)\sigma_i + \sigma_1\sigma_2\big]n_i^2 = \sum_i(\sigma_i - \sigma_1)(\sigma_i - \sigma_2)\,n_i^2 = (\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)\,n_3^2
+\text{gauche : } & \sum_i\big[\sigma_i^2 - (\sigma_1 + \sigma_2)\sigma_i + \sigma_1\sigma_2\big]n_i^2 = \sum_i(\sigma_i - \sigma_1)(\sigma_i - \sigma_2)\,n_i^2 = (\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)\,n_3^2\\
+\text{droite : } & \sigma_n^2 + \tau^2 - (\sigma_1 + \sigma_2)\,\sigma_n + \sigma_1\sigma_2 = \tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)
 \end{align*}
-car les termes $i = 1$ et $i = 2$ sont nuls. D'où
+À gauche, les termes $i = 1$ et $i = 2$ sont nuls : il ne reste que $n_3$. D'où
 \[ n_3^2 = \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)}\;\ge 0 \]
 \item Le dénominateur est positif (deux facteurs négatifs), donc le numérateur aussi. Or
 \[ \tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2) = \Big(\sigma_n - \frac{\sigma_1 + \sigma_2}{2}\Big)^2 + \tau^2 - \Big(\frac{\sigma_1 - \sigma_2}{2}\Big)^2 \ge 0 \]
@@ -400,7 +410,7 @@ le point est \textbf{à l'extérieur} du cercle construit sur $[\sigma_2, \sigma
 
 Les bords de la zone correspondent aux facettes qui \textbf{contiennent} une direction principale ; les facettes perpendiculaires au plan $(x,y)$, qui contiennent $\vect{e}_z$, redonnent le cercle du plan. Si deux contraintes principales sont égales, un petit cercle se réduit à un point ; sous une pression pure, toute la zone se réduit à un point.
 
-\textbf{Attention en contraintes planes.} Pour l'exemple précédent, $\sigma_I \approx 34$, $\sigma_{II} \approx 6$ et $\sigma_{III} = 0$ kPa : le grand cercle est construit sur $[0, 34]$, donc $\tau_{\max} \approx 17$ kPa, et non $R \approx 14$ kPa. Les \textbf{critères de rupture} comparent ces grandeurs (traction maximale, cisaillement maximal) à ce que le matériau supporte.
+\textbf{Attention en contraintes planes.} Pour l'exemple précédent, $\sigma_I \approx 34$, $\sigma_{II} \approx 6$ et $\sigma_{III} = 0$~kPa : le grand cercle est construit sur $[0, 34]$, donc $\tau_{\max} \approx 17$~kPa, et non $R \approx 14$~kPa. Les \textbf{critères de rupture} comparent ces grandeurs (traction maximale, cisaillement maximal) à ce que le matériau supporte.
 
 \question{En traction simple selon $x$, y a-t-il du cisaillement dans le matériau ?}
 \question{Dans la base principale, que valent les termes hors diagonale de $\tens{\sigma}$ ?}
@@ -433,7 +443,7 @@ Pourquoi la paroi de l'aorte est-elle bien plus chargée que le sang qu'elle con
 
 \begin{pasapas}{La loi de Laplace}{5 · Au tableau : Laplace}\label{tab:laplace}
 \begin{minipage}[c]{62mm}\centering
-\begin{tikzpicture}[scale=.92]
+\begin{tikzpicture}[scale=.86]
 \fill[mat](2.6,0)arc(0:180:2.6)--(-2,0)arc(180:0:2)--cycle;\draw[matl](2.6,0)arc(0:180:2.6)(2,0)arc(0:180:2)(2,0)--(2.6,0)(-2,0)--(-2.6,0);
 \draw[tir](-3.1,0)--(3.1,0);
 \foreach \a in {15,40,65,90,115,140,165}\draw[vT](\a:1.35)--(\a:1.95);\node[text=vT]at(0,.95){$p$};
@@ -445,18 +455,19 @@ Pourquoi la paroi de l'aorte est-elle bien plus chargée que le sang qu'elle con
 \begin{minipage}[c]{102mm}
 Tube d'axe $z$, rayon intérieur $r_i$, épaisseur $h \ll r_i$, longueur $L$.
 \begin{etapes}
-\item On coupe par un plan contenant l'axe et on isole la \textbf{moitié supérieure}.
-\item \cT{Le sang pousse.} Sur l'élément d'arc $r_i\,\dd\theta$, la force est $p\,r_i\,\dd\theta\,L$, selon $\vect{e}_r$. Sa composante verticale est $p\,\sin\theta\,r_i\,\dd\theta\,L$ ; les composantes horizontales s'annulent deux à deux.
+\item On coupe selon l'axe et on isole la \textbf{moitié supérieure}.
+\item \cT{Le sang pousse.} Sur l'élément d'arc $r_i\,\dd\theta$, la force est $p\,r_i\,\dd\theta\,L$, selon $\vect{e}_r$. Sa composante verticale est $p\,\sin\theta\,r_i\,\dd\theta\,L$ ; les horizontales s'annulent.
 \[ \int_0^\pi p\,\sin\theta\;r_i\,L\,\dd\theta = p\,r_i\,L\,\big[-\cos\theta\big]_0^\pi = \cT{p\times 2r_i\times L} \]
-\item \ctr{Les deux coupes retiennent.} Chacune a l'aire $h\,L$ : $\ \ctr{2\,\sigma_{\theta\theta}\,h\,L}$.
-\item Équilibre vertical : $\ 2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L$
-\[ \cadre{\sigma_{\theta\theta} \approx \frac{p\,r_i}{h}} \]
 \end{etapes}
 \end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item \ctr{Les deux coupes retiennent.} Chacune a l'aire $h\,L$ : $\ \ctr{2\,\sigma_{\theta\theta}\,h\,L}$.
+\item Équilibre vertical : $\ 2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L$, \ d'où\quad $\cadre{\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}}$
+\end{etapes}
 
 \smallskip
-\textbf{Aorte} : $p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm : $\ \sigma_{\theta\theta} \approx 16\times\dfrac{12}{2} = 96$ kPa, \textbf{six fois la pression}.\\[3pt]
-\textbf{Anévrisme} : $r_i = 25$ mm, $h = 1{,}5$ mm : $\ \sigma_{\theta\theta} \approx 16\times\dfrac{25}{1{,}5} \approx 267$ kPa.
+\textbf{Aorte} : $p = 16$~kPa, $r_i = 12$~mm, $h = 2$~mm : $\ \sigma_{\theta\theta} \approx 16\times\dfrac{12}{2} = 96$~kPa, \textbf{six fois la pression}.\\[3pt]
+\textbf{Anévrisme} : $r_i = 25$~mm, $h = 1{,}5$~mm : $\ \sigma_{\theta\theta} \approx 16\times\dfrac{25}{1{,}5} \approx 267$~kPa.
 \end{pasapas}
 
 C'est un pur bilan d'équilibre : le résultat \textbf{ne dépend pas du matériau}. La résultante de pression se lit sans intégrale : la pression « voit » la projection du demi-cylindre, un rectangle de largeur $2r_i$ et de longueur $L$. Quand le rayon augmente et que la paroi s'amincit, la contrainte augmente, ce qui favorise une dilatation supplémentaire : c'est l'un des mécanismes de l'anévrisme.
@@ -470,12 +481,12 @@ avec $\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r$, $\ \sigma_{\th
 
 \begin{figlarge}
 \includegraphics[width=168mm]{figures/carte-artere.pdf}
-\caption{Le même état de contrainte, trois cartes (tube épais, solution de Lamé, $r_i = 12$ mm, $h = 2$ mm). La paroi est tendue dans le sens circonférentiel (89 à 105 kPa, la moyenne est donnée par Laplace) et comprimée radialement ($-16$ à 0 kPa). La carte de $\sigma_{xx}$ ($x$ horizontal) n'est plus la même tout autour, alors que l'état, lui, l'est : en haut, $x$ est la direction circonférentielle ; à droite, c'est la direction radiale.}
+\caption{Le même état de contrainte, trois cartes (tube épais, solution de Lamé, $r_i = 12$~mm, $h = 2$~mm). La paroi est tendue dans le sens circonférentiel (89 à 105~kPa, la moyenne est donnée par Laplace) et comprimée radialement ($-16$ à 0~kPa). La carte de $\sigma_{xx}$ ($x$ horizontal) n'est plus la même tout autour, alors que l'état, lui, l'est : en haut, $x$ est la direction circonférentielle ; à droite, c'est la direction radiale.}
 \end{figlarge}
 
 \begin{figlarge}
 \includegraphics[width=166mm]{figures/carte-trou.pdf}
-\caption{Plaque percée d'un trou de rayon $a = 2$ mm, tirée à 20 MPa (solution de Kirsch). Les directions principales contournent le trou et la contrainte est \textbf{triplée} sur ses flancs. L'effet est intense mais local : à un rayon du bord, il ne reste que 22\,\% de surcontrainte.}
+\caption{Plaque percée d'un trou de rayon $a = 2$~mm, tirée à 20~MPa (solution de Kirsch). Les directions principales contournent le trou et la contrainte est \textbf{triplée} sur ses flancs. L'effet est intense mais local : à un rayon du bord, il ne reste que 22\,\% de surcontrainte.}
 \end{figlarge}
 
 \place{100mm}\subsection{L'équilibre local}
@@ -501,7 +512,7 @@ Petit pavé : volume $\dd V = \dd x\,\dd y\,\dd z$, masse $\rho\,\dd V$.
 \item \textbf{Faces $\pm y$}, d'aire $\dd x\,\dd z$ : $\ \cci{\dpart{\sigma_{xy}}{y}}\,\dd V$ ;\quad \textbf{faces $\pm z$} : $\ \cci{\dpart{\sigma_{xz}}{z}}\,\dd V$.
 \end{etapes}
 \end{minipage}
-\begin{etapes}[start=4]
+\begin{etapes}[beginpenalty=0,start=4]
 \item On additionne et on divise par $\dd V$ : $\displaystyle\quad \rho\,a_x = f_x + \dpart{\sigma_{xx}}{x} + \dpart{\sigma_{xy}}{y} + \dpart{\sigma_{xz}}{z}$, et de même selon $y$ et $z$.
 \item La somme de dérivées est la première ligne de la \textbf{divergence} de $\tens{\sigma}$ :
 \[ \cadre{\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}}\qquad\text{et, à l'équilibre statique,}\qquad \dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0} . \]
@@ -511,11 +522,11 @@ Petit pavé : volume $\dd V = \dd x\,\dd y\,\dd z$, masse $\rho\,\dd V$.
 C'est l'équivalent de Newton pour un milieu continu ; il fait partie du \textbf{problème mécanique} (chapitre~\ref{ch:probleme}). Un état homogène, sans force de volume, est automatiquement à l'équilibre : toutes les dérivées sont nulles.
 
 \question{Deux artères, même pression : l'une a un rayon deux fois plus grand, à épaisseur égale. Laquelle a la paroi la plus sollicitée ?}
-\question{\ecran{1}{Question}{Von Mises sous pression uniforme}Un tissu est soumis à une \textbf{pression uniforme} de 30 kPa. Que vaut sa contrainte de von Mises ?}
-\begin{choix}\item 30 kPa\item $-30$ kPa\item 0\end{choix}
+\question{\ecran{1}{Question}{Von Mises sous pression uniforme}Un tissu est soumis à une \textbf{pression uniforme} de 30~kPa. Que vaut sa contrainte de von Mises ?}
+\begin{choix}\item 30~kPa\item $-30$~kPa\item 0\end{choix}
 
 % ===========================================================================
-\place{85mm}\partie{À retenir et réponses}
+\partie[76mm]{À retenir et réponses}
 \ecranmuet{1}{À retenir}{Le résumé}%
 \begin{essentiel}[À retenir]
 \begin{itemize}
@@ -529,12 +540,12 @@ C'est l'équivalent de Newton pour un milieu continu ; il fait partie du \textbf
 \end{essentiel}
 
 \begin{reponses}
-\reponse{1}{\textbf{La force selon $y$ sur la face de normale $\vect{e}_x$.} Ligne = direction de la force, colonne = face. Par symétrie, $\sigma_{yx} = \sigma_{xy}$ : les deux premières réponses ont la même valeur, mais pas la même lecture.}
+\reponse{1}{\textbf{La force selon $y$ sur la face de normale $\vect{e}_x$.} La ligne donne la direction de la force, la colonne donne la face. Par symétrie, $\sigma_{yx} = \sigma_{xy}$ : les deux premières réponses ont la même valeur, mais pas la même lecture.}
 \reponse{2}{\textbf{Non.} Il faut un effort opposé sur la face de gauche (équilibre des forces) \emph{et} des cisaillements sur les faces du haut et du bas (équilibre des moments).}
 \reponse{3}{Pas sur les faces normales aux axes, mais \textbf{oui} sur les facettes inclinées : à 45°, $|\tau| = \sigma/2$, le maximum.}
 \reponse{4}{\textbf{Zéro.} Les facettes principales ne portent qu'une contrainte normale ; les contraintes principales sont sur la diagonale.}
 \reponse{5}{\textbf{La plus grosse} : $\sigma_{\theta\theta} \approx p\,r_i/h$ est deux fois plus grande. C'est l'un des mécanismes qui font qu'un anévrisme, une fois formé, continue de se dilater, avec l'affaiblissement de la paroi elle-même (élastine et collagène dégradés).}
-\reponse{6}{\textbf{Zéro} : les trois contraintes principales valent $-30$ kPa, tous les écarts sont nuls. Le tissu est pourtant comprimé : il faut aussi regarder les contraintes principales.}
+\reponse{6}{\textbf{Zéro} : les trois contraintes principales valent $-30$~kPa, tous les écarts sont nuls. Le tissu est pourtant comprimé : il faut aussi regarder les contraintes principales.}
 \suite{\textbf{Pour s'entraîner :} TD 1 (le tendon d'Achille, p.~\pageref{td1}) ; TD 4 (l'artère sous pression, p.~\pageref{td4}).}
 \end{reponses}
 \notes

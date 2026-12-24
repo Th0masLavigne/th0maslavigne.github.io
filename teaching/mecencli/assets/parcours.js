@@ -4,9 +4,9 @@
    1. Chapters 01 → 07: a row of seven small pictures under the title
       (images/cartes/1.svg …), the current one highlighted.
       New chapter → add a line to CH and a picture N.svg.
-   2. « PDF » button next to the title. French chapters: the course notes
-      ../pdf/mecencli-cours-complet.pdf (LaTeX, see ../poly/), opened at the
-      right chapter (POLY). English chapters and problem sets:
+   2. « PDF » button next to the title. Chapters: the course notes
+      ../pdf/mecencli-cours-complet.pdf or mecencli-en-cours-complet.pdf
+      (LaTeX, see ../poly/), opened at the right chapter (POLY). Problem sets:
       ../pdf/mecencli-….pdf, made by tools/export_pdf.py when the site is
       published. When the file does not exist (local preview), the print window of the browser opens
       instead: « Save as PDF » gives nearly the same document.
@@ -27,7 +27,7 @@
     ["06-comportement", "Comportement", "Constitutive laws"],
     ["07-croissance-remodelage", "Croissance", "Growth"]
   ];
-  // French chapters: where they are in the course notes (pdf/mecencli-cours-complet.pdf, made in ../poly/)
+  // where the chapters are in the course notes (pdf/mecencli-cours-complet.pdf, made in ../poly/)
   const POLY = { an: "maths", gl: "glossaire" };
   CH.forEach(function (c, i) { POLY[c[0].slice(0, 2)] = "chapitre-" + (i + 1); });
   const SITE = "https://th0maslavigne.github.io/teaching/mecencli/";
@@ -67,10 +67,10 @@
     return a;
   }
   function polyLink() {
-    const a = el("a", "bouton-pdf", "PDF du cours");
-    a.href = root + "pdf/mecencli-cours-complet.pdf#nameddest=" + (POLY[page.slice(0, 2)] || "chapitre-1");
+    const a = el("a", "bouton-pdf", T("PDF du cours", "Course PDF"));
+    a.href = root + "pdf/mecencli-" + (isEn ? "en-" : "") + "cours-complet.pdf#nameddest=" + (POLY[page.slice(0, 2)] || "chapitre-1");
     a.target = "_blank"; a.rel = "noopener";
-    a.title = "Polycopié : tout le cours, avec les calculs détaillés pas à pas";
+    a.title = T("Polycopié : tout le cours, avec les calculs détaillés pas à pas", "Course notes: the whole course, with the calculations step by step");
     return a;
   }
   function fallback(a) {
@@ -95,7 +95,7 @@
       if (isTd) {
         box.appendChild(pdfLink(page, T("PDF énoncé", "PDF problem set")));
         box.appendChild(pdfLink(page + "-corrige", T("PDF corrigé", "PDF with solutions")));
-      } else box.appendChild(isEn ? pdfLink(page, "PDF") : polyLink());
+      } else box.appendChild(polyLink());
       header.querySelector("h1.title").insertAdjacentElement("afterend", box);
     }
     document.querySelectorAll('.bouton-pdf, .telecharger a[href*="pdf/"]').forEach(fallback);

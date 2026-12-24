@@ -1,0 +1,60 @@
+% !TEX root = ../../poly-en.tex
+\thispagestyle{empty}\noindent
+\begin{tikzpicture}[remember picture,overlay]
+\node[anchor=north west,font=\sansbold\fontsize{34}{41}\selectfont,align=flush left,text width=165mm]at([xshift=21mm,yshift=-34mm]current page.north west){Introduction to\\Continuum Mechanics};
+\draw[encre,line width=1.2pt]([xshift=21mm,yshift=-68mm]current page.north west)--++(168mm,0);
+\node[anchor=north west,text=gris,font=\sffamily\Large,align=flush left,text width=160mm]at([xshift=21mm,yshift=-72mm]current page.north west){Stresses, strains and the behaviour of tissues};
+\begin{scope}[shift={(current page.center)},yshift=-14mm,x=8.6mm,y=8.6mm,>={Stealth[length=3.6mm,width=2.7mm]}]
+% la même patate que dans tout le cours : charges, coupure, facette, n et T
+\draw[encre,line width=1pt,fill=mat]plot[smooth cycle,tension=.8]coordinates{(-6.6,-1.0)(-5.4,2.9)(-1.6,4.3)(3.0,3.8)(6.4,1.8)(6.2,-2.0)(2.8,-3.9)(-3.4,-3.7)};
+\draw[encre,line width=.8pt,dashed](1.05,4.25)--(-.35,-4.05);
+\foreach \x/\y/\a in {-6.35/.9/174,-5.6/2.6/150,-5.9/-2.3/206}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.35);
+\foreach \x/\y/\a in {6.45/1.1/12,6.6/-.4/0,6.25/-1.9/-14}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.5);
+\begin{scope}[shift={(.32,-.1)},rotate=-9.6]\fill[encre](-.07,-.75)rectangle(.07,.75);
+\draw[->,encre,line width=1.3pt](0,0)--(2.2,0)node[below=2pt]{\LARGE$\vect{n}$};
+\draw[->,accent,line width=2pt](0,0)--(38:3.0)node[above=1pt,text=accent]{\LARGE$\vect{T} = \tens{\sigma}\cdot\vect{n}$};\end{scope}
+\end{scope}
+\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20mm,yshift=26mm]current page.south west){\textbf{MECENCLI course notes}\\[2pt]Clinical track, École polytechnique\\[7pt]Thomas Lavigne};
+\node[anchor=south east,inner sep=0pt]at([xshift=-21mm,yshift=27mm]current page.south east){\qrcode[height=22mm]{\urlsite/mecencli/en/index.html}};
+\node[anchor=south east,text=gris,font=\sffamily\small,align=right]at([xshift=-47mm,yshift=26mm]current page.south east){online: interactive figures,\\digital lab and solved exercises};
+\end{tikzpicture}
+
+\hors*{How to read this document}
+This document presents the basics of continuum mechanics, applied to living tissues. Each notion is introduced before it is used, and the mathematical tools needed are recalled page~\pageref{maths}. Its seven chapters correspond to those of the website, where the figures are interactive. Here, diagrams replace them, to be read or redrawn by hand.
+
+\begin{description}[font=\sffamily\bfseries,leftmargin=32mm,style=sameline,labelsep=2mm,itemsep=3pt]
+\item[\nompasapas\ 2.4] Between two rules, a calculation or a construction \textbf{in detail}. Steps \nb{1}, \nb{2}, \nb{3} are worth redoing yourself, on a sheet of paper.
+\item[Frame] The results to \textbf{remember}.
+\item[Case study] Gives the example of an \textbf{artery}, pressurised at each heartbeat.
+\item[Caution] Classic mistakes and the limits of the models.
+\item[Going further] In small print, gives additional information.
+\item[Q2.3] A question to check your understanding. The answers are at the end of the chapter.
+\end{description}
+
+The six exercises (page~\pageref{enonces}) and their solutions apply the chapters to real cases.
+
+In the diagrams, black draws the object and colour shows the quantity of interest: a force, a stress, a displacement.
+
+\subsection*{Notation}
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\makebox[\linewidth][l]{%
+\begin{tabular}{@{}p{56mm}p{36mm}p{67mm}@{}}\toprule
+\textbf{Object} & \textbf{Notation} & \textbf{Example}\\\midrule
+Scalar & plain letter & $J$, $\lambda$\\
+Vector & arrow & $\vect{n}$, $\vect{T}$, $\vect{u}$\\
+Second-order tensor ($3\times3$ matrix) & double underline & $\tens{\sigma}$, $\tens{F}$, $\tens{C}$\\
+Component & subscripts & $\sigma_{xy}$: row $x$, column $y$\\
+Transpose & superscript on the left & $\trans{\tens{F}}$\\
+Identity & $\Id$ & $\diag(1, 1, 1)$\\
+Reference / current configuration & upper case / lower case & $\vect{X}$, $\vect{E}_x$ / $\vect{x}$, $\vect{e}_x$\\
+Angles & $\theta$, $\gamma$ & $\theta$: orientation of a facet, polar coordinate; $\gamma$: shear angle\\
+Acceleration & $\vect{a}$ & $\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}$\\\bottomrule
+\end{tabular}}\end{center}
+
+\clearpage\phantomsection\markboth{Contents}{}\thispagestyle{plain}
+{\sansbold\fontsize{24}{28}\selectfont Contents\par}\vskip3mm\hrule height .9pt\vskip2mm
+{\makeatletter\setlength{\parskip}{0pt}\lineskiplimit=-3pt\@starttoc{toc}\makeatother}
+
+\vskip18pt
+\subsection*{Credits and licence}
+{\small This course builds on the MECENCLI course of \textbf{Jean-Marc Allain} (Solid Mechanics Laboratory, École polytechnique), from which it takes its outline. Figures redrawn from a publication, or reused under a free licence, give their source in their caption. The aorta, the femur, the tissue sections and the collagen fibres are \textbf{computer-generated images}, made for this course: neither photographs nor images of patients. The shapes of the skeleton, kidneys and vessels are adapted from BodyParts3D 4.0, © The Database Center for Life Science, CC BY 4.0. Unless otherwise noted, this document is licensed under \textbf{CC BY-NC-SA 4.0}: you may reuse and adapt it, for non-commercial purposes, giving credit to the author and sharing your adaptations under the same licence.\par}
+

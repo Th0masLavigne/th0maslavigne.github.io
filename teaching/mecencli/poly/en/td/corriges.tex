@@ -1,0 +1,95 @@
+% !TEX root = ../../poly-en.tex
+\hors{Solutions to the exercises}\label{corriges}The expected results are in \textbf{bold}.
+\corrige{1}{The Achilles tendon}
+\etape{1. Force or stress?}
+\rtd{a} We cannot conclude without knowing the cross-section: the material “feels” the force \textbf{per unit area}. A thicker tendon spreads the force over more fibres, and there is no reason why the cross-section should grow exactly like the weight.
+\rtd{b} $\sigma = \dfrac{4000\ \text{N}}{70\ \text{mm}^2} \approx \mathbf{57}$~\textbf{MPa}, about 3,500 times arterial pressure. Tendon is a very strong material.
+\etape{2. The stress tensor}
+\rtd{c} $\tens{\sigma} = \mat{\sigma & 0\\ 0 & 0}$. Only the facet of normal $\vect{e}_x$ is loaded, and normally. The lateral faces are free: $\vect{T}(\vect{e}_y) = \vect{0}$, so the second column is zero and, by symmetry, $\sigma_{yx} = 0$.
+\etape{3. A facet inclined at 45°}
+\rtd{d} $\vect{T} = \mat{\sigma & 0\\ 0 & 0}\dfrac{1}{\sqrt2}\col{1\\1} = \dfrac{\sigma}{\sqrt2}\,\vect{e}_x$, so $\sigma_n = \vect{T}\cdot\vect{n} = \dfrac{\sigma}{2}$ and $\tau = \vect{T}\cdot\vect{t} = -\dfrac{\sigma}{2}$: $\ \sigma_n = |\tau| \approx \mathbf{28.6}$~\textbf{MPa}.
+\rtd{e} Mohr's circle for uniaxial tension: centre $\sigma/2$, radius $\sigma/2$. The maximum shear stress is the radius, reached on \textbf{the facets at 45° to the axis}. On the straight section and on the facets parallel to the axis, $\tau = 0$: these are the principal directions.
+\etape{4. Should we worry?}
+\rtd{f} In uniaxial tension $\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma \approx 57$~MPa, and $100/57 \approx \mathbf{1.75}$. This is low: a few harder steps, or a weakened tendon, are enough to come close to failure; and \textbf{fatigue} (thousands of cycles) builds up microdamage. But it is only an order of magnitude. Here we compare a tension \emph{along the fibres} with a strength also measured along the fibres: this is legitimate because the load is aligned with them, not because von Mises would be a failure criterion for tendon.
+\rtd{g} $\sigma = 4000/105 \approx 38$~MPa: the stress is lower, but \textbf{we cannot conclude} without knowing the strength of the material, probably reduced since the collagen is disorganised.
+\etape{5. A general stress state}
+\rtd{h} $\sigma_{I,II} = \dfrac{30 + 10}{2} \pm \sqrt{\Big(\dfrac{30 - 10}{2}\Big)^2 + 10^2} = 20 \pm \sqrt{200} = 20 \pm 14.14$, that is $\sigma_I \approx \mathbf{34.1}$ and $\sigma_{II} \approx \mathbf{5.9}$~kPa. $\tan2\theta_I = \dfrac{2\times10}{30 - 10} = 1$, so $\theta_I = \mathbf{22.5°}$. With $\sigma_{III} = 0$:
+\[ \sigma_{VM} = \sqrt{\sigma_I^2 - \sigma_I\sigma_{II} + \sigma_{II}^2} = \sqrt{1165.7 - 200 + 34.3} = \sqrt{1000} \approx \mathbf{31.6}\ \text{\textbf{kPa}} . \]
+\rtd{i} $\sigma_{zz} = 0$ is also a principal stress, and the smallest of the three: $\tau_{\max} = \tfrac12(34.1 - 0) \approx \mathbf{17.1}$~\textbf{kPa}, on facets at 45° between $\vect{E}_I$ and $\vect{e}_z$. It is not $\tfrac12(\sigma_I - \sigma_{II}) \approx 14.1$~kPa, which is only the maximum \emph{in the plane}.
+\rtd{j} \textbf{Yes}: the facets of normals $\vect{E}_I$ and $\vect{E}_{II}$ (and $\vect{e}_z$). $\sigma_{xy}\neq0$ only says that $(\vect{e}_x, \vect{e}_y)$ is not the principal basis.
+
+\corrige{2}{A patch of skin tracked by three markers}
+\etape{1. The displacement}
+\rtd{a} $\vect{u}_A = (2, 1)$, $\norm{\vect{u}_A} = \sqrt{2^2 + 1^2} \approx \mathbf{2.24}$~\textbf{mm}. We cannot conclude anything: it may be a mere translation or a rotation. We must compare the \textbf{gaps} between neighbouring points.
+\etape{2. The deformation gradient}
+\rtd{b} $\vectl{ab} = (13 - 2,\ 2 - 1) = (11, 1)$ and $\vectl{ac} = (3.5 - 2,\ 10.5 - 1) = (1.5,\ 9.5)$. Since $\vectl{AB} = 10\,\vect{E}_x$ and $\vectl{AC} = 10\,\vect{E}_y$, the columns of $\tens{F}$ are $\vectl{ab}/10$ and $\vectl{ac}/10$: $\ \tens{F} = \mat{1.1 & 0.15\\ 0.1 & 0.95}$. The translation $(2, 1)$ has disappeared in the differences.
+\etape{3. The right Cauchy-Green tensor}
+\rtd{c} We multiply rows by columns, $\tens{C} = \trans{\tens{F}}\,\tens{F}$:
+\[ \tens{C} = \mat{1.1 & 0.1\\ 0.15 & 0.95}\mat{1.1 & 0.15\\ 0.1 & 0.95} = \mat{1.21 + 0.01 & 0.165 + 0.095\\ 0.165 + 0.095 & 0.0225 + 0.9025} = \mat{1.22 & 0.26\\ 0.26 & 0.925} \]
+$\lambda_x = \sqrt{1.22} \approx \mathbf{1.105}$: $AB$ lengthens by about 10\%. $\lambda_y = \sqrt{0.925} \approx \mathbf{0.962}$: $AC$ shortens by about 4\%. Reading $C_{xx} - 1 = 0.22$ as an elongation of 22\% is the classic mistake.
+\etape{4. Shear and area}
+\rtd{d} $\sin\gamma = \dfrac{0.26}{\sqrt{1.22\times0.925}} \approx 0.245$, so $\gamma \approx \mathbf{14.2°}$: the right angle becomes 75.8°.\\ $J = 1.1\times0.95 - 0.15\times0.1 = \mathbf{1.03}$: the area increases by 3\%. The skin is not incompressible \emph{in its plane}: it can get thinner.
+\etape{5. Where to make the incision?}
+\rtd{e} $\tens{e} = \tfrac12(\tens{C} - \Id) = \mat{0.11 & 0.13\\ 0.13 & -0.0375}$. Eigenvalues of $\tens{C}$:
+\[ \lambda_{I,II}^2 = \frac{1.22 + 0.925}{2} \pm \sqrt{\Big(\frac{1.22 - 0.925}{2}\Big)^2 + 0.26^2} = 1.0725 \pm 0.299 \]
+that is $\lambda_I \approx \mathbf{1.171}$ and $\lambda_{II} \approx \mathbf{0.880}$; $\lambda_I\lambda_{II} \approx 1.03 = J$. Direction: $\tan2\alpha = \dfrac{0.52}{0.295} \approx 1.76$, $\alpha \approx \mathbf{30°}$.
+\rtd{f} An incision gapes under the stretch \textbf{perpendicular} to its edges. So it is made \textbf{along the most stretched direction} (at 30° to $\vect{E}_x$, and not along $\vect{E}_x$): its edges are then pulled apart along the direction of smallest stretch. This is the idea of the skin tension lines (Langer's lines). It is only a \textbf{mechanical illustration}: a single patch assumed homogeneous, a single movement, and the stretch due to the movement, not the tension of the skin at rest. In practice, the orientation takes into account several movements, skin folds, anatomy and clinical experience.
+
+\corrige{3}{Small or large transformations?}
+\etape{1. The loaded tibia}
+\rtd{a} $\varepsilon_{xx} = -0.36/360 = \mathbf{-0.001}$; $\lambda = 0.999$ and $e_{xx} = \tfrac12(0.998001 - 1) = \mathbf{-0.0009995}$. The two measures differ by 0.05\%, much less than the uncertainty on the properties of bone: \textbf{yes}, provided that the rotation stays small.
+\etape{2. The rotating forearm}
+\rtd{b} $\varepsilon_{xx} = F_{xx} - 1 = \cos30° - 1 \approx \mathbf{-0.134}$, whereas $\tens{C} = \trans{\tens{R}}\,\tens{R} = \Id$ gives $e_{xx} = \mathbf{0}$.
+\rtd{c} \textbf{Large and false} compressive stresses, of the order of a gigapascal ($17\times0.13 \approx 2$~GPa), for a bone that has only rotated. In this case, software uses a large-transformation formulation.
+\etape{3. Small displacements, large strains}
+\rtd{d} Tendon: $150\times0.04 = \mathbf{6}$~\textbf{mm} of displacement. Cartilage: $0.3/2 = \mathbf{15\%}$ of strain. It is \textbf{the cartilage} that leaves the domain, with a displacement twenty times smaller: it is the \emph{gradient} of the displacement that matters. The tendon (4\%) is at the upper limit of what is acceptable.
+\etape{4. The artery}
+\rtd{e} Diastole–systole: $\lambda = 11/10 = \mathbf{1.1}$. From the unloaded state: $\lambda_0 = 11/7 \approx \mathbf{1.57}$. Then $\varepsilon = 0.571$ and $e = \tfrac12(1.571^2 - 1) \approx 0.735$: the difference is close to 30\%. A \textbf{large-transformation} description is needed ($\tens{F}$, $\tens{C}$ or $\tens{e}$), with a hyperelastic law. Even starting from diastole, the difference (5\%) is not negligible and the law of the wall is strongly nonlinear.
+
+\corrige{4}{The pressurised artery}
+\etape{1. The data of the problem}
+\rtd{a} $p = 120\times133.3 \approx \mathbf{16}$~\textbf{kPa}. Inner wall: $\vect{T} = -p\,\vect{n}$ (the outward normal of the wall points towards the lumen, hence the $-$ sign). Outer wall: $\vect{T} \approx \vect{0}$. Ends: prescribed axial stretch $\lambda_z$.
+\etape{2. Laplace's law}
+\rtd{b} Derivation: step-by-step~\ref{tab:laplace}. $\sigma_{\theta\theta} \approx 16\times12/2 = \mathbf{96}$~\textbf{kPa}, six times the pressure. The result does \textbf{not depend on the material}: it is purely a balance of forces.
+\etape{3. Thick wall: Lamé's solution}
+\rtd{c} At $r_e$: $\sigma_{rr} = A - A\,r_e^2/r_e^2 = 0$. At $r_i$: $\sigma_{rr} = A\Big(1 - \dfrac{r_e^2}{r_i^2}\Big) = \dfrac{p\,r_i^2}{r_e^2 - r_i^2}\times\dfrac{r_i^2 - r_e^2}{r_i^2} = -p$. Equilibrium: $\dfrac{\dd\sigma_{rr}}{\dd r} = \dfrac{2B}{r^3}$ and $\dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = \dfrac{-2B/r^2}{r} = -\dfrac{2B}{r^3}$: the sum is zero.
+\rtd{d} $A = \dfrac{16\times144}{196 - 144} = 44.3$~kPa. Inner wall: $\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} = 16\times\dfrac{340}{52} \approx \mathbf{104.6}$~\textbf{kPa}. Outer wall: $2A \approx \mathbf{88.6}$~\textbf{kPa}. Laplace (96~kPa) gives the \textbf{mean}; it underestimates the maximum by 8\%, and the error grows with $h/r_i$. $|\sigma_{rr}| \le 16$~kPa is six times smaller: the wall works almost like a membrane.
+\rtd{e} \textbf{No}, for a homogeneous, linear elastic tube: $E$ only changes the strains. Yet equilibrium alone does not set these stresses (the thick tube is statically indeterminate); with two layers of different stiffness, or a nonlinear law, the distribution would change. The \textbf{mean} $p\,r_i/h$, in contrast, is set by equilibrium alone, provided that the \emph{deformed} geometry is used.
+\etape{4. Hypertension and remodelling}
+\rtd{f} $p = 160\times133.3 \approx 21.3$~kPa, $\sigma_{\theta\theta} \approx 21.3\times6 \approx \mathbf{128}$~\textbf{kPa}. To come back to 96~kPa: $h = \dfrac{21.33\times12}{96} \approx \mathbf{2.67}$~\textbf{mm}, a thickening by one third, proportional to the pressure. This is what is observed in chronic hypertension (thickening of the media), over a few weeks to a few months.
+\etape{5. The aneurysm}
+\rtd{g} $\sigma_{\theta\theta} \approx 16\times\dfrac{25}{1.5} \approx \mathbf{267}$~\textbf{kPa}, almost three times the healthy aorta.
+\rtd{h} The criterion is \textbf{consistent with Laplace} ($\sigma_{\theta\theta}$ grows with $r_i$) but \textbf{incomplete}: rupture occurs when the local stress exceeds the local strength, and the thickness, the shape, the thrombus and the strength vary from one patient to another. Hence the research on estimating wall stress from medical images.
+
+\corrige{5}{Identifying a constitutive law}
+\etape{1. From force to stress}
+\begin{minipage}[c]{106mm}
+\rtd{a} $\varepsilon = 2.5/50 = \mathbf{0.05}$ (5\%) and $\sigma_{\text{nom}} = 420/10 = \mathbf{42}$~\textbf{MPa}. For all the points, from 0 to 7\%: 0, 2, 7, 18, 30, 42, 54, 66~MPa.
+\etape{2. Reading the J-shaped curve}
+\rtd{b} The increments between two points are 2, 5, 11, 12, 12, 12, 12~MPa: the slope increases up to \textbf{2 to 3\%}, then stays constant. Beyond that, all the fibres are recruited.
+\end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=56mm,height=50mm,xmin=0,xmax=8,ymin=0,ymax=80,xtick={0,2,4,6},ytick={0,20,40,60},xlabel={$\varepsilon$ (\%)},xlabel style={yshift=-3mm},ylabel={$\sigma_{\text{nom}}$ (MPa)}]
+\addplot[trac,smooth,mark=*,mark size=1.4pt]coordinates{(0,0)(1,2)(2,7)(3,18)(4,30)(5,42)(6,54)(7,66)};\addplot[gris,dashed,line width=.8pt]coordinates{(1.5,0)(7.6,73.2)};\addplot[comp,dashed,line width=.8pt]coordinates{(0,0)(5.6,19.6)};
+\node[font=\sffamily\footnotesize]at(axis cs:6.6,19){\ccp{350~MPa}};\node[leg]at(axis cs:3.4,52){1,200~MPa};
+\end{axis}\end{tikzpicture}\end{minipage}
+\rtd{c} $E = \dfrac{54 - 30}{0.06 - 0.04} = \mathbf{1{,}200}$~\textbf{MPa}. The colleague finds $7/0.02 = 350$~MPa, far too low: the toe region does not represent the stiffness of the fibres. For a J-shaped curve, there is no “single” modulus; the zone and the method must be stated.
+\etape{3. Nominal or true stress?}
+\rtd{d} $S = S_0/\lambda$, so $\sigma_{\text{true}} = \lambda\,\sigma_{\text{nom}} = 1.07\times66 \approx \mathbf{70.6}$~\textbf{MPa}: 7\% of difference. For skin stretched by 50\%, the difference is \textbf{50\%}. Always say which one is plotted. (Incompressibility is an approximation: a stretched tendon loses a little water.)
+\etape{4. A soft tissue: the neo-Hookean model}
+\rtd{e} $\lambda - \lambda^{-2} = 1.2 - 0.694 = 0.506$, so $c_1 = \dfrac{6}{2\times0.506} \approx \mathbf{5.93}$~\textbf{kPa} and $E \approx \mathbf{35.6}$~\textbf{kPa}.
+\rtd{f} \textbf{No.} One point is enough to fit one parameter, not to check that the model is the right one. A connective tissue follows a J-shaped curve that the neo-Hookean model does not reproduce: the same $c_1$ will predict the response at $\lambda = 1.5$ badly. Other tests are needed (other stretches, biaxial, shear), which the model must \emph{predict}.
+\etape{5. Relaxation and the Zener model}
+\rtd{g} $t \to \infty$: $\varepsilon_0E_\infty = 18$, so $E_\infty = \mathbf{180}$~\textbf{kPa}. $t = 0^+$: $\varepsilon_0(E_\infty + E_1) = 30$, so $E_1 = \mathbf{120}$~\textbf{kPa}. $t = 20$~s: $e^{-20/\tau} = \dfrac{22.4 - 18}{12} \approx 0.367$, so $\tau = \dfrac{-20}{\ln0.367} \approx \mathbf{20}$ \textbf{s}.
+\rtd{h} \textbf{No.} In 1~s ($\ll\tau$), the peak is close to 30~kPa; in 10~min ($\gg\tau$), the tissue has time to relax and the peak stays close to 18~kPa. A test curve without the loading speed is incomplete.
+
+\corrige{6}{The screw in bone}
+\etape{1. The stress at the edge of the hole}
+\rtd{a} $\theta = 90°$: $\cos180° = -1$, $\sigma_{\theta\theta} = 3\sigma_\infty = \mathbf{60}$~\textbf{MPa}. $\theta = 0$: $\sigma_{\theta\theta} = -\sigma_\infty = \mathbf{-20}$~\textbf{MPa}, a compression. The maximum is on the line \textbf{perpendicular to the load}: the “lines of force” go around the hole and crowd together on its sides.
+\etape{2. A local disturbance}
+\rtd{b} With $a/r = 1/2$: $\sigma_{\theta\theta} = 10\Big(1 + \dfrac14\Big) + 10\Big(1 + \dfrac{3}{16}\Big) = 12.5 + 11.875 \approx \mathbf{24.4}$~\textbf{MPa}. One radius away from the edge, the excess of stress is only 22\%. The concentration is \textbf{strong but local}, and this is where cracks start.
+\etape{3. Clinical consequences}
+\rtd{c} Far from the holes $100/20 = \mathbf{5}$; at the edge $100/60 \approx \mathbf{1.7}$. The risk of \textbf{refracture} is higher in the weeks after removal: the limb is protected (sports at risk) while the bone fills the holes. Very little matter is missing; it is the \textbf{shape} of the defect that matters.
+\rtd{d} It is an \textbf{order of magnitude}. The solution is exact for an infinite, flat, homogeneous, isotropic plate with an empty hole. Cortical bone is thin, curved and anisotropic (the factor exceeds 3 when the load is along the stiffest direction, about 3.5), also loaded in bending and torsion, and the hole gradually fills up.
+\etape{4. The plate diverts the load}
+\rtd{e} $E_oA_o = 17{,}000\times300 = 5.1\times10^6$~N and $E_pA_p = 110{,}000\times50 = 5.5\times10^6$~N. The bone carries $\dfrac{5.1}{5.1 + 5.5} \approx \mathbf{48\%}$ of the force: its stress is roughly halved.
+\rtd{f} Its stress is lower than $\sigma_0$, so $\dot g < 0$: the bone is \textbf{resorbed}. This is \textbf{stress shielding}, also observed around hip prostheses. Hence the search for less stiff, or porous, implants.

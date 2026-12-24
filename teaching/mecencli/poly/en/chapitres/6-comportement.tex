@@ -1,0 +1,311 @@
+% !TEX root = ../../poly-en.tex
+\seance{4}
+\chapitre{Constitutive laws}{comportement}{06-comportement.html}
+{Why does a tendon, so compliant at first, become so stiff?}
+{\begin{itemize}
+\item \textbf{read a test curve}: elasticity, nonlinearity, viscoelasticity, anisotropy, hysteresis;
+\item write Hooke's law and relate the number of parameters to the \textbf{symmetries} of the material;
+\item describe \textbf{creep}, \textbf{relaxation} and \textbf{hysteresis} with springs and dashpots;
+\item build a \textbf{hyperelastic} law from an energy (invariants, fibres).
+\end{itemize}}
+
+\partie{Reading a test curve}
+\ecran{4}{1 · Figure : métal et tissu}{Pull on a metal, then on a tissue}The tensile curve of a \textbf{metal} has a constant slope $E$, then comes plasticity: once released, it keeps a permanent strain. A \textbf{tissue} starts very compliant, stiffens, and almost returns to its initial shape, along another path.
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=m,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.2},xticklabel={0.2\%},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries a metal}]
+\addplot[marine]coordinates{(0,0)(.2,.72)};\addplot[marine,smooth]coordinates{(.2,.72)(.28,.81)(.45,.9)(.7,.97)(.85,1.0)};\addplot[marine,dashed]coordinates{(.85,1.0)(.57,0)};
+\node[leg,anchor=west]at(axis cs:.2,.42){slope $E$};\draw[vu,<->](axis cs:0,-.2)--(axis cs:.57,-.2)node[midway,below=-1pt,font=\sffamily\footnotesize]{\cde{permanent strain}};\node[leg]at(axis cs:.88,.45){unloading};
+\end{axis}
+\begin{axis}[poly,at={(m.south east)},anchor=south west,xshift=16mm,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.35,.85},xticklabels={{3\%},{8\%}},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries a tendon}]
+\addplot[trac,smooth]coordinates{(0,0)(.12,.012)(.22,.045)(.32,.115)(.42,.24)(.52,.40)(.62,.575)(.74,.785)(.85,.98)};
+\addplot[trac,dashed,smooth]coordinates{(.85,.98)(.76,.70)(.66,.45)(.55,.255)(.42,.115)(.28,.04)(.14,.008)(0,0)};
+\node[leg]at(axis cs:.2,.33){toe region};\node[leg,anchor=west]at(axis cs:.74,.42){unloading};
+\end{axis}
+\end{tikzpicture}
+\caption{The same test on two materials (diagram). The \textbf{slope} is the stiffness: constant then almost zero for the metal, increasing for the tissue. The scales differ: a steel leaves elasticity at about 0.2\% strain, the toe region of a tendon extends to about 3\%.}
+\end{figlarge}
+
+\ecran{4}{1 · Lire une courbe}{Five questions to ask a curve}A constitutive law is first of all a way to \textbf{summarise observations}. Before any equation, ask five questions.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.3}\makebox[\linewidth][l]{%
+\begin{tabular}{@{}G{48mm}G{24mm}G{47mm}G{35mm}@{}}\toprule
+\textbf{Question} & \textbf{If so, it is\dots} & \textbf{On the curve} & \textbf{Example}\\\midrule
+Does it recover its initial shape? & \textbf{elastic} & unloading returns to the origin & skin, artery\\
+Does the stiffness change? & \textbf{nonlinear} & the slope $\dd\sigma/\dd\varepsilon$ varies: \mbox{J-shaped} curve & tendon, vessel\\
+Does it depend on time, on speed? & \textbf{viscoelastic} & creep, relaxation & cartilage, disc\\
+Does it depend on the direction? & \textbf{anisotropic} & different curves for different orientations & tendon, muscle, arterial wall\\
+Do loading and unloading differ? & \textbf{dissipative} & a loop (hysteresis); its area is the dissipated energy & most soft tissues\\\bottomrule
+\end{tabular}}\end{center}
+
+A single tissue often ticks several boxes: a tendon is nonlinear, anisotropic and viscoelastic. The model depends on the \textbf{question asked}: for slow walking on a bone, isotropic linear elasticity is often enough; for the wall of an aneurysm, nonlinearity and anisotropy are the minimum.
+
+\begin{attention}[Fitting a curve is not identifying a material]
+A law with several parameters can almost always follow a curve. It must also \textbf{predict other tests} (another direction, another loading, another speed) with the \emph{same} parameters. Two very different sets of parameters can fit the same curve equally well: the identification is then \emph{ill-posed}.
+\end{attention}
+
+% ===========================================================================
+\partie{Linear elasticity and symmetries}
+\subsection{Hooke's law}
+In small transformations, the simplest relation is \textbf{linear}: the effects of the loads add up.
+
+\begin{pasapas}{From uniaxial tension to Hooke's law}{2 · Hooke}
+\begin{etapes}
+\item Each normal stress lengthens its own direction by $\sigma/E$ and shortens the other two by $\nu\sigma/E$. Along $x$:
+\[ \varepsilon_{xx} = \frac{\sigma_{xx}}{E} - \frac{\nu}{E}\,\sigma_{yy} - \frac{\nu}{E}\,\sigma_{zz} \]
+\item We add and subtract $\dfrac{\nu}{E}\,\sigma_{xx}$ to bring out the trace:
+\[ \varepsilon_{xx} = \frac{1 + \nu}{E}\,\sigma_{xx} - \frac{\nu}{E}\,(\sigma_{xx} + \sigma_{yy} + \sigma_{zz}) = \frac{1 + \nu}{E}\,\sigma_{xx} - \frac{\nu}{E}\,\tr\tens{\sigma} \]
+\item For shear, $\ \varepsilon_{xy} = \dfrac{\gamma}{2} = \dfrac{\sigma_{xy}}{2\mu} = \dfrac{1 + \nu}{E}\,\sigma_{xy}$. So everything fits on one line:
+\[ \cadre{\tens{\varepsilon} = \frac{1 + \nu}{E}\,\tens{\sigma} - \frac{\nu}{E}\,(\tr\tens{\sigma})\,\Id}\qquad\text{\textbf{isotropic} material, two parameters} \]
+\item \textbf{Example}: a membrane pulled equally in two directions ($\sigma_{xx} = \sigma_{yy} = \sigma$, $\sigma_{zz} = 0$):\\ $\varepsilon_{xx} = \dfrac{(1 - \nu)\,\sigma}{E}$. With $\nu = 0.5$, $\varepsilon_{xx} = \dfrac{\sigma}{2E}$: it looks \textbf{twice as stiff} as in uniaxial tension.
+\end{etapes}
+\end{pasapas}
+
+In the general case, $\ \tens{\sigma} = \Hooke : \tens{\varepsilon}$ (\textbf{stiffness}) or $\tens{\varepsilon} = \mathbb{S} : \tens{\sigma}$ (\textbf{compliance}). The 6 components are stored in a vector (Voigt notation, with $2\varepsilon_{yz}$, $2\varepsilon_{xz}$, $2\varepsilon_{xy}$): the law becomes a \textbf{symmetric $6\times6$ matrix}.
+
+\subsection{Counting the parameters}
+\ecran{4}{2 · Figure : symétries}{2, 5, 9 then 21 parameters}The number of parameters depends on the \textbf{symmetries} of the material: the more it has, the fewer tests.
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=.47]
+% \cel{ligne}{colonne}{numéro du coefficient} remplit la case et sa symétrique
+\newcommand{\casem}[3]{\fill[matb](#2-1,6-#1)rectangle++(1,1);\node[font=\sffamily\fontsize{6.8}{7}\selectfont]at(#2-.5,6.5-#1){#3};}
+\newcommand{\cel}[3]{\casem{#1}{#2}{#3}\ifnum#1=#2\else\casem{#2}{#1}{#3}\fi}
+\newcommand{\celh}[2]{\fill[pattern={Lines[angle=45,distance=2.4pt,line width=.5pt]},pattern color=gris](#2-1,6-#1)rectangle++(1,1);}
+\newcommand{\gri}[2]{\draw[filet,line width=.4pt](0,0)grid(6,6);\draw[encre,line width=.7pt](0,0)rectangle(6,6);\draw[encre,line width=.4pt](3,0)--(3,6)(0,3)--(6,3);\node[font=\sffamily\bfseries\small]at(3,6.8){#1};\node[font=\sffamily\bfseries\large]at(3,-.9){#2};}
+\begin{scope}\cel111\cel221\cel331\cel122\cel132\cel232\foreach \i in {4,5,6}{\celh{\i}{\i}}\gri{isotropic}{2}\node[leg,align=flush center]at(3,-2.4){gels, loosely\\organised matrix};\end{scope}
+\begin{scope}[shift={(9,0)}]\cel111\cel222\cel332\cel123\cel133\cel234\celh44\cel555\cel665\gri{transversely isotropic}{5}\node[leg,align=flush center]at(3,-2.4){tendon, long bone:\\one family of fibres};\end{scope}
+\begin{scope}[shift={(18,0)}]\cel111\cel222\cel333\cel124\cel135\cel236\cel447\cel558\cel669\gri{orthotropic}{9}\node[leg,align=flush center]at(3,-2.4){two families of\\perpendicular fibres};\end{scope}
+\begin{scope}[shift={(27,0)}]\setcounter{casenb}{0}\foreach \i in {1,...,6}{\foreach \j in {\i,...,6}{\stepcounter{casenb}\cel{\i}{\j}{\thecasenb}}}\gri{anisotropic}{21}\node[leg,align=flush center]at(3,-2.4){no symmetry, or\\material seen off its axes};\end{scope}
+\end{tikzpicture}
+\caption{The compliance matrix, in the order $xx, yy, zz, yz, xz, xy$. Same number: same coefficient. Hatching: a coefficient that follows from the others, such as $\mu = E/[2(1 + \nu)]$. White: zero; in the first three cases, a tension along the axes of the material creates no shear.}
+\end{figlarge}
+
+\begin{attention}[$\Hooke$ is written in the basis of the material]
+A tissue has \textbf{natural directions} (fibres, layers, axis of the bone). A misaligned test measures a mixture of properties: the constitutive law has to be “rotated”.
+\end{attention}
+
+\begin{pasapas}{Elastic energy}{}
+We slowly stretch a unit cube up to $\varepsilon$. The work of the stress, per unit volume, is stored:
+\[ \psi = \int_0^{\varepsilon}\sigma\,\dd\varepsilon' = \int_0^{\varepsilon}E\,\varepsilon'\,\dd\varepsilon' = \tfrac12\,E\,\varepsilon^2 = \tfrac12\,\sigma\,\varepsilon ,\qquad\text{and, conversely,}\qquad \sigma = \frac{\dd\psi}{\dd\varepsilon} . \]
+This is the $\tfrac12kx^2$ of the spring. In 3D: $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$ (sum of the term-by-term products). \textbf{Start from the energy and differentiate}: this is the approach used in large transformations.
+\end{pasapas}
+
+% ===========================================================================
+\partie{Viscoelasticity: time matters}
+\subsection{Three observations}
+\ecran{4}{3 · Viscoélasticité}{Creep, relaxation, hysteresis}Tissues are full of water and made of networks that rearrange: their response depends on \textbf{time} and on \textbf{speed}.
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=a,width=50mm,height=48mm,xmin=0,xmax=5.2,ymin=0,ymax=1.35,xtick=\empty,ytick=\empty,xlabel={$t$},title={\sffamily\small\bfseries creep}]
+\addplot[encre,line width=1pt]coordinates{(0,1.15)(5,1.15)}node[pos=.75,above=-1pt,font=\sffamily\footnotesize]{prescribed $\sigma$};\addplot[trac,domain=0:5,samples=40]{.45+.42*(1-exp(-x/1.1))}node[pos=.7,below=1pt,font=\sffamily\footnotesize]{\ctr{$\varepsilon$ increases}};
+\end{axis}
+\begin{axis}[poly,name=b,at={(a.south east)},anchor=south west,xshift=8mm,width=50mm,height=48mm,xmin=0,xmax=5.2,ymin=0,ymax=1.35,xtick=\empty,ytick=\empty,xlabel={$t$},title={\sffamily\small\bfseries relaxation}]
+\addplot[encre,line width=1pt]coordinates{(0,.35)(5,.35)}node[pos=.75,below=-1pt,font=\sffamily\footnotesize]{prescribed $\varepsilon$};\addplot[trac,domain=0:5,samples=40]{.62+.55*exp(-x/1.1)}node[pos=.6,above=1pt,font=\sffamily\footnotesize]{\ctr{$\sigma$ decreases}};
+\end{axis}
+\begin{axis}[poly,at={(b.south east)},anchor=south west,xshift=8mm,width=74mm,height=48mm,xmin=0,xmax=1.3,ymin=0,ymax=1.2,xtick=\empty,ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries hysteresis}]
+% calculé : viscoélasticité quasi linéaire de Fung, un aller-retour en 0,6 s et une montée lente, en 100 s
+\addplot[draw=none,fill=trac!13]coordinates{(0.000,0.000)(0.050,0.012)(0.100,0.026)(0.150,0.041)(0.200,0.059)(0.250,0.078)(0.300,0.100)(0.350,0.124)(0.400,0.152)(0.450,0.184)(0.500,0.220)(0.550,0.261)(0.600,0.307)(0.650,0.360)(0.700,0.420)(0.750,0.488)(0.800,0.566)(0.850,0.654)(0.900,0.755)(0.950,0.870)(1.000,1.000)(1.000,1.000)(0.950,0.834)(0.900,0.694)(0.850,0.576)(0.800,0.476)(0.750,0.391)(0.700,0.319)(0.650,0.257)(0.600,0.204)(0.550,0.158)(0.500,0.119)(0.450,0.086)(0.400,0.058)(0.350,0.033)(0.300,0.012)}--cycle;
+\addplot[gris,smooth,line width=.8pt,densely dashed]coordinates{(0.000,0.000)(0.050,0.008)(0.100,0.016)(0.150,0.024)(0.200,0.033)(0.250,0.043)(0.300,0.055)(0.350,0.068)(0.400,0.082)(0.450,0.098)(0.500,0.117)(0.550,0.138)(0.600,0.162)(0.650,0.189)(0.700,0.220)(0.750,0.255)(0.800,0.295)(0.850,0.340)(0.900,0.392)(0.950,0.451)(1.000,0.518)};
+\addplot[trac,smooth,line width=1.1pt]coordinates{(0.000,0.000)(0.050,0.012)(0.100,0.026)(0.150,0.041)(0.200,0.059)(0.250,0.078)(0.300,0.100)(0.350,0.124)(0.400,0.152)(0.450,0.184)(0.500,0.220)(0.550,0.261)(0.600,0.307)(0.650,0.360)(0.700,0.420)(0.750,0.488)(0.800,0.566)(0.850,0.654)(0.900,0.755)(0.950,0.870)(1.000,1.000)};
+\addplot[trac,smooth,line width=1.1pt]coordinates{(1.000,1.000)(0.950,0.834)(0.900,0.694)(0.850,0.576)(0.800,0.476)(0.750,0.391)(0.700,0.319)(0.650,0.257)(0.600,0.204)(0.550,0.158)(0.500,0.119)(0.450,0.086)(0.400,0.058)(0.350,0.033)(0.300,0.012)};
+\draw[trac,line width=1.1pt,-{Stealth[length=2.2mm]}](axis cs:0.55,0.261)--(axis cs:0.65,0.360);\draw[trac,line width=1.1pt,-{Stealth[length=2.2mm]}](axis cs:0.85,0.576)--(axis cs:0.75,0.391);
+\node[font=\sffamily\footnotesize,anchor=south east]at(axis cs:.66,.44){loading};
+\draw[gris,line width=.4pt](axis cs:.935,.775)--(axis cs:1.03,.775)node[font=\sffamily\footnotesize,anchor=west,text=black,inner sep=1.5pt]{unloading};
+\node[leg,anchor=west]at(axis cs:1.0,.55){slow loading};
+\end{axis}
+\end{tikzpicture}
+\caption{Creep: an intervertebral disc settles during the day. Relaxation: skin stretched by an expander “relaxes”. Hysteresis: unloading runs below loading, and the area of the loop is the dissipated energy; the tissue looks \textbf{stiffer} when loaded \textbf{fast} (an impact). \credit{Calculated curves, Fung's model.}}
+\end{figlarge}
+
+\subsection{Springs and dashpots}
+The simplest model adds to elasticity a term proportional to the \textbf{strain rate}:
+\[ \tens{\sigma} = \underbrace{\Hooke : \tens{\varepsilon}}_{\text{elasticity}} + \underbrace{\mathbb{V} : \dot{\tens{\varepsilon}}}_{\text{viscosity}}\qquad\text{often}\quad \mathbb{V}\to\eta\ \text{(a single number)} . \]
+In one dimension, we combine springs ($\sigma = E\,\varepsilon$) and dashpots ($\sigma = \eta\,\dot\varepsilon$). \textbf{In parallel}, the strains are equal and the stresses add up; \textbf{in series}, it is the other way round.
+
+\begin{figlarge}
+\newcommand{\ressort}[4]{\draw[marine,line width=.9pt,decorate,decoration={zigzag,segment length=2.2mm,amplitude=1.3mm,pre length=1.5mm,post length=1.5mm}](#1)--(#2)node[midway,above=3pt,font=\sffamily\footnotesize]{#3};}
+\newcommand{\amort}[4]{\draw[marine,line width=.9pt](#1)--($(#1)+(.55,0)$)($(#1)+(1.25,.2)$)--($(#1)+(.55,.2)$)--($(#1)+(.55,-.2)$)--($(#1)+(1.25,-.2)$);\draw[marine,line width=.9pt]($(#1)+(.95,.15)$)--($(#1)+(.95,-.15)$)($(#1)+(.95,0)$)--(#2);\node[font=\sffamily\footnotesize]at($(#1)+(.9,.45)$){#3};}
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\draw[marine,line width=.9pt](-.4,.5)--(0,.5)(0,0)--(0,1)(1.8,0)--(1.8,1)(1.8,.5)--(2.2,.5);\ressort{0,1}{1.8,1}{$E$}{}\amort{0,0}{1.8,0}{$\eta$}{}\node[font=\sffamily\bfseries\small,text=marine]at(.9,2.0){Kelvin–Voigt};
+\node[align=flush center,font=\small]at(.9,-1.25){$\sigma = E\,\varepsilon + \eta\,\dot\varepsilon$\\[2pt]$\tau = \eta/E$};\end{scope}
+\begin{scope}[shift={(5.3,0)}]\draw[marine,line width=.9pt](-.3,.5)--(0,.5)(3.2,.5)--(3.5,.5);\ressort{0,.5}{1.5,.5}{$E$}{}\amort{1.5,.5}{3.2,.5}{$\eta$}{}\node[font=\sffamily\bfseries\small,text=marine]at(1.6,2.0){Maxwell};
+\node[align=flush center,font=\small]at(1.6,-1.25){$\dot\varepsilon = \dfrac{\dot\sigma}{E} + \dfrac{\sigma}{\eta}$\quad$\tau = \eta/E$};\end{scope}
+\begin{scope}[shift={(11.8,0)}]\draw[marine,line width=.9pt](-.4,.5)--(0,.5)(0,0)--(0,1.1)(3.4,0)--(3.4,1.1)(3.4,.5)--(3.8,.5);\draw[marine,line width=.9pt](0,1.1)--(.8,1.1)(2.6,1.1)--(3.4,1.1);\ressort{.8,1.1}{2.6,1.1}{$E_\infty$}{}\ressort{0,0}{1.6,0}{$E_1$}{}\amort{1.6,0}{3.4,0}{$\eta$}{}\node[font=\sffamily\bfseries\small,text=marine]at(1.7,2.0){Zener (standard solid)};
+\node[align=flush center,font=\small]at(1.7,-1.25){$\sigma + \tau\dot\sigma = E_\infty\varepsilon + (E_\infty + E_1)\,\tau\dot\varepsilon$\\[2pt]$\tau = \eta/E_1$};\end{scope}
+\end{tikzpicture}
+\caption{The three classical models and their characteristic time $\tau$.}
+\end{figlarge}
+
+\begin{pasapas}{Creep of Kelvin–Voigt, relaxation of Zener}{3 · Au tableau : fluage}
+\begin{minipage}[t]{80mm}
+\textbf{Creep of Kelvin–Voigt}\\ $\sigma = \sigma_0$ from $t = 0$, with $\varepsilon(0) = 0$.
+\begin{etapes}
+\item Equation: $\ \eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0$.
+\item We divide by $E$, with $\tau = \eta/E$: $\ \tau\,\dot\varepsilon + \varepsilon = \dfrac{\sigma_0}{E}$.
+\item Particular solution (constant): $\varepsilon = \sigma_0/E$.\\ Without right-hand side: $\varepsilon = B\,e^{-t/\tau}$.\\[4pt] So $\ \varepsilon(t) = \dfrac{\sigma_0}{E} + B\,e^{-t/\tau}$.
+\item $\varepsilon(0) = 0$ requires $B = -\sigma_0/E$:
+\[ \cadre{\varepsilon(t) = \frac{\sigma_0}{E}\left(1 - e^{-t/\tau}\right)} \]
+\item At $t = \tau$: $1 - e^{-1} = 63\%$; at $3\tau$: $1 - e^{-3} = 95\%$.
+\end{etapes}
+\end{minipage}\hfill
+\begin{minipage}[t]{80mm}
+\textbf{Relaxation of Zener}\\ $\varepsilon = \varepsilon_0$ from $t = 0$, then constant.
+\begin{etapes}
+\item Spring $E_\infty$: $\ \sigma_\infty = E_\infty\,\varepsilon_0$, constant.
+\item Maxwell branch (stress $\sigma_1$), at constant strain:\\ $0 = \dfrac{\dot\sigma_1}{E_1} + \dfrac{\sigma_1}{\eta}$, that is $\dot\sigma_1 = -\dfrac{\sigma_1}{\tau}$, $\ \tau = \dfrac{\eta}{E_1}$.
+\item At $t = 0^+$, the dashpot has not had time to move: $\sigma_1(0) = E_1\varepsilon_0$. So $\sigma_1 = E_1\varepsilon_0\,e^{-t/\tau}$.
+\item In parallel, the stresses add up:
+\[ \cadre{\sigma(t) = \varepsilon_0\left(E_\infty + E_1\,e^{-t/\tau}\right)} \]
+\item It goes from $(E_\infty + E_1)\,\varepsilon_0$ to $E_\infty\,\varepsilon_0$.
+\end{etapes}
+\end{minipage}
+\end{pasapas}
+
+\ecran{4}{3 · Figure : viscoélasticité}{Compare the three models}\textbf{Which model to choose?} In creep, only Maxwell flows endlessly ($\dot\varepsilon = \sigma_0/\eta$): it is a fluid. In relaxation, Kelvin–Voigt does not relax. \textbf{Zener} is the simplest one that reproduces all three observations. Real tissues have several characteristic times, from seconds to hours: several branches are combined, or \textbf{poroelasticity} is used (a skeleton with a fluid flowing through it), very common for cartilage.
+
+\question{A ligament is stretched in steps, with a pause at each step. What happens to the force?}
+
+% ===========================================================================
+\partie{Large transformations}
+\subsection{The J-shaped curve}
+\ecran{4}{4 · Figure : courbe en J}{Wavy, recruited, taut fibres}Two families of materials differ by their tensile curve: \textbf{polymers} (elastomers), S-shaped, and \textbf{connective tissues} (skin, tendon, vessels), J-shaped.
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=j,width=84mm,height=56mm,xmin=1,xmax=1.72,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={stretch $\lambda$},xlabel style={yshift=-8.5mm},ylabel={$\sigma$}]
+\addplot[trac,domain=1:1.6,samples=60]{x<1.42?.0045*(exp(9.3*(x-1))-1):.2192+2.08*(x-1.42)+2.2*(x-1.42)^2+.0}node[pos=.93,left=5pt]{\ctr{connective tissue: J}};\addplot[only marks,mark=x,mark size=3.5pt,trac,line width=1.3pt]coordinates{(1.6,.665)};
+\addplot[comp,domain=1:1.66,samples=60]{.62*(1-exp(-7.5*(x-1)))*.55+.9*max(0,x-1.42)^1.5*3.0}node[pos=.42,above=1pt]{\ccp{elastomer: S}};
+\node[leg]at(axis cs:1.17,.06){};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.0,-.05)--(axis cs:1.26,-.05)node[midway,below=3pt,leg]{toe};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.27,-.05)--(axis cs:1.43,-.05)node[midway,below=3pt,leg]{recruitment};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.44,-.05)--(axis cs:1.6,-.05)node[midway,below=3pt,leg]{linear};
+\end{axis}
+\begin{scope}[shift={(9.3,.1)}]
+\foreach \y/\n/\amp/\len/\lab in {2.9/7/.13/3.0/{toe: the fibres uncrimp},1.55/5/.06/3.9/{recruitment: some are taut},.2/3/.0/4.9/{linear: all of them stretch}}{
+\draw[mat](0,\y)rectangle(\len,\y+.95);\foreach \k in {.2,.475,.75}{\pgfmathsetmacro{\am}{\amp*(1+(\k>.5?.35:-.25))}\draw[trac,line width=1.1pt]plot[domain=0:\len,samples=60](\x,{\y+\k+\am*sin(360*\x/\len*\n)});}
+\node[leg,anchor=west]at(\len+.1,\y+.48){};\node[leg,anchor=south west]at(-.05,\y+.93){\lab};}
+\end{scope}
+\end{tikzpicture}
+\caption{Left, the two shapes of curve (diagram). Right, what happens in the tissue: the wavy collagen fibres uncrimp almost without effort, then they are \textbf{recruited} one by one, and finally all of them stretch.}
+\end{figlarge}
+
+\begin{pasapas}{Which stress is plotted?}{}
+At large strains the cross-section changes a lot. Sample of initial cross-section $S_0$ and length $L_0$, stretched to $L = \lambda L_0$:
+\begin{etapes}
+\item \textbf{Nominal stress}: $\ \sigma_{\text{nom}} = F/S_0$, easy to measure. \textbf{True stress}: $\ \sigma_{\text{true}} = F/S$, the one the matter feels.
+\item If the tissue is incompressible, the volume is conserved: $\ S\,L = S_0\,L_0$, so $\ S = \dfrac{S_0\,L_0}{\lambda\,L_0} = \dfrac{S_0}{\lambda}$.
+\item Hence $\quad\cadre{\sigma_{\text{true}} = \dfrac{F}{S_0/\lambda} = \lambda\,\sigma_{\text{nom}}}\quad$7\% apart at $\lambda = 1.07$ (tendon), \textbf{50\%} at $\lambda = 1.5$ (skin).
+\end{etapes}
+\end{pasapas}
+
+\begin{plusloin}{Three tensors for one force: Cauchy, first and second Piola–Kirchhoff}
+A force always acts in the \textbf{current} configuration; the question is by which area we divide it, and where we write the result.
+\begin{itemize}
+\item \textbf{Cauchy} $\tens{\sigma}$: current force, current area. Used for equilibrium, for maps, for the comparison with a strength.
+\item \textbf{First Piola–Kirchhoff} $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$: current force, initial area. This is what a test measures.
+\item \textbf{Second Piola–Kirchhoff} $\tens{S} = \tens{F}^{-1}\cdot\tens{P}$: everything is brought back to the reference. This is the one of hyperelastic laws, $\tens{S} = 2\,\dpart{\psi}{\tens{C}} = \dpart{\psi}{\tens{e}}$.
+\end{itemize}
+In uniaxial tension of an incompressible material, $\sigma = \lambda P = \lambda^2S$: at $\lambda = 1.5$, $S$ is 2.25 times smaller than the true stress. In simulation, always check \textbf{which stress is exported}, and declare the blood pressure as a “follower” load, normal to the deformed wall. In small transformations, the three are the same.
+\end{plusloin}
+
+\question{Why is the toe region of a tendon so compliant?}
+
+\subsection{Hyperelasticity: start from the energy}
+Writing a stress directly as a function of $\tens{e}$ is complicated. Instead, we choose the \textbf{energy} $\psi$ stored per unit of initial volume, and differentiate, as in $F = \dd(\tfrac12kx^2)/\dd x = kx$.
+
+\begin{pasapas}{The invariants, then the neo-Hookean model}{4 · Au tableau : néo-hookéen}
+\begin{etapes}
+\item \textbf{What does $\psi$ depend on?} On $\tens{C}$, which does not see rotations. If the material is \textbf{isotropic}, $\psi$ can only depend on quantities that do not change when the axes rotate, the \textbf{invariants}:
+\[ I_1 = \tr\tens{C} = \lambda_I^2 + \lambda_{II}^2 + \lambda_{III}^2,\qquad I_2 = \tfrac12\big[(\tr\tens{C})^2 - \tr(\tens{C}^2)\big],\qquad I_3 = \det\tens{C} = J^2 . \]
+At rest, $\tens{C} = \Id$: $\ I_1 = 3$, $\ I_2 = \tfrac12(9 - 3) = 3$, $\ I_3 = 1$.
+\item \textbf{The simplest}, incompressible neo-Hookean: $\ \cadre{\psi = c_1\,(I_1 - 3)}$, zero at rest; $c_1$ in pascals.
+\item \textbf{Uniaxial tension}: $\lambda_I = \lambda$. Incompressibility gives $\lambda\,\lambda_{II}^2 = 1$, so $\lambda_{II} = \lambda_{III} = 1/\sqrt\lambda$, and
+\[ I_1 = \lambda^2 + \frac1\lambda + \frac1\lambda = \lambda^2 + \frac2\lambda ,\qquad \psi(\lambda) = c_1\Big(\lambda^2 + \frac2\lambda - 3\Big) . \]
+\item \textbf{Why $\dd\psi/\dd\lambda$ is the nominal stress.} To lengthen the sample by $L_0\,\dd\lambda$, the force supplies $F\,L_0\,\dd\lambda$; divided by the initial volume $S_0L_0$, this is $\dfrac{F}{S_0}\,\dd\lambda = \dd\psi$. So $\ \sigma_{\text{nom}} = \dfrac{\dd\psi}{\dd\lambda}$:
+\[ \sigma_{\text{nom}} = c_1\Big(2\lambda - \frac{2}{\lambda^2}\Big)\qquad \cadre{\sigma_{\text{nom}} = 2\,c_1\Big(\lambda - \frac{1}{\lambda^2}\Big)}\qquad \sigma_{\text{true}} = \lambda\,\sigma_{\text{nom}} = 2\,c_1\Big(\lambda^2 - \frac1\lambda\Big) \]
+\item \textbf{Small strains}, $\lambda = 1 + \varepsilon$: $\ \dfrac{1}{(1 + \varepsilon)^2} \simeq 1 - 2\varepsilon$, so $\lambda - \dfrac{1}{\lambda^2} \simeq (1 + \varepsilon) - (1 - 2\varepsilon) = 3\varepsilon$ and
+\[ \sigma \simeq 6\,c_1\,\varepsilon\qquad\Rightarrow\qquad E = 6\,c_1 ,\quad \mu = \frac{E}{3} = 2\,c_1 . \]
+\end{etapes}
+\end{pasapas}
+
+\subsection{Recovering the J-shaped curve}
+The neo-Hookean model gives a curve that \emph{softens}, like the start of an S. For a J, we put the invariant into an \textbf{exponential}.
+
+\begin{pasapas}{An exponential energy}{}
+\begin{minipage}[c]{100mm}
+\[ \psi = \frac{k_1}{2k_2}\Big[e^{k_2(I_1 - 3)} - 1\Big] \]
+We differentiate in two steps, $\dfrac{\dd\psi}{\dd\lambda} = \dfrac{\dd\psi}{\dd I_1}\,\dfrac{\dd I_1}{\dd\lambda}$:
+\[ \frac{\dd\psi}{\dd I_1} = \frac{k_1}{2k_2}\,k_2\,e^{k_2(I_1 - 3)} = \frac{k_1}{2}\,e^{k_2(I_1 - 3)},\qquad \frac{\dd I_1}{\dd\lambda} = 2\Big(\lambda - \frac{1}{\lambda^2}\Big) \]
+\[ \cadre{\sigma_{\text{nom}} = k_1\Big(\lambda - \frac{1}{\lambda^2}\Big)\,e^{k_2(I_1 - 3)}} \]
+$k_1$ (in Pa) sets the initial stiffness, like $2c_1$; $k_2$ (dimensionless) how fast it stiffens.
+\end{minipage}\hfill
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=62mm,height=52mm,xmin=1,xmax=1.66,ymin=0,ymax=4.3,xtick={1,1.2,1.4,1.6},xticklabels={1,1.2,{1.4},1.6},ytick=\empty,xlabel={$\lambda$},xlabel style={yshift=-3mm},ylabel={$\sigma_{\text{nom}}/k_1$}]
+\addplot[comp,domain=1:1.62]{x-1/x^2}node[pos=.88,below right=-1pt]{\ccp{$k_2 = 0$}};\addplot[trac!60,domain=1:1.6]{(x-1/x^2)*exp(1*(x^2+2/x-3))};\addplot[trac,domain=1:1.52]{(x-1/x^2)*exp(2.6*(x^2+2/x-3))};
+\node[font=\sffamily\footnotesize]at(axis cs:1.32,3.3){\ctr{$k_2 = 2.6$}};\node[font=\sffamily\footnotesize]at(axis cs:1.62,2.0){\ctr{1}};
+\end{axis}\end{tikzpicture}\end{minipage}
+\end{pasapas}
+
+\begin{plusloin}{Separating shape and volume: the “isochoric” invariants}
+Tissues are \emph{almost} incompressible. We separate the change of volume, measured by $J$, from the change of shape, measured by $\bar I_1 = J^{-2/3}I_1$ and $\bar I_2 = J^{-4/3}I_2$. Check on a uniform swelling $\tens{F} = \alpha\,\Id$: $J = \alpha^3$, $I_1 = 3\alpha^2$, so $\bar I_1 = \alpha^{-2}\times3\alpha^2 = 3$, unchanged. We then add a volume term:
+\[ \begin{aligned}\text{neo-Hookean: } & \psi = c_1(\bar I_1 - 3) + K(J - 1)^2\\ \text{Mooney–Rivlin: } & \psi = \sum_{i,j}c_{ij}(\bar I_1 - 3)^i(\bar I_2 - 3)^j + K(J - 1)^2\end{aligned} \]
+With $K \gg c_1$, changing volume is very costly: the material is nearly incompressible.
+\end{plusloin}
+
+\subsection{Adding fibres: the arterial wall}
+\ecran{4}{4 · Artère}{The Holzapfel-Gasser-Ogden model}An artery wall contains two families of collagen fibres wound in helices. We need an invariant that sees their stretch.
+
+\begin{pasapas}{The fibre invariant}{}
+\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\clip(0,0)rectangle(3.1,3);\fill[mat](0,0)rectangle(3.1,3);\foreach \k in {-3,-2.5,...,5}{\draw[trac!85,line width=.9pt]({\k},0)--({\k+3*tan(32)},3);\draw[comp!85,line width=.9pt]({\k+1.2},0)--({\k+1.2-3*tan(32)},3);}\end{scope}
+\draw[marine,line width=.8pt](0,0)rectangle(3.1,3);
+\begin{scope}[shift={(4.85,.9)}]\draw[vk](0,0)--(0,1.7)node[above]{$\vect{e}_\theta$};\draw[vk](0,0)--(1.0,0)node[right=-1pt]{$\vect{e}_z$};\draw[vtr](0,0)--(58:1.5)node[right=-1pt]{\ctr{$\vect{a}_0$}};\draw[vco](0,0)--(122:1.5)node[left=-1pt]{\ccp{$\vect{g}_0$}};\draw[gris](0,.7)arc(90:58:.7);\node[gris]at(74:.92){$\beta$};\end{scope}
+\node[leg]at(1.55,-.35){unrolled wall};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{96mm}
+\begin{etapes}
+\item \textbf{Unit} direction of the fibres at rest, in $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$: $\ \vect{a}_0 = (0, \cos\beta, \sin\beta)$, $\ \vect{g}_0 = (0, \cos\beta, -\sin\beta)$.
+\item A segment $L\,\vect{a}_0$ gets the length $\ell$, with $\ell^2 = L^2\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0$ (chapter~\ref{ch:deformations}). So the stretch \textbf{along the fibres} is
+\[ \cadre{I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2} \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item For the artery, $\tens{C} = \diag(\lambda_r^2, \lambda_\theta^2, \lambda_z^2)$:
+\[ I_4 = \lambda_\theta^2\cos^2\beta + \lambda_z^2\sin^2\beta \]
+\item \textbf{Example}: $\lambda_\theta = 1.1$, $\lambda_z = 1$, $\beta = 30°$: $\ I_4 = 1.21\times0.75 + 1\times0.25 = 1.1575$, so $\lambda_f \approx 1.076$. The fibres stretch by 7.6\% when the circumference stretches by 10\%.
+\item Energy of the wall (Holzapfel-Gasser-Ogden): \textbf{elastin}, then the two families of \textbf{collagen}, then the volume:
+\[ \psi = c_1\,(\bar I_1 - 3) + \sum_{i = 4,\,6}\frac{k_1}{2k_2}\Big[e^{k_2(\bar I_i - 1)^2} - 1\Big] + K\,(J - 1)^2 \]
+The fibre term acts only in \textbf{tension} ($\bar I_i > 1$): when compressed, a fibre buckles and carries almost nothing.
+\end{etapes}
+\end{pasapas}
+
+\begin{cas}{the constitutive law of the arterial wall}
+At low pressure, elastin carries the load and the wall is \textbf{compliant}. When the fibres are recruited, it \textbf{stiffens} strongly, which protects the vessel from excessive dilation. An estimate with linear elasticity (Exercise 4) gives the right orders of magnitude for the \emph{stresses}, not for the strain.
+\end{cas}
+
+\begin{plusloin}{$\bar I_4$ or $I_4$? And the dispersion of the fibres?}
+Here $J \approx 1$ and $\bar I_4 \approx I_4$. But if the volume can really change, $\bar I_4$ does not see the elongation of the fibres due to the change of volume; the full $I_4$ is then used in the fibre term (Sansour, 2008; Vergori et al., 2013). The Gasser-Ogden-Holzapfel (GOH) model adds the \textbf{dispersion} of the fibre orientations around their mean direction.
+\end{plusloin}
+
+\question{What happens if a fibrous tissue is tested in a direction that is not that of the fibres?}
+
+% ===========================================================================
+\partie[70mm]{Key points and answers}
+\begin{essentiel}[Key points]
+\begin{itemize}
+\item Five questions to a curve: elasticity, nonlinearity, time, direction, dissipation. \textbf{Fitting is not identifying.}
+\item Isotropic Hooke: $\tens{\varepsilon} = \tfrac{1 + \nu}{E}\,\tens{\sigma} - \tfrac{\nu}{E}(\tr\tens{\sigma})\,\Id$. Depending on the symmetries: 2, 5, 9 or 21 parameters, \textbf{in the basis of the material}.
+\item Viscoelasticity: creep, relaxation, hysteresis. Zener reproduces all three.
+\item Connective tissues: J-shaped curve (fibre recruitment). Say whether the stress is \textbf{true} or \textbf{nominal}, $\sigma_{\text{true}} = \lambda\,\sigma_{\text{nom}}$.
+\item Hyperelasticity: differentiate an energy $\psi$ of the invariants. Neo-Hookean: $\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})$, $E = 6c_1$. Fibres: $I_4 = \lambda_f^2$.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{At each step, the force rises then \textbf{decreases} (relaxation) before it settles. The “staircase” curve depends on the waiting time, and a curve at constant speed depends on that speed: always state it.}
+\reponse{2}{Because the collagen fibres are initially \textbf{wavy}: they first uncrimp, almost without effort. The stiffness grows as they become straight and stretch.}
+\reponse{3}{We measure a \textbf{mixture} of the responses of the matrix and of the fibres, which depends on the angle: the parameters obtained are not those of the material in its natural basis.}
+\suite{\textbf{To practise:} Exercise 5 (identifying a constitutive law, p.~\pageref{td5}).}
+\end{reponses}
+\notes

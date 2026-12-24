@@ -1,0 +1,42 @@
+% !TEX root = ../../poly-en.tex
+\hors[The minimum needed, with an example for each tool.]{Mathematical tools}\hypertarget{maths}{}\label{maths}
+\subsection*{Vectors}
+In an orthonormal basis, $\vect{V} = V_x\,\vect{e}_x + V_y\,\vect{e}_y + V_z\,\vect{e}_z = \col{V_x\\V_y\\V_z}$.\\ Its \textbf{norm} (length) is $\norm{\vect{V}} = \sqrt{V_x^2 + V_y^2 + V_z^2}$. A \textbf{unit} vector, $\norm{\vect{n}} = 1$, only gives a direction; to make a unit vector, divide the vector by its norm.\\ \textbf{Example}: $\col{1\\1}$ has the norm $\sqrt2$; $\ \dfrac{1}{\sqrt2}\col{1\\1}$ is a unit vector.
+
+\subsection*{Dot product}
+\[ \vect{A}\cdot\vect{B} = A_xB_x + A_yB_y + A_zB_z = \norm{\vect{A}}\,\norm{\vect{B}}\cos\alpha = \trans{\vect{A}}\,\vect{B} \]
+where $\alpha$ is the angle between the two vectors. Three uses:
+\begin{itemize}
+\item \textbf{squared length}: $\vect{V}\cdot\vect{V} = \norm{\vect{V}}^2$;
+\item \textbf{perpendicularity}: $\vect{A}\cdot\vect{B} = 0 \iff \vect{A} \perp \vect{B}$;
+\item \textbf{projection}: $\vect{T}\cdot\vect{n}$ is the component of $\vect{T}$ along the unit direction $\vect{n}$.
+\end{itemize}
+
+\subsection*{Matrices}
+$M_{ij}$ is the term of row $i$ and column $j$. The \textbf{product with a vector} is done “row times column”:
+\[ \mat{M_{11} & M_{12} & M_{13}\\ M_{21} & M_{22} & M_{23}\\ M_{31} & M_{32} & M_{33}}\col{V_1\\V_2\\V_3} = \col{M_{11}V_1 + M_{12}V_2 + M_{13}V_3\\ M_{21}V_1 + M_{22}V_2 + M_{23}V_3\\ M_{31}V_1 + M_{32}V_2 + M_{33}V_3}. \]
+Multiplying by a \textbf{basis vector} extracts a \textbf{column}: $\tens{M}\,\vect{e}_2 = \col{M_{12}\\M_{22}\\M_{32}}$.
+
+The \textbf{product of two matrices} follows the same rule: the term $(i, j)$ of $\tens{A}\,\tens{B}$ is row $i$ of $\tens{A}$ times column $j$ of $\tens{B}$.
+\[ \mat{1 & 2\\ 0 & 3}\mat{4 & 1\\ 5 & 0} = \mat{1\times4 + 2\times5 & 1\times1 + 2\times0\\ 0\times4 + 3\times5 & 0\times1 + 3\times0} = \mat{14 & 1\\ 15 & 0}\qquad\text{(the order matters!)} \]
+The \textbf{double contraction} “:” multiplies term by term and adds everything up: $\ \tens{A} : \tens{B} = \sum_{i,j}A_{ij}B_{ij}$, a number. Example: the energy $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$.
+
+\subsection*{Transpose and symmetry}
+The \textbf{transpose} swaps rows and columns: $\ \tens{M} = \mat{a & b\\ c & d} \to \trans{\tens{M}} = \mat{a & c\\ b & d}$, and $\trans{(\tens{A}\,\tens{B})} = \trans{\tens{B}}\,\trans{\tens{A}}$. A matrix is \textbf{symmetric} if $\tens{M} = \trans{\tens{M}}$. $\tens{\sigma}$, $\tens{C}$, $\tens{e}$ and $\tens{\varepsilon}$ are; $\tens{F}$ and $\grad\vect{u}$ generally are not.
+
+\subsection*{Trace, determinant, eigenvalues}
+\textbf{Trace}: the sum of the diagonal terms. \textbf{Determinant}: in 2D, $\det\tens{M} = M_{11}M_{22} - M_{12}M_{21}$; for $\tens{F}$, the factor by which the volume changes (the area in 2D). These two numbers do not depend on the basis: they are \textbf{invariants}.
+
+An \textbf{eigenvector} of $\tens{M}$ is a direction that it does not rotate: $\tens{M}\,\vect{V} = s\,\vect{V}$, where $s$ is the \textbf{eigenvalue}. They are found with $\det(\tens{M} - s\,\Id) = 0$, that is $s^2 - (\tr\tens{M})\,s + \det\tens{M} = 0$ in 2D. For a symmetric matrix:
+\[ s_{1,2} = \frac{M_{11} + M_{22}}{2} \pm \sqrt{\Big(\frac{M_{11} - M_{22}}{2}\Big)^2 + M_{12}^2},\qquad \tan2\alpha_1 = \frac{2M_{12}}{M_{11} - M_{22}} . \]
+\textbf{Quick checks}: $s_1 + s_2 = \tr\tens{M}$ and $s_1s_2 = \det\tens{M}$. Any symmetric matrix can be diagonalised in an orthonormal basis: this is why we can speak of principal stresses ($\tens{\sigma}$) and of squared principal stretches ($\tens{C}$).
+
+\subsection*{Derivative, gradient, divergence}
+The derivative describes the local variation: $f(x + \dd x) \simeq f(x) + f'(x)\,\dd x$. For a vector field, the same idea gives a matrix, the \textbf{gradient}: row $i$, the component that is differentiated; column $j$, the direction along which we differentiate.
+\[ \phib(\vect{X} + \Delta\vect{X}) \simeq \phib(\vect{X}) + \grad\phib\cdot\Delta\vect{X},\qquad (\grad\phib)_{ij} = \dpart{\phi_i}{X_j} \]
+The \textbf{divergence} of a tensor differentiates each row along the direction of its column and adds up:
+\[ (\dive\tens{\sigma})_x = \dpart{\sigma_{xx}}{x} + \dpart{\sigma_{xy}}{y} + \dpart{\sigma_{xz}}{z} . \]
+It measures the imbalance of the loads on the opposite faces of a small cube: if $\tens{\sigma}$ is the same everywhere, $\dive\tens{\sigma} = \vect{0}$.
+
+\subsection*{Useful trigonometry}
+$\cos^2\theta + \sin^2\theta = 1$;\quad $\cos2\theta = \cos^2\theta - \sin^2\theta$;\quad $\sin2\theta = 2\sin\theta\cos\theta$. For a small angle (in radians): $\sin\theta \simeq \theta$, $\ \cos\theta \simeq 1 - \theta^2/2$.

@@ -14,6 +14,7 @@ project:
     - "teaching/mecencli/images/**/*.svg"
     # course notes in French, compiled with LaTeX (see teaching/mecencli/poly/README.md)
     - "teaching/mecencli/pdf/mecencli-cours-complet.*"
+    - "teaching/mecencli/pdf/mecencli-en-cours-complet.pdf"
 
 # Icons: https://icon-sets.iconify.design  (e.g. {{< iconify fa6-solid:book >}})
 website:

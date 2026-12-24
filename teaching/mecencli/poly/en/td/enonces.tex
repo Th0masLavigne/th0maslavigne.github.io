@@ -1,0 +1,134 @@
+% !TEX root = ../../poly-en.tex
+\hors[Six situations, from the Achilles tendon to the screw in bone. The detailed solutions follow, page~\pageref{corriges}.]{Exercises}\label{enonces}
+\setcounter{figure}{0}\renewcommand{\thefigure}{E.\arabic{figure}}Each exercise starts from a real case, asks for a calculation by hand, then for an \textbf{interpretation}: what can we conclude, and what can we not? Get into the habit of writing the \textbf{units} on every line (1~N/mm² = 1~MPa; 1~mmHg $\approx$ 133.3~Pa).
+
+\begin{minipage}[c]{20mm}\qrcode[height=17mm]{\urlsite/mecencli/en/entrainement/index.html}\end{minipage}\begin{minipage}[c]{140mm}The same exercises exist in an interactive version on the website, with immediate feedback.\end{minipage}
+
+\td{The Achilles tendon}{Stress, inclined facet, principal stresses}{Chapter~\ref{ch:contraintes}}
+\begin{situation}
+At each step of a run, the Achilles tendon transmits to the calcaneus a force of about six times body weight. For a 70~kg runner, take $F = 4$~kN. Ultrasound gives a cross-section $S = 70$~mm². The tendon is treated as a bar pulled along its axis $x$.
+\end{situation}
+\etape{1. Force or stress?}
+\tdqn The tendon of a heavier runner transmits a larger force. Is it more loaded for all that?
+\tdqn Calculate the stress in the tendon: $\sigma = F/S =$ \trou~MPa. Compare it with arterial pressure (16~kPa).
+\etape{2. The stress tensor}
+\tdqn Write $\tens{\sigma}$ in the basis $(\vect{e}_x, \vect{e}_y)$, and justify the zeros.
+\etape{3. A facet inclined at 45°}
+Collagen fibres can slide past one another: shear between fibres is a mode of injury.
+\tdqn For $\vect{n} = \tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$ and $\vect{t} = \tfrac{1}{\sqrt2}(-\vect{e}_x + \vect{e}_y)$, calculate $\sigma_n =$ \trou~MPa and $|\tau| =$ \trou~MPa.
+\tdqn On which facet is the shear stress largest? Use Mohr's circle.
+\etape{4. Should we worry?}
+The failure stress of a tendon in tension is about 100~MPa.
+\tdqn Calculate $\sigma_{VM} =$ \trou~MPa and the ratio $100/\sigma =$ \trou. Can we call it a “safety factor”?
+\tdqn A diseased tendon (tendinopathy) is thicker, $S = 105$~mm², but its collagen is disorganised. Is it less exposed to rupture?
+\etape{5. A general stress state}
+In a sample loaded in its plane, we measure (in kPa) $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$, with $\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$.
+\tdqn Calculate $\sigma_I$, $\sigma_{II}$ (in the plane), the angle $\theta_I$ of $\vect{E}_I$ with $\vect{e}_x$, then $\sigma_{VM}$.
+\tdqn What is the largest shear stress, \textbf{over all facets}?
+\tdqn Is there a facet without any shear?
+
+\td{A patch of skin tracked by three markers}{From the measured displacement to the gradient $\tens{F}$ and the tensor $\tens{C}$}{Chapter~\ref{ch:deformations}}
+\begin{situation}
+To study how the skin of the forearm deforms when the wrist bends, three points are drawn on the skin. Neutral wrist (\textbf{reference}): $A(0, 0)$, $B(10, 0)$, $C(0, 10)$ in mm. Bent wrist (\textbf{current configuration}): $a(2, 1)$, $b(13, 2)$, $c(3.5,\,10.5)$. The transformation is assumed \textbf{homogeneous} over this small patch.
+\end{situation}
+\begin{fig}\begin{tikzpicture}[scale=.36]
+\draw[filet,line width=.35pt](-1,-1)grid(14,12);
+\draw[axe,encre](-1,-1)--(14.7,-1)node[right]{$x$ (mm)};\draw[axe,encre](-1,-1)--(-1,12.7)node[above]{$y$ (mm)};
+\foreach \g in {0,5,10}{\node[leg,below]at(\g,-1){\g};\node[leg,left]at(-1,\g){\g};}
+\draw[gris,dashed,line width=1pt](0,10)--(0,0)--(10,0);\draw[encre,line width=1.1pt](3.5,10.5)--(2,1)--(13,2);
+\draw[vu](0,0)--(2,1);\node[text=accent]at(.75,1.25){$\vect{u}_A$};
+\draw[gris,line width=.6pt](2,1)+(5.2:1.7)arc(5.2:81:1.7);\node[leg]at(4.35,2.9){$\frac{\pi}{2}-\gamma$};
+\foreach \p/\n/\a in {{0,0}/A/below left,{10,0}/B/above right,{0,10}/C/above right}{\fill[gris](\p)circle(.16)node[\a=-1pt]{$\n$};}
+\foreach \p/\n/\a in {{2,1}/a/below right,{13,2}/b/above,{3.5,10.5}/c/above right}{\fill[encre](\p)circle(.16)node[\a=-1pt]{$\n$};}
+\end{tikzpicture}
+\caption{The three markers: neutral wrist (dashed lines) and bent wrist (solid lines).}\end{fig}
+\etape{1. The displacement}
+\tdqn Calculate $\norm{\vect{u}_A} =$ \trou~mm. Can we conclude that the skin has deformed?
+\etape{2. The deformation gradient}
+\tdqn For a homogeneous transformation, $\vectl{ab} = \tens{F}\cdot\vectl{AB}$ and $\vectl{ac} = \tens{F}\cdot\vectl{AC}$. Deduce the two columns of $\tens{F}$. What has become of the translation?
+\etape{3. The right Cauchy-Green tensor}
+\tdqn Calculate $\tens{C} = \trans{\tens{F}}\,\tens{F}$, then $\lambda_x$ and $\lambda_y$. What do the segments $AB$ and $AC$ become?
+\etape{4. Shear and area}
+\tdqn Calculate the shear angle $\gamma =$ \trou° and the area ratio $J =$ \trou. Is the skin incompressible \emph{in its plane}?
+\etape{5. Where to make the incision?}
+\tdqn Calculate $\tens{e}$, then the principal stretches $\lambda_I$, $\lambda_{II}$ and the direction of $\vect{E}_I$. Check that $\lambda_I\lambda_{II} = J$.
+\tdqn The surgeon wants an incision whose edges gape as little as possible when the wrist is bent. In which direction should it be made, according to this patch? What are the limits of this reasoning?
+
+\td{Small or large transformations?}{Bone, the rotating forearm, cartilage and the artery}{Chapter~\ref{ch:petites}}
+\begin{situation}
+The tensor $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$ is simple and linear: it is the one most software uses “by default”. When are we allowed to use it?
+\end{situation}
+\etape{1. The loaded tibia}
+\tdqn During walking, a 36~cm tibia shortens by 0.36~mm.\\ Calculate $\varepsilon_{xx} =$ \trou~and $e_{xx} = \tfrac12(\lambda^2 - 1) =$ \trou. Is the small-transformation assumption reasonable?
+\etape{2. The rotating forearm}
+The forearm rotates by 30° (pronation) without deforming: $\tens{F} = \mat{\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha}$.
+\tdqn Calculate $\varepsilon_{xx} =$ \trou~and $e_{xx} =$ \trou.
+\tdqn A small-transformation software calculates the stresses in the bone ($E = 17$~GPa) with $\tens{\varepsilon}$ and Hooke's law. What does it find?
+\etape{3. Small displacements, large strains}
+\tdqn A 15~cm tendon lengthens by 4\%; the knee cartilage (2~mm) is squeezed by 0.3~mm. Calculate the displacement of the former and the strain of the latter. Which one leaves the domain of small strains?
+\etape{4. The artery}
+Inner radius: $R_0 = 7$~mm at zero pressure (excised artery), $r_d = 10$~mm in diastole, $r_s = 11$~mm in systole.
+\tdqn Calculate the circumferential stretch between diastole and systole, then from the unloaded state. In the second case, compare $\varepsilon$ and $e$. What does it mean for the model of the wall?
+
+\td{The pressurised artery}{Boundary conditions, Laplace, Lamé, hypertension and aneurysm}{Chapters~\ref{ch:contraintes}, \ref{ch:probleme} and~\ref{ch:croissance}}
+\begin{situation}
+Descending thoracic aorta of an adult: inner radius $r_i = 12$~mm, thickness $h = 2$~mm, systolic pressure $p = 120$~mmHg. We consider a cross-section, far from the branches.
+\end{situation}
+\etape{1. The data of the problem}
+\tdqn Convert the pressure: $p =$ \trou~kPa. Write the boundary conditions on the inner wall, the outer wall and the ends.
+\etape{2. Laplace's law (thin wall)}
+\tdqn Redo the derivation, then calculate $\sigma_{\theta\theta} \approx p\,r_i/h =$ \trou~kPa. What does this result not depend on?
+\etape{3. Thick wall: Lamé's solution}
+For an elastic tube of radii $r_i$ and $r_e = r_i + h$, at the radius $r$:
+\[ \sigma_{rr} = A - \frac{B}{r^2},\qquad \sigma_{\theta\theta} = A + \frac{B}{r^2},\qquad A = \frac{p\,r_i^2}{r_e^2 - r_i^2},\qquad B = A\,r_e^2 . \]
+\tdqn Check the boundary conditions, $\sigma_{rr}(r_i) = -p$ and $\sigma_{rr}(r_e) = 0$, and local equilibrium in polar coordinates, $\dfrac{\dd\sigma_{rr}}{\dd r} + \dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = 0$.
+\tdqn Calculate $\sigma_{\theta\theta}$ on the inner and outer walls. Compare with Laplace.
+\tdqn Does Young's modulus of the wall change these stresses?
+\etape{4. Hypertension and remodelling}
+\tdqn The pressure rises to 160~mmHg. Calculate the new stress (Laplace, same geometry), then the thickness that brings $\sigma_{\theta\theta}$ back to its initial value (homeostasis).
+\etape{5. The aneurysm}
+\tdqn An abdominal aortic aneurysm has a radius $r_i = 25$~mm and a wall of 1.5~mm, at 120~mmHg. Calculate $\sigma_{\theta\theta} =$ \trou~kPa.
+\tdqn Surgery is usually considered from a \textbf{diameter} of about 5.5~cm. What does mechanics say about this criterion?
+
+\td{Identifying a constitutive law}{J-shaped curve of a tendon, true stress, neo-Hookean, relaxation}{Chapter~\ref{ch:comportement}}
+\begin{situation}
+A sample of tendon ($L_0 = 50$~mm, $S_0 = 10$~mm²) is pulled slowly (data made up for the exercise, representative of a tendon):
+
+\smallskip\centering\small\begin{tabular}{@{}lcccccccc@{}}\toprule
+$\Delta L$ (mm) & 0 & 0.5 & 1.0 & 1.5 & 2.0 & 2.5 & 3.0 & 3.5\\
+$F$ (N) & 0 & 20 & 70 & 180 & 300 & 420 & 540 & 660\\\bottomrule\end{tabular}
+\end{situation}
+\etape{1. From force to stress}
+\tdqn For $\Delta L = 2.5$~mm, calculate $\varepsilon =$ \trou~and $\sigma_{\text{nom}} =$ \trou~MPa. Plot the complete curve.
+\etape{2. Reading the J-shaped curve}
+\tdqn Up to about which strain does the toe region extend?
+\tdqn Calculate the modulus in the linear zone, between 4\% and 6\%: $E =$ \trou~MPa. A colleague calculates $\sigma/\varepsilon$ at the 2\% point: what do they find, and what do you think of it?
+\etape{3. Nominal or true stress?}
+\tdqn If the tendon is incompressible, calculate the true stress at 7\%: \trou~MPa. And for skin stretched by 50\%, what would the difference be?
+\etape{4. A soft tissue: the neo-Hookean model}
+An incompressible soft tissue is stretched to $\lambda = 1.2$ and we measure $\sigma_{\text{nom}} = 6$~kPa.
+\tdqn With $\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})$, calculate $c_1 =$ \trou~kPa and $E = 6c_1 =$ \trou~kPa.
+\tdqn Have we “identified” the constitutive law with this single point?
+\etape{5. Relaxation and the Zener model}
+A strain $\varepsilon_0 = 0.1$ is suddenly applied to cartilage. The stress is 30~kPa just after the jump, 22.4~kPa after 20~s, and tends to 18~kPa.
+\tdqn With $\sigma(t) = \varepsilon_0(E_\infty + E_1e^{-t/\tau})$, calculate $E_\infty$, $E_1$ and $\tau$.
+\tdqn The test is repeated, applying the same strain in 1~s, then in 10~min. Is the stress peak the same?
+
+\td{The screw in bone}{Stress concentration, stress shielding and remodelling}{Chapters~\ref{ch:contraintes}, \ref{ch:probleme} and~\ref{ch:croissance}}
+\begin{situation}
+A fracture of the tibia was fixed with a screwed plate. Once it has healed, the plate is removed: \textbf{screw holes} of radius $a = 2$~mm are left in the cortical bone. During walking, far from the holes, the cortical bone is in tension $\sigma_\infty = 20$~MPa along the axis of the bone.
+\end{situation}
+\etape{1. The stress at the edge of the hole}
+At the edge of a circular hole in a large plate in tension (Kirsch's solution), \[ \sigma_{\theta\theta}(a, \theta) = \sigma_\infty(1 - 2\cos2\theta), \] where $\theta$ is measured from the direction of the load.
+\tdqn Calculate $\sigma_{\theta\theta}$ at $\theta = 90°$ and at $\theta = 0$. Where is the maximum? Why?
+\etape{2. A local disturbance}
+\tdqn On the line perpendicular to the load, $\sigma_{\theta\theta} = \dfrac{\sigma_\infty}{2}\Big(1 + \dfrac{a^2}{r^2}\Big) + \dfrac{\sigma_\infty}{2}\Big(1 + \dfrac{3a^4}{r^4}\Big)$. Calculate it at $r = 2a$: \trou~MPa.
+\etape{3. Clinical consequences}
+\tdqn Cortical bone fails in tension at about 100~MPa. Calculate the ratio “strength / stress” far from the holes, then at the edge. What should be advised after a plate is removed?
+\tdqn Is the factor 3 the real excess of stress in the tibia?
+\etape{4. The plate diverts the load}
+Before removal, the titanium plate ($E_p = 110$~GPa, $A_p = 50$~mm²) and the bone ($E_o = 17$~GPa, $A_o = 300$~mm²) work in parallel.
+\tdqn What share of the force does the bone carry?
+\tdqn According to $\dot g = A(\sigma - \sigma_0)$, what happens to the bone if the plate stays in place for a long time?
+
+\notes

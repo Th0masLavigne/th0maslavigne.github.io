@@ -1,7 +1,8 @@
-"""Le polycopié suit-il les diaporamas ? Lancé par compiler.sh ; prévient sans arrêter la compilation.
+"""Le polycopié suit-il les diaporamas, et l'anglais le français ? Lancé par compiler.sh ; prévient sans arrêter la compilation.
 
 Pour chaque séance, les renvois des chapitres (\\ecran, \\ecranmuet, 2e argument de pasapas) doivent être dans
-l'ordre des diapositives et les citer toutes, sauf les pages « Objectifs » et « Plan ».
+l'ordre des diapositives et les citer toutes, sauf les pages « Objectifs » et « Plan ». La version anglaise (en/) doit avoir
+le même nombre de parties, calculs, questions, figures et formules que la française.
 """
 import re
 from pathlib import Path
@@ -32,7 +33,25 @@ for f in sorted((poly / "chapitres").glob("*.tex")):
 for (n, cle), k in numero.items():
     if (n, cle) not in plans and k not in cites[n]:
         alertes.append(f"séance {n} : la diapositive {k} « {cle} » n'a pas sa place dans le polycopié")
+# la version anglaise a-t-elle suivi une modification du texte français ? on compte les éléments de chaque fichier
+def squelette(f):
+    t = re.sub(r"(?m)(?<!\\)%.*", "", f.read_text(encoding="utf-8"))
+    for nom, motif in (("partie", r"\\(?:chapitre|partie|subsection|hors|td|corrige|etape)\b"), ("calcul", r"\\begin\{pasapas\}"),
+                       ("encadré", r"\\begin\{(?:essentiel|attention|cas|plusloin|situation)\}"), ("question", r"\\(?:question|tdqn)\b"),
+                       ("réponse", r"\\(?:reponse|rtd)\{"), ("figure", r"\\begin\{(?:tikzpicture|axis)\}|\\includegraphics"),
+                       ("ligne de liste", r"\\item\b"), ("formule", r"\\\[|\\begin\{align")):
+        yield nom, len(re.findall(motif, t))
+
+
+for f in sorted(p for d in ("chapitres", "td", "annexes") for p in (poly / d).glob("*.tex")):
+    en = poly / "en" / f.relative_to(poly)
+    if not en.exists():
+        alertes.append(f"{f.name} n'existe pas en anglais")
+        continue
+    for (nom, n), (_, m) in zip(squelette(f), squelette(en)):
+        if n != m:
+            alertes.append(f"{f.relative_to(poly)} : {n} « {nom} » en français, {m} en anglais")
 for a in alertes:
     print("ATTENTION,", a)
 if not alertes:
-    print("Polycopié et diaporamas : même ordre, toutes les diapositives y sont.")
+    print("Polycopié et diaporamas : même ordre, toutes les diapositives y sont. L'anglais suit le français.")

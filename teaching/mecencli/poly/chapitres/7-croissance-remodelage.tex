@@ -3,11 +3,11 @@
 {Pourquoi une artère coupée s'ouvre-t-elle toute seule ?}
 {\begin{itemize}
 \item expliquer comment la mécanique modifie les tissus vivants (\textbf{remodelage}) ;
-\item dire pourquoi un tissu au repos peut être sous contrainte (\textbf{contraintes résiduelles}), et ce que montre l'ouverture d'une artère coupée ;
+\item dire pourquoi un tissu au repos peut être sous contrainte (\textbf{contraintes résiduelles}), et ce que montre une artère coupée ;
 \item utiliser la décomposition $\tens{F} = \tens{F}_e\cdot\tens{F}_g$ et une loi de croissance de type \textbf{homéostasie}.
 \end{itemize}}
 
-Un tissu vivant n'est pas un matériau figé : ses cellules \textbf{perçoivent} leur environnement mécanique et le \textbf{modifient}. Deux phénomènes : le \textbf{remodelage} (les propriétés changent) et la \textbf{croissance} (la quantité de matière change).
+Un tissu vivant n'est pas figé : ses cellules \textbf{perçoivent} leur environnement mécanique et le \textbf{modifient}. Deux phénomènes : le \textbf{remodelage} (les propriétés changent) et la \textbf{croissance} (la quantité de matière).
 
 \partie{Le remodelage}
 \ecran{4}{5 · Wolff}{Les travées du fémur}L'exemple typique est l'os. La déformation pilote \textbf{lentement} (semaines, mois) la densité $\rho$, qui modifie la raideur $E$, qui modifie \textbf{aussitôt} la déformation sous la même charge.
@@ -19,14 +19,14 @@ Un tissu vivant n'est pas un matériau figé : ses cellules \textbf{perçoivent}
 \node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){os (petites transformations)};
 \begin{scope}[shift={(8.2,0)}]\node(d)at(0,0){$\tens{e}$};\node[align=flush center](f)at(4.2,0){$c_1$, $k_1$, $k_2$\\+ dépôt de fibres};\draw[->,marine,line width=1pt](d)--node[above,leg]{lent}(f);\draw[->,trac,line width=1pt](f)to[bend left=36]node[below,leg,text=trac]{rapide}(d);\node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){tissu mou (grandes transformations)};\end{scope}
 \end{tikzpicture}\par\smallskip\RaggedRight
-Le remodelage suit les directions les plus sollicitées : un matériau isotrope au départ peut devenir \textbf{anisotrope}.
+Le remodelage suit les directions les plus sollicitées : un matériau isotrope peut devenir \textbf{anisotrope}.
 \end{pasapas}
 
 \ecran{4}{5 · Figure : console}{Directions principales d'une console}C'est l'idée de la \textbf{loi de Wolff} (fin du XIX\textsuperscript{e} siècle) : l'os spongieux s'organise selon les \textbf{directions principales des contraintes}. L'ingénieur Culmann avait remarqué que les travées du fémur ressemblent aux trajectoires des contraintes dans une grue, c'est-à-dire une poutre en console ; le col du fémur est lui aussi en porte-à-faux sous le poids du corps.
 
 \begin{figlarge}
-\begin{minipage}[c]{74mm}\centering\includegraphics[width=\linewidth]{figures/site/femur-travees.pdf}\end{minipage}\hfill
-\begin{minipage}[c]{90mm}\centering\includegraphics[width=\linewidth]{figures/carte-console.pdf}\end{minipage}
+\begin{minipage}[c]{62mm}\centering\includegraphics[width=\linewidth]{figures/site/femur-travees.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{92mm}\centering\includegraphics[width=\linewidth]{figures/carte-console.pdf}\end{minipage}
 \caption{À gauche, travées de compression (noir) et de traction (rouge) du fémur. À droite, directions principales dans une console (théorie des poutres), traction en rouge et compression en noir : les deux familles se croisent aussi à angle droit. La ressemblance reste qualitative ; la « loi » de Wolff est une idée directrice. \credit{Image de synthèse ; fémur d'après BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
 \end{figlarge}
 
@@ -44,8 +44,8 @@ Le remodelage suit les directions les plus sollicitées : un matériau isotrope 
 \end{tikzpicture}
 
 \begin{etapes}
-\item Une fibre de raideur $k$, longueur au repos $L_0 = 10$ mm.
-\item On tire avec $F$ : $\ L_1 = L_0 + F/k$. Pour $k = 1$ N/mm et $F = 2$ N, $\ L_1 = 12$ mm.
+\item Une fibre de raideur $k$, longueur au repos $L_0 = 10$~mm.
+\item On tire avec $F$ : $\ L_1 = L_0 + F/k$. Pour $k = 1$~N/mm et $F = 2$~N, $\ L_1 = 12$~mm.
 \item Une cellule dépose une fibre identique, \textbf{sans tension} : sa longueur au repos est $L_1$. Rien ne change encore.
 \item On retire $F$. L'équilibre du bord droit : la somme des forces des deux fibres est nulle.
 \[ k\,(L - L_0) + k\,(L - L_1) = 0\qquad\Rightarrow\qquad L = \frac{L_0 + L_1}{2} = 11\ \text{mm} \]
@@ -95,7 +95,7 @@ Le tissu ne grossit pas « d'abord librement » puis « se recolle ». Seul $\te
 \end{attention}
 
 \begin{pasapas}{Deux tissus qui poussent : résiduel ou confiné ?}{}
-Deux tissus A et B, même module $E = 100$ kPa, même section, même longueur au départ. B pousse de 10\,\% : $F_g^B = 1{,}10$ ; A ne pousse pas : $F_g^A = 1$. On note $\lambda_A$, $\lambda_B$ les étirements totaux ; la partie élastique est $F_e = \lambda/F_g$, et $\sigma = E\,(F_e - 1)$.
+Deux tissus A et B, même module $E = 100$~kPa, même section, même longueur au départ. B pousse de 10\,\% : $F_g^B = 1{,}10$ ; A ne pousse pas : $F_g^A = 1$. On note $\lambda_A$, $\lambda_B$ les étirements totaux ; la partie élastique est $F_e = \lambda/F_g$, et $\sigma = E\,(F_e - 1)$.
 
 \smallskip
 \begin{minipage}[t]{80mm}
@@ -107,7 +107,7 @@ Deux tissus A et B, même module $E = 100$ kPa, même section, même longueur au
 \item Même longueur : $\lambda_A = \lambda_B = \lambda$.
 \item Pas de force extérieure : $\sigma_A + \sigma_B = 0$,
 \[ (\lambda - 1) + \Big(\frac{\lambda}{1{,}1} - 1\Big) = 0 \]
-\item $\lambda = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, d'où\\[5pt] $\ctr{\sigma_A \approx +4{,}8}$ kPa et $\ccp{\sigma_B \approx -4{,}8}$ kPa.
+\item $\lambda = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, d'où\\[5pt] $\ctr{\sigma_A \approx +4{,}8}$~kPa et $\ccp{\sigma_B \approx -4{,}8}$~kPa.
 \end{etapes}
 \textbf{Contraintes résiduelles} : A tendu, B comprimé, somme nulle. Si on décolle, elles disparaissent.
 \end{minipage}\hfill
@@ -119,7 +119,7 @@ Deux tissus A et B, même module $E = 100$ kPa, même section, même longueur au
 \RaggedRight\begin{etapes}
 \item La longueur totale est bloquée : $\lambda_A + \lambda_B = 2$.
 \item Même force dans les deux : $\sigma_A = \sigma_B$, donc $\lambda_A = \lambda_B/1{,}1$.
-\item $\lambda_B = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, $\ \lambda_A \approx 0{,}952$, d'où\\[5pt] $\ccp{\sigma_A = \sigma_B \approx -4{,}8}$ kPa.
+\item $\lambda_B = \dfrac{2}{1 + 1/1{,}1} \approx 1{,}048$, $\ \lambda_A \approx 0{,}952$, d'où\\[5pt] $\ccp{\sigma_A = \sigma_B \approx -4{,}8}$~kPa.
 \end{etapes}
 \textbf{Contraintes de confinement} : les deux sont comprimés, parce que les murs poussent. Sans les murs, elles disparaissent.
 \end{minipage}
@@ -136,8 +136,8 @@ Quand le tissu croît-il ? Une hypothèse classique : il existe un état mécani
 \item \textbf{Loi de croissance}, avec $g$ l'épaisseur de la paroi, $\sigma_0$ la contrainte cible et $A > 0$ :
 \[ \cadre{\dot g = \frac{\dd g}{\dd t} = A\,(\sigma - \sigma_0)} \]
 $\sigma > \sigma_0$ : le tissu \textbf{croît} ; $\sigma < \sigma_0$ : il se \textbf{résorbe} ; $\sigma = \sigma_0$ : équilibre.
-\item \textbf{Artère saine.} Laplace : $\sigma_{\theta\theta} \approx p\,r_i/h$ avec $p = 16$ kPa, $r_i = 12$ mm, $h = 2$ mm : $\ \sigma_0 = 96$ kPa.
-\item \textbf{Hypertension.} $p = 21{,}3$ kPa (160 mmHg) : $\ \sigma_{\theta\theta} = 21{,}3\times12/2 \approx 128$ kPa $> \sigma_0$, la paroi s'épaissit.
+\item \textbf{Artère saine.} Laplace : $\sigma_{\theta\theta} \approx p\,r_i/h$ avec $p = 16$~kPa, $r_i = 12$~mm, $h = 2$~mm : $\ \sigma_0 = 96$~kPa.
+\item \textbf{Hypertension.} $p = 21{,}3$~kPa (160~mmHg) : $\ \sigma_{\theta\theta} = 21{,}3\times12/2 \approx 128$~kPa $> \sigma_0$, la paroi s'épaissit.
 \item \textbf{Nouvel équilibre}, $\sigma_{\theta\theta} = \sigma_0$ :
 \[ h = \frac{p\,r_i}{\sigma_0} = \frac{21{,}3\times12}{96} \approx 2{,}7\ \text{mm}\qquad\text{: un tiers de plus.} \]
 \end{etapes}
@@ -158,7 +158,7 @@ $\sigma > \sigma_0$ : le tissu \textbf{croît} ; $\sigma < \sigma_0$ : il se \te
 \question{Un tissu au repos, sans aucune force extérieure, peut-il être sous contrainte ?}
 
 % ===========================================================================
-\place{60mm}\partie{À retenir et réponses}
+\partie[60mm]{À retenir et réponses}
 \ecranmuet{4}{À retenir}{Le résumé}%
 \begin{essentiel}[À retenir]
 \begin{itemize}

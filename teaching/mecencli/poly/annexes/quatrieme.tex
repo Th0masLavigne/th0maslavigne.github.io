@@ -1,0 +1,19 @@
+% !TEX root = ../poly.tex
+% quatrième de couverture
+\clearpage\thispagestyle{empty}\null
+\begin{tikzpicture}[remember picture,overlay,every node/.style={inner sep=0pt}]
+\node[anchor=north west,font=\sansbold\fontsize{25}{32}\selectfont,align=flush left,text width=150mm]at([xshift=21mm,yshift=-34mm]current page.north west){Pourquoi une artère coupée s'ouvre-t-elle d'elle-même ?};
+% l'anneau d'artère du chapitre 7, ouvert de 100° ; les traits fins séparent les trois couches de la paroi
+\begin{scope}[shift={(current page.center)},xshift=-6mm,yshift=16mm,x=12mm,y=12mm,rotate=18]
+\draw[encre,line width=1pt,fill=mat](50:4.0)arc(50:310:4.0)--(310:3.05)arc(310:50:3.05)--cycle;
+\foreach \r in {3.22,3.66}\draw[gris,line width=.45pt](50:\r)arc(50:310:\r);
+\draw[gris,line width=.6pt,dashed](0,0)--(50:4.7)(0,0)--(-50:4.7);
+\draw[accent,line width=1.6pt,{Stealth[length=3.2mm,width=2.4mm]}-{Stealth[length=3.2mm,width=2.4mm]}](48.5:3.5)arc(48.5:-48.5:3.5);
+\node[text=accent]at(0:3.95){\LARGE$\alpha$};
+\fill[encre](0,0)circle(.06);
+\end{scope}
+\node[anchor=north west,align=flush left,text width=136mm,font=\fontsize{12.5}{18}\selectfont]at([xshift=21mm,yshift=-196mm]current page.north west){Parce que ses cellules l'ont construite sous charge. Un tissu vivant est un matériau : on peut mesurer ce qu'il supporte, prévoir comment il se déforme, comprendre pourquoi il se rompt.\\[7pt] Ce cours en donne les outils, un calcul à la fois : contraintes, déformations, lois de comportement, croissance.};
+\draw[encre,line width=1.2pt]([xshift=21mm,yshift=40mm]current page.south west)--++(168mm,0);
+\node[anchor=north west,font=\sffamily,align=left]at([xshift=21mm,yshift=36mm]current page.south west){\textbf{Thomas Lavigne}\\[2pt]\color{gris}Cours MECENCLI, filière clinique, École polytechnique};
+\node[anchor=north east,font=\sffamily,text=gris,align=right]at([xshift=-21mm,yshift=36mm]current page.south east){\href{\urlsite/mecencli/\dossier index.html}{th0maslavigne.github.io}\\[2pt]CC BY-NC-SA 4.0};
+\end{tikzpicture}

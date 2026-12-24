@@ -1,0 +1,176 @@
+% !TEX root = ../../poly-en.tex
+\seance{1}
+\chapitre{Introduction}{introduction}{01-introduction.html}
+{A tissue is made of cells, fibres and water. How can we describe it without following every cell?}
+{\begin{itemize}
+\item identify what biomechanics is for;
+\item explain what a \textbf{continuum} and a representative volume element (RVE) are;
+\item decide, for a given tissue, what is a \textbf{boundary} and what is averaged into the material.
+\end{itemize}}
+
+\partie{Why biomechanics?}
+\ecran{1}{1 · Tissus}{Tissues are materials}The tissues of the body are \textbf{materials}, with very different behaviours. Some are stiff (bone, teeth), others soft (skin, vessels, brain, liver). Many soft tissues sustain \textbf{large deformations under small forces} before they fail; tendon is soft in its composition (collagen and water) but stiff, and fails at about 10\% elongation. None of this looks like engineering materials.
+
+To compare stiffnesses, we use \textbf{Young's modulus} $E$, in pascals: the ratio between the force per unit area and the relative elongation. Stretching a sample by 1\% takes a force per unit area equal to $E/100$.
+
+\begin{figlarge}
+\begin{minipage}[c]{56mm}\centering\includegraphics[height=76mm]{figures/en/site/corps-tissus.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{108mm}\centering
+\begin{tikzpicture}[x=7.4mm,y=5.1mm]
+\foreach \d in {2,...,12}\draw[filet,line width=.4pt](\d,.35)--(\d,-14.6);
+\foreach \d/\t in {3/1 kPa,6/1 MPa,9/1 GPa,12/1 TPa}{\draw[gris,line width=.6pt](\d,.35)--(\d,-14.6);\node[leg,above]at(\d,.35){\t};}
+\newcommand{\rangee}[5]{\node[anchor=east,font=\sffamily\footnotesize]at(1.8,-#1){#2};\draw[line width=.5pt,rounded corners=1.2mm,#5](#3,-#1-.27)rectangle(#4,-#1+.27);}
+\rangee{0.5}{brain}{2.7}{3.7}{draw=trac,fill=trac!25}\rangee{1.5}{healthy liver}{3.3}{3.85}{draw=trac,fill=trac!25}\rangee{2.5}{resting muscle}{4}{5}{draw=trac,fill=trac!25}\rangee{3.5}{skin, artery}{5}{7}{draw=trac,fill=trac!25}\rangee{4.5}{cartilage}{5.7}{7.3}{draw=trac,fill=trac!25}
+\rangee{6}{cancellous bone}{7.7}{9}{draw=raide,fill=raide}\rangee{7}{tendon}{8.7}{9.3}{draw=trac,fill=trac!25}\rangee{8}{cortical bone}{10}{10.4}{draw=raide,fill=raide}\rangee{9}{tooth enamel}{10.7}{11}{draw=raide,fill=raide}
+\rangee{10.5}{rubber}{6}{7}{fill=gris!55,draw=gris}\rangee{11.5}{polyethylene}{8.3}{9.08}{fill=gris!55,draw=gris}\node[anchor=east,font=\sffamily\footnotesize]at(1.8,-12.5){titanium};\node[anchor=east,font=\sffamily\footnotesize]at(1.8,-13.5){steel};\filldraw[draw=gris,fill=gris!55](11.04,-12.5)circle(1.1mm)(11.32,-13.5)circle(1.1mm);
+\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt,text=trac]at(8.2,-1.5){soft tissues};\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt,text=raide]at(2.3,-7.5){stiff tissues};\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt]at(2.3,-12){engineering materials};
+\end{tikzpicture}\end{minipage}
+\caption{Left, stiff tissues (in blue) and soft tissues (in red). Right, their Young's modulus on a logarithmic scale: from the brain ($\approx 1$~kPa) to tooth enamel ($\approx 100$~GPa), eight orders of magnitude. Tendon, soft in its composition, is as stiff as cancellous bone. \credit{Computer-generated image; anatomy: BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
+\end{figlarge}
+
+\ecran{1}{1 · Courbes en J}{Skin and tendon: the J-shaped curve}When skin or a tendon is stretched, the force–elongation curve has the shape of a \textbf{J}: very compliant at first, then stiffer and stiffer. Chapter~\ref{ch:comportement} gives a model of it.
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=p,width=74mm,height=50mm,xmin=1,xmax=2.2,ymin=0,ymax=13,xtick={1,1.4,1.8,2.2},xticklabels={1,{1.4},1.8,2.2},ytick={0,4,8,12},xlabel={stretch $\lambda$},xlabel style={yshift=-3mm},ylabel={nominal stress (MPa)}]
+\addplot[trac,smooth]coordinates{(1.000,0.00)(1.036,0.00)(1.073,0.01)(1.109,0.01)(1.145,0.02)(1.181,0.03)(1.217,0.03)(1.254,0.04)(1.290,0.06)(1.326,0.08)(1.362,0.10)(1.399,0.12)(1.435,0.15)(1.471,0.18)(1.507,0.23)(1.544,0.29)(1.580,0.36)(1.616,0.44)(1.652,0.54)(1.688,0.66)(1.725,0.81)(1.761,1.02)(1.797,1.32)(1.833,1.74)(1.870,2.39)(1.906,3.38)(1.942,4.82)(1.978,6.62)(2.014,9.56)(2.030,11.70)};\addplot[only marks,mark=x,mark size=3.5pt,trac,line width=1.3pt]coordinates{(2.03,11.7)};
+\node[leg]at(axis cs:1.35,1.1){very compliant…};\node[leg,anchor=east]at(axis cs:1.9,6){… then stiffer and stiffer};\node[font=\sffamily\footnotesize,anchor=east]at(axis cs:1.98,11.9){failure};
+\end{axis}
+\begin{axis}[poly,at={(p.south east)},anchor=south west,xshift=17mm,width=88mm,height=50mm,xmin=0,xmax=10.4,ymin=0,ymax=13,xtick={0,2,...,10},ytick={0,4,8,12},xlabel={strain (\%)},xlabel style={yshift=-3mm},ylabel={stress (MPa)}]
+\draw[tir](axis cs:3,0)--(axis cs:3,12.8);\draw[tir](axis cs:5,0)--(axis cs:5,12.8);
+\addplot[trac,smooth]coordinates{(0.000,0.00)(0.251,0.00)(0.503,0.01)(0.754,0.01)(1.005,0.02)(1.256,0.04)(1.508,0.08)(1.759,0.19)(2.010,0.36)(2.262,0.61)(2.513,1.03)(2.763,1.97)(3.014,3.16)(3.267,4.27)(3.517,5.38)(3.768,6.45)(4.021,7.48)(4.271,8.49)(4.522,9.37)(4.775,10.12)(5.025,10.63)(5.276,10.95)(5.527,11.11)(5.779,11.18)(6.030,11.20)(6.281,11.20)(6.533,11.20)(6.784,11.20)(7.035,11.20)(7.286,11.16)(7.538,11.09)(7.789,11.00)(8.040,10.88)(8.292,10.72)(8.543,10.53)(8.794,10.34)(9.044,10.17)(9.297,10.03)(9.548,9.90)(9.798,9.78)(10.000,9.70)};
+\node[leg]at(axis cs:1.5,12.45){toe region};\node[leg]at(axis cs:4,12.45){linear};\node[leg]at(axis cs:7.5,12.45){damage};
+\end{axis}
+\end{tikzpicture}
+\caption{Skin (left) and tendon (right). The stresses of this early test on tendon are lower than recent values (failure at about 50 to 100~MPa): it is the \emph{shape} that matters. \credit{Diagrams after Veronda \& Westmann, J. Biomech., 1970, and Abrahams, Med. Biol. Eng., 1967.}}
+\end{figlarge}
+
+\ecran{1}{1 · Pourquoi}{Diagnose, treat, understand, train}Understanding the mechanics of tissues helps to:
+\begin{itemize}
+\item \textbf{diagnose}: a disease often changes the shape or the stiffness of a tissue; palpation is already a mechanical test, and elastography quantifies it;
+\item \textbf{treat}: plan an operation, simulate, design stents, prostheses and implants;
+\item \textbf{understand injuries}: fractures, ruptures, pressure ulcers;
+\item \textbf{replace tissues}: grafts, tissue engineering;
+\item \textbf{train}: realistic simulators for clinical gestures;
+\item \textbf{understand biology}: cells sense loads and \textbf{remodel} their environment.
+\end{itemize}
+
+\begin{figlarge}
+\begin{minipage}[c]{51mm}\centering\includegraphics[width=\linewidth]{figures/en/site/aorte-anevrisme.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{52mm}\centering\includegraphics[width=\linewidth]{figures/site/simulation-maillage.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{56mm}\centering\includegraphics[width=\linewidth]{figures/en/site/fracture-flexion.pdf}\end{minipage}
+\caption{Diagnosing an aneurysm of the aorta; simulating the wall under pressure, red where $\sigma_{\theta\theta}$ is highest; understanding why a bone in bending breaks on the stretched side. \credit{Computer-generated images; anatomy after BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
+\end{figlarge}
+
+\subsection*{The microstructure matters}
+\ecran{1}{1 · Peau}{Collagen fibres reorient}At rest, the collagen fibres of the skin are \textbf{wavy} and point in all directions. When the tissue is stretched, they uncrimp, tighten and \textbf{align} with the load: this is the origin of the J-shaped curve, and of a behaviour that \textbf{depends on the direction}.
+
+\ecran{1}{1 · Myocarde}{Oriented fibres}In the myocardium, the orientation of the fibres rotates through the thickness of the wall.
+
+\begin{figlarge}
+\begin{minipage}[c]{33mm}\centering\includegraphics[width=\linewidth]{figures/site/collagene-repos.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=60mm,height=42mm,xmin=-95,xmax=98,ymin=0,ymax=1.12,xtick={-90,-45,0,45,90},ytick={0,.5,1},yticklabels={0,0.5,1},xlabel={angle to the load (°)},xlabel style={yshift=-3mm},ylabel={share of the fibres},every axis plot/.append style={line width=1pt}]
+\addplot[encre]coordinates{(-81,.66)(-72,.682)(-63,.771)(-54,.931)(-45,.901)(-36,.976)(-27,.893)(-18,.865)(-9,.86)(0,.804)(9,.856)(18,.856)(27,.872)(36,.96)(45,.886)(54,.917)(63,.763)(72,.674)(81,.656)(90,.608)};
+\addplot[encre,dashed]coordinates{(-81,.412)(-72,.438)(-63,.556)(-54,.745)(-45,.769)(-36,.884)(-27,.902)(-18,.984)(-9,1)(0,.958)(9,.978)(18,.938)(27,.848)(36,.836)(45,.729)(54,.711)(63,.533)(72,.425)(81,.407)(90,.379)};
+\addplot[accent,line width=1.4pt]coordinates{(-81,.248)(-72,.263)(-63,.351)(-54,.505)(-45,.529)(-36,.654)(-27,.735)(-18,.927)(-9,.988)(0,.974)(9,1)(18,.948)(27,.769)(36,.691)(45,.561)(54,.532)(63,.367)(72,.271)(81,.252)(90,.228)};
+\node[font=\sffamily\footnotesize,anchor=west]at(axis cs:91,.62){1};\node[font=\sffamily\footnotesize,anchor=west]at(axis cs:91,.4){1.4};\node[font=\sffamily\footnotesize,anchor=west]at(axis cs:91,.2){\ctr{$\lambda = 1.6$}};
+\end{axis}\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{66mm}\centering\includegraphics[width=\linewidth]{figures/en/site/remodelage.pdf}\end{minipage}
+\caption{Collagen at rest \credit{(computer-generated image)}; the more the skin is stretched ($\lambda$ from 1 to 1.6), the more the fibres align with the load \credit{(three curves redrawn from Bancelin et al., Sci. Rep., 2015, CC BY 4.0)}; under load, cells reorganise the fibres.}
+\end{figlarge}
+
+Mechanics does not describe every fibre: it \textbf{averages} them into the properties of a \textbf{continuum}, which becomes nonlinear and anisotropic.
+
+% ===========================================================================
+\partie{The continuum}
+\subsection{From the material point to the object that deforms}
+\ecran{1}{2 · Point / continu}{Newton: what do $\vec x$ and $\vec F$ become?}In point mechanics, we follow the \textbf{position} of an object over time, and Newton's law relates its acceleration to the forces:
+\[ m\,\frac{\dd^2\vect{x}}{\dd t^2} = \sum \vect{F}_{\text{ext}} . \]
+In \textbf{continuum mechanics}, we follow the deformation of an \textbf{object that has a volume}. The whole course consists in finding the equivalent of each term.
+
+\begin{center}\small
+\begin{tabular}{@{}p{42mm}p{58mm}l@{}}\toprule
+\textbf{Point mechanics} & \textbf{Continuum} & \\\midrule
+a point & a small volume of matter & chapter \ref{ch:introduction}\\
+the force $\vect{F}$ & the \textbf{stresses} $\tens{\sigma}$ & chapter \ref{ch:contraintes}\\
+the position $\vect{x}(t)$ & the \textbf{strain} $\tens{C}$, $\tens{\varepsilon}$ & chapters \ref{ch:deformations} and \ref{ch:petites}\\
+the stiffness $k$ of a spring & the \textbf{constitutive law} & chapter \ref{ch:comportement}\\\bottomrule
+\end{tabular}\end{center}
+
+\subsection{What about the holes?}
+\ecran{1}{2 · Trous}{Lung and cortical bone: which holes to keep?}Living matter is full of holes: pores, cells, vessels. Do we have to describe them all?
+
+\begin{fig}
+\includegraphics[height=42mm]{figures/en/site/poumon-coupe.pdf}\hspace{12mm}\includegraphics[height=42mm]{figures/en/site/os-pores.pdf}
+\caption{Lung: bronchi and vessels, a few millimetres wide, are boundaries. Cortical bone: microscopic pores, averaged into the material, which grow with age. \credit{Computer-generated images; bone after Zebaze et al., The Lancet, 2010.}}
+\end{fig}
+
+\begin{pasapas}{The continuum and the RVE}{2 · Au tableau : VER}
+\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[scale=.76]
+\draw[mat] plot[smooth cycle,tension=.8] coordinates{(0,.2)(.7,1.9)(2.4,2.35)(4.1,1.8)(4.5,.3)(3.4,-.95)(1.3,-.9)};
+\draw[fill=white,draw=marine,line width=.8pt] plot[smooth cycle] coordinates{(.9,.7)(1.35,1.25)(1.85,.9)(1.6,.3)(1.1,.25)};
+\foreach \x/\y in {2.3/1.7,2.7/1.45,3.1/1.75,3.6/1.4,3.9/.9,3.4/.95,2.5/-.4,2.9/-.55,3.3/-.2,2.1/-.55,3.9/.2,1.5/-.45,.5/.1,2.55/1.95,.75/-.25}{\fill[gris!70](\x,\y)circle(.035);}
+\draw[encre,line width=1pt](2.75,.35)rectangle(3.05,.65);
+\draw[encre,line width=.5pt](2.75,.35)--(1.6,-2.9)(3.05,.65)--(3.7,-1.55);
+\draw[encre,fill=mat,line width=1pt](1.6,-3.9)rectangle(3.7,-1.55);
+\foreach \x/\y in {1.85/-3.6,2.2/-3.1,2.6/-3.65,3.05/-3.25,3.4/-3.6,1.9/-2.55,2.35/-2.2,2.75/-2.7,3.2/-2.3,3.45/-2.85,1.95/-1.9,2.7/-1.85,3.4/-1.85,2.35/-3.45,3/-2.9,2.1/-2.8}{\draw[fill=white,draw=gris](\x,\y)circle(.1);}
+\draw[cote](1.35,-3.9)--(1.35,-1.55)node[midway,left]{$d$};
+\draw[cote](0,-1.25)--(4.5,-1.25)node[pos=.2,below]{$L$};
+\draw[gris,line width=.4pt](3.45,-2.85)--(4.1,-3.0)node[right,text=black]{$\ell$};
+\node[leg,align=flush right,anchor=east]at(.3,2.3){large hole:\\a boundary};\draw[gris,line width=.4pt](.32,2.1)--(1.25,1.05);
+\node[leg,align=flush left,anchor=west]at(3.9,2.35){small holes:\\averaged};\draw[gris,line width=.4pt](3.88,2.2)--(3.62,1.45);
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{96mm}
+\textbf{Continuum}: matter fills all the space it occupies.
+\begin{etapes}
+\item \textbf{Large, visible} holes: we treat them as such, they are \textbf{boundaries} (lumen of a vessel, bronchus).
+\item \textbf{Small, invisible} holes are part of the material: they are averaged into its properties.
+\item The “point” becomes a small cube of size $d$: the \textbf{representative volume element} (RVE).
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=4]
+\item $d \ll L$: seen from the organ, the cube is a point; $\ d \gg \ell$: it contains many cells and looks homogeneous.
+\[\cadre{\ell \ll d \ll L}\]
+\end{etapes}
+\end{pasapas}
+
+\ecran{1}{2 · Échelles}{The heart: organ, bundles, cells}\textbf{Example: heart muscle.} The organ measures a few centimetres ($L$), a fibre bundle about 200~µm ($d$), a cell about 10~µm ($\ell$): $10\ \text{µm} \ll 200\ \text{µm} \ll 1\ \text{cm}$. A bundle is a good candidate for the RVE.
+
+\begin{fig}
+\begin{minipage}[b]{40mm}\centering\includegraphics[height=38mm]{figures/site/coeur-paroi.jpg}\\[2pt]{\sffamily\footnotesize organ, $L\sim$~cm}\end{minipage}\hfill\raisebox{18mm}{$\longrightarrow$}\hfill
+\begin{minipage}[b]{54mm}\centering\includegraphics[width=\linewidth]{figures/en/site/coeur-faisceaux.pdf}\\[2pt]{\sffamily\footnotesize bundles, $d\sim 200$~µm}\end{minipage}\hfill\raisebox{18mm}{$\longrightarrow$}\hfill
+\begin{minipage}[b]{36mm}\centering\includegraphics[height=38mm]{figures/en/site/coeur-cardiomyocytes.pdf}\\[2pt]{\sffamily\footnotesize cells, $\ell\sim 10$~µm}\end{minipage}
+\caption{The three scales of the myocardium. \credit{Blausen.com staff, 2014 (CC BY 3.0); computer-generated images after Kanzaki et al., Circulation, 2010.}}
+\end{fig}
+
+\begin{attention}[In tissues, scales are rarely well separated]
+There are often intermediate scales (bundles, layers). We live with it, but keep it in mind when interpreting a model. The assumption becomes questionable near a boundary or an interface, when the microstructure is as large as the object (a bone trabecula, a biopsy of a few fibres), or when stresses vary very fast (the tip of a crack).
+\end{attention}
+
+\begin{cas}{the artery, at which scale?}
+\begin{itemize}
+\item The \textbf{lumen} (a few millimetres to a few centimetres) is a visible hole: a \textbf{boundary}, on which blood exerts a pressure.
+\item The \textbf{wall} ($\sim 1$~mm) has three layers: intima, media, adventitia. At the scale of the artery, a single continuum is enough; to know how the layers share the load, three are needed.
+\item In each layer, muscle cells, elastin and collagen are \textbf{averaged}: this is what gives the J-shaped curve and the anisotropy.
+\end{itemize}
+\end{cas}
+
+\question{\ecran{1}{2 · Question}{The same question, on screen}In a model of the kidney, should a cavity as large as the organ (the renal pelvis) be “averaged” into the material?}
+\begin{choix}\item Yes, like all the voids of the tissue.\item No: it is a boundary, with its boundary conditions.\item It depends on the constitutive law.\end{choix}
+
+% ===========================================================================
+\partie[52mm]{Key points and answers}
+\begin{essentiel}[Key points]
+\begin{itemize}
+\item The “point” of a continuum is an \textbf{RVE}: $\ell \ll d \ll L$. A visible hole is a \textbf{boundary}.
+\item Living matter is made of microstructures; mechanics \textbf{averages} them into the properties of the continuum, which becomes nonlinear and anisotropic.
+\item The assumption $\ell \ll d \ll L$ is rarely perfect in a tissue: check it before interpreting a model.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}[1]
+\reponse{1}{\textbf{No, it is a boundary.} Only what is small compared with the RVE is averaged. A cavity, a lumen, a duct are boundaries of the domain.}
+\end{reponses}
+\notes

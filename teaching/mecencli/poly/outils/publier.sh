@@ -1,30 +1,35 @@
 #!/bin/bash
 # Lancé par la publication du site (.github/workflows/publish.yml), avant « quarto render ».
-# Range le polycopié à jour dans teaching/mecencli/pdf/ :
-#   - rien n'a changé dans poly/ ni dans les diaporamas : le PDF déjà en ligne est repris (quelques secondes) ;
-#   - sinon LaTeX est installé et le polycopié compilé (quelques minutes).
-# Si la compilation échoue, le PDF déjà en ligne reste en place et le script sort en erreur : le site est
+#   - le polycopié des étudiants, en français et en anglais, est rangé dans teaching/mecencli/pdf/ : Quarto le copie sur le site ;
+#   - celui du professeur, en français et en anglais, va dans la branche « poly-prof » du dépôt, et pas sur le site.
+# Si rien n'a changé dans poly/ ni dans les diaporamas, les PDF déjà en ligne sont repris (quelques secondes) ;
+# sinon LaTeX est installé et ce qui manque est compilé (quelques minutes).
+# Si une compilation échoue, les PDF déjà en ligne restent en place et le script sort en erreur : le site est
 # publié quand même, et la publication se termine en échec pour prévenir.
 # Sur son ordinateur, utiliser compiler.sh.
 set -uo pipefail
 cd "$(dirname "$0")/../../../.." || exit 1
-PDF=teaching/mecencli/pdf/mecencli-cours-complet.pdf
-CLE=teaching/mecencli/pdf/mecencli-cours-complet.cle      # empreinte des sources du PDF, publiée avec lui
+PDF=teaching/mecencli/pdf
+FR=$PDF/mecencli-cours-complet.pdf
+EN=$PDF/mecencli-en-cours-complet.pdf
+CLE=$PDF/mecencli-cours-complet.cle      # empreinte des sources des deux PDF du site, publiée avec eux
+BRANCHE=poly-prof                        # un seul commit, remplacé à chaque fois : l'historique du dépôt ne grossit pas
 
-# Ce dont dépend le PDF : les fichiers de poly/ (sauf la notice) et les diaporamas français (numéros des diapositives)
+# Ce dont dépendent les PDF : les fichiers de poly/ (sauf la notice) et les diaporamas français (numéros des diapositives)
 sources=$(git ls-files -s -- teaching/mecencli/poly 'teaching/mecencli-slides/seance-*.qmd' ':(exclude)teaching/mecencli/poly/README.md')
 [ "$(wc -l <<<"$sources")" -gt 20 ] || { echo "::error::publier.sh ne trouve pas les sources du polycopié"; exit 1; }
 cle=$(sha256sum <<<"$sources" | cut -d' ' -f1)
 
-mkdir -p teaching/mecencli/pdf
+# qu'est-ce qui est déjà à jour ?
+mkdir -p "$PDF"
 if git fetch -q --depth 1 origin gh-pages; then
-  git show "FETCH_HEAD:$PDF" >"$PDF" 2>/dev/null || rm -f "$PDF"
-  git show "FETCH_HEAD:$CLE" >"$CLE" 2>/dev/null || rm -f "$CLE"
+  for f in "$FR" "$EN" "$CLE"; do git show "FETCH_HEAD:$f" >"$f" 2>/dev/null || rm -f "$f"; done
 fi
-if [ -s "$PDF" ] && [ "$(cat "$CLE" 2>/dev/null)" = "$cle" ]; then
-  echo "Polycopié inchangé : le PDF en ligne est repris."
-  exit 0
-fi
+site=non; [ -s "$FR" ] && [ -s "$EN" ] && [ "$(cat "$CLE" 2>/dev/null)" = "$cle" ] && site=oui
+profs=non; git fetch -q --depth 1 origin "$BRANCHE" 2>/dev/null && [ "$(git show FETCH_HEAD:empreinte 2>/dev/null)" = "$cle" ] && profs=oui
+[ $site = oui ] && echo "Polycopié des étudiants inchangé : les PDF en ligne sont repris."
+[ $profs = oui ] && echo "Polycopié du professeur inchangé."
+[ $site = oui ] && [ $profs = oui ] && exit 0
 
 if ! command -v latexmk >/dev/null; then
   echo "Installation de LaTeX…"
@@ -33,10 +38,45 @@ if ! command -v latexmk >/dev/null; then
     texlive-lang-french texlive-pictures tex-gyre fonts-texgyre fonts-texgyre-math >/dev/null || exit 1
 fi
 
-if bash teaching/mecencli/poly/outils/compiler.sh etudiant; then
-  echo "$cle" >"$CLE"
-else
-  # montre l'erreur dans le résumé de la publication, au bon fichier et à la bonne ligne
-  sed -nE 's#^(\./)?([^ :]+\.(tex|sty)):([0-9]+): (.*)#::error file=teaching/mecencli/poly/\2,line=\4::Polycopié non compilé : \5#p' teaching/mecencli/poly/poly.log | head -1
+compiler() {                             # en cas d'échec, montre l'erreur dans le résumé de la publication, au bon fichier et à la bonne ligne
+  bash teaching/mecencli/poly/outils/compiler.sh "$1" && return
+  sed -nE 's#^(\./)?([^ :]+\.(tex|sty)):([0-9]+): (.*)#::error file=teaching/mecencli/poly/\2,line=\4::Polycopié non compilé : \5#p' "teaching/mecencli/poly/$(cat teaching/mecencli/poly/erreur.txt 2>/dev/null || echo poly.log)" | head -1
   exit 1
+}
+
+if [ $site = non ]; then
+  compiler site
+  echo "$cle" >"$CLE"
 fi
+
+if [ $profs = non ]; then
+  compiler profs
+  if [ -z "${GITHUB_ACTIONS:-}" ]; then echo "Hors de GitHub : la branche $BRANCHE n'est pas mise à jour."; exit 0; fi
+  depot=https://github.com/${GITHUB_REPOSITORY:-Th0masLavigne/th0maslavigne.github.io}
+  notice="# Polycopié du cours MECENCLI, version du professeur
+
+Les pages des étudiants, avec le numéro des diapositives dans la marge et, à la fin, la trame des quatre séances.
+
+- [en français]($depot/raw/$BRANCHE/mecencli-cours-prof.pdf)
+- [en anglais]($depot/raw/$BRANCHE/mecencli-en-cours-prof.pdf)
+
+Branche écrite par la publication du site (\`teaching/mecencli/poly/outils/publier.sh\`), à partir de $(git rev-parse --short HEAD). Ne pas la modifier à la main."
+  # un commit sans parent, fait dans un index à part : le dossier de travail n'est pas touché
+  export GIT_INDEX_FILE; GIT_INDEX_FILE=$(mktemp -u)
+  ajoute() { git update-index --add --cacheinfo "100644,$(git hash-object -w --stdin),$1"; }
+  if ajoute mecencli-cours-prof.pdf <$PDF/mecencli-cours-prof.pdf &&
+     ajoute mecencli-en-cours-prof.pdf <$PDF/mecencli-en-cours-prof.pdf &&
+     ajoute README.md <<<"$notice" && ajoute empreinte <<<"$cle" &&
+     arbre=$(git write-tree) &&
+     commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+       commit-tree "$arbre" -m "Polycopié du professeur, d'après $(git rev-parse --short HEAD)") &&
+     git push -q -f origin "$commit:refs/heads/$BRANCHE"; then
+    echo "Polycopié du professeur : $depot/tree/$BRANCHE"
+  else
+    echo "::error::Le polycopié du professeur est compilé, mais n'a pas pu être envoyé dans la branche $BRANCHE"
+    rm -f "$GIT_INDEX_FILE"; exit 1
+  fi
+  rm -f "$GIT_INDEX_FILE"
+fi
+# les PDF du professeur ne vont pas sur le site
+rm -f "$PDF/mecencli-cours-prof.pdf" "$PDF/mecencli-en-cours-prof.pdf"

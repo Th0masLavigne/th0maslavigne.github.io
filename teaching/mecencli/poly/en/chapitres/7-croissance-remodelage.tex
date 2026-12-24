@@ -1,0 +1,175 @@
+% !TEX root = ../../poly-en.tex
+\chapitre{Growth and remodelling}{croissance}{07-croissance-remodelage.html}
+{Why does a cut artery open by itself?}
+{\begin{itemize}
+\item explain how mechanics changes living tissues (\textbf{remodelling});
+\item say why a tissue at rest can be under stress (\textbf{residual stresses}), and what a cut artery shows;
+\item use the decomposition $\tens{F} = \tens{F}_e\cdot\tens{F}_g$ and a growth law based on \textbf{homeostasis}.
+\end{itemize}}
+
+A living tissue is not fixed: its cells \textbf{sense} their mechanical environment and \textbf{change} it. Two phenomena: \textbf{remodelling} (the properties change) and \textbf{growth} (the amount of matter).
+
+\partie{Remodelling}
+\ecran{4}{5 · Wolff}{The trabeculae of the femur}The typical example is bone. The strain \textbf{slowly} (weeks, months) drives the density $\rho$, which changes the stiffness $E$, which \textbf{immediately} changes the strain under the same load.
+
+\begin{pasapas}{Two remodelling loops}{}
+\centering\begin{tikzpicture}[scale=1]
+\node(a)at(0,0){$\tens{\varepsilon}$};\node(b)at(2.4,0){$\rho$};\node(c)at(4.6,0){$E$};
+\draw[->,marine,line width=1pt](a)--node[above,leg]{slow}(b);\draw[->,marine,line width=1pt](b)--(c);\draw[->,trac,line width=1pt](c)to[bend left=38]node[below,leg,text=trac]{fast}(a);
+\node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){bone (small transformations)};
+\begin{scope}[shift={(8.2,0)}]\node(d)at(0,0){$\tens{e}$};\node[align=flush center](f)at(4.2,0){$c_1$, $k_1$, $k_2$\\+ new fibres};\draw[->,marine,line width=1pt](d)--node[above,leg]{slow}(f);\draw[->,trac,line width=1pt](f)to[bend left=36]node[below,leg,text=trac]{fast}(d);\node[font=\sffamily\bfseries\small,text=marine]at(2.3,1.0){soft tissue (large transformations)};\end{scope}
+\end{tikzpicture}\par\smallskip\RaggedRight
+Remodelling follows the most loaded directions: an isotropic material can become \textbf{anisotropic}.
+\end{pasapas}
+
+\ecran{4}{5 · Figure : console}{Principal directions of a cantilever}This is the idea of \textbf{Wolff's law} (late 19th century): cancellous bone is organised along the \textbf{principal directions of the stresses}. The engineer Culmann had noticed that the trabeculae of the femur look like the stress trajectories in a crane, that is, a cantilever beam; the neck of the femur also overhangs under the weight of the body.
+
+\begin{figlarge}
+\begin{minipage}[c]{62mm}\centering\includegraphics[width=\linewidth]{figures/en/site/femur-travees.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{92mm}\centering\includegraphics[width=\linewidth]{figures/en/carte-console.pdf}\end{minipage}
+\caption{Left, compressive (black) and tensile (red) trabeculae of the femur. Right, principal directions in a cantilever (beam theory), tension in red and compression in black: the two families also cross at right angles. The resemblance remains qualitative; Wolff's “law” is a guiding idea. \credit{Computer-generated image; femur after BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
+\end{figlarge}
+
+\partie{Residual stresses}
+\ecran{4}{5 · Figure : précontraintes}{A tissue that lays down fibres under load}Cells lay down fibres while the tissue is \textbf{under load}. A surprising consequence: once the load is removed, the tissue is \textbf{not} stress-free.
+
+\begin{pasapas}{Four steps with two springs}{}
+\noindent\begin{tikzpicture}[scale=.95]
+\newcommand{\rs}[4]{\draw[#4,line width=1.1pt,decorate,decoration={zigzag,segment length=#3,amplitude=1.4mm,pre length=1.4mm,post length=1.4mm}](0,#1)--(#2,#1);}
+\newcommand{\murs}[1]{\fill[hach](-.22,-.35)rectangle(0,1.25);\draw[marine,line width=1pt](0,-.35)--(0,1.25);\draw[marine,line width=1.6pt](#1,-.25)--(#1,1.15);}
+\begin{scope}\murs{2.0}\rs{.85}{2.0}{2.4mm}{marine}\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{1} at rest};\draw[cote](0,-.55)--(2.0,-.55)node[midway,below]{$L_0$};\end{scope}
+\begin{scope}[shift={(3.9,0)}]\murs{2.8}\rs{.85}{2.8}{3.4mm}{marine}\draw[vT](2.8,.45)--(3.4,.45)node[above=-1pt]{$F$};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{2} loaded};\draw[cote](0,-.55)--(2.8,-.55)node[midway,below]{$L_1$};\end{scope}
+\begin{scope}[shift={(8.2,0)}]\murs{2.8}\rs{.85}{2.8}{3.4mm}{marine}\rs{.1}{2.8}{2.4mm}{dep}\draw[vT](2.8,.45)--(3.4,.45)node[above=-1pt]{$F$};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{3} a fibre is added};\draw[cote](0,-.55)--(2.8,-.55)node[midway,below]{$L_1$};\end{scope}
+\begin{scope}[shift={(12.6,0)}]\murs{2.4}\rs{.85}{2.4}{2.9mm}{marine}\rs{.1}{2.4}{2.05mm}{dep}\node[font=\sffamily\footnotesize,anchor=west]at(2.45,.85){in tension};\node[font=\sffamily\footnotesize,anchor=west,text=dep]at(2.45,.1){compressed};\node[font=\sffamily\footnotesize\bfseries,text=marine,anchor=south west]at(-.2,1.35){\nb{4} unloaded};\draw[cote](0,-.55)--(2.4,-.55)node[midway,below]{$L$};\end{scope}
+\end{tikzpicture}
+
+\begin{etapes}
+\item A fibre of stiffness $k$, rest length $L_0 = 10$~mm.
+\item We pull with $F$: $\ L_1 = L_0 + F/k$. For $k = 1$~N/mm and $F = 2$~N, $\ L_1 = 12$~mm.
+\item A cell lays down an identical fibre, \textbf{without tension}: its rest length is $L_1$. Nothing changes yet.
+\item We remove $F$. Balance of the right end: the forces of the two fibres add up to zero.
+\[ k\,(L - L_0) + k\,(L - L_1) = 0\qquad\Rightarrow\qquad L = \frac{L_0 + L_1}{2} = 11\ \text{mm} \]
+\[ \ctr{f_{\text{old}} = k\,(L - L_0) = +1\ \text{N (in tension)}},\qquad \ccp{f_{\text{new}} = k\,(L - L_1) = -1\ \text{N (in compression)}} \]
+\end{etapes}
+The tissue has grown ($L > L_0$) and there remain \textbf{internal forces that balance each other}: the \textbf{residual stresses}. Invisible from outside, they are \textbf{revealed by cutting}.
+\end{pasapas}
+
+\begin{pasapas}{The opening angle of an artery}{5 · Au tableau : angle d'ouverture}
+\begin{minipage}[c]{84mm}\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}\draw[mat,even odd rule](0,0)circle(1.55)(0,0)circle(.93);
+\foreach \q in {90,180,270}{\draw[vco,line width=.9pt](\q-24:1.06)arc(\q-24:\q-3:1.06);\draw[vco,line width=.9pt](\q+24:1.06)arc(\q+24:\q+3:1.06);\draw[vtr,line width=1.1pt](\q+2:1.41)arc(\q+2:\q+21:1.41);\draw[vtr,line width=1.1pt](\q-2:1.41)arc(\q-2:\q-21:1.41);}\draw[encre,line width=1.2pt,dashed](.95,0)--(1.8,0);\node[leg]at(0,-1.85){closed ring, no load};\node[font=\sffamily\footnotesize,align=flush center]at(0,0){\ccp{inside}\\\ccp{compressed}};\node[font=\sffamily\footnotesize]at(0,1.75){\ctr{outside in tension}};\end{scope}
+\draw[->,marine,line width=.9pt](2.0,0)--(2.9,0)node[midway,above,leg]{cut};
+\begin{scope}[shift={(4.9,0)}]\fill[mat,draw=marine,line width=.8pt](50:1.75)arc(50:310:1.75)--(310:1.2)arc(310:50:1.2)--cycle;\draw[tir](0,0)--(50:2.0)(0,0)--(-50:2.0);\draw[dep,<->,line width=1pt](50:.75)arc(50:-50:.75)node[midway,right=1pt]{\cde{$\alpha$}};\fill[marine](0,0)circle(.045);\node[leg]at(0,-2.1){almost stress-free};\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{78mm}
+\begin{etapes}
+\item An excised ring: no pressure, no stretch.
+\item We cut it radially: it \textbf{opens}. The \textbf{opening angle} $\alpha$ is that of the missing sector, at the centre of the arc; it can exceed 100°.
+\item To close the sector again, it must be bent: the inside is compressed, the outside is stretched.
+\item Under pressure, the $\sigma_{\theta\theta}$ of the load is higher inside; the residual stresses are negative there. The sum is \textbf{more uniform} in the wall.
+\end{etapes}
+\end{minipage}
+\end{pasapas}
+
+It is as if the wall had “learned” to share the load. The opening angle does change within a few days in hypertension, a sign of remodelling. In the same way, a skin incision gapes.
+
+\partie{Growth}
+\ecran{4}{5 · Figure : croissance}{Grow, then stick back together}If a part of the tissue \textbf{grows}, it generally no longer fits with its neighbours. We then split the transformation into two \textbf{fictitious} steps: a free growth, without stress, then an elastic transformation that “sticks” everything back together.
+\[ \text{small transformations: } \tens{\varepsilon} = \tens{\varepsilon}_g + \tens{\varepsilon}_e\qquad\qquad \text{large transformations: }\ \tens{F} = \tens{F}_e\cdot\tens{F}_g \]
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=.9]
+\begin{scope}\draw[mat](0,0)rectangle(1.6,1.6);\draw[mat,fill=matb](1.6,0)rectangle(3.2,1.6);\node at(.8,.8){A};\node at(2.4,.8){B};\node[leg]at(1.6,-.4){reference: bonded};\end{scope}
+\draw[->,marine,line width=1pt](3.6,.8)--(4.9,.8)node[midway,above]{$\tens{F}_g$};\node[leg]at(4.25,.45){B grows};
+\begin{scope}[shift={(5.3,0)}]\draw[mat](0,0)rectangle(1.6,1.6);\draw[mat,fill=matb](2.0,-.25)rectangle(4.1,1.85);\node at(.8,.8){A};\node at(3.05,.8){B};\node[leg]at(2.05,-.65){free growth: no longer compatible,};\node[leg]at(2.05,-1.05){no stress};\end{scope}
+\draw[->,marine,line width=1pt](9.8,.8)--(11.1,.8)node[midway,above]{$\tens{F}_e$};\node[leg]at(10.45,.45){stick back};
+\begin{scope}[shift={(11.5,0)}]\draw[mat](0,0)--(1.55,-.12)--(1.55,1.72)--(0,1.6)--cycle;\draw[mat,fill=matb](1.55,-.12)--(3.6,-.22)--(3.6,1.82)--(1.55,1.72)--cycle;\node at(.8,.8){A};\node at(2.6,.8){B};\draw[vtr,line width=1pt](1.25,.8)--(1.25,1.45);\draw[vtr,line width=1pt](1.25,.8)--(1.25,.15);\draw[vco,line width=1pt](1.9,1.5)--(1.9,.95);\draw[vco,line width=1pt](1.9,.1)--(1.9,.65);\node[leg]at(1.8,-.65){A in tension, B compressed};\node[leg]at(1.8,-1.05){along the interface};\end{scope}
+\draw[->,gris,line width=.8pt](1.6,2.0)to[bend left=13]node[midway,above]{$\tens{F} = \tens{F}_e\cdot\tens{F}_g$: the only observable transformation}(13.2,2.1);
+\end{tikzpicture}
+\caption{The growth of B creates stresses because it no longer fits with A. The order reads from right to left: first $\tens{F}_g$, then $\tens{F}_e$. Only $\tens{F}_e$ enters the constitutive law.}
+\end{figlarge}
+
+\begin{attention}[A fictitious decomposition]
+The tissue does not grow “freely first” and then “stick back”. Only $\tens{F}$ can be observed; $\tens{F}_g$ and $\tens{F}_e$ separate what changes the amount of matter from what creates stresses. It is a \textbf{modelling} framework.
+\end{attention}
+
+\begin{pasapas}{Two growing tissues: residual or confined?}{}
+Two tissues A and B, same modulus $E = 100$~kPa, same cross-section, same initial length. B grows by 10\%: $F_g^B = 1.10$; A does not grow: $F_g^A = 1$. Let $\lambda_A$, $\lambda_B$ be the total stretches; the elastic part is $F_e = \lambda/F_g$, and $\sigma = E\,(F_e - 1)$.
+
+\smallskip
+\begin{minipage}[t]{80mm}
+\textbf{Bonded side by side}, no external force
+
+\centering\begin{tikzpicture}[scale=.8]\draw[mat](0,.75)rectangle(3.4,1.25);\draw[mat,fill=matb](0,.25)rectangle(3.4,.75);\draw[mat](0,-.25)rectangle(3.4,.25);\node[font=\sffamily\footnotesize]at(.35,1){A/2};\node[font=\sffamily\footnotesize]at(.35,.5){B};\node[font=\sffamily\footnotesize]at(.35,0){A/2};\draw[vtr,line width=1pt](1.9,1)--(2.9,1);\draw[vtr,line width=1pt](1.9,0)--(2.9,0);\draw[vco,line width=1pt](3.1,.5)--(2.1,.5);\end{tikzpicture}
+
+\RaggedRight\begin{etapes}
+\item Same length: $\lambda_A = \lambda_B = \lambda$.
+\item No external force: $\sigma_A + \sigma_B = 0$,
+\[ (\lambda - 1) + \Big(\frac{\lambda}{1.1} - 1\Big) = 0 \]
+\item $\lambda = \dfrac{2}{1 + 1/1.1} \approx 1.048$, hence\\[5pt] $\ctr{\sigma_A \approx +4.8}$~kPa and $\ccp{\sigma_B \approx -4.8}$~kPa.
+\end{etapes}
+\textbf{Residual stresses}: A in tension, B in compression, zero sum. If we separate them, they disappear.
+\end{minipage}\hfill
+\begin{minipage}[t]{80mm}
+\textbf{End to end between two rigid walls}
+
+\centering\begin{tikzpicture}[scale=.8]\fill[hach](-.3,-.25)rectangle(0,1.25);\fill[hach](4,-.25)rectangle(4.3,1.25);\draw[marine,line width=1pt](0,-.25)--(0,1.25)(4,-.25)--(4,1.25);\draw[mat](0,.1)rectangle(1.9,.9);\draw[mat,fill=matb](1.9,.1)rectangle(4,.9);\node at(.95,.5){A};\node at(2.95,.5){B};\draw[vco,line width=1pt](.1,.5)--(.6,.5);\draw[vco,line width=1pt](3.9,.5)--(3.4,.5);\end{tikzpicture}
+
+\RaggedRight\begin{etapes}
+\item The total length is fixed: $\lambda_A + \lambda_B = 2$.
+\item Same force in both: $\sigma_A = \sigma_B$, so $\lambda_A = \lambda_B/1.1$.
+\item $\lambda_B = \dfrac{2}{1 + 1/1.1} \approx 1.048$, $\ \lambda_A \approx 0.952$, hence\\[5pt] $\ccp{\sigma_A = \sigma_B \approx -4.8}$~kPa.
+\end{etapes}
+\textbf{Confinement stresses}: both are compressed, because the walls push. Without the walls, they disappear.
+\end{minipage}
+\end{pasapas}
+
+Both mechanisms matter in the development of organs and in some diseases: a growing tumour is compressed by the neighbouring tissues.
+
+\partie{Homeostasis}
+When does the tissue grow? A classical assumption: there is a “target” mechanical state, and the tissue adapts as long as it is away from it.
+
+\begin{pasapas}{Homeostasis and hypertension}{5 · Au tableau : homéostasie}
+\begin{minipage}[c]{98mm}
+\begin{etapes}
+\item \textbf{Growth law}, with $g$ the thickness of the wall, $\sigma_0$ the target stress and $A > 0$:
+\[ \cadre{\dot g = \frac{\dd g}{\dd t} = A\,(\sigma - \sigma_0)} \]
+$\sigma > \sigma_0$: the tissue \textbf{grows}; $\sigma < \sigma_0$: it is \textbf{resorbed}; $\sigma = \sigma_0$: equilibrium.
+\item \textbf{Healthy artery.} Laplace: $\sigma_{\theta\theta} \approx p\,r_i/h$ with $p = 16$~kPa, $r_i = 12$~mm, $h = 2$~mm: $\ \sigma_0 = 96$~kPa.
+\item \textbf{Hypertension.} $p = 21.3$~kPa (160~mmHg): $\ \sigma_{\theta\theta} = 21.3\times12/2 \approx 128$~kPa $> \sigma_0$, the wall thickens.
+\item \textbf{New equilibrium}, $\sigma_{\theta\theta} = \sigma_0$:
+\[ h = \frac{p\,r_i}{\sigma_0} = \frac{21.3\times12}{96} \approx 2.7\ \text{mm}\qquad\text{(one third more).} \]
+\end{etapes}
+\end{minipage}\hfill
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=64mm,height=54mm,xmin=0,xmax=8.4,ymin=1.9,ymax=2.85,xtick=\empty,ytick={2,2.667},yticklabels={2,2.7},xlabel={time},ylabel={$h$ (mm)}]
+\addplot[trac,smooth]coordinates{(0.00,2.000)(0.50,2.138)(1.00,2.242)(1.50,2.323)(2.00,2.386)(2.50,2.437)(3.00,2.478)(3.50,2.511)(4.00,2.538)(4.50,2.560)(5.00,2.578)(5.50,2.593)(6.00,2.606)(6.50,2.616)(7.00,2.624)(7.50,2.631)(8.00,2.637)};
+\addplot[gris,dashed,line width=.8pt]coordinates{(0,2.667)(8.2,2.667)};\node[leg]at(axis cs:2.6,2.74){$\sigma_{\theta\theta} = \sigma_0$};\node[leg,align=flush left]at(axis cs:5.0,2.25){fast at first, then\\more and more slowly};
+\end{axis}\end{tikzpicture}\end{minipage}
+
+\smallskip
+\ctr{\textbf{Aneurysm}}: the wall weakens and $r_i$ grows, so $\sigma_{\theta\theta}$ increases further, so $r_i$ grows: the mechanism becomes \textbf{unstable}.
+\end{pasapas}
+
+\question{\ecran{4}{Question}{Which term enters the law?}In $\tens{F} = \tens{F}_e\cdot\tens{F}_g$, which term enters the constitutive law?}
+\begin{choix}\item $\tens{F}_e$\item $\tens{F}_g$\item $\tens{F}$, the total transformation\end{choix}
+
+\question{Can a tissue at rest, without any external force, be under stress?}
+
+% ===========================================================================
+\partie[60mm]{Key points and answers}
+\ecranmuet{4}{À retenir}{Summary}%
+\begin{essentiel}[Key points]
+\begin{itemize}
+\item Residual stresses: self-balanced, revealed by cutting (opening angle).
+\item Growth: $\tens{F} = \tens{F}_e\cdot\tens{F}_g$, only $\tens{F}_e$ creates stresses. Homeostasis: $\dot g = A(\sigma - \sigma_0)$.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{\textbf{$\tens{F}_e$}: only the elastic part creates stresses, residual ones included. $\tens{F}_g$ describes the added matter, without stress.}
+\reponse{2}{\textbf{Yes}, if it contains residual stresses: the parts in tension and in compression balance each other, the resultant is zero.}
+\suite{\textbf{To practise:} Exercise 4 (the pressurised artery, p.~\pageref{td4}); Exercise 6 (the screw in bone, p.~\pageref{td6}).}
+\end{reponses}
+\notes

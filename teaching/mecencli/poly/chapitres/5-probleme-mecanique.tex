@@ -14,14 +14,18 @@ On sait décrire les efforts ($\tens{\sigma}$) et les déformations ($\tens{C}$,
 \begin{pasapas}{Problème et conditions aux limites}{3 · Au tableau : problème et conditions aux limites}
 \begin{minipage}[c]{78mm}\centering
 \begin{tikzpicture}[scale=.98]
-\draw[mat]plot[smooth cycle,tension=.75]coordinates{(0,.3)(.2,2.2)(1.9,3.0)(4.0,2.7)(4.7,1.3)(3.8,-.2)(1.7,-.5)};
-\draw[hach,draw=none](-.55,.35)--(-.02,.35)--(-.13,1.2)--(.14,2.1)--(-.4,2.2)--cycle;\draw[dep,line width=2pt](-.0,.32)to[bend left=9](.16,2.12);
-\node[align=flush right,anchor=east,text=dep,font=\sffamily\small]at(-.55,1.3){\nb{1}\\$\cde{\vect{u} = \vect{0}}$};
-\draw[vT,line width=2pt,-](1.35,2.87)to[bend left=9](3.55,2.93);\foreach \x/\y in {1.45/2.91,1.95/3.01,3.05/3.03,3.5/2.95}\draw[vT](\x,\y+.62)--(\x,\y+.05);
-\node[text=vT,font=\sffamily\small,anchor=west]at(3.7,3.55){\nb{2} $\cT{\vect{T} = -p\,\vect{n}}$};\draw[vn](2.5,3.06)--++(0,1.05)node[left]{$\vect{n}$};
-\foreach \x in {1.35,1.75,2.15,2.55,2.95}\draw[comp,line width=.8pt](\x,-.66)circle(.11);\draw[comp,line width=1.4pt](1.1,-.79)--(3.2,-.79);\fill[hach](1.1,-1.05)rectangle(3.2,-.79);
-\node[text=comp,font=\sffamily\small,anchor=west]at(3.3,-.95){\nb{3} $\ccp{u_n = 0,\ T_t = 0}$};
-\node[leg,anchor=west]at(4.75,1.3){ailleurs :};\node[leg,anchor=west]at(4.75,.9){$\vect{T} = \vect{0}$};
+% le contour ; les bords chargés sont le même contour, repassé dans une fenêtre (\clip)
+\newcommand{\corps}{(1.1,-.5)--(3.2,-.5)..controls(4.2,-.5)and(4.75,.4)..(4.75,1.3)..controls(4.75,2.3)and(4.0,3.0)..(2.6,3.05)..controls(1.2,3.1)and(.1,2.6)..(0,1.5)..controls(-.08,.6)and(.2,-.5)..(1.1,-.5)--cycle}
+\begin{scope}[even odd rule]\clip(-.45,.35)rectangle(1,2.25);\clip(-1,-1)rectangle(6,4)\corps;\fill[hach](-1,-1)rectangle(2,4);\end{scope}
+\draw[mat]\corps;
+\begin{scope}\clip(-.6,.35)rectangle(1,2.25);\draw[dep,line width=2.2pt]\corps;\end{scope}
+\begin{scope}\clip(1.55,2)rectangle(4.05,3.6);\draw[vT,line width=2.2pt,-]\corps;\end{scope}
+\node[align=flush right,anchor=east,text=dep,font=\sffamily\small]at(-.5,1.3){\nb{a}\\$\cde{\vect{u} = \vect{0}}$};
+\foreach \a/\b/\c/\d in {4.209/3.273/3.933/2.774,3.721/3.485/3.542/2.944,2.071/3.663/2.107/3.094,1.631/3.615/1.719/3.052,3.175/3.617/3.084/3.054}\draw[vT](\a,\b)--(\c,\d);
+\node[text=vT,font=\sffamily\small,anchor=west]at(4.25,3.1){\nb{b} $\cT{\vect{T} = -p\,\vect{n}}$};\draw[vn](2.6,3.05)--++(.04,1.05)node[left]{$\vect{n}$};
+\foreach \x in {1.3,1.73,2.15,2.58,3.0}\draw[comp,line width=.8pt](\x,-.625)circle(.1);\draw[comp,line width=1.4pt](1.05,-.75)--(3.25,-.75);\fill[hach](1.05,-1.0)rectangle(3.25,-.77);
+\node[text=comp,font=\sffamily\small,anchor=west]at(3.35,-.88){\nb{c} $\ccp{u_n = 0,\ T_t = 0}$};
+\node[leg,anchor=west]at(4.85,1.3){ailleurs :};\node[leg,anchor=west]at(4.85,.9){$\vect{T} = \vect{0}$};
 \draw[->,gris,line width=1pt](2.3,1.75)--(2.3,.95)node[right]{$\rho\,\vect{g}$};\node[text=marine]at(1.25,1.3){$\tens{\sigma},\ \tens{\varepsilon}$};
 \end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{84mm}
@@ -29,9 +33,9 @@ On sait décrire les efforts ($\tens{\sigma}$) et les déformations ($\tens{C}$,
 \item \textbf{Une géométrie} : le solide $\Omega$ et son bord.
 \item \textbf{Un comportement} : comment les contraintes dépendent des déformations, $\psi(\tens{C})$ ou $\tens{\sigma}(\tens{\varepsilon})$ (chapitre~\ref{ch:comportement}).
 \item \textbf{Des conditions au bord} :\\
-\nb{1} \cde{encastrement} : déplacement imposé ;\\
-\nb{2} \cT{pression d'un fluide} : vecteur contrainte imposé ;\\
-\nb{3} \ccp{appui glissant} : mixte, $u_n$ imposé et pas d'effort tangentiel.
+\nb{a} \cde{encastrement} : déplacement imposé ;\\
+\nb{b} \cT{pression d'un fluide} : $\vect{T}$ imposé ;\\
+\nb{c} \ccp{appui glissant}  : $u_n$ imposé et $T_t = 0$.
 \item \textbf{Des forces de volume} éventuelles : le poids $\rho\,\vect{g}$.
 \item \textbf{L'équilibre} : $\ \dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$.
 \end{etapes}
@@ -41,7 +45,7 @@ On sait décrire les efforts ($\tens{\sigma}$) et les déformations ($\tens{C}$,
 \textbf{La règle.} En chaque point du bord et \textbf{pour chaque direction}, on impose \textbf{soit} un déplacement, \textbf{soit} un vecteur contrainte, \ctr{jamais les deux}. Si l'on n'impose rien, c'est que $\vect{T} = \vect{0}$ (bord libre).
 
 \begin{minipage}[c]{40mm}\begin{tikzpicture}[scale=.8]\draw[mat](0,0)rectangle(3.6,.7);\draw[mat,fill=matb](0,.7)rectangle(3.6,1.4);\draw[trac,line width=1.4pt](0,.7)--(3.6,.7);\end{tikzpicture}\end{minipage}\hfill
-\begin{minipage}[c]{118mm}\textbf{Interface collée} (deux tissus, implant et os) : le déplacement $\vect{u}$ est \textbf{continu} (pas de décollement) \textbf{et} le vecteur contrainte $\vect{T}$ est \textbf{continu} (action et réaction).\end{minipage}
+\begin{minipage}[c]{118mm}\textbf{Interface collée} (deux tissus, implant et os) : le déplacement $\vect{u}$ est \textbf{continu} (pas de décollement) \textbf{et} le vecteur contrainte $\vect{T}$ aussi (action et réaction).\end{minipage}
 \end{pasapas}
 
 \subsection{L'équilibre suffit-il ?}
@@ -78,7 +82,7 @@ Parfois oui : le problème est \textbf{isostatique}. La loi de Laplace en est l'
 \node[leg]at(2.7,1.85){paroi externe : presque libre};
 \end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{80mm}\RaggedRight
-\cT{\textbf{Paroi interne}} : $\vect{T} = -p\,\vect{n}$, la pression du sang. Le frottement du sang ($\sim 1$ Pa) est négligeable pour la paroi, mais essentiel pour les cellules endothéliales.\\[3pt]
+\cT{\textbf{Paroi interne}} : $\vect{T} = -p\,\vect{n}$, la pression du sang. Le frottement du sang ($\sim 1$~Pa) est négligeable pour la paroi, mais essentiel pour les cellules endothéliales.\\[3pt]
 \textbf{Paroi externe} : les tissus voisins la retiennent peu, $\vect{T} \approx \vect{0}$.\\[3pt]
 \cde{\textbf{Extrémités}} : l'artère est attachée et étirée, on impose $\lambda_z$.
 \end{minipage}
@@ -101,21 +105,19 @@ Le comportement le plus simple : \textbf{élastique} (l'objet reprend sa forme),
 \begin{minipage}[c]{104mm}
 Traction simple, $\sigma_{xx} = \sigma$, faces latérales libres :
 \[ \cadre{\varepsilon_{xx} = \frac{\sigma}{E}}\qquad \cadre{\varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx}} \]
-\begin{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0]
 \item \textbf{$E$ et la raideur d'une barre.} Section $S$, longueur $L$ : $\sigma = F/S$, $\varepsilon = \Delta L/L$.
 \[ \frac{F}{S} = E\,\frac{\Delta L}{L}\quad\Rightarrow\quad F = \frac{E\,S}{L}\,\Delta L\ \ \text{: un ressort, } k = \frac{E\,S}{L} \]
-\end{etapes}
-\end{minipage}
-\begin{etapes}[start=2]
 \item \textbf{$\nu$ et le volume.} $\ \tr\tens{\varepsilon} = \varepsilon_{xx} - \nu\,\varepsilon_{xx} - \nu\,\varepsilon_{xx} = (1 - 2\nu)\,\varepsilon_{xx}$. \ Si $\nu = 0{,}5$, le volume est constant : \textbf{incompressible} (tissus mous). L'os et les métaux ont $\nu \approx 0{,}3$.
 \item \textbf{Le cisaillement s'en déduit.} On sait (pas à pas~\ref{tab:cis45}) que le cisaillement $\tau$ est une traction $\tau$ et une compression $-\tau$ à 45°. L'allongement dans la direction tendue vient des deux :
 \[ \varepsilon_I = \frac{\tau}{E} - \nu\,\frac{(-\tau)}{E} = \frac{1 + \nu}{E}\,\tau ,\qquad \varepsilon_{II} = -\varepsilon_I . \]
-Or un glissement $\gamma$ a pour déformations principales $\pm\gamma/2$ (cercle de Mohr de $\mat{0 & \gamma/2\\ \gamma/2 & 0}$), donc $\gamma = 2\,\varepsilon_I$ :
+Or un glissement $\gamma$ a pour déformations principales $\pm\gamma/2$ (Mohr, $\mat{0 & \gamma/2\\ \gamma/2 & 0}$), donc $\gamma = 2\,\varepsilon_I$ :
 \[ \tau = \mu\,\gamma\qquad\text{avec}\qquad \cadre{\mu = \frac{E}{2(1 + \nu)}}\qquad\text{et}\quad E = 3\mu\ \text{ si } \nu = 0{,}5 . \]
 \end{etapes}
 \end{pasapas}
 
-La raideur d'un \textbf{objet} dépend donc de son matériau ($E$) \textbf{et} de sa géométrie ($S$, $L$). Ordres de grandeur : quelques kPa pour le cerveau ou le foie, environ 1 GPa pour le tendon, 20 GPa pour l'os cortical. Pour un matériau isotrope, $-1 < \nu \le 0{,}5$.
+La raideur d'un \textbf{objet} dépend donc de son matériau ($E$) \textbf{et} de sa géométrie ($S$, $L$). Ordres de grandeur : quelques kPa pour le cerveau ou le foie, environ 1~GPa pour le tendon, 20~GPa pour l'os cortical. Pour un matériau isotrope, $-1 < \nu \le 0{,}5$.
 
 \subsection{Des essais pour créer un état connu}
 \ecran{3}{4 · Figure : essais}{Bords encastrés, forces imposées, bords libres}Pour caractériser un tissu, on choisit des conditions aux limites qui créent un état de contrainte \textbf{simple et connu}, le même partout.
@@ -133,13 +135,13 @@ La raideur d'un \textbf{objet} dépend donc de son matériau ($E$) \textbf{et} d
 \begin{scope}[shift={(11.4,0)}]\draw[mat](0,.95)rectangle(3.2,1.2);\draw[mat](0,-.2)rectangle(3.2,.05);\foreach \x in {.5,1.2,1.9,2.6}{\draw[vT](\x,.55)--(\x,.92);\draw[vT](\x,.45)--(\x,.08);}\draw[vimp](3.2,1.08)--(3.8,1.08);\draw[vimp](3.2,-.08)--(3.8,-.08);\draw[vimp](0,1.08)--(-.6,1.08);\draw[vimp](0,-.08)--(-.6,-.08);\node[text=vT]at(3.0,.5){\cT{$p$}};
 \node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.6,-.35){\textbf{gonflement d'un tube}\\ $p$ et $\lambda_z$ imposés\\ $\sigma_{\theta\theta} \approx p\,r_i/h$};\end{scope}
 % cisaillement
-\begin{scope}[shift={(0,-4.1)}]\fill[hach](-.1,-.25)rectangle(2.5,0);\draw[marine,line width=1pt](-.1,0)--(2.5,0);\draw[tir](0,0)rectangle(2.4,1);\draw[mat,fill opacity=.8](0,0)--(2.4,0)--(2.8,1)--(.4,1)--cycle;\draw[marine,line width=1.6pt](.2,1.05)--(3.0,1.05);\draw[vT](1.2,1.3)--(2.2,1.3)node[right]{$F$};
+\begin{scope}[shift={(0,-3.8)}]\fill[hach](-.1,-.25)rectangle(2.5,0);\draw[marine,line width=1pt](-.1,0)--(2.5,0);\draw[tir](0,0)rectangle(2.4,1);\draw[mat,fill opacity=.8](0,0)--(2.4,0)--(2.8,1)--(.4,1)--cycle;\draw[marine,line width=1.6pt](.2,1.05)--(3.0,1.05);\draw[vT](1.2,1.3)--(2.2,1.3)node[right]{$F$};
 \node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.4,-.4){\textbf{cisaillement}\\ $\tau = F/S = \mu\,\gamma$};\end{scope}
 % flexion 3
-\begin{scope}[shift={(5.4,-4.1)}]\draw[mat](0,.75)to[bend right=14](3.6,.75)--(3.6,.35)to[bend left=14](0,.35)--cycle;\draw[vT](1.8,1.35)--(1.8,.58)node[right,pos=.1]{$F$};\foreach \x in {.12,3.48}\draw[gris,fill=white](\x,.34)--++(-.2,-.38)--++(.4,0)--cycle;
+\begin{scope}[shift={(5.4,-3.8)}]\draw[mat](0,.75)to[bend right=14](3.6,.75)--(3.6,.35)to[bend left=14](0,.35)--cycle;\draw[vT](1.8,1.35)--(1.8,.58)node[right,pos=.1]{$F$};\foreach \x in {.12,3.48}\draw[gris,fill=white](\x,.34)--++(-.2,-.38)--++(.4,0)--cycle;
 \node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.8,-.4){\textbf{flexion 3 points}\\ traction en bas, compression en haut\\ \ctr{non homogène : il faut un modèle}};\end{scope}
 % flexion 4
-\begin{scope}[shift={(11.4,-4.1)}]\draw[mat](0,.75)to[bend right=11](3.6,.75)--(3.6,.35)to[bend left=11](0,.35)--cycle;\draw[vT](1.2,1.3)--(1.2,.62)node[left,pos=.1]{$\frac F2$};\draw[vT](2.4,1.3)--(2.4,.62)node[right,pos=.1]{$\frac F2$};\foreach \x in {.12,3.48}\draw[gris,fill=white](\x,.34)--++(-.2,-.38)--++(.4,0)--cycle;
+\begin{scope}[shift={(11.4,-3.8)}]\draw[mat](0,.75)to[bend right=11](3.6,.75)--(3.6,.35)to[bend left=11](0,.35)--cycle;\draw[vT](1.2,1.3)--(1.2,.62)node[left,pos=.1]{$\frac F2$};\draw[vT](2.4,1.3)--(2.4,.62)node[right,pos=.1]{$\frac F2$};\foreach \x in {.12,3.48}\draw[gris,fill=white](\x,.34)--++(-.2,-.38)--++(.4,0)--cycle;
 \node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.8,-.4){\textbf{flexion 4 points}\\ moment constant entre\\ les deux forces};\end{scope}
 \end{tikzpicture}
 \caption{Les essais classiques. Hachures : bord à déplacement imposé ; flèche pleine : force imposée ; flèche double : déplacement imposé ; ailleurs, bord libre.}
@@ -148,12 +150,13 @@ La raideur d'un \textbf{objet} dépend donc de son matériau ($E$) \textbf{et} d
 \subsection{Quand l'état n'est pas homogène}
 \ecran{3}{4 · Figure : flexion, appui}{Cartographies : flexion, puis appui d'un relief arrondi}En flexion ou sous un appui localisé, la force et le déplacement mesurés ne donnent pas directement le comportement : il faut \textbf{résoudre le problème} (par le calcul ou par éléments finis).
 
-\begin{fig}
-\includegraphics[width=118mm]{figures/carte-flexion.pdf}
-\caption{Flexion 3 points : $\sigma_{xx}$ change de signe dans l'épaisseur, nulle sur la fibre neutre, et elle est maximale sous la force.}
-\end{fig}
-Le modèle, ici, est la théorie des poutres. Pour une section $b\times h$ et une portée $L$, le moment sous la force est $M = FL/4$, l'inertie $I = bh^3/12$, et
+En flexion (figure~\ref{fig:flexion}), le modèle est la théorie des poutres. Pour une section $b\times h$ et une portée $L$, le moment sous la force est $M = FL/4$, l'inertie $I = bh^3/12$, et
 \[ \sigma_{\max} = \frac{M\,(h/2)}{I} = \frac{(FL/4)\,(h/2)}{bh^3/12} = \frac{3\,FL}{2\,bh^2} . \]
+
+\begin{fig}
+\includegraphics[width=112mm]{figures/carte-flexion.pdf}
+\caption{\label{fig:flexion}Flexion 3 points : $\sigma_{xx}$ change de signe dans l'épaisseur, nulle sur la fibre neutre, et elle est maximale sous la force.}
+\end{fig}
 
 \begin{fig}
 \includegraphics[width=120mm]{figures/carte-appui.pdf}
@@ -212,9 +215,9 @@ Une poussée des ultrasons crée une onde de cisaillement : le tissu bouge selon
 \item Une onde se déplace sans changer de forme : $u_y = f(x - c\,t)$. Alors $\ \rho\,c^2f'' = \mu\,f''$, donc $\ \cadre{\mu = \rho\,c^2}$
 \end{etapes}
 \end{minipage}
-\begin{etapes}[start=4]
+\begin{etapes}[beginpenalty=0,start=4]
 \item Un tissu mou est quasi incompressible ($\nu \approx 0{,}5$), donc $E \approx 3\mu$ : $\quad\cadre{E \approx 3\,\rho\,c^2}$
-\item \textbf{Foie} ($\rho \approx 1000$ kg/m³). Sain, $c = 1{,}2$ m/s : $E \approx 3\times1000\times1{,}2^2 \approx 4{,}3$ kPa. Fibrose avancée, $c = 2{,}5$ m/s : $E \approx 3\times1000\times2{,}5^2 \approx 19$ kPa.
+\item \textbf{Foie} ($\rho \approx 1000$~kg/m³). Sain, $c = 1{,}2$~m/s : $E \approx 3\times1000\times1{,}2^2 \approx 4{,}3$~kPa. Fibrose avancée, $c = 2{,}5$~m/s : $E \approx 3\times1000\times2{,}5^2 \approx 19$~kPa.
 \item \ctr{La vitesse entre au carré} : $\dfrac{\dd E}{E} = 2\,\dfrac{\dd c}{c}$. Une erreur de 10\,\% sur $c$ devient 20\,\% sur $E$.
 \end{etapes}
 \end{pasapas}
@@ -232,7 +235,7 @@ Une poussée des ultrasons crée une onde de cisaillement : le tissu bouge selon
 \draw[vT](5.6,3.35)--(5.6,2.68);
 \end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{88mm}\RaggedRight
-Dans le modèle le plus simple, le nodule et le tissu voisin sous la sonde supportent la \textbf{même} contrainte $\sigma$, donc
+Dans le modèle le plus simple, le nodule et le tissu voisin supportent la \textbf{même} contrainte $\sigma$, donc
 \[ \varepsilon_{\text{tissu}} = \frac{\sigma}{E_{\text{tissu}}},\quad \varepsilon_{\text{nodule}} = \frac{\sigma}{E_{\text{nodule}}}\ \Rightarrow\ \frac{\varepsilon_{\text{tissu}}}{\varepsilon_{\text{nodule}}} = \frac{E_{\text{nodule}}}{E_{\text{tissu}}} . \]
 Le « rapport des déformations » ne dépend pas de l'enfoncement. Mais $\sigma$ est inconnue : on obtient une raideur \textbf{relative}, pas un module.
 \end{minipage}
@@ -244,7 +247,7 @@ Le « rapport des déformations » ne dépend pas de l'enfoncement. Mais $\sigma
 \begin{choix}\item Oui, si le bord est collé.\item Non : dans une direction donnée, c'est l'un ou l'autre.\item Oui, c'est le cas de l'encastrement.\end{choix}
 
 % ===========================================================================
-\place{85mm}\partie{À retenir et réponses}
+\partie[62mm]{À retenir et réponses}
 \ecranmuet{3}{À retenir}{Le résumé}%
 \begin{essentiel}[À retenir]
 \begin{itemize}

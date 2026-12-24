@@ -1,0 +1,551 @@
+% !TEX root = ../../poly-en.tex
+\chapitre{Stresses}{contraintes}{02-contraintes.html}
+{We pull on a tendon, we inflate an artery: what load does each point of the material carry?}
+{\begin{itemize}
+\item tell \textbf{force} from \textbf{stress}, read the components of the tensor $\tens{\sigma}$;
+\item calculate the stress vector on \textbf{any facet};
+\item find the \textbf{principal directions}, draw and read \textbf{Mohr's circle};
+\item interpret a \textbf{colour map}, and know the limits of the von Mises stress;
+\item derive \textbf{Laplace's law} for the wall of an artery.
+\end{itemize}}
+
+\partie{The stress vector and the stress tensor}
+\subsection{The stress vector}
+Let us cut a loaded object in two, in thought, and isolate one of the parts. Through the cut, the matter of the other part acts on it. To describe this action point by point, we look at a small \textbf{facet} of the cut.
+
+\begin{pasapas}{The stress vector}{3 · Au tableau : T}
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[scale=.87]
+\begin{scope}
+\clip(-.6,-1.9)--(2.3,-1.9)--(3.0,2.2)--(-.6,2.2)--cycle;
+\draw[mat] plot[smooth cycle,tension=.8] coordinates{(0,.2)(.7,1.6)(2.4,1.75)(4.1,1.5)(4.6,.2)(3.4,-1.2)(1.2,-1.15)};
+\end{scope}
+\begin{scope}[shift={(.95,.05)}]
+\clip(2.3,-1.9)--(6,-1.9)--(6,2.2)--(3.0,2.2)--cycle;
+\draw[dashed,gris,line width=.7pt] plot[smooth cycle,tension=.8] coordinates{(0,.2)(.7,1.6)(2.4,1.75)(4.1,1.5)(4.6,.2)(3.4,-1.2)(1.2,-1.15)};
+\end{scope}
+\draw[marine,line width=1pt](2.42,-1.21)--(2.93,1.77);
+\draw[line width=3pt,nor](2.62,-.05)--(2.72,.53);
+\coordinate(P)at(2.67,.24);
+\draw[vn](P)--++(-9.7:1.05)node[right=-1pt]{$\vect{n}$};
+\draw[vT](P)--++(32:1.5)node[right=-1pt]{$\dd\vect{F}$};
+\node[text=nor!80!black]at(2.33,.3){$\dd S$};
+\node[text=marine,font=\sffamily\bfseries]at(1.1,.6){I};\node[text=gris,font=\sffamily\bfseries]at(4.75,-.55){II};
+\draw[vT](.02,.2)--(-.8,.1);\draw[vT](.72,-1.02)--(.2,-1.75);\draw[vT](.55,1.5)--(.05,2.1);
+\repere{(-1.1,-2.2)}{x}{y}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{100mm}
+\begin{etapes}
+\item We isolate part I: part II acts on it through the cut.
+\item A small facet of area $\dd S$, identified by its \textbf{normal} $\cn{\vect{n}}$: perpendicular to the surface, \textbf{outward}, \textbf{unit} ($\norm{\vect{n}} = 1$).
+\item The force per unit area is the \textbf{stress vector}:
+\[ \cT{\vect{T}} = \frac{\dd\vect{F}}{\dd S} \quad \text{in pascals: } 1\ \text{Pa} = 1\ \text{N/m}^2,\ \ 1\ \text{MPa} = 1\ \text{N/mm}^2 \]
+\item Cauchy: $\vect{T}$ depends \textbf{linearly} on $\vect{n}$. So there is a $3\times 3$ matrix, the \textbf{stress tensor}, such that
+\[ \cadre{\cT{\vect{T}} = \tens{\sigma}\cdot\cn{\vect{n}}} \]
+\end{etapes}
+\end{minipage}
+\end{pasapas}
+
+With an outward normal, $\vect{T}\cdot\vect{n} > 0$ means that the isolated part is pulled outwards (\ctr{tension}), and $\vect{T}\cdot\vect{n} < 0$ that it is pushed (\ccp{compression}).
+
+\begin{pasapas}{Matrix–vector product, and why the normal is a unit vector}{}
+Each component of the result is a \textbf{row} of the matrix “times” the \textbf{column} of the vector:
+\[
+\mat{\cma{\sigma_{xx}} & \cma{\sigma_{xy}} & \cma{\sigma_{xz}}\\ \cT{\sigma_{yx}} & \cT{\sigma_{yy}} & \cT{\sigma_{yz}}\\ \ctr{\sigma_{zx}} & \ctr{\sigma_{zy}} & \ctr{\sigma_{zz}}}
+\col{\cn{n_x}\\ \cn{n_y}\\ \cn{n_z}}
+= \col{\cma{\sigma_{xx}}\,\cn{n_x} + \cma{\sigma_{xy}}\,\cn{n_y} + \cma{\sigma_{xz}}\,\cn{n_z}\\
+\cT{\sigma_{yx}}\,\cn{n_x} + \cT{\sigma_{yy}}\,\cn{n_y} + \cT{\sigma_{yz}}\,\cn{n_z}\\
+\ctr{\sigma_{zx}}\,\cn{n_x} + \ctr{\sigma_{zy}}\,\cn{n_y} + \ctr{\sigma_{zz}}\,\cn{n_z}}
+\]
+\textbf{Why $\norm{\vect{n}} = 1$?} $\vect{n}$ only gives a \emph{direction}; the result must not depend on its length. Take uniaxial tension.
+\[
+\vect{n} = \vect{e}_x:\ \ \vect{T} = \mat{\sigma & 0\\ 0 & 0}\col{1\\0} = \sigma\,\vect{e}_x
+\qquad\text{but}\qquad
+\vect{n} = 2\,\vect{e}_x:\ \ \vect{T} = \mat{\sigma & 0\\ 0 & 0}\col{2\\0} = 2\sigma\,\vect{e}_x \quad\text{\ctr{(twice too large)}}
+\]
+\end{pasapas}
+
+\subsection{Reading the matrix}
+Take a small cube whose faces are normal to the axes, and calculate the stress vector on each face.
+
+\begin{pasapas}{The faces of a cube, one by one}{3 · Au tableau : colonnes}
+\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[x={(1cm,0cm)},y={(0cm,1cm)},z={(-.46cm,-.38cm)},scale=1.7]
+\fill[mat](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;\fill[mat!60](0,1,0)--(0,1,1)--(1,1,1)--(1,1,0)--cycle;\fill[nor!18](1,0,0)--(1,0,1)--(1,1,1)--(1,1,0)--cycle;
+\draw[matl](0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle(1,0,1)--(1,0,0)--(1,1,0)--(1,1,1)(1,1,0)--(0,1,0)--(0,1,1);
+\draw[tir](0,0,1)--(0,0,0)--(1,0,0)(0,0,0)--(0,1,0);
+\coordinate(F)at(1,.5,.5);\fill[marine](F)circle(.025);
+\draw[vn,line width=1.4pt](F)--++(.55,0,0)node[right=-1pt]{$\cn{\sigma_{xx}}$};
+\draw[vci](F)--++(0,.78,0)node[above=-1pt]{$\cci{\sigma_{yx}}$};
+\draw[vci](F)--++(0,0,1.15)node[below=-1pt]{$\cci{\sigma_{zx}}$};
+\node[leg,anchor=west,align=flush left]at(1.1,-.12,0){face of\\normal $\vect{e}_x$};\draw[gris,line width=.4pt](1.1,-.06,0)--(1,.15,.2);
+\begin{scope}[shift={(-.35,-.55,.6)}]\draw[axe](0,0,0)--++(.35,0,0)node[right=-2pt]{$x$};\draw[axe](0,0,0)--++(0,.35,0)node[above=-2pt]{$y$};\draw[axe](0,0,0)--++(0,0,.5)node[below=-1pt]{$z$};\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{104mm}
+\begin{etapes}
+\item Face of normal $\vect{e}_x$: we \textbf{extract the first column}.
+\[ \vect{T}(\vect{e}_x) = \mat{\sigma_{xx} & \sigma_{xy} & \sigma_{xz}\\ \sigma_{yx} & \sigma_{yy} & \sigma_{yz}\\ \sigma_{zx} & \sigma_{zy} & \sigma_{zz}}\col{1\\0\\0} = \col{\cn{\sigma_{xx}}\\ \cci{\sigma_{yx}}\\ \cci{\sigma_{zx}}} \]
+\item $\cn{\sigma_{xx}}$: \textbf{normal} part, perpendicular to the face, written $\sigma_n$.\\ $\cci{\sigma_{yx}}, \cci{\sigma_{zx}}$: \textbf{tangential} part, the \textbf{shear stress} $\vect{\tau}$.\\ So $\vect{T}(\vect{e}_x) = \cn{\sigma_n}\,\vect{n} + \cci{\vect{\tau}}$.
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item Opposite face, of normal $-\vect{e}_x$: $\ \vect{T}(-\vect{e}_x) = \tens{\sigma}\cdot(-\vect{e}_x) = -\vect{T}(\vect{e}_x)$. The \textbf{forces} balance.
+\item Similarly, \ $\vect{T}(\vect{e}_y) = \col{\sigma_{xy}\\ \sigma_{yy}\\ \sigma_{zy}}$ (2nd~col.) and $\vect{T}(\vect{e}_z) = \col{\sigma_{xz}\\ \sigma_{yz}\\ \sigma_{zz}}$ (3rd~col.).
+\end{etapes}
+\end{pasapas}
+
+\begin{essentiel}[Reading rule]
+$\sigma_{ij}$ is the component \textbf{along} $\vect{e}_i$ of the stress vector, on the face \textbf{of normal} $\vect{e}_j$: the \textbf{row} gives the direction of the force, the \textbf{column} gives the face. On the diagonal, \textbf{normal} stresses, positive in \ctr{tension}, negative in \ccp{compression}. Off the diagonal, \cci{\textbf{shear stresses}}.
+\end{essentiel}
+
+\begin{fig}
+\begin{tikzpicture}[scale=.95]
+\newcommand{\petitcube}{\draw[matl,fill=mat](0,0)rectangle(1,1);}
+\foreach \k in {0,1,2}{\begin{scope}[shift={(4.6*\k,0)}]\petitcube\end{scope}}
+\draw[vtr](1,.5)--(1.55,.5);\draw[vtr](0,.5)--(-.55,.5);
+\begin{scope}[shift={(4.6,0)}]\draw[vtr](.5,1)--(.5,1.55);\draw[vtr](.5,0)--(.5,-.5);\end{scope}
+\begin{scope}[shift={(9.2,0)}]\draw[vci](1.12,.1)--(1.12,.9);\draw[vci](-.12,.9)--(-.12,.1);\draw[vci](.1,1.12)--(.9,1.12);\draw[vci](.9,-.12)--(.1,-.12);\end{scope}
+\node[leg]at(.5,-.8){$\sigma_{xx}$: normal, on the $x$ face};\node[leg]at(5.1,-.8){$\sigma_{yy}$: normal, on the $y$ face};\node[leg]at(9.7,-.8){$\sigma_{xy} = \sigma_{yx}$: shear between $x$ and $y$};
+\end{tikzpicture}
+\caption{The three components in the plane. In 3D, add $\sigma_{zz}$ (normal, on the $z$ face), $\sigma_{xz}$ (shear between $x$ and $z$) and $\sigma_{yz}$ (between $y$ and $z$).}
+\end{fig}
+
+\ecran{1}{3 · Ordres de grandeur}{From 10~kPa to 100~MPa}A stress is \textbf{not a force}: it is the stress, not the force, that the material “feels”. The same force of 4~kN gives $4000/70 \approx 57$~MPa in a tendon of 70~mm²; in a tendon of 105~mm², $38$~MPa.
+
+\begin{fig}
+\begin{tikzpicture}[x=17mm,y=4.4mm]
+\foreach \d/\t in {4/10 kPa,5/100 kPa,6/1 MPa,7/10 MPa,8/100 MPa}{\draw[filet,line width=.5pt](\d,.6)--(\d,-4.7);\node[leg]at(\d,-5.2){\t};}
+\foreach \y/\t/\a/\b in {1/Prolonged pressure on skin/4/4.48,2/Wall of the aorta/5/5.3,3/Achilles tendon (running)/7.3/7.9}{\node[anchor=east,font=\sffamily\small]at(3.8,-\y){\t};\draw[fill=encre,draw=encre,rounded corners=1mm](\a,-\y-.2)rectangle(\b,-\y+.2);}
+\foreach \y/\t/\a in {0/Arterial pressure/4.2,4/Failure of cortical bone/8}{\node[anchor=east,font=\sffamily\small]at(3.8,-\y){\t};\fill[encre](\a,-\y)circle(1.1mm);}
+\end{tikzpicture}
+\caption{Orders of magnitude (logarithmic scale). Arterial pressure, 120~mmHg, is 16~kPa: the wall of the aorta is six to twelve times more loaded than the blood it contains. Why? Laplace's law gives the answer.}
+\end{fig}
+
+\subsection{Why the matrix is symmetric}
+\ecran{1}{3 · Figure : charger le carré}{Load the square: the other faces get loaded too}The balance of forces is not enough: the cube must not rotate either.
+
+\begin{pasapas}{The balance of moments}{3 · Au tableau : symétrie}
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[mat](0,0)rectangle(2.2,2.2);\fill[marine](1.1,1.1)circle(.05)node[below=1pt,font=\sffamily\footnotesize]{$O$};
+\draw[vci](2.35,.35)--(2.35,1.85)node[right,pos=.6]{$\sigma_{yx}$};\draw[vci](-.15,1.85)--(-.15,.35)node[left,pos=.6]{$\sigma_{yx}$};
+\draw[vtr](.35,2.35)--(1.85,2.35)node[above,midway]{$\sigma_{xy}$};\draw[vtr](1.85,-.15)--(.35,-.15)node[below,midway]{$\sigma_{xy}$};
+\draw[cis,->,line width=.9pt](1.62,.92)arc(-20:75:.55);\draw[trac,->,line width=.9pt](.58,1.28)arc(160:75:.55);
+\draw[cote](0,-.75)--(2.2,-.75)node[midway,below=-1pt]{$\dd x$};\draw[cote](3.05,0)--(3.05,2.2)node[midway,right=-1pt]{$\dd y$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{100mm}
+\begin{etapes}
+\item Shear on the $\pm x$ faces only: two opposite forces, but \textbf{offset}. They form a \textbf{couple}, the cube would rotate.
+\item Force on the $+x$ face (area $\dd y\,\dd z$): $\sigma_{yx}\,\dd y\,\dd z$, with a lever arm $\dd x/2$ about $O$. For both faces $\pm x$:
+\[ 2\times\sigma_{yx}\,\dd y\,\dd z\times\frac{\dd x}{2} = \sigma_{yx}\,\dd x\,\dd y\,\dd z \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item Force on the $+y$ face (area $\dd x\,\dd z$): $\sigma_{xy}\,\dd x\,\dd z$, lever arm $\dd y/2$, in the \textbf{opposite} sense. For both faces $\pm y$:
+\[ -\,2\times\sigma_{xy}\,\dd x\,\dd z\times\frac{\dd y}{2} = -\,\sigma_{xy}\,\dd x\,\dd y\,\dd z \]
+\item The moments add up to zero; we divide by $\dd x\,\dd y\,\dd z$: $\ \cci{\sigma_{yx}} - \ctr{\sigma_{xy}} = 0$. The same holds for the other faces:
+\[ \cadre{\sigma_{xy} = \sigma_{yx}\qquad \sigma_{xz} = \sigma_{zx}\qquad \sigma_{yz} = \sigma_{zy}} \]
+\end{etapes}
+\end{pasapas}
+
+So $\tens{\sigma}$ has only \textbf{6 independent components}: 3 normal stresses and 3 shear stresses. The normal stresses do not appear in this balance: their resultants pass through $O$.
+
+\begin{plusloin}{A hidden assumption}
+We assumed that the neighbouring matter exerts only \emph{forces} on a facet, no small distributed \emph{couples}. This is the classical, or Cauchy, continuum, excellent at the scale of the organ. “Generalised” continua (Cosserat), whose microstructure transmits moments, have a non-symmetric tensor; they are not used in this course.
+\end{plusloin}
+
+\subsection{Four states to recognise}
+Four simple states come back throughout the course. For each one, we calculate $\vect{T}$ on both faces.
+\begin{pasapas}{Four stress states}{3 · Au tableau : états}
+\noindent\begin{tikzpicture}[scale=.98]
+\foreach \k in {0,1,2,3}{\draw[mat](4.35*\k,0)rectangle++(1.3,1.3);}
+\node[leg,text=marine,font=\sffamily\bfseries\footnotesize]at(.65,2.3){\nb{1} uniaxial tension};\node[leg,text=marine,font=\sffamily\bfseries\footnotesize]at(5,2.3){\nb{2} pure shear};\node[leg,text=marine,font=\sffamily\bfseries\footnotesize]at(9.35,2.3){\nb{3} equibiaxial};\node[leg,text=marine,font=\sffamily\bfseries\footnotesize]at(13.7,2.3){\nb{4} pressure};
+\draw[vtr](1.3,.65)--(1.95,.65)node[above,pos=.7]{$\sigma$};\draw[vtr](0,.65)--(-.65,.65)node[above,pos=.7]{$\sigma$};
+\begin{scope}[shift={(4.35,0)}]\draw[vci](1.45,.15)--(1.45,1.15)node[right,midway]{$\tau$};\draw[vci](-.15,1.15)--(-.15,.15);\draw[vci](.15,1.45)--(1.15,1.45)node[above,midway]{$\tau$};\draw[vci](1.15,-.15)--(.15,-.15);\end{scope}
+\begin{scope}[shift={(8.7,0)}]\draw[vtr](1.3,.65)--(1.9,.65)node[above,pos=.7]{$\sigma$};\draw[vtr](0,.65)--(-.6,.65);\draw[vtr](.65,1.3)--(.65,1.9)node[right,pos=.7]{$\sigma$};\draw[vtr](.65,0)--(.65,-.6);\end{scope}
+\begin{scope}[shift={(13.05,0)}]\draw[vco](1.95,.65)--(1.35,.65)node[above,pos=.3]{$p$};\draw[vco](-.65,.65)--(-.05,.65);\draw[vco](.65,1.95)--(.65,1.35)node[right,pos=.3]{$p$};\draw[vco](.65,-.65)--(.65,-.05);\end{scope}
+\end{tikzpicture}
+
+\begin{minipage}[t]{90mm}\RaggedRight\setlength{\arraycolsep}{3.5pt}
+\textbf{\nb{1} Uniaxial tension} (a tendon pulled by its muscle)
+\[ \vect{T}(\vect{e}_x) = \mat{\sigma & 0\\ 0 & 0}\col{1\\0} = \col{\sigma\\0} \quad \vect{T}(\vect{e}_y) = \mat{\sigma & 0\\ 0 & 0}\col{0\\1} = \col{0\\0} \]
+The lateral faces are \textbf{free}.
+\end{minipage}\hfill
+\begin{minipage}[t]{70mm}\RaggedRight\setlength{\arraycolsep}{3.5pt}
+\textbf{\nb{3} Equibiaxial} (pericardium, stretched skin; \mbox{$\sigma_{zz} = 0$})
+\[ \vect{T}(\vect{e}_x) = \mat{\sigma & 0\\ 0 & \sigma}\col{1\\0} = \col{\sigma\\0} \]
+\[ \vect{T}(\vect{e}_y) = \mat{\sigma & 0\\ 0 & \sigma}\col{0\\1} = \col{0\\ \sigma} \]
+\end{minipage}
+
+\smallskip
+\begin{minipage}[t]{90mm}\RaggedRight\setlength{\arraycolsep}{3.5pt}
+\textbf{\nb{2} Pure shear} (part of the state of the skin over the sacrum when the patient slides down the bed)
+\[ \vect{T}(\vect{e}_x) = \mat{0 & \tau\\ \tau & 0}\col{1\\0} = \col{0\\ \tau} \quad \vect{T}(\vect{e}_y) = \mat{0 & \tau\\ \tau & 0}\col{0\\1} = \col{\tau\\0} \]
+$\vect{T}$ lies \textbf{in the plane} of the faces.
+\end{minipage}\hfill
+\begin{minipage}[t]{70mm}\RaggedRight\setlength{\arraycolsep}{3.5pt}
+\textbf{\nb{4} Pressure} (a fluid at rest; more or less, the nucleus of a healthy intervertebral disc)
+\[ \vect{T}(\vect{n}) = -p\,\Id\cdot\vect{n} = -p\,\vect{n}\quad\text{for \textbf{any} facet} \]
+\end{minipage}
+\end{pasapas}
+
+\question{How do we read $\sigma_{yx}$?}
+\begin{choix}\item The force along $x$ on the face of normal $\vect{e}_y$, divided by its area.\item The force along $y$ on the face of normal $\vect{e}_x$, divided by its area.\item A normal stress.\end{choix}
+\question{Only the right face of a cube is loaded, tangentially. Is this possible in equilibrium?}
+
+% ===========================================================================
+\partie{Facets, principal directions, Mohr}
+\subsection{The inclined facet}
+There is nothing special about the $x$ and $y$ faces: matter can break along any plane. In the $(x,y)$ plane, a facet is identified by the angle $\theta$ between its normal and $\vect{e}_x$, counted from $\vect{e}_x$ to $\vect{e}_y$; $\vect{t}$ is the normal rotated by 90°.
+
+\begin{pasapas}{A facet at 45° in uniaxial tension}{4 · Au tableau : 45°}
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[scale=1.08]
+\fill[mat](0,0)--(1.0,0)--(2.4,0)--(1.0,1.4)--(0,1.4)--cycle;
+\draw[matl](2.4,0)--(0,0)--(0,1.4)--(1,1.4);\draw[tir](1,1.4)--(3.75,1.4)--(3.75,0)--(2.4,0);
+\draw[marine,line width=1.4pt](2.4,0)--(1.0,1.4);
+\foreach \y in {.25,.7,1.15}\draw[vtr](0,\y)--(-.6,\y);\node[text=trac]at(-.45,1.45){$\sigma$};
+\coordinate(P)at(1.7,.7);
+\draw[vn](P)--++(45:1.25)node[above=-1pt]{$\vect{n}$};\draw[vci](P)--++(135:1.05)node[above=-1pt]{$\vect{t}$};
+\draw[vT](P)--++(1.45,0)node[below=1pt,pos=.8]{$\vect{T}$};
+\draw[gris]($(P)+(.62,0)$)arc(0:45:.62);\node[gris]at($(P)+(22:.82)$){$\theta$};
+\repere{(-.55,-1.15)}{x}{y}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{100mm}
+\begin{etapes}
+\item The basis of the facet:
+\[ \cn{\vect{n}} = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y,\qquad \cci{\vect{t}} = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y \]
+Here $\theta = 45°$: $\quad \cn{\vect{n}} = \dfrac{1}{\sqrt2}\col{1\\1},\quad \cci{\vect{t}} = \dfrac{1}{\sqrt2}\col{-1\\1}$ \quad (unit).
+\item The stress vector:
+\[ \cT{\vect{T}} = \mat{\sigma & 0\\ 0 & 0}\frac{1}{\sqrt2}\col{1\\1} = \frac{1}{\sqrt2}\col{\sigma\times 1 + 0\times 1\\ 0} = \frac{\sigma}{\sqrt2}\,\vect{e}_x \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item We project onto $\vect{n}$ and onto $\vect{t}$:
+\[ \sigma_n = \vect{T}\cdot\vect{n} = \frac{\sigma}{\sqrt2}\times\frac{1}{\sqrt2} = \frac{\sigma}{2},\quad \tau = \vect{T}\cdot\vect{t} = \frac{\sigma}{\sqrt2}\times\Big(-\frac{1}{\sqrt2}\Big) = \cci{-\frac{\sigma}{2}} \]
+\item Hence \quad $\cadre{\vect{T} = \cn{\dfrac{\sigma}{2}}\,\vect{n}\;\cci{-\;\dfrac{\sigma}{2}}\,\vect{t}}$ \quad there is shear!
+\end{etapes}
+
+\smallskip
+\textbf{Check with the force.} A bar of square section $L\times L$ is pulled with the force $F = \sigma L^2$. Straight cut: area $L^2$, stress $\sigma$. Cut at 45°: the area is larger, $\sqrt2\,L\times L = \sqrt2\,L^2$, and the transmitted force is the same:
+\[ \norm{\vect{T}}\times\text{area} = \frac{\sigma}{\sqrt2}\times\sqrt2\,L^2 = \sigma L^2 = F .\quad\checkmark \]
+\end{pasapas}
+
+\begin{essentiel}[Normal or shear? It depends on the facet you look at]
+The stress state $\tens{\sigma}$ is the same; it is its \textbf{components} on the facet that change with the orientation. “Pure” tension produces shear on the inclined facets, largest at 45° and equal to $\sigma/2$.
+\end{essentiel}
+
+\begin{pasapas}{The converse: shear seen at $\pm$45°}{}\label{tab:cis45}
+\begin{minipage}[c]{54mm}\centering
+\begin{tikzpicture}[scale=.82]
+\draw[mat](0,0)rectangle(1.7,1.7);
+\draw[vci](1.88,.25)--(1.88,1.45)node[right,midway]{$\tau$};\draw[vci](-.18,1.45)--(-.18,.25);\draw[vci](.25,1.88)--(1.45,1.88)node[above,midway]{$\tau$};\draw[vci](1.45,-.18)--(.25,-.18);
+\node at(2.75,.85){$=$};
+\begin{scope}[shift={(4.65,.85)},rotate=45]\draw[mat](-.62,-.62)rectangle(.62,.62);
+\draw[vtr](.62,0)--(1.25,0)node[above left=-2pt]{$\tau$};\draw[vtr](-.62,0)--(-1.25,0);\draw[vco](0,1.25)--(0,.66)node[left,pos=.1]{$\tau$};\draw[vco](0,-1.25)--(0,-.66);\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{112mm}\setlength{\arraycolsep}{3pt}
+\begin{align*}
+\theta = 45° &: & \vect{T} &= \mat{0 & \tau\\ \tau & 0}\frac{1}{\sqrt2}\col{1\\1} = \frac{\tau}{\sqrt2}\col{1\\1} = \ctr{+\tau\,\vect{n}}\ \text{\ctr{(tension)}}\\
+\theta = -45° &: & \vect{T} &= \mat{0 & \tau\\ \tau & 0}\frac{1}{\sqrt2}\col{1\\-1} = \frac{\tau}{\sqrt2}\col{-1\\1} = \ccp{-\tau\,\vect{n}}\ \text{\ccp{(compression)}}
+\end{align*}
+Shear is an equal tension and compression, at 45°: it is the \textbf{same state}, seen through another cube.
+\end{minipage}
+\end{pasapas}
+
+\subsection{Rotating the facet}
+\ecran{1}{4 · Figure : facette et Mohr}{Rotate the facet, follow the point on the circle}When the facet rotates, the point $(\sigma_n,\tau)$ moves. Figure~\ref{fig:facettes} shows this motion frame by frame, for uniaxial tension.
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=1]
+\foreach \k/\a in {0/0,1/22.5,2/45,3/67.5,4/90}{
+\begin{scope}[shift={(3.35*\k,0)}]
+\fill[mat](-.9,-.9)rectangle(.9,.9);
+\draw[marine,line width=1.3pt](\a+90:.8)--(\a-90:.8);
+\pgfmathsetmacro{\T}{cos(\a)}\ifdim\T pt>0.05pt\draw[vT,line width=1.6pt](0,0)--(1.3*\T,0)\ifdim\a pt<60pt node[below=0pt,pos=.72,font=\sffamily\footnotesize]{$\vect{T}$}\fi;\fi
+\draw[vn](0,0)--(\a:.8);\pgfmathsetmacro{\an}{\k==0?22:(\k==4?76:\a+14)}\node[font=\sffamily\footnotesize]at(\an:{\k==4?.68:.98}){$\vect{n}$};
+\pgfmathsetmacro{\sn}{cos(\a)^2}\pgfmathsetmacro{\st}{-sin(\a)*cos(\a)}
+\node[leg,text=marine]at(0,1.32){$\theta = \pgfmathprintnumber[use period]{\a}$°};
+\begin{scope}[shift={(-.75,-2.55)},scale=1.45]
+\draw[axe](-.12,0)--(1.25,0);\draw[axe](0,-.62)--(0,.68);\draw[gris,line width=.7pt](.5,0)circle(.5);
+\fill[gris](1,0)circle(.035);\draw[gris!80,line width=.5pt](.5,0)--(\sn,\st);\fill[trac](\sn,\st)circle(.055);
+\end{scope}
+\end{scope}}
+\node[leg,anchor=west]at(14.55,-2.8){$\sigma_n$};\node[leg]at(-.75,-1.35){$\tau$};
+\foreach \k/\s/\t in {0/{\sigma}/{0},1/{0.85\,\sigma}/{-0.35\,\sigma},2/{0.5\,\sigma}/{-0.5\,\sigma},3/{0.15\,\sigma}/{-0.35\,\sigma},4/{0}/{0}}{\node[font=\sffamily\footnotesize]at(3.35*\k,-4.0){$(\s\;;\;\t)$};}
+\end{tikzpicture}
+\caption{\label{fig:facettes}Top, the facet (thick line), its normal $\vect{n}$ and the stress vector $\vect{T}$, which stays horizontal. Bottom, the corresponding point $(\sigma_n,\tau)$: when the normal rotates by $\theta$, the point rotates by $2\theta$ on a circle, the other way round. Below each frame, the values $(\sigma_n\,;\tau)$.}
+\end{figlarge}
+
+\subsection{Principal directions}
+\ecran{1}{4 · Principales}{Principal basis, formula in 2D}Since $\tens{\sigma}$ is \textbf{symmetric}, there is always an orthonormal basis $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ in which it has no off-diagonal term:
+\[ \tens{\sigma} = \mat{\sigma_I & 0 & 0\\ 0 & \sigma_{II} & 0\\ 0 & 0 & \sigma_{III}}_{(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})} \]
+These are the \textbf{principal directions}; $\sigma_I, \sigma_{II}, \sigma_{III}$ are the \textbf{principal stresses}. On these facets there is \textbf{no shear}: $\vect{T} = \sigma_I\,\vect{E}_I$, etc.
+
+\begin{pasapas}{Calculating the principal stresses in the plane}{}\label{tab:vp}
+We look for a facet where $\vect{T}$ is \textbf{parallel} to $\vect{n}$: $\ \tens{\sigma}\cdot\vect{n} = s\,\vect{n}$, that is $(\tens{\sigma} - s\,\Id)\cdot\vect{n} = \vect{0}$ with $\vect{n}\neq\vect{0}$.
+\begin{etapes}
+\item This is possible only if the determinant is zero:
+\[ \det\mat{\sigma_{xx} - s & \sigma_{xy}\\ \sigma_{xy} & \sigma_{yy} - s} = (\sigma_{xx} - s)(\sigma_{yy} - s) - \sigma_{xy}^2 = 0 \]
+\item We expand: $\ s^2 - (\sigma_{xx} + \sigma_{yy})\,s + \sigma_{xx}\sigma_{yy} - \sigma_{xy}^2 = 0$, a quadratic equation, whose discriminant is
+\[ D = (\sigma_{xx} + \sigma_{yy})^2 - 4\,\sigma_{xx}\sigma_{yy} + 4\,\sigma_{xy}^2 = (\sigma_{xx} - \sigma_{yy})^2 + 4\,\sigma_{xy}^2 \;\ge 0 . \]
+\item The two roots $s = \tfrac12\big(\sigma_{xx} + \sigma_{yy} \pm \sqrt{D}\big)$ are the principal stresses:
+\[ \cadre{\sigma_{I,II} = \frac{\sigma_{xx} + \sigma_{yy}}{2} \pm \sqrt{\Big(\frac{\sigma_{xx} - \sigma_{yy}}{2}\Big)^2 + \sigma_{xy}^2}}\qquad\text{and}\qquad \tan 2\theta_I = \frac{2\,\sigma_{xy}}{\sigma_{xx} - \sigma_{yy}} \]
+\end{etapes}
+\smallskip\textbf{Example of shear} $\mat{0&\tau\\ \tau&0}$: $\ \det\mat{-s & \tau\\ \tau & -s} = s^2 - \tau^2 = 0$, so $\sigma_I = \tau$ and $\sigma_{II} = -\tau$. For $s = \tau$: $-\tau\,n_x + \tau\,n_y = 0$, that is $n_x = n_y$, the direction at 45°. This agrees with the previous calculation.
+\end{pasapas}
+
+The formula for $\tan 2\theta_I$ gives two angles 90° apart, the two principal directions: to know which one carries $\sigma_I$, calculate $\sigma_n$ on one of them.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}lll@{}}\toprule
+\textbf{State} & \textbf{Principal directions} & $\tens{\sigma}$ \textbf{in this basis}\\\midrule
+Uniaxial tension & $(\vect{e}_x, \vect{e}_y, \vect{e}_z)$ & $\diag(\sigma, 0, 0)$\\
+Pure shear & $\tfrac{1}{\sqrt2}(\vect{e}_x + \vect{e}_y)$, $\tfrac{1}{\sqrt2}(\vect{e}_x - \vect{e}_y)$, $\vect{e}_z$ & $\diag(\tau, -\tau, 0)$\\
+Equibiaxial & \textbf{any} basis containing $\vect{e}_z$ & $\diag(\sigma, \sigma, 0)$\\\bottomrule
+\end{tabular}\end{center}
+
+\begin{attention}[Two traps]
+\begin{itemize}
+\item The principal basis depends on $\tens{\sigma}$: it changes from one point of the object to another, and from one loading to another. It is not unique when two principal stresses are equal.
+\item In \textbf{plane stress} ($\sigma_{zz} = \sigma_{xz} = \sigma_{yz} = 0$), there is always a \textbf{third} principal stress, $\sigma_{III} = 0$, along $\vect{e}_z$. For the maximum shear stress and for von Mises, all \textbf{three} are needed.
+\end{itemize}
+\end{attention}
+
+\subsection{Mohr's circle}
+Mohr's circle shows, in a $(\sigma_n, \tau)$ plane, \textbf{all the facets} passing through a point. Why a circle?
+
+\begin{pasapas}{Why a circle?}{}
+\begin{etapes}
+\item For the facet at the angle $\theta$, with $c_\theta = \cos\theta$ and $s_\theta = \sin\theta$: $\quad\vect{T} = \mat{\sigma_{xx} & \sigma_{xy}\\ \sigma_{xy} & \sigma_{yy}}\col{c_\theta\\ s_\theta} = \col{\sigma_{xx}c_\theta + \sigma_{xy}s_\theta\\ \sigma_{xy}c_\theta + \sigma_{yy}s_\theta}$.
+\item We project onto $\vect{n} = (c_\theta, s_\theta)$ and onto $\vect{t} = (-s_\theta, c_\theta)$:
+\begin{align*}
+\sigma_n = \vect{T}\cdot\vect{n} &= \sigma_{xx}\,c_\theta^2 + \sigma_{yy}\,s_\theta^2 + 2\,\sigma_{xy}\,s_\theta c_\theta \\
+\tau = \vect{T}\cdot\vect{t} &= (\sigma_{yy} - \sigma_{xx})\,s_\theta c_\theta + \sigma_{xy}\,(c_\theta^2 - s_\theta^2)
+\end{align*}
+\item We switch to the double angle: $c_\theta^2 = \tfrac12(1 + \cos2\theta)$, $\ s_\theta^2 = \tfrac12(1 - \cos2\theta)$, $\ 2s_\theta c_\theta = \sin2\theta$. Let
+\[ c = \frac{\sigma_{xx} + \sigma_{yy}}{2}\ \text{(the mean)}\qquad \Delta = \frac{\sigma_{xx} - \sigma_{yy}}{2}\ \text{(half the difference)} \]
+\[ \sigma_n - c = \Delta\cos2\theta + \sigma_{xy}\sin2\theta,\qquad \tau = -\Delta\sin2\theta + \sigma_{xy}\cos2\theta \]
+\item We square and add: the cross terms cancel out, and $\cos^2 + \sin^2 = 1$.
+\[ (\sigma_n - c)^2 + \tau^2 = \Delta^2(\cos^2 2\theta + \sin^2 2\theta) + \sigma_{xy}^2(\sin^2 2\theta + \cos^2 2\theta) = \Delta^2 + \sigma_{xy}^2 \]
+\[ \cadre{(\sigma_n - c)^2 + \tau^2 = R^2,\qquad R = \sqrt{\Delta^2 + \sigma_{xy}^2}}\qquad\text{a fixed circle, of centre $(c, 0)$ and radius $R$.} \]
+\end{etapes}
+\end{pasapas}
+
+\begin{pasapas}{Drawing the circle by hand}{4 · Au tableau : Mohr}
+\begin{minipage}[c]{88mm}\centering
+\begin{tikzpicture}[scale=.158]
+\draw[axe](-2,0)--(43,0)node[below=1pt]{$\sigma_n$};\draw[axe](0,-17)--(0,18)node[left]{$\tau$};\node[leg]at(-1.4,-1.6){0};
+\draw[marine,line width=1.2pt](20,0)circle(14.142);
+\coordinate(X)at(30,10);\coordinate(Y)at(10,-10);\coordinate(C)at(20,0);
+\draw[marine,line width=.9pt](X)--(Y);
+\draw[tir](X)--(30,0)(X)--(0,10)(Y)--(10,0)(Y)--(0,-10);
+\node[leg,fill=white,inner sep=1pt]at(29.4,-7.6){$\sigma_{xx}$};\draw[gris,line width=.4pt](29.6,-6.2)--(30,-.5);\node[leg]at(10.2,1.7){$\sigma_{yy}$};\node[leg,left]at(0,10){$\sigma_{xy}$};\node[leg,left]at(0,-10){$-\sigma_{xy}$};
+\fill[nor](X)circle(.6)node[above right=0pt,text=nor!85!black]{$X$};\fill[comp](Y)circle(.6)node[below left=-1pt,text=comp]{$Y$};\fill[marine](C)circle(.45)node[below=2pt]{$C$};
+\fill[trac](34.142,0)circle(.6)node[below right=0pt]{\ctr{$\sigma_I$}};\fill[trac](5.858,0)circle(.6)node[below left=0pt]{\ctr{$\sigma_{II}$}};
+\draw[gris]($(C)+(4,0)$)arc(0:45:4);\node[gris,font=\sffamily\footnotesize]at(25.4,1.7){$2\theta_I$};
+\node[marine]at(14.6,-3){$R$};
+\coordinate(Z)at($(C)+(-15:14.142)$);\draw[dep,line width=.8pt](C)--(Z);\fill[dep](Z)circle(.6)node[right=1pt]{\ctr{$Z$}};
+\draw[dep,->,line width=.7pt]($(C)+(43:8)$)arc(43:-13:8);\node[dep,font=\sffamily\footnotesize]at(24.5,-4.4){\cde{$2\theta = 60°$}};
+\fill[cis](20,14.142)circle(.5)node[above=0pt]{\cci{$\tau = R$}};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{74mm}
+Example: $\sigma_{xx} = 30$, $\sigma_{yy} = 10$, $\sigma_{xy} = 10$~kPa.
+\begin{etapes}
+\item Face $\vect{e}_x$: $\cn{X} = (\sigma_{xx},\,\sigma_{xy}) = (30, 10)$.
+\item Face $\vect{e}_y$: $\ccp{Y} = (\sigma_{yy},\,-\sigma_{xy}) = (10, -10)$.\\ The $-$ sign: on this face, $\vect{t} = -\vect{e}_x$.
+\item $XY$ is a \textbf{diameter}: $c = \tfrac{30 + 10}{2} = 20$,\\ and $R = \sqrt{10^2 + 10^2} \approx 14.1$.
+\item On the axis, $\tau = 0$: the principal stresses
+\[ \ctr{\sigma_{I}} = c + R \approx 34.1,\quad \ctr{\sigma_{II}} = c - R \approx 5.9\ \text{kPa} \]
+\item $\tan2\theta_I = \tfrac{10}{10} = 1$: $\ 2\theta_I = 45°$, $\ \theta_I = 22.5°$.
+\end{etapes}
+\end{minipage}
+
+\smallskip
+A facet rotated by $\theta = 30°$: its point $Z$ has rotated by $60°$ \textbf{the other way round}. Check with the formulas: $\sigma_n = 20 + 10\cos60° + 10\sin60° \approx 33.7$; $\tau = -10\sin60° + 10\cos60° \approx -3.7$~kPa.
+\end{pasapas}
+
+\textbf{Reading it.} Two perpendicular facets are diametrically opposite. The \textbf{centre} tells whether the state is rather tension ($c > 0$) or compression ($c < 0$); the \textbf{radius} measures the intensity of the in-plane shear, largest ($\tau = \pm R$) on the facets at 45° to the principal directions.
+
+\subsection{In 3D: three circles}
+With $\sigma_1 \ge \sigma_2 \ge \sigma_3$, all possible facets fall in a region bounded by \textbf{three circles}.
+
+\begin{pasapas}{Mohr's three circles}{4 · Au tableau : Mohr 3D}
+\begin{minipage}[c]{81mm}\centering
+\begin{tikzpicture}[scale=.125]
+\fill[matb](25,0)arc(0:180:22.5)--(-5,0)--(-5,0)arc(180:0:15)--cycle;\fill[matb](-20,0)arc(180:0:22.5)--(-5,0)arc(0:180:7.5)--cycle;
+\fill[white](25,0)arc(0:180:15)--cycle;\fill[white](-5,0)arc(0:180:7.5)--cycle;
+\draw[marine,line width=1.1pt](25,0)arc(0:180:22.5)(25,0)arc(0:180:15)(-5,0)arc(0:180:7.5);
+\draw[axe](-24,0)--(31,0)node[below left]{$\sigma_n$};\draw[axe](0,0)--(0,26.5)node[right]{$\tau \ge 0$};
+\foreach \x/\n in {-20/3,-5/2,25/1}{\fill[trac](\x,0)circle(.5)node[below=2pt]{\ctr{$\sigma_{\n}$}};}\node[leg]at(.9,-1.7){0};
+\fill[cis](2.5,22.5)circle(.5);\draw[tir](2.5,22.5)--(33,22.5)node[right]{\cci{$\tau_{\max}$}};
+\draw[decorate,decoration={brace,amplitude=4pt,mirror},comp](-23,-4)--(-.3,-4)node[midway,below=4pt]{\ccp{compression}};\draw[decorate,decoration={brace,amplitude=4pt,mirror},trac](.3,-4)--(29,-4)node[midway,below=4pt]{\ctr{tension}};
+\draw[<->,cis,line width=.6pt](32,.3)--(32,22.2)node[midway,below,sloped]{\cci{shear}};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{84mm}
+\begin{etapes}
+\item In the principal basis, $\vect{n} = (n_1, n_2, n_3)$ and $\vect{T} = (\sigma_1n_1,\,\sigma_2n_2,\,\sigma_3n_3)$:
+\[\begin{aligned}
+\textbf{(a)}\quad & \sum_i n_i^2 = 1 && \text{(unit vector)}\\
+\textbf{(b)}\quad & \sum_i\sigma_i\,n_i^2 = \sigma_n && \text{($= \vect{T}\cdot\vect{n}$)}\\
+\textbf{(c)}\quad & \sum_i\sigma_i^2\,n_i^2 = \sigma_n^2 + \tau^2 && \text{($= \norm{\vect{T}}^2$)}
+\end{aligned}\]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=2]
+\item To eliminate $n_1$ and $n_2$, we combine these three equations: \ \textbf{(c)} $-\ (\sigma_1 + \sigma_2)\times$\textbf{(b)} $+\ \sigma_1\sigma_2\times$\textbf{(a)}. The left- and right-hand sides become
+\begin{align*}
+\text{left: } & \sum_i\big[\sigma_i^2 - (\sigma_1 + \sigma_2)\sigma_i + \sigma_1\sigma_2\big]n_i^2 = \sum_i(\sigma_i - \sigma_1)(\sigma_i - \sigma_2)\,n_i^2 = (\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)\,n_3^2\\
+\text{right: } & \sigma_n^2 + \tau^2 - (\sigma_1 + \sigma_2)\,\sigma_n + \sigma_1\sigma_2 = \tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)
+\end{align*}
+On the left, the terms $i = 1$ and $i = 2$ are zero: only $n_3$ remains. Hence
+\[ n_3^2 = \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_3 - \sigma_1)(\sigma_3 - \sigma_2)}\;\ge 0 \]
+\item The denominator is positive (two negative factors), so the numerator is too. And
+\[ \tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2) = \Big(\sigma_n - \frac{\sigma_1 + \sigma_2}{2}\Big)^2 + \tau^2 - \Big(\frac{\sigma_1 - \sigma_2}{2}\Big)^2 \ge 0 \]
+the point is \textbf{outside} the circle drawn on $[\sigma_2, \sigma_1]$.
+\item Similarly: outside the circle $[\sigma_3, \sigma_2]$ ($n_1^2 \ge 0$), and \textbf{inside} the large circle $[\sigma_3, \sigma_1]$ ($n_2^2 \ge 0$, where the denominator is negative). The top of the large circle gives
+\[ \cadre{\tau_{\max} = \tfrac12\,(\sigma_1 - \sigma_3)}\qquad\text{here } \tfrac12(25 + 20) = 22.5\ \text{kPa.} \]
+\end{etapes}
+\end{pasapas}
+
+The edges of the region correspond to the facets that \textbf{contain} a principal direction; the facets perpendicular to the $(x,y)$ plane, which contain $\vect{e}_z$, give back the circle of the plane. If two principal stresses are equal, a small circle shrinks to a point; under pure pressure, the whole region shrinks to a point.
+
+\textbf{Beware in plane stress.} In the previous example, $\sigma_I \approx 34$, $\sigma_{II} \approx 6$ and $\sigma_{III} = 0$~kPa: the large circle is drawn on $[0, 34]$, so $\tau_{\max} \approx 17$~kPa, and not $R \approx 14$~kPa. \textbf{Failure criteria} compare these quantities (maximum tension, maximum shear) with what the material can bear.
+
+\question{In uniaxial tension along $x$, is there any shear in the material?}
+\question{In the principal basis, what are the off-diagonal terms of $\tens{\sigma}$?}
+\begin{choix}\item Zero.\item They are at their maximum.\item They are equal to the principal stresses.\end{choix}
+
+% ===========================================================================
+\partie{Von Mises, Laplace, colour maps}
+\subsection{The von Mises stress}
+Software often displays a single “stress map”: \textbf{one} positive value per point, calculated from the \textbf{three} principal stresses.
+\[ \sigma_{VM} = \sqrt{\tfrac12\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]} \]
+
+\begin{pasapas}{Von Mises for four states}{5 · von Mises}
+\renewcommand{\arraystretch}{1.7}
+\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\ctr{\textbf{Tension}} $\sigma$ & $(\sigma, 0, 0)$ & $\sigma_{VM} = \sqrt{\tfrac12[(\sigma - 0)^2 + 0 + (0 - \sigma)^2]} = \sqrt{\tfrac12\times2\sigma^2} = \sigma$\\
+\ccp{\textbf{Compression}} $-\sigma$ & $(0, 0, -\sigma)$ & $\sigma_{VM} = \sqrt{\tfrac12[0 + (0 + \sigma)^2 + (-\sigma - 0)^2]} = \sigma$ \quad (the same value!)\\
+\cci{\textbf{Shear}} $\tau$ & $(\tau, 0, -\tau)$ & $\sigma_{VM} = \sqrt{\tfrac12[\tau^2 + \tau^2 + (-2\tau)^2]} = \sqrt{\tfrac12\times6\tau^2} = \sqrt3\,\tau$\\
+\textbf{Pressure} $p$ & $(-p, -p, -p)$ & $\sigma_{VM} = \sqrt{\tfrac12[0 + 0 + 0]} = 0$ \quad (yet the tissue is compressed!)
+\end{tabular}
+
+\smallskip An equal compression \emph{in the plane only} ($\sigma_{zz} = 0$) gives $(0, -p, -p)$, so $\sigma_{VM} = p$, not zero.
+\end{pasapas}
+
+\begin{attention}[What von Mises says (and does not say)]
+$\sigma_{VM}$ shows \textbf{where} shear is high, not its direction, nor whether it comes from tension or compression. It is \textbf{not a failure criterion for tissues}: it was built for the plasticity of metals, isotropic and insensitive to pressure. A fibrous tissue fails when its \textbf{fibres} are overstretched, bone breaks more easily in tension than in compression, a soft tissue can be injured by prolonged compression.
+\end{attention}
+
+\subsection{Laplace's law}
+Why is the wall of the aorta much more loaded than the blood it contains? A single balance of forces is enough.
+
+\begin{pasapas}{Laplace's law}{5 · Au tableau : Laplace}\label{tab:laplace}
+\begin{minipage}[c]{62mm}\centering
+\begin{tikzpicture}[scale=.86]
+\fill[mat](2.6,0)arc(0:180:2.6)--(-2,0)arc(180:0:2)--cycle;\draw[matl](2.6,0)arc(0:180:2.6)(2,0)arc(0:180:2)(2,0)--(2.6,0)(-2,0)--(-2.6,0);
+\draw[tir](-3.1,0)--(3.1,0);
+\foreach \a in {15,40,65,90,115,140,165}\draw[vT](\a:1.35)--(\a:1.95);\node[text=vT]at(0,.95){$p$};
+\draw[vtr](2.3,0)--(2.3,-1.05)node[below]{$\sigma_{\theta\theta}\,h\,L$};\draw[vtr](-2.3,0)--(-2.3,-1.05)node[below]{$\sigma_{\theta\theta}\,h\,L$};
+\draw[cote](-2,-.35)--(2,-.35)node[midway,below=-1pt]{$2r_i$};\draw[cote](2,.28)--(2.6,.28);\node[leg]at(2.3,.55){$h$};
+\coordinate(Q)at(52:2.6);\draw[vk](Q)--++(52:.7)node[above=-2pt]{$\vect{e}_r$};\draw[vk](Q)--++(142:.7)node[above=-2pt]{$\vect{e}_\theta$};
+\draw[gris,line width=.5pt](0,0)--(52:2);\draw[gris](.5,0)arc(0:52:.5);\node[gris]at(26:.72){$\theta$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{102mm}
+Tube of axis $z$, inner radius $r_i$, thickness $h \ll r_i$, length $L$.
+\begin{etapes}
+\item We cut along the axis and isolate the \textbf{upper half}.
+\item \cT{Blood pushes.} On the arc element $r_i\,\dd\theta$, the force is $p\,r_i\,\dd\theta\,L$, along $\vect{e}_r$. Its vertical component is $p\,\sin\theta\,r_i\,\dd\theta\,L$; the horizontal ones cancel out.
+\[ \int_0^\pi p\,\sin\theta\;r_i\,L\,\dd\theta = p\,r_i\,L\,\big[-\cos\theta\big]_0^\pi = \cT{p\times 2r_i\times L} \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item \ctr{The two cuts hold it back.} Each has the area $h\,L$: $\ \ctr{2\,\sigma_{\theta\theta}\,h\,L}$.
+\item Vertical balance: $\ 2\,\sigma_{\theta\theta}\,h\,L = p\,2r_i\,L$, \ hence\quad $\cadre{\sigma_{\theta\theta} \approx \dfrac{p\,r_i}{h}}$
+\end{etapes}
+
+\smallskip
+\textbf{Aorta}: $p = 16$~kPa, $r_i = 12$~mm, $h = 2$~mm: $\ \sigma_{\theta\theta} \approx 16\times\dfrac{12}{2} = 96$~kPa, \textbf{six times the pressure}.\\[3pt]
+\textbf{Aneurysm}: $r_i = 25$~mm, $h = 1.5$~mm: $\ \sigma_{\theta\theta} \approx 16\times\dfrac{25}{1.5} \approx 267$~kPa.
+\end{pasapas}
+
+This is purely a balance of forces: the result \textbf{does not depend on the material}. The resultant of the pressure can be read without an integral: the pressure “sees” the projection of the half-cylinder, a rectangle of width $2r_i$ and length $L$. When the radius grows and the wall thins, the stress increases, which favours further dilation: this is one of the mechanisms of the aneurysm.
+
+\subsection{When the stress varies: colour maps}
+\ecran{1}{5 · Figure : cartographies}{Artery: $\sigma_{\theta\theta}$, $\sigma_{rr}$, $\sigma_{xx}$; then the plate with a hole}So far, the state was the same everywhere. In an organ, $\tens{\sigma}(\vect{x})$ is a \textbf{field}: we choose \textbf{one} quantity and colour each point according to its value. Choosing what to display is already interpreting.
+
+For an axisymmetric object, we read the components in the \textbf{polar basis} of the point $(r,\theta)$:
+\[ \vect{e}_r = \cos\theta\,\vect{e}_x + \sin\theta\,\vect{e}_y\ \text{(radial)},\qquad \vect{e}_\theta = -\sin\theta\,\vect{e}_x + \cos\theta\,\vect{e}_y\ \text{(circumferential)}, \]
+with $\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r$, $\ \sigma_{\theta\theta} = \vect{e}_\theta\cdot\tens{\sigma}\cdot\vect{e}_\theta$, $\ \sigma_{r\theta} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_\theta$. This is the construction of the inclined facet: $\vect{e}_r$ is the normal $\vect{n}$, $\vect{e}_\theta$ the tangent $\vect{t}$.
+
+\begin{figlarge}
+\includegraphics[width=168mm]{figures/en/carte-artere.pdf}
+\caption{The same stress state, three maps (thick tube, Lamé's solution, $r_i = 12$~mm, $h = 2$~mm). The wall is in tension in the circumferential direction (89 to 105~kPa, the mean is given by Laplace) and compressed radially ($-16$ to 0~kPa). The map of $\sigma_{xx}$ ($x$ horizontal) is not the same all around, although the state is: at the top, $x$ is the circumferential direction; on the right, it is the radial direction.}
+\end{figlarge}
+
+\begin{figlarge}
+\includegraphics[width=166mm]{figures/en/carte-trou.pdf}
+\caption{Plate with a hole of radius $a = 2$~mm, pulled at 20~MPa (Kirsch's solution). The principal directions go around the hole and the stress is \textbf{three times higher} on its sides. The effect is strong but local: one radius away from the edge, only 22\% of excess stress is left.}
+\end{figlarge}
+
+\place{100mm}\subsection{Local equilibrium}
+We still have to write Newton's law for a small piece of matter inside a stress field.
+
+\begin{pasapas}{From Newton to local equilibrium}{5 · Au tableau : équilibre}\label{tab:equi}
+\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[scale=1.1]
+\draw[mat](0,0)rectangle(2.3,1.7);
+\draw[vtr](2.3,.85)--(3.05,.85);\node[text=trac,font=\sffamily\footnotesize,align=flush left]at(3.05,1.2){$\sigma_{xx}(x{+}\dd x)$};
+\draw[vtr](0,.85)--(-.75,.85);\node[text=trac,font=\sffamily\footnotesize]at(-.7,1.15){$\sigma_{xx}(x)$};
+\draw[vci](.6,1.85)--(1.7,1.85)node[midway,above,font=\sffamily\footnotesize]{$\sigma_{xy}(y{+}\dd y)$};\draw[vci](1.7,-.15)--(.6,-.15)node[midway,below,font=\sffamily\footnotesize]{$\sigma_{xy}(y)$};
+\draw[vT](.95,.85)--(1.5,.85)node[midway,above=-1pt]{$f_x$};
+\draw[cote](0,-.85)--(2.3,-.85)node[midway,below=-1pt]{$\dd x$};\draw[cote](-1.35,0)--(-1.35,1.7)node[midway,left=-1pt]{$\dd y$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{96mm}
+Material point: $\ m\,\vect{a} = \vect{F}_{\text{vol}} + \vect{F}_{\text{neighbours}}$.\\
+Small box: volume $\dd V = \dd x\,\dd y\,\dd z$, mass $\rho\,\dd V$.
+\begin{etapes}
+\item \textbf{Remote forces} (weight): $\ f_x\,\dd V$, in N/m³.
+\item \textbf{$\pm x$ faces}, of area $\dd y\,\dd z$, along $x$:
+\begin{align*} \big[\ctr{\sigma_{xx}(x + \dd x) - \sigma_{xx}(x)}\big]\,\dd y\,\dd z &= \frac{\sigma_{xx}(x + \dd x) - \sigma_{xx}(x)}{\dd x}\,\dd V\\ &\to\; \ctr{\dpart{\sigma_{xx}}{x}}\,\dd V \end{align*}
+\item \textbf{$\pm y$ faces}, of area $\dd x\,\dd z$: $\ \cci{\dpart{\sigma_{xy}}{y}}\,\dd V$;\quad \textbf{$\pm z$ faces}: $\ \cci{\dpart{\sigma_{xz}}{z}}\,\dd V$.
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=4]
+\item We add up and divide by $\dd V$: $\displaystyle\quad \rho\,a_x = f_x + \dpart{\sigma_{xx}}{x} + \dpart{\sigma_{xy}}{y} + \dpart{\sigma_{xz}}{z}$, and likewise along $y$ and $z$.
+\item The sum of derivatives is the first row of the \textbf{divergence} of $\tens{\sigma}$:
+\[ \cadre{\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\tens{\sigma}}\qquad\text{and, in static equilibrium,}\qquad \dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0} . \]
+\end{etapes}
+\end{pasapas}
+
+This is the equivalent of Newton's law for a continuum; it is part of the \textbf{mechanical problem} (chapter~\ref{ch:probleme}). A homogeneous state, without body force, is automatically in equilibrium: all the derivatives are zero.
+
+\question{Two arteries, same pressure: one has a radius twice as large, with the same thickness. Which wall is more loaded?}
+\question{\ecran{1}{Question}{Von Mises under uniform pressure}A tissue is under a \textbf{uniform pressure} of 30~kPa. What is its von Mises stress?}
+\begin{choix}\item 30~kPa\item $-30$~kPa\item 0\end{choix}
+
+% ===========================================================================
+\partie[76mm]{Key points and answers}
+\ecranmuet{1}{À retenir}{Summary}%
+\begin{essentiel}[Key points]
+\begin{itemize}
+\item A stress is a force per unit area: $\vect{T} = \tens{\sigma}\cdot\vect{n}$. Column $j$ of $\tens{\sigma}$ is the stress vector on the facet of normal $\vect{e}_j$.
+\item $\tens{\sigma}$ is \textbf{symmetric} (balance of moments): 6 components. Diagonal: normal; off-diagonal: shear.
+\item Normal and shear depend on the facet; in the \textbf{principal basis}, there is no shear left.
+\item \textbf{Mohr}: centre $c$, radius $R$, $\sigma_{I,II} = c \pm R$; in 3D, $\tau_{\max} = \tfrac12(\sigma_{\max} - \sigma_{\min})$.
+\item $\sigma_{VM}$ gives an intensity, neither direction nor sign; it is not a failure criterion for tissues.
+\item Equilibrium: $\dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$. Thin wall under pressure: $\sigma_{\theta\theta} \approx p\,r_i/h$ (Laplace).
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{\textbf{The force along $y$ on the face of normal $\vect{e}_x$.} The row gives the direction of the force, the column gives the face. By symmetry, $\sigma_{yx} = \sigma_{xy}$: the first two answers have the same value, but are not read the same way.}
+\reponse{2}{\textbf{No.} An opposite force is needed on the left face (balance of forces) \emph{and} shear on the top and bottom faces (balance of moments).}
+\reponse{3}{Not on the faces normal to the axes, but \textbf{yes} on the inclined facets: at 45°, $|\tau| = \sigma/2$, the maximum.}
+\reponse{4}{\textbf{Zero.} The principal facets carry only a normal stress; the principal stresses are on the diagonal.}
+\reponse{5}{\textbf{The larger one}: $\sigma_{\theta\theta} \approx p\,r_i/h$ is twice as high. This is one of the mechanisms that make an aneurysm, once formed, keep growing, together with the weakening of the wall itself (degraded elastin and collagen).}
+\reponse{6}{\textbf{Zero}: the three principal stresses are $-30$~kPa, all the differences are zero. Yet the tissue is compressed: look at the principal stresses too.}
+\suite{\textbf{To practise:} Exercise 1 (the Achilles tendon, p.~\pageref{td1}); Exercise 4 (the pressurised artery, p.~\pageref{td4}).}
+\end{reponses}
+\notes

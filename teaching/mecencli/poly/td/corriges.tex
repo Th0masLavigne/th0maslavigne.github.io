@@ -3,24 +3,24 @@
 \corrige{1}{Le tendon d'Achille}
 \etape{1. Force ou contrainte ?}
 \rtd{a} On ne peut pas conclure sans connaître la section : le matériau « ressent » la force \textbf{par unité de surface}. Un tendon plus épais répartit la force sur plus de fibres, et il n'y a aucune raison pour que la section augmente exactement comme le poids.
-\rtd{b} $\sigma = \dfrac{4000\ \text{N}}{70\ \text{mm}^2} \approx \mathbf{57}$ \textbf{MPa}, environ 3 500 fois la pression artérielle. Un tendon est un matériau très résistant.
+\rtd{b} $\sigma = \dfrac{4000\ \text{N}}{70\ \text{mm}^2} \approx \mathbf{57}$~\textbf{MPa}, environ 3 500 fois la pression artérielle. C'est un matériau très résistant.
 \etape{2. Le tenseur des contraintes}
 \rtd{c} $\tens{\sigma} = \mat{\sigma & 0\\ 0 & 0}$. Seule la facette de normale $\vect{e}_x$ est chargée, et normalement. Les faces latérales sont libres : $\vect{T}(\vect{e}_y) = \vect{0}$, donc la deuxième colonne est nulle et, par symétrie, $\sigma_{yx} = 0$.
 \etape{3. Une facette inclinée à 45°}
-\rtd{d} $\vect{T} = \mat{\sigma & 0\\ 0 & 0}\dfrac{1}{\sqrt2}\col{1\\1} = \dfrac{\sigma}{\sqrt2}\,\vect{e}_x$, donc $\sigma_n = \vect{T}\cdot\vect{n} = \dfrac{\sigma}{2}$ et $\tau = \vect{T}\cdot\vect{t} = -\dfrac{\sigma}{2}$ : $\ \sigma_n = |\tau| \approx \mathbf{28{,}6}$ \textbf{MPa}.
+\rtd{d} $\vect{T} = \mat{\sigma & 0\\ 0 & 0}\dfrac{1}{\sqrt2}\col{1\\1} = \dfrac{\sigma}{\sqrt2}\,\vect{e}_x$, donc $\sigma_n = \vect{T}\cdot\vect{n} = \dfrac{\sigma}{2}$ et $\tau = \vect{T}\cdot\vect{t} = -\dfrac{\sigma}{2}$ : $\ \sigma_n = |\tau| \approx \mathbf{28{,}6}$~\textbf{MPa}.
 \rtd{e} Cercle de Mohr de la traction simple : centre $\sigma/2$, rayon $\sigma/2$. Le cisaillement maximal est le rayon, atteint sur \textbf{les facettes à 45° de l'axe}. Sur la section droite et sur les facettes parallèles à l'axe, $\tau = 0$ : ce sont les directions principales.
 \etape{4. Faut-il s'inquiéter ?}
-\rtd{f} En traction simple $\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma \approx 57$ MPa, et $100/57 \approx \mathbf{1{,}75}$. C'est faible : quelques appuis plus violents, ou un tendon affaibli, suffisent à approcher la rupture ; et la \textbf{fatigue} (des milliers de cycles) accumule des microlésions. Mais ce n'est qu'un ordre de grandeur. On compare ici une traction \emph{le long des fibres} à une résistance mesurée elle aussi le long des fibres : c'est légitime parce que le chargement est aligné avec elles, pas parce que von Mises serait un critère de rupture du tendon.
-\rtd{g} $\sigma = 4000/105 \approx 38$ MPa : la contrainte est plus faible, mais \textbf{on ne peut pas conclure} sans connaître la résistance du matériau, probablement diminuée puisque le collagène est désorganisé.
+\rtd{f} En traction simple $\sigma_{VM} = \sqrt{\tfrac12(\sigma^2 + 0 + \sigma^2)} = \sigma \approx 57$~MPa, et $100/57 \approx \mathbf{1{,}75}$. C'est faible : quelques appuis plus violents, ou un tendon affaibli, suffisent à approcher la rupture ; et la \textbf{fatigue} (des milliers de cycles) accumule des microlésions. Mais ce n'est qu'un ordre de grandeur. On compare ici une traction \emph{le long des fibres} à une résistance mesurée elle aussi le long des fibres : c'est légitime parce que le chargement est aligné avec elles, pas parce que von Mises serait un critère de rupture du tendon.
+\rtd{g} $\sigma = 4000/105 \approx 38$~MPa : la contrainte est plus faible, mais \textbf{on ne peut pas conclure} sans connaître la résistance du matériau, probablement diminuée puisque le collagène est désorganisé.
 \etape{5. Un état de contrainte quelconque}
-\rtd{h} $\sigma_{I,II} = \dfrac{30 + 10}{2} \pm \sqrt{\Big(\dfrac{30 - 10}{2}\Big)^2 + 10^2} = 20 \pm \sqrt{200} = 20 \pm 14{,}14$, soit $\sigma_I \approx \mathbf{34{,}1}$ et $\sigma_{II} \approx \mathbf{5{,}9}$ kPa. $\tan2\theta_I = \dfrac{2\times10}{30 - 10} = 1$, donc $\theta_I = \mathbf{22{,}5°}$. Avec $\sigma_{III} = 0$ :
+\rtd{h} $\sigma_{I,II} = \dfrac{30 + 10}{2} \pm \sqrt{\Big(\dfrac{30 - 10}{2}\Big)^2 + 10^2} = 20 \pm \sqrt{200} = 20 \pm 14{,}14$, soit $\sigma_I \approx \mathbf{34{,}1}$ et $\sigma_{II} \approx \mathbf{5{,}9}$~kPa. $\tan2\theta_I = \dfrac{2\times10}{30 - 10} = 1$, donc $\theta_I = \mathbf{22{,}5°}$. Avec $\sigma_{III} = 0$ :
 \[ \sigma_{VM} = \sqrt{\sigma_I^2 - \sigma_I\sigma_{II} + \sigma_{II}^2} = \sqrt{1165{,}7 - 200 + 34{,}3} = \sqrt{1000} \approx \mathbf{31{,}6}\ \text{\textbf{kPa}} . \]
-\rtd{i} $\sigma_{zz} = 0$ est aussi une contrainte principale, et c'est la plus petite des trois : $\tau_{\max} = \tfrac12(34{,}1 - 0) \approx \mathbf{17{,}1}$ \textbf{kPa}, sur des facettes à 45° entre $\vect{E}_I$ et $\vect{e}_z$. Ce n'est pas $\tfrac12(\sigma_I - \sigma_{II}) \approx 14{,}1$ kPa, qui est seulement le maximum \emph{dans le plan}.
+\rtd{i} $\sigma_{zz} = 0$ est aussi une contrainte principale, et c'est la plus petite des trois : $\tau_{\max} = \tfrac12(34{,}1 - 0) \approx \mathbf{17{,}1}$~\textbf{kPa}, sur des facettes à 45° entre $\vect{E}_I$ et $\vect{e}_z$. Ce n'est pas $\tfrac12(\sigma_I - \sigma_{II}) \approx 14{,}1$~kPa, qui est seulement le maximum \emph{dans le plan}.
 \rtd{j} \textbf{Oui} : les facettes de normales $\vect{E}_I$ et $\vect{E}_{II}$ (et $\vect{e}_z$). $\sigma_{xy}\neq0$ dit seulement que $(\vect{e}_x, \vect{e}_y)$ n'est pas la base principale.
 
 \corrige{2}{Un patch de peau suivi par trois marqueurs}
 \etape{1. Le déplacement}
-\rtd{a} $\vect{u}_A = (2, 1)$, $\norm{\vect{u}_A} = \sqrt{2^2 + 1^2} \approx \mathbf{2{,}24}$ \textbf{mm}. On ne peut rien en déduire : ce peut être une simple translation ou une rotation. Il faut comparer les \textbf{écarts} entre points voisins.
+\rtd{a} $\vect{u}_A = (2, 1)$, $\norm{\vect{u}_A} = \sqrt{2^2 + 1^2} \approx \mathbf{2{,}24}$~\textbf{mm}. On ne peut rien en déduire : ce peut être une simple translation ou une rotation. Il faut comparer les \textbf{écarts} entre points voisins.
 \etape{2. Le gradient de la transformation}
 \rtd{b} $\vectl{ab} = (13 - 2,\ 2 - 1) = (11, 1)$ et $\vectl{ac} = (3{,}5 - 2,\ 10{,}5 - 1) = (1{,}5\,;9{,}5)$. Comme $\vectl{AB} = 10\,\vect{E}_x$ et $\vectl{AC} = 10\,\vect{E}_y$, les colonnes de $\tens{F}$ sont $\vectl{ab}/10$ et $\vectl{ac}/10$ : $\ \tens{F} = \mat{1{,}1 & 0{,}15\\ 0{,}1 & 0{,}95}$. La translation $(2, 1)$ a disparu dans les différences.
 \etape{3. Le tenseur des dilatations}
@@ -28,7 +28,7 @@
 \[ \tens{C} = \mat{1{,}1 & 0{,}1\\ 0{,}15 & 0{,}95}\mat{1{,}1 & 0{,}15\\ 0{,}1 & 0{,}95} = \mat{1{,}21 + 0{,}01 & 0{,}165 + 0{,}095\\ 0{,}165 + 0{,}095 & 0{,}0225 + 0{,}9025} = \mat{1{,}22 & 0{,}26\\ 0{,}26 & 0{,}925} \]
 $\lambda_x = \sqrt{1{,}22} \approx \mathbf{1{,}105}$ : $AB$ s'allonge d'environ 10\,\%. $\lambda_y = \sqrt{0{,}925} \approx \mathbf{0{,}962}$ : $AC$ se raccourcit d'environ 4\,\%. Lire $C_{xx} - 1 = 0{,}22$ comme un allongement de 22\,\% est l'erreur classique.
 \etape{4. Glissement et aire}
-\rtd{d} $\sin\gamma = \dfrac{0{,}26}{\sqrt{1{,}22\times0{,}925}} \approx 0{,}245$, donc $\gamma \approx \mathbf{14{,}2°}$ : l'angle droit devient 75,8°. $J = 1{,}1\times0{,}95 - 0{,}15\times0{,}1 = \mathbf{1{,}03}$ : l'aire augmente de 3\,\%. La peau n'est pas incompressible \emph{dans son plan} : elle peut s'amincir.
+\rtd{d} $\sin\gamma = \dfrac{0{,}26}{\sqrt{1{,}22\times0{,}925}} \approx 0{,}245$, donc $\gamma \approx \mathbf{14{,}2°}$ : l'angle droit devient 75,8°.\\ $J = 1{,}1\times0{,}95 - 0{,}15\times0{,}1 = \mathbf{1{,}03}$ : l'aire augmente de 3\,\%. La peau n'est pas incompressible \emph{dans son plan} : elle peut s'amincir.
 \etape{5. Où tracer l'incision ?}
 \rtd{e} $\tens{e} = \tfrac12(\tens{C} - \Id) = \mat{0{,}11 & 0{,}13\\ 0{,}13 & -0{,}0375}$. Valeurs propres de $\tens{C}$ :
 \[ \lambda_{I,II}^2 = \frac{1{,}22 + 0{,}925}{2} \pm \sqrt{\Big(\frac{1{,}22 - 0{,}925}{2}\Big)^2 + 0{,}26^2} = 1{,}0725 \pm 0{,}299 \]
@@ -40,56 +40,56 @@ soit $\lambda_I \approx \mathbf{1{,}171}$ et $\lambda_{II} \approx \mathbf{0{,}8
 \rtd{a} $\varepsilon_{xx} = -0{,}36/360 = \mathbf{-0{,}001}$ ; $\lambda = 0{,}999$ et $e_{xx} = \tfrac12(0{,}998001 - 1) = \mathbf{-0{,}0009995}$. Les deux mesures diffèrent de 0,05\,\%, bien moins que l'incertitude sur les propriétés de l'os : \textbf{oui}, à condition que la rotation reste petite.
 \etape{2. L'avant-bras qui tourne}
 \rtd{b} $\varepsilon_{xx} = F_{xx} - 1 = \cos30° - 1 \approx \mathbf{-0{,}134}$, alors que $\tens{C} = \trans{\tens{R}}\,\tens{R} = \Id$ donne $e_{xx} = \mathbf{0}$.
-\rtd{c} Des contraintes de compression \textbf{importantes et fausses}, de l'ordre du gigapascal ($17\times0{,}13 \approx 2$ GPa), pour un os qui n'a fait que tourner. Dans ce cas, les logiciels utilisent une formulation en grandes transformations.
+\rtd{c} Des contraintes de compression \textbf{importantes et fausses}, de l'ordre du gigapascal ($17\times0{,}13 \approx 2$~GPa), pour un os qui n'a fait que tourner. Dans ce cas, les logiciels utilisent une formulation en grandes transformations.
 \etape{3. Petits déplacements, grandes déformations}
-\rtd{d} Tendon : $150\times0{,}04 = \mathbf{6}$ \textbf{mm} de déplacement. Cartilage : $0{,}3/2 = \mathbf{15\,\%}$ de déformation. C'est \textbf{le cartilage} qui sort du domaine, avec un déplacement vingt fois plus petit : c'est le \emph{gradient} du déplacement qui compte. Le tendon (4\,\%) est à la limite haute de ce que l'on accepte.
+\rtd{d} Tendon : $150\times0{,}04 = \mathbf{6}$~\textbf{mm} de déplacement. Cartilage : $0{,}3/2 = \mathbf{15\,\%}$ de déformation. C'est \textbf{le cartilage} qui sort du domaine, avec un déplacement vingt fois plus petit : c'est le \emph{gradient} du déplacement qui compte. Le tendon (4\,\%) est à la limite haute de ce que l'on accepte.
 \etape{4. L'artère}
 \rtd{e} Diastole–systole : $\lambda = 11/10 = \mathbf{1{,}1}$. Depuis l'état non chargé : $\lambda_0 = 11/7 \approx \mathbf{1{,}57}$. Alors $\varepsilon = 0{,}571$ et $e = \tfrac12(1{,}571^2 - 1) \approx 0{,}735$ : l'écart approche 30\,\%. Il faut une description en \textbf{grandes transformations} ($\tens{F}$, $\tens{C}$ ou $\tens{e}$) et une loi hyperélastique. Même en partant de la diastole, l'écart (5\,\%) n'est pas négligeable et la loi de la paroi est très non linéaire.
 
 \corrige{4}{L'artère sous pression}
 \etape{1. Les données du problème}
-\rtd{a} $p = 120\times133{,}3 \approx \mathbf{16}$ \textbf{kPa}. Paroi interne : $\vect{T} = -p\,\vect{n}$ (la normale sortante de la paroi pointe vers le lumen, d'où le signe $-$). Paroi externe : $\vect{T} \approx \vect{0}$. Extrémités : étirement axial $\lambda_z$ imposé.
+\rtd{a} $p = 120\times133{,}3 \approx \mathbf{16}$~\textbf{kPa}. Paroi interne : $\vect{T} = -p\,\vect{n}$ (la normale sortante de la paroi pointe vers le lumen, d'où le signe $-$). Paroi externe : $\vect{T} \approx \vect{0}$. Extrémités : étirement axial $\lambda_z$ imposé.
 \etape{2. La loi de Laplace}
-\rtd{b} Démonstration : pas à pas~\ref{tab:laplace}. $\sigma_{\theta\theta} \approx 16\times12/2 = \mathbf{96}$ \textbf{kPa}, six fois la pression. Le résultat ne dépend \textbf{pas du matériau} : c'est un pur bilan d'équilibre.
+\rtd{b} Démonstration : pas à pas~\ref{tab:laplace}. $\sigma_{\theta\theta} \approx 16\times12/2 = \mathbf{96}$~\textbf{kPa}, six fois la pression. Le résultat ne dépend \textbf{pas du matériau} : c'est un pur bilan d'équilibre.
 \etape{3. Paroi épaisse : la solution de Lamé}
 \rtd{c} En $r_e$ : $\sigma_{rr} = A - A\,r_e^2/r_e^2 = 0$. En $r_i$ : $\sigma_{rr} = A\Big(1 - \dfrac{r_e^2}{r_i^2}\Big) = \dfrac{p\,r_i^2}{r_e^2 - r_i^2}\times\dfrac{r_i^2 - r_e^2}{r_i^2} = -p$. Équilibre : $\dfrac{\dd\sigma_{rr}}{\dd r} = \dfrac{2B}{r^3}$ et $\dfrac{\sigma_{rr} - \sigma_{\theta\theta}}{r} = \dfrac{-2B/r^2}{r} = -\dfrac{2B}{r^3}$ : la somme est nulle.
-\rtd{d} $A = \dfrac{16\times144}{196 - 144} = 44{,}3$ kPa. Paroi interne : $\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} = 16\times\dfrac{340}{52} \approx \mathbf{104{,}6}$ \textbf{kPa}. Paroi externe : $2A \approx \mathbf{88{,}6}$ \textbf{kPa}. Laplace (96 kPa) donne la \textbf{moyenne} ; il sous-estime le maximum de 8\,\%, et l'erreur grandit avec $h/r_i$. $|\sigma_{rr}| \le 16$ kPa est six fois plus petit : la paroi travaille presque comme une membrane.
+\rtd{d} $A = \dfrac{16\times144}{196 - 144} = 44{,}3$~kPa. Paroi interne : $\sigma_{\theta\theta} = p\,\dfrac{r_e^2 + r_i^2}{r_e^2 - r_i^2} = 16\times\dfrac{340}{52} \approx \mathbf{104{,}6}$~\textbf{kPa}. Paroi externe : $2A \approx \mathbf{88{,}6}$~\textbf{kPa}. Laplace (96~kPa) donne la \textbf{moyenne} ; il sous-estime le maximum de 8\,\%, et l'erreur grandit avec $h/r_i$. $|\sigma_{rr}| \le 16$~kPa est six fois plus petit : la paroi travaille presque comme une membrane.
 \rtd{e} \textbf{Non}, pour un tube homogène et élastique linéaire : $E$ ne change que les déformations. Ce n'est pourtant pas l'équilibre seul qui fixe ces contraintes (le tube épais est hyperstatique) ; avec deux couches de raideurs différentes, ou une loi non linéaire, la répartition changerait. La \textbf{moyenne} $p\,r_i/h$, elle, est fixée par l'équilibre seul, à condition d'utiliser la géométrie \emph{déformée}.
 \etape{4. Hypertension et remodelage}
-\rtd{f} $p = 160\times133{,}3 \approx 21{,}3$ kPa, $\sigma_{\theta\theta} \approx 21{,}3\times6 \approx \mathbf{128}$ \textbf{kPa}. Pour revenir à 96 kPa : $h = \dfrac{21{,}33\times12}{96} \approx \mathbf{2{,}67}$ \textbf{mm}, un épaississement d'un tiers, proportionnel à la pression. C'est ce que l'on observe dans l'hypertension chronique (épaississement de la média), en quelques semaines à quelques mois.
+\rtd{f} $p = 160\times133{,}3 \approx 21{,}3$~kPa, $\sigma_{\theta\theta} \approx 21{,}3\times6 \approx \mathbf{128}$~\textbf{kPa}. Pour revenir à 96~kPa : $h = \dfrac{21{,}33\times12}{96} \approx \mathbf{2{,}67}$~\textbf{mm}, un épaississement d'un tiers, proportionnel à la pression. C'est ce que l'on observe dans l'hypertension chronique (épaississement de la média), en quelques semaines à quelques mois.
 \etape{5. L'anévrisme}
-\rtd{g} $\sigma_{\theta\theta} \approx 16\times\dfrac{25}{1{,}5} \approx \mathbf{267}$ \textbf{kPa}, presque trois fois l'aorte saine.
+\rtd{g} $\sigma_{\theta\theta} \approx 16\times\dfrac{25}{1{,}5} \approx \mathbf{267}$~\textbf{kPa}, presque trois fois l'aorte saine.
 \rtd{h} Le critère est \textbf{cohérent avec Laplace} ($\sigma_{\theta\theta}$ croît avec $r_i$) mais \textbf{incomplet} : la rupture se produit quand la contrainte locale dépasse la résistance locale, et l'épaisseur, la forme, le thrombus et la résistance varient d'un patient à l'autre. D'où les travaux sur l'estimation de la contrainte de paroi à partir de l'imagerie.
 
 \corrige{5}{Identifier une loi de comportement}
 \etape{1. De la force à la contrainte}
 \begin{minipage}[c]{106mm}
-\rtd{a} $\varepsilon = 2{,}5/50 = \mathbf{0{,}05}$ (5\,\%) et $\sigma_{\text{nom}} = 420/10 = \mathbf{42}$ \textbf{MPa}. Pour tous les points, de 0 à 7\,\% : 0 ; 2 ; 7 ; 18 ; 30 ; 42 ; 54 ; 66 MPa.
+\rtd{a} $\varepsilon = 2{,}5/50 = \mathbf{0{,}05}$ (5\,\%) et $\sigma_{\text{nom}} = 420/10 = \mathbf{42}$~\textbf{MPa}. Pour tous les points, de 0 à 7\,\% : 0 ; 2 ; 7 ; 18 ; 30 ; 42 ; 54 ; 66~MPa.
 \etape{2. Lire la courbe en J}
-\rtd{b} Les accroissements entre deux points sont 2, 5, 11, 12, 12, 12, 12 MPa : la pente augmente jusqu'à \textbf{2 à 3\,\%}, puis reste constante. Au-delà, toutes les fibres sont recrutées.
+\rtd{b} Les accroissements entre deux points sont 2, 5, 11, 12, 12, 12, 12~MPa : la pente augmente jusqu'à \textbf{2 à 3\,\%}, puis reste constante. Au-delà, toutes les fibres sont recrutées.
 \end{minipage}\hfill\begin{minipage}[c]{58mm}\centering
 \begin{tikzpicture}\begin{axis}[poly,width=56mm,height=50mm,xmin=0,xmax=8,ymin=0,ymax=80,xtick={0,2,4,6},ytick={0,20,40,60},xlabel={$\varepsilon$ (\%)},xlabel style={yshift=-3mm},ylabel={$\sigma_{\text{nom}}$ (MPa)}]
 \addplot[trac,smooth,mark=*,mark size=1.4pt]coordinates{(0,0)(1,2)(2,7)(3,18)(4,30)(5,42)(6,54)(7,66)};\addplot[gris,dashed,line width=.8pt]coordinates{(1.5,0)(7.6,73.2)};\addplot[comp,dashed,line width=.8pt]coordinates{(0,0)(5.6,19.6)};
-\node[font=\sffamily\footnotesize]at(axis cs:6.6,19){\ccp{350 MPa}};\node[leg]at(axis cs:3.4,52){1 200 MPa};
+\node[font=\sffamily\footnotesize]at(axis cs:6.6,19){\ccp{350~MPa}};\node[leg]at(axis cs:3.4,52){1 200~MPa};
 \end{axis}\end{tikzpicture}\end{minipage}
-\rtd{c} $E = \dfrac{54 - 30}{0{,}06 - 0{,}04} = \mathbf{1\,200}$ \textbf{MPa}. Le collègue trouve $7/0{,}02 = 350$ MPa, beaucoup trop faible : le pied de courbe n'est pas représentatif de la raideur des fibres. Pour une courbe en J, il n'y a pas « un » module ; il faut préciser la zone et la méthode.
+\rtd{c} $E = \dfrac{54 - 30}{0{,}06 - 0{,}04} = \mathbf{1\,200}$~\textbf{MPa}. Le collègue trouve $7/0{,}02 = 350$~MPa, beaucoup trop faible : le pied de courbe n'est pas représentatif de la raideur des fibres. Pour une courbe en J, il n'y a pas « un » module ; il faut préciser la zone et la méthode.
 \etape{3. Contrainte nominale ou contrainte vraie ?}
-\rtd{d} $S = S_0/\lambda$, donc $\sigma_{\text{vraie}} = \lambda\,\sigma_{\text{nom}} = 1{,}07\times66 \approx \mathbf{70{,}6}$ \textbf{MPa} : 7\,\% d'écart. Pour une peau étirée de 50\,\%, l'écart est de \textbf{50\,\%}. Toujours préciser laquelle on trace. (L'incompressibilité est une approximation : un tendon étiré perd un peu d'eau.)
+\rtd{d} $S = S_0/\lambda$, donc $\sigma_{\text{vraie}} = \lambda\,\sigma_{\text{nom}} = 1{,}07\times66 \approx \mathbf{70{,}6}$~\textbf{MPa} : 7\,\% d'écart. Pour une peau étirée de 50\,\%, l'écart est de \textbf{50\,\%}. Toujours préciser laquelle on trace. (L'incompressibilité est une approximation : un tendon étiré perd un peu d'eau.)
 \etape{4. Un tissu mou : le modèle néo-hookéen}
-\rtd{e} $\lambda - \lambda^{-2} = 1{,}2 - 0{,}694 = 0{,}506$, donc $c_1 = \dfrac{6}{2\times0{,}506} \approx \mathbf{5{,}93}$ \textbf{kPa} et $E \approx \mathbf{35{,}6}$ \textbf{kPa}.
+\rtd{e} $\lambda - \lambda^{-2} = 1{,}2 - 0{,}694 = 0{,}506$, donc $c_1 = \dfrac{6}{2\times0{,}506} \approx \mathbf{5{,}93}$~\textbf{kPa} et $E \approx \mathbf{35{,}6}$~\textbf{kPa}.
 \rtd{f} \textbf{Non.} Un point suffit à ajuster un paramètre, pas à vérifier que le modèle est le bon. Un tissu conjonctif suit une courbe en J que le néo-hookéen ne reproduit pas : le même $c_1$ prédira mal la réponse à $\lambda = 1{,}5$. Il faut d'autres essais (autres étirements, biaxial, cisaillement) que le modèle \emph{prédise}.
 \etape{5. Relaxation et modèle de Zener}
-\rtd{g} $t \to \infty$ : $\varepsilon_0E_\infty = 18$, donc $E_\infty = \mathbf{180}$ \textbf{kPa}. $t = 0^+$ : $\varepsilon_0(E_\infty + E_1) = 30$, donc $E_1 = \mathbf{120}$ \textbf{kPa}. $t = 20$ s : $e^{-20/\tau} = \dfrac{22{,}4 - 18}{12} \approx 0{,}367$, donc $\tau = \dfrac{-20}{\ln0{,}367} \approx \mathbf{20}$ \textbf{s}.
-\rtd{h} \textbf{Non.} En 1 s ($\ll\tau$), le pic est proche de 30 kPa ; en 10 min ($\gg\tau$), le tissu a le temps de relaxer et le pic reste proche de 18 kPa. Une courbe d'essai sans la vitesse de chargement est incomplète.
+\rtd{g} $t \to \infty$ : $\varepsilon_0E_\infty = 18$, donc $E_\infty = \mathbf{180}$~\textbf{kPa}. $t = 0^+$ : $\varepsilon_0(E_\infty + E_1) = 30$, donc $E_1 = \mathbf{120}$~\textbf{kPa}. $t = 20$~s : $e^{-20/\tau} = \dfrac{22{,}4 - 18}{12} \approx 0{,}367$, donc $\tau = \dfrac{-20}{\ln0{,}367} \approx \mathbf{20}$ \textbf{s}.
+\rtd{h} \textbf{Non.} En 1~s ($\ll\tau$), le pic est proche de 30~kPa ; en 10~min ($\gg\tau$), le tissu a le temps de relaxer et le pic reste proche de 18~kPa. Une courbe d'essai sans la vitesse de chargement est incomplète.
 
 \corrige{6}{La vis dans l'os}
 \etape{1. La contrainte au bord du trou}
-\rtd{a} $\theta = 90°$ : $\cos180° = -1$, $\sigma_{\theta\theta} = 3\sigma_\infty = \mathbf{60}$ \textbf{MPa}. $\theta = 0$ : $\sigma_{\theta\theta} = -\sigma_\infty = \mathbf{-20}$ \textbf{MPa}, une compression. Le maximum est sur la \textbf{perpendiculaire à la traction} : les « lignes de force » contournent le trou et se resserrent sur ses flancs.
+\rtd{a} $\theta = 90°$ : $\cos180° = -1$, $\sigma_{\theta\theta} = 3\sigma_\infty = \mathbf{60}$~\textbf{MPa}. $\theta = 0$ : $\sigma_{\theta\theta} = -\sigma_\infty = \mathbf{-20}$~\textbf{MPa}, une compression. Le maximum est sur la \textbf{perpendiculaire à la traction} : les « lignes de force » contournent le trou et se resserrent sur ses flancs.
 \etape{2. Une perturbation locale}
-\rtd{b} Avec $a/r = 1/2$ : $\sigma_{\theta\theta} = 10\Big(1 + \dfrac14\Big) + 10\Big(1 + \dfrac{3}{16}\Big) = 12{,}5 + 11{,}875 \approx \mathbf{24{,}4}$ \textbf{MPa}. À un rayon du bord, la surcontrainte n'est plus que de 22\,\%. La concentration est \textbf{intense mais locale}, et c'est là que démarrent les fissures.
+\rtd{b} Avec $a/r = 1/2$ : $\sigma_{\theta\theta} = 10\Big(1 + \dfrac14\Big) + 10\Big(1 + \dfrac{3}{16}\Big) = 12{,}5 + 11{,}875 \approx \mathbf{24{,}4}$~\textbf{MPa}. À un rayon du bord, la surcontrainte n'est plus que de 22\,\%. La concentration est \textbf{intense mais locale}, et c'est là que démarrent les fissures.
 \etape{3. Conséquences cliniques}
 \rtd{c} Loin des trous $100/20 = \mathbf{5}$ ; au bord $100/60 \approx \mathbf{1{,}7}$. Le risque de \textbf{refracture} est plus élevé dans les semaines qui suivent l'ablation : on protège le membre (sports à risque) le temps que l'os comble les trous. La perte de matière est minime ; c'est la \textbf{forme} du défaut qui compte.
 \rtd{d} C'est un \textbf{ordre de grandeur}. La solution est exacte pour une plaque infinie, plane, homogène, isotrope, percée d'un trou vide. La corticale est mince, courbe et anisotrope (le facteur dépasse 3 quand on tire selon la direction la plus raide, de l'ordre de 3,5), chargée aussi en flexion et en torsion, et le trou se comble peu à peu.
 \etape{4. La plaque détourne les efforts}
-\rtd{e} $E_oA_o = 17\,000\times300 = 5{,}1\times10^6$ N et $E_pA_p = 110\,000\times50 = 5{,}5\times10^6$ N. L'os porte $\dfrac{5{,}1}{5{,}1 + 5{,}5} \approx \mathbf{48\,\%}$ de la force : sa contrainte est divisée par deux environ.
+\rtd{e} $E_oA_o = 17\,000\times300 = 5{,}1\times10^6$~N et $E_pA_p = 110\,000\times50 = 5{,}5\times10^6$~N. L'os porte $\dfrac{5{,}1}{5{,}1 + 5{,}5} \approx \mathbf{48\,\%}$ de la force : sa contrainte est divisée par deux environ.
 \rtd{f} Sa contrainte est inférieure à $\sigma_0$, donc $\dot g < 0$ : l'os se \textbf{résorbe}. C'est la \textbf{déviation des contraintes} (\emph{stress shielding}), que l'on observe aussi autour des prothèses de hanche. D'où la recherche d'implants moins raides, ou poreux.

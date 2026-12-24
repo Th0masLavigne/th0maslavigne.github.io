@@ -1,0 +1,267 @@
+% !TEX root = ../../poly-en.tex
+\chapitre{The mechanical problem}{probleme}{05-probleme-mecanique.html}
+{What do we need to know about an artery to predict its response to pressure?}
+{\begin{itemize}
+\item state the ingredients of a \textbf{mechanical problem} and its \textbf{boundary conditions};
+\item recognise the classical tests, and say why we look for a \textbf{homogeneous} state;
+\item say how the properties of a tissue are \textbf{measured}, in the laboratory and in the patient, and with which limits.
+\end{itemize}}
+
+\partie{Setting up the problem}
+\subsection{The ingredients}
+We can describe the loads ($\tens{\sigma}$) and the strains ($\tens{C}$, $\tens{\varepsilon}$). What else is needed to \textbf{calculate} the response of a tissue? Take the spring $F = k\,x$ again: the force becomes a stress, the elongation a strain, and the stiffness $k$ a \textbf{constitutive law}.
+
+\begin{pasapas}{Problem and boundary conditions}{3 · Au tableau : problème et conditions aux limites}
+\begin{minipage}[c]{78mm}\centering
+\begin{tikzpicture}[scale=.98]
+% le contour ; les bords chargés sont le même contour, repassé dans une fenêtre (\clip)
+\newcommand{\corps}{(1.1,-.5)--(3.2,-.5)..controls(4.2,-.5)and(4.75,.4)..(4.75,1.3)..controls(4.75,2.3)and(4.0,3.0)..(2.6,3.05)..controls(1.2,3.1)and(.1,2.6)..(0,1.5)..controls(-.08,.6)and(.2,-.5)..(1.1,-.5)--cycle}
+\begin{scope}[even odd rule]\clip(-.45,.35)rectangle(1,2.25);\clip(-1,-1)rectangle(6,4)\corps;\fill[hach](-1,-1)rectangle(2,4);\end{scope}
+\draw[mat]\corps;
+\begin{scope}\clip(-.6,.35)rectangle(1,2.25);\draw[dep,line width=2.2pt]\corps;\end{scope}
+\begin{scope}\clip(1.55,2)rectangle(4.05,3.6);\draw[vT,line width=2.2pt,-]\corps;\end{scope}
+\node[align=flush right,anchor=east,text=dep,font=\sffamily\small]at(-.5,1.3){\nb{a}\\$\cde{\vect{u} = \vect{0}}$};
+\foreach \a/\b/\c/\d in {4.209/3.273/3.933/2.774,3.721/3.485/3.542/2.944,2.071/3.663/2.107/3.094,1.631/3.615/1.719/3.052,3.175/3.617/3.084/3.054}\draw[vT](\a,\b)--(\c,\d);
+\node[text=vT,font=\sffamily\small,anchor=west]at(4.25,3.1){\nb{b} $\cT{\vect{T} = -p\,\vect{n}}$};\draw[vn](2.6,3.05)--++(.04,1.05)node[left]{$\vect{n}$};
+\foreach \x in {1.3,1.73,2.15,2.58,3.0}\draw[comp,line width=.8pt](\x,-.625)circle(.1);\draw[comp,line width=1.4pt](1.05,-.75)--(3.25,-.75);\fill[hach](1.05,-1.0)rectangle(3.25,-.77);
+\node[text=comp,font=\sffamily\small,anchor=west]at(3.35,-.88){\nb{c} $\ccp{u_n = 0,\ T_t = 0}$};
+\node[leg,anchor=west]at(4.85,1.3){elsewhere:};\node[leg,anchor=west]at(4.85,.9){$\vect{T} = \vect{0}$};
+\draw[->,gris,line width=1pt](2.3,1.75)--(2.3,.95)node[right]{$\rho\,\vect{g}$};\node[text=marine]at(1.25,1.3){$\tens{\sigma},\ \tens{\varepsilon}$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{84mm}
+\begin{etapes}
+\item \textbf{A geometry}: the solid $\Omega$ and its boundary.
+\item \textbf{A behaviour}: how stresses depend on strains, $\psi(\tens{C})$ or $\tens{\sigma}(\tens{\varepsilon})$ (chapter~\ref{ch:comportement}).
+\item \textbf{Conditions on the boundary}:\\
+\nb{a} \cde{clamped edge}: prescribed displacement;\\
+\nb{b} \cT{pressure of a fluid}: prescribed $\vect{T}$;\\
+\nb{c} \ccp{sliding support}: prescribed $u_n$ and $T_t = 0$.
+\item \textbf{Body forces}, if any: the weight $\rho\,\vect{g}$.
+\item \textbf{Equilibrium}: $\ \dive\tens{\sigma} + \vect{f}_{\text{vol}} = \vect{0}$.
+\end{etapes}
+\end{minipage}
+
+\smallskip
+\textbf{The rule.} At each point of the boundary and \textbf{for each direction}, we prescribe \textbf{either} a displacement \textbf{or} a stress vector, \ctr{never both}. If nothing is prescribed, then $\vect{T} = \vect{0}$ (free edge).
+
+\begin{minipage}[c]{40mm}\begin{tikzpicture}[scale=.8]\draw[mat](0,0)rectangle(3.6,.7);\draw[mat,fill=matb](0,.7)rectangle(3.6,1.4);\draw[trac,line width=1.4pt](0,.7)--(3.6,.7);\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{118mm}\textbf{Bonded interface} (two tissues, implant and bone): the displacement $\vect{u}$ is \textbf{continuous} (no debonding) \textbf{and} so is the stress vector $\vect{T}$ (action and reaction).\end{minipage}
+\end{pasapas}
+
+\subsection{Is equilibrium enough?}
+Sometimes, yes: the problem is \textbf{statically determinate}. Laplace's law is an example: the resultant of the forces in the wall is fixed by the pressure and the geometry, whatever the material. Most often, no: the problem is \textbf{statically indeterminate}, there are more unknowns than equilibrium equations. The constitutive law is then needed to know how the loads are shared.
+
+\begin{pasapas}{An indeterminate problem: the bone and the screwed plate}{}
+\begin{minipage}[c]{54mm}\centering
+\begin{tikzpicture}[scale=.95]
+\fill[hach](-.2,-.3)rectangle(0,1.95);\draw[marine,line width=1pt](0,-.3)--(0,1.95);
+\draw[mat](0,0)rectangle(3,.8);\node at(1.5,.4){bone\ \ $E_o,\ A_o$};\draw[draw=marine,fill=matb,line width=.8pt](0,1.0)rectangle(3,1.62);\node at(1.5,1.31){plate\ \ $E_p,\ A_p$};
+\draw[marine,line width=2pt](3,-.2)--(3,1.82);\draw[vT](3,.8)--(3.8,.8)node[above]{$F$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{108mm}
+\begin{etapes}
+\item Equilibrium: $\ F = F_o + F_p$. One equation, \textbf{two unknowns}.
+\item The bone and the plate lengthen together: same $\varepsilon$.
+\item Behaviour: $\ F_o = \sigma_oA_o = E_oA_o\,\varepsilon$ and $F_p = E_pA_p\,\varepsilon$.
+\item We add up: $\ \varepsilon = \dfrac{F}{E_oA_o + E_pA_p}$, hence $\ \cadre{\dfrac{F_o}{F} = \dfrac{E_oA_o}{E_oA_o + E_pA_p}}$
+\end{etapes}
+\end{minipage}
+
+\smallskip The \textbf{stiffnesses} set the sharing: a stiff plate unloads the bone (Exercise 6).
+\end{pasapas}
+
+\subsection{The boundary conditions of an artery}
+\ecran{3}{3 · Artère}{Pressure inside, neighbouring tissues outside}The same rule, applied to the case study: what is prescribed on each boundary of the artery.
+\begin{figlarge}
+\begin{minipage}[c]{84mm}\centering
+\begin{tikzpicture}[scale=1]
+\draw[mat](0,1.1)rectangle(5.4,1.55);\draw[mat](0,-1.1)rectangle(5.4,-1.55);\draw[tir](-.3,0)--(5.9,0)node[right]{$z$};\draw[axe](0,0)--(0,.85)node[left]{$r$};
+\foreach \x in {.6,1.5,2.4,3.3,4.2,5.0}{\draw[vT](\x,.52)--(\x,1.05);\draw[vT](\x,-.4)--(\x,-1.05);}
+\node[text=vT,font=\sffamily\footnotesize]at(2.7,.26){blood, pressure $p$};
+\draw[vimp](5.4,1.32)--(6.1,1.32);\draw[vimp](5.4,-1.32)--(6.1,-1.32);\draw[vimp](0,1.32)--(-.7,1.32);\draw[vimp](0,-1.32)--(-.7,-1.32);\node[font=\sffamily\small]at(6.35,.75){prescribed $\lambda_z$};
+\node[leg]at(2.7,1.85){outer wall: almost free};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{80mm}\RaggedRight
+\cT{\textbf{Inner wall}}: $\vect{T} = -p\,\vect{n}$, the blood pressure. The friction of blood ($\sim 1$~Pa) is negligible for the wall, but essential for the endothelial cells.\\[3pt]
+\textbf{Outer wall}: the neighbouring tissues hardly restrain it, $\vect{T} \approx \vect{0}$.\\[3pt]
+\cde{\textbf{Ends}}: the artery is tethered and stretched, $\lambda_z$ is prescribed.
+\end{minipage}
+\caption{The boundary conditions of an artery. The \textbf{tube inflation} test reproduces them in the laboratory: $p$ and $\lambda_z$ are prescribed, the diameter is measured.}
+\end{figlarge}
+
+\question{Only forces are prescribed on the whole boundary of a sample. What is the problem?}
+
+% ===========================================================================
+\partie{The classical tests}
+\subsection{Young's modulus and Poisson's ratio}
+The simplest behaviour: \textbf{elastic} (the object recovers its shape), \textbf{linear} (the response is proportional to the load) and \textbf{isotropic} (the same in all directions).
+
+\begin{pasapas}{Two numbers: $E$ and $\nu$}{4 · E et ν}
+\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[scale=1.05]
+\draw[tir](0,0)rectangle(2.2,1.2);\draw[mat,fill opacity=.8](-.3,.12)rectangle(2.5,1.08);\draw[vtr](2.5,.6)--(3.2,.6)node[above]{$\sigma$};\draw[vtr](-.3,.6)--(-1.0,.6)node[above]{$\sigma$};
+\draw[vu](2.2,-.25)--(2.5,-.25)node[midway,below]{\cde{$E$}};\draw[vu](1.1,1.55)--(1.1,1.14)node[right,pos=.1]{\cde{$\nu$}};\draw[vu](1.1,-.35)--(1.1,.06);
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{104mm}
+Uniaxial tension, $\sigma_{xx} = \sigma$, free lateral faces:
+\[ \cadre{\varepsilon_{xx} = \frac{\sigma}{E}}\qquad \cadre{\varepsilon_{yy} = \varepsilon_{zz} = -\nu\,\varepsilon_{xx}} \]
+\end{minipage}
+\begin{etapes}[beginpenalty=0]
+\item \textbf{$E$ and the stiffness of a bar.} Cross-section $S$, length $L$: $\sigma = F/S$, $\varepsilon = \Delta L/L$.
+\[ \frac{F}{S} = E\,\frac{\Delta L}{L}\quad\Rightarrow\quad F = \frac{E\,S}{L}\,\Delta L\ \ \text{: a spring, } k = \frac{E\,S}{L} \]
+\item \textbf{$\nu$ and the volume.} $\ \tr\tens{\varepsilon} = \varepsilon_{xx} - \nu\,\varepsilon_{xx} - \nu\,\varepsilon_{xx} = (1 - 2\nu)\,\varepsilon_{xx}$. \ If $\nu = 0.5$, the volume is constant: \textbf{incompressible} (soft tissues). Bone and metals have $\nu \approx 0.3$.
+\item \textbf{Shear follows.} We know (step-by-step~\ref{tab:cis45}) that the shear stress $\tau$ is a tension $\tau$ and a compression $-\tau$ at 45°. The elongation in the stretched direction comes from both:
+\[ \varepsilon_I = \frac{\tau}{E} - \nu\,\frac{(-\tau)}{E} = \frac{1 + \nu}{E}\,\tau ,\qquad \varepsilon_{II} = -\varepsilon_I . \]
+A shear angle $\gamma$ has the principal strains $\pm\gamma/2$ (Mohr's circle of $\mat{0 & \gamma/2\\ \gamma/2 & 0}$), so $\gamma = 2\,\varepsilon_I$:
+\[ \tau = \mu\,\gamma\qquad\text{with}\qquad \cadre{\mu = \frac{E}{2(1 + \nu)}}\qquad\text{and}\quad E = 3\mu\ \text{ if } \nu = 0.5 . \]
+\end{etapes}
+\end{pasapas}
+
+So the stiffness of an \textbf{object} depends on its material ($E$) \textbf{and} on its geometry ($S$, $L$). Orders of magnitude: a few kPa for the brain or the liver, about 1~GPa for tendon, 20~GPa for cortical bone. For an isotropic material, $-1 < \nu \le 0.5$.
+
+\subsection{Tests that create a known state}
+\ecran{3}{4 · Figure : essais}{Clamped edges, prescribed forces, free edges}To characterise a tissue, we choose boundary conditions that create a \textbf{simple, known} stress state, the same everywhere.
+
+\begin{figlarge}
+\newcommand{\mors}[2]{\fill[hach](#1)rectangle(#2);}
+\begin{tikzpicture}[scale=.98]
+% traction
+\begin{scope}\fill[hach](-.25,-.1)rectangle(0,1.1);\draw[marine,line width=1pt](0,-.1)--(0,1.1);\draw[tir](0,0)rectangle(2.4,1);\draw[mat,fill opacity=.8](0,.08)rectangle(2.8,.92);\draw[vT](2.8,.5)--(3.5,.5)node[above]{$F$};
+\node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.4,-.35){\textbf{tension, compression}\\ $\sigma_{xx} = F/S$\\ homogeneous};\end{scope}
+% biaxial
+\begin{scope}[shift={(6.6,0)}]\draw[mat](0,-.25)rectangle(1.5,1.25);\draw[vT](1.5,.5)--(2.15,.5)node[right]{$F_x$};\draw[vT](0,.5)--(-.65,.5);\draw[vT](.75,1.25)--(.75,1.85)node[right]{$F_y$};\draw[vT](.75,-.25)--(.75,-.8);
+\node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(.75,-.85){\textbf{biaxial} (membranes)\\ equibiaxial if $\lambda_x = \lambda_y$};\end{scope}
+% tube
+\begin{scope}[shift={(11.4,0)}]\draw[mat](0,.95)rectangle(3.2,1.2);\draw[mat](0,-.2)rectangle(3.2,.05);\foreach \x in {.5,1.2,1.9,2.6}{\draw[vT](\x,.55)--(\x,.92);\draw[vT](\x,.45)--(\x,.08);}\draw[vimp](3.2,1.08)--(3.8,1.08);\draw[vimp](3.2,-.08)--(3.8,-.08);\draw[vimp](0,1.08)--(-.6,1.08);\draw[vimp](0,-.08)--(-.6,-.08);\node[text=vT]at(3.0,.5){\cT{$p$}};
+\node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.6,-.35){\textbf{tube inflation}\\ prescribed $p$ and $\lambda_z$\\ $\sigma_{\theta\theta} \approx p\,r_i/h$};\end{scope}
+% cisaillement
+\begin{scope}[shift={(0,-3.8)}]\fill[hach](-.1,-.25)rectangle(2.5,0);\draw[marine,line width=1pt](-.1,0)--(2.5,0);\draw[tir](0,0)rectangle(2.4,1);\draw[mat,fill opacity=.8](0,0)--(2.4,0)--(2.8,1)--(.4,1)--cycle;\draw[marine,line width=1.6pt](.2,1.05)--(3.0,1.05);\draw[vT](1.2,1.3)--(2.2,1.3)node[right]{$F$};
+\node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.4,-.4){\textbf{shear}\\ $\tau = F/S = \mu\,\gamma$};\end{scope}
+% flexion 3
+\begin{scope}[shift={(5.4,-3.8)}]\draw[mat](0,.75)to[bend right=14](3.6,.75)--(3.6,.35)to[bend left=14](0,.35)--cycle;\draw[vT](1.8,1.35)--(1.8,.58)node[right,pos=.1]{$F$};\foreach \x in {.12,3.48}\draw[gris,fill=white](\x,.34)--++(-.2,-.38)--++(.4,0)--cycle;
+\node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.8,-.4){\textbf{3-point bending}\\ tension below, compression above\\ \ctr{not homogeneous: a model is needed}};\end{scope}
+% flexion 4
+\begin{scope}[shift={(11.4,-3.8)}]\draw[mat](0,.75)to[bend right=11](3.6,.75)--(3.6,.35)to[bend left=11](0,.35)--cycle;\draw[vT](1.2,1.3)--(1.2,.62)node[left,pos=.1]{$\frac F2$};\draw[vT](2.4,1.3)--(2.4,.62)node[right,pos=.1]{$\frac F2$};\foreach \x in {.12,3.48}\draw[gris,fill=white](\x,.34)--++(-.2,-.38)--++(.4,0)--cycle;
+\node[anchor=north,align=flush center,font=\sffamily\footnotesize,text width=46mm]at(1.8,-.4){\textbf{4-point bending}\\ constant moment between\\ the two forces};\end{scope}
+\end{tikzpicture}
+\caption{The classical tests. Hatching: edge with prescribed displacement; solid arrow: prescribed force; double arrow: prescribed displacement; elsewhere, free edge.}
+\end{figlarge}
+
+\subsection{When the state is not homogeneous}
+\ecran{3}{4 · Figure : flexion, appui}{Maps: bending, then contact of a rounded bump}In bending or under a localised contact, the measured force and displacement do not directly give the behaviour: \textbf{the problem must be solved} (by hand or with finite elements).
+
+In bending (figure~\ref{fig:flexion}), the model is beam theory. For a cross-section $b\times h$ and a span $L$, the moment under the force is $M = FL/4$, the second moment of area $I = bh^3/12$, and
+\[ \sigma_{\max} = \frac{M\,(h/2)}{I} = \frac{(FL/4)\,(h/2)}{bh^3/12} = \frac{3\,FL}{2\,bh^2} . \]
+
+\begin{fig}
+\includegraphics[width=112mm]{figures/en/carte-flexion.pdf}
+\caption{\label{fig:flexion}3-point bending: $\sigma_{xx}$ changes sign through the thickness, is zero on the neutral axis, and is largest under the force.}
+\end{fig}
+
+\begin{fig}
+\includegraphics[width=120mm]{figures/en/carte-appui.pdf}
+\caption{A rounded bump pressing on a tissue (Hertz contact, $p_0$: maximum contact pressure). Compression is largest at the surface, but the maximum shear stress lies \textbf{below the surface}, at a depth of about $0.8$ times the half-width of the contact: one of the reasons why pressure injuries can start deep in the tissue.}
+\end{fig}
+
+% ===========================================================================
+\partie{Measuring the properties of a tissue}
+\subsection{In the laboratory}
+\ecran{3}{4 · Figure : mesures}{Each test and its curve}Constitutive laws contain parameters that have to be \textbf{measured}. To measure is always to \textbf{interpret with a model}.
+
+\begin{figlarge}
+\begin{tikzpicture}
+\begin{axis}[poly,name=a,width=46mm,height=46mm,xmin=0,xmax=8,ymin=0,ymax=80,xtick={0,2,4,6},ytick={0,30,60},xlabel={$\varepsilon$ (\%)},xlabel style={yshift=-3mm},ylabel={},title={\sffamily\footnotesize\bfseries tension (tendon), MPa}]
+\addplot[trac,smooth]coordinates{(0,0)(1,2)(2,7)(3,18)(4,30)(5,42)(6,54)(7,66)};\addplot[only marks,mark=x,mark size=3pt,trac,line width=1.2pt]coordinates{(7,66)};\node[leg]at(axis cs:1.9,25){toe};\node[leg,rotate=50]at(axis cs:4.7,50){slope $E$};
+\end{axis}
+\begin{axis}[poly,at={(a.south east)},anchor=south west,xshift=9mm,name=b,width=46mm,height=46mm,xmin=1,xmax=1.35,ymin=0,ymax=100,xtick={1,1.1,1.2,1.3},xticklabels={1,1.1,1.2,1.3},ytick=\empty,xlabel={$\lambda$},xlabel style={yshift=-3mm},ylabel={$\sigma$},title={\sffamily\footnotesize\bfseries biaxial (skin)}]
+\addplot[trac,domain=1:1.24]{4*(exp(13*(x-1))-1)}node[pos=.98,left]{$x$};\addplot[comp,domain=1:1.32]{4*(exp(9*(x-1))-1)}node[pos=.98,right=-1pt]{$y$};
+\end{axis}
+\begin{axis}[poly,at={(b.south east)},anchor=south west,xshift=9mm,name=c,width=46mm,height=46mm,xmin=14,xmax=30,ymin=0,ymax=200,xtick={16,20,24,28},ytick={0,80,120,200},xlabel={$D$ (mm)},xlabel style={yshift=-3mm},ylabel={},title={\sffamily\footnotesize\bfseries inflation (artery), mmHg}]
+\fill[matb](axis cs:14,80)rectangle(axis cs:30,120);\addplot[accent,smooth]coordinates{(16,0)(20,28)(22.5,60)(24,90)(25,125)(25.8,165)(26.2,195)};
+\end{axis}
+\begin{axis}[poly,at={(c.south east)},anchor=south west,xshift=9mm,width=46mm,height=46mm,xmin=0,xmax=1.05,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={$\delta$},ylabel={$F$},title={\sffamily\footnotesize\bfseries indentation}]
+\addplot[cis,domain=0:1,samples=40]{x^1.5}node[pos=.8,left]{$\delta^{3/2}$};\addplot[gris,dashed,line width=.8pt,domain=0:1]{.93*x-.12};
+\end{axis}
+\end{tikzpicture}
+\caption{Four tests and their curves (orders of magnitude). Tension: toe region, slope, failure. Biaxial: two curves, the anisotropy; a model must fit both with the \emph{same} parameters. Inflation: the grey band is the physiological range. Indentation: the force grows as $\delta^{3/2}$ (Hertz), a straight line does not fit.}
+\end{figlarge}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.25}\makebox[\linewidth][l]{%
+\begin{tabular}{@{}G{29mm}G{36mm}G{46mm}G{44mm}@{}}\toprule
+\textbf{Method} & \textbf{Prescribed / measured} & \textbf{What we get} & \textbf{Limits}\\\midrule
+Uniaxial tension & elongation / force & stress–strain curve, modulus, failure & \emph{ex vivo}; grips; orientation of the sample\\
+Biaxial test & two stretches / two forces & anisotropy of membranes & non-homogeneous edges and corners\\
+Tube inflation & $p$, $\lambda_z$ / diameter & response of a whole vessel & assumes a model of the wall\\
+Indentation & depth / force & local stiffness (cartilage, skin, liver) & contact model\\
+Elastography & shear wave / speed $c$ & $\mu \approx \rho c^2$, $E \approx 3\rho c^2$ & assumes an elastic, isotropic, homogeneous medium\\\bottomrule
+\end{tabular}}\end{center}
+
+\subsection{In the patient: elastography}
+\begin{pasapas}{The speed of a wave gives the stiffness}{4 · Au tableau : élastographie}
+\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[scale=1]
+\fill[mat](0,0)rectangle(4.8,2.6);\draw[marine,line width=1pt](0,2.6)--(4.8,2.6);\draw[fill=matb,draw=gris](.35,2.62)rectangle(1.55,3.0);\node[leg]at(3.4,2.85){skin};
+\draw[vT](.95,2.5)--(.95,1.2)node[right,pos=.5,font=\sffamily\footnotesize]{push};
+\foreach \x in {2.35,2.75,3.15}\draw[cis,line width=1pt,opacity=.85](\x,2.0)..controls(\x+.28,1.6)and(\x-.0,1.1)..(\x+.05,.5);
+\draw[cis,->,line width=1.2pt](3.5,1.25)--(4.4,1.25)node[above]{$c$};\draw[vci,line width=.9pt](1.75,.85)--(1.75,.2);\draw[vci,line width=.9pt](1.75,.2)--(1.75,.85);\node[leg]at(1.05,.5){$u_y(x,t)$};
+\repere{(0,-1.35)}{x}{y}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{104mm}
+An ultrasound push creates a shear wave: the tissue moves along $y$, the wave travels along $x$ at the speed $c$.
+\begin{etapes}
+\item Shear angle: $\gamma = \dpart{u_y}{x}$; behaviour: $\sigma_{xy} = \mu\,\gamma = \mu\,\dpart{u_y}{x}$.
+\item Newton along $y$ (step-by-step~\ref{tab:equi}, no body force):
+\[ \rho\,\frac{\partial^2u_y}{\partial t^2} = \dpart{\sigma_{xy}}{x} = \mu\,\frac{\partial^2u_y}{\partial x^2} \]
+\item A wave travels without changing shape: $u_y = f(x - c\,t)$. Then $\ \rho\,c^2f'' = \mu\,f''$, so $\ \cadre{\mu = \rho\,c^2}$
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=4]
+\item A soft tissue is nearly incompressible ($\nu \approx 0.5$), so $E \approx 3\mu$: $\quad\cadre{E \approx 3\,\rho\,c^2}$
+\item \textbf{Liver} ($\rho \approx 1000$~kg/m³). Healthy, $c = 1.2$~m/s: $E \approx 3\times1000\times1.2^2 \approx 4.3$~kPa. Advanced fibrosis, $c = 2.5$~m/s: $E \approx 3\times1000\times2.5^2 \approx 19$~kPa.
+\item \ctr{The speed is squared}: $\dfrac{\dd E}{E} = 2\,\dfrac{\dd c}{c}$. An error of 10\% on $c$ becomes 20\% on $E$.
+\end{etapes}
+\end{pasapas}
+
+\ecran{3}{4 · Figure : élastographie}{Press with the probe: the hard nodule deforms little}There is another, older elastography, \textbf{by compression}: we press gently with the probe and compare the strains. It is palpation, in images.
+
+\begin{figlarge}
+\begin{minipage}[c]{76mm}\centering
+\begin{tikzpicture}[scale=.92]
+\foreach \d/\t in {0/before,4/probe pressed in}{\begin{scope}[shift={(\d,0)}]
+\ifdim\d pt=0pt\def\hh{2.6}\else\def\hh{2.25}\fi
+\fill[mat](0,0)rectangle(3.2,\hh);\foreach \k in {1,...,7}{\ifdim\d pt=0pt\draw[filet,line width=.7pt](0,{.325*\k})--(3.2,{.325*\k});\else\draw[filet,line width=.7pt](0,{.281*\k})..controls(.8,{.281*\k})and(1.0,{.281*\k+(\k>4?-1:1)*(abs(\k-4)<2.5?.05*(abs(\k-4)):0)})..(1.6,{.281*\k+(\k>4?1:-1)*(abs(\k-4)<2.5?.035*abs(\k-4):0)})..controls(2.2,{.281*\k+(\k>4?-1:1)*(abs(\k-4)<2.5?.05*(abs(\k-4)):0)})and(2.4,{.281*\k})..(3.2,{.281*\k});\fi}
+\draw[matl](0,0)rectangle(3.2,\hh);\draw[draw=marine,fill=gris!75,line width=.9pt](1.6,{\hh/2})ellipse[x radius=.52,y radius={\d==0?.5:.48}];
+\draw[fill=matb,draw=gris](.3,\hh)rectangle(2.9,{\hh+.35});\node[leg]at(1.6,-.3){\t};\end{scope}}
+\draw[vT](5.6,3.35)--(5.6,2.68);
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{88mm}\RaggedRight
+In the simplest model, the nodule and the neighbouring tissue under the probe carry the \textbf{same} stress $\sigma$, so
+\[ \varepsilon_{\text{tissue}} = \frac{\sigma}{E_{\text{tissue}}},\ \ \varepsilon_{\text{nodule}} = \frac{\sigma}{E_{\text{nodule}}}\Rightarrow\frac{\varepsilon_{\text{tissue}}}{\varepsilon_{\text{nodule}}} = \frac{E_{\text{nodule}}}{E_{\text{tissue}}} . \]
+The “strain ratio” does not depend on how deep we press. But $\sigma$ is unknown: we get a \textbf{relative} stiffness, not a modulus.
+\end{minipage}
+\caption{Compression elastography: a stiff zone deforms less than its surroundings. The shear wave, in contrast, gives the modulus.}
+\end{figlarge}
+
+\question{Elastography assumes an isotropic tissue. What does it measure in a muscle or a tendon?}
+\question{\ecran{3}{Question}{$u_x$ and $T_x$ at once?}Can both $u_x$ and $T_x$ be prescribed on the same edge?}
+\begin{choix}\item Yes, if the edge is bonded.\item No: in a given direction, it is one or the other.\item Yes, this is the case of a clamped edge.\end{choix}
+
+% ===========================================================================
+\partie[62mm]{Key points and answers}
+\ecranmuet{3}{À retenir}{Summary}%
+\begin{essentiel}[Key points]
+\begin{itemize}
+\item Mechanical problem = geometry + behaviour + boundary conditions + body forces + equilibrium.
+\item On the boundary, in each direction: a displacement \textbf{or} a stress vector. Nothing prescribed: free edge.
+\item Isotropic linear elasticity: $E$ and $\nu$; $\mu = E/[2(1 + \nu)]$; $\nu = 0.5$: incompressible.
+\item Tests are chosen to be homogeneous; otherwise, a model is needed. Elastography: $E \approx 3\rho c^2$.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{Nothing prevents the sample from translating or rotating as a whole: \textbf{rigid-body motions} must be blocked with a few prescribed displacements. And the prescribed forces must balance.}
+\reponse{2}{A speed that depends on the \textbf{direction} of propagation relative to the fibres. The “measured” modulus is not a unique parameter of the tissue: it depends on the orientation of the probe.}
+\reponse{3}{\textbf{No}: prescribing one determines the other, which is an unknown of the problem. But $u_x$ and $T_y$ can be prescribed together, as in the sliding support: they are two different directions.}
+\suite{\textbf{To practise:} Exercise 4 (the pressurised artery, p.~\pageref{td4}); Exercise 6 (the screw in bone, p.~\pageref{td6}).}
+\end{reponses}
+\notes

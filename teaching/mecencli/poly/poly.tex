@@ -1,22 +1,24 @@
 % !TEX TS-program = lualatex
 % !TeX program = lualatex
 % Polycopié du cours MECENCLI, version des étudiants. Compiler avec outils/compiler.sh (voir README.md).
-% Version du professeur (numéros des diapositives, trame des séances) : prof.tex
+% Version du professeur (numéros des diapositives, trame des séances) : prof.tex ; en anglais : poly-en.tex et prof-en.tex
 \documentclass[10pt,a4paper,oneside,openany]{book}
 \usepackage{poly}
-\hypersetup{pdftitle={Introduction à la mécanique des milieux continus},pdfauthor={Thomas Lavigne},pdflang={fr},bookmarksnumbered}
+\hypersetup{pdftitle={\dire{Introduction à la mécanique des milieux continus}{Introduction to Continuum Mechanics}},pdfauthor={Thomas Lavigne},pdflang={\dire{fr}{en}},bookmarksnumbered}
 \begin{document}
+\input{\dossier annexes/avant}
+\input{\dossier chapitres/1-introduction}
+\input{\dossier chapitres/2-contraintes}
+\input{\dossier chapitres/3-deformations}
+\input{\dossier chapitres/4-petites-transformations}
+\input{\dossier chapitres/5-probleme-mecanique}
+\input{\dossier chapitres/6-comportement}
+\input{\dossier chapitres/7-croissance-remodelage}
+\input{\dossier td/enonces}
+\input{\dossier td/corriges}
+\input{\dossier annexes/maths}
+\input{\dossier annexes/glossaire}
+\notesfin
 \ifprof\trame\fi
-\input{annexes/avant}
-\input{chapitres/1-introduction}
-\input{chapitres/2-contraintes}
-\input{chapitres/3-deformations}
-\input{chapitres/4-petites-transformations}
-\input{chapitres/5-probleme-mecanique}
-\input{chapitres/6-comportement}
-\input{chapitres/7-croissance-remodelage}
-\input{td/enonces}
-\input{td/corriges}
-\input{annexes/maths}
-\input{annexes/glossaire}
+\input{\dossier annexes/quatrieme}
 \end{document}

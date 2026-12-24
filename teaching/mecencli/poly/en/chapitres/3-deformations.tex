@@ -1,0 +1,357 @@
+% !TEX root = ../../poly-en.tex
+\seance{2}
+\chapitre{Strains}{deformations}{03-deformations.html}
+{An artery dilates, the skin stretches when the wrist bends: how can we measure a change of shape without being misled by a mere displacement?}
+{\begin{itemize}
+\item describe a change of shape: the transformation $\phib$, the displacement $\vect{u}$, the gradient $\tens{F}$;
+\item explain why $\tens{F}$ contains rotations and $\tens{C} = \trans{\tens{F}}\,\tens{F}$ does not;
+\item interpret each term of $\tens{C}$: \textbf{stretches} and \textbf{shears};
+\item calculate the principal directions and the volume ratio $J$;
+\item describe an \textbf{artery that inflates}.
+\end{itemize}}
+
+\partie{From the spring to the solid}
+\ecran{2}{1 · Rappel}{From the spring to the solid}A spring sums up the whole of solid mechanics: we pull, it lengthens, and its stiffness relates the two.
+
+\begin{pasapas}{From the spring to the solid}{}
+\begin{minipage}[c]{58mm}\centering
+\begin{tikzpicture}[scale=.86]
+\begin{scope}
+\fill[hach](-.2,-.45)rectangle(0,.45);\draw[marine,line width=1pt](0,-.45)--(0,.45);
+\draw[marine,line width=.9pt,decorate,decoration={zigzag,segment length=2.6mm,amplitude=1.6mm,pre length=2mm,post length=2mm}](0,0)--(2.4,0);
+\draw[vT](2.4,0)--(3.3,0)node[above]{$\vect{F}$};\draw[cote](1.6,-.55)--(2.4,-.55)node[midway,below=-1pt]{$x - x_0$};\draw[tir](1.6,-.55)--(1.6,.4);\draw[tir](2.4,-.55)--(2.4,-.05);
+\end{scope}
+\begin{scope}[shift={(.2,-2.6)}]
+\fill[hach](-.4,-.65)rectangle(-.2,1.25);\draw[marine,line width=1pt](-.2,-.65)--(-.2,1.25);
+\draw[mat]plot[smooth cycle,tension=.7]coordinates{(-.2,-.4)(-.2,1)(.9,1.15)(2.2,.85)(2.5,.2)(1.9,-.45)(.8,-.6)};
+\draw[vT](2.45,.25)--(3.3,.35)node[above]{$\vect{F}$};\node[text=marine]at(1.1,.25){$\tens{\sigma},\ \tens{C}$};
+\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{108mm}\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}G{40mm}G{63mm}@{}}
+\textbf{Spring (1D)} & \textbf{Solid (3D)}\\\hline
+force $\vect{F}$ & stress $\tens{\sigma}$, with $\vect{T} = \tens{\sigma}\cdot\vect{n}$\newline and $\vect{F} = \displaystyle\iint\tens{\sigma}\cdot\vect{n}\,\dd S$\\
+extension $x - x_0$ & \textbf{strain} $\tens{C}$ or $\tens{\varepsilon}$ (chapters~\ref{ch:deformations} and~\ref{ch:petites})\\
+$F = k\,(x - x_0)$ & constitutive law (chapter~\ref{ch:comportement})
+\end{tabular}
+\end{minipage}
+\end{pasapas}
+
+Chapter~\ref{ch:contraintes} describes the \textbf{internal forces}. This one describes the \textbf{change of shape}, regardless of the forces.
+
+% ===========================================================================
+\partie{From the transformation to the gradient}
+\subsection{Two configurations}
+To describe a deformation is to compare two states of the same object: before and after.
+\begin{pasapas}{Configurations and transformation}{2 · Au tableau : configurations}
+\begin{minipage}[c]{74mm}\centering
+\begin{tikzpicture}[scale=.68]
+\draw[axe](-.4,-.5)--(.35,-.5)node[below=1pt]{$\vect{E}_x$};\draw[axe](-.4,-.5)--(-.4,.25)node[above=-1pt]{$\vect{E}_y$};\node[gris]at(-.6,-.65){$O$};
+\draw[mat]plot[smooth cycle,tension=.8]coordinates{(.8,1.3)(1.2,2.7)(2.6,3.0)(3.5,2.2)(3.2,1.0)(1.9,.7)};
+\draw[mat,fill=matb]plot[smooth cycle,tension=.8]coordinates{(5.0,.6)(5.1,2.0)(6.6,2.7)(8.2,2.1)(8.0,.7)(6.4,.1)};
+\coordinate(X)at(2.2,1.9);\coordinate(x)at(6.9,1.35);
+\fill[marine](X)circle(.07);\fill[dep](x)circle(.07);
+\draw[vk](-.4,-.5)--(X)node[pos=.45,above left=-2pt]{$\vect{X}$};\draw[vk](-.4,-.5)--(x)node[pos=.68,below=1pt]{$\vect{x}$};
+\draw[vu](X)--(x)node[pos=.4,above=1pt]{\cde{$\vect{u}$}};
+\draw[->,marine,line width=.9pt](2.5,3.35)to[bend left=22]node[midway,above]{$\vect{x} = \phib(\vect{X}, t)$}(6.4,3.0);
+\node[leg,anchor=east]at(1.0,3.05){reference $\Omega_0$};\node[leg]at(6.7,-.25){current $\Omega$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{90mm}
+\begin{etapes}
+\item \textbf{Reference configuration} (undeformed): a material point is at $\vect{X}$, in the basis $(\vect{E}_x, \vect{E}_y, \vect{E}_z)$.
+\item \textbf{Current configuration} (deformed): the same point is at $\cde{\vect{x}}$. The \textbf{transformation} $\phib$ says where each point goes:
+\[ \cadre{\vect{x} = \phib(\vect{X}, t)} \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item The \textbf{displacement}: $\ \cde{\vect{u} = \vect{x} - \vect{X}}$. \ctr{\textbf{Problem}}: it contains the \textbf{rigid-body motions}. If the whole body translates, $\vect{u}\neq\vect{0}$ but nothing is deformed.
+\end{etapes}
+\end{pasapas}
+
+\ecran{2}{2 · Figure : configurations}{Translation, rotation, deformation}Let us draw a grid on the matter. Under a translation or a rotation, it remains a grid of identical squares; under a deformation, its squares become parallelograms, which differ from place to place.
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=.62]
+\newcommand{\grille}[1]{\foreach \i in {0,...,4}{\draw[#1](\i,0)--(\i,3);}\foreach \j in {0,...,3}{\draw[#1](0,\j)--(4,\j);}}
+\begin{scope}\grille{filet,line width=.8pt}\begin{scope}[shift={(1.3,.8)}]\fill[matb](2,1)rectangle(3,2);\grille{marine,line width=.8pt}\end{scope}\draw[vu](0,0)--(1.3,.8);\draw[vu](4,0)--(5.3,.8);\draw[vu](0,3)--(1.3,3.8);\node[leg,text=marine]at(2.5,-.9){translation: nothing changes};\end{scope}
+\begin{scope}[shift={(10,0)}]\grille{filet,line width=.8pt}\begin{scope}[rotate around={20:(0,0)}]\fill[matb](2,1)rectangle(3,2);\grille{marine,line width=.8pt}\end{scope}\draw[vu](4,0)to(3.76,1.37);\draw[vu](4,3)--(2.73,4.19);\node[leg,text=marine]at(1.8,-.9){rotation: nothing changes};\end{scope}
+\begin{scope}[shift={(19.4,0)}]\grille{filet,line width=.8pt}
+\fill[matb](2.36,1.24)--(3.6,1.54)--(3.88,2.72)--(2.6,2.4)--cycle;
+\foreach \i in {0,...,4}{\draw[marine,line width=.8pt]plot[domain=0:3,samples=12]({\i*1.12+.12*\x+.012*\i*\i*\x},{\x*(1.06+.02*\i)+.022*\i*\i+.02*\i});}
+\foreach \j in {0,...,3}{\draw[marine,line width=.8pt]plot[domain=0:4,samples=14]({\x*1.12+.12*\j+.012*\x*\x*\j},{\j*(1.06+.02*\x)+.022*\x*\x+.02*\x});}
+\node[leg,text=marine]at(2.5,-.9){deformation: angles and lengths change};\end{scope}
+\end{tikzpicture}
+\caption{Three transformations of the same rectangle (in grey, the reference; the arrows, the displacement of a few points). The displacement is large in all three cases; only the third one deforms the matter. We need a tool that sees only the changes of \textbf{lengths} and \textbf{angles}.}
+\end{figlarge}
+
+\subsection{How do two neighbouring points move apart?}
+To ignore translations, it is enough to look at the \textbf{gap} between two neighbouring points, rather than at their position.
+
+\begin{pasapas}{The deformation gradient}{2 · Au tableau : F}
+\begin{minipage}[c]{74mm}\centering
+\begin{tikzpicture}[scale=.86]
+\draw[mat]plot[smooth cycle,tension=.8]coordinates{(0,.2)(.3,1.9)(1.7,2.4)(2.9,1.6)(2.6,.1)(1.2,-.4)};
+\draw[mat,fill=matb]plot[smooth cycle,tension=.8]coordinates{(4.6,-.3)(4.6,1.6)(6.3,2.5)(8.0,1.7)(7.7,-.1)(6.2,-.7)};
+\coordinate(A)at(.9,.6);\coordinate(B)at(1.9,1.1);\coordinate(a)at(5.6,.35);\coordinate(b)at(6.6,1.55);
+\fill[marine](A)circle(.06)node[below]{$\vect{X}$}(B)circle(.06)node[right]{$\vect{X}'$};\fill[dep](a)circle(.06)node[below]{\cde{$\vect{x}$}}(b)circle(.06)node[right]{\cde{$\vect{x}'$}};
+\draw[vk](A)--(B)node[midway,above left=-2pt]{$\Delta\vect{X}$};\draw[vu](a)--(b)node[midway,above left=-2pt]{\cde{$\Delta\vect{x}$}};
+\draw[->,marine,line width=.9pt](2.6,2.3)to[bend left=20]node[midway,above]{$\phib$}(5.1,2.3);
+\end{tikzpicture}
+
+\smallskip
+\begin{tikzpicture}[scale=.86]
+\draw[axe](0,0)--(4.4,0)node[right]{$x$};\draw[axe](0,0)--(0,2.3)node[left]{$f$};
+\draw[marine,line width=1.1pt]plot[domain=.2:4,samples=30](\x,{.45+.1*\x*\x});
+\draw[trac,line width=.9pt](.8,.05)--(4.1,1.86);
+\draw[tir](1.8,0)node[below]{$x$}--(1.8,.774);\draw[tir](3.0,0)node[below]{$x{+}\dd x$}--(3.0,1.35);\fill[marine](1.8,.774)circle(.05)(3,1.35)circle(.05);
+\node[text=trac,font=\sffamily\footnotesize]at(4.35,1.55){$f'(x)$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{88mm}
+\begin{etapes}
+\item Two neighbouring points, $\vect{X}$ and $\vect{X}' = \vect{X} + \Delta\vect{X}$:
+\[ \cde{\Delta\vect{x}} = \vect{x}' - \vect{x} = \phib(\vect{X} + \Delta\vect{X}) - \phib(\vect{X}) \]
+\item This is how a derivative is defined:
+\[ f(x + \dd x) - f(x) \simeq f'(x)\,\dd x \]
+\item In 3D, each component of $\phib$ varies with $X$, $Y$ and $Z$. For the first one:
+\[ \Delta x \simeq \dpart{\phi_x}{X}\Delta X + \dpart{\phi_x}{Y}\Delta Y + \dpart{\phi_x}{Z}\Delta Z \]
+and likewise for $\Delta y$ and $\Delta z$: this is a \mbox{matrix–vector} product.
+\end{etapes}
+\end{minipage}
+
+\[ \cadre{\cde{\Delta\vect{x}} = \tens{F}\cdot\Delta\vect{X}}\qquad\text{with}\qquad \tens{F} = \grad\phib = \mat{\dpart{\phi_x}{X} & \dpart{\phi_x}{Y} & \dpart{\phi_x}{Z}\\[3mm] \dpart{\phi_y}{X} & \dpart{\phi_y}{Y} & \dpart{\phi_y}{Z}\\[3mm] \dpart{\phi_z}{X} & \dpart{\phi_z}{Y} & \dpart{\phi_z}{Z}} \qquad\begin{minipage}{44mm}\small\RaggedRight row: the component;\\ column: the direction along which we differentiate.\end{minipage}\]
+\end{pasapas}
+
+$\tens{F}$ is the \textbf{deformation gradient}. Its \textbf{columns} can be read on the drawing: the first is what a small unit segment $\vect{E}_x$ becomes, the second what $\vect{E}_y$ becomes.
+
+\begin{pasapas}{What $\tens{F}$ sees, and what it does not}{}
+\textbf{A translation}, $\phib(\vect{X}) = \vect{X} + \vect{c}$: $\quad\Delta\vect{x} = (\vect{X}' + \vect{c}) - (\vect{X} + \vect{c}) = \Delta\vect{X}$, so $\tens{F} = \Id$. \cT{It has disappeared.}
+
+\smallskip
+\textbf{A rotation} of angle $\alpha$: $\ \phi_x = X\cos\alpha - Y\sin\alpha$, $\ \phi_y = X\sin\alpha + Y\cos\alpha$. We differentiate:
+\[ \tens{F} = \mat{\cos\alpha & -\sin\alpha\\ \sin\alpha & \phantom{-}\cos\alpha} = \tens{R} \neq \Id .\qquad \ctr{\text{It is still there, although nothing is deformed.}} \]
+\end{pasapas}
+
+% ===========================================================================
+\partie{The right Cauchy-Green tensor}
+\subsection{Measuring lengths}
+To get rid of rotations, we measure what they do not change: \textbf{lengths}.
+
+\begin{pasapas}{From $\tens{F}$ to $\tens{C}$}{3 · Au tableau : C}
+\begin{etapes}
+\item Squared lengths, with the dot product: $\quad L^2 = \Delta\vect{X}\cdot\Delta\vect{X},\qquad \ell^2 = \cde{\Delta\vect{x}\cdot\Delta\vect{x}}$.
+\item In matrix form, $\vect{a}\cdot\vect{b} = \trans{\vect{a}}\,\vect{b}$ (“a row times a column”), so $\ \ell^2 = \trans{(\tens{F}\,\Delta\vect{X})}\,(\tens{F}\,\Delta\vect{X})$.
+\item Transpose of a product: transpose and \textbf{reverse the order}, $\trans{(\tens{A}\,\tens{B})} = \trans{\tens{B}}\,\trans{\tens{A}}$. Hence $\trans{(\tens{F}\,\Delta\vect{X})} = \trans{\Delta\vect{X}}\,\trans{\tens{F}}$ and
+\[ \ell^2 = \trans{\Delta\vect{X}}\;\underbrace{\cn{\trans{\tens{F}}\,\tens{F}}}_{\textstyle\cn{\tens{C}}}\;\Delta\vect{X}\qquad\qquad \cadre{\tens{C} = \trans{\tens{F}}\,\tens{F}}\quad\text{\textbf{right Cauchy-Green deformation tensor}} \]
+\item \textbf{It is symmetric}: $\ \trans{\tens{C}} = \trans{(\trans{\tens{F}}\,\tens{F})} = \trans{\tens{F}}\,\trans{(\trans{\tens{F}})} = \trans{\tens{F}}\,\tens{F} = \tens{C}$.
+\item \textbf{It does not see rotations.} For $\tens{F} = \tens{R}$:
+\[ \trans{\tens{R}}\,\tens{R} = \mat{\cos\alpha & \sin\alpha\\ -\sin\alpha & \cos\alpha}\mat{\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha} = \mat{\cos^2\alpha + \sin^2\alpha & -\cos\alpha\sin\alpha + \sin\alpha\cos\alpha\\ -\sin\alpha\cos\alpha + \cos\alpha\sin\alpha & \sin^2\alpha + \cos^2\alpha} = \Id \]
+and if an already deformed object is rotated, $\tens{F}' = \tens{R}\,\tens{F}$: $\ \tens{C}' = \trans{\tens{F}}\,\trans{\tens{R}}\,\tens{R}\,\tens{F} = \trans{\tens{F}}\,\tens{F} = \tens{C}$.
+\end{etapes}
+\end{pasapas}
+
+\subsection{Six transformations of the same square}
+\ecran{2}{3 · Figure : F et C}{Pull on the square: $\tens{F}$ and $\tens{C}$ update}In figure~\ref{fig:six}, the columns of $\tens{F}$ can be read on the two arrows; $\tens{C}$ is calculated.
+
+\begin{figlarge}
+\newcommand{\carredef}[8]{% #1 titre, F11,F12,F21,F22, shift x,y, #8 vide
+\begin{tikzpicture}[scale=1.2]\useasboundingbox(-.5,-.15)rectangle(1.65,1.6);
+\draw[tir](0,0)rectangle(1,1);
+\begin{scope}[shift={(#6,#7)}]\draw[mat,fill opacity=.8](0,0)--(#2,#4)--({#2+#3},{#4+#5})--(#3,#5)--cycle;
+\draw[vT](0,0)--(#2,#4);\draw[vci](0,0)--(#3,#5);\end{scope}
+\end{tikzpicture}}
+\newcommand{\entete}[1]{\parbox[b]{26mm}{\centering #1}}
+\setlength{\tabcolsep}{1.1mm}\setlength{\arraycolsep}{2.4pt}\footnotesize
+\begin{tabular}{@{}*{6}{c}@{}}
+\entete{\textbf{translation}} & \entete{\textbf{rotation} by 30°} & \entete{\textbf{stretching} along $x$} & \entete{\textbf{shear} along $x$} & \entete{\textbf{stretching, then rotation} by 30°} & \entete{\textbf{stretching and shear}}\\
+\carredef{}{1}{0}{0}{1}{.6}{.45}{} & \carredef{}{.866}{-.5}{.5}{.866}{0}{0}{} & \carredef{}{1.4}{0}{0}{.85}{0}{0}{} & \carredef{}{1}{.4}{0}{1}{0}{0}{} & \carredef{}{1.212}{-.425}{.7}{.736}{0}{0}{} & \carredef{}{1.2}{.3}{0}{.9}{0}{0}{}\\
+$\tens{F} = \mat{1&0\\0&1}$ & $\tens{F} = \mat{0.87&-0.5\\0.5&0.87}$ & $\tens{F} = \mat{1.4&0\\0&0.85}$ & $\tens{F} = \mat{1&0.4\\0&1}$ & $\tens{F} = \mat{1.21&-0.43\\0.7&0.74}$ & $\tens{F} = \mat{1.2&0.3\\0&0.9}$\\[2.6mm]
+$\tens{C} = \mat{1&0\\0&1}$ & $\tens{C} = \mat{1&0\\0&1}$ & $\tens{C} = \mat{1.96&0\\0&0.72}$ & $\tens{C} = \mat{1&0.4\\0.4&1.16}$ & $\tens{C} = \mat{1.96&0\\0&0.72}$ & $\tens{C} = \mat{1.44&0.36\\0.36&0.90}$
+\end{tabular}
+\caption{\label{fig:six}Thick red arrow: what $\vect{E}_x$ becomes (first column of $\tens{F}$). Black arrow: what $\vect{E}_y$ becomes (second column). The rotation changes $\tens{F}$ but not $\tens{C}$: compare “stretching” and “stretching, then rotation”.}
+\end{figlarge}
+
+\subsection{The diagonal: stretches}
+To read a term of $\tens{C}$, we choose the small segment $\Delta\vect{X}$ that isolates it.
+\begin{pasapas}{Interpreting $C_{xx}$, $C_{yy}$, $C_{zz}$}{3 · Au tableau : dilatations}
+\begin{minipage}[c]{54mm}\centering
+\begin{tikzpicture}[scale=1]
+\draw[vk](0,0)--(2,0)node[midway,below]{$\Delta\vect{X} = L\,\vect{E}_x$};\draw[vu](0,0)--(38:2.6)node[midway,above left=-1pt]{\cde{$\Delta\vect{x}$, length $\ell$}};
+\draw[gris,->](1,0)arc(0:38:1);\node[leg,align=flush left]at(2.35,.62){it may have\\rotated!};\fill[marine](0,0)circle(.05);
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{111mm}
+\begin{etapes}
+\item A small segment initially along $\vect{E}_x$: $\ \Delta\vect{X} = L\,\vect{E}_x = L\col{1\\0\\0}$.
+\item We extract the first column of $\tens{C}$, then project:
+\[ \tens{C}\,\Delta\vect{X} = L\col{C_{xx}\\C_{xy}\\C_{xz}},\quad \ell^2 = \trans{\Delta\vect{X}}\,\tens{C}\,\Delta\vect{X} = L^2\,(1\;0\;0)\col{C_{xx}\\C_{xy}\\C_{xz}} = L^2\,C_{xx} \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item The \textbf{stretch} is the ratio $\lambda_x = \ell/L > 0$: $\quad\cadre{C_{xx} = \dfrac{\ell^2}{L^2} = \lambda_x^2}\quad$ (same for $y$, $z$).
+\end{etapes}
+
+\smallskip
+$C_{xx} = 1$: the \textbf{length} has not changed, but the segment may have rotated: it is not necessarily still along $\vect{E}_x$.\\
+\ctr{\textbf{Trap}}: $C_{xx} = 1.21$ gives $\lambda_x = \sqrt{1.21} = 1.1$, that is \textbf{+10\%}, and not +21\%.
+\end{pasapas}
+
+\subsection{Off the diagonal: shears}
+The diagonal terms do not say whether two segments that are \textbf{perpendicular} at the start remain so.
+
+\begin{pasapas}{Interpreting $C_{xy}$}{3 · Au tableau : glissements}
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[scale=.98]
+\draw[vk](0,0)--(1.7,0)node[below]{$\vect{B} = L_x\vect{E}_x$};\draw[vk](0,0)--(0,1.7)node[above]{$\vect{A} = L_y\vect{E}_y$};\draw[gris](.22,0)--(.22,.22)--(0,.22);
+\begin{scope}[shift={(2.7,.15)}]\draw[vu](0,0)--(12:2.0)node[right]{\cde{$\vect{b}$}};\draw[vci](0,0)--(68:1.75)node[above]{\cci{$\vect{a}$}};\draw[gris](12:.55)arc(12:68:.55);\node[leg]at(38:1.08){$\frac{\pi}{2}{-}\gamma$};\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{102mm}
+\begin{etapes}
+\item At the start $\vect{A}\cdot\vect{B} = 0$. Afterwards, $\vect{a} = \tens{F}\,\vect{A}$ and $\vect{b} = \tens{F}\,\vect{B}$:
+\[ \vect{a}\cdot\vect{b} = \trans{(\tens{F}\,\vect{A})}\,(\tens{F}\,\vect{B}) = \trans{\vect{A}}\;\tens{C}\;\vect{B} = L_xL_y\,(0\;1\;0)\col{C_{xx}\\C_{xy}\\C_{xz}} = L_xL_y\,C_{xy} \]
+\item If the right angle has closed by $\gamma$ (the \textbf{shear angle}):
+\[ \vect{a}\cdot\vect{b} = \norm{\vect{a}}\norm{\vect{b}}\cos\!\big(\tfrac{\pi}{2} - \gamma\big) = \norm{\vect{a}}\norm{\vect{b}}\sin\gamma = (\lambda_yL_y)(\lambda_xL_x)\sin\gamma \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item We equate the two, and $L_xL_y$ cancels out: $\quad\cadre{\sin\gamma = \dfrac{C_{xy}}{\lambda_x\lambda_y} = \dfrac{C_{xy}}{\sqrt{C_{xx}\,C_{yy}}}}$
+\end{etapes}
+\end{pasapas}
+
+\begin{pasapas}{Reading $\tens{C}$ at a glance, and a complete example}{}\label{tab:exempleC}
+\begin{minipage}[c]{56mm}
+\[ \tens{C} = \mat{\ctr{C_{xx}} & \cci{C_{xy}} & \cci{C_{xz}}\\ \cci{C_{xy}} & \ctr{C_{yy}} & \cci{C_{yz}}\\ \cci{C_{xz}} & \cci{C_{yz}} & \ctr{C_{zz}}} \]
+\end{minipage}\hfill
+\begin{minipage}[c]{108mm}
+\ctr{Diagonal}: \textbf{squared} stretches of a segment initially along $\vect{E}_x$, $\vect{E}_y$, $\vect{E}_z$.\\[2pt]
+\cci{Off the diagonal}: shear between two segments initially along the two axes concerned.\\[4pt]
+\textbf{Without deformation}, $\tens{C} = \Id$: lengths and right angles are preserved. Also true for a translation or a rotation.
+\end{minipage}
+
+\medskip
+\begin{minipage}[c]{40mm}\begin{tikzpicture}[scale=1.7]
+\draw[tir](0,0)rectangle(1,1);\draw[mat,fill opacity=.75](0,0)--(1.2,0)--(1.5,.9)--(.3,.9)--cycle;
+\node[leg]at(-.1,-.12){$A,a$};\node[leg]at(.98,-.13){$B$};\node[leg]at(1.27,-.13){$b$};\node[leg]at(1.07,1.1){$C$};\node[leg]at(1.6,.98){$c$};\node[leg]at(-.07,1.1){$D$};\node[leg]at(.43,.8){$d$};
+\draw[gris](.3,0)arc(0:71.6:.3);\end{tikzpicture}\end{minipage}\hfill\begin{minipage}[c]{40mm}
+A square of side 1:\\ $B(1,0)\to b(1.2,\,0)$\\ $D(0,1)\to d(0.3,\,0.9)$
+\[ \tens{F} = \mat{1.2 & 0.3\\ 0 & 0.9} \]\end{minipage}\hfill
+\begin{minipage}[c]{82mm}
+\[ \tens{C} = \trans{\tens{F}}\,\tens{F} = \mat{1.2 & 0\\ 0.3 & 0.9}\mat{1.2 & 0.3\\ 0 & 0.9} = \mat{1.44 & 0.36\\ 0.36 & 0.90} \]
+$\lambda_x = \sqrt{1.44} = 1.2$: \ $AB$ lengthens by 20\%.\\
+$\lambda_y = \sqrt{0.90} \approx 0.95$: \ $AD$ shortens by 5\%.\\
+$\sin\gamma = 0.36/(1.2\times0.949) \approx 0.316$: \ $\gamma \approx 18.4°$,\\ the right angle at $A$ becomes $71.6°$.
+\end{minipage}
+\end{pasapas}
+
+% ===========================================================================
+\partie{Principal directions and volume}
+$\tens{C}$ is symmetric, like $\tens{\sigma}$: everything established in chapter~\ref{ch:contraintes} about principal directions applies.
+
+\begin{pasapas}{Principal directions and change of volume}{4 · Au tableau : volume}
+\begin{minipage}[c]{74mm}\centering
+\begin{tikzpicture}[scale=.96]
+\draw[mat](0,0)circle(.9);\begin{scope}[rotate=26.57]\draw[tir](-.52,-.52)rectangle(.52,.52);\draw[vk,color=trac](0,0)--(1.25,0)node[right=-2pt]{\ctr{$\vect{E}_I$}};\draw[vk,color=comp](0,0)--(0,1.25)node[above=-2pt]{\ccp{$\vect{E}_{II}$}};\end{scope}
+\draw[->,marine,line width=.9pt](1.5,.85)to[bend left=18]node[midway,above]{$\tens{F}$}(2.6,.85);
+\begin{scope}[shift={(4.05,0)},rotate=18.43]\draw[mat,fill=matb](0,0)ellipse[x radius=1.146,y radius=.764];\draw[tir](-.662,-.441)rectangle(.662,.441);\draw[vk,color=trac](0,0)--(1.4,0)node[right=-2pt]{\ctr{$\lambda_I$}};\draw[vk,color=comp](0,0)--(0,1.05)node[above=-2pt]{\ccp{$\lambda_{II}$}};\end{scope}
+\node[leg,align=flush center]at(2.2,-1.55){a circle becomes an ellipse; the small square,\\well oriented, becomes a rectangle};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{88mm}
+\begin{etapes}
+\item At each point, a basis $(\vect{E}_I, \vect{E}_{II}, \vect{E}_{III})$ where a small cube becomes a \textbf{rectangular box}, without shear:
+\[ \tens{C} = \mat{\lambda_I^2 & 0 & 0\\ 0 & \lambda_{II}^2 & 0\\ 0 & 0 & \lambda_{III}^2} \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=2]
+\item Volume before: $\dd\Omega_0 = L_1L_2L_3$. Volume after: $\dd\Omega = (\lambda_IL_1)(\lambda_{II}L_2)(\lambda_{III}L_3)$. So $\ J = \dfrac{\dd\Omega}{\dd\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III}$.
+\item But $\det\tens{C} = \lambda_I^2\lambda_{II}^2\lambda_{III}^2 = J^2$, and $\det\tens{C} = \det(\trans{\tens{F}})\det\tens{F} = (\det\tens{F})^2$:
+\end{etapes}
+\[ \cadre{J = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}}}\qquad
+\begin{minipage}{82mm}\small\RaggedRight $J > 1$: the volume increases; $J < 1$: it decreases;\\ \cT{$J = 1$: \textbf{isochoric} transformation (incompressible material)};\\ \ctr{$J \le 0$: impossible}, the matter would be crushed or turned inside out.\end{minipage} \]
+\textbf{Continuing the example} of step-by-step~\ref{tab:exempleC}, $\tens{C} = \mat{1.44 & 0.36\\ 0.36 & 0.90}$: the eigenvalue formula (step-by-step~\ref{tab:vp}) gives
+\[ \lambda_{I,II}^2 = \frac{1.44 + 0.90}{2} \pm \sqrt{\Big(\frac{1.44 - 0.90}{2}\Big)^2 + 0.36^2} = 1.17 \pm \sqrt{0.0729 + 0.1296} = 1.17 \pm 0.45 \]
+that is $\lambda_I = \sqrt{1.62} \approx 1.273$ and $\lambda_{II} = \sqrt{0.72} \approx 0.849$, with $\tan2\alpha = \dfrac{2\times0.36}{1.44 - 0.90} = \dfrac43$: $\ \vect{E}_I$ is at $\alpha \approx 26.6°$ to $\vect{E}_x$.
+\[ J = \det\tens{F} = 1.2\times0.9 - 0.3\times0 = 1.08\qquad\text{and}\qquad \lambda_I\,\lambda_{II} = 1.273\times0.849 \approx 1.08\quad\checkmark \]
+\end{pasapas}
+
+So the segment that lengthens the most is not $AB$ ($+20\%$) but the one that was at 26.6° to it ($+27\%$).
+
+\begin{plusloin}{Separating stretch from rotation: $\tens{F} = \tens{R}\cdot\tens{U}$}
+Any local transformation is a \textbf{stretch} followed by a \textbf{rotation} (polar decomposition): $\tens{U}$ is symmetric, with eigenvalues $\lambda_I$, $\lambda_{II}$, $\lambda_{III}$, and $\tens{R}$ is a rotation. We recover $\tens{C} = \tens{U}\,\trans{\tens{R}}\,\tens{R}\,\tens{U} = \tens{U}^2$: the rotation disappears. We can also rotate first, $\tens{F} = \tens{V}\cdot\tens{R}$, with the same principal stretches but along the rotated directions $\tens{R}\cdot\vect{E}_I$, etc. This is the stretch seen in the current configuration.
+\end{plusloin}
+
+\begin{plusloin}{Incompressible… at short times}
+A soft tissue is mostly water: under a fast load, $J \approx 1$. But this water can \textbf{flow} through the network of collagen and proteoglycans. Under a sustained load, the tissue loses fluid and its volume slowly decreases: cartilage gets thinner during the day. \textbf{Poroelastic} models (a solid skeleton with a fluid flowing through it) capture this flow.
+\end{plusloin}
+
+% ===========================================================================
+\partie{The artery that inflates}
+\begin{pasapas}{An arterial wall under pressure}{4 · Au tableau : artère}
+\begin{minipage}[c]{66mm}\centering
+\begin{tikzpicture}[scale=.82]
+\draw[mat,even odd rule](0,0)circle(1.4)(0,0)circle(.95);\draw[trac,line width=1.1pt](0,0)circle(1.12);\draw[trac,line width=1.1pt](0,0)circle(1.24);
+\draw[vk](0,0)--(35:1.12)node[pos=.62,below=-1pt]{$R$};\node[leg]at(0,-1.75){at rest};
+\begin{scope}[shift={(4.0,0)}]\draw[mat,even odd rule,fill=matb](0,0)circle(1.85)(0,0)circle(1.55);\draw[trac,line width=1.1pt](0,0)circle(1.66);\draw[trac,line width=1.1pt](0,0)circle(1.74);
+\foreach \a in {90,135,180,225,270,315}\draw[vT,line width=.9pt](\a:1.05)--(\a:1.5);\node[text=vT]at(-.35,.25){\cT{$p$}};
+\draw[vk](0,0)--(35:1.66)node[pos=.62,below=-1pt]{$r$};\draw[vk](35:1.85)--++(35:.65)node[above=-2pt]{$\vect{e}_r$};\draw[vk](35:1.85)--++(125:.65)node[above=-2pt]{$\vect{e}_\theta$};\node[leg]at(0,-2.2){under pressure};\end{scope}
+\draw[marine,line width=2.2pt](-1.2,-3.0)--(1.2,-3.0)node[midway,below]{$L$};\draw[dep,line width=2.2pt](2.4,-3.0)--(5.6,-3.0)node[midway,below]{\cde{$\ell$}};\draw[->,gris](1.5,-3.0)--(2.1,-3.0);
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{96mm}
+Cylindrical coordinates, local basis $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$.
+\begin{etapes}
+\item \textbf{Circumference.} The circle of radius $R$ becomes a circle of radius $r$: $\ \lambda_\theta = \dfrac{2\pi r}{2\pi R} = \dfrac{r}{R}$.
+\item \textbf{Axis.} A segment $L$ measures $\ell$ in the body: \mbox{$\lambda_z = \dfrac{\ell}{L}$}, from 1.1 to 1.5. An excised artery \textbf{retracts}.
+\item \textbf{Thickness.} The thickness $\dd R$ becomes $\dd r$: \mbox{$\lambda_r = \dfrac{\dd r}{\dd R}$.}
+\item Without torsion there is no shear: $\tens{F} = \diag(\lambda_r, \lambda_\theta, \lambda_z)$, these are the \textbf{principal} directions.
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=5]
+\item The wall is nearly incompressible, $J = \lambda_r\lambda_\theta\lambda_z \approx 1$: $\quad\cadre{\lambda_r \approx \dfrac{1}{\lambda_\theta\,\lambda_z} < 1}\quad$ the wall \textbf{gets thinner}.
+\end{etapes}
+
+\smallskip
+\textbf{With numbers.} At rest $R_i = 10$~mm, $R_e = 12$~mm; under pressure $r_i = 11$~mm; $\lambda_z = 1$.
+\begin{itemize}
+\item Inner wall: $\lambda_\theta = 11/10 = 1.1$ and $\lambda_r = 1/1.1 \approx 0.91$. The wall gets 9\% thinner there.
+\item The volume of matter is conserved: $\ \pi(r_e^2 - r_i^2) = \pi(R_e^2 - R_i^2)$, so $r_e^2 = 11^2 + 12^2 - 10^2 = 165$ and $r_e \approx 12.85$~mm.
+\item Outer wall: $\lambda_\theta = 12.85/12 \approx 1.07$. The stretch is \textbf{larger inside} than outside.
+\item The thickness goes from 2 to $1.85$~mm. By Laplace, for $p = 16$~kPa: $\ \sigma_{\theta\theta} \approx 16\times\dfrac{11}{1.85} \approx 95$~kPa, against $16\times\dfrac{10}{2} = 80$~kPa with the geometry at rest. Use the \textbf{deformed} geometry.
+\end{itemize}
+\end{pasapas}
+
+\question{\ecran{2}{Question 1}{Rotation: $\tens{F}$ and $\tens{C}$}A tissue rotates by 30° without deforming. What are $\tens{F}$ and $\tens{C}$?}
+\begin{choix}\item $\tens{F} = \Id$ and $\tens{C} = \Id$\item $\tens{F}$ is the rotation matrix, $\tens{C} = \Id$\item $\tens{F}$ is the rotation matrix, $\tens{C} \neq \Id$\end{choix}
+\question{\ecran{2}{Question 2}{The trap of the square}On a patch of skin, we measure $C_{xx} = 1.21$. By how much has a segment initially along $\vect{E}_x$ lengthened?}
+\begin{choix}\item 21\%\item 10\%\item We cannot know without $C_{xy}$.\end{choix}
+\question{$C_{xx} = 1$ at a point. Has the segment along $\vect{E}_x$ stayed horizontal?}
+
+\question{If the same artery also lengthens by 20\% along its axis, what is $\lambda_r$?}
+
+% ===========================================================================
+\partie{The Green-Lagrange tensor}
+In articles and software, another measure is common, built on $\tens{C}$:
+\[ \tens{e} = \tfrac12\left(\tens{C} - \Id\right),\qquad\text{for example}\quad e_{xx} = \tfrac12(C_{xx} - 1) = \tfrac12(\lambda_x^2 - 1),\qquad e_{xy} = \tfrac12\,C_{xy} . \]
+\textbf{Advantage}: $\tens{e} = \tens{0}$ when nothing happens. \textbf{Drawback}: the geometric interpretation is less direct. For the example of step-by-step~\ref{tab:exempleC}: $\tens{e} = \mat{0.22 & \phantom{-}0.18\\ 0.18 & -0.05}$.
+
+\question{Why can $J$ not be negative?}
+
+% ===========================================================================
+\partie[61mm]{Key points and answers}
+\ecranmuet{2}{À retenir}{Summary}%
+\begin{essentiel}[Key points]
+\begin{itemize}
+\item $\vect{x} = \phib(\vect{X})$ and $\vect{u} = \vect{x} - \vect{X}$, which contains rigid-body motions.
+\item $\Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}$: $\tens{F}$ ignores translations, \textbf{not} rotations.
+\item $\tens{C} = \trans{\tens{F}}\,\tens{F}$ is symmetric and ignores both. Without deformation, $\tens{C} = \Id$.
+\item Diagonal: \textbf{squared} stretches, $C_{xx} = \lambda_x^2$; off the diagonal: shears, $\sin\gamma = C_{xy}/\sqrt{C_{xx}C_{yy}}$.
+\item $J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}$: volume ratio; $J = 1$: incompressible.
+\item Artery: $\lambda_\theta = r/R$, $\lambda_z = \ell/L$, and $\lambda_r \approx 1/(\lambda_\theta\lambda_z)$: the wall gets thinner.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{\textbf{$\tens{F}$ is the rotation matrix and $\tens{C} = \trans{\tens{R}}\,\tens{R} = \Id$}: no deformation.}
+\reponse{2}{\textbf{By 10\%}: $\lambda_x = \sqrt{1.21} = 1.1$. $C_{xy}$ tells about the angle, not the length.}
+\reponse{3}{\textbf{Not necessarily.} $C_{xx} = 1$ only says that its length has not changed. It may have rotated, and form another angle with its neighbours ($C_{xy}\neq0$).}
+\reponse{4}{$\lambda_\theta = 1.1$ and $\lambda_z = 1.2$, so $\lambda_r = 1/(1.1\times1.2) \approx \mathbf{0.76}$: the wall gets 24\% thinner.}
+\reponse{5}{$J < 0$ would mean that a small volume has been turned inside out, passing through itself; $J = 0$, that it has been crushed to zero volume. Both are physically impossible.}
+\suite{\textbf{To practise:} Exercise 2 (a patch of skin tracked by three markers, p.~\pageref{td2}).}
+\end{reponses}
+\notes

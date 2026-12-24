@@ -24,7 +24,7 @@ Tout part du déplacement, et de l'idée que son gradient est petit.
 \begin{etapes}
 \item $\cde{\vect{u}} = \vect{x} - \vect{X}$, on prend le gradient :
 \[ \grad\vect{u} = \grad\vect{x} - \grad\vect{X} = \tens{F} - \Id \quad\Longleftrightarrow\quad \tens{F} = \Id + \grad\vect{u} \]
-\item En deux dimensions (ligne : composante de $\vect{u}$ ; colonne : direction) :
+\item En 2D (ligne : composante de $\vect{u}$ ; colonne : direction) :
 \[ \grad\vect{u} = \mat{\dpart{u_x}{X} & \dpart{u_x}{Y}\\[3mm] \dpart{u_y}{X} & \dpart{u_y}{Y}} \]
 \item \textbf{Hypothèse des petites transformations} : $\quad\cadre{\norm{\grad\vect{u}} \ll 1}$
 \end{etapes}
@@ -77,22 +77,31 @@ Les trois lectures du chapitre~\ref{ch:deformations} (longueur, angle, volume) s
 \draw[mat](-.55,.75)--(0,.75)to[out=0,in=180](.7,.45)--(2.6,.45)to[out=0,in=180](3.3,.75)--(3.85,.75)--(3.85,-.75)--(3.3,-.75)to[out=180,in=0](2.6,-.45)--(.7,-.45)to[out=180,in=0](0,-.75)--(-.55,-.75)--cycle;
 \draw[vT](3.85,0)--(4.45,0)node[above]{$\vect{F}$};\draw[vT](-.55,0)--(-1.15,0);
 \draw[marine,line width=.9pt](1.0,-.45)--(1.0,.45)(2.3,-.45)--(2.3,.45);\draw[cote](1.0,-.95)--(2.3,-.95)node[midway,below=-1pt]{$L_x \to L_x + \Delta L_x$};
-\begin{scope}[shift={(.55,-4.35)},scale=2.05]
-\draw[tir](0,0)rectangle(1,1);\draw[mat,fill opacity=.8](0,0)--(1.03,.2)--(1.33,1.22)--(.3,1.02)--cycle;
-\draw[cis,line width=.8pt](.6,0)arc(0:11:.6);\node[font=\sffamily\footnotesize]at(.62,-.15){$\alpha_1$};\draw[fin](.62,-.08)--(.585,.05);\draw[cis,line width=.8pt](0,.6)arc(90:73.6:.6);\node[font=\sffamily\footnotesize]at(-.17,.62){$\alpha_2$};\draw[fin](-.09,.62)--(.08,.585);
-\draw[<->,gris,line width=.5pt,>={Stealth[length=1.3mm,width=1mm]}](1.12,0)--(1.12,.2)node[midway,right=-1pt,leg]{$\partial u_y/\partial X$};\draw[<->,gris,line width=.5pt,>={Stealth[length=1.3mm,width=1mm]}](0,1.11)--(.3,1.11)node[midway,above=-1pt,leg]{$\partial u_x/\partial Y$};
-\end{scope}
 \end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{102mm}
 \begin{etapes}
 \item \ctr{\textbf{Diagonale : allongement relatif.}} Un segment $L_x$ selon $\vect{E}_x$ devient $L_x + \Delta L_x$ :
 \[ C_{xx} = \Big(\frac{L_x + \Delta L_x}{L_x}\Big)^2 = \Big(1 + \frac{\Delta L_x}{L_x}\Big)^2 = 1 + 2\,\frac{\Delta L_x}{L_x} + \underbrace{\Big(\frac{\Delta L_x}{L_x}\Big)^2}_{\text{négligeable}} \]
 Comparé à $C_{xx} \simeq 1 + 2\,\varepsilon_{xx}$ : $\quad\cadre{\ctr{\varepsilon_{xx} \simeq \dfrac{\Delta L_x}{L_x}}}$
+\end{etapes}
+\end{minipage}
+
+\smallskip
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}[scale=2.05]
+\draw[tir](0,0)rectangle(1,1);\draw[mat,fill opacity=.8](0,0)--(1.03,.2)--(1.33,1.22)--(.3,1.02)--cycle;
+\draw[cis,line width=.8pt](.6,0)arc(0:11:.6);\node[font=\sffamily\footnotesize]at(.62,-.15){$\alpha_1$};\draw[fin](.62,-.08)--(.585,.05);\draw[cis,line width=.8pt](0,.6)arc(90:73.6:.6);\node[font=\sffamily\footnotesize]at(-.17,.62){$\alpha_2$};\draw[fin](-.09,.62)--(.08,.585);
+\draw[<->,gris,line width=.5pt,>={Stealth[length=1.3mm,width=1mm]}](1.12,0)--(1.12,.2)node[midway,right=-1pt,leg]{$\partial u_y/\partial X$};\draw[<->,gris,line width=.5pt,>={Stealth[length=1.3mm,width=1mm]}](0,1.11)--(.3,1.11)node[midway,above=-1pt,leg]{$\partial u_x/\partial Y$};
+\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{102mm}
+\begin{etapes}[beginpenalty=0,start=2]
 \item \cci{\textbf{Hors diagonale : demi-glissement.}} Le côté selon $\vect{E}_x$ tourne de $\alpha_1 \simeq \partial u_y/\partial X$, celui selon $\vect{E}_y$ de $\alpha_2 \simeq \partial u_x/\partial Y$. L'angle droit se ferme de
 \[ \gamma = \alpha_1 + \alpha_2 = \dpart{u_y}{X} + \dpart{u_x}{Y} = 2\,\varepsilon_{xy}\qquad\cadre{\cci{\varepsilon_{xy} \simeq \dfrac{\gamma}{2}}} \]
 \end{etapes}
 \end{minipage}
-\begin{etapes}[start=3]
+\begin{etapes}[beginpenalty=0,start=3]
 \item \ccp{\textbf{Trace : variation de volume.}} Un pavé de côtés $L_1, L_2, L_3$ :
 \[ \frac{V}{V_0} = (1 + \varepsilon_{xx})(1 + \varepsilon_{yy})(1 + \varepsilon_{zz}) = 1 + \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz} + \text{produits négligeables} \]
 \[ \cadre{\ccp{\frac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon}}}\qquad\text{incompressible} \Leftrightarrow \tr\tens{\varepsilon} = 0 \]
@@ -117,8 +126,8 @@ L'erreur la plus courante est de confondre les deux. Voici un exemple dans chaqu
 \[ \ctr{\varepsilon_{xx} = \varepsilon_{yy} = \cos30° - 1 \approx -0{,}134\ !} \]
 $\tens{\varepsilon}$ annonce 13\,\% de compression, qui n'existe pas.
 \end{minipage}\hfill
-\begin{minipage}[t]{76mm}
-\textbf{Petit déplacement, grande déformation}\\ Le cartilage du genou (2 mm) s'écrase de 0,3 mm.
+\begin{minipage}[t]{76mm}\RaggedRight
+\textbf{Petit déplacement, grande déformation}\\ Le cartilage du genou (2~mm) s'écrase de 0,3~mm.
 
 \centering\begin{tikzpicture}[scale=.85]
 \fill[matb](0,-.7)rectangle(3.2,0);\draw[mat](0,0)rectangle(3.2,1.02);\draw[tir](0,0)rectangle(3.2,1.2);
@@ -169,7 +178,7 @@ Et ce n'est pas qu'une question de précision : une loi de comportement écrite 
 \question{Un échantillon s'allonge selon $x$ et s'amincit selon $y$ et $z$ de sorte que $\tr\tens{\varepsilon} = 0$. Que peut-on dire ?}
 
 % ===========================================================================
-\place{60mm}\partie{À retenir et réponses}
+\partie[60mm]{À retenir et réponses}
 \begin{essentiel}[À retenir]
 \begin{itemize}
 \item $\tens{F} = \Id + \grad\vect{u}$ ; si $\norm{\grad\vect{u}} \ll 1$, $\ \tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$. Il faut une petite déformation \textbf{et} une petite rotation.

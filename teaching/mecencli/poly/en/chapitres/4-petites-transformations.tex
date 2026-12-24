@@ -1,0 +1,195 @@
+% !TEX root = ../../poly-en.tex
+\seance{3}
+\chapitre{Small transformations}{petites}{04-petites-transformations.html}
+{For a bone, which hardly deforms, can the tools of chapter~\ref{ch:deformations} be simplified?}
+{\begin{itemize}
+\item obtain $\tens{\varepsilon}$ from the displacement and interpret its terms;
+\item tell \textbf{small displacements} from \textbf{small strains};
+\item decide whether the small-transformation assumption is acceptable, and know what happens when it is not.
+\end{itemize}}
+
+The chain of chapter~\ref{ch:deformations}, $\ \vect{x} = \phib(\vect{X}) \;\to\; \tens{F} = \grad\phib \;\to\; \tens{C} = \trans{\tens{F}}\,\tens{F}$, holds for all deformations. When the object deforms very little (bone, teeth, implants, lightly loaded cartilage), it becomes simpler.
+
+\partie{The assumption}
+Everything starts from the displacement, and from the idea that its gradient is small.
+\begin{pasapas}{The idea}{1 · Au tableau : idée}
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[scale=1.02]
+\draw[tir]plot[smooth cycle,tension=.8]coordinates{(0,.2)(.3,1.9)(1.9,2.3)(3.3,1.7)(3.1,.2)(1.5,-.3)};
+\begin{scope}[shift={(.1,.06)},rotate=1.5]\draw[mat]plot[smooth cycle,tension=.8]coordinates{(0,.2)(.3,1.9)(1.9,2.32)(3.36,1.7)(3.14,.2)(1.5,-.3)};\end{scope}
+\fill[marine](1.7,1.05)circle(.05);\draw[vu](1.7,1.05)--(2.05,1.22)node[right]{\cde{$\vect{u}$}};
+\node[leg]at(1.7,-.7){current $\approx$ reference};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{102mm}
+\begin{etapes}
+\item $\cde{\vect{u}} = \vect{x} - \vect{X}$, we take the gradient:
+\[ \grad\vect{u} = \grad\vect{x} - \grad\vect{X} = \tens{F} - \Id \quad\Longleftrightarrow\quad \tens{F} = \Id + \grad\vect{u} \]
+\item In 2D (row: component of $\vect{u}$; column: direction):
+\[ \grad\vect{u} = \mat{\dpart{u_x}{X} & \dpart{u_x}{Y}\\[3mm] \dpart{u_y}{X} & \dpart{u_y}{Y}} \]
+\item \textbf{Small-transformation assumption}: $\quad\cadre{\norm{\grad\vect{u}} \ll 1}$
+\end{etapes}
+\end{minipage}
+
+\smallskip The object must \textbf{deform little} \textsc{and} \textbf{rotate little}.
+\end{pasapas}
+
+\partie{The small-strain tensor}
+We insert $\tens{F} = \Id + \grad\vect{u}$ into $\tens{C}$, and keep only what matters.
+\begin{pasapas}{From $\tens{C}$ to $\tens{\varepsilon}$}{2 · Au tableau : ε}
+\begin{etapes}
+\item We replace $\tens{F}$ with $\Id + \grad\vect{u}$, with $\trans{(\Id + \grad\vect{u})} = \Id + \trans{\grad\vect{u}}$:
+\begin{align*}
+\tens{C} = \trans{\tens{F}}\,\tens{F} &= (\Id + \trans{\grad\vect{u}})\,(\Id + \grad\vect{u})\\
+&= \Id + \grad\vect{u} + \trans{\grad\vect{u}} + \underbrace{\ctr{\trans{\grad\vect{u}}\,\grad\vect{u}}}_{\text{small}\times\text{small}}
+\end{align*}
+\item The last term is the product of two small quantities ($0.01\times0.01 = 0.0001$): we \textbf{neglect} it.
+\[ \tens{C} \simeq \Id + 2\,\tens{\varepsilon}\qquad\text{with}\qquad \cadre{\tens{\varepsilon} = \tfrac12\left(\grad\vect{u} + \trans{\grad\vect{u}}\right)} \]
+the \textbf{strain tensor}. Component by component:
+\[ \varepsilon_{xx} = \dpart{u_x}{X},\qquad \varepsilon_{yy} = \dpart{u_y}{Y},\qquad \varepsilon_{xy} = \frac12\Big(\dpart{u_x}{Y} + \dpart{u_y}{X}\Big) . \]
+\item We check: $\ \tens{\varepsilon} \simeq \tfrac12(\tens{C} - \Id) = \tens{e}$. In small transformations, $\tens{\varepsilon}$ and Green-Lagrange are the same.
+\end{etapes}
+\end{pasapas}
+
+\ecran{3}{2 · Figure : partie symétrique}{From the gradient of $\vec u$ to strains}$\tens{\varepsilon}$ is the \textbf{symmetric part} of the displacement gradient. What we leave aside, the antisymmetric part, is a small rotation:
+\[ \grad\vect{u} = \underbrace{\tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})}_{\tens{\varepsilon}\text{: strain}} + \underbrace{\tfrac12(\grad\vect{u} - \trans{\grad\vect{u}})}_{\text{small rotation}} . \]
+
+\begin{figlarge}
+\begin{tikzpicture}[scale=1.75]
+\begin{scope}\draw[tir](0,0)rectangle(1,1);\draw[mat,fill opacity=.8](0,0)--(1.2,.1)--(1.5,1.0)--(.3,.9)--cycle;\node at(.7,-.45){$\grad\vect{u} = \mat{0.2 & 0.3\\ 0.1 & -0.1}$};\end{scope}
+\node at(2.2,.5){$=$};
+\begin{scope}[shift={(2.9,0)}]\draw[tir](0,0)rectangle(1,1);\draw[mat,fill opacity=.8](0,0)--(1.2,.2)--(1.4,1.1)--(.2,.9)--cycle;\node at(.7,-.45){$\tens{\varepsilon} = \mat{0.2 & 0.2\\ 0.2 & -0.1}$};\end{scope}
+\node at(5.05,.5){$+$};
+\begin{scope}[shift={(5.9,0)}]\draw[tir](0,0)rectangle(1,1);\draw[mat,fill opacity=.8](0,0)--(1.0,-.1)--(1.1,.9)--(.1,1.0)--cycle;\draw[->,cis,line width=.9pt](1.3,.95)arc(35:-20:.75);\node at(.6,-.45){$\mat{0 & 0.1\\ -0.1 & 0}$};\end{scope}
+\end{tikzpicture}
+\caption{The displacement gradient (left) is the sum of a strain (middle, symmetric) and a small rotation (right, clockwise here). The values are large so that the drawing can be seen: in small transformations, they would be ten to a hundred times smaller.}
+\end{figlarge}
+
+\begin{pasapas}{Checking that the neglected term is negligible}{}
+Take $\grad\vect{u} = 10^{-3}\mat{2 & \phantom{-}3\\ 1 & -1}$ (typical of bone). Then $\ \tens{\varepsilon} = 10^{-3}\mat{2 & \tfrac{3+1}{2}\\ \tfrac{1+3}{2} & -1} = 10^{-3}\mat{2 & \phantom{-}2\\ 2 & -1}$ and
+\[ \trans{\grad\vect{u}}\,\grad\vect{u} = 10^{-6}\mat{2 & \phantom{-}1\\ 3 & -1}\mat{2 & \phantom{-}3\\ 1 & -1} = 10^{-6}\mat{5 & 5\\ 5 & 10}\qquad\text{a thousand times smaller than } 2\,\tens{\varepsilon} . \]
+\end{pasapas}
+
+\partie{Interpreting the terms of \texorpdfstring{$\tens{\varepsilon}$}{epsilon}}
+The three readings of chapter~\ref{ch:deformations} (length, angle, volume) become simpler one after the other.
+\begin{pasapas}{Elongation, shear, volume}{2 · Au tableau : interprétation}
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[scale=.95]
+\draw[mat](-.55,.75)--(0,.75)to[out=0,in=180](.7,.45)--(2.6,.45)to[out=0,in=180](3.3,.75)--(3.85,.75)--(3.85,-.75)--(3.3,-.75)to[out=180,in=0](2.6,-.45)--(.7,-.45)to[out=180,in=0](0,-.75)--(-.55,-.75)--cycle;
+\draw[vT](3.85,0)--(4.45,0)node[above]{$\vect{F}$};\draw[vT](-.55,0)--(-1.15,0);
+\draw[marine,line width=.9pt](1.0,-.45)--(1.0,.45)(2.3,-.45)--(2.3,.45);\draw[cote](1.0,-.95)--(2.3,-.95)node[midway,below=-1pt]{$L_x \to L_x + \Delta L_x$};
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{102mm}
+\begin{etapes}
+\item \ctr{\textbf{Diagonal: relative elongation.}} A segment $L_x$ along $\vect{E}_x$ becomes $L_x + \Delta L_x$:
+\[ C_{xx} = \Big(\frac{L_x + \Delta L_x}{L_x}\Big)^2 = \Big(1 + \frac{\Delta L_x}{L_x}\Big)^2 = 1 + 2\,\frac{\Delta L_x}{L_x} + \underbrace{\Big(\frac{\Delta L_x}{L_x}\Big)^2}_{\text{negligible}} \]
+Compared with $C_{xx} \simeq 1 + 2\,\varepsilon_{xx}$: $\quad\cadre{\ctr{\varepsilon_{xx} \simeq \dfrac{\Delta L_x}{L_x}}}$
+\end{etapes}
+\end{minipage}
+
+\smallskip
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}[scale=.95]
+\begin{scope}[scale=2.05]
+\draw[tir](0,0)rectangle(1,1);\draw[mat,fill opacity=.8](0,0)--(1.03,.2)--(1.33,1.22)--(.3,1.02)--cycle;
+\draw[cis,line width=.8pt](.6,0)arc(0:11:.6);\node[font=\sffamily\footnotesize]at(.62,-.15){$\alpha_1$};\draw[fin](.62,-.08)--(.585,.05);\draw[cis,line width=.8pt](0,.6)arc(90:73.6:.6);\node[font=\sffamily\footnotesize]at(-.17,.62){$\alpha_2$};\draw[fin](-.09,.62)--(.08,.585);
+\draw[<->,gris,line width=.5pt,>={Stealth[length=1.3mm,width=1mm]}](1.12,0)--(1.12,.2)node[midway,right=-1pt,leg]{$\partial u_y/\partial X$};\draw[<->,gris,line width=.5pt,>={Stealth[length=1.3mm,width=1mm]}](0,1.11)--(.3,1.11)node[midway,above=-1pt,leg]{$\partial u_x/\partial Y$};
+\end{scope}
+\end{tikzpicture}\end{minipage}\hfill
+\begin{minipage}[c]{102mm}
+\begin{etapes}[beginpenalty=0,start=2]
+\item \cci{\textbf{Off the diagonal: half the shear angle.}} The side along $\vect{E}_x$ rotates by $\alpha_1 \simeq \partial u_y/\partial X$, the one along $\vect{E}_y$ by $\alpha_2 \simeq \partial u_x/\partial Y$. The right angle closes by
+\[ \gamma = \alpha_1 + \alpha_2 = \dpart{u_y}{X} + \dpart{u_x}{Y} = 2\,\varepsilon_{xy}\qquad\cadre{\cci{\varepsilon_{xy} \simeq \dfrac{\gamma}{2}}} \]
+\end{etapes}
+\end{minipage}
+\begin{etapes}[beginpenalty=0,start=3]
+\item \ccp{\textbf{Trace: change of volume.}} A box of sides $L_1, L_2, L_3$:
+\[ \frac{V}{V_0} = (1 + \varepsilon_{xx})(1 + \varepsilon_{yy})(1 + \varepsilon_{zz}) = 1 + \varepsilon_{xx} + \varepsilon_{yy} + \varepsilon_{zz} + \text{negligible products} \]
+\[ \cadre{\ccp{\frac{V - V_0}{V_0} \simeq \tr\tens{\varepsilon}}}\qquad\text{incompressible} \Leftrightarrow \tr\tens{\varepsilon} = 0 \]
+\end{etapes}
+\end{pasapas}
+
+We recover the shear angle of chapter~\ref{ch:deformations}: $\sin\gamma = C_{xy}/\sqrt{C_{xx}C_{yy}}$ with $C_{xy} \simeq 2\varepsilon_{xy}$, $C_{xx} \simeq C_{yy} \simeq 1$ and $\sin\gamma \simeq \gamma$.
+
+\partie{Small displacements \texorpdfstring{$\neq$}{and} small strains}
+The most common mistake is to confuse the two. Here is an example each way.
+\begin{pasapas}{Two counterexamples}{2 · Au tableau : deux contre-exemples}
+\begin{minipage}[t]{80mm}
+\textbf{Large displacement, no strain}\\ The forearm rotates by 30°.
+
+\centering\begin{tikzpicture}[scale=.85]
+\draw[tir,rounded corners=4pt](-.25,-.22)rectangle(3.5,.22);\begin{scope}[rotate=30]\draw[mat,rounded corners=4pt](-.25,-.22)rectangle(3.5,.22);\end{scope}
+\fill[marine](0,0)circle(.07);\draw[vu](3.4,0)arc(0:29:3.4);\draw[gris](1.3,0)arc(0:30:1.3);\node[gris]at(14.5:2.25){30°};
+\end{tikzpicture}
+
+\RaggedRight Lengths and angles of the bone unchanged: $\tens{C} = \Id$. But
+\[ \grad\vect{u} = \tens{R} - \Id = \mat{\cos30° - 1 & -\sin30°\\ \sin30° & \cos30° - 1} \]
+\[ \ctr{\varepsilon_{xx} = \varepsilon_{yy} = \cos30° - 1 \approx -0.134} \]
+$\tens{\varepsilon}$ announces 13\% of compression, which does not exist.
+\end{minipage}\hfill
+\begin{minipage}[t]{76mm}\RaggedRight
+\textbf{Small displacement, large strain}\\ The knee cartilage (2~mm) is squeezed by 0.3~mm.
+
+\centering\begin{tikzpicture}[scale=.85]
+\fill[matb](0,-.7)rectangle(3.2,0);\draw[mat](0,0)rectangle(3.2,1.02);\draw[tir](0,0)rectangle(3.2,1.2);
+\draw[gris,fill=matb](0,1.02)..controls(1,.95)and(2.2,.95)..(3.2,1.02)--(3.2,1.75)--(0,1.75)--cycle;\draw[vT](1.6,2.3)--(1.6,1.45);
+\draw[cote](3.45,0)--(3.45,1.2)node[midway,right]{2 mm};\draw[cote](-.25,0)--(-.25,1.02)node[midway,left]{1.7 mm};\node[leg]at(1.6,.5){cartilage};\node[leg]at(1.6,-.35){bone};
+\end{tikzpicture}
+
+\RaggedRight A displacement well under a millimetre, but
+\[ \ctr{\varepsilon_{yy} = \frac{1.7 - 2}{2} = -0.15 = -15\%} \]
+It is the \textbf{gradient} of the displacement that matters, not the displacement.
+\end{minipage}
+\end{pasapas}
+
+\ecran{3}{2 · Figure : rotation}{The trap of rotation: $\tens{e}=\tens{0}$ but $\tens{\varepsilon}$ lights up}The assumption $\norm{\grad\vect{u}} \ll 1$ applies both to the strain (symmetric part) \textbf{and} to the rotation (antisymmetric part). A small rotation has no consequence, since $\cos\alpha - 1 \approx -\alpha^2/2$: for 1°, the error is $0.015\%$; for 10°, $1.5\%$; for 30°, $13\%$.
+
+\partie{How small is “small”?}
+\ecran{3}{2 · Limites}{The table of differences between $\varepsilon$ and $e$}A quantity is considered small compared with 1 below \textbf{0.1} (or even 0.01).
+
+\begin{pasapas}{The difference between the two measures}{}
+\begin{minipage}[c]{100mm}
+Uniaxial stretch $\lambda = \ell/L$. The linearised measure is $\varepsilon = \lambda - 1$, the exact measure $e = \tfrac12(\lambda^2 - 1)$. Replacing $\lambda = 1 + \varepsilon$:
+\[ e = \tfrac12\big[(1 + \varepsilon)^2 - 1\big] = \tfrac12\big[2\varepsilon + \varepsilon^2\big] = \varepsilon + \tfrac12\varepsilon^2\ \ \Rightarrow\quad \cadre{\frac{e - \varepsilon}{\varepsilon} = \frac{\varepsilon}{2}} \]
+\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}\toprule
+& bone & & artery, one beat & artery from the\\[-2pt] & & & & unloaded state, skin\\\midrule
+$\lambda$ & 1.001 & 1.01 & 1.1 & 1.5\\
+$\varepsilon$ & 0.001 & 0.01 & 0.1 & 0.5\\
+$e$ & 0.0010005 & 0.01005 & 0.105 & 0.625\\
+gap & \cT{0.05\%} & \cT{0.5\%} & \cde{5\%} & \ctr{25\%}\\\bottomrule
+\end{tabular}
+\end{minipage}\hfill
+\begin{minipage}[c]{60mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=64mm,height=52mm,xmin=1,xmax=1.62,ymin=0,ymax=.82,xtick={1,1.2,1.4,1.6},xticklabels={1,1.2,{1.4},1.6},ytick={0,.2,.4,.6},yticklabels={0,0.2,0.4,0.6},xlabel={$\lambda$},xlabel style={yshift=-3mm},ylabel={}]
+\addplot[trac,domain=1:1.6]{.5*(x^2-1)}node[pos=.8,above left=-1pt]{\ctr{$e$}};\addplot[comp,domain=1:1.6]{x-1}node[pos=.8,below right=-2pt]{\ccp{$\varepsilon$}};
+\end{axis}\end{tikzpicture}\end{minipage}
+\end{pasapas}
+
+\begin{cas}{small or large transformations?}
+\begin{itemize}
+\item \textbf{Small transformations}: bone, teeth, implants (a few thousandths of strain).
+\item \textbf{Grey area}: tendons and ligaments, which stretch by a few per cent in service. $\tens{\varepsilon}$ is often suitable in the linear zone, but the joint can rotate them a lot, and failure comes at about 10\%.
+\item \textbf{Large transformations}: skin, brain, heart, vessels. The aorta stretches by about 10\% at each beat, by several tens of per cent from the unloaded state: keep $\tens{F}$, $\tens{C}$ or $\tens{e}$ (chapter~\ref{ch:comportement}).
+\end{itemize}
+And it is not only a matter of accuracy: a constitutive law written with $\tens{\varepsilon}$ predicts \textbf{false} stresses for a mere rotation (Exercise 3).
+\end{cas}
+
+\question{Why is $\grad\vect{u}$ alone not enough as a measure of deformation?}
+\question{A sample lengthens along $x$ and gets thinner along $y$ and $z$ so that $\tr\tens{\varepsilon} = 0$. What can we say?}
+
+% ===========================================================================
+\partie[60mm]{Key points and answers}
+\begin{essentiel}[Key points]
+\begin{itemize}
+\item $\tens{F} = \Id + \grad\vect{u}$; if $\norm{\grad\vect{u}} \ll 1$, $\ \tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$. Both the strain \textbf{and} the rotation must be small.
+\item $\varepsilon_{xx}$: relative elongation; $2\varepsilon_{xy} = \gamma$: shear angle; $\tr\tens{\varepsilon}$: relative change of volume.
+\item Small displacements $\neq$ small strains. The relative difference between $\varepsilon$ and $e$ is $\varepsilon/2$.
+\end{itemize}
+\end{essentiel}
+
+\begin{reponses}
+\reponse{1}{Because it also contains the (small) \textbf{rotations}: its antisymmetric part is not a strain. We keep only the symmetric part.}
+\reponse{2}{Its volume does not change (to first order): the material behaves as \textbf{incompressible}.}
+\suite{\textbf{To practise:} Exercise 3 (small or large transformations?, p.~\pageref{td3}).}
+\end{reponses}
+\notes

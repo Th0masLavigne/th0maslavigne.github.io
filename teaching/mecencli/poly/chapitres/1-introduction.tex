@@ -20,29 +20,29 @@ Pour comparer les raideurs, on utilise le \textbf{module d'Young} $E$, en pascal
 \foreach \d in {2,...,12}\draw[filet,line width=.4pt](\d,.35)--(\d,-14.6);
 \foreach \d/\t in {3/1 kPa,6/1 MPa,9/1 GPa,12/1 TPa}{\draw[gris,line width=.6pt](\d,.35)--(\d,-14.6);\node[leg,above]at(\d,.35){\t};}
 \newcommand{\rangee}[5]{\node[anchor=east,font=\sffamily\footnotesize]at(1.8,-#1){#2};\draw[line width=.5pt,rounded corners=1.2mm,#5](#3,-#1-.27)rectangle(#4,-#1+.27);}
-\rangee{0.5}{cerveau}{2.7}{3.7}{fill=white}\rangee{1.5}{foie sain}{3.3}{3.85}{fill=white}\rangee{2.5}{muscle au repos}{4}{5}{fill=white}\rangee{3.5}{peau, artère}{5}{7}{fill=white}\rangee{4.5}{cartilage}{5.7}{7.3}{fill=white}
-\rangee{6}{os spongieux}{7.7}{9}{fill=encre}\rangee{7}{tendon}{8.7}{9.3}{fill=encre}\rangee{8}{os cortical}{10}{10.4}{fill=encre}\rangee{9}{émail dentaire}{10.7}{11}{fill=encre}
+\rangee{0.5}{cerveau}{2.7}{3.7}{draw=trac,fill=trac!25}\rangee{1.5}{foie sain}{3.3}{3.85}{draw=trac,fill=trac!25}\rangee{2.5}{muscle au repos}{4}{5}{draw=trac,fill=trac!25}\rangee{3.5}{peau, artère}{5}{7}{draw=trac,fill=trac!25}\rangee{4.5}{cartilage}{5.7}{7.3}{draw=trac,fill=trac!25}
+\rangee{6}{os spongieux}{7.7}{9}{draw=raide,fill=raide}\rangee{7}{tendon}{8.7}{9.3}{draw=trac,fill=trac!25}\rangee{8}{os cortical}{10}{10.4}{draw=raide,fill=raide}\rangee{9}{émail dentaire}{10.7}{11}{draw=raide,fill=raide}
 \rangee{10.5}{caoutchouc}{6}{7}{fill=gris!55,draw=gris}\rangee{11.5}{polyéthylène}{8.3}{9.08}{fill=gris!55,draw=gris}\node[anchor=east,font=\sffamily\footnotesize]at(1.8,-12.5){titane};\node[anchor=east,font=\sffamily\footnotesize]at(1.8,-13.5){acier};\filldraw[draw=gris,fill=gris!55](11.04,-12.5)circle(1.1mm)(11.32,-13.5)circle(1.1mm);
-\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt]at(8.2,-1.5){tissus mous};\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt]at(2.3,-7.5){tissus raides};\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt]at(2.3,-12){matériaux d'ingénieur};
+\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt,text=trac]at(8.2,-1.5){tissus mous};\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt,text=raide]at(2.3,-7.5){tissus raides};\node[leg,anchor=west,font=\sffamily\footnotesize\bfseries,fill=white,inner sep=1pt]at(2.3,-12){matériaux d'ingénieur};
 \end{tikzpicture}\end{minipage}
-\caption{À gauche, tissus raides (en gras) et tissus mous (en italique). À droite, leur module d'Young, en échelle logarithmique : du cerveau ($\approx 1$ kPa) à l'émail dentaire ($\approx 100$ GPa), huit ordres de grandeur. \credit{Image de synthèse ; anatomie : BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
+\caption{À gauche, tissus raides (en bleu) et tissus mous (en rouge). À droite, leur module d'Young, en échelle logarithmique : du cerveau ($\approx 1$~kPa) à l'émail dentaire ($\approx 100$~GPa), huit ordres de grandeur. Le tendon, mou par sa composition, est aussi raide que l'os spongieux. \credit{Image de synthèse ; anatomie : BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
 \end{figlarge}
 
 \ecran{1}{1 · Courbes en J}{Peau et tendon : la courbe en J}Quand on étire la peau ou un tendon, la courbe force–allongement a la forme d'un \textbf{J} : très souple au départ, de plus en plus raide ensuite. Le chapitre~\ref{ch:comportement} en donne un modèle.
 
 \begin{figlarge}
 \begin{tikzpicture}
-\begin{axis}[poly,name=p,width=74mm,height=60mm,xmin=1,xmax=2.2,ymin=0,ymax=13,xtick={1,1.4,1.8,2.2},xticklabels={1,{1,4},{1,8},{2,2}},ytick={0,4,8,12},xlabel={étirement $\lambda$},xlabel style={yshift=-3mm},ylabel={contrainte nominale (MPa)}]
+\begin{axis}[poly,name=p,width=74mm,height=50mm,xmin=1,xmax=2.2,ymin=0,ymax=13,xtick={1,1.4,1.8,2.2},xticklabels={1,{1,4},{1,8},{2,2}},ytick={0,4,8,12},xlabel={étirement $\lambda$},xlabel style={yshift=-3mm},ylabel={contrainte nominale (MPa)}]
 \addplot[trac,smooth]coordinates{(1.000,0.00)(1.036,0.00)(1.073,0.01)(1.109,0.01)(1.145,0.02)(1.181,0.03)(1.217,0.03)(1.254,0.04)(1.290,0.06)(1.326,0.08)(1.362,0.10)(1.399,0.12)(1.435,0.15)(1.471,0.18)(1.507,0.23)(1.544,0.29)(1.580,0.36)(1.616,0.44)(1.652,0.54)(1.688,0.66)(1.725,0.81)(1.761,1.02)(1.797,1.32)(1.833,1.74)(1.870,2.39)(1.906,3.38)(1.942,4.82)(1.978,6.62)(2.014,9.56)(2.030,11.70)};\addplot[only marks,mark=x,mark size=3.5pt,trac,line width=1.3pt]coordinates{(2.03,11.7)};
 \node[leg]at(axis cs:1.35,1.1){très souple…};\node[leg,anchor=east]at(axis cs:1.9,6){… puis de plus en plus raide};\node[font=\sffamily\footnotesize,anchor=east]at(axis cs:1.98,11.9){rupture};
 \end{axis}
-\begin{axis}[poly,at={(p.south east)},anchor=south west,xshift=17mm,width=88mm,height=60mm,xmin=0,xmax=10.4,ymin=0,ymax=13,xtick={0,2,...,10},ytick={0,4,8,12},xlabel={déformation (\%)},xlabel style={yshift=-3mm},ylabel={contrainte (MPa)}]
+\begin{axis}[poly,at={(p.south east)},anchor=south west,xshift=17mm,width=88mm,height=50mm,xmin=0,xmax=10.4,ymin=0,ymax=13,xtick={0,2,...,10},ytick={0,4,8,12},xlabel={déformation (\%)},xlabel style={yshift=-3mm},ylabel={contrainte (MPa)}]
 \draw[tir](axis cs:3,0)--(axis cs:3,12.8);\draw[tir](axis cs:5,0)--(axis cs:5,12.8);
 \addplot[trac,smooth]coordinates{(0.000,0.00)(0.251,0.00)(0.503,0.01)(0.754,0.01)(1.005,0.02)(1.256,0.04)(1.508,0.08)(1.759,0.19)(2.010,0.36)(2.262,0.61)(2.513,1.03)(2.763,1.97)(3.014,3.16)(3.267,4.27)(3.517,5.38)(3.768,6.45)(4.021,7.48)(4.271,8.49)(4.522,9.37)(4.775,10.12)(5.025,10.63)(5.276,10.95)(5.527,11.11)(5.779,11.18)(6.030,11.20)(6.281,11.20)(6.533,11.20)(6.784,11.20)(7.035,11.20)(7.286,11.16)(7.538,11.09)(7.789,11.00)(8.040,10.88)(8.292,10.72)(8.543,10.53)(8.794,10.34)(9.044,10.17)(9.297,10.03)(9.548,9.90)(9.798,9.78)(10.000,9.70)};
 \node[leg]at(axis cs:1.5,12.45){pied de courbe};\node[leg]at(axis cs:4,12.45){linéaire};\node[leg]at(axis cs:7.5,12.45){endommagement};
 \end{axis}
 \end{tikzpicture}
-\caption{Peau (à gauche) et tendon (à droite). Les contraintes de l'essai ancien sur le tendon sont plus basses que les valeurs récentes (rupture vers 50 à 100 MPa) : c'est la \emph{forme} qu'il faut retenir. \credit{Schémas d'après Veronda \& Westmann, J. Biomech., 1970, et Abrahams, Med. Biol. Eng., 1967.}}
+\caption{Peau (à gauche) et tendon (à droite). Les contraintes de l'essai ancien sur le tendon sont plus basses que les valeurs récentes (rupture vers 50 à 100~MPa) : c'est la \emph{forme} qu'il faut retenir. \credit{Schémas d'après Veronda \& Westmann, J. Biomech., 1970, et Abrahams, Med. Biol. Eng., 1967.}}
 \end{figlarge}
 
 \ecran{1}{1 · Pourquoi}{Diagnostiquer, soigner, comprendre, former}Comprendre la mécanique des tissus sert à :
@@ -56,10 +56,10 @@ Pour comparer les raideurs, on utilise le \textbf{module d'Young} $E$, en pascal
 \end{itemize}
 
 \begin{figlarge}
-\begin{minipage}[c]{54mm}\centering\includegraphics[width=\linewidth]{figures/site/aorte-anevrisme.pdf}\end{minipage}\hfill
+\begin{minipage}[c]{51mm}\centering\includegraphics[width=\linewidth]{figures/site/aorte-anevrisme.pdf}\end{minipage}\hfill
 \begin{minipage}[c]{52mm}\centering\includegraphics[width=\linewidth]{figures/site/simulation-maillage.pdf}\end{minipage}\hfill
 \begin{minipage}[c]{56mm}\centering\includegraphics[width=\linewidth]{figures/site/fracture-flexion.pdf}\end{minipage}
-\caption{Diagnostiquer un anévrisme de l'aorte ; simuler la paroi sous pression, plus sombre là où $\sigma_{\theta\theta}$ est forte ; comprendre pourquoi un os en flexion casse du côté tendu. \credit{Images de synthèse ; anatomie d'après BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
+\caption{Diagnostiquer un anévrisme de l'aorte ; simuler la paroi sous pression, en rouge là où $\sigma_{\theta\theta}$ est la plus forte ; comprendre pourquoi un os en flexion casse du côté tendu. \credit{Images de synthèse ; anatomie d'après BodyParts3D 4.0, © The Database Center for Life Science (CC BY 4.0).}}
 \end{figlarge}
 
 \subsection*{La microstructure compte}
@@ -70,7 +70,7 @@ Pour comparer les raideurs, on utilise le \textbf{module d'Young} $E$, en pascal
 \begin{figlarge}
 \begin{minipage}[c]{33mm}\centering\includegraphics[width=\linewidth]{figures/site/collagene-repos.pdf}\end{minipage}\hfill
 \begin{minipage}[c]{62mm}\centering
-\begin{tikzpicture}\begin{axis}[poly,width=60mm,height=46mm,xmin=-95,xmax=98,ymin=0,ymax=1.12,xtick={-90,-45,0,45,90},ytick={0,.5,1},yticklabels={0,{0,5},1},xlabel={angle avec la traction (°)},xlabel style={yshift=-3mm},ylabel={part des fibres},every axis plot/.append style={line width=1pt}]
+\begin{tikzpicture}\begin{axis}[poly,width=60mm,height=42mm,xmin=-95,xmax=98,ymin=0,ymax=1.12,xtick={-90,-45,0,45,90},ytick={0,.5,1},yticklabels={0,{0,5},1},xlabel={angle avec la traction (°)},xlabel style={yshift=-3mm},ylabel={part des fibres},every axis plot/.append style={line width=1pt}]
 \addplot[encre]coordinates{(-81,.66)(-72,.682)(-63,.771)(-54,.931)(-45,.901)(-36,.976)(-27,.893)(-18,.865)(-9,.86)(0,.804)(9,.856)(18,.856)(27,.872)(36,.96)(45,.886)(54,.917)(63,.763)(72,.674)(81,.656)(90,.608)};
 \addplot[encre,dashed]coordinates{(-81,.412)(-72,.438)(-63,.556)(-54,.745)(-45,.769)(-36,.884)(-27,.902)(-18,.984)(-9,1)(0,.958)(9,.978)(18,.938)(27,.848)(36,.836)(45,.729)(54,.711)(63,.533)(72,.425)(81,.407)(90,.379)};
 \addplot[accent,line width=1.4pt]coordinates{(-81,.248)(-72,.263)(-63,.351)(-54,.505)(-45,.529)(-36,.654)(-27,.735)(-18,.927)(-9,.988)(0,.974)(9,1)(18,.948)(27,.769)(36,.691)(45,.561)(54,.532)(63,.367)(72,.271)(81,.252)(90,.228)};
@@ -108,7 +108,7 @@ la raideur $k$ d'un ressort & la \textbf{loi de comportement} & chapitre \ref{ch
 
 \begin{pasapas}{Le milieu continu et le VER}{2 · Au tableau : VER}
 \begin{minipage}[c]{66mm}\centering
-\begin{tikzpicture}[scale=.92]
+\begin{tikzpicture}[scale=.76]
 \draw[mat] plot[smooth cycle,tension=.8] coordinates{(0,.2)(.7,1.9)(2.4,2.35)(4.1,1.8)(4.5,.3)(3.4,-.95)(1.3,-.9)};
 \draw[fill=white,draw=marine,line width=.8pt] plot[smooth cycle] coordinates{(.9,.7)(1.35,1.25)(1.85,.9)(1.6,.3)(1.1,.25)};
 \foreach \x/\y in {2.3/1.7,2.7/1.45,3.1/1.75,3.6/1.4,3.9/.9,3.4/.95,2.5/-.4,2.9/-.55,3.3/-.2,2.1/-.55,3.9/.2,1.5/-.45,.5/.1,2.55/1.95,.75/-.25}{\fill[gris!70](\x,\y)circle(.035);}
@@ -123,24 +123,26 @@ la raideur $k$ d'un ressort & la \textbf{loi de comportement} & chapitre \ref{ch
 \node[leg,align=flush left,anchor=west]at(3.9,2.35){petits trous :\\moyennés};\draw[gris,line width=.4pt](3.88,2.2)--(3.62,1.45);
 \end{tikzpicture}\end{minipage}\hfill
 \begin{minipage}[c]{96mm}
-\textbf{Milieu continu} : la matière remplit tout l'espace qu'elle occupe.
+{\RaggedRight\textbf{Milieu continu} : la matière remplit tout l'espace qu'elle occupe.\par}
 \begin{etapes}
 \item Les trous \textbf{gros et visibles} : on les traite comme tels, ce sont des \textbf{bords} (lumen d'un vaisseau, bronche).
 \item Les trous \textbf{petits et invisibles} font partie de la matière : ils sont moyennés dans ses propriétés.
 \item Le « point » devient un petit cube de taille $d$ : le \textbf{volume élémentaire représentatif} (VER).
-\item $d \ll L$ : à l'échelle de l'organe, le cube est un point.\\ $d \gg \ell$ : il contient beaucoup de cellules, il paraît homogène.
-\[\cadre{\ell \ll d \ll L}\]
 \end{etapes}
 \end{minipage}
+\begin{etapes}[beginpenalty=0,start=4]
+\item $d \ll L$ : vu de l'organe, le cube est un point ; $\ d \gg \ell$ : il contient beaucoup de cellules et paraît homogène.
+\[\cadre{\ell \ll d \ll L}\]
+\end{etapes}
 \end{pasapas}
 
-\ecran{1}{2 · Échelles}{Le cœur : organe, faisceaux, cellules}\textbf{Exemple : le muscle cardiaque.} L'organe mesure quelques centimètres ($L$), un faisceau de fibres environ 200 µm ($d$), une cellule environ 10 µm ($\ell$) : $10\ \text{µm} \ll 200\ \text{µm} \ll 1\ \text{cm}$. Un faisceau est un bon candidat pour le VER.
+\ecran{1}{2 · Échelles}{Le cœur : organe, faisceaux, cellules}\textbf{Exemple : le muscle cardiaque.} L'organe mesure quelques centimètres ($L$), un faisceau de fibres environ 200~µm ($d$), une cellule environ 10~µm ($\ell$) : $10\ \text{µm} \ll 200\ \text{µm} \ll 1\ \text{cm}$. Un faisceau est un bon candidat pour le VER.
 
 \begin{fig}
-\begin{minipage}[b]{40mm}\centering\includegraphics[height=38mm]{figures/site/coeur-paroi.jpg}\\[2pt]{\sffamily\footnotesize organe, $L\sim$ cm}\end{minipage}\hfill\raisebox{18mm}{$\longrightarrow$}\hfill
-\begin{minipage}[b]{54mm}\centering\includegraphics[width=\linewidth]{figures/site/coeur-faisceaux.pdf}\\[2pt]{\sffamily\footnotesize faisceaux, $d\sim 200$ µm}\end{minipage}\hfill\raisebox{18mm}{$\longrightarrow$}\hfill
-\begin{minipage}[b]{36mm}\centering\includegraphics[height=38mm]{figures/site/coeur-cardiomyocytes.pdf}\\[2pt]{\sffamily\footnotesize cellules, $\ell\sim 10$ µm}\end{minipage}
-\caption{Les trois échelles du myocarde. \credit{Blausen.com staff, 2014 (CC BY 3.0), passée en gris ; images de synthèse d'après Kanzaki et al., Circulation, 2010.}}
+\begin{minipage}[b]{40mm}\centering\includegraphics[height=38mm]{figures/site/coeur-paroi.jpg}\\[2pt]{\sffamily\footnotesize organe, $L\sim$~cm}\end{minipage}\hfill\raisebox{18mm}{$\longrightarrow$}\hfill
+\begin{minipage}[b]{54mm}\centering\includegraphics[width=\linewidth]{figures/site/coeur-faisceaux.pdf}\\[2pt]{\sffamily\footnotesize faisceaux, $d\sim 200$~µm}\end{minipage}\hfill\raisebox{18mm}{$\longrightarrow$}\hfill
+\begin{minipage}[b]{36mm}\centering\includegraphics[height=38mm]{figures/site/coeur-cardiomyocytes.pdf}\\[2pt]{\sffamily\footnotesize cellules, $\ell\sim 10$~µm}\end{minipage}
+\caption{Les trois échelles du myocarde. \credit{Blausen.com staff, 2014 (CC BY 3.0) ; images de synthèse d'après Kanzaki et al., Circulation, 2010.}}
 \end{fig}
 
 \begin{attention}[Dans les tissus, les échelles sont rarement bien séparées]
@@ -150,7 +152,7 @@ Il existe souvent des échelles intermédiaires (faisceaux, couches). On fait av
 \begin{cas}{l'artère, à quelle échelle ?}
 \begin{itemize}
 \item Le \textbf{lumen} (quelques millimètres à quelques centimètres) est un trou visible : un \textbf{bord}, sur lequel le sang exerce une pression.
-\item La \textbf{paroi} ($\sim 1$ mm) a trois couches : intima, média, adventice. À l'échelle de l'artère, un seul milieu continu suffit ; pour savoir comment les couches se partagent l'effort, il en faut trois.
+\item La \textbf{paroi} ($\sim 1$~mm) a trois couches : intima, média, adventice. À l'échelle de l'artère, un seul milieu continu suffit ; pour savoir comment les couches se partagent l'effort, il en faut trois.
 \item Dans chaque couche, cellules musculaires, élastine et collagène sont \textbf{moyennés} : c'est ce qui donne la courbe en J et l'anisotropie.
 \end{itemize}
 \end{cas}
@@ -159,7 +161,7 @@ Il existe souvent des échelles intermédiaires (faisceaux, couches). On fait av
 \begin{choix}\item Oui, comme tous les vides du tissu.\item Non : c'est un bord, avec ses conditions aux limites.\item Cela dépend de la loi de comportement.\end{choix}
 
 % ===========================================================================
-\place{60mm}\partie{À retenir et réponses}
+\partie[52mm]{À retenir et réponses}
 \begin{essentiel}[À retenir]
 \begin{itemize}
 \item Le « point » d'un milieu continu est un \textbf{VER} : $\ell \ll d \ll L$. Un trou visible est un \textbf{bord}.
@@ -168,7 +170,7 @@ Il existe souvent des échelles intermédiaires (faisceaux, couches). On fait av
 \end{itemize}
 \end{essentiel}
 
-\begin{reponses}
+\begin{reponses}[1]
 \reponse{1}{\textbf{Non, c'est un bord.} On ne moyenne que ce qui est petit devant le VER. Une cavité, un lumen, un canal sont des bords du domaine.}
 \end{reponses}
 \notes

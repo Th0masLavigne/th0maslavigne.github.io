@@ -123,11 +123,11 @@ Versions to print or annotate.
 
 :::: {.telecharger}
 ::: {}
-**The course**
+**The course notes**
 
 [Complete course](../pdf/mecencli-en-cours-complet.pdf)
 
-Chapters 1 to 7, mathematical tools and glossary.
+The whole course in seven chapters: diagrams, calculations step by step, six solved exercises.
 :::
 ::: {}
 **The exercises**

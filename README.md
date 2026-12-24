@@ -10,7 +10,7 @@ quarto preview          # live preview while editing (http://localhost:XXXX)
 quarto render           # full build into docs/ (not committed)
 ```
 
-The PDFs of the MECENCLI course are made by the Action too: the French course notes with LaTeX (`teaching/mecencli/poly/README.md`),
+The PDFs of the MECENCLI course are made by the Action too: the course notes with LaTeX (`teaching/mecencli/poly/README.md`),
 the others with Chrome (`teaching/mecencli/tools/export_pdf.py`, see `teaching/mecencli/README.md`).
 
 Most updates only touch **one data file** — no HTML, no CSS:
