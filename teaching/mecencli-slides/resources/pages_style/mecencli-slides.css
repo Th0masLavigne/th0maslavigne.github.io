@@ -412,10 +412,11 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 @media (max-width: 1100px), (max-height: 620px) {
   .reveal .footer { display: none !important; }
   .reveal .slide-logo { display: none !important; }   /* fixed size: it covered the figures */
-  .reveal .slides-nav { left: 48px; bottom: 6px; gap: 6px; }
+  .reveal .slides-nav { left: 58px; bottom: 6px; gap: 6px; }
   .reveal:has(section.quarto-title-block.present) .slides-nav { top: 6px; }
   .reveal .retour-cours { padding: 0; width: 32px; height: 32px; justify-content: center; }
   .reveal .retour-cours .label { display: none; }
+  .reveal .retour-cours.pdf-deck { width: auto; padding: 0 12px; gap: 5px; font-size: 13px; }   /* words, not an icon */
   .reveal .slides-nav .lang-switch { font-size: 13px; }
   .reveal .slides-nav .lang-switch > a, .reveal .slides-nav .lang-switch > span { padding: 4px 8px; }
   .reveal .slides-nav .lang-switch svg { display: none; }
@@ -478,3 +479,9 @@ html.reveal-print.print-pdf .reveal .pdf-page > section.slide.scrollable .mw { z
 html.reveal-print.print-pdf .reveal :is(.td-row, .mw-btns, .mw-hint) { display: none !important; }
 html.reveal-print.print-pdf .reveal .fin-seance a { color: inherit; }
 html.reveal-print.print-pdf .slide-number-pdf { display: block !important; left: auto; right: 40px; bottom: 26px; width: auto; }
+/* no blurred shadow: Chrome prints it as a grey picture around the box. A thin border shows the box instead. */
+@media print {
+  .reveal *, .reveal *::before, .reveal *::after { box-shadow: none !important; text-shadow: none !important; }
+  .reveal .mw svg * { filter: none !important; }
+  .reveal :is(.recap > div, .carte-photo, .vm-etat, .sym-cartes figure) { border-right: 1px solid #d5dcea; border-bottom: 1px solid #d5dcea; border-left: 1px solid #d5dcea; }
+}

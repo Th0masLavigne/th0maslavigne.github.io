@@ -129,6 +129,9 @@
   // SVG output: the double underlines of the tensors are drawn by MathJax itself
   // (the HTML output misplaced them in some browsers, e.g. Safari)
   MathJax.Hub.Config({ menuSettings: { renderer: "SVG" }, SVG: { font: "TeX", blacker: 0 } });
+  // no quick draft of the formulas before the final one: it failed (« Math Processing Error ») when
+  // reveal.js moved the slide at the same time, mostly in the print view (PDF export)
+  MathJax.Hub.Config({ "fast-preview": { disabled: true } });
   MathJax.Hub.Config({ TeX: { Macros: {
     vect: ["\\vec{#1}", 1], tens: ["\\underline{\\underline{#1}}", 1], Id: "\\underline{\\underline{1}}",
     trans: ["{}^{t}\\mkern2mu #1", 1], grad: "\\nabla", dive: "\\operatorname{div}", tr: "\\operatorname{tr}"
@@ -1313,23 +1316,21 @@
         sw.appendChild(el);
       });
       if (deck) nav.appendChild(sw);
-      // PDF of the deck, made when the site is published (../mecencli/tools/export_pdf.py);
-      // without it (local preview), the print view of the deck opens (then: Print → Save as PDF)
+      // PDF of the deck, made when the site is published (../mecencli/tools/export_pdf.py). On a phone or
+      // a tablet it opens in a new tab (the downloaded file was hard to find), elsewhere it is downloaded.
+      // Without it (local preview), the button opens the print view of the deck (then: Print → Save as PDF)
       if (deck) {
         var pdf = document.createElement("a");
         pdf.className = "retour-cours pdf-deck";
         pdf.href = path.replace(/mecencli-slides\/.*$/, "mecencli/pdf/mecencli-" + (isEn ? "en-" : "") + deck + ".pdf");
-        pdf.setAttribute("download", "");
+        if (window.matchMedia && matchMedia("(pointer: coarse)").matches) pdf.target = "_blank";
+        else pdf.setAttribute("download", "");
         pdf.textContent = "PDF";
-        pdf.title = isEn ? "Download these slides as a PDF" : "Télécharger ce diaporama en PDF";
-        pdf.addEventListener("click", function (e) {
-          if (pdf.dataset.ok) return;
-          e.preventDefault();
-          fetch(pdf.href, { method: "HEAD" }).then(function (r) {
-            if (!r.ok) throw 0;
-            pdf.dataset.ok = "1"; pdf.click();
-          }).catch(function () { window.open(path + "?print-pdf"); });
-        });
+        pdf.title = isEn ? "These slides as a PDF" : "Ce diaporama en PDF";
+        fetch(pdf.href, { method: "HEAD" }).then(function (r) {
+          if (r.ok) return;
+          pdf.removeAttribute("download"); pdf.target = "_blank"; pdf.href = path + "?print-pdf";
+        }).catch(function () { /* offline: keep the link */ });
         nav.appendChild(pdf);
       }
       (document.querySelector(".reveal") || document.body).appendChild(nav);
