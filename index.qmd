@@ -1,6 +1,6 @@
 ---
 title: "Thomas Lavigne, PhD"
-pagetitle: "Thomas Lavigne, PhD — Biomechanics & Computational Modeling"
+pagetitle: "Thomas Lavigne, PhD"
 toc: false
 title-block-style: none
 page-layout: custom

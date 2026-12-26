@@ -20,7 +20,7 @@ project:
 website:
   title: "Thomas Lavigne, PhD"
   site-url: https://th0maslavigne.github.io/
-  description: "Thomas Lavigne, PhD in biomechanics (biomécanique), specialized in vascular mechanics, poromechanics, hydrogels, and numerical simulation (fenics and fenicsx). Personal research webpage presenting projects in FEniCSx, Gmsh, porous media modeling, publications, CV, and post-doctoral work at ENS Paris-Saclay, I2M Bordeaux, Université du Luxembourg, LMS Polytechnique, and the IBHGC laboratory at ENSAM Paris."
+  description: "Thomas Lavigne, PhD in biomechanics (biomécanique), specialized in biomechanics, poromechanics, hydrogels, and numerical simulation (fenics and fenicsx). Personal research webpage presenting projects in FEniCSx, Gmsh, porous media modeling, publications, CV, and post-doctoral work at ENS Paris-Saclay, I2M Bordeaux, Université du Luxembourg, LMS Polytechnique, and the IBHGC laboratory at ENSAM Paris."
   image: resources/images/profile/profile_1200.jpg
   favicon: resources/images/profile/favicon.png
   open-graph: true
