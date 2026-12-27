@@ -7,7 +7,7 @@ page-layout: full
 <!-- One `repo-card` per repository: copy a block (from ::: {.repo-card} to :::) to add one. -->
 
 ::: {.page-intro}
-All the codes, anonymized *in vivo* data (GDPR-compliant) and tutorials of my work are publicly released. These resources initiated international collaborations (Univ. Leeds, IMT Atlantique).
+Codes, anonymized *in vivo* data (GDPR-compliant) and tutorials of my work which are publicly released.
 :::
 
 ## {{< iconify fa6-solid:cubes >}} Library {.section-heading}
@@ -72,7 +72,7 @@ Poromechanical model of *in vivo* human skin during extension tests.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/Porous_media_Generation){.btn .btn-outline-primary .btn-sm}
-[Related preprint](publications.qmd#pub_synthetic_2025){.btn .btn-outline-secondary .btn-sm}
+[Related preprint](https://doi.org/10.48550/arXiv.2502.14518){.btn .btn-outline-secondary .btn-sm}
 :::
 :::
 

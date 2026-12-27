@@ -93,6 +93,10 @@ Co-authored the physics preparatory book *Oraux corrigés et commentés de Physi
 
 The book provides physics problems, detailed corrections, and methodological comments to help students prepare for highly competitive entrance exams to prestigious French "Grandes Écoles" (X, ENS, CentraleSupélec, Mines-Ponts).
 
+::: {.pic-credit}
+Cover: © Éditions Ellipses.
+:::
+
 ::: {.btn-row}
 [View the book {{< iconify fa-solid:arrow-right >}}](https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche){.btn .btn-outline-primary .btn-sm}
 :::

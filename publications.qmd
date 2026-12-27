@@ -31,16 +31,11 @@ M. Abbad Andaloussi. [EspaceNet](https://worldwide.espacenet.com/publicationDeta
 
 
 
-## {{< iconify fa6-regular:pen-to-square >}} Current and Recent Work {.section-heading}
+## {{< iconify fa6-regular:pen-to-square >}} Current and Recent Work {#current-and-recent-work .section-heading}
 
 I am currently actively developing or collaborating on several exciting research avenues that are in preparation for submission and publication:
 
 :::::: {.wip-grid}
-
-::: {.wip-card}
-#### {{< iconify fa6-solid:brain >}} Brain Mechanics
-**Cortical Folding & DVC:** Quantifying brain tissue strain and simulating fetal cortical folding using advanced Digital Volume Correlation (DVC) and complex contact mechanics. Lead: M. Abbad Andaloussi and A. Kerachni.
-:::
 
 ::: {.wip-card}
 #### {{< iconify fa6-solid:dna >}} Cellular Hydrogels
@@ -50,6 +45,12 @@ I am currently actively developing or collaborating on several exciting research
 ::: {.wip-card}
 #### {{< iconify fa6-solid:water >}} Porous Liquids
 **Viscous Matrices:** Developing and implementing novel computational frameworks to model poromechanical systems where the "matrix" itself behaves as a highly viscous fluid. Collaboration with G. Sciumè.
+:::
+
+
+::: {.wip-card}
+#### {{< iconify fa6-solid:brain >}} Brain Mechanics
+**Cortical Folding & DVC:** Quantifying brain tissue strain and simulating fetal cortical folding using advanced Digital Volume Correlation (DVC) and complex contact mechanics. Lead: M. Abbad Andaloussi and A. Kerachni.
 :::
 
 ::::::
@@ -65,9 +66,12 @@ Material presenting my PhD research to a broader public.
 ::: {.btn-row}
 [{{< iconify fa6-solid:person-chalkboard >}} Lay slides](resources/documents/phd/Lavigne_tarrach_template_ppt_split.pdf){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:file-lines >}} Lay summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-regular:newspaper >}} Uni.lu story](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-brands:youtube >}} Short video](https://www.youtube.com/shorts/sIZ6D4cih04){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:film >}} Legato Team news](https://legato-research.stephane-bordas.chatgpt.site/news){.btn .btn-outline-primary .btn-sm}
 :::
 
-### Articles in Eduscol [French]
+### Articles in Eduscol [French] {#articles-in-eduscol-french}
 
 ::::: {.outreach-card}
 ::: {.card-media .contain}
@@ -77,6 +81,10 @@ Material presenting my PhD research to a broader public.
 #### Caractérisation mécanique d'un tissu mou : le muscle passif
 
 This resource aims to present the scientific approach in biomechanics for modeling a soft tissue, namely muscle, at the macroscopic scale subjected to external loading (tension/compression). It was designed to complement the resource "Introduction to Biomechanics," which covers several important points of this discipline. The present resource is based on research work conducted during the authors' master's degree in biomechanics.
+
+::: {.pic-credit}
+Picture: Hill-type muscle model of the neck on a numerical dummy, Fig. 6 of the resource (T. Lavigne, B. Sauty, S. Laporte, 2022).
+:::
 
 ::: {.btn-row}
 [Read on Eduscol {{< iconify fa-solid:arrow-right >}}](https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/caracterisation-mecanique-dun-tissu-mou-le-muscle-passif){.btn .btn-outline-primary .btn-sm}
@@ -92,6 +100,10 @@ This resource aims to present the scientific approach in biomechanics for modeli
 #### Introduction à la Biomécanique
 
 Biomechanics, in its commonly accepted definition, consists of applying the tools, methods, and principles of mechanics to biological tissues and organs and their associated medical problems. It is an ancient discipline, studied since antiquity, but it became established as a distinct field in its own right during the 1960s and 1970s. This resource aims to present the main challenges, their associated analyses and measurement tools, and their clinical applications.
+
+::: {.pic-credit}
+Picture: G. A. Borelli, *De Motu Animalium*, *Tabula Quarta* (17th century, public domain).
+:::
 
 ::: {.btn-row}
 [Read on Eduscol {{< iconify fa-solid:arrow-right >}}](https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/introduction-a-la-biomecanique){.btn .btn-outline-primary .btn-sm}

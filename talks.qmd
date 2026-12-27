@@ -12,7 +12,7 @@ listing:
 ---
 
 ::: {.page-intro}
-A selection of conference talks, symposium presentations and co-organised events. Upcoming talks are listed first and move to *Past* automatically once their date is over.
+A selection of conference talks, symposium presentations and co-organised events. 
 :::
 
 ::: {#talks-list}
