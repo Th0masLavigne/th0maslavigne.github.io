@@ -150,7 +150,7 @@ I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laborato
 
 -   **CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.
 -   **Development lead of [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft)**, a finite element library for soft, biological and porous materials (>95% test coverage, Sphinx docs, Docker/Spack, MPI).
--   **Post-doc at [I2M Bordeaux](https://www.bdx-poromechanics.com/involved-persons.html), ANR MATISSE (09–11/2025):** porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.
+-   **Post-doc at I2M Bordeaux with [G. Sciumè](https://gsciume.weebly.com/), ANR MATISSE (09–11/2025):** porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.
 -   **At LMS:** co-organiser of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) and of internal Git training sessions; collaborations with LadHyX and SAINBIOSE.
 
 ::: {.btn-row}
@@ -263,7 +263,7 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
 ::::: {.info-card .reveal}
 ### Collaborations, Teaching & Mentoring
 
-Based at the [LMS](https://softtissuemechanix.github.io/home.html), I work with several teams, many of them met during my PhD and my first post-doc: the [Legato Team](https://legato-research.stephane-bordas.chatgpt.site) (Luxembourg), the [IBHGC](https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp) (Paris) and the [I2M Porous Modelling team](https://www.bdx-poromechanics.com/involved-persons.html) (Bordeaux). My current and past collaborations include:
+Based at the [LMS](https://softtissuemechanix.github.io/home.html), I work with several teams, many of them met during my PhD and my first post-doc: the [Legato Team](https://legato-research.stephane-bordas.chatgpt.site) (Luxembourg), the [IBHGC](https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp) (Paris) and the [I2M Porous Modelling team](https://gsciume.weebly.com/) (Bordeaux). My current and past collaborations include:
 
 -   **Hydrogels** embedded with contractile cells (LadHyX, SAINBIOSE)
 -   **Cornea** and refractive surgery (LMS)
