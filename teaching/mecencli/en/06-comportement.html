@@ -1571,6 +1571,8 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
     document.querySelectorAll('.news-app').forEach(initTimeline);
     var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
     var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    // "PhD" stays as it is when a browser translates the page (Google writes "docteur en philosophie")
+    document.querySelectorAll('.navbar-brand, .navbar-title').forEach(function (el) { el.setAttribute('translate', 'no'); el.classList.add('notranslate'); });
     window.stmReveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

@@ -510,7 +510,7 @@ window.Quarto = {
     <img class="stm-hero-avatar" src="resources/images/profile/avatar_480.jpg" alt="Portrait of Thomas Lavigne">
     <div>
       <p class="stm-kicker">Post-doctoral researcher · LMS · CNRS · École polytechnique · IP Paris</p>
-      <h1>Thomas Lavigne,<span class="phd"> PhD</span></h1>
+      <h1 class="notranslate" translate="no">Thomas Lavigne,<span class="phd"> PhD</span></h1>
       <p class="stm-tagline">Researcher in biomechanics &amp; computational modelling, specialising in poromechanics and multiscale modelling of soft biological tissues.</p>
       <div class="stm-hero-links">
         <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm" aria-label="ORCID" title="ORCID"><iconify-icon icon="fa-brands:orcid"></iconify-icon><span class="lbl"> ORCID</span></a>
@@ -1181,6 +1181,8 @@ Generated and meshed automatically to compute their permeability.
     document.querySelectorAll('.news-app').forEach(initTimeline);
     var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
     var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    // "PhD" stays as it is when a browser translates the page (Google writes "docteur en philosophie")
+    document.querySelectorAll('.navbar-brand, .navbar-title').forEach(function (el) { el.setAttribute('translate', 'no'); el.classList.add('notranslate'); });
     window.stmReveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
