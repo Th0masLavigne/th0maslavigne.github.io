@@ -60,7 +60,7 @@ format:
     <div>
       <p class="stm-kicker">Post-doctoral researcher · LMS · CNRS · École polytechnique · IP Paris</p>
       <h1>Thomas Lavigne,<span class="phd"> PhD</span></h1>
-      <p class="stm-tagline">Researcher in biomechanics &amp; computational modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.</p>
+      <p class="stm-tagline">Researcher in biomechanics &amp; computational modelling, specialising in poromechanics and multiscale modelling of soft biological tissues.</p>
       <div class="stm-hero-links">
         <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm" aria-label="ORCID" title="ORCID"><iconify-icon icon="fa-brands:orcid"></iconify-icon><span class="lbl"> ORCID</span></a>
         <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ" class="btn btn-sm" aria-label="Scholar" title="Scholar"><iconify-icon icon="fa6-brands:google-scholar"></iconify-icon><span class="lbl"> Scholar</span></a>
@@ -85,7 +85,7 @@ format:
 
 [Welcome!]{.h2 .d-block .stm-welcome}
 
-I mainly study the mechanics of **soft biological tissues under large transformations**: how they deform, let fluids flow through them, grow and contract. More specifically, I develop poromechanical models to understand the behavior of these materials under complex loading conditions. I combine theory, experiments, full-field measurements and numerical simulation, and I share the resulting data and codes (FEniCS/FEniCSx) as open source materials.
+I mainly study the mechanics of **soft biological tissues under large transformations**: how they deform, let fluids flow through them, grow and contract. More specifically, I develop poromechanical models to understand the behaviour of these materials under complex loading conditions. I combine theory, experiments, full-field measurements and numerical simulation, and I share the resulting data and codes (FEniCS/FEniCSx) as open source materials.
 
 This work serves concrete health questions:
 
@@ -151,7 +151,7 @@ I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laborato
 -   **CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.
 -   **Development lead of [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft)**, a finite element library for soft, biological and porous materials (>95% test coverage, Sphinx docs, Docker/Spack, MPI).
 -   **Post-doc at [I2M Bordeaux](https://www.bdx-poromechanics.com/involved-persons.html), ANR MATISSE (09–11/2025):** porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.
--   **At LMS:** co-organiser of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) and of internal Git trainings; collaborations with LadHyX and SAINBIOSE.
+-   **At LMS:** co-organiser of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) and of internal Git training sessions; collaborations with LadHyX and SAINBIOSE.
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:users >}} LMS group website](https://softtissuemechanix.github.io/home.html){.btn .btn-outline-primary .btn-sm}
@@ -165,7 +165,7 @@ I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laborato
 ::::: {.info-card}
 ### 🎓 The PhD Journey
 
-Former *normalien* of **ENS Paris-Saclay**, I earned a **dual doctoral degree** through a co-tutelle PhD (2022–2025) between **Arts et Métiers (ENSAM)** and the **Université du Luxembourg**, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).
+Former *normalien* of **ENS Paris-Saclay**, I earned a **dual doctoral degree** through a cotutelle PhD (2022–2025) between **Arts et Métiers (ENSAM)** and the **Université du Luxembourg**, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).
 
 My thesis, *Biomechanical response of human skin: a hierarchical porous media framework*, links the mechanical loading of human skin to its micro-circulation — combining theory, an *in vivo* campaign and open-source FEniCSx simulations to better understand pressure ulcers.
 
@@ -178,7 +178,7 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:book >}} Manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Defense slides](resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Defence slides](resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:file-lines >}} Lay abstract](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:person-chalkboard >}} Lay slides](resources/documents/phd/Lavigne_tarrach_split.pdf){.btn .btn-outline-primary .btn-sm}
 :::
@@ -205,10 +205,10 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
 <script>
   /* ---- Map data: add / remove places here ---------------------------- */
   var labs = [   // blue markers
-    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-Doc (current)" },
-    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (co-tutelle) / Internship" },
-    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-Doc / PhD (co-tutelle) / Internship" },
-    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (co-tutelle) / Internship" },
+    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-doc (current)" },
+    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (cotutelle) / Internship" },
+    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-doc / PhD (cotutelle) / Internship" },
+    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (cotutelle) / Internship" },
     { name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
     { name: "IMT Atlantique (Brest)", coords: [48.3590, -4.5700], type: "Collab (Brain)" },
     { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },

@@ -10,7 +10,7 @@ banner-fit: contain
 thumb-position: "50% 68%"
 ---
 
-Following my graduation in Luxembourg last December, I was honored to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my **cotutelle journey** between the University of Luxembourg and **Arts et Métiers (ENSAM Paris)**, in collaboration with I2M Bordeaux.
+Following my graduation in Luxembourg last December, I was honoured to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my **cotutelle journey** between the University of Luxembourg and **Arts et Métiers (ENSAM Paris)**, in collaboration with I2M Bordeaux.
 
 Navigating a joint PhD across borders was a challenging but incredibly rewarding experience, allowing me to bridge two academic cultures. This ceremony was the perfect way to celebrate the 'French side' of my research on skin biomechanics alongside the colleagues and friends who made this journey possible.
 

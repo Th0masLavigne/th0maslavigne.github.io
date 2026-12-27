@@ -14,7 +14,7 @@ The University of Luxembourg published a story on my PhD: [How a digital sponge 
 
 **What comes next.** Clinical studies are needed before such a model can guide care. The aim is to warn caregivers that a patient should be turned before the tissue is damaged.
 
-This work received the [Rolf Tarrach Award 2026](../RolfTarrach/index.qmd). All the codes, tutorials and anonymized data are [open](../../../software.qmd). Many thanks to the communication team of the University and to the Legato Team!
+This work received the [Rolf Tarrach Award 2026](../RolfTarrach/index.qmd). All the codes, tutorials and anonymised data are [open](../../../software.qmd). Many thanks to the communication team of the University and to the Legato Team!
 
 ::: {.btn-row}
 [{{< iconify fa6-regular:newspaper >}} Uni.lu story](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-primary .btn-sm}

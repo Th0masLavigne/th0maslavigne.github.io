@@ -47,7 +47,7 @@
   location: "Lausanne, Switzerland"
   category: "Conference"
   website: "https://www.epuap.org/"
-  title: "Poro-elasticity to capture the time-dependent mechanical behavior of in vivo human skin during an extension test"
+  title: "Poro-elasticity to capture the time-dependent mechanical behaviour of in vivo human skin during an extension test"
   authors: "T. Lavigne, et al."
   code:
     - "https://github.com/Th0masLavigne/Skin_porous_modelling.git"

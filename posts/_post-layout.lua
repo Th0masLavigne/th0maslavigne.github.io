@@ -5,6 +5,12 @@ function Pandoc(doc)
   local m = doc.meta
   local blocks = {}
 
+  -- 0. the short description is for the news page and search engines only: not repeated above the full text
+  if m.description then
+    m["description-meta"] = m["description-meta"] or str(m.description)
+    m.description = nil
+  end
+
   -- 1. picture banner from `image:`
   if m.image and str(m.banner) ~= "false" then
     local fit = str(m["banner-fit"]) or "cover"

@@ -132,8 +132,8 @@ All buttons share one style. In Markdown:
 - `.btn-primary` = filled (main action), `.btn-outline-primary` = outlined, `.btn-outline-secondary` = discreet.
 - Icons: any name from <https://icon-sets.iconify.design> (`fa6-solid:…`, `ion:…`, `simple-icons:…`).
 - External links open in a new tab automatically (`link-external-newwindow` in `_quarto.yml`).
-- For an e-mail button with an icon, write the link in HTML
-  (`<a href="mailto:…" class="btn btn-primary btn-sm">…</a>`): Quarto's e-mail obfuscation breaks
+- For an email button with an icon, write the link in HTML
+  (`<a href="mailto:…" class="btn btn-primary btn-sm">…</a>`): Quarto's email obfuscation breaks
   icons inside Markdown `mailto:` links.
 
 ## Where the code lives

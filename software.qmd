@@ -7,7 +7,7 @@ page-layout: full
 <!-- One `repo-card` per repository: copy a block (from ::: {.repo-card} to :::) to add one. -->
 
 ::: {.page-intro}
-Codes, anonymized *in vivo* data (GDPR-compliant) and tutorials of my work which are publicly released.
+Codes, anonymised *in vivo* data (GDPR-compliant) and tutorials of my work which are publicly released.
 :::
 
 ## {{< iconify fa6-solid:cubes >}} Library {.section-heading}
@@ -38,7 +38,7 @@ Tutorials for installing and using FEniCSx and Gmsh: local installation, Docker,
 
 ::: {.repo-card .reveal}
 #### {{< iconify ion:logo-github >}} Dolfinx_Porous_Media
-Single and bi-compartment poro-elastic models of perfused soft tissues in FEniCSx (DOLFINx): companion code of the tutorial paper.
+Single and bi-compartment poroelastic models of perfused soft tissues in FEniCSx (DOLFINx): companion code of the tutorial paper.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/Dolfinx_Porous_Media){.btn .btn-outline-primary .btn-sm}
@@ -48,7 +48,7 @@ Single and bi-compartment poro-elastic models of perfused soft tissues in FEniCS
 
 ::: {.repo-card .reveal}
 #### {{< iconify ion:logo-github >}} 2-compartment-poromechanical-and-LDF-measurement
-Bi-compartment poromechanical model of human skin micro-circulation, with anonymized Laser Doppler Flowmetry data.
+Bi-compartment poromechanical model of human skin micro-circulation, with anonymised Laser Doppler Flowmetry data.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement){.btn .btn-outline-primary .btn-sm}

@@ -1,15 +1,15 @@
 ---
-title: "PhD Defense: Biomechanical Response of Human Skin"
-description: "Successfully defended my thesis on hierarchical poromechanical modeling of skin micro-circulation."
+title: "PhD Defence: Biomechanical Response of Human Skin"
+description: "Successfully defended my thesis on hierarchical poromechanical modelling of skin micro-circulation."
 date: "2025-06-24"
 categories: ["Award"]
 image: "defense3.jpg"
-caption: "PhD defense, 24 June 2025."
+caption: "PhD defence, 24 June 2025."
 ---
 
-I successfully defended my PhD thesis entitled **'Biomechanical Response of Human Skin: a Hierarchical Porous Media Framework'**. This work explored a novel two-compartment porous model to capture the interaction between tissue mechanics and microcirculatory response.
+I successfully defended my PhD thesis entitled **'Biomechanical Response of Human Skin: a Hierarchical Porous Media Framework'**. This work explored a novel two-compartment porous model to capture the interaction between tissue mechanics and micro-circulatory response.
 
-I am deeply grateful to my supervisors—Stéphane Bordas, Pierre-Yves Rohan, and Giuseppe Sciumè—and the distinguished jury (Yohan Payan, Stéphane Avril, Silvia Budday, and others) for the rich discussions. This defense marks the transition from doctoral candidate to postdoctoral researcher. On to the next chapter in computational biomechanics!
+I am deeply grateful to my supervisors—Stéphane Bordas, Pierre-Yves Rohan, and Giuseppe Sciumè—and the distinguished jury (Yohan Payan, Stéphane Avril, Silvia Budday, and others) for the rich discussions. This defence marks the transition from doctoral candidate to post-doctoral researcher. On to the next chapter in computational biomechanics!
 
 None of this would have been possible without the support of many incredible people. A heartfelt thank you to:
 
@@ -21,5 +21,5 @@ None of this would have been possible without the support of many incredible peo
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:book >}} Full manuscript](/resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Defense slides](/resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Defence slides](/resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
 :::

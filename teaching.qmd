@@ -21,7 +21,7 @@ My teaching project covers continuum mechanics, the finite element method and bi
 -   **Lohitz Martinez De Marañon (L3, LMS, 2026):** computational modelling of an indented hydrogel — meshing and hyperelastic parameter identification compared with hydrogel indentation tests.
 -   **Gaspard Deremble (L3, École polytechnique Bachelor, LMS, 2025–26):** computational modelling of the cornea — advanced meshing and hyperelastic parameter gradient compared with corneal inflation tests.
 -   **Parsa Namazian (M1, LMS, 2025–26):** poromechanics of hydrogels — cell realignment during contraction.
--   **Matthieu Lacour (M2, I2M, 2024):** co-supervision of his M2 internship on micro-fluidic chip design; computational mentoring (FEniCS) during his PhD since 2025.
+-   **Matthieu Lacour (M2, I2M, 2024):** co-supervision of his M2 internship on microfluidic chip design; computational mentoring (FEniCS) during his PhD since 2025.
 -   **Laura Liquette (contract researcher, I2M):** computational support for FEniCS-based finite element modelling.
 -   Training of students in collaborative development (Git issues/branches, code review, testing, documentation).
 :::
@@ -124,7 +124,7 @@ Conducted weekly oral examinations in Physics, Chemistry, and Engineering Scienc
 
 Designed comprehensive open-source Jupyter notebooks and tutorials teaching the use of **FEniCSx** and **GMSH** for finite element modelling. The course covers local installation, Docker deployment, and using Spack for High-Performance Computing (HPC) environments.
 
--   Co-organizer & animator of the **FEniCSx–Gmsh Training Symposium** (I2M Bordeaux, September 2024).
+-   Co-organiser & animator of the **FEniCSx–Gmsh Training Symposium** (I2M Bordeaux, September 2024).
 -   Co-animator of the **Git Training** workshop (LMS, 2026).
 
 ::: {.btn-row}

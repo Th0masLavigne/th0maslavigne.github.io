@@ -51,7 +51,7 @@
   alt: "Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy"
   fit: "contain"
   chip: "LMS · Soft Tissue Biomechanics"
-  text: "Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package."
+  text: "Poroviscoelasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package."
   link: "https://softtissuemechanix.github.io/research.html#others"
   link-text: "See the group's research"
   credit: "Illustration: LMS, Soft Tissue Biomechanics group"

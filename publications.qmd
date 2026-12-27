@@ -39,7 +39,7 @@ I am currently actively developing or collaborating on several exciting research
 
 ::: {.wip-card}
 #### {{< iconify fa6-solid:dna >}} Cellular Hydrogels
-**Force & Remodeling:** Investigating the active mechanics of smooth muscle cells, specifically focusing on how they exert force and dynamically remodel their surrounding collagen network. Paper in preparation with J.-M. Allain: *A poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells: theory, finite element implementation, and the role of the mechanical constraint*.
+**Force & Remodelling:** Investigating the active mechanics of smooth muscle cells, specifically focusing on how they exert force and dynamically remodel their surrounding collagen network. Paper in preparation with J.-M. Allain: *A poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells: theory, finite element implementation, and the role of the mechanical constraint*.
 :::
 
 ::: {.wip-card}
@@ -80,7 +80,7 @@ Material presenting my PhD research to a broader public.
 ::: {.card-text}
 #### Caractérisation mécanique d'un tissu mou : le muscle passif
 
-This resource aims to present the scientific approach in biomechanics for modeling a soft tissue, namely muscle, at the macroscopic scale subjected to external loading (tension/compression). It was designed to complement the resource "Introduction to Biomechanics," which covers several important points of this discipline. The present resource is based on research work conducted during the authors' master's degree in biomechanics.
+This resource aims to present the scientific approach in biomechanics for modelling a soft tissue, namely muscle, at the macroscopic scale subjected to external loading (tension/compression). It was designed to complement the resource "Introduction to Biomechanics," which covers several important points of this discipline. The present resource is based on research work conducted during the authors' master's degree in biomechanics.
 
 ::: {.pic-credit}
 Picture: Hill-type muscle model of the neck on a numerical dummy, Fig. 6 of the resource (T. Lavigne, B. Sauty, S. Laporte, 2022).
@@ -115,5 +115,5 @@ Picture: G. A. Borelli, *De Motu Animalium*, *Tabula Quarta* (17th century, publ
 
 -   **Peer reviewer:** *Journal of Biomechanics*, *Applied Mathematical Modelling*.
 -   **Event organisation:** member of the organising team of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) (LMS, since 2025); co-organiser & animator of the FEniCSx–Gmsh Training Symposium (I2M Bordeaux, September 2024); organising committee helper, CMBBE 2023 (Arts et Métiers Paris, May 2023).
--   **Reproducible research:** MOOC *"Recherche reproductible : principes méthodologiques pour une science transparente"* (Inria / FUN-MOOC); co-animator of the *Git Training* workshop (LMS, 2026). All codes and anonymized data are public — see [Software & Open Data](software.qmd).
+-   **Reproducible research:** MOOC *"Recherche reproductible : principes méthodologiques pour une science transparente"* (Inria / FUN-MOOC); co-animator of the *Git Training* workshop (LMS, 2026). All codes and anonymised data are public — see [Software & Open Data](software.qmd).
 -   **Outreach:** resources for high-school teachers and students on Eduscol (above); [LMS soft tissue biomechanics website](https://softtissuemechanix.github.io); formerly managed the Legato Team website and YouTube channel.

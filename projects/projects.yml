@@ -4,7 +4,7 @@
 #   id           : short name without spaces, used in links: projects.html#<id>
 #   title, emoji : card title and icon
 #   status       : Ongoing | Past
-#   role         : e.g. "Lead PostDoc", "Collab"
+#   role         : e.g. "Lead Post-doc", "Collab"
 #   funding      : e.g. "ANR ROSALY"        funding-url : optional link
 #   themes       : "Theme 1, Theme 2"
 #   image        : picture path from the site root (optional; without it the project is text only)
@@ -26,15 +26,15 @@
   title: "ANR Rosaly: Hydrogel Mechanics"
   emoji: "🧫"
   status: "Ongoing"
-  role: "Lead PostDoc"
+  role: "Lead Post-doc"
   funding: "ANR ROSALY"
   themes: "Aneurysm, Poromechanics"
   demo: "gel-contraction"
-  summary: "Simulation of the mechanical behavior of collagen hydrogels embedded with contractile cells for understanding aneurysms."
+  summary: "Simulation of the mechanical behaviour of collagen hydrogels embedded with contractile cells for understanding aneurysms."
   description: |
-    During my postdoctoral position, I focus on simulating the mechanical behavior of collagen hydrogels using poroelasticity models implemented in FEniCS. The core work involves using experimental data to identify the material’s mechanical properties based on its fabrication conditions.
+    During my post-doctoral position, I focus on simulating the mechanical behaviour of collagen hydrogels using poroelasticity models implemented in FEniCS. The core work involves using experimental data to identify the material’s mechanical properties based on its fabrication conditions.
 
-    A key objective is the enhancement of these models to incorporate the complex influence of contractile cells within the gel, specifically including their mechanoperception response. Further development will integrate microstructural information to accurately describe how the collagen fibers move and reorient under mechanical load.
+    A key objective is the enhancement of these models to incorporate the complex influence of contractile cells within the gel, specifically including their mechanoperception response. Further development will integrate microstructural information to accurately describe how the collagen fibres move and reorient under mechanical load.
 
     The current model is triphasic (matrix–fluid–cells), with active cell stress, cell diffusion, haptotaxis and proliferation, implemented in the open-source [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft) library. A paper on a poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells is in preparation with J.-M. Allain. Collaborations: LadHyX (Paris) and SAINBIOSE (Saint-Étienne).
   # publications: "Hydrogel"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
@@ -49,20 +49,20 @@
   demo: "cornea"
   summary: "Investigating the intricate lamellar microstructure of the healthy and pathological cornea to predict surgical responses."
   description: |
-    We investigate the intricate lamellar microstructure of the healthy and pathological cornea to predict its response to surgical interventions and degenerative diseases. Our multiscale approach combines advanced experimental testing (bulge tests, Optical Coherence Tomography, and 3D Digital Volume Correlation) with custom, microstructure-informed finite element models to characterize anisotropy, structural gradients, and active collagen remodeling.
+    We investigate the intricate lamellar microstructure of the healthy and pathological cornea to predict its response to surgical interventions and degenerative diseases. Our multiscale approach combines advanced experimental testing (bulge tests, Optical Coherence Tomography, and 3D Digital Volume Correlation) with custom, microstructure-informed finite element models to characterise anisotropy, structural gradients, and active collagen remodelling.
   # publications: "Cornea"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: matisse
   title: "ANR MATISSE: Porous Liquids & HPC"
   emoji: "💻"
   status: "Past"
-  role: "Lead PostDoc"
+  role: "Lead Post-doc"
   funding: "ANR MATISSE"
   themes: "Poromechanics"
   demo: "porous-liquid"
   summary: "Simulation of porous liquids using FEniCSx and HPC software deployment at I2M Bordeaux."
   description: |
-    I primarily focused on simulating the mechanical behavior of porous fluids (e.g., poroelastic models for fluids) using the advanced finite element software FEniCSx. In addition to leading these simulations, I provide essential computational and numerical support to four specific PhD students to help them overcome technical hurdles in their research.
+    I primarily focused on simulating the mechanical behaviour of porous fluids (e.g., poroelastic models for fluids) using the advanced finite element software FEniCSx. In addition to leading these simulations, I provide essential computational and numerical support to four specific PhD students to help them overcome technical hurdles in their research.
 
     A key institutional responsibility involves installing and configuring the FEniCSx environment on the available MCIA HPC (High-Performance Computing) cluster.
   publications: "MATISSE"
@@ -96,7 +96,7 @@
   caption-2: "Displacement of the brain between the two scans, taken 63 days apart, measured by DVC with separate properties for the tumour, the ventricles and the healthy tissue. Fig. 15 of the same article."
   summary: "Mapping the displacements and strains caused by a brain tumour from serial MRI scans."
   description: |
-    With M. Abbad Andaloussi (Univ. Luxembourg), we use Digital Volume Correlation (DVC) on serial MRI scans of a patient to measure, without any invasive procedure, how a glioblastoma displaces and strains the surrounding brain tissue. The meshes separate healthy tissue, tumour and ventricles, and the correlation is regularized mechanically.
+    With M. Abbad Andaloussi (Univ. Luxembourg), we use Digital Volume Correlation (DVC) on serial MRI scans of a patient to measure, without any invasive procedure, how a glioblastoma displaces and strains the surrounding brain tissue. The meshes separate healthy tissue, tumour and ventricles, and the correlation is regularised mechanically.
 
     This proof of concept opens the way to a quantitative follow-up of tumour growth and of the response to treatment.
   publications: "Glioblastoma"
@@ -124,12 +124,12 @@
 #   themes: "Patent, Brain Mechanics, Surgical Navigation"
 #   summary: "Accepted patent for a neurosurgical navigation system using physics-informed intraoperative brain deformation tracking."
 #   description: |
-#     This patent (application LU509777, Luxembourg — status: accepted) covers a novel neurosurgical navigation system designed to accurately track intraoperative brain deformation (commonly known as 'brain shift'). By integrating physics-informed computational modeling, the system dynamically updates the brain's geometric and mechanical state during surgery.
+#     This patent (application LU509777, Luxembourg — status: accepted) covers a novel neurosurgical navigation system designed to accurately track intraoperative brain deformation (commonly known as 'brain shift'). By integrating physics-informed computational modelling, the system dynamically updates the brain's geometric and mechanical state during surgery.
 
 #     This approach bridges advanced biomechanics and clinical practice, enhancing surgical precision and safety by providing surgeons with real-time, highly accurate navigational guidance.
 
 - id: skin
-  title: "Unraveling Mechano-Biological Couplings"
+  title: "Unravelling Mechano-Biological Couplings"
   emoji: "🩸"
   status: "Past"
   role: "Lead (PhD)"
@@ -139,7 +139,7 @@
   image: "resources/images/misc/ETA_background.jpeg"
   image-fit: cover
   caption: "Graphical abstract of the PhD. Illustration generated with AI."
-  summary: "Hierarchical porous media framework for personalized medicine and targeted pressure ulcer prevention."
+  summary: "Hierarchical porous media framework for personalised medicine and targeted pressure ulcer prevention."
   description: |
     For years, research models studied two risk factors separately — how tissue is compressed and how blood circulates within it. My PhD work combines them in a unified porous model, developed and evaluated alongside new experiments on human patients.
 
@@ -148,7 +148,7 @@
     -   **Model:** bi-compartment poromechanical framework (TCAT-based, finite strain) distinguishing interstitial fluid from blood flow, to simulate mechanically induced ischaemia and reactive hyperaemia.
     -   **Experiments:** gender-inclusive *in vivo* campaign on 11 volunteers combining controlled indentation and Laser Doppler Flowmetry (ethics RCB 2023-A00418-37), with IBHGC and LBTI.
     -   **Numerical phantom:** synthetic 3D porous microstructures and EDAC-DCPSE flow simulations to compute effective permeability tensors *in silico*.
-    -   **Open science:** monolithic FEniCSx implementation run on HPC clusters; codes and anonymized data are public.
+    -   **Open science:** monolithic FEniCSx implementation run on HPC clusters; codes and anonymised data are public.
   publications: "Skin"
   demo: "skin-press"
 
@@ -159,11 +159,11 @@
   role: "Collab"
   funding: ""
   themes: "Breast Oncology, Mass Transport"
-  summary: "Collaborative research on image segmentation, and diffusive modeling of chemotherapeutic drugs."
+  summary: "Collaborative research on image segmentation, and diffusive modelling of chemotherapeutic drugs."
   description: |
-    This collaboration (with R. Collet, Univ. Leeds) investigates the efficacy of chemotherapy treatments in breast oncology through advanced computational modeling. The project involves precise image segmentation of breast tissues to create patient-specific geometries.
+    This collaboration (with R. Collet, Univ. Leeds) investigates the efficacy of chemotherapy treatments in breast oncology through advanced computational modelling. The project involves precise image segmentation of breast tissues to create patient-specific geometries.
 
-    We then develop diffusive models to simulate the transport and absorption of chemotherapeutic drugs within the tumor microenvironment. By analyzing these diffusion patterns, we aim to optimize drug delivery strategies and personalize oncological treatments for better clinical outcomes.
+    We then develop diffusive models to simulate the transport and absorption of chemotherapeutic drugs within the tumour microenvironment. By analysing these diffusion patterns, we aim to optimise drug delivery strategies and personalise oncological treatments for better clinical outcomes.
   # publications: "Chemotherapy"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: breast-mechanics
@@ -179,7 +179,7 @@
   caption-2: "Inverse finite elements: from a known deformed shape to the unloaded one, then to a new load. Method of [Lavigne et al., CMAME 2023](https://doi.org/10.1016/j.cma.2023.115889)."
   summary: "Measuring and identifying soft bodies under large deformation and contact: DVC and inverse finite elements, with the breast as an application."
   description: |
-    This area of research is dedicated to the characterization of soft tissues and soft bodies under large deformation and contact. It rests on two complementary tools.
+    This area of research is dedicated to the characterisation of soft tissues and soft bodies under large deformation and contact. It rests on two complementary tools.
 
     **Full-field measurement.** We developed and evaluated a Digital Volume Correlation (DVC) pipeline that measures 3D kinematic fields within soft tissues under large displacements. It was applied to a breast sample scanned in two positions.
 
@@ -194,12 +194,12 @@
   funding: "ENS"
   themes: "Muscle Mechanics, Poromechanics"
   image: "resources/images/misc/indent.png"
-  caption: "Confined compression of a muscle sample and stress relaxation: experiments against visco- and poro-elastic models. Source: [Lavigne et al., Clin. Biomech. 2022](https://doi.org/10.1016/j.clinbiomech.2022.105592); experimental data of [Vaidya & Wheatley, 2020](https://doi.org/10.1016/j.jmbbm.2019.103526)."
+  caption: "Confined compression of a muscle sample and stress relaxation: experiments against visco- and poroelastic models. Source: [Lavigne et al., Clin. Biomech. 2022](https://doi.org/10.1016/j.clinbiomech.2022.105592); experimental data of [Vaidya & Wheatley, 2020](https://doi.org/10.1016/j.jmbbm.2019.103526)."
   summary: "Numerical investigation of the time-dependent stress–strain mechanical behaviour in the context of pressure ulcer prevention."
   description: |
     This project focuses on the numerical investigation of the time-dependent stress-strain mechanical behaviour of skeletal muscle tissue. This research addresses a critical clinical challenge: the development of Pressure Ulcers (PU).
 
-    While existing literature often relies on simplified viscoelastic formulations, this work advances the field by developing sophisticated computational models that explicitly characterize the underlying physical mechanisms governing the tissue's time-dependent response under prolonged loading.
+    While existing literature often relies on simplified viscoelastic formulations, this work advances the field by developing sophisticated computational models that explicitly characterise the underlying physical mechanisms governing the tissue's time-dependent response under prolonged loading.
   publications: "Muscle"
 
 - id: rugby
@@ -228,9 +228,9 @@
   themes: "Digital Volume Correlation"
   image: "resources/images/projects/pantograph_auger2020.png"
   caption: "3D-printed Inconel pantograph (30 mm × 90 mm) twisted by 180°, and shear strain field measured by DVC on its central part. Source: [Auger et al., J. Strain Analysis 2020](https://doi.org/10.1177/0309324720976625)."
-  summary: "Experimental analysis into the complex mechanical behavior of pantographic metamaterials via Multiscale DVC."
+  summary: "Experimental analysis into the complex mechanical behaviour of pantographic metamaterials via Multiscale DVC."
   description: |
-    This project provides a critical experimental analysis into the complex mechanical behavior of pantographic metamaterials, specifically seeking to understand how their architectured structure influences the Poynting effect.
+    This project provides a critical experimental analysis into the complex mechanical behaviour of pantographic metamaterials, specifically seeking to understand how their architectured structure influences the Poynting effect.
 
-    Researchers employed a sophisticated multiscale Digital Volume Correlation (DVC) methodology to analyze an in situ torsion test on a 3D-printed Inconel pantograph, utilizing micro-computed tomography to acquire detailed 3D volumes. This was later applied to breast tissue.
+    Researchers employed a sophisticated multiscale Digital Volume Correlation (DVC) methodology to analyse an in situ torsion test on a 3D-printed Inconel pantograph, utilising micro-computed tomography to acquire detailed 3D volumes. This was later applied to breast tissue.
   publications: "Metamaterial"

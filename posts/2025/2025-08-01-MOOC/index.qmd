@@ -8,4 +8,4 @@ caption: "Completion badge of the MOOC. Source: FUN-MOOC / Inria."
 banner-fit: contain
 ---
 
-I have officially completed the MOOC certification **'Recherche reproductible : principes méthodologiques pour une science transparente'** provided by **INRIA**. This program focused on critical tools for modern open science, including Markdown, Git, and computational notebooks. My research workflow is now fully aligned with these principles, ensuring that all my poromechanical simulations and experimental datasets remain transparent, auditable, and reusable by the international scientific community.
+I have officially completed the MOOC certification **'Recherche reproductible : principes méthodologiques pour une science transparente'** provided by **INRIA**. This programme focused on critical tools for modern open science, including Markdown, Git, and computational notebooks. My research workflow is now fully aligned with these principles, ensuring that all my poromechanical simulations and experimental datasets remain transparent, auditable, and reusable by the international scientific community.

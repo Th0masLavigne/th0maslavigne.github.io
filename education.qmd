@@ -21,10 +21,10 @@ page-layout: full
 
 **Supervisor:** Jean-Marc Allain
 
--   **Poromechanical modelling** and characterization of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context): triphasic matrix–fluid–cell model with active cell stress, cell diffusion, haptotaxis and proliferation.
+-   **Poromechanical modelling** and characterisation of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context): triphasic matrix–fluid–cell model with active cell stress, cell diffusion, haptotaxis and proliferation.
 -   **Development lead of [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft)**, a finite element library for soft, biological and porous materials built on `dolfin_mech` and FEniCS: compositional architecture (meshing, kinematics, materials, operators, problems, time integration), >95% test coverage, Sphinx documentation, Docker/Spack deployment, MPI compatibility. Git review workflow used to supervise interns.
 -   **Contributions** to `dolfin_mech` (bug fixes, refactoring proposal, Sphinx documentation).
--   **Responsibilities:** co-organiser of the [Pôle Méca internal seminars](https://polemecanique.github.io/internal_seminars/), student supervision, co-organiser of internal Git trainings, developer of the [group website](https://softtissuemechanix.github.io).
+-   **Responsibilities:** co-organiser of the [Pôle Méca internal seminars](https://polemecanique.github.io/internal_seminars/), student supervision, co-organiser of internal Git training sessions, developer of the [group website](https://softtissuemechanix.github.io).
 -   **Collaborations:** LadHyX (Paris), SAINBIOSE (Saint-Étienne).
 :::
 :::::
@@ -61,7 +61,7 @@ page-layout: full
 -   **Experimental campaign:** gender-inclusive *in vivo* campaign on 11 volunteers combining controlled indentation and Laser Doppler Flowmetry (ethics RCB 2023-A00418-37), with IBHGC and LBTI.
 -   **Numerical innovation:** "numerical phantom" methodology using synthetic 3D porous microstructures and EDAC-DCPSE flow simulations to compute effective permeability tensors *in silico*.
 -   **HPC:** monolithic FEniCSx implementation (Taylor–Hood, MUMPS), deployed on the Cassiopée (Arts et Métiers) and AION (Uni.lu) clusters.
--   **Open science:** all codes, anonymized data and tutorials publicly released ([github.com/Th0masLavigne](https://github.com/Th0masLavigne)).
+-   **Open science:** all codes, anonymised data and tutorials publicly released ([github.com/Th0masLavigne](https://github.com/Th0masLavigne)).
 -   **Collaborations:** LBTI (Lyon), FEMTO-ST (Besançon), Euler Institute (Lugano, Switzerland), LMPS (Gif-sur-Yvette).
 :::
 :::::
@@ -105,7 +105,7 @@ Full-field measurements (DIC, Digital Volume Correlation, infrared thermography)
 ![](resources/images/logos/I2M_logo.png){fig-alt="I2M"}
 :::
 ::: {.timeline-content}
-### Co-tutelle PhD in Engineering Sciences (Biomechanics)
+### Cotutelle PhD in Engineering Sciences (Biomechanics)
 [[Sept 2022 – June 2025]{.badge} ENSAM Paris (IBHGC, France) & Université du Luxembourg (DSSE), with I2M (Univ. Bordeaux, France)]{.timeline-meta}
 
 -   **Thesis:** *Biomechanical Response of Human Skin: A Hierarchical Porous Media Framework* (*Réponse biomécanique de la peau humaine : une approche multi-compartiment des milieux poreux*). **Defended on 24 June 2025.**
@@ -132,7 +132,7 @@ Full-field measurements (DIC, Digital Volume Correlation, infrared thermography)
 
 **Supervisors:** J. Lengiewicz, S. P-A. Bordas, A. Mazier, S. Deshpande
 
-One-year research fellowship on the surrogate modelling of breast tissue deformation using Digital Volume Correlation and finite element modelling (hyperelasticity, contact mechanics, micro-CT, image processing), which laid the foundation for the co-tutelle PhD project.
+One-year research fellowship on the surrogate modelling of breast tissue deformation using Digital Volume Correlation and finite element modelling (hyperelasticity, contact mechanics, micro-CT, image processing), which laid the foundation for the cotutelle PhD project.
 :::
 :::::
 
@@ -147,10 +147,10 @@ One-year research fellowship on the surrogate modelling of breast tissue deforma
 
 **Supervisors:** P-Y. Rohan, G. Sciumè, H. Pillet (at IBHGC, Paris)
 
-**Thesis:** *Poromechanical modeling of muscle tissue to account for its apparent viscoelastic behaviour.*
+**Thesis:** *Poromechanical modelling of muscle tissue to account for its apparent viscoelastic behaviour.*
 
 -   Graduated with high honours, ranking **4th out of 27 students**.
--   Specialized in computational biomechanics, soft tissue mechanics, and advanced finite element modelling.
+-   Specialised in computational biomechanics, soft tissue mechanics, and advanced finite element modelling.
 :::
 :::::
 
@@ -175,7 +175,7 @@ One-year research fellowship on the surrogate modelling of breast tissue deforma
 ### Classes Préparatoires aux Grandes Écoles (PCSI/PSI*)
 [[2016 – 2018]{.badge} Lycée Hoche, Versailles]{.timeline-meta}
 
-Intensive two-year academic program in advanced mathematics, physics, and engineering sciences. Rigorous preparation for the highly competitive national entrance exams to the French Grandes Écoles (leading to admission at ENS Paris-Saclay).
+Intensive two-year academic programme in advanced mathematics, physics, and engineering sciences. Rigorous preparation for the highly competitive national entrance exams to the French Grandes Écoles (leading to admission at ENS Paris-Saclay).
 
 [*Prior to this: General Baccalauréat in Engineering Sciences (High Honours) at Lycée Emilie de Breteuil (June 2016).*]{.timeline-note}
 :::

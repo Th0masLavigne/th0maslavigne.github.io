@@ -166,7 +166,7 @@ $$C_{xx} = \left(1 + \frac{\Delta L_x}{L_x}\right)^2 = 1 + 2\frac{\Delta L_x}{L_
 :::
 :::
 
-## Small displacements ≠ small strains {.tableau background-color="#17352a" data-menu-title="2 · On the board: two counter-examples"}
+## Small displacements ≠ small strains {.tableau background-color="#17352a" data-menu-title="2 · On the board: two counterexamples"}
 
 ::: {.etapes}
 ::: {}
