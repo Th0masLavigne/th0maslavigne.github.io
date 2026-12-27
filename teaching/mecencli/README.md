@@ -125,8 +125,8 @@ cd teaching/mecencli && python3 tools/check_reps.py
 ```
 
 It recomputes every `.rep` value from the data of the statement (one formula list per TD, in order)
-and checks that FR and EN carry the same values, tolerances and units. Update its formulas when
-you change a statement.
+and checks that FR and EN carry the same values, tolerances and units. Its formulas must be
+updated when a statement changes.
 
 ## Lecture slides
 

@@ -5,7 +5,7 @@
    in the order of appearance). The stored value must lie within a quarter of its tolerance.
 
 Run from teaching/mecencli:  python3 tools/check_reps.py
-If you change a statement, update the matching formula here.
+When a statement changes, the matching formula must be updated here.
 """
 import math, re, os, sys
 
