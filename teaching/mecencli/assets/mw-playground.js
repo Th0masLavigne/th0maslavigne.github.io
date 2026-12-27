@@ -11,7 +11,8 @@
        :::      σ (2D) → stress vectors on the faces, facet, principal
                 stresses, Mohr circle, von Mises
        ::: {.meca widget="pg-transformation"}
-       :::      F (or ∇u) → deformed square, C, J, λ, e versus ε
+       :::      F (or ∇u) → deformed square, C, J, λ, e versus ε; the
+                exact measure e can be replaced by Biot, Hencky, Almansi
        ::: {.meca widget="pg-hooke"}
        :::      linear isotropic elasticity (E, ν), plane stress:
                 impose σ (forces) or ε (displacements) → the other one,
@@ -22,6 +23,8 @@
                           theta="30"               facet angle (degrees)
                           unite="kPa"
        pg-transformation  F="1,1 ; 0 ; 0 ; 1"      F_xx ; F_xy ; F_yx ; F_yy
+                          mesure="green|biot|hencky|henckyV|almansi"
+                                                   exact measure shown first
        pg-hooke           E="100" nu="0,3"  unite="kPa"
                           mode="sigma|epsilon"     what is imposed
                           sigma="…" / epsilon="…"  (xx ; xy ; yy)
@@ -622,6 +625,20 @@
     secC.appendChild(lineL); secC.appendChild(lineL2);
 
     const secE = section(U, F.panel, MW.T("Déformations : exactes et linéarisées"));
+    /* the exact measure compared with ε. s: symbol, lab: definition, f: function of a principal stretch,
+       cur: written in the current configuration (directions of V) instead of the reference one (U) */
+    const MEAS = {
+      green: { btn: "Green-Lagrange", s: "\\tens{e}", lab: "\\tens{e} = ½(\\tens{C} − \\tens{1})", f: function (x) { return (x * x - 1) / 2; }, ft: function (x) { return "½(" + x + "^2 − 1)"; } },
+      biot: { btn: "Biot", s: "\\tens{e}_B", ix: "B", lab: "\\tens{e}_B = \\tens{U} − \\tens{1}", f: function (x) { return x - 1; }, ft: function (x) { return x + " − 1"; } },
+      hencky: { btn: "Hencky " + fm(U, "ln \\tens{U}"), s: "\\tens{e}_H", ix: "H", lab: "\\tens{e}_H = ln \\tens{U}", f: Math.log, ft: function (x) { return "ln " + x; } },
+      henckyV: { btn: "Hencky " + fm(U, "ln \\tens{V}"), cur: true, s: "\\tens{e}_H", ix: "H", lab: "\\tens{e}_H = ln \\tens{V}", f: Math.log, ft: function (x) { return "ln " + x; } },
+      almansi: { btn: "Almansi", cur: true, s: "\\tens{e}_A", ix: "A", lab: "\\tens{e}_A = ½(\\tens{1} − \\tens{V}^{−2})", f: function (x) { return (1 - 1 / (x * x)) / 2; }, ft: function (x) { return "½(1 − 1/" + x + "^2)"; } }
+    };
+    let meas = MEAS[U.attr(root, "mesure", "green")] ? U.attr(root, "mesure", "green") : "green";
+    const rowM = F.buttons(secE, Object.keys(MEAS).map(function (key) { return { label: MEAS[key].btn, click: function () { meas = key; showMeasure(); render(); } }; }));
+    rowM.classList.add("pg-mesures");
+    const confE = U.h("div", { class: "pg-unit" });
+    secE.appendChild(confE);
     const rowE = U.h("div", { class: "mw-row" });
     const ME = outMatrix(U, 2, "\\tens{e} = ½(\\tens{C} − \\tens{1})"), MEps = outMatrix(U, 2, "\\tens{ε}");
     rowE.appendChild(ME.el); rowE.appendChild(MEps.el);
@@ -639,7 +656,26 @@
     const Jf = function () { return Fm[0][0] * Fm[1][1] - Fm[0][1] * Fm[1][0]; };
     const Gr = function () { return [[Fm[0][0] - 1, Fm[0][1]], [Fm[1][0], Fm[1][1] - 1]]; };
     const EPS = function () { const g = Gr(); return [[g[0][0], (g[0][1] + g[1][0]) / 2], [(g[0][1] + g[1][0]) / 2, g[1][1]]]; };
-    const Eg = function () { const c = C(); return [[(c[0][0] - 1) / 2, c[0][1] / 2], [c[0][1] / 2, (c[1][1] - 1) / 2]]; };
+    // U² = C = ᵗF·F (reference directions), V² = F·ᵗF (current directions): same principal values λ², rotated directions
+    const princ = function () {
+      const m = MEAS[meas], c = C();
+      const P = m.cur ? principal(Fm[0][0] * Fm[0][0] + Fm[0][1] * Fm[0][1], Fm[0][0] * Fm[1][0] + Fm[0][1] * Fm[1][1], Fm[1][0] * Fm[1][0] + Fm[1][1] * Fm[1][1]) : principal(c[0][0], c[0][1], c[1][1]);
+      return { I: Math.sqrt(Math.max(P.I, 0)), II: Math.sqrt(Math.max(P.II, 0)), ang: P.ang };
+    };
+    const Eg = function () {
+      const c = C(), m = MEAS[meas];
+      if (meas === "green") return [[(c[0][0] - 1) / 2, c[0][1] / 2], [c[0][1] / 2, (c[1][1] - 1) / 2]];
+      const P = princ(), a = m.f(P.I), b = m.f(P.II), co = Math.cos(P.ang), si = Math.sin(P.ang);
+      if (Math.abs(a - b) < 1e-12) return [[a, 0], [0, a]];           // no preferred direction (rest, rotation, swelling)
+      return [[a * co * co + b * si * si, (a - b) * co * si], [(a - b) * co * si, a * si * si + b * co * co]];
+    };
+    function showMeasure() {
+      const m = MEAS[meas];
+      ME.el.querySelector(".mw-matlabel").innerHTML = fm(U, m.lab);
+      Object.keys(MEAS).forEach(function (key, q) { rowM.children[q].classList.toggle("active", key === meas); rowM.children[q].setAttribute("aria-pressed", key === meas); });
+      confE.innerHTML = m.cur ? MW.T("configuration <b>actuelle</b> : directions du tissu déformé", "<b>current</b> configuration: directions of the deformed tissue")
+        : MW.T("configuration de <b>référence</b> : directions du tissu au repos", "<b>reference</b> configuration: directions of the tissue at rest");
+    }
     const k = "xy";
     for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) {
       explainOn(MC.cell(i, j), st, function () {
@@ -649,7 +685,12 @@
           (i === j ? " = " + fm(U, "λ_" + k[i] + "^2") + MW.T(" : carré de l'étirement du côté ") + (i ? MW.T("vertical") : MW.T("horizontal")) + "." : MW.T(" : produit scalaire ") + fm(U, "\\vec{a}·\\vec{b}") + MW.T(" (glissement)."));
       });
       explainOn(ME.cell(i, j), st, function () {
-        const c = C();
+        const c = C(), m = MEAS[meas];
+        if (meas !== "green") {
+          const P = princ(), one = function (n, v) { return fm(U, m.ft("λ_" + n)) + " = " + fmt(z(m.f(v))); };
+          return MW.T("Dans les directions principales : ", "In the principal directions: ") + one("I", P.I) + MW.T(" et ", " and ") + one("II", P.II) +
+            MW.T(". Écrit selon x et y : ", ". Written along x and y: ") + U.fm("e_{" + m.ix + "," + k[i] + k[j] + "}") + " = <b>" + fmt(z(Eg()[i][j])) + "</b>.";
+        }
         return fm(U, "e_" + k[i] + k[j] + " = ½(C_" + k[i] + k[j] + (i === j ? " − 1" : "") + ")") + " = ½(" + fmt(c[i][j]) + (i === j ? " − 1" : "") + ") = <b>" + fmt(z(Eg()[i][j])) + MW.T("</b> (exact, ne voit pas les rotations)");
       });
       explainOn(MEps.cell(i, j), st, function () {
@@ -753,15 +794,16 @@
       pillS.textContent = gmax === 0 ? MW.T("rien ne bouge") : (gmax <= 0.01 ? MW.T("très petit : ε ≈ e") : (gmax <= 0.1 ? MW.T("petit : ε ≈ e") : MW.T("pas petit : ε ≠ e")));
 
       // status
+      const es = MEAS[meas].s;                             // symbol of the exact measure on display
       const rot = !isI(Fm) && Math.abs(c[0][0] - 1) < 1e-9 && Math.abs(c[1][1] - 1) < 1e-9 && Math.abs(c[0][1]) < 1e-9 && J > 0;
       const epsMax = Math.max(Math.abs(ep[0][0]), Math.abs(ep[0][1]), Math.abs(ep[1][1]));
       let msg;
-      if (isI(Fm)) msg = fm(U, "\\tens{F} = \\tens{1}") + MW.T(" : rien ne bouge, ") + fm(U, "\\tens{C} = \\tens{1}") + ", " + fm(U, "\\tens{e} = \\tens{ε} = 0") + MW.T(". Changez un terme, ou choisissez une transformation ci-dessous.");
+      if (isI(Fm)) msg = fm(U, "\\tens{F} = \\tens{1}") + MW.T(" : rien ne bouge, ") + fm(U, "\\tens{C} = \\tens{1}") + ", " + fm(U, es + " = \\tens{ε} = 0") + MW.T(". Changez un terme, ou choisissez une transformation ci-dessous.");
       else if (J <= 0) msg = MW.T("<b style='color:var(--mw-pos)'>J ≤ 0</b> : le carré serait retourné (ou écrasé). C'est physiquement impossible : ") + fm(U, "det \\tens{F}") + MW.T(" doit rester positif.");
-      else if (rot) msg = MW.T("<b>Rotation pure</b> : longueurs et angles conservés, ") + fm(U, "\\tens{C} = \\tens{1}") + MW.T(" et ") + fm(U, "\\tens{e} = 0") + MW.T(" (exact)… ") +
+      else if (rot) msg = MW.T("<b>Rotation pure</b> : longueurs et angles conservés, ") + fm(U, "\\tens{C} = \\tens{1}") + MW.T(" et ") + fm(U, es + " = 0") + MW.T(" (exact)… ") +
         (epsMax > 1e-10 ? MW.T("mais ") + fm(U, "\\tens{ε} ≠ 0") + MW.T(" : la version linéarisée « voit » une déformation qui n'existe pas. Essayez 10° puis 45°.") : MW.T("et ") + fm(U, "\\tens{ε} = 0") + ".");
-      else if (gmax > 0.1) msg = MW.T("Grandes transformations : ") + fm(U, "\\tens{ε}") + MW.T(" s'écarte de ") + fm(U, "\\tens{e}") + MW.T(". Seuls ") + fm(U, "\\tens{C}") + MW.T(" et ") + fm(U, "\\tens{e}") + MW.T(" sont fiables ici.");
-      else msg = MW.T("Les colonnes de ") + fm(U, "\\tens{F}") + MW.T(" sont les côtés ") + fm(U, "\\vec{a}") + MW.T(" et ") + fm(U, "\\vec{b}") + MW.T(" du carré déformé. Survolez un terme de ") + fm(U, "\\tens{C}") + ", " + fm(U, "\\tens{e}") + MW.T(" ou ") + fm(U, "\\tens{ε}") + MW.T(" pour voir le calcul.");
+      else if (gmax > 0.1) msg = MW.T("Grandes transformations : ") + fm(U, "\\tens{ε}") + MW.T(" s'écarte de ") + fm(U, es) + MW.T(". Seuls ") + fm(U, "\\tens{C}") + MW.T(" et ") + fm(U, es) + MW.T(" sont fiables ici.");
+      else msg = MW.T("Les colonnes de ") + fm(U, "\\tens{F}") + MW.T(" sont les côtés ") + fm(U, "\\vec{a}") + MW.T(" et ") + fm(U, "\\vec{b}") + MW.T(" du carré déformé. Survolez un terme de ") + fm(U, "\\tens{C}") + ", " + fm(U, es) + MW.T(" ou ") + fm(U, "\\tens{ε}") + MW.T(" pour voir le calcul.");
       st.base(msg);
     }
 
@@ -788,6 +830,7 @@
         } }]);
     }
     setInput("F");
+    showMeasure();
     render();
   });
 

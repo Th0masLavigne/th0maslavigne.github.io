@@ -60,7 +60,7 @@ soit $\sigma_I \approx 9{,}40$ kPa et $\sigma_{II} \approx -3{,}40$ kPa ; $\tan 
 
 On se donne le gradient de la transformation $\tens{F}$ ([chapitre 3](03-deformations.qmd)) — ou, au choix, le gradient du déplacement $\grad\vect{u} = \tens{F} - \Id$ ([chapitre 4](04-petites-transformations.qmd)). Les **colonnes** de $\tens{F}$ sont les images des côtés du carré : $\vect{a} = \tens{F}\cdot\vect{E}_x$ (vert) et $\vect{b} = \tens{F}\cdot\vect{E}_y$ (rose). Le cercle devient une ellipse dont les axes sont les directions principales.
 
-On compare ensuite la déformation **exacte** $\tens{e} = \tfrac12(\tens{C} - \Id)$ et sa version **linéarisée** $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$.
+On compare ensuite la déformation **exacte** $\tens{e} = \tfrac12(\tens{C} - \Id)$ et sa version **linéarisée** $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$. Les boutons « Biot », « Hencky » et « Almansi » remplacent $\tens{e}$ par une autre [mesure de déformation](03-deformations.qmd#mesures-deformation).
 
 ::: {.meca widget="pg-transformation"}
 **À essayer.** Tapez $F_{xx} = 1{,}1$ : le carré s'allonge de 10 %. Mettez ensuite un terme hors diagonale ($F_{xy} = 0{,}3$) : l'angle droit se referme, $C_{xy}$ s'allume. Essayez enfin les rotations.
@@ -74,6 +74,11 @@ On compare ensuite la déformation **exacte** $\tens{e} = \tfrac12(\tens{C} - \I
 ::: {.callout-note collapse="true"}
 ## « Rotation 10° » puis « Rotation 45° » : que valent $\tens{C}$, $\tens{e}$ et $\tens{\varepsilon}$ ?
 Dans les deux cas $\tens{C} = \Id$ et $\tens{e} = \tens{0}$ : rien n'est déformé. Mais $\varepsilon_{xx} = \varepsilon_{yy} = \cos\theta - 1$ : environ $-0{,}015$ à 10°, et $-0{,}29$ à 45°. La version linéarisée « voit » une déformation qui n'existe pas, d'autant plus grande que la rotation est grande.
+:::
+
+::: {.callout-note collapse="true"}
+## Pour aller plus loin : tapez $F_{xx} = 0$, $F_{xy} = -1$, $F_{yx} = 1{,}5$, $F_{yy} = 0$. Quel terme s'allume en Green-Lagrange ? Et avec Almansi ?
+Ce $\tens{F}$ étire le côté horizontal de 50 %, puis fait faire un quart de tour au carré. Green-Lagrange donne $e_{xx} = 0{,}625$ et $e_{yy} = 0$ : c'est le segment qui **était** selon $x$ qui s'est allongé. Almansi donne $e_{A,xx} = 0$ et $e_{A,yy} = 0{,}278$ : ce segment **est maintenant** selon $y$. Même étirement, $\lambda = 1{,}5$, lu dans deux configurations. Hencky donne $\ln 1{,}5 = 0{,}405$, sur $xx$ avec $\ln\tens{U}$ et sur $yy$ avec $\ln\tens{V}$. Quant à $\tens{\varepsilon}$, il n'a plus de sens après une telle rotation.
 :::
 
 ::: {.callout-note collapse="true"}

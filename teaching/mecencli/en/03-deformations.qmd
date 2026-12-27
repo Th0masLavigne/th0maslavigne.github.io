@@ -1,7 +1,7 @@
 ---
 title: "3. Strains"
 subtitle: "Describing a change of shape"
-description: "Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange."
+description: "Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, strain measures (Green-Lagrange, Biot, Hencky, Almansi)."
 ---
 
 ::: {.question-chapitre}
@@ -222,6 +222,69 @@ $$
 - **Advantage**: $\tens{e} = \tens{0}$ when nothing happens (whereas $\tens{C} = \Id$).
 - **Drawback**: its geometric interpretation is less direct than that of $\tens{C}$.
 
+### Other measures exist {#mesures-deformation}
+
+Measuring a strain means comparing a final length $\ell$ with an initial length $L$. There are several ways to do so, and they do not give the same number. In a healthy subject, the wall of the left ventricle shortens lengthwise by about 20 % at each beat ($\lambda = 0.8$):
+
+| Measure | Green-Lagrange | Biot (relative elongation) | Hencky (logarithmic) | Almansi |
+|:--|:-:|:-:|:-:|:-:|
+| Strain for $\lambda = 0.8$ | −18 % | −20 % | −22 % | −28 % |
+
+It is the same muscle, and the four numbers are right. One must therefore always say **which measure** is used, and **from which state** (here, the end of diastole).
+
+::::: {.callout-note collapse="true"}
+## Going further: which measure, in which configuration, in which context?
+
+**The definitions.** Let us follow a segment placed along a principal direction: it goes from $L$ to $\ell = \lambda L$, without shear.
+
+| Measure | Along a principal direction | Tensor | Configuration |
+|:--|:--|:--|:--|
+| Green-Lagrange | $\dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)$ | $\tens{e} = \tfrac12(\tens{C} - \Id)$ | reference |
+| Biot | $\dfrac{\ell - L}{L} = \lambda - 1$ | $\tens{e}_B = \tens{U} - \Id$ | reference |
+| Hencky | $\displaystyle\int_L^{\ell} \frac{\mathrm{d}s}{s} = \ln\lambda$ | $\tens{e}_H = \ln\tens{U}$, or $\ln\tens{V}$ | reference ($\tens{U}$), or current ($\tens{V}$) |
+| Almansi | $\dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\left(1 - \dfrac{1}{\lambda^2}\right)$ | $\tens{e}_A = \tfrac12(\Id - \tens{V}^{-2})$ | current |
+
+It all lies in the **denominator**: the initial length (Green-Lagrange, Biot), the final length (Almansi), or the length of the moment, updated at each small elongation (Hencky). $\tens{U}$ and $\tens{V}$ are the stretches of the polar decomposition (box above): $\tens{U}^2 = \trans{\tens{F}}\,\tens{F} = \tens{C}$ and $\tens{V}^2 = \tens{F}\,\trans{\tens{F}}$. The logarithm of a tensor is taken in its **principal directions**, not term by term.
+
+**The configuration.** The four measures ignore rotations, but they are not read on the same drawing:
+
+- **reference** measures ($\tens{e}$, $\tens{e}_B$, $\ln\tens{U}$): the directions are those of the tissue **at rest**. $e_{xx}$ is about the segment that **was** along $\vect{E}_x$, wherever it is now;
+- **current** measures ($\tens{e}_A$, $\ln\tens{V}$): the directions are those of the **deformed** tissue, the ones seen on the image. They rotate with the organ.
+
+Green-Lagrange and Almansi in fact describe the same change of length, one from the initial segment, the other from the final segment: $\ell^2 - L^2 = 2\,\trans{\Delta\vect{X}}\,\tens{e}\,\Delta\vect{X} = 2\,\trans{\Delta\vect{x}}\,\tens{e}_A\,\Delta\vect{x}$.
+
+::: {.meca widget="choix-mesure"}
+**Try it.** Bring the stretch back to the middle and rotate the tissue: nothing lights up. Stretch, then rotate: with Green-Lagrange, the arrows stay on the tissue at rest; with Almansi, they follow the deformed tissue. Finally compare a lengthening and a shortening: the order of the four points is reversed.
+:::
+
+**The context.** No measure is better than the others; each one is convenient somewhere.
+
+| Measure | Where it is used | Its advantage | Its limit |
+|:--|:--|:--|:--|
+| Green-Lagrange | laws of soft tissues and finite elements written on the reference (with $\tens{S}$, [chapter 6](06-comportement.qmd)); marker tracking, image correlation | computed directly from $\tens{F}$ | hard to picture; never goes below $-\tfrac12$, even when fully crushed |
+| Biot | tensile testing machine; strain in speckle-tracking echocardiography | it is the relative elongation | in 3D, $\tens{U}$ must be computed first |
+| Hencky | very large strains, metals; displayed by default by some finite element software (Abaqus); tissue Doppler, which measures a strain rate that is then accumulated | successive steps add up, $\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2$; doubling $(+0.69)$ and halving $(-0.69)$ mirror each other; $\tr\tens{e}_H = \ln J$ gives the volume | needs the principal directions |
+| Almansi | maps drawn on the deformed shape; only the image of the deformed tissue is known | read on what one sees | never exceeds $+\tfrac12$, even under extreme stretch |
+| $\tens{\varepsilon}$ ([chapter 4](04-petites-transformations.qmd)) | bone, teeth, implants | the simplest | small transformations only: it sees rotations |
+
+**When does the choice matter?** Little at 1 % stretch, a lot at 50 %:
+
+| Stretch $\lambda$ | 0.5 | 0.8 (ventricle) | 1.01 | 1.1 (artery, one beat) | 1.5 (skin) | 2 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| Green-Lagrange | −0.375 | −0.180 | 0.01005 | 0.105 | 0.625 | 1.500 |
+| Biot | −0.500 | −0.200 | 0.01000 | 0.100 | 0.500 | 1.000 |
+| Hencky | −0.693 | −0.223 | 0.00995 | 0.095 | 0.405 | 0.693 |
+| Almansi | −1.500 | −0.281 | 0.00985 | 0.087 | 0.278 | 0.375 |
+
+**Remarks:**
+
+- **Notations vary.** Many articles write $\tens{E}$ for Green-Lagrange and $\tens{e}$ for Almansi; in this course, $\tens{e}$ is Green-Lagrange.
+- **A modulus only holds for the measure used to identify it.** "Stress is proportional to strain" does not describe the same material with $\tens{e}$ and with $\tens{e}_H$.
+- **Only compare numbers with the same measure and the same reference.** To convert, go back to the stretch: $\lambda = 1 + e_B = \exp(e_H) = \sqrt{1 + 2e}$ along a principal direction.
+
+With numbers: the [numerical lab](labo.qmd#transformation) computes the four measures for the $\tens{F}$ of your choice. For the heart, the definitions are those of the EACVI/ASE consensus (Voigt et al., 2015) and the 20 % value comes from the recommendations of Lang et al. (2015).
+:::::
+
 ## Key points
 
 ::: {.callout-important}
@@ -230,6 +293,7 @@ $$
 - $\tens{F}$ ignores translations but not rotations; $\tens{C} = \trans{\tens{F}}\tens{F}$ ignores both.
 - Diagonal of $\tens{C}$: squared stretches; off-diagonal: shears.
 - $J = \det\tens{F}$: change of volume.
+- A strain comes with its **measure** (Green-Lagrange, Biot, Hencky, Almansi) and its **reference state**.
 :::
 
 ## Check your understanding
@@ -247,6 +311,11 @@ Not necessarily: $C_{xx} = 1$ only says that its **length** has not changed. It 
 ::: {.callout-note collapse="true"}
 ## An artery with an inner radius of 10 mm goes to 11 mm under pressure, without lengthening. What are $\lambda_\theta$ on the inner wall and, if the wall is incompressible, $\lambda_r$?
 $\lambda_\theta = 11/10 = 1.1$, $\lambda_z = 1$, so, on the inner wall, $\lambda_r \approx 1/1.1 \approx 0.91$: the wall gets about 9 % thinner there. The square of the circumferential stretch is $C_{\theta\theta} = 1.21$.
+:::
+
+::: {.callout-note collapse="true"}
+## For the same beat, an echocardiography device displays −20 % and a finite element computation $e = -0.18$. Do they contradict each other?
+No. The device gives the relative elongation $\lambda - 1$, the computation the Green-Lagrange measure $\tfrac12(\lambda^2 - 1)$. With $\lambda = 0.8$: $\tfrac12(0.64 - 1) = -0.18$. It is the same shortening.
 :::
 
 ::: {.callout-note collapse="true"}

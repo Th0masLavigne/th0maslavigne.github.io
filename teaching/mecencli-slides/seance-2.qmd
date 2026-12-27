@@ -2,7 +2,7 @@
 title: "Introduction à la mécanique des milieux continus"
 subtitle: "Séance 2 · Déformations"
 title-image: "resources/images/titre-seance-2.png"
-description: "Diaporama de la séance 2 du cours MECENCLI : configurations, transformation, gradient F, tenseur des dilatations C, interprétation, volume, Green-Lagrange."
+description: "Diaporama de la séance 2 du cours MECENCLI : configurations, transformation, gradient F, tenseur des dilatations C, interprétation, volume, mesures de déformation."
 format:
   revealjs:
     footer: "MECENCLI · Séance 2 · Déformations"
@@ -459,6 +459,40 @@ $\lambda_x = \sqrt{C_{xx}} = 1{,}1$ : +10 %. $C_{xy}$ renseigne sur l'angle, pas
 :::
 :::
 
+## Une déformation, quatre chiffres [pour aller plus loin]{.etiquette} {data-menu-title="4 · Choisir sa mesure"}
+
+La paroi d'un ventricule gauche passe de $L$ à $\ell = 0{,}8\,L$. De combien s'est-elle déformée ?
+
+| Mesure | Définition | Ventricule | Configuration | On la rencontre |
+|:-----------------------|:-----------------------|:---------:|:------------|:-----------------------------|
+| **Green-Lagrange** $\tens{e} = \tfrac12(\tens{C} - \Id)$ | $\dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)$ | −18 % | référence | lois des tissus mous, éléments finis, suivi de marqueurs |
+| **Biot** $\tens{U} - \Id$ | $\dfrac{\ell - L}{L} = \lambda - 1$ | −20 % | référence | machine de traction, *strain* en échocardiographie |
+| **Hencky** $\ln\tens{U}$ ou $\ln\tens{V}$ | $\ln\dfrac{\ell}{L} = \ln\lambda$ | −22 % | référence ou actuelle | très grandes déformations, métaux, Doppler tissulaire |
+| **Almansi** $\tfrac12(\Id - \tens{V}^{-2})$ | $\dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\left(1 - \dfrac{1}{\lambda^2}\right)$ | −28 % | actuelle | cartes tracées sur la forme déformée |
+
+[$\tens{U}$, $\tens{V}$ : l'étirement seul, sans la rotation, vu sur le tissu au repos ($\tens{U}^2 = \tens{C}$) ou sur le tissu déformé ($\tens{V}$).]{.petit .muted}
+
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+**Même muscle, quatre chiffres justes.** Toujours dire quelle mesure on utilise, et à partir de quel état (ici, la fin de la diastole).
+:::
+:::
+
+::: {.notes}
+Pour aller plus loin, à garder si le temps le permet. Seul le dénominateur change : longueur de départ, longueur finale, ou longueur du moment (Hencky). U et V : F = R·U = V·R, étirement vu sur le tissu au repos (U) ou sur le tissu déformé (V). Aucune mesure n'est meilleure ; en petites déformations, elles se confondent. Dans beaucoup d'articles, E est Green-Lagrange et e Almansi. Valeur de 20 % : Lang et al. 2015 ; définitions du strain en échocardiographie : Voigt et al. 2015.
+:::
+
+## Quelle mesure, sur quelle configuration ? [pour aller plus loin]{.etiquette} {.figure data-menu-title="4 · Figure : mesures"}
+
+::: {.meca widget="choix-mesure"}
+:::
+
+::: {.notes}
+Rotation seule : les quatre mesures restent nulles. Étirer puis tourner : avec Green-Lagrange, les flèches restent sur le tissu au repos ; avec Almansi, elles suivent le tissu déformé ; Hencky existe dans les deux. Passer de l'étirement au raccourcissement : l'ordre des quatre points s'inverse.
+:::
+
 ## À retenir {data-menu-title="À retenir"}
 
 ::: {.recap}
@@ -478,7 +512,7 @@ Dilatations
 Volume
 
 - $J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}$ ; $J = 1$ : incompressible
-- $\tens{e} = \tfrac12(\tens{C} - \Id)$ : Green-Lagrange
+- $\tens{e} = \tfrac12(\tens{C} - \Id)$ : Green-Lagrange, une mesure parmi d'autres
 :::
 ::: {}
 Artère

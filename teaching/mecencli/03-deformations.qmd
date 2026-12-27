@@ -1,7 +1,7 @@
 ---
 title: "3. Déformations"
 subtitle: "Décrire un changement de forme"
-description: "Configurations, transformation, déplacement, gradient de la transformation F, tenseur des dilatations C, interprétation, volume, Green-Lagrange."
+description: "Configurations, transformation, déplacement, gradient de la transformation F, tenseur des dilatations C, interprétation, volume, mesures de déformation (Green-Lagrange, Biot, Hencky, Almansi)."
 ---
 
 ::: {.question-chapitre}
@@ -222,6 +222,69 @@ $$
 - **Avantage** : $\tens{e} = \tens{0}$ quand il ne se passe rien (alors que $\tens{C} = \Id$).
 - **Inconvénient** : son interprétation géométrique est moins directe que celle de $\tens{C}$.
 
+### D'autres mesures existent {#mesures-deformation}
+
+Mesurer une déformation, c'est comparer une longueur finale $\ell$ à une longueur de départ $L$. Il y a plusieurs façons de le faire, et elles ne donnent pas le même chiffre. Chez un sujet sain, la paroi du ventricule gauche se raccourcit d'environ 20 % dans le sens de la longueur à chaque battement ($\lambda = 0{,}8$) :
+
+| Mesure | Green-Lagrange | Biot (allongement relatif) | Hencky (logarithmique) | Almansi |
+|:--|:-:|:-:|:-:|:-:|
+| Déformation pour $\lambda = 0{,}8$ | −18 % | −20 % | −22 % | −28 % |
+
+C'est le même muscle, et les quatre chiffres sont justes. Il faut donc toujours préciser **quelle mesure** on utilise, et **à partir de quel état** (ici, la fin de la diastole).
+
+::::: {.callout-note collapse="true"}
+## Pour aller plus loin : quelle mesure, dans quelle configuration, dans quel contexte ?
+
+**Les définitions.** Suivons un segment placé selon une direction principale : il passe de $L$ à $\ell = \lambda L$, sans glisser.
+
+| Mesure | Selon une direction principale | Tenseur | Configuration |
+|:--|:--|:--|:--|
+| Green-Lagrange | $\dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)$ | $\tens{e} = \tfrac12(\tens{C} - \Id)$ | référence |
+| Biot | $\dfrac{\ell - L}{L} = \lambda - 1$ | $\tens{e}_B = \tens{U} - \Id$ | référence |
+| Hencky | $\displaystyle\int_L^{\ell} \frac{\mathrm{d}s}{s} = \ln\lambda$ | $\tens{e}_H = \ln\tens{U}$, ou $\ln\tens{V}$ | référence ($\tens{U}$), ou actuelle ($\tens{V}$) |
+| Almansi | $\dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\left(1 - \dfrac{1}{\lambda^2}\right)$ | $\tens{e}_A = \tfrac12(\Id - \tens{V}^{-2})$ | actuelle |
+
+Tout est dans le **dénominateur** : la longueur de départ (Green-Lagrange, Biot), la longueur finale (Almansi), ou la longueur du moment, remise à jour à chaque petit allongement (Hencky). $\tens{U}$ et $\tens{V}$ sont les étirements de la décomposition polaire (encadré plus haut) : $\tens{U}^2 = \trans{\tens{F}}\,\tens{F} = \tens{C}$ et $\tens{V}^2 = \tens{F}\,\trans{\tens{F}}$. Le logarithme d'un tenseur se prend dans ses **directions principales**, pas terme à terme.
+
+**La configuration.** Les quatre mesures ignorent les rotations, mais elles ne se lisent pas sur le même dessin :
+
+- mesures de **référence** ($\tens{e}$, $\tens{e}_B$, $\ln\tens{U}$) : les directions sont celles du tissu **au repos**. $e_{xx}$ concerne le segment qui **était** selon $\vect{E}_x$, où qu'il soit maintenant ;
+- mesures **actuelles** ($\tens{e}_A$, $\ln\tens{V}$) : les directions sont celles du tissu **déformé**, celles que l'on voit sur l'image. Elles tournent avec l'organe.
+
+Green-Lagrange et Almansi décrivent d'ailleurs le même changement de longueur, l'un à partir du segment de départ, l'autre à partir du segment d'arrivée : $\ell^2 - L^2 = 2\,\trans{\Delta\vect{X}}\,\tens{e}\,\Delta\vect{X} = 2\,\trans{\Delta\vect{x}}\,\tens{e}_A\,\Delta\vect{x}$.
+
+::: {.meca widget="choix-mesure"}
+**À essayer.** Ramenez l'étirement au milieu et tournez le tissu : rien ne s'allume. Étirez puis tournez : avec Green-Lagrange, les flèches restent sur le tissu au repos ; avec Almansi, elles suivent le tissu déformé. Comparez enfin un étirement et un raccourcissement : l'ordre des quatre points s'inverse.
+:::
+
+**Le contexte.** Aucune mesure n'est meilleure que les autres ; chacune est commode quelque part.
+
+| Mesure | On la rencontre | Son avantage | Sa limite |
+|:--|:--|:--|:--|
+| Green-Lagrange | lois des tissus mous et éléments finis écrits sur la référence (avec $\tens{S}$, [chapitre 6](06-comportement.qmd)) ; suivi de marqueurs, corrélation d'images | se calcule directement avec $\tens{F}$ | peu parlante ; ne descend jamais sous $-\tfrac12$, même en écrasement total |
+| Biot | machine de traction ; *strain* de l'échocardiographie par suivi de *speckle* | c'est l'allongement relatif | en 3D, il faut d'abord calculer $\tens{U}$ |
+| Hencky | très grandes déformations, métaux ; affichée par défaut par certains logiciels de calcul (Abaqus) ; Doppler tissulaire, qui mesure une vitesse de déformation que l'on cumule | les étapes s'additionnent, $\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2$ ; doubler $(+0{,}69)$ et réduire de moitié $(-0{,}69)$ se répondent ; $\tr\tens{e}_H = \ln J$ donne le volume | demande les directions principales |
+| Almansi | cartes tracées sur la forme déformée ; seule l'image du tissu déformé est connue | se lit sur ce que l'on voit | ne dépasse jamais $+\tfrac12$, même en étirement extrême |
+| $\tens{\varepsilon}$ ([chapitre 4](04-petites-transformations.qmd)) | os, dents, implants | la plus simple | petites transformations seulement : elle voit les rotations |
+
+**Quand le choix compte-t-il ?** Peu à 1 % d'étirement, beaucoup à 50 % :
+
+| Étirement $\lambda$ | 0,5 | 0,8 (ventricule) | 1,01 | 1,1 (artère, un battement) | 1,5 (peau) | 2 |
+|:--|:-:|:-:|:-:|:-:|:-:|:-:|
+| Green-Lagrange | −0,375 | −0,180 | 0,01005 | 0,105 | 0,625 | 1,500 |
+| Biot | −0,500 | −0,200 | 0,01000 | 0,100 | 0,500 | 1,000 |
+| Hencky | −0,693 | −0,223 | 0,00995 | 0,095 | 0,405 | 0,693 |
+| Almansi | −1,500 | −0,281 | 0,00985 | 0,087 | 0,278 | 0,375 |
+
+**Remarques~:**
+
+- **Les notations changent.** Beaucoup d'articles écrivent $\tens{E}$ pour Green-Lagrange et $\tens{e}$ pour Almansi ; dans ce cours, $\tens{e}$ est Green-Lagrange.
+- **Un module ne vaut que pour la mesure qui a servi à l'identifier.** « La contrainte est proportionnelle à la déformation » ne décrit pas le même matériau avec $\tens{e}$ et avec $\tens{e}_H$.
+- **On ne compare que des chiffres de même mesure et de même référence.** Pour convertir, on repasse par l'étirement : $\lambda = 1 + e_B = \exp(e_H) = \sqrt{1 + 2e}$ selon une direction principale.
+
+Avec des nombres : le [labo numérique](labo.qmd#transformation) calcule les quatre mesures pour le $\tens{F}$ de votre choix. Pour le cœur, les définitions sont celles du consensus EACVI/ASE (Voigt et al., 2015) et la valeur de 20 % celle des recommandations de Lang et al. (2015).
+:::::
+
 ## À retenir
 
 ::: {.callout-important}
@@ -230,6 +293,7 @@ $$
 - $\tens{F}$ ignore les translations mais pas les rotations ; $\tens{C} = \trans{\tens{F}}\tens{F}$ ignore les deux.
 - Diagonale de $\tens{C}$ : dilatations au carré ; hors diagonale : glissements.
 - $J = \det\tens{F}$ : variation de volume.
+- Une déformation se donne avec sa **mesure** (Green-Lagrange, Biot, Hencky, Almansi) et son **état de référence**.
 :::
 
 ## Pour vérifier
@@ -247,6 +311,11 @@ Pas forcément : $C_{xx} = 1$ dit seulement que sa **longueur** n'a pas changé.
 ::: {.callout-note collapse="true"}
 ## Une artère de rayon intérieur 10 mm passe à 11 mm sous pression, sans s'allonger. Que valent $\lambda_\theta$ sur la paroi interne et, si la paroi est incompressible, $\lambda_r$ ?
 $\lambda_\theta = 11/10 = 1{,}1$, $\lambda_z = 1$, donc, sur la paroi interne, $\lambda_r \approx 1/1{,}1 \approx 0{,}91$ : la paroi s'y amincit d'environ 9 %. Le carré de l'étirement circonférentiel, $C_{\theta\theta} = 1{,}21$.
+:::
+
+::: {.callout-note collapse="true"}
+## Sur le même battement, un échocardiographe affiche −20 % et un calcul par éléments finis $e = -0{,}18$. Se contredisent-ils ?
+Non. L'appareil donne l'allongement relatif $\lambda - 1$, le calcul la mesure de Green-Lagrange $\tfrac12(\lambda^2 - 1)$. Avec $\lambda = 0{,}8$ : $\tfrac12(0{,}64 - 1) = -0{,}18$. C'est le même raccourcissement.
 :::
 
 ::: {.callout-note collapse="true"}

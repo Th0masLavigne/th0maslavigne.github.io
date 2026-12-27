@@ -205,7 +205,7 @@ A force always acts in the \textbf{current} configuration; the question is by wh
 \item \textbf{First Piola–Kirchhoff} $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$: current force, initial area. This is what a test measures.
 \item \textbf{Second Piola–Kirchhoff} $\tens{S} = \tens{F}^{-1}\cdot\tens{P}$: everything is brought back to the reference. This is the one of hyperelastic laws, $\tens{S} = 2\,\dpart{\psi}{\tens{C}} = \dpart{\psi}{\tens{e}}$.
 \end{itemize}
-In uniaxial tension of an incompressible material, $\sigma = \lambda P = \lambda^2S$: at $\lambda = 1.5$, $S$ is 2.25 times smaller than the true stress. In simulation, always check \textbf{which stress is exported}, and declare the blood pressure as a “follower” load, normal to the deformed wall. In small transformations, the three are the same.
+In uniaxial tension of an incompressible material, $\sigma = \lambda P = \lambda^2S$: at $\lambda = 1.5$, $S$ is 2.25 times smaller than the true stress. Each has its own strain, $P\,\dd\lambda = S\,\dd e = J\sigma\,\dd(\ln\lambda)$: the nominal one goes with Biot, $\tens{S}$ with Green-Lagrange, the true one with Hencky (chapter~\ref{ch:deformations}). In simulation, always check \textbf{which stress is exported}, and declare the blood pressure as a “follower” load, normal to the deformed wall. In small transformations, the three are the same.
 \end{plusloin}
 
 \question{Why is the toe region of a tendon so compliant?}

@@ -370,6 +370,13 @@ html:lang(en) .reveal .qcm > p:first-child::before { content: "MCQ"; }   /* Engl
 .reveal :is(.slides, .pdf-page) > section.slide:not(.scrollable) .mw[data-widget="mesures"] { --mw-h: 760px; }
 .reveal :is(.slides, .pdf-page) > section.slide:not(.scrollable) .mw[data-widget="elastographie"] { --mw-h: 720px; }
 .reveal .mw .el-fig figcaption, .reveal .mw .el-barlab { font-size: 20px; }
+/* four strain measures (widget "choix-mesure"): the two drawings side by side, the four cards in a row under them */
+.reveal .mw[data-widget="choix-mesure"] .mw-body > :is(.mw-draw, .mw-panel) { flex: 1 1 640px; max-width: 760px; }
+.reveal .mw[data-widget="choix-mesure"] :is(.mw-draw, .mw-panel) svg { max-height: 440px; }
+.reveal .mw[data-widget="choix-mesure"] .ms-info { grid-template-columns: repeat(4, 1fr); }
+.reveal .mw[data-widget="choix-mesure"] .ms-info > div { min-height: 150px; }
+.reveal .mw[data-widget="choix-mesure"] .ms-info :is(dt, dd) { font-size: 22px; }
+.reveal .mw .cx-sliders .mw-slider { width: 300px; }
 
 /* ---------- "Retour au cours" button and FR | EN switch (script in _metadata.yml), next to the menu button ---------- */
 .reveal .slides-nav {

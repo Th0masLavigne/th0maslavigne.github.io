@@ -2,7 +2,7 @@
 title: "Introduction to continuum mechanics"
 subtitle: "Session 2 · Strains"
 title-image: "../resources/images/titre-seance-2.png"
-description: "Slides of session 2 of the MECENCLI course: configurations, transformation, gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange."
+description: "Slides of session 2 of the MECENCLI course: configurations, transformation, gradient F, right Cauchy-Green tensor C, interpretation, volume, strain measures."
 format:
   revealjs:
     footer: "MECENCLI · Session 2 · Strains"
@@ -459,6 +459,40 @@ $\lambda_x = \sqrt{C_{xx}} = 1.1$: +10%. $C_{xy}$ tells about the angle, not the
 :::
 :::
 
+## One deformation, four numbers [going further]{.etiquette} {data-menu-title="4 · Choosing a measure"}
+
+The wall of a left ventricle goes from $L$ to $\ell = 0.8\,L$. How large is its strain?
+
+| Measure | Definition | Ventricle | Configuration | Where it is used |
+|:-----------------------|:-----------------------|:---------:|:------------|:-----------------------------|
+| **Green-Lagrange** $\tens{e} = \tfrac12(\tens{C} - \Id)$ | $\dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)$ | −18% | reference | laws of soft tissues, finite elements, marker tracking |
+| **Biot** $\tens{U} - \Id$ | $\dfrac{\ell - L}{L} = \lambda - 1$ | −20% | reference | tensile testing machine, strain in echocardiography |
+| **Hencky** $\ln\tens{U}$ or $\ln\tens{V}$ | $\ln\dfrac{\ell}{L} = \ln\lambda$ | −22% | reference or current | very large strains, metals, tissue Doppler |
+| **Almansi** $\tfrac12(\Id - \tens{V}^{-2})$ | $\dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\left(1 - \dfrac{1}{\lambda^2}\right)$ | −28% | current | maps drawn on the deformed shape |
+
+[$\tens{U}$, $\tens{V}$: the stretch alone, without the rotation, seen on the tissue at rest ($\tens{U}^2 = \tens{C}$) or on the deformed tissue ($\tens{V}$).]{.petit .muted}
+
+::: {.warning-box .fragment}
+<iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon>
+
+::: {.warning-content}
+**Same muscle, four correct numbers.** Always say which measure is used, and from which state (here, the end of diastole).
+:::
+:::
+
+::: {.notes}
+Going further, to keep if time allows. Only the denominator changes: initial length, final length, or length of the moment (Hencky). U and V: F = R·U = V·R, stretch seen on the tissue at rest (U) or on the deformed tissue (V). No measure is better; in small strains, they coincide. In many articles, E is Green-Lagrange and e Almansi. Value of 20%: Lang et al. 2015; definitions of strain in echocardiography: Voigt et al. 2015.
+:::
+
+## Which measure, on which configuration? [going further]{.etiquette} {.figure data-menu-title="4 · Figure: measures"}
+
+::: {.meca widget="choix-mesure"}
+:::
+
+::: {.notes}
+Rotation only: the four measures stay at zero. Stretch, then rotate: with Green-Lagrange, the arrows stay on the tissue at rest; with Almansi, they follow the deformed tissue; Hencky exists in both. Going from lengthening to shortening reverses the order of the four points.
+:::
+
 ## Key points {data-menu-title="Key points"}
 
 ::: {.recap}
@@ -478,7 +512,7 @@ Stretches
 Volume
 
 - $J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}$; $J = 1$: incompressible
-- $\tens{e} = \tfrac12(\tens{C} - \Id)$: Green-Lagrange
+- $\tens{e} = \tfrac12(\tens{C} - \Id)$: Green-Lagrange, one measure among others
 :::
 ::: {}
 Artery

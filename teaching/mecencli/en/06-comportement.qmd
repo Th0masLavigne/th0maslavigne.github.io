@@ -157,6 +157,8 @@ True stress and nominal stress are the one-dimensional versions of different **t
 
 The three are related by $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$ and $\tens{S} = \tens{F}^{-1}\cdot\tens{P}$. In uniaxial tension of an incompressible material: $\sigma = \lambda\,P = \lambda^2\,S$. At $\lambda = 1.5$ (an artery from its unloaded state), $\tens{S}$ is therefore **2.25 times smaller** than the true stress. In small strains ($\tens{F} \approx \Id$), the three coincide: this is why chapters 2 to 5 only need $\tens{\sigma}$.
 
+**To each stress its strain.** In simple tension, the energy supplied per unit initial volume reads $P\,\mathrm{d}\lambda = S\,\mathrm{d}e = J\sigma\,\mathrm{d}(\ln\lambda)$: the nominal stress goes with the relative elongation (Biot), $\tens{S}$ with Green-Lagrange, the true stress with the logarithmic strain (Hencky). If a stress is plotted against another strain than its own, the area under the curve is no longer the energy supplied ([choosing a measure, chapter 3](03-deformations.qmd#mesures-deformation)).
+
 **In practice, especially in simulation.** When there is no analytical solution, one computes with finite elements. In large strains, the software writes equilibrium either on the **reference** configuration (total Lagrangian formulation, with $\tens{S}$ and $\tens{e}$, integrals over the initial mesh) or on the **current** configuration (updated Lagrangian, with $\tens{\sigma}$). Both give the same mechanical state, but one must know:
 
 - which stress is **exported**: comparing a Piola–Kirchhoff stress with a strength measured as a true stress (or the reverse) distorts the result all the more as $\lambda$ departs from 1;

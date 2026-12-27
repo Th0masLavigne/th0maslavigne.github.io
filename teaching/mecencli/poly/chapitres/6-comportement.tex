@@ -205,7 +205,7 @@ Une force s'exerce toujours dans la configuration \textbf{actuelle} ; la questio
 \item \textbf{Piola–Kirchhoff 1} $\tens{P} = J\,\tens{\sigma}\cdot\trans{\tens{F}}^{-1}$ : force actuelle, surface initiale. C'est ce que mesure un essai.
 \item \textbf{Piola–Kirchhoff 2} $\tens{S} = \tens{F}^{-1}\cdot\tens{P}$ : tout est ramené dans la référence. C'est celui des lois hyperélastiques, $\tens{S} = 2\,\dpart{\psi}{\tens{C}} = \dpart{\psi}{\tens{e}}$.
 \end{itemize}
-En traction simple d'un matériau incompressible, $\sigma = \lambda P = \lambda^2S$ : à $\lambda = 1{,}5$, $S$ est 2,25 fois plus petite que la contrainte vraie. En simulation, toujours vérifier \textbf{quelle contrainte est exportée}, et déclarer la pression du sang comme un chargement « suiveur », normal à la paroi déformée. En petites transformations, les trois se confondent.
+En traction simple d'un matériau incompressible, $\sigma = \lambda P = \lambda^2S$ : à $\lambda = 1{,}5$, $S$ est 2,25 fois plus petite que la contrainte vraie. Chacune a sa déformation, $P\,\dd\lambda = S\,\dd e = J\sigma\,\dd(\ln\lambda)$ : la nominale va avec Biot, $\tens{S}$ avec Green-Lagrange, la vraie avec Hencky (chapitre~\ref{ch:deformations}). En simulation, toujours vérifier \textbf{quelle contrainte est exportée}, et déclarer la pression du sang comme un chargement « suiveur », normal à la paroi déformée. En petites transformations, les trois se confondent.
 \end{plusloin}
 
 \question{Pourquoi le pied de courbe d'un tendon est-il si souple ?}

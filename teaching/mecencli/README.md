@@ -225,6 +225,7 @@ widgets of the numerical lab**, where the student types numbers in the matrices 
 | `composantes-3d` | hovers a term of the 3×3 matrix → face + direction on a cube | `tenseur="epsilon"` (strain instead of stress) |
 | `configurations` | reference Ω₀ and current Ω configurations ("potatoes") with material grid; drags the point X: small square → parallelogram given by F(X); buttons translation / rotation / deformation | — |
 | `deformations-2d` | drags the corners of a square (and translates / rotates it) → F, C light up; click a term of C to see its meaning | `epsilon="oui"` (compares ε and e, warns for large rotations), `boutons="non"` |
+| `choix-mesure` | stretches and rotates a small square, chooses a strain measure (Green-Lagrange, Biot, Hencky, Almansi): its arrows are drawn on the configuration it is written in (reference, current, or both), the four curves strain / stretch are compared, four cards give definition, configuration, context (ch3, slides s2) | `mesure="green\|biot\|hencky\|almansi"` |
 | `gradient-symetrique` | steps from ∇u to ε = ½(∇u + ᵗ∇u), the terms move | `indices="xyz"` for 3D |
 | `conditions-limites` | hovers the zones of the boundary of a body (clamped, pressure, sliding support, free) → the condition is written below | — |
 | `essais` | classical tests with their boundary conditions; drags the imposed forces → σ and the analytical displacement field (deformed sample over the dashed reference; u arrows at a few material points, set per test in `marks`); optional colour map of σ_xx, σ_yy, σ_xy, σ_VM | `essai="traction\|biaxial\|cisaillement\|flexion"` (initial test), `carte="sxx\|syy\|sxy\|vm"` |
@@ -244,7 +245,7 @@ calculation with the numbers. Lists in options are separated by `;` or spaces (`
 | `widget=` | What the student types → sees | Options |
 |-----------|-------------------------------|---------|
 | `pg-contraintes` | σ (2×2, kPa) → stress vectors on the faces, a facet of angle θ (input, slider or drag) with T = σ·n, σ_n, τ; principal stresses and directions; Mohr circle; von Mises and τ_max (plane stress) | `sigma="xx ; xy ; yy"`, `theta="30"`, `unite="kPa"` |
-| `pg-transformation` | F or ∇u (2×2) → deformed square, grid, circle → ellipse, sides a = F·E_x and b = F·E_y with their angle; J, C, λ_x, λ_y, glissement γ, λ_I, λ_II; e = ½(C − 1) versus ε, size of ∇u (small or not) | `F="xx ; xy ; yx ; yy"` |
+| `pg-transformation` | F or ∇u (2×2) → deformed square, grid, circle → ellipse, sides a = F·E_x and b = F·E_y with their angle; J, C, λ_x, λ_y, glissement γ, λ_I, λ_II; e = ½(C − 1) versus ε, size of ∇u (small or not); buttons replace e by Biot (U − 1), Hencky (ln U or ln V) or Almansi | `F="xx ; xy ; yx ; yy"`, `mesure="green\|biot\|hencky\|henckyV\|almansi"` |
 | `pg-hooke` | E, ν, then σ (forces) **or** ε (displacements), plane stress → the other tensor, ε_zz, tr ε, energy ψ = ½ σ:ε; deformed sample (true scale or ×10…×1000), imposed / required forces and displacements | `E="100"`, `nu="0,3"`, `mode="sigma\|epsilon"`, `sigma="…"`, `epsilon="…"`, `unite="kPa"` |
 
 Buttons « Envoyer … » pass σ (pg-contraintes ↔ pg-hooke) or ε (pg-transformation → pg-hooke) to the first figure

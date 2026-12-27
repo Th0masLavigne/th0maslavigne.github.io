@@ -58,7 +58,7 @@ so $\sigma_I \approx 9.40$ kPa and $\sigma_{II} \approx -3.40$ kPa; $\tan 2\thet
 
 We are given the deformation gradient $\tens{F}$ ([chapter 3](03-deformations.qmd)) — or, if preferred, the displacement gradient $\grad\vect{u} = \tens{F} - \Id$ ([chapter 4](04-petites-transformations.qmd)). The **columns** of $\tens{F}$ are the images of the sides of the square: $\vect{a} = \tens{F}\cdot\vect{E}_x$ (green) and $\vect{b} = \tens{F}\cdot\vect{E}_y$ (pink). The circle becomes an ellipse whose axes are the principal directions.
 
-We then compare the **exact** strain $\tens{e} = \tfrac12(\tens{C} - \Id)$ and its **linearised** version $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$.
+We then compare the **exact** strain $\tens{e} = \tfrac12(\tens{C} - \Id)$ and its **linearised** version $\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})$. The buttons "Biot", "Hencky" and "Almansi" replace $\tens{e}$ by another [strain measure](03-deformations.qmd#mesures-deformation).
 
 ::: {.meca widget="pg-transformation"}
 **Try it.** Type $F_{xx} = 1.1$: the square lengthens by 10 %. Then add an off-diagonal term ($F_{xy} = 0.3$): the right angle closes, $C_{xy}$ lights up. Finally try the rotations.
@@ -72,6 +72,11 @@ At 10 %: $C_{xx} = 1.1^2 = 1.21$, $e_{xx} = 0.105$ and $\varepsilon_{xx} = 0.1$ 
 ::: {.callout-note collapse="true"}
 ## "Rotation 10°" then "Rotation 45°": what are $\tens{C}$, $\tens{e}$ and $\tens{\varepsilon}$?
 In both cases $\tens{C} = \Id$ and $\tens{e} = \tens{0}$: nothing is deformed. But $\varepsilon_{xx} = \varepsilon_{yy} = \cos\theta - 1$: about $-0.015$ at 10°, and $-0.29$ at 45°. The linearised version "sees" a strain that does not exist, all the larger as the rotation is large.
+:::
+
+::: {.callout-note collapse="true"}
+## Going further: type $F_{xx} = 0$, $F_{xy} = -1$, $F_{yx} = 1.5$, $F_{yy} = 0$. Which term lights up with Green-Lagrange? And with Almansi?
+This $\tens{F}$ stretches the horizontal side by 50 %, then turns the square by a quarter turn. Green-Lagrange gives $e_{xx} = 0.625$ and $e_{yy} = 0$: the segment that **was** along $x$ has lengthened. Almansi gives $e_{A,xx} = 0$ and $e_{A,yy} = 0.278$: this segment **is now** along $y$. Same stretch, $\lambda = 1.5$, read in two configurations. Hencky gives $\ln 1.5 = 0.405$, on $xx$ with $\ln\tens{U}$ and on $yy$ with $\ln\tens{V}$. As for $\tens{\varepsilon}$, it has no meaning after such a rotation.
 :::
 
 ::: {.callout-note collapse="true"}

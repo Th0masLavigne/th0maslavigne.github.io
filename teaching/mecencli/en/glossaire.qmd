@@ -55,6 +55,9 @@ To read an article or a textbook in the other language. Terms are grouped by cha
 | volume ratio, Jacobian | *variation de volume, jacobien* | $J = \det\tens{F}$ |
 | isochoric, incompressible | *isochore, incompressible* | $J = 1$ |
 | Green–Lagrange strain tensor | *tenseur de Green-Lagrange* | $\tens{e}$ |
+| Biot (nominal, engineering) strain | *déformation de Biot, allongement relatif* | $\tens{e}_B = \tens{U} - \Id$ |
+| Hencky (logarithmic, natural, true) strain | *déformation de Hencky (logarithmique, naturelle, « vraie »)* | $\tens{e}_H = \ln\tens{U}$ |
+| (Euler–)Almansi strain tensor | *tenseur d'Almansi (Euler-Almansi)* | $\tens{e}_A$ |
 | polar decomposition | *décomposition polaire* | $\tens{F} = \tens{R}\cdot\tens{U}$ |
 
 ## 4. [Small deformations](04-petites-transformations.qmd)

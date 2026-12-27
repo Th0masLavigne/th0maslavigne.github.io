@@ -333,6 +333,64 @@ In articles and software, another measure is common, built on $\tens{C}$:
 \question{Why can $J$ not be negative?}
 
 % ===========================================================================
+\partie{Which strain measure?}
+\ecran{2}{4 · Choisir sa mesure}{One deformation, four numbers}In a healthy subject, the wall of the left ventricle shortens lengthwise by about 20\% at each beat: $\lambda = \ell/L = 0.8$. Yet, depending on the article or the device, one reads $-18$, $-20$, $-22$ or $-28\%$. The four numbers are right: it all depends on the length to which the elongation is referred.
+
+\begin{pasapas}{Four ways to compare $\ell$ with $L$}{}
+\begin{minipage}[c]{98mm}
+A segment placed along a principal direction goes from $L$ to $\ell = \lambda L$, without shear.
+\begin{etapes}
+\item \textbf{Biot.} The elongation is referred to the \textbf{initial} length: $\ e_B = \dfrac{\ell - L}{L} = \lambda - 1$.
+\item \textbf{Green-Lagrange.} The \textbf{squares} are compared, still with the initial length: $\ e = \dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)$.\\[2pt] Why the 2? $\lambda^2 - 1 = (\lambda - 1)(\lambda + 1) \simeq 2(\lambda - 1)$ if $\lambda$ is close to 1.
+\item \textbf{Almansi.} The same squares, referred to the \textbf{final} length: $\ e_A = \dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\Big(1 - \dfrac{1}{\lambda^2}\Big)$.
+\item \textbf{Hencky.} We stretch in small steps, each referred to the length \textbf{of the moment}: $\ \dd e_H = \dfrac{\dd s}{s}\ \Rightarrow\ e_H = \displaystyle\int_L^{\ell}\frac{\dd s}{s} = \ln\frac{\ell}{L} = \ln\lambda$.\\[2pt] Two successive stretches add up: $\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2$.
+\end{etapes}
+\end{minipage}\hfill
+\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=62mm,height=80mm,xmin=.42,xmax=2.2,ymin=-1.62,ymax=1.62,axis lines=middle,axis y line=none,xtick={.5,1,1.5,2},xticklabels={{0.5},1,{1.5},2},xlabel={$\lambda$},xlabel style={anchor=west,xshift=.5mm,yshift=2.6mm},clip=false]
+\draw[tir](axis cs:1,-1.55)--(axis cs:1,1.5);\node[leg,anchor=south]at(axis cs:1,1.5){strain};
+\addplot[trac,domain=.5:2,samples=50]{.5*(x^2-1)}node[pos=1,right=1pt]{$e$};\addplot[encre,domain=.5:2]{x-1}node[pos=1,right=1pt]{$e_B$};
+\addplot[encre,densely dashed,domain=.5:2,samples=50]{ln(x)}node[pos=1,right=1pt]{$e_H$};\addplot[gris,domain=.5:2,samples=80]{.5*(1-1/x^2)}node[pos=1,right=1pt]{$e_A$};
+\end{axis}\end{tikzpicture}\end{minipage}
+
+\smallskip
+\begin{center}\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+$\lambda$ & 0.5 & 0.8 (ventricle) & 1.01 & 1.1 (artery) & 1.5 (skin) & 2\\\midrule
+Green-Lagrange, $e$ & $-0.375$ & $-0.180$ & $0.01005$ & $0.105$ & $0.625$ & $1.500$\\
+Biot, $e_B$ & $-0.500$ & $-0.200$ & $0.01000$ & $0.100$ & $0.500$ & $1.000$\\
+Hencky, $e_H$ & $-0.693$ & $-0.223$ & $0.00995$ & $0.095$ & $0.405$ & $0.693$\\
+Almansi, $e_A$ & $-1.500$ & $-0.281$ & $0.00985$ & $0.087$ & $0.278$ & $0.375$\\\bottomrule
+\end{tabular}\end{center}
+\end{pasapas}
+
+\ecran{2}{4 · Figure : mesures}{Which measure, on which configuration?}At 1\% stretch, the four measures coincide. At 50\%, the largest is more than twice the smallest. A strain is therefore always given with its \textbf{measure} and its \textbf{reference state} (here, the end of diastole).
+
+\begin{plusloin}{Which tensor, in which configuration, in which context?}
+\begin{minipage}[c]{97mm}$\tens{U}$ and $\tens{V}$ are the stretches of the polar decomposition: $\tens{U}^2 = \trans{\tens{F}}\,\tens{F} = \tens{C}$ and $\tens{V}^2 = \tens{F}\,\trans{\tens{F}}$. The four measures ignore rotations, but they are not read on the same drawing: in the \textbf{reference} configuration, the directions are those of the tissue at rest; in the \textbf{current} one, those of the deformed tissue, seen on the image. The logarithm of a tensor is taken in its principal directions, not term by term.\end{minipage}\hfill
+\begin{minipage}[c]{64mm}\centering\begin{tikzpicture}[scale=.62]
+\draw[tir](-1.45,0)--(1.45,0)(0,-1.35)--(0,1.35);\draw[mat,fill opacity=.8](-.95,-.95)rectangle(.95,.95);
+\draw[vT](.1,0)--(.85,0);\draw[vT](-.1,0)--(-.85,0);\draw[vco](0,.7)--(0,.12);\draw[vco](0,-.7)--(0,-.12);
+\node[leg]at(0,1.75){reference};\node at(0,-1.85){$\tens{e},\ \tens{e}_B,\ \ln\tens{U}$};
+\draw[->,encre,line width=.9pt](1.75,.9)to[bend left=18]node[midway,above]{$\tens{F}$}(3.0,.9);
+\begin{scope}[shift={(4.9,0)},rotate=25]\draw[tir](-1.9,0)--(1.9,0)(0,-1.25)--(0,1.25);\draw[mat,fill=matb,fill opacity=.8](-1.42,-.78)rectangle(1.42,.78);
+\draw[vT](.1,0)--(.85,0);\draw[vT](-.1,0)--(-.85,0);\draw[vco](0,.7)--(0,.12);\draw[vco](0,-.7)--(0,-.12);\end{scope}
+\node[leg]at(4.9,1.75){current};\node at(4.9,-1.85){$\tens{e}_A,\ \ln\tens{V}$};
+\end{tikzpicture}\end{minipage}
+\begin{center}\renewcommand{\arraystretch}{1.25}\makebox[\linewidth][l]{%
+\begin{tabular}{@{}G{24mm}G{38mm}G{22mm}G{71mm}@{}}\toprule
+\textbf{Measure} & \textbf{Tensor} & \textbf{Configuration} & \textbf{Where it is used}\\\midrule
+Green-Lagrange & $\tens{e} = \tfrac12(\tens{C} - \Id)$ & reference & laws of soft tissues and finite elements, with $\tens{S}$ (chapter~\ref{ch:comportement}); marker tracking. Computed directly from $\tens{F}$\\
+Biot & $\tens{e}_B = \tens{U} - \Id$ & reference & tensile testing machine; strain in echocardiography. It is the relative elongation\\
+Hencky & $\ln\tens{U}$ or $\ln\tens{V}$ & reference\newline or current & very large strains, metals, simulation software; tissue Doppler, which accumulates a strain rate. $\tr(\ln\tens{U}) = \ln J$: the volume\\
+Almansi & $\tens{e}_A = \tfrac12(\Id - \tens{V}^{-2})$ & current & maps drawn on the deformed shape, when only this image is known\\\bottomrule
+\end{tabular}}\end{center}
+\textbf{Remark:} Many articles write $\tens{E}$ for the Green-Lagrange measure and $\tens{e}$ for the Almansi one. A modulus identified with one measure only holds for that measure. To convert, go back to the stretch: $\lambda = 1 + e_B = \exp(e_H) = \sqrt{1 + 2e}$. (Echocardiography: Voigt et al., 2015; Lang et al., 2015.)
+\end{plusloin}
+
+\question{For the same beat, an echocardiography device displays $-20\%$ and a finite element computation $e = -0.18$. Do they contradict each other?}
+
+% ===========================================================================
 \partie[61mm]{Key points and answers}
 \ecranmuet{2}{À retenir}{Summary}%
 \begin{essentiel}[Key points]
@@ -342,6 +400,7 @@ In articles and software, another measure is common, built on $\tens{C}$:
 \item $\tens{C} = \trans{\tens{F}}\,\tens{F}$ is symmetric and ignores both. Without deformation, $\tens{C} = \Id$.
 \item Diagonal: \textbf{squared} stretches, $C_{xx} = \lambda_x^2$; off the diagonal: shears, $\sin\gamma = C_{xy}/\sqrt{C_{xx}C_{yy}}$.
 \item $J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}$: volume ratio; $J = 1$: incompressible.
+\item A strain comes with its \textbf{measure} (Green-Lagrange, Biot, Hencky, Almansi) and its \textbf{reference state}.
 \item Artery: $\lambda_\theta = r/R$, $\lambda_z = \ell/L$, and $\lambda_r \approx 1/(\lambda_\theta\lambda_z)$: the wall gets thinner.
 \end{itemize}
 \end{essentiel}
@@ -352,6 +411,7 @@ In articles and software, another measure is common, built on $\tens{C}$:
 \reponse{3}{\textbf{Not necessarily.} $C_{xx} = 1$ only says that its length has not changed. It may have rotated, and form another angle with its neighbours ($C_{xy}\neq0$).}
 \reponse{4}{$\lambda_\theta = 1.1$ and $\lambda_z = 1.2$, so $\lambda_r = 1/(1.1\times1.2) \approx \mathbf{0.76}$: the wall gets 24\% thinner.}
 \reponse{5}{$J < 0$ would mean that a small volume has been turned inside out, passing through itself; $J = 0$, that it has been crushed to zero volume. Both are physically impossible.}
+\reponse{6}{\textbf{No.} The device gives the relative elongation $\lambda - 1$, the computation Green-Lagrange $\tfrac12(\lambda^2 - 1)$. With $\lambda = 0.8$: $\tfrac12(0.64 - 1) = -0.18$. It is the same shortening.}
 \suite{\textbf{To practise:} Exercise 2 (a patch of skin tracked by three markers, p.~\pageref{td2}).}
 \end{reponses}
 \notes
