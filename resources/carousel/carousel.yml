@@ -6,31 +6,45 @@
 #                Landscape pictures ≥ 1200 px wide work best.
 #   text       : one short sentence (Markdown allowed, hidden on phones)
 #   chip       : small red label above the title (optional)
-#   link       : page opened by the link under the text (optional)
+#   link       : page opened by the picture and by the link under the text (optional)
 #   link-text  : text of that link (default "Discover more")
 #   fit        : "cover"   → fills the frame, edges may be cropped (default)
 #                "contain" → whole picture visible on a blurred background
 #                            (use it for diagrams and square pictures)
 #   position   : which part stays visible with fit: cover, e.g. "50% 70%"
 #                (horizontal% vertical%), default "50% 50%"
+#   credit     : source of the picture, shown in the corner
 #   alt        : short description of the picture for screen readers
 # =====================================================================
 
-- title: "PhD Graphical Abstract"
-  image: "resources/images/misc/ETA_background.jpeg"
-  alt: "Graphical abstract: a forearm in a virtual lab with skin micro-circulation and damage maps"
-  chip: "PhD 2022–2025"
-  text: "Coupling biology and mechanics in human skin to understand pressure-ulcer onset."
-  link: "projects.html#skin"
-  link-text: "Discover the project"
 
-- title: "Human Skin as a Porous Network"
-  image: "resources/images/backgrounds/background_skin_1600.jpg"
-  alt: "Artistic view of the porous microstructure of human skin"
-  chip: "Poromechanics"
-  text: "Think of the skin as a living sponge filled with tiny blood vessels, squeezed under load."
-  link: "projects.html#press-on-skin"
-  link-text: "Press on it yourself"
+- title: "Collagen Gels Pulled by Their Cells"
+  image: "resources/images/carousel/rosaly_hydrogel.jpg"
+  alt: "Collagen gel held by round pillars: red cells pull on the fibres, the most stretched ones are orange"
+  chip: "ANR ROSALY · Post-doc"
+  text: "How cells deform a collagen hydrogel, to understand aneurysms."
+  link: "projects.html#rosaly"
+  link-text: "Discover the project"
+  credit: "Simplified simulation made for this site"
+
+- title: "From Images to Material Properties"
+  image: "resources/images/carousel/dvc_inverse_fe.jpg"
+  alt: "CT scan of a breast sample, mesh with its different tissues, and displacement field measured by Digital Volume Correlation"
+  chip: "DVC & inverse finite elements"
+  text: "Measuring large deformations, then finding stiffness and contact forces."
+  link: "projects.html#breast-mechanics"
+  link-text: "Discover the project"
+  credit: "After Lavigne et al., JMBBM 2022, CC BY 4.0"
+
+
+- title: "An Interactive Course in Continuum Mechanics"
+  image: "resources/images/carousel/course_mecencli.jpg"
+  alt: "Figures of the course: stress map in the wall of a pressurised artery, a small cube of tissue, and the nine terms of the stress matrix"
+  chip: "Teaching · École polytechnique"
+  text: "Stresses and strains in living tissues, with figures to play with."
+  link: "courses.html"
+  link-text: "Open the course"
+  credit: "Figures of the course"
 
 - title: "Soft Matter & Numerical Methods"
   image: "resources/images/carousel/soft_matter_methods.jpg"
@@ -40,3 +54,25 @@
   text: "Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package."
   link: "https://softtissuemechanix.github.io/research.html#others"
   link-text: "See the group's research"
+  credit: "Illustration: LMS, Soft Tissue Biomechanics group"
+
+
+- title: "PhD Graphical Abstract"
+  image: "resources/images/misc/ETA_background.jpeg"
+  alt: "Graphical abstract: a forearm in a virtual lab with skin micro-circulation and damage maps"
+  chip: "PhD 2022–2025"
+  text: "Coupling biology and mechanics in human skin to understand pressure-ulcer onset."
+  link: "projects.html#press-on-skin"
+  link-text: "Press on the skin yourself"
+  credit: "Illustration generated with AI"
+
+- title: "Synthetic Porous Microstructures"
+  image: "resources/images/carousel/porous_flow.jpg"
+  alt: "Generated porous cylinder, then pressure and velocity of the fluid in its pores"
+  chip: "Poromechanics"
+  text: "Generated and meshed automatically to compute their permeability."
+  link: "software.html#porous_media_generation"
+  link-text: "Get the code"
+  credit: "Lavigne et al., arXiv 2502.14518"
+
+
