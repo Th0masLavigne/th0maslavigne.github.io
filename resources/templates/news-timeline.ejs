@@ -31,7 +31,7 @@
 <span class="news-countdown" hidden></span>
 <span class="news-readmore">Read more →</span>
 </div>
-<% if (item.image) { %><div class="news-thumb<%= item['banner-fit'] === 'contain' ? ' contain' : '' %>"><img src="<%- item.image %>" alt="" loading="lazy"></div><% } %>
+<% if (item.image) { const at = item['thumb-position']; %><div class="news-thumb<%= item['banner-fit'] === 'contain' && !at ? ' contain' : '' %>"><img src="<%- item.image %>" alt="" loading="lazy"<% if (at) { %> style="object-position: <%- at %>"<% } %>></div><% } %>
 </a>
 </article>
 <% } %>
