@@ -386,7 +386,7 @@ ul.task-list li input[type="checkbox"] {
 
 <!-- One `repo-card` per repository: copy a block (from ::: {.repo-card} to :::) to add one. -->
 <div class="page-intro">
-<p>All the codes, anonymized <em>in vivo</em> data (GDPR-compliant) and tutorials of my work are publicly released. These resources initiated international collaborations (Univ. Leeds, IMT Atlantique).</p>
+<p>Codes, anonymised <em>in vivo</em> data (GDPR-compliant) and tutorials of my work which are publicly released.</p>
 </div>
 <section id="library" class="level2 section-heading">
 <h2 class="section-heading anchored" data-anchor-id="library"><iconify-icon role="img" inline="" icon="fa6-solid:cubes" aria-label="Icon cubes from fa6-solid Iconify.design set." title="Icon cubes from fa6-solid Iconify.design set."></iconify-icon> Library</h2>
@@ -412,14 +412,14 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="dolfinx_porous_media" class="level4 repo-card reveal">
 <h4 class="anchored" data-anchor-id="dolfinx_porous_media"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> Dolfinx_Porous_Media</h4>
-<p>Single and bi-compartment poro-elastic models of perfused soft tissues in FEniCSx (DOLFINx): companion code of the tutorial paper.</p>
+<p>Single and bi-compartment poroelastic models of perfused soft tissues in FEniCSx (DOLFINx): companion code of the tutorial paper.</p>
 <div class="btn-row">
 <p><a href="https://github.com/Th0masLavigne/Dolfinx_Porous_Media" class="btn btn-outline-primary btn-sm">Repository</a> <a href="./publications.html#pub_fenics_2023" class="btn btn-outline-secondary btn-sm">Related paper</a></p>
 </div>
 </section>
 <section id="compartment-poromechanical-and-ldf-measurement" class="level4 repo-card reveal">
 <h4 class="anchored" data-anchor-id="compartment-poromechanical-and-ldf-measurement"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> 2-compartment-poromechanical-and-LDF-measurement</h4>
-<p>Bi-compartment poromechanical model of human skin micro-circulation, with anonymized Laser Doppler Flowmetry data.</p>
+<p>Bi-compartment poromechanical model of human skin micro-circulation, with anonymised Laser Doppler Flowmetry data.</p>
 <div class="btn-row">
 <p><a href="https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement" class="btn btn-outline-primary btn-sm">Repository</a> <a href="./publications.html#pub_skin_2025" class="btn btn-outline-secondary btn-sm">Related paper</a></p>
 </div>
@@ -435,7 +435,7 @@ ul.task-list li input[type="checkbox"] {
 <h4 class="anchored" data-anchor-id="porous_media_generation"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> Porous_media_Generation</h4>
 <p><em>In silico</em> generation of synthetic porous microstructures and permeability simulations.</p>
 <div class="btn-row">
-<p><a href="https://github.com/Th0masLavigne/Porous_media_Generation" class="btn btn-outline-primary btn-sm">Repository</a> <a href="./publications.html#pub_synthetic_2025" class="btn btn-outline-secondary btn-sm">Related preprint</a></p>
+<p><a href="https://github.com/Th0masLavigne/Porous_media_Generation" class="btn btn-outline-primary btn-sm">Repository</a> <a href="https://doi.org/10.48550/arXiv.2502.14518" class="btn btn-outline-secondary btn-sm">Related preprint</a></p>
 </div>
 </section>
 <section id="porous-liquids" class="level4 repo-card reveal">
@@ -769,7 +769,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

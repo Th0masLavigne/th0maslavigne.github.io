@@ -86,9 +86,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-id','listing-title','listing-emoji','listing-status','listing-role','listing-funding','listing-themes','listing-image','listing-summary','listing-description','listing-publications','listing-funding-url','listing-image-fit','listing-demo',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-id','listing-title','listing-emoji','listing-status','listing-role','listing-funding','listing-themes','listing-demo','listing-summary','listing-description','listing-publications','listing-image','listing-caption','listing-image-2','listing-caption-2','listing-funding-url','listing-image-fit',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-id","listing-title","listing-emoji","listing-status","listing-role","listing-funding","listing-themes","listing-image","listing-summary","listing-description","listing-publications","listing-funding-url","listing-image-fit","listing-demo"],
+      searchColumns: ["listing-id","listing-title","listing-emoji","listing-status","listing-role","listing-funding","listing-themes","listing-demo","listing-summary","listing-description","listing-publications","listing-image","listing-caption","listing-image-2","listing-caption-2","listing-funding-url","listing-image-fit"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -139,11 +139,11 @@ window.Quarto = {
 
 <link rel="stylesheet" href="resources/style_css_files/styles.css">
 <meta property="og:title" content="Projects &amp; Research Themes – Thomas Lavigne, PhD">
-<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/misc/ROSALY_logos.png">
+<meta property="og:image" content="https://th0maslavigne.github.io/resources/images/projects/glioblastoma_fig1.png">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
-<meta property="og:image:alt" content="ANR Rosaly: Hydrogel Mechanics">
-<meta property="og:image:height" content="411">
-<meta property="og:image:width" content="958">
+<meta property="og:image:alt" content="Brain Oncology: Mass Effect of Glioblastoma">
+<meta property="og:image:height" content="480">
+<meta property="og:image:width" content="1092">
 </head>
 
 <body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -448,7 +448,7 @@ window.Quarto = {
 
 
 <div class="page-intro">
-<p>From skin micro-circulation to hydrogels, brain and cornea mechanics: an overview of the projects I lead or contribute to. Click on a card to jump to its details.</p>
+<p>From skin micro-circulation to hydrogels, brain and cornea mechanics: an overview of the projects I am involved in. Click on a card to jump to its details.</p>
 </div>
 <div id="listing-projects-list" class="quarto-listing quarto-listing-container-custom">
 <!--
@@ -469,10 +469,10 @@ Ongoing projects <span class="count">3</span>
 <span>🧫</span><span>ANR Rosaly: Hydrogel Mechanics</span>
 </div>
 <div class="proj-badges">
-<span class="badge-role">Lead PostDoc</span><span class="badge-fund">ANR ROSALY</span>
+<span class="badge-role">Lead Post-doc</span><span class="badge-fund">ANR ROSALY</span>
 </div>
 <div class="pc-desc">
-Simulation of the mechanical behavior of collagen hydrogels embedded with contractile cells for understanding aneurysms.
+Simulation of the mechanical behaviour of collagen hydrogels embedded with contractile cells for understanding aneurysms.
 </div>
 <div class="pc-more">
 Read more ↓
@@ -484,10 +484,10 @@ Read more ↓
 <a class="proj-card" href="#cornea">
 <div class="pc-inner">
 <div class="pc-title">
-<span>👁️</span><span>Corneal Mechanics &amp; Refractive Surgery</span>
+<span>👁️</span><span>Corneal Mechanics &amp; Surgery</span>
 </div>
 <div class="proj-badges">
-<span class="badge-role">Collab</span><span class="badge-fund">Internal</span>
+<span class="badge-role">Collab</span>
 </div>
 <div class="pc-desc">
 Investigating the intricate lamellar microstructure of the healthy and pathological cornea to predict surgical responses.
@@ -499,16 +499,16 @@ Read more ↓
 </a>
 </article>
 <article class="proj-card-wrap reveal">
-<a class="proj-card" href="#skin">
+<a class="proj-card" href="#micromodels">
 <div class="pc-inner">
 <div class="pc-title">
-<span>🩸</span><span>Unraveling Mechano-Biological Couplings</span>
+<span>💧</span><span>Two-Phase Flow in Pores</span>
 </div>
 <div class="proj-badges">
-<span class="badge-role">Lead (PhD)</span><span class="badge-fund">AFR-FNR Grant</span>
+<span class="badge-role">Collab</span>
 </div>
 <div class="pc-desc">
-Hierarchical porous media framework for personalized medicine and targeted pressure ulcer prevention.
+Pore-scale simulation of immiscible fluids in confined environments and microfluidic chips.
 </div>
 <div class="pc-more">
 Read more ↓
@@ -518,7 +518,7 @@ Read more ↓
 </article>
 </div>
 <h2 class="proj-group-title anchored">
-Past projects <span class="count">7</span>
+Past projects <span class="count">9</span>
 </h2>
 <div class="proj-grid">
 <article class="proj-card-wrap reveal">
@@ -528,7 +528,7 @@ Past projects <span class="count">7</span>
 <span>💻</span><span>ANR MATISSE: Porous Liquids &amp; HPC</span>
 </div>
 <div class="proj-badges">
-<span class="badge-role">Lead PostDoc</span><span class="badge-fund">ANR MATISSE</span>
+<span class="badge-role">Lead Post-doc</span><span class="badge-fund">ANR MATISSE</span>
 </div>
 <div class="pc-desc">
 Simulation of porous liquids using FEniCSx and HPC software deployment at I2M Bordeaux.
@@ -543,13 +543,49 @@ Read more ↓
 <a class="proj-card" href="#brain">
 <div class="pc-inner">
 <div class="pc-title">
-<span>🧠</span><span>Brain Tissue: Cortical Folding &amp; Oncology</span>
+<span>🧠</span><span>Brain Development: Cortical Folding</span>
 </div>
 <div class="proj-badges">
-<span class="badge-role">Collab</span><span class="badge-fund">NS</span>
+<span class="badge-role">Collab</span>
 </div>
 <div class="pc-desc">
-Poromechanics and DVC investigations of fetal cortical folding and complex contact methods.
+MRI-informed finite element modelling of the folding of the fetal cortex.
+</div>
+<div class="pc-more">
+Read more ↓
+</div>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#glioblastoma">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🎯</span><span>Brain Oncology: Mass Effect of Glioblastoma</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Collab</span>
+</div>
+<div class="pc-desc">
+Mapping the displacements and strains caused by a brain tumour from serial MRI scans.
+</div>
+<div class="pc-more">
+Read more ↓
+</div>
+</div>
+</a>
+</article>
+<article class="proj-card-wrap reveal">
+<a class="proj-card" href="#skin">
+<div class="pc-inner">
+<div class="pc-title">
+<span>🩸</span><span>Unravelling Mechano-Biological Couplings</span>
+</div>
+<div class="proj-badges">
+<span class="badge-role">Lead (PhD)</span><span class="badge-fund">AFR-FNR Grant</span>
+</div>
+<div class="pc-desc">
+Hierarchical porous media framework for personalised medicine and targeted pressure ulcer prevention.
 </div>
 <div class="pc-more">
 Read more ↓
@@ -564,10 +600,10 @@ Read more ↓
 <span>🎗️</span><span>Breast Oncology &amp; Chemotherapy</span>
 </div>
 <div class="proj-badges">
-<span class="badge-role">Collab</span><span class="badge-fund">NS</span>
+<span class="badge-role">Collab</span>
 </div>
 <div class="pc-desc">
-Collaborative research on image segmentation, and diffusive modeling of chemotherapeutic drugs.
+Collaborative research on image segmentation, and diffusive modelling of chemotherapeutic drugs.
 </div>
 <div class="pc-more">
 Read more ↓
@@ -579,13 +615,13 @@ Read more ↓
 <a class="proj-card" href="#breast-mechanics">
 <div class="pc-inner">
 <div class="pc-title">
-<span>🎀</span><span>Soft Tissue Modelling: Breast Application</span>
+<span>🎀</span><span>Soft Tissue Modelling: DVC, Inverse FE &amp; Breast Application</span>
 </div>
 <div class="proj-badges">
 <span class="badge-role">Lead (Intern)</span><span class="badge-fund">ARPE ENS</span>
 </div>
 <div class="pc-desc">
-Biomechanical characterization of soft tissues under complex conditions involving large deformation and contact.
+Measuring and identifying soft bodies under large deformation and contact: DVC and inverse finite elements, with the breast as an application.
 </div>
 <div class="pc-more">
 Read more ↓
@@ -639,7 +675,7 @@ Read more ↓
 <span class="badge-role">Co-Lead (Intern)</span><span class="badge-fund">ENS</span>
 </div>
 <div class="pc-desc">
-Experimental analysis into the complex mechanical behavior of pantographic metamaterials via Multiscale DVC.
+Experimental analysis into the complex mechanical behaviour of pantographic metamaterials via Multiscale DVC.
 </div>
 <div class="pc-more">
 Read more ↓
@@ -652,18 +688,18 @@ Read more ↓
 Project details
 </h2>
 <section id="rosaly" class="project-section">
-<div class="project-layout">
+<div class="project-layout wide">
 <div class="project-text-col reveal">
-<span class="stm-num">01 / 10 · Ongoing</span>
+<span class="stm-num">01 / 12 · Ongoing</span>
 <h2 class="anchored">
 <span>🧫</span> <span>ANR Rosaly: Hydrogel Mechanics</span>
 </h2>
 <div class="proj-badges">
-<p><span class="badge-role">Lead PostDoc</span> <span class="badge-fund">ANR ROSALY</span></p>
+<p><span class="badge-role">Lead Post-doc</span> <span class="badge-fund">ANR ROSALY</span></p>
 </div>
 <div class="proj-text">
-<p>During my postdoctoral position, I focus on simulating the mechanical behavior of collagen hydrogels using poroelasticity models implemented in FEniCS. The core work involves using experimental data to identify the material’s mechanical properties based on its fabrication conditions.</p>
-<p>A key objective is the enhancement of these models to incorporate the complex influence of contractile cells within the gel, specifically including their mechanoperception response. Further development will integrate microstructural information to accurately describe how the collagen fibers move and reorient under mechanical load.</p>
+<p>During my post-doctoral position, I focus on simulating the mechanical behaviour of collagen hydrogels using poroelasticity models implemented in FEniCS. The core work involves using experimental data to identify the material’s mechanical properties based on its fabrication conditions.</p>
+<p>A key objective is the enhancement of these models to incorporate the complex influence of contractile cells within the gel, specifically including their mechanoperception response. Further development will integrate microstructural information to accurately describe how the collagen fibres move and reorient under mechanical load.</p>
 <p>The current model is triphasic (matrix–fluid–cells), with active cell stress, cell diffusion, haptotaxis and proliferation, implemented in the open-source <a href="https://github.com/SoftTissueMechaniX/fenicsoft">fenicsoft</a> library. A paper on a poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells is in preparation with J.-M. Allain. Collaborations: LadHyX (Paris) and SAINBIOSE (Saint-Étienne).</p>
 </div>
 <p class="proj-themes">
@@ -674,24 +710,50 @@ Project details
 </div>
 </div>
 <div class="project-media reveal">
-<div class="project-figure">
-<img src="resources/images/misc/ROSALY_logos.png" alt="ANR Rosaly: Hydrogel Mechanics" loading="lazy">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div id="pull-on-gel" class="sim-demo gel-demo">
+<canvas role="img" aria-label="Sheet of collagen fibres seen from above, with contractile cells. The cells pull: a free gel shrinks, a gel held by pillars builds up tension, and once its sides are cut off the cells line up.">
+</canvas>
+<div class="demo-side">
+<div class="bar">
+<fieldset class="seg" aria-label="How the gel is held">
+<label><input type="radio" name="hold" value="free"><span>Free</span></label><label><input type="radio" name="hold" value="all" checked=""><span>Held all around</span></label><label><input type="radio" name="hold" value="cut"><span>Sides cut off</span></label>
+</fieldset>
+<button class="btn btn-primary btn-sm press" type="button">
+Relax the cells
+</button>
 </div>
+<div class="gauges" aria-hidden="true">
+<div class="g-size">
+Size of the gel<b><i></i></b>
+</div>
+<div class="g-pull">
+Pull on the pillars<b><i></i></b>
+</div>
+</div>
+<p class="say" role="status">
+</p>
+<p class="src">
+Simplified illustration: the collagen fibres are springs, and the cells pull on them. Set-up of the experiments of <a href="https://doi.org/10.1038/s42003-026-10121-2">Mostert et al., 2026</a>.
+</p>
+</div>
+</div>
+<script src="resources/demos/gel-contraction/demo.js" defer=""></script>
 </div>
 </div>
 </section>
 <section id="cornea" class="project-section">
-<div class="project-layout no-media">
+<div class="project-layout wide">
 <div class="project-text-col reveal">
-<span class="stm-num">02 / 10 · Ongoing</span>
+<span class="stm-num">02 / 12 · Ongoing</span>
 <h2 class="anchored">
-<span>👁️</span> <span>Corneal Mechanics &amp; Refractive Surgery</span>
+<span>👁️</span> <span>Corneal Mechanics &amp; Surgery</span>
 </h2>
 <div class="proj-badges">
-<p><span class="badge-role">Collab</span> <span class="badge-fund">Internal</span></p>
+<p><span class="badge-role">Collab</span></p>
 </div>
 <div class="proj-text">
-<p>We investigate the intricate lamellar microstructure of the healthy and pathological cornea to predict its response to surgical interventions and degenerative diseases. Our multiscale approach combines advanced experimental testing (bulge tests, Optical Coherence Tomography, and 3D Digital Volume Correlation) with custom, microstructure-informed finite element models to characterize anisotropy, structural gradients, and active collagen remodeling.</p>
+<p>We investigate the intricate lamellar microstructure of the healthy and pathological cornea to predict its response to surgical interventions and degenerative diseases. Our multiscale approach combines advanced experimental testing (bulge tests, Optical Coherence Tomography, and 3D Digital Volume Correlation) with custom, microstructure-informed finite element models to characterise anisotropy, structural gradients, and active collagen remodelling.</p>
 </div>
 <p class="proj-themes">
 <strong>Research themes:</strong> Ocular Mechanics, Digital Volume Correlation
@@ -700,14 +762,216 @@ Project details
 <p><a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
 </div>
 </div>
+<div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div id="pressure-on-cornea" class="sim-demo cornea-demo" data-src="resources/demos/cornea/data.js">
+<canvas role="img" aria-label="Section of a cornea held at its edge and inflated from below. After laser surgery or with a keratoconus, the centre bulges more than in a healthy cornea.">
+</canvas>
+<div class="demo-side">
+<div class="bar">
+<fieldset class="seg" aria-label="Cornea">
+<label><input type="radio" name="eye" value="intact" checked=""><span>Healthy</span></label><label><input type="radio" name="eye" value="laser"><span>After laser surgery</span></label><label><input type="radio" name="eye" value="cone"><span>Keratoconus</span></label>
+</fieldset>
+</div>
+<label class="slide"><span>Pressure</span><input type="range" min="0" max="40" value="0" step="any" aria-label="Pressure under the cornea"><span class="value">0 mmHg</span></label>
+<p class="say" role="status">
+</p>
+<p class="src">
+Illustration of a bulge test, computed with a simplified finite element model.
+</p>
+</div>
+</div>
+<script src="resources/demos/cornea/demo.js" defer=""></script>
+</div>
 </div>
 </section>
-<section id="skin" class="project-section flip">
+<section id="micromodels" class="project-section">
+<div class="project-layout wide">
+<div class="project-text-col reveal">
+<span class="stm-num">03 / 12 · Ongoing</span>
+<h2 class="anchored">
+<span>💧</span> <span>Two-Phase Flow in Pores</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Collab</span></p>
+</div>
+<div class="proj-text">
+<p>With G. Sciumè, H. Pi and A. Omari (I2M Bordeaux), we simulate how one fluid displaces another in confined environments, by coupling the Cahn–Hilliard and Navier–Stokes equations in FEniCS. The model is validated on the retraction of an oil droplet from a capillary tube and on the drainage of water-wet microfluidic chips.</p>
+<p>The project also includes the computational mentoring of M. Lacour on the design of microfluidic chips for cell culture.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Porous Media, Microfluidics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Microfluidic"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div id="oil-in-micromodel" class="sim-demo micro-demo" data-src="resources/demos/micromodel/data.js">
+<canvas class="stage" role="img" aria-label="Micromodel seen from above: grains, water between them, and oil that enters through the widest throats and leaves pockets of trapped water.">
+</canvas>
+<div class="demo-side">
+<div class="bar">
+<fieldset class="seg" aria-label="View">
+<label><input type="radio" name="view" value="inject" checked=""><span>Inject the oil</span></label><label><input type="radio" name="view" value="reach"><span>Reachable zones</span></label>
+</fieldset>
+<button class="btn btn-primary btn-sm press" type="button">
+Replay
+</button>
+</div>
+<ul class="keys" aria-hidden="true">
+<li style="--c:#d64228">
+oil
+</li>
+<li style="--c:#5ebee8">
+water
+</li>
+<li class="hatch" style="--c:#183a80">
+out of reach
+</li>
+<li style="--c:#ece5d9">
+grains
+</li>
+</ul>
+<label class="slide" hidden=""><span>low pressure</span><input type="range" min="0" max="254" value="0" aria-label="Injection pressure"><span>high pressure</span></label>
+<canvas class="trace" role="img" aria-label="Pressure at the inlet: it rises before each narrow throat and drops once the throat is passed.">
+</canvas>
+<p class="say" role="status">
+</p>
+<p class="src">
+Pore space of the chip of <a href="https://doi.org/10.1002/fld.70030">Sciumè, Pi, Omari &amp; Lavigne, 2026</a> (Fig. 10, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). The filling is computed here with a simple rule, the widest throat first, not with the Cahn–Hilliard–Navier–Stokes model of the articles.
+</p>
+</div>
+</div>
+<script src="resources/demos/micromodel/demo.js" defer=""></script>
+</div>
+</div>
+</section>
+<section id="matisse" class="project-section">
+<div class="project-layout wide">
+<div class="project-text-col reveal">
+<span class="stm-num">04 / 12 · Past</span>
+<h2 class="anchored">
+<span>💻</span> <span>ANR MATISSE: Porous Liquids &amp; HPC</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Lead Post-doc</span> <span class="badge-fund">ANR MATISSE</span></p>
+</div>
+<div class="proj-text">
+<p>I primarily focused on simulating the mechanical behaviour of porous fluids (e.g., poroelastic models for fluids) using the advanced finite element software FEniCSx. In addition to leading these simulations, I provide essential computational and numerical support to four specific PhD students to help them overcome technical hurdles in their research.</p>
+<p>A key institutional responsibility involves installing and configuring the FEniCSx environment on the available MCIA HPC (High-Performance Computing) cluster.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Poromechanics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=MATISSE"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div id="porous-liquid-flow" class="sim-demo porous-demo" data-src="resources/demos/porous-liquid/data.js">
+<canvas role="img" aria-label="Two channels with a dead end that goes up, side by side. The ordinary liquid passes under the dead end without going up. The scaffold of the porous liquid goes up into it and squeezes liquid out.">
+</canvas>
+<div class="demo-side">
+<div class="bar">
+<button class="btn btn-primary btn-sm press" type="button">
+Replay
+</button>
+</div>
+<p class="say" role="status">
+</p>
+<p class="src">
+Porous liquid: computed with the <a href="https://github.com/Th0masLavigne/mechanics_of_porous_liquids_with_strain-dependent_porosity">open FEniCSx code</a> of <a href="publications.html#pub_porous_liquid_2026">Sciumè, Lavigne &amp; Gray, 2026</a>. Ordinary liquid: viscous (Stokes) flow at the same flow rate, computed for this page. Slowed down.
+</p>
+</div>
+</div>
+<script src="resources/demos/porous-liquid/demo.js" defer=""></script>
+</div>
+</div>
+</section>
+<section id="brain" class="project-section">
 <div class="project-layout">
 <div class="project-text-col reveal">
-<span class="stm-num">03 / 10 · Ongoing</span>
+<span class="stm-num">05 / 12 · Past</span>
 <h2 class="anchored">
-<span>🩸</span> <span>Unraveling Mechano-Biological Couplings</span>
+<span>🧠</span> <span>Brain Development: Cortical Folding</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Collab</span></p>
+</div>
+<div class="proj-text">
+<p>This collaborative project, led by A. Kerachni and F. Rousseau (IMT Atlantique), models how the smooth cortex of the fetus folds during pregnancy. Growth is simulated with finite elements on brain geometries obtained from fetal MRI, and MRI also informs parameters of the model such as the cortical growth rate.</p>
+<p>Robust contact methods are needed to follow the folds once they touch each other. The simulated surfaces are compared with those of healthy fetuses, a step towards understanding atypical folding.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Brain Mechanics, Growth, Contact Mechanics
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Cortical Folding"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<figure class="proj-fig figure">
+<div class="project-figure video">
+<video src="resources/images/projects/brain_growth.mp4" poster="resources/images/projects/brain_growth.jpg" autoplay="" loop="" muted="" playsinline="" preload="metadata" title="Click to pause or play" aria-label="Brain Development: Cortical Folding" onclick="this.paused ? this.play() : this.pause()" onloadedmetadata="if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.autoplay = false; this.pause(); }">
+</video>
+</div>
+<figcaption>
+<p>The cortex grows faster than the inner tissue: it buckles and folds. Simplified finite element model computed for this page, on the fetal brain mesh of <a href="https://github.com/rousseau/BrainGrowth">BrainGrowth</a>. It illustrates the mechanism and is not a result of <a href="https://doi.org/10.23967/eccomas.2024.168">Kerachni et al., 2024</a>. µ: shear modulus of the inner tissue.</p>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="glioblastoma" class="project-section">
+<div class="project-layout wide">
+<div class="project-text-col reveal">
+<span class="stm-num">06 / 12 · Past</span>
+<h2 class="anchored">
+<span>🎯</span> <span>Brain Oncology: Mass Effect of Glioblastoma</span>
+</h2>
+<div class="proj-badges">
+<p><span class="badge-role">Collab</span></p>
+</div>
+<div class="proj-text">
+<p>With M. Abbad Andaloussi (Univ. Luxembourg), we use Digital Volume Correlation (DVC) on serial MRI scans of a patient to measure, without any invasive procedure, how a glioblastoma displaces and strains the surrounding brain tissue. The meshes separate healthy tissue, tumour and ventricles, and the correlation is regularised mechanically.</p>
+<p>This proof of concept opens the way to a quantitative follow-up of tumour growth and of the response to treatment.</p>
+</div>
+<p class="proj-themes">
+<strong>Research themes:</strong> Brain Mechanics, Digital Volume Correlation
+</p>
+<div class="btn-row">
+<p><a class="btn btn-primary btn-sm" href="publications.html?search=Glioblastoma"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
+</div>
+</div>
+<div class="project-media reveal">
+<figure class="proj-fig figure">
+<div class="project-figure">
+<a href="resources/images/projects/glioblastoma_fig1.png" title="Open the picture in full size"><img src="resources/images/projects/glioblastoma_fig1.png" alt="Brain Oncology: Mass Effect of Glioblastoma" loading="lazy" class="figure-img"></a>
+</div>
+<figcaption>
+<p>Post-treatment MRI slice: brain (yellow), oedema (green) and tumour (blue), and contour of the tumour used in the analysis (red). Fig. 1 of <a href="https://doi.org/10.1016/j.brainresbull.2026.111991">Abbad Andaloussi et al., 2026</a>, <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>.</p>
+</figcaption>
+</figure>
+<figure class="proj-fig figure">
+<div class="project-figure">
+<a href="resources/images/projects/glioblastoma_fig15.png" title="Open the picture in full size"><img src="resources/images/projects/glioblastoma_fig15.png" alt="Brain Oncology: Mass Effect of Glioblastoma" loading="lazy" class="figure-img"></a>
+</div>
+<figcaption>
+<p>Displacement of the brain between the two scans, taken 63 days apart, measured by DVC with separate properties for the tumour, the ventricles and the healthy tissue. Fig. 15 of the same article.</p>
+</figcaption>
+</figure>
+</div>
+</div>
+</section>
+<section id="skin" class="project-section">
+<div class="project-layout wide">
+<div class="project-text-col reveal">
+<span class="stm-num">07 / 12 · Past</span>
+<h2 class="anchored">
+<span>🩸</span> <span>Unravelling Mechano-Biological Couplings</span>
 </h2>
 <div class="proj-badges">
 <p><span class="badge-role">Lead (PhD)</span> <a class="badge-fund" href="https://www.fnr.lu/funding-instruments/afr/">AFR-FNR Grant</a></p>
@@ -719,7 +983,7 @@ Project details
 <li><strong>Model:</strong> bi-compartment poromechanical framework (TCAT-based, finite strain) distinguishing interstitial fluid from blood flow, to simulate mechanically induced ischaemia and reactive hyperaemia.</li>
 <li><strong>Experiments:</strong> gender-inclusive <em>in vivo</em> campaign on 11 volunteers combining controlled indentation and Laser Doppler Flowmetry (ethics RCB 2023-A00418-37), with IBHGC and LBTI.</li>
 <li><strong>Numerical phantom:</strong> synthetic 3D porous microstructures and EDAC-DCPSE flow simulations to compute effective permeability tensors <em>in silico</em>.</li>
-<li><strong>Open science:</strong> monolithic FEniCSx implementation run on HPC clusters; codes and anonymized data are public.</li>
+<li><strong>Open science:</strong> monolithic FEniCSx implementation run on HPC clusters; codes and anonymised data are public.</li>
 </ul>
 </div>
 <p class="proj-themes">
@@ -732,8 +996,12 @@ Project details
 <div class="project-media reveal">
 <link rel="stylesheet" href="resources/demos/skin-press/demo.css">
 <div id="press-on-skin" class="skin-demo">
-<canvas class="stage" role="img" aria-label="Slice of skin with its blood vessels, over the bone, under a laser probe. The vessels pinch when the probe presses.">
+<canvas class="stage" role="img" aria-label="Slice of skin over the bone, under a laser probe. Interstitial fluid fills the tissue between the blood vessels. When the probe presses, the pressure of this fluid rises: it pushes on the walls of the vessels and pinches them.">
 </canvas>
+<div class="demo-side">
+<p class="keys">
+<span><i class="v"></i>blood vessels</span><span><i></i>interstitial fluid</span><span><i class="p"></i>fluid under pressure</span><span><i class="a"></i>push on the vessels</span>
+</p>
 <div class="bar">
 <button class="btn btn-primary btn-sm press" type="button">
 Hold to press
@@ -744,81 +1012,31 @@ Hold to press
 </div>
 <p class="say" role="status">
 </p>
-<canvas class="trace" role="img" aria-label="Curve of the blood flow under the probe: it stops during the press, exceeds its resting level on release, then settles back.">
+<canvas class="trace" role="img" aria-label="Two curves. The pressure of the interstitial fluid rises during the press, then falls on release. The blood flow under the probe stops during the press, exceeds its resting level on release, then settles back.">
 </canvas>
 <p class="src">
-Qualitative illustration: simplified 2D version of the model of <a href="publications.html#pub_skin_2025">Lavigne et al., 2025</a>.
+Qualitative illustration: simplified 2D version of the two-compartment model of <a href="publications.html#pub_skin_2025">Lavigne et al., 2025</a>. The movement of the interstitial fluid is enlarged about 40 times.
 </p>
+</div>
 </div>
 <script src="resources/demos/skin-press/model.js" defer=""></script>
 <script src="resources/demos/skin-press/demo.js" defer=""></script>
 </div>
 </div>
 </section>
-<section id="matisse" class="project-section">
-<div class="project-layout">
-<div class="project-text-col reveal">
-<span class="stm-num">04 / 10 · Past</span>
-<h2 class="anchored">
-<span>💻</span> <span>ANR MATISSE: Porous Liquids &amp; HPC</span>
-</h2>
-<div class="proj-badges">
-<p><span class="badge-role">Lead PostDoc</span> <span class="badge-fund">ANR MATISSE</span></p>
-</div>
-<div class="proj-text">
-<p>I primarily focused on simulating the mechanical behavior of porous fluids (e.g., poroelastic models for fluids) using the advanced finite element software FEniCSx. In addition to leading these simulations, I provide essential computational and numerical support to four specific PhD students to help them overcome technical hurdles in their research.</p>
-<p>A key institutional responsibility involves installing and configuring the FEniCSx environment on the available MCIA HPC (High-Performance Computing) cluster.</p>
-</div>
-<p class="proj-themes">
-<strong>Research themes:</strong> Poromechanics
-</p>
-<div class="btn-row">
-<p><a class="btn btn-primary btn-sm" href="publications.html?search=MATISSE"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
-</div>
-</div>
-<div class="project-media reveal">
-<div class="project-figure">
-<img src="resources/images/misc/I2M_logo_wide.png" alt="ANR MATISSE: Porous Liquids &amp; HPC" loading="lazy">
-</div>
-</div>
-</div>
-</section>
-<section id="brain" class="project-section">
-<div class="project-layout no-media">
-<div class="project-text-col reveal">
-<span class="stm-num">05 / 10 · Past</span>
-<h2 class="anchored">
-<span>🧠</span> <span>Brain Tissue: Cortical Folding &amp; Oncology</span>
-</h2>
-<div class="proj-badges">
-<p><span class="badge-role">Collab</span> <span class="badge-fund">NS</span></p>
-</div>
-<div class="proj-text">
-<p>This collaborative project focuses on the biomechanical modeling of brain tissue, specifically examining cortical folding in fetuses and oncology applications. Working alongside researchers (Meryem Abbad Andaloussi, Univ. Luxembourg, A. Kerachni, IMT Atlantique), we utilize advanced poromechanical models and Digital Volume Correlation (DVC) techniques to analyze strain and deformation in soft brain matter.</p>
-<p>By implementing robust contact methods, we aim to accurately simulate the complex interactions during fetal brain development and tumor growth, providing crucial insights for neurodevelopmental studies and surgical planning.</p>
-</div>
-<p class="proj-themes">
-<strong>Research themes:</strong> Brain Mechanics, Digital Volume Correlation
-</p>
-<div class="btn-row">
-<p><a class="btn btn-primary btn-sm" href="publications.html?search=Brain"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
-</div>
-</div>
-</div>
-</section>
 <section id="breast-oncology" class="project-section">
 <div class="project-layout no-media">
 <div class="project-text-col reveal">
-<span class="stm-num">06 / 10 · Past</span>
+<span class="stm-num">08 / 12 · Past</span>
 <h2 class="anchored">
 <span>🎗️</span> <span>Breast Oncology &amp; Chemotherapy</span>
 </h2>
 <div class="proj-badges">
-<p><span class="badge-role">Collab</span> <span class="badge-fund">NS</span></p>
+<p><span class="badge-role">Collab</span></p>
 </div>
 <div class="proj-text">
-<p>This collaboration (with R. Collet, Univ. Leeds) investigates the efficacy of chemotherapy treatments in breast oncology through advanced computational modeling. The project involves precise image segmentation of breast tissues to create patient-specific geometries.</p>
-<p>We then develop diffusive models to simulate the transport and absorption of chemotherapeutic drugs within the tumor microenvironment. By analyzing these diffusion patterns, we aim to optimize drug delivery strategies and personalize oncological treatments for better clinical outcomes.</p>
+<p>This collaboration (with R. Collet, Univ. Leeds) investigates the efficacy of chemotherapy treatments in breast oncology through advanced computational modelling. The project involves precise image segmentation of breast tissues to create patient-specific geometries.</p>
+<p>We then develop diffusive models to simulate the transport and absorption of chemotherapeutic drugs within the tumour microenvironment. By analysing these diffusion patterns, we aim to optimise drug delivery strategies and personalise oncological treatments for better clinical outcomes.</p>
 </div>
 <p class="proj-themes">
 <strong>Research themes:</strong> Breast Oncology, Mass Transport
@@ -829,38 +1047,52 @@ Qualitative illustration: simplified 2D version of the model of <a href="publica
 </div>
 </div>
 </section>
-<section id="breast-mechanics" class="project-section flip">
-<div class="project-layout">
+<section id="breast-mechanics" class="project-section">
+<div class="project-layout wide">
 <div class="project-text-col reveal">
-<span class="stm-num">07 / 10 · Past</span>
+<span class="stm-num">09 / 12 · Past</span>
 <h2 class="anchored">
-<span>🎀</span> <span>Soft Tissue Modelling: Breast Application</span>
+<span>🎀</span> <span>Soft Tissue Modelling: DVC, Inverse FE &amp; Breast Application</span>
 </h2>
 <div class="proj-badges">
 <p><span class="badge-role">Lead (Intern)</span> <span class="badge-fund">ARPE ENS</span></p>
 </div>
 <div class="proj-text">
-<p>This area of research is dedicated to the advanced biomechanical characterization of soft tissues and bodies, particularly under complex conditions involving large deformation and contact. First, we developed and evaluated a Digital Volume Correlation (DVC) pipeline to accurately measure 3D kinematic fields within soft tissues under significant displacements.</p>
-<p>Complementary to this, the project designed a novel optimization framework that employs an inverse+forward hyper-elasticity formulation to simultaneously identify the unknown material parameters and the contact traction field of soft bodies from measured deformed geometries.</p>
+<p>This area of research is dedicated to the characterisation of soft tissues and soft bodies under large deformation and contact. It rests on two complementary tools.</p>
+<p><strong>Full-field measurement.</strong> We developed and evaluated a Digital Volume Correlation (DVC) pipeline that measures 3D kinematic fields within soft tissues under large displacements. It was applied to a breast sample scanned in two positions.</p>
+<p><strong>Inverse finite elements.</strong> When only deformed shapes of a soft body are known, an inverse+forward hyperelastic formulation identifies both its material parameters and the traction field at the contact, and gives back its unloaded shape. The method is general and holds for any soft body in contact. It is particularly useful for the breast, which is always imaged under its own weight and often in contact with a support.</p>
 </div>
 <p class="proj-themes">
-<strong>Research themes:</strong> Breast Mechanics, Digital Volume Correlation, Contact Mechanics
+<strong>Research themes:</strong> Inverse Finite Elements, Digital Volume Correlation, Contact Mechanics, Breast Mechanics
 </p>
 <div class="btn-row">
 <p><a class="btn btn-primary btn-sm" href="publications.html?search=Breast"><iconify-icon icon="fa6-solid:book"></iconify-icon> Related publications</a> <a class="btn btn-outline-secondary btn-sm" href="#project-overview">↑ All projects</a></p>
 </div>
 </div>
 <div class="project-media reveal">
+<figure class="proj-fig figure">
 <div class="project-figure">
-<img src="resources/images/misc/breast_scheme.png" alt="Soft Tissue Modelling: Breast Application" loading="lazy">
+<a href="resources/images/misc/mesh.png" title="Open the picture in full size"><img src="resources/images/misc/mesh.png" alt="Soft Tissue Modelling: DVC, Inverse FE &amp; Breast Application" loading="lazy" class="figure-img"></a>
 </div>
+<figcaption>
+<p>From the CT scan of a breast sample to the mesh used for DVC: volume, segmented phases and multipart mesh. After <a href="https://doi.org/10.1016/j.jmbbm.2022.105490">Lavigne et al., JMBBM 2022</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</figcaption>
+</figure>
+<figure class="proj-fig figure">
+<div class="project-figure">
+<a href="resources/images/misc/breast_scheme.png" title="Open the picture in full size"><img src="resources/images/misc/breast_scheme.png" alt="Soft Tissue Modelling: DVC, Inverse FE &amp; Breast Application" loading="lazy" class="figure-img"></a>
+</div>
+<figcaption>
+<p>Inverse finite elements: from a known deformed shape to the unloaded one, then to a new load. Method of <a href="https://doi.org/10.1016/j.cma.2023.115889">Lavigne et al., CMAME 2023</a>.</p>
+</figcaption>
+</figure>
 </div>
 </div>
 </section>
-<section id="muscle" class="project-section">
+<section id="muscle" class="project-section flip">
 <div class="project-layout">
 <div class="project-text-col reveal">
-<span class="stm-num">08 / 10 · Past</span>
+<span class="stm-num">10 / 12 · Past</span>
 <h2 class="anchored">
 <span>💪</span> <span>Skeletal Muscle Tissue Modelling</span>
 </h2>
@@ -869,7 +1101,7 @@ Qualitative illustration: simplified 2D version of the model of <a href="publica
 </div>
 <div class="proj-text">
 <p>This project focuses on the numerical investigation of the time-dependent stress-strain mechanical behaviour of skeletal muscle tissue. This research addresses a critical clinical challenge: the development of Pressure Ulcers (PU).</p>
-<p>While existing literature often relies on simplified viscoelastic formulations, this work advances the field by developing sophisticated computational models that explicitly characterize the underlying physical mechanisms governing the tissue’s time-dependent response under prolonged loading.</p>
+<p>While existing literature often relies on simplified viscoelastic formulations, this work advances the field by developing sophisticated computational models that explicitly characterise the underlying physical mechanisms governing the tissue’s time-dependent response under prolonged loading.</p>
 </div>
 <p class="proj-themes">
 <strong>Research themes:</strong> Muscle Mechanics, Poromechanics
@@ -879,16 +1111,21 @@ Qualitative illustration: simplified 2D version of the model of <a href="publica
 </div>
 </div>
 <div class="project-media reveal">
+<figure class="proj-fig figure">
 <div class="project-figure">
-<img src="resources/images/misc/indent.png" alt="Skeletal Muscle Tissue Modelling" loading="lazy">
+<a href="resources/images/misc/indent.png" title="Open the picture in full size"><img src="resources/images/misc/indent.png" alt="Skeletal Muscle Tissue Modelling" loading="lazy" class="figure-img"></a>
 </div>
+<figcaption>
+<p>Confined compression of a muscle sample and stress relaxation: experiments against visco- and poroelastic models. Source: <a href="https://doi.org/10.1016/j.clinbiomech.2022.105592">Lavigne et al., Clin. Biomech. 2022</a>; experimental data of <a href="https://doi.org/10.1016/j.jmbbm.2019.103526">Vaidya &amp; Wheatley, 2020</a>.</p>
+</figcaption>
+</figure>
 </div>
 </div>
 </section>
-<section id="rugby" class="project-section flip">
+<section id="rugby" class="project-section">
 <div class="project-layout">
 <div class="project-text-col reveal">
-<span class="stm-num">09 / 10 · Past</span>
+<span class="stm-num">11 / 12 · Past</span>
 <h2 class="anchored">
 <span>🏉</span> <span>Neck Muscle Response in Rugby Impacts</span>
 </h2>
@@ -907,16 +1144,21 @@ Qualitative illustration: simplified 2D version of the model of <a href="publica
 </div>
 </div>
 <div class="project-media reveal">
+<figure class="proj-fig figure">
 <div class="project-figure cover">
-<img src="resources/images/misc/impact.jpeg" alt="Neck Muscle Response in Rugby Impacts" loading="lazy">
+<a href="resources/images/misc/impact.jpeg" title="Open the picture in full size"><img src="resources/images/misc/impact.jpeg" alt="Neck Muscle Response in Rugby Impacts" loading="lazy" class="figure-img"></a>
 </div>
+<figcaption>
+<p>Numerical dummy before a head impact. Source: T. Lavigne, Master’s project, IBHGC, 2020.</p>
+</figcaption>
+</figure>
 </div>
 </div>
 </section>
-<section id="pantograph" class="project-section">
+<section id="pantograph" class="project-section flip">
 <div class="project-layout">
 <div class="project-text-col reveal">
-<span class="stm-num">10 / 10 · Past</span>
+<span class="stm-num">12 / 12 · Past</span>
 <h2 class="anchored">
 <span>🏗️</span> <span>Poynting Effects in Pantographic Metamaterials</span>
 </h2>
@@ -924,8 +1166,8 @@ Qualitative illustration: simplified 2D version of the model of <a href="publica
 <p><span class="badge-role">Co-Lead (Intern)</span> <span class="badge-fund">ENS</span></p>
 </div>
 <div class="proj-text">
-<p>This project provides a critical experimental analysis into the complex mechanical behavior of pantographic metamaterials, specifically seeking to understand how their architectured structure influences the Poynting effect.</p>
-<p>Researchers employed a sophisticated multiscale Digital Volume Correlation (DVC) methodology to analyze an in situ torsion test on a 3D-printed Inconel pantograph, utilizing micro-computed tomography to acquire detailed 3D volumes. This was later applied to breast tissue.</p>
+<p>This project provides a critical experimental analysis into the complex mechanical behaviour of pantographic metamaterials, specifically seeking to understand how their architectured structure influences the Poynting effect.</p>
+<p>Researchers employed a sophisticated multiscale Digital Volume Correlation (DVC) methodology to analyse an in situ torsion test on a 3D-printed Inconel pantograph, utilising micro-computed tomography to acquire detailed 3D volumes. This was later applied to breast tissue.</p>
 </div>
 <p class="proj-themes">
 <strong>Research themes:</strong> Digital Volume Correlation
@@ -935,9 +1177,14 @@ Qualitative illustration: simplified 2D version of the model of <a href="publica
 </div>
 </div>
 <div class="project-media reveal">
+<figure class="proj-fig figure">
 <div class="project-figure">
-<img src="resources/images/misc/mesh.png" alt="Poynting Effects in Pantographic Metamaterials" loading="lazy">
+<a href="resources/images/projects/pantograph_auger2020.png" title="Open the picture in full size"><img src="resources/images/projects/pantograph_auger2020.png" alt="Poynting Effects in Pantographic Metamaterials" loading="lazy" class="figure-img"></a>
 </div>
+<figcaption>
+<p>3D-printed Inconel pantograph (30 mm × 90 mm) twisted by 180°, and shear strain field measured by DVC on its central part. Source: <a href="https://doi.org/10.1177/0309324720976625">Auger et al., J. Strain Analysis 2020</a>.</p>
+</figcaption>
+</figure>
 </div>
 </div>
 </section>
@@ -1257,7 +1504,7 @@ Qualitative illustration: simplified 2D version of the model of <a href="publica
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

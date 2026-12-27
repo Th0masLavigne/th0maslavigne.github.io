@@ -1267,7 +1267,7 @@ C_{xx} = \left(\frac{L_x + \Delta L_x}{L_x}\right)^2 = 1 + 2\,\frac{\Delta L_x}{
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

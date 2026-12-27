@@ -1720,7 +1720,7 @@ n_3^2 &amp;= \frac{\tau^2 + (\sigma_n - \sigma_1)(\sigma_n - \sigma_2)}{(\sigma_
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

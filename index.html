@@ -6,6 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Mechanics of soft biological tissues under large transformations: skin, collagen hydrogels, cornea, brain. Thomas Lavigne, CNRS post-doctoral researcher, LMS, École polytechnique.">
 
 <title>Thomas Lavigne, PhD</title>
 <style>
@@ -86,13 +87,70 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-image','listing-alt','listing-chip','listing-text','listing-link','listing-link-text','listing-fit',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-title','listing-image','listing-alt','listing-chip','listing-text','listing-link','listing-link-text','listing-credit','listing-fit',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-title","listing-image","listing-alt","listing-chip","listing-text","listing-link","listing-link-text","listing-fit"],
+      searchColumns: ["listing-title","listing-image","listing-alt","listing-chip","listing-text","listing-link","listing-link-text","listing-credit","listing-fit"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
     window['quarto-listings']['listing-home-carousel'] = new List('listing-home-carousel', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-home-news .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-project','listing-website','listing-format','listing-language','listing-toc','listing-lightbox','listing-date-format','listing-filters','listing-title','listing-description','listing-date','listing-categories','listing-image','listing-banner-fit','listing-thumb-position','listing-caption','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-location','listing-gallery','listing-gallery-caption',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      page: 3,
+    pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-toc","listing-lightbox","listing-date-format","listing-filters","listing-title","listing-description","listing-date","listing-categories","listing-image","listing-banner-fit","listing-thumb-position","listing-caption","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-location","listing-gallery","listing-gallery-caption"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-home-news'] = new List('listing-home-news', options);
+
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  });
+
+  window.addEventListener('hashchange',() => {
+    if (window['quarto-listing-loaded']) {
+      window['quarto-listing-loaded']();
+    }
+  })
+  
+
+  window.document.addEventListener("DOMContentLoaded", function (_event) {
+    const listingTargetEl = window.document.querySelector('#listing-home-papers .list');
+    if (!listingTargetEl) {
+      // No listing discovered, do not attach.
+      return; 
+    }
+
+    const options = {
+      valueNames: ['listing-id','listing-home','listing-year','listing-title','listing-authors','listing-journal','listing-journal-full','listing-doi','listing-keywords','listing-abstract','listing-volume','listing-number','listing-pages','listing-hal','listing-image','listing-pdf',{ data: ['index'] },{ data: ['categories'] }],
+      
+      searchColumns: ["listing-id","listing-home","listing-year","listing-title","listing-authors","listing-journal","listing-journal-full","listing-doi","listing-keywords","listing-abstract","listing-volume","listing-number","listing-pages","listing-hal","listing-image","listing-pdf"],
+    };
+
+    window['quarto-listings'] = window['quarto-listings'] || {};
+    window['quarto-listings']['listing-home-papers'] = new List('listing-home-papers', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -441,15 +499,19 @@ window.Quarto = {
      Styles: .stm-hero in resources/style_css_files/styles.css
      ===================================================================== -->
 <section class="stm-hero" aria-label="Thomas Lavigne">
-  <img class="stm-hero-img" src="resources/images/backgrounds/background_skin_1600.jpg" srcset="resources/images/backgrounds/background_skin_900.jpg 900w,
-               resources/images/backgrounds/background_skin_1600.jpg 1600w,
-               resources/images/backgrounds/background_skin_2048.jpg 2048w" sizes="100vw" alt="" fetchpriority="high">
+  <picture>
+    <!-- the whole picture in the centre, extended on both sides by tools/background/extend.py -->
+    <source media="(max-width: 767px)" srcset="resources/images/backgrounds/background_skin_phone.webp">
+    <img class="stm-hero-img" src="resources/images/backgrounds/background_skin_wide_640.webp" srcset="resources/images/backgrounds/background_skin_wide_640.webp 3006w,
+                 resources/images/backgrounds/background_skin_wide_1200.webp 5637w" sizes="max(100vw, 272vh)" alt="" fetchpriority="high">
+  </picture>
+  <span class="stm-credit">Background generated with AI (Adobe Firefly)</span>
   <div class="stm-hero-text">
     <img class="stm-hero-avatar" src="resources/images/profile/avatar_480.jpg" alt="Portrait of Thomas Lavigne">
     <div>
-      <p class="stm-kicker">Post-doctoral researcher · Laboratoire de Mécanique des Solides · École polytechnique · IP Paris</p>
+      <p class="stm-kicker">Post-doctoral researcher · LMS · CNRS · École polytechnique · IP Paris</p>
       <h1>Thomas Lavigne,<span class="phd"> PhD</span></h1>
-      <p class="stm-tagline">Researcher in Biomechanics &amp; Computational Modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.</p>
+      <p class="stm-tagline">Researcher in biomechanics &amp; computational modelling, specialising in poromechanics and multiscale modelling of soft biological tissues.</p>
       <div class="stm-hero-links">
         <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm" aria-label="ORCID" title="ORCID"><iconify-icon icon="fa-brands:orcid"></iconify-icon><span class="lbl"> ORCID</span></a>
         <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ" class="btn btn-sm" aria-label="Scholar" title="Scholar"><iconify-icon icon="fa6-brands:google-scholar"></iconify-icon><span class="lbl"> Scholar</span></a>
@@ -465,16 +527,27 @@ window.Quarto = {
 <!-- =====================================================================
      2. WELCOME (left) + CAROUSEL (right)
      ===================================================================== -->
-<div class="grid stm-home-grid align-items-center">
-<div class="g-col-12 g-col-lg-6 reveal reveal-left">
+<div class="grid stm-home-grid">
+<div class="g-col-12 g-col-lg-6 reveal reveal-left home-left">
 <p><span class="h2 d-block stm-welcome">Welcome!</span></p>
-<p>My research focuses on characterizing the complex time-dependent mechanical behavior of soft biological tissues like human skin and skeletal muscle. I utilize advanced numerical simulation alongside theoretical developments and experiments to create models with direct applications in fields such as pressure ulcer prevention and tissue engineering.</p>
-<p>I combine theoretical developments, <em>in vivo</em> experimental campaigns, full-field measurements and high-performance open-source implementations (FEniCS/FEniCSx). I am currently a <strong>CNRS post-doctoral researcher (ANR ROSALY)</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique, extending this framework to cell-laden collagen hydrogels.</p>
+<p>I mainly study the mechanics of <strong>soft biological tissues under large transformations</strong>: how they deform, let fluids flow through them, grow and contract. More specifically, I develop poromechanical models to understand the behaviour of these materials under complex loading conditions. I combine theory, experiments, full-field measurements and numerical simulation, and I share the resulting data and codes (FEniCS/FEniCSx) as open source materials.</p>
+<p>This work serves concrete health questions:</p>
+<div class="home-stakes">
+<ul>
+<li><strong>Pressure ulcers:</strong> <a href="./projects.html#skin">skin</a> and <a href="./projects.html#muscle">muscle</a> under load</li>
+<li><strong>Aneurysms:</strong> <a href="./projects.html#rosaly">collagen gels</a> pulled by their cells</li>
+<li><strong>Cancer:</strong> <a href="./projects.html#glioblastoma">brain tumours</a> and <a href="./projects.html#breast-mechanics">breast</a> mechanics</li>
+<li><strong>Vision:</strong> <a href="./projects.html#cornea">cornea</a> and refractive surgery</li>
+<li><strong>Brain development:</strong> folding of the <a href="./projects.html#brain">cortex</a></li>
+<li><strong>Concussion:</strong> <a href="./projects.html#rugby">neck muscles</a> in rugby</li>
+</ul>
+</div>
+<p>I am currently a <strong>CNRS post-doctoral researcher (ANR ROSALY)</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique.</p>
 <div class="btn-row">
 <p><a href="./projects.html" class="btn btn-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:flask" aria-label="Icon flask from fa6-solid Iconify.design set." title="Icon flask from fa6-solid Iconify.design set."></iconify-icon> Projects</a> <a href="./publications.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Publications</a> <a href="./talks.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Talks</a> <a href="resources/documents/cv/thomas_lavigne_cv_2.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Academic CV</a></p>
 </div>
 </div>
-<div class="g-col-12 g-col-lg-6 reveal reveal-right">
+<div class="g-col-12 g-col-lg-6 reveal reveal-right home-right">
 <div id="listing-home-carousel" class="quarto-listing quarto-listing-container-custom">
 <!--
   Home-page carousel template (used by index.qmd).
@@ -486,7 +559,59 @@ window.Quarto = {
 <div class="stm-carousel" data-interval="6000" role="region" aria-roledescription="carousel" aria-label="Research highlights">
 <div class="stm-slides">
 <div class="stm-slide">
-<img class="stm-slide-main" src="resources/images/misc/ETA_background.jpeg" alt="Graphical abstract: a forearm in a virtual lab with skin micro-circulation and damage maps" loading="lazy">
+<a class="stm-slide-link" href="projects.html#rosaly" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/rosaly_hydrogel.jpg" alt="Collagen gel held by round pillars: red cells pull on the fibres, the most stretched ones are orange" loading="lazy"></a> <span class="stm-credit">Simplified simulation made for this site</span>
+<div class="stm-caption">
+<span class="stm-chip">ANR ROSALY · Post-doc</span>
+<h3>
+Collagen Gels Pulled by Their Cells
+</h3>
+<p>
+How cells deform a collagen hydrogel, to understand aneurysms.
+</p>
+<p><a class="stm-more" href="projects.html#rosaly">Discover the project →</a></p>
+</div>
+</div>
+<div class="stm-slide">
+<a class="stm-slide-link" href="projects.html#breast-mechanics" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/dvc_inverse_fe.jpg" alt="CT scan of a breast sample, mesh with its different tissues, and displacement field measured by Digital Volume Correlation" loading="lazy"></a> <span class="stm-credit">After Lavigne et al., JMBBM 2022, CC BY 4.0</span>
+<div class="stm-caption">
+<span class="stm-chip">DVC &amp; inverse finite elements</span>
+<h3>
+From Images to Material Properties
+</h3>
+<p>
+Measuring large deformations, then finding stiffness and contact forces.
+</p>
+<p><a class="stm-more" href="projects.html#breast-mechanics">Discover the project →</a></p>
+</div>
+</div>
+<div class="stm-slide">
+<a class="stm-slide-link" href="courses.html" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/course_mecencli.jpg" alt="Figures of the course: stress map in the wall of a pressurised artery, a small cube of tissue, and the nine terms of the stress matrix" loading="lazy"></a> <span class="stm-credit">Figures of the course</span>
+<div class="stm-caption">
+<span class="stm-chip">Teaching · École polytechnique</span>
+<h3>
+An Interactive Course in Continuum Mechanics
+</h3>
+<p>
+Stresses and strains in living tissues, with figures to play with.
+</p>
+<p><a class="stm-more" href="courses.html">Open the course →</a></p>
+</div>
+</div>
+<div class="stm-slide fit-contain">
+<img class="stm-slide-bg" src="resources/images/carousel/soft_matter_methods.jpg" alt="" aria-hidden="true" loading="lazy"> <a class="stm-slide-link" href="https://softtissuemechanix.github.io/research.html#others" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/soft_matter_methods.jpg" alt="Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy" loading="lazy"></a> <span class="stm-credit">Illustration: LMS, Soft Tissue Biomechanics group</span>
+<div class="stm-caption">
+<span class="stm-chip">LMS · Soft Tissue Biomechanics</span>
+<h3>
+Soft Matter &amp; Numerical Methods
+</h3>
+<p>
+Poroviscoelasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package.
+</p>
+<p><a class="stm-more" href="https://softtissuemechanix.github.io/research.html#others">See the group's research →</a></p>
+</div>
+</div>
+<div class="stm-slide">
+<a class="stm-slide-link" href="projects.html#press-on-skin" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/misc/ETA_background.jpeg" alt="Graphical abstract: a forearm in a virtual lab with skin micro-circulation and damage maps" loading="lazy"></a> <span class="stm-credit">Illustration generated with AI</span>
 <div class="stm-caption">
 <span class="stm-chip">PhD 2022–2025</span>
 <h3>
@@ -495,33 +620,20 @@ PhD Graphical Abstract
 <p>
 Coupling biology and mechanics in human skin to understand pressure-ulcer onset.
 </p>
-<p><a class="stm-more" href="projects.html#skin">Discover the project →</a></p>
+<p><a class="stm-more" href="projects.html#press-on-skin">Press on the skin yourself →</a></p>
 </div>
 </div>
 <div class="stm-slide">
-<img class="stm-slide-main" src="resources/images/backgrounds/background_skin_1600.jpg" alt="Artistic view of the porous microstructure of human skin" loading="lazy">
+<a class="stm-slide-link" href="software.html#porous_media_generation" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/porous_flow.jpg" alt="Generated porous cylinder, then pressure and velocity of the fluid in its pores" loading="lazy"></a> <span class="stm-credit">Lavigne et al., arXiv 2502.14518</span>
 <div class="stm-caption">
 <span class="stm-chip">Poromechanics</span>
 <h3>
-Human Skin as a Porous Network
+Synthetic Porous Microstructures
 </h3>
 <p>
-Think of the skin as a living sponge filled with tiny blood vessels, squeezed under load.
+Generated and meshed automatically to compute their permeability.
 </p>
-<p><a class="stm-more" href="projects.html#press-on-skin">Press on it yourself →</a></p>
-</div>
-</div>
-<div class="stm-slide fit-contain">
-<img class="stm-slide-bg" src="resources/images/carousel/soft_matter_methods.jpg" alt="" aria-hidden="true" loading="lazy"> <img class="stm-slide-main" src="resources/images/carousel/soft_matter_methods.jpg" alt="Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy" loading="lazy">
-<div class="stm-caption">
-<span class="stm-chip">LMS · Soft Tissue Biomechanics</span>
-<h3>
-Soft Matter &amp; Numerical Methods
-</h3>
-<p>
-Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package.
-</p>
-<p><a class="stm-more" href="https://softtissuemechanix.github.io/research.html#others">See the group's research →</a></p>
+<p><a class="stm-more" href="software.html#porous_media_generation">Get the code →</a></p>
 </div>
 </div>
 </div>
@@ -540,6 +652,60 @@ Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implement
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
+<!-- Discreet line: latest news (automatic) and papers (`home:` field of bibliography.yml) -->
+<div class="home-latest">
+<div class="latest-row">
+<p><span class="what">News</span></p>
+<div id="listing-home-news" class="quarto-listing quarto-listing-container-custom">
+<!--
+  Discreet "latest" lists of the home page (used twice by index.qmd):
+  - news: the most recent posts, without their date;
+  - papers: the entries of bibliography.yml that have a `home:` field (short name shown here).
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<ul>
+<li>
+<a href="./posts/2026/2026-12-16-UniLu_story/index.html" title="My Thesis in the News: a Digital Sponge Skin Model against Bedsores">My Thesis in the News</a>
+</li>
+<li>
+<a href="./posts/2026/RolfTarrach/index.html" title="Rolf Tarrach Award 2026: Best PhD Award at University of Luxembourg">Rolf Tarrach Award 2026</a>
+</li>
+<li>
+<a href="./posts/2026/2026-06-18-FEniCS2026/index.html" title="FEniCS 2026: Poromechanics and Skin Micro-circulation">FEniCS 2026</a>
+</li>
+</ul>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+<p><a href="./news.html" class="all">All news</a></p>
+</div>
+<div class="latest-row">
+<p><span class="what">Papers</span></p>
+<div id="listing-home-papers" class="quarto-listing quarto-listing-container-custom">
+<!--
+  Discreet "latest" lists of the home page (used twice by index.qmd):
+  - news: the most recent posts, without their date;
+  - papers: the entries of bibliography.yml that have a `home:` field (short name shown here).
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<ul>
+<li>
+<a href="publications.html#pub_porous_liquid_2026" title="[ACCEPTED 19-12] Mechanics of porous liquids with strain-dependent porosity">Porous liquids</a>
+</li>
+<li>
+<a href="publications.html#pub_two_phase_2024" title="A mathematical model for two-phase flow in confined environments: numerical solution and validation">Two-phase flow</a>
+</li>
+<li>
+<a href="publications.html#pub_glioblastoma_2025" title="Non-invasive mapping of glioblastoma mass effect using digital volume correlation combined with MRI: Proof-of-concept">Glioblastoma</a>
+</li>
+<li>
+<a href="publications.html#pub_pi_2026" title="Domain-scale transferability and hydraulic–spatial consistency of pore-scale simulations of immiscible drainage in a water-wet porous micromodel">Micromodel drainage</a>
+</li>
+</ul>
+<div class="listing-no-matching d-none">No matching items</div>
+</div>
+<p><a href="./publications.html" class="all">All papers</a></p>
+</div>
+</div>
 </div>
 </div>
 <!-- =====================================================================
@@ -554,8 +720,8 @@ Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implement
 <ul>
 <li><strong>CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.</li>
 <li><strong>Development lead of <a href="https://github.com/SoftTissueMechaniX/fenicsoft">fenicsoft</a></strong>, a finite element library for soft, biological and porous materials (&gt;95% test coverage, Sphinx docs, Docker/Spack, MPI).</li>
-<li><strong>Post-doc at <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Bordeaux</a> (09–11/2025):</strong> multi-compartment poromechanics and HPC deployment of FEniCSx.</li>
-<li><strong>At LMS:</strong> co-organiser of the <a href="https://polemecanique.github.io/internal_seminars/">Pôle Mécanique seminars</a> and of internal Git trainings; collaborations with LadHyX and SAINBIOSE.</li>
+<li><strong>Post-doc at <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Bordeaux</a>, ANR MATISSE (09–11/2025):</strong> porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.</li>
+<li><strong>At LMS:</strong> co-organiser of the <a href="https://polemecanique.github.io/internal_seminars/">Pôle Mécanique seminars</a> and of internal Git training sessions; collaborations with LadHyX and SAINBIOSE.</li>
 </ul>
 <div class="btn-row">
 <p><a href="https://softtissuemechanix.github.io/home.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:users" aria-label="Icon users from fa6-solid Iconify.design set." title="Icon users from fa6-solid Iconify.design set."></iconify-icon> LMS group website</a> <a href="https://github.com/SoftTissueMechaniX/fenicsoft" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> fenicsoft</a> <a href="./software.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:code" aria-label="Icon code from fa6-solid Iconify.design set." title="Icon code from fa6-solid Iconify.design set."></iconify-icon> Software</a></p>
@@ -565,13 +731,13 @@ Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implement
 <div class="g-col-12 g-col-lg-6 reveal">
 <section id="the-phd-journey" class="level3 info-card">
 <h3 data-anchor-id="the-phd-journey">🎓 The PhD Journey</h3>
-<p>Former <em>normalien</em> of <strong>ENS Paris-Saclay</strong>, I earned a <strong>dual doctoral degree</strong> through a co-tutelle PhD (2022–2025) between <strong>Arts et Métiers (ENSAM)</strong> and the <strong>Université du Luxembourg</strong>, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).</p>
+<p>Former <em>normalien</em> of <strong>ENS Paris-Saclay</strong>, I earned a <strong>dual doctoral degree</strong> through a cotutelle PhD (2022–2025) between <strong>Arts et Métiers (ENSAM)</strong> and the <strong>Université du Luxembourg</strong>, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).</p>
 <p>My thesis, <em>Biomechanical response of human skin: a hierarchical porous media framework</em>, links the mechanical loading of human skin to its micro-circulation — combining theory, an <em>in vivo</em> campaign and open-source FEniCSx simulations to better understand pressure ulcers.</p>
 <div class="award-chips">
 <p><span class="chip">🏆 Rolf Tarrach Prize 2026</span> <span class="chip">🏅 Excellent Thesis Award 2025</span> <span class="chip outline">Prix Pierre Bézier candidate</span></p>
 </div>
 <div class="btn-row">
-<p><a href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Manuscript</a> <a href="resources/documents/phd/main_VF.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Defense slides</a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Lay abstract</a> <a href="resources/documents/phd/Lavigne_tarrach_split.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Lay slides</a></p>
+<p><a href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Manuscript</a> <a href="resources/documents/phd/main_VF.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Defence slides</a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Lay abstract</a> <a href="resources/documents/phd/Lavigne_tarrach_split.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Lay slides</a></p>
 </div>
 </section>
 </div>
@@ -592,12 +758,12 @@ Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implement
 <script>
   /* ---- Map data: add / remove places here ---------------------------- */
   var labs = [   // blue markers
-    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-Doc (current)" },
-    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (co-tutelle) / Internship" },
-    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-Doc / PhD (co-tutelle) / Internship" },
-    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (co-tutelle) / Internship" },
+    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-doc (current)" },
+    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (cotutelle) / Internship" },
+    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-doc / PhD (cotutelle) / Internship" },
+    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (cotutelle) / Internship" },
     { name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
-    { name: "IMT Atlantique (Rennes)", coords: [48.1173, -1.6778], type: "Collab (Brain)" },
+    { name: "IMT Atlantique (Brest)", coords: [48.3590, -4.5700], type: "Collab (Brain)" },
     { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },
     { name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)" },
     { name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
@@ -616,10 +782,11 @@ Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implement
     { name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024" },
     { name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
     { name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
-    { name: "CMBBE / SB (Paris/St-Etienne)", coords: [48.8566, 2.3522], date: "2021-2023" },
+    { name: "CMBBE (Paris)", coords: [48.8339, 2.3585], date: "2023" },
     { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
     { name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
-    { name: "F2M-MSP scientific days (Paris)", coords: [48.8467, 2.3557], date: "2023-2024" }
+    { name: "F2M-MSP scientific day (Jussieu, Paris)", coords: [48.8467, 2.3557], date: "2023" },
+    { name: "F2M-MSP scientific day (École polytechnique, Palaiseau)", coords: [48.7110, 2.2170], date: "2024" }
   ];
   /* -------------------------------------------------------------------- */
   var map, initialView = [48, 10], initialZoom = 4;
@@ -644,18 +811,21 @@ Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implement
 <!-- =====================================================================
      5. COLLABORATIONS
      ===================================================================== -->
-<section id="collaborations-mentoring" class="level3 info-card reveal">
-<h3 data-anchor-id="collaborations-mentoring">🤝 Collaborations &amp; Mentoring</h3>
-<p>I am deeply dedicated to open science and committed to sharing knowledge and fostering new research. I actively participate in <strong>student mentoring</strong>, guiding interns and junior researchers in computational mechanics and biomechanics.</p>
-<p>As part of the <a href="https://sites.google.com/view/legato-team/team/luxembourg-team/thomas-lavigne">Legato Team</a>, the <a href="https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp">IBHGC</a>, and the <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Porous Modelling team</a>, I designed and maintain tutorials to help researchers master tools like <strong>Git</strong> and <strong>FEniCSx</strong>. I also collaborate on multidisciplinary studies, including:</p>
+<section id="collaborations-teaching-mentoring" class="level3 info-card reveal">
+<h3 data-anchor-id="collaborations-teaching-mentoring">Collaborations, Teaching &amp; Mentoring</h3>
+<p>Based at the <a href="https://softtissuemechanix.github.io/home.html">LMS</a>, I work with several teams, many of them met during my PhD and my first post-doc: the <a href="https://legato-research.stephane-bordas.chatgpt.site">Legato Team</a> (Luxembourg), the <a href="https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp">IBHGC</a> (Paris) and the <a href="https://www.bdx-poromechanics.com/involved-persons.html">I2M Porous Modelling team</a> (Bordeaux). My current and past collaborations include:</p>
 <ul>
-<li>Breast chemotherapy modeling (Univ. of Leeds)</li>
-<li>Brain growth &amp; porous modeling (IMT Atlantique / Univ. of Luxembourg)</li>
-<li>Microfluidic chip design (Univ. de Bordeaux)</li>
+<li><strong>Hydrogels</strong> embedded with contractile cells (LadHyX, SAINBIOSE)</li>
+<li><strong>Cornea</strong> and refractive surgery (LMS)</li>
+<li><strong>Brain</strong>: glioblastoma (Univ. of Luxembourg), cortical folding (IMT Atlantique), and a neurosurgical navigation system (<a href="./publications.html#patents">patent LU509777</a>, co-inventor)</li>
+<li><strong>Porous liquids, two-phase flow and microfluidic chips</strong> (I2M, Univ. de Bordeaux)</li>
+<li><strong>Breast</strong> chemotherapy (Univ. of Leeds)</li>
 </ul>
+<p><strong>Teaching.</strong> After 88 h at Arts et Métiers (2022–2025), I continue in January 2027 at <strong>École polytechnique</strong> (MECENCLI programme) with the basics of continuum mechanics for the clinical track. The <a href="./courses.html">interactive course notes</a> are open to all, in French and English.</p>
+<p>I also guide interns and junior researchers in computational mechanics and biomechanics, and I maintain tutorials on <strong>Git</strong> and <strong>FEniCSx</strong>.</p>
 <p><strong>I am always open to new collaborations and student mentoring opportunities.</strong> Feel free to contact me!</p>
 <div class="btn-row">
-<p><a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a> <a href="./teaching.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:chalkboard-user" aria-label="Icon chalkboard-user from fa6-solid Iconify.design set." title="Icon chalkboard-user from fa6-solid Iconify.design set."></iconify-icon> Teaching &amp; supervision</a> <a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:flame-sharp" aria-label="Icon flame-sharp from ion Iconify.design set." title="Icon flame-sharp from ion Iconify.design set."></iconify-icon> FEniCSx tutorials</a></p>
+<p><a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a> <a href="./teaching.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:chalkboard-user" aria-label="Icon chalkboard-user from fa6-solid Iconify.design set." title="Icon chalkboard-user from fa6-solid Iconify.design set."></iconify-icon> Teaching &amp; supervision</a> <a href="./courses.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa-solid:book-open" aria-label="Icon book-open from fa-solid Iconify.design set." title="Icon book-open from fa-solid Iconify.design set."></iconify-icon> Course resources</a> <a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:flame-sharp" aria-label="Icon flame-sharp from ion Iconify.design set." title="Icon flame-sharp from ion Iconify.design set."></iconify-icon> FEniCSx tutorials</a></p>
 </div>
 </section>
 </div>
@@ -972,7 +1142,7 @@ Poro-visco-elasticity, OCT-based DVC and 3D traction force microscopy, implement
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

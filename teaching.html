@@ -400,7 +400,7 @@ ul.task-list li input[type="checkbox"] {
 <li><strong>Lohitz Martinez De Marañon (L3, LMS, 2026):</strong> computational modelling of an indented hydrogel — meshing and hyperelastic parameter identification compared with hydrogel indentation tests.</li>
 <li><strong>Gaspard Deremble (L3, École polytechnique Bachelor, LMS, 2025–26):</strong> computational modelling of the cornea — advanced meshing and hyperelastic parameter gradient compared with corneal inflation tests.</li>
 <li><strong>Parsa Namazian (M1, LMS, 2025–26):</strong> poromechanics of hydrogels — cell realignment during contraction.</li>
-<li><strong>Matthieu Lacour (M2, I2M, 2024):</strong> co-supervision of his M2 internship on micro-fluidic chip design; computational mentoring (FEniCS) during his PhD since 2025.</li>
+<li><strong>Matthieu Lacour (M2, I2M, 2024):</strong> co-supervision of his M2 internship on microfluidic chip design; computational mentoring (FEniCS) during his PhD since 2025.</li>
 <li><strong>Laura Liquette (contract researcher, I2M):</strong> computational support for FEniCS-based finite element modelling.</li>
 <li>Training of students in collaborative development (Git issues/branches, code review, testing, documentation).</li>
 </ul>
@@ -465,6 +465,9 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="card-subtitle">Éditions Ellipses | Physique-chimie PSI-PSI* | 2026</span></p>
 <p>Co-authored the physics preparatory book <em>Oraux corrigés et commentés de Physique-Chimie PSI/PSI*</em> (Ellipses, 2026) for undergraduate students (Classes Préparatoires aux Grandes Écoles).</p>
 <p>The book provides physics problems, detailed corrections, and methodological comments to help students prepare for highly competitive entrance exams to prestigious French “Grandes Écoles” (X, ENS, CentraleSupélec, Mines-Ponts).</p>
+<div class="pic-credit">
+<p>Cover: © Éditions Ellipses.</p>
+</div>
 <div class="btn-row">
 <p><a href="https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche" class="btn btn-outline-primary btn-sm">View the book <iconify-icon role="img" inline="" icon="fa-solid:arrow-right" aria-label="Icon arrow-right from fa-solid Iconify.design set." title="Icon arrow-right from fa-solid Iconify.design set."></iconify-icon></a></p>
 </div>
@@ -489,7 +492,7 @@ ul.task-list li input[type="checkbox"] {
 <p><span class="card-subtitle">Online tutorials (v0.9.0, v0.10.0 in progress) | I2M Bordeaux 2024 | LMS 2026</span></p>
 <p>Designed comprehensive open-source Jupyter notebooks and tutorials teaching the use of <strong>FEniCSx</strong> and <strong>GMSH</strong> for finite element modelling. The course covers local installation, Docker deployment, and using Spack for High-Performance Computing (HPC) environments.</p>
 <ul>
-<li>Co-organizer &amp; animator of the <strong>FEniCSx–Gmsh Training Symposium</strong> (I2M Bordeaux, September 2024).</li>
+<li>Co-organiser &amp; animator of the <strong>FEniCSx–Gmsh Training Symposium</strong> (I2M Bordeaux, September 2024).</li>
 <li>Co-animator of the <strong>Git Training</strong> workshop (LMS, 2026).</li>
 </ul>
 <div class="btn-row">
@@ -810,7 +813,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

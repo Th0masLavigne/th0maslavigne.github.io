@@ -381,11 +381,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    Achieved certification in reproducible research methodologies for transparent and open science.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -409,7 +404,10 @@ ul.task-list li input[type="checkbox"] {
 <div class="post-banner contain">
 <p><a href="mooc.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="mooc.png" class="img-fluid"></a></p>
 </div>
-<p>I have officially completed the MOOC certification <strong>‘Recherche reproductible : principes méthodologiques pour une science transparente’</strong> provided by <strong>INRIA</strong>. This program focused on critical tools for modern open science, including Markdown, Git, and computational notebooks. My research workflow is now fully aligned with these principles, ensuring that all my poromechanical simulations and experimental datasets remain transparent, auditable, and reusable by the international scientific community.</p>
+<div class="post-caption">
+<p>Completion badge of the MOOC. Source: FUN-MOOC / Inria.</p>
+</div>
+<p>I have officially completed the MOOC certification <strong>‘Recherche reproductible : principes méthodologiques pour une science transparente’</strong> provided by <strong>INRIA</strong>. This programme focused on critical tools for modern open science, including Markdown, Git, and computational notebooks. My research workflow is now fully aligned with these principles, ensuring that all my poromechanical simulations and experimental datasets remain transparent, auditable, and reusable by the international scientific community.</p>
 
 
 <div class="post-back">
@@ -725,7 +723,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

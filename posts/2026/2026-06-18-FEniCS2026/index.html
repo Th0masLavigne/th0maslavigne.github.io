@@ -381,11 +381,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    I presented our research on the impact of mechanical loading on human skin micro-circulation using a FEniCSx implementation at FEniCS 2026 in Paris.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -409,11 +404,14 @@ ul.task-list li input[type="checkbox"] {
 <div class="post-banner contain">
 <p><a href="fenics2026.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="fenics2026.png" class="img-fluid"></a></p>
 </div>
+<div class="post-caption">
+<p>Logo of the <a href="https://fenicsproject.org">FEniCS Project</a>.</p>
+</div>
 <div class="post-meta">
 📍 Paris, France
 </div>
 <p>I recently attended the <strong>FEniCS 2026</strong> conference in Paris, France, where I presented our work titled: <em>“Poromechanics to investigate the impact of mechanical loading on human skin micro-circulation: a FEniCSx implementation”</em> (T. Lavigne, et al.).</p>
-<p>This research focuses on utilizing a poromechanical approach to better understand the complex interactions between mechanical stress and micro-vascular blood flow in human skin. By leveraging the advanced computational capabilities of <strong>FEniCSx</strong>, we were able to implement this coupled framework efficiently. It was a fantastic opportunity to share our methodologies with the FEniCS community and discuss the numerical challenges associated with biomechanical modeling.</p>
+<p>This research focuses on utilising a poromechanical approach to better understand the complex interactions between mechanical stress and micro-vascular blood flow in human skin. By leveraging the advanced computational capabilities of <strong>FEniCSx</strong>, we were able to implement this coupled framework efficiently. It was a fantastic opportunity to share our methodologies with the FEniCS community and discuss the numerical challenges associated with biomechanical modelling.</p>
 <div class="btn-row">
 <p><a href="https://zenodo.org/records/20632492" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-regular:file-lines" aria-label="Icon file-lines from fa6-regular Iconify.design set." title="Icon file-lines from fa6-regular Iconify.design set."></iconify-icon> Read the abstract</a> <a href="https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement.git" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> Code on GitHub</a> <a href="https://fenicsproject.org/fenics-2026/" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:globe" aria-label="Icon globe from fa6-solid Iconify.design set." title="Icon globe from fa6-solid Iconify.design set."></iconify-icon> Conference website</a></p>
 </div>
@@ -732,7 +730,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

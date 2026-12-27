@@ -14,11 +14,12 @@
      interstitium   (1 - eb) div(v) - d(eb)/dt = div(kl/mul grad pl)
      equilibrium    div(teff) - grad((1 - eb) pl + eb pb) = 0
    Q1 elements, backward Euler, Newton-like iterations, banded LDL^T.
-   Units: mm, s, kPa.
+   Units: mm, s, kPa. Parameters: those of 3D_Phalanx/Finite_Element_Files/
+   main_finger.py. After any change: node tools/demos/skin-press/check.js
    ===================================================================== */
 function SkinModel(o) {
   o = Object.assign({ L: 12, H: 4, nx: 32, ny: 10, E: 100, nu: 0.42, kl: 1e-13, kb: 1e-9, mul: 1, mub: 1,
-    alpha: 5, K: 1, eb0: 0.08, pin: 4, a: 2, probeDepth: 0.5, stab: 1, dt: 1 }, o);
+    alpha: 5, K: Math.PI / 2, eb0: 0.08, pin: 4, a: 2, probeDepth: 0.5, stab: 1, dt: 1 }, o);
   const { L, H, nx, ny, nu, alpha, K, eb0 } = o;
   const E = o.E, lam = E * nu / ((1 + nu) * (1 - 2 * nu)), G = E / (2 * (1 + nu));
   const Kl = o.kl / o.mul * 1e9, Kb = o.kb / o.mub * 1e9;         // m2/(Pa s) -> mm2/(kPa s)
@@ -168,6 +169,10 @@ function SkinModel(o) {
   }
   function shift(x, y, V) { locate(x, y); o2.x = g0 * V[n0] + g1 * V[n1] + g2 * V[n2] + g3 * V[n3]; o2.y = g0 * V[n0 + 1] + g1 * V[n1 + 1] + g2 * V[n2 + 1] + g3 * V[n3 + 1]; return o2; }
   function open(x, y, V) { locate(x, y); return eb(g0 * (V[n0 + 2] - V[n0 + 3]) + g1 * (V[n1 + 2] - V[n1 + 3]) + g2 * (V[n2 + 2] - V[n2 + 3]) + g3 * (V[n3 + 2] - V[n3 + 3])) / eb0; }
+  /* any unknown (0 ux, 1 uy, 2 pl, 3 pb) at the point last given to shift() or open() */
+  function here(k, V) { return g0 * V[n0 + k] + g1 * V[n1 + k] + g2 * V[n2 + k] + g3 * V[n3 + k]; }
+  /* pressure of the interstitial fluid under the probe: mean of pl down to 3 mm */
+  function fluid(x, V) { let s = 0; for (let k = 0; k < 9; k++) for (let j = 0; j < 6; j++) s += at(x - .8 * o.a + k * .2 * o.a, H - .25 - .55 * j, V).pl; return s / 54; }
   /* blood flux seen by the laser probe: mean of qx in the first 0.5 mm under it */
   function flux(x, V) {
     let s = 0, n = 0;
@@ -182,6 +187,6 @@ function SkinModel(o) {
     if (settle) for (let d = 10; d < 1e6; d *= 4) step(d, 0, L / 2);
     t = 0;
   }
-  return { L, H, nx, ny, U, ys, o, begin, iterate, step, at, shift, open, flux, sink, rest, get time() { return t; } };
+  return { L, H, nx, ny, U, ys, o, begin, iterate, step, at, shift, open, here, flux, fluid, sink, rest, get time() { return t; } };
 }
 if (typeof module !== 'undefined') module.exports = SkinModel;

@@ -381,11 +381,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    Leading the deployment of FEniCSx for high-performance computing at I2M Bordeaux.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -409,10 +404,13 @@ ul.task-list li input[type="checkbox"] {
 <div class="post-banner contain">
 <p><a href="fenics2.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="fenics2.png" class="img-fluid"></a></p>
 </div>
+<div class="post-caption">
+<p>Logo of the <a href="https://fenicsproject.org">FEniCS Project</a>.</p>
+</div>
 <div class="post-meta">
 📍 Bordeaux, France
 </div>
-<p>As part of my postdoctoral responsibilities at I2M, I have successfully compiled and installed <strong>FEniCSx 0.9.0</strong> on the <strong>MCIA Curta cluster</strong>. This installation ensures that researchers can leverage the most recent improvements in finite element solving without managing complex local environments or containers.</p>
+<p>As part of my post-doctoral responsibilities at I2M, I have successfully compiled and installed <strong>FEniCSx 0.9.0</strong> on the <strong>MCIA Curta cluster</strong>. This installation ensures that researchers can leverage the most recent improvements in finite element solving without managing complex local environments or containers.</p>
 <p>The module includes the full stack (DOLFINx, Basix, UFL, FFCx) and scientific libraries like Neper and nlopt. Users can now load the environment via <code>module load fenicsx</code>. I have also released a set of tutorials to help users get started with HPC-based poromechanical simulations.</p>
 <div class="btn-row">
 <p><a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:flame-sharp" aria-label="Icon flame-sharp from ion Iconify.design set." title="Icon flame-sharp from ion Iconify.design set."></iconify-icon> HPC tutorials</a></p>
@@ -732,7 +730,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

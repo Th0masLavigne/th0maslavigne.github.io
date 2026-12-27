@@ -387,7 +387,7 @@ ul.task-list li input[type="checkbox"] {
 <!-- Each course is a `teaching-card`: copy one block (from ::::: to :::::) to add a new one.
      Same styles as teaching.qmd (section 9 of resources/style_css_files/styles.css). -->
 <div class="page-intro">
-<p>Open teaching material for my courses: interactive course notes and tutorials, freely accessible.</p>
+<p>Open teaching material for my courses: interactive course notes and tutorials.</p>
 </div>
 <section id="courses" class="level2 section-heading">
 <h2 class="section-heading anchored" data-anchor-id="courses"><iconify-icon role="img" inline="" icon="fa-solid:book-open" aria-label="Icon book-open from fa-solid Iconify.design set." title="Icon book-open from fa-solid Iconify.design set."></iconify-icon> Courses</h2>
@@ -737,7 +737,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

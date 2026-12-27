@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="dcterms.date" content="2024-12-12">
-<meta name="description" content="A collaborative week in Erlangen exploring brain experimentation and computational modeling.">
+<meta name="description" content="A collaborative week in Erlangen exploring brain experimentation and computational modelling.">
 
 <title>Visiting Brainiacs Laboratory at FAU – Thomas Lavigne, PhD</title>
 <style>
@@ -84,7 +84,7 @@ ul.task-list li input[type="checkbox"] {
 
 <link rel="stylesheet" href="../../../resources/style_css_files/styles.css">
 <meta property="og:title" content="Visiting Brainiacs Laboratory at FAU – Thomas Lavigne, PhD">
-<meta property="og:description" content="A collaborative week in Erlangen exploring brain experimentation and computational modeling.">
+<meta property="og:description" content="A collaborative week in Erlangen exploring brain experimentation and computational modelling.">
 <meta property="og:image" content="https://th0maslavigne.github.io/posts/2024/2024-12-12-Erlangen/furth_1400.jpg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
 </head>
@@ -379,11 +379,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    A collaborative week in Erlangen exploring brain experimentation and computational modeling.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -407,16 +402,22 @@ ul.task-list li input[type="checkbox"] {
 <div class="post-banner cover">
 <p><a href="furth_1400.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="furth_1400.jpg" class="img-fluid"></a></p>
 </div>
+<div class="post-caption">
+<p>Preparation of pig brain tissue, visit of the FAU laboratory, December 2024.</p>
+</div>
 <div class="post-meta">
 📍 Erlangen, Germany
 </div>
-<p>Thanks to collaborations with <strong>Pr. Silvia Budday</strong>, I spent a productive week visiting the state-of-the-art laboratory of the <strong>Brainiacs</strong> research team at the University of Erlangen-Nuremberg (FAU). This highly collaborative visit allowed me to gain in-depth exposure to advanced brain experimentation and modeling techniques.</p>
-<p>We discussed joint initiatives regarding <strong>brain shift modeling</strong> and the integration of DVC-based strain tracking into surgical navigation frameworks. A great step forward for our cross-border brain mechanics research.</p>
+<p>Thanks to collaborations with <strong>Pr. Silvia Budday</strong>, I spent a productive week visiting the state-of-the-art laboratory of the <strong>Brainiacs</strong> research team at the University of Erlangen-Nuremberg (FAU). This highly collaborative visit allowed me to gain in-depth exposure to advanced brain experimentation and modelling techniques.</p>
+<p>We discussed joint initiatives regarding <strong>brain shift modelling</strong> and the integration of DVC-based strain tracking into surgical navigation frameworks. A great step forward for our cross-border brain mechanics research.</p>
 
 
 <div class="post-gallery">
 <p><a href="erlangen_1400.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-2"><img src="erlangen_1400.jpg" class="img-fluid"></a></p>
 <p><a href="nuremberg_1400.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-3"><img src="nuremberg_1400.jpg" class="img-fluid"></a></p>
+</div>
+<div class="post-caption">
+<p>Erlangen and Nuremberg, December 2024.</p>
 </div>
 <div class="post-back">
 <p><a href="../../../news.html" class="btn btn-outline-primary btn-sm">← All news</a></p>
@@ -731,7 +732,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

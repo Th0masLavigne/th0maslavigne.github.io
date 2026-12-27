@@ -1,0 +1,10 @@
+<!--
+  Discreet "latest" lists of the home page (used twice by index.qmd):
+  - news: the most recent posts, without their date;
+  - papers: the entries of bibliography.yml that have a `home:` field (short name shown here).
+  Template lines must NOT be indented (Markdown turns them into code blocks).
+-->
+<ul>
+<% for (const i of items) { const paper = !!i.home, short = paper ? i.home : (/^\S+ [^:]*:/.test(i.title) ? i.title.split(':')[0] : i.title); %><% if (paper || i.path) { %><li><a href="<%- paper ? 'publications.html#' + i.id : i.path %>" title="<%- i.title.replace(/"/g, '&quot;') %>"><%- short %></a></li>
+<% } %><% } %>
+</ul>

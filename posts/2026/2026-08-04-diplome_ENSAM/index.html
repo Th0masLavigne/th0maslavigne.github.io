@@ -379,11 +379,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    Celebrating the conclusion of my cotutelle journey with a second graduation ceremony in Paris.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -407,14 +402,17 @@ ul.task-list li input[type="checkbox"] {
 <div class="post-banner contain">
 <p><a href="group_picture.jpeg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="group_picture.jpeg" class="img-fluid"></a></p>
 </div>
+<div class="post-caption">
+<p>Graduation ceremony of Arts et Métiers, Paris, April 2026.</p>
+</div>
 <div class="post-meta">
 📍 Paris, France
 </div>
-<p>Following my graduation in Luxembourg last December, I was honored to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my <strong>cotutelle journey</strong> between the University of Luxembourg and <strong>Arts et Métiers (ENSAM Paris)</strong>, in collaboration with I2M Bordeaux.</p>
+<p>Following my graduation in Luxembourg last December, I was honoured to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my <strong>cotutelle journey</strong> between the University of Luxembourg and <strong>Arts et Métiers (ENSAM Paris)</strong>, in collaboration with I2M Bordeaux.</p>
 <p>Navigating a joint PhD across borders was a challenging but incredibly rewarding experience, allowing me to bridge two academic cultures. This ceremony was the perfect way to celebrate the ‘French side’ of my research on skin biomechanics alongside the colleagues and friends who made this journey possible.</p>
 <p>None of this would have been possible without the support of many incredible people. A heartfelt thank you to:</p>
 <ul>
-<li><strong>My Funding:</strong> The FNR (Grant AFR-FNR 17013812) for believing in this project.</li>
+<li><strong>My Funding:</strong> The FNR (Grant AFR-FNR 17013182) for believing in this project.</li>
 <li><strong>My Mentors:</strong> My supervisors for their guidance.</li>
 <li><strong>My Network:</strong> My colleagues, friends, and family for their unwavering support.</li>
 <li><strong>The Unsung Heroes:</strong> The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.</li>
@@ -735,7 +733,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

@@ -379,11 +379,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    Our work on pantographic metamaterials awarded the ‘Most Cited Paper’ prize.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -407,8 +402,11 @@ ul.task-list li input[type="checkbox"] {
 <div class="post-banner contain">
 <p><a href="2024_01_Most-cited-paper.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="2024_01_Most-cited-paper.jpg" class="img-fluid"></a></p>
 </div>
+<div class="post-caption">
+<p>Our team in front of the 3D bed powder printer.</p>
+</div>
 <p>Our 2020 article, <strong>‘Poynting Effects in Pantographic Metamaterials Captured via Multiscale DVC’</strong>, has been distinguished by the <strong>‘Most Cited Paper’</strong> prize in the <em>Journal of Strain Analysis for Engineering Design</em>.</p>
-<p>This project, conducted with Patrick Auger under the direction of François Hild and Benjamin Smaniotto, utilized micro-CT and multiscale DVC to reveal local contraction mechanisms in architectured materials. It is rewarding to see this work continuing to serve as a reference for validating complex constitutive models.</p>
+<p>This project, conducted with Patrick Auger under the direction of François Hild and Benjamin Smaniotto, utilised micro-CT and multiscale DVC to reveal local contraction mechanisms in architectured materials. It is rewarding to see this work continuing to serve as a reference for validating complex constitutive models.</p>
 <div class="btn-row">
 <p><a href="https://doi.org/10.1177/0309324720976625" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Read the paper</a></p>
 </div>
@@ -727,7 +725,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

@@ -445,7 +445,7 @@ window.Quarto = {
 
 
 <div class="page-intro">
-<p>A selection of conference talks, symposium presentations and co-organised events. Upcoming talks are listed first and move to <em>Past</em> automatically once their date is over.</p>
+<p>A selection of conference talks, symposium presentations and co-organised events.</p>
 </div>
 <div id="listing-talks-list" class="quarto-listing quarto-listing-container-custom">
 <!--
@@ -575,7 +575,7 @@ T. Lavigne — one of 5 graduates selected to give a pitch (Excellent Thesis Awa
 </h3>
 <div class="talk-item">
 <div class="t">
-Poro-elasticity to capture the time-dependent mechanical behavior of in vivo human skin during an extension test
+Poro-elasticity to capture the time-dependent mechanical behaviour of in vivo human skin during an extension test
 </div>
 <div class="a">
 T. Lavigne, et al.
@@ -1155,7 +1155,7 @@ T. Lavigne, G. Sciumè, S. Laporte, H. Pillet, S. Urcun, P-Y. Rohan
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });

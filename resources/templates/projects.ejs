@@ -30,9 +30,11 @@ const pad = n => (n < 10 ? '0' : '') + n;
 </div>
 <% } %>
 <h2 class="section-heading" style="margin-top:3.5rem">Project details</h2>
-<% let withImage = 0; ordered.forEach((p, k) => { const flip = p.image && (withImage++ % 2 === 1); %>
+<% let withImage = 0; ordered.forEach((p, k) => {
+/* wide: animated figure or two pictures → text above, figure over the whole width. Otherwise: text and picture side by side. */
+const wide = !!(p.demo || p['image-2']), flip = p.image && !wide && (withImage++ % 2 === 1); %>
 <section id="<%- p.id %>" class="project-section<%= flip ? ' flip' : '' %>">
-<div class="project-layout<%= p.image ? '' : ' no-media' %>">
+<div class="project-layout<%= wide ? ' wide' : p.image ? '' : ' no-media' %>">
 <div class="project-text-col reveal">
 <span class="stm-num"><%- pad(k + 1) %> / <%- pad(total) %> · <%- p.status %></span>
 <h2><span><%- p.emoji || '' %></span> <span><%- p.title %></span></h2>
@@ -54,17 +56,81 @@ const pad = n => (n < 10 ? '0' : '') + n;
 <% if (p.demo === 'skin-press') { %><div class="project-media reveal">
 <link rel="stylesheet" href="resources/demos/skin-press/demo.css">
 <div class="skin-demo" id="press-on-skin">
-<canvas class="stage" role="img" aria-label="Slice of skin with its blood vessels, over the bone, under a laser probe. The vessels pinch when the probe presses."></canvas>
+<canvas class="stage" role="img" aria-label="Slice of skin over the bone, under a laser probe. Interstitial fluid fills the tissue between the blood vessels. When the probe presses, the pressure of this fluid rises: it pushes on the walls of the vessels and pinches them."></canvas>
+<div class="demo-side">
+<p class="keys"><span><i class="v"></i>blood vessels</span><span><i></i>interstitial fluid</span><span><i class="p"></i>fluid under pressure</span><span><i class="a"></i>push on the vessels</span></p>
 <div class="bar"><button class="btn btn-primary btn-sm press" type="button">Hold to press</button>
 <fieldset class="seg" aria-label="Pressure"><label><input type="radio" name="load" value="15.8"><span>Light</span></label><label><input type="radio" name="load" value="31.6" checked><span>Firm</span></label></fieldset></div>
 <p class="say" role="status"></p>
-<canvas class="trace" role="img" aria-label="Curve of the blood flow under the probe: it stops during the press, exceeds its resting level on release, then settles back."></canvas>
-<p class="src">Qualitative illustration: simplified 2D version of the model of <a href="publications.html#pub_skin_2025">Lavigne et al., 2025</a>.</p>
+<canvas class="trace" role="img" aria-label="Two curves. The pressure of the interstitial fluid rises during the press, then falls on release. The blood flow under the probe stops during the press, exceeds its resting level on release, then settles back."></canvas>
+<p class="src">Qualitative illustration: simplified 2D version of the two-compartment model of <a href="publications.html#pub_skin_2025">Lavigne et al., 2025</a>. The movement of the interstitial fluid is enlarged about 40 times.</p>
+</div>
 </div>
 <script src="resources/demos/skin-press/model.js" defer></script>
 <script src="resources/demos/skin-press/demo.js" defer></script>
+</div><% } else if (p.demo === 'gel-contraction') { %><div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div class="sim-demo gel-demo" id="pull-on-gel">
+<canvas role="img" aria-label="Sheet of collagen fibres seen from above, with contractile cells. The cells pull: a free gel shrinks, a gel held by pillars builds up tension, and once its sides are cut off the cells line up."></canvas>
+<div class="demo-side">
+<div class="bar"><fieldset class="seg" aria-label="How the gel is held"><label><input type="radio" name="hold" value="free"><span>Free</span></label><label><input type="radio" name="hold" value="all" checked><span>Held all around</span></label><label><input type="radio" name="hold" value="cut"><span>Sides cut off</span></label></fieldset>
+<button class="btn btn-primary btn-sm press" type="button">Relax the cells</button></div>
+<div class="gauges" aria-hidden="true"><div class="g-size">Size of the gel<b><i></i></b></div><div class="g-pull">Pull on the pillars<b><i></i></b></div></div>
+<p class="say" role="status"></p>
+<p class="src">Simplified illustration: the collagen fibres are springs, and the cells pull on them. Set-up of the experiments of <a href="https://doi.org/10.1038/s42003-026-10121-2">Mostert et al., 2026</a>.</p>
+</div>
+</div>
+<script src="resources/demos/gel-contraction/demo.js" defer></script>
+</div><% } else if (p.demo === 'porous-liquid') { %><div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div class="sim-demo porous-demo" id="porous-liquid-flow" data-src="resources/demos/porous-liquid/data.js">
+<canvas role="img" aria-label="Two channels with a dead end that goes up, side by side. The ordinary liquid passes under the dead end without going up. The scaffold of the porous liquid goes up into it and squeezes liquid out."></canvas>
+<div class="demo-side">
+<div class="bar"><button class="btn btn-primary btn-sm press" type="button">Replay</button></div>
+<p class="say" role="status"></p>
+<p class="src">Porous liquid: computed with the <a href="https://github.com/Th0masLavigne/mechanics_of_porous_liquids_with_strain-dependent_porosity">open FEniCSx code</a> of <a href="publications.html#pub_porous_liquid_2026">Sciumè, Lavigne &amp; Gray, 2026</a>. Ordinary liquid: viscous (Stokes) flow at the same flow rate, computed for this page. Slowed down.</p>
+</div>
+</div>
+<script src="resources/demos/porous-liquid/demo.js" defer></script>
+</div><% } else if (p.demo === 'micromodel') { %><div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div class="sim-demo micro-demo" id="oil-in-micromodel" data-src="resources/demos/micromodel/data.js">
+<canvas class="stage" role="img" aria-label="Micromodel seen from above: grains, water between them, and oil that enters through the widest throats and leaves pockets of trapped water."></canvas>
+<div class="demo-side">
+<div class="bar"><fieldset class="seg" aria-label="View"><label><input type="radio" name="view" value="inject" checked><span>Inject the oil</span></label><label><input type="radio" name="view" value="reach"><span>Reachable zones</span></label></fieldset>
+<button class="btn btn-primary btn-sm press" type="button">Replay</button></div>
+<ul class="keys" aria-hidden="true"><li style="--c:#d64228">oil</li><li style="--c:#5ebee8">water</li><li class="hatch" style="--c:#183a80">out of reach</li><li style="--c:#ece5d9">grains</li></ul>
+<label class="slide" hidden><span>low pressure</span><input type="range" min="0" max="254" value="0" aria-label="Injection pressure"><span>high pressure</span></label>
+<canvas class="trace" role="img" aria-label="Pressure at the inlet: it rises before each narrow throat and drops once the throat is passed."></canvas>
+<p class="say" role="status"></p>
+<p class="src">Pore space of the chip of <a href="https://doi.org/10.1002/fld.70030">Sciumè, Pi, Omari &amp; Lavigne, 2026</a> (Fig. 10, <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>). The filling is computed here with a simple rule, the widest throat first, not with the Cahn–Hilliard–Navier–Stokes model of the articles.</p>
+</div>
+</div>
+<script src="resources/demos/micromodel/demo.js" defer></script>
+</div><% } else if (p.demo === 'cornea') { %><div class="project-media reveal">
+<link rel="stylesheet" href="resources/demos/sim-demo.css">
+<div class="sim-demo cornea-demo" id="pressure-on-cornea" data-src="resources/demos/cornea/data.js">
+<canvas role="img" aria-label="Section of a cornea held at its edge and inflated from below. After laser surgery or with a keratoconus, the centre bulges more than in a healthy cornea."></canvas>
+<div class="demo-side">
+<div class="bar"><fieldset class="seg" aria-label="Cornea"><label><input type="radio" name="eye" value="intact" checked><span>Healthy</span></label><label><input type="radio" name="eye" value="laser"><span>After laser surgery</span></label><label><input type="radio" name="eye" value="cone"><span>Keratoconus</span></label></fieldset></div>
+<label class="slide"><span>Pressure</span><input type="range" min="0" max="40" value="0" step="any" aria-label="Pressure under the cornea"><span class="value">0 mmHg</span></label>
+<p class="say" role="status"></p>
+<p class="src">Illustration of a bulge test, computed with a simplified finite element model.</p>
+</div>
+</div>
+<script src="resources/demos/cornea/demo.js" defer></script>
 </div><% } else if (p.image) { %><div class="project-media reveal">
-<div class="project-figure<%= p['image-fit'] === 'cover' ? ' cover' : '' %>"><img src="<%- p.image %>" alt="<%- p.title %>" loading="lazy"></div>
+<% for (const [src, cap] of [[p.image, p.caption], [p['image-2'], p['caption-2']]]) { if (!src) continue; %>
+<figure class="proj-fig">
+<% if (/\.(mp4|webm)$/.test(src)) { %><div class="project-figure video"><video src="<%- src %>" poster="<%- src.replace(/\.\w+$/, '.jpg') %>" autoplay loop muted playsinline preload="metadata" title="Click to pause or play" aria-label="<%- p.title %>" onclick="this.paused ? this.play() : this.pause()" onloadedmetadata="if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.autoplay = false; this.pause(); }"></video></div>
+<% } else { %><div class="project-figure<%= p['image-fit'] === 'cover' ? ' cover' : '' %>"><a href="<%- src %>" title="Open the picture in full size"><img src="<%- src %>" alt="<%- p.title %>" loading="lazy"></a></div><% } %>
+<% if (cap) { %><figcaption>
+
+<%= cap %>
+
+</figcaption><% } %>
+</figure>
+<% } %>
 </div><% } %>
 </div>
 </section>

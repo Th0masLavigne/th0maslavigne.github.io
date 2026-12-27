@@ -381,11 +381,6 @@ ul.task-list li input[type="checkbox"] {
   </div>
   </div>
 
-<div>
-  <div class="description">
-    Currently in Udine for the CISM-ECCOMAS school, focusing on advanced parameter identification and uncertainty quantification using DIC and DVC.
-  </div>
-</div>
 
 
 <div class="quarto-title-meta">
@@ -409,11 +404,14 @@ ul.task-list li input[type="checkbox"] {
 <div class="post-banner contain">
 <p><a href="cism.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="cism.png" class="img-fluid"></a></p>
 </div>
+<div class="post-caption">
+<p>Visual of the course. Source: <a href="https://cism.it">CISM</a>, Udine.</p>
+</div>
 <div class="post-meta">
 📍 Udine, Italy
 </div>
 <p>I am currently in Udine, Italy, attending the CISM-ECCOMAS Advanced School: <strong>Parameter Identification Using Full-Field Measurements</strong>. This intensive course covers how full-field measurement techniques—including Digital Image Correlation (DIC) and <strong>Digital Volume Correlation (DVC)</strong>—provide the spatially distributed data necessary to identify material parameters for complex constitutive models.</p>
-<p>The curriculum explores a variety of identification strategies, ranging from classical <strong>Least Squares</strong> and the <strong>Virtual Field Method</strong> to modern <strong>Physics-Informed Neural Networks (PINNs)</strong>. A major focus of the week is <strong>Uncertainty Quantification</strong>, utilizing Bayesian frameworks to provide reliability indicators for determined parameters. These methodologies are directly applicable to my ongoing work in characterizing the poromechanical properties of hydrogels and biological tissues.</p>
+<p>The curriculum explores a variety of identification strategies, ranging from classical <strong>Least Squares</strong> and the <strong>Virtual Field Method</strong> to modern <strong>Physics-Informed Neural Networks (PINNs)</strong>. A major focus of the week is <strong>Uncertainty Quantification</strong>, utilising Bayesian frameworks to provide reliability indicators for determined parameters. These methodologies are directly applicable to my ongoing work in characterising the poromechanical properties of hydrogels and biological tissues.</p>
 <div class="btn-row">
 <p><a href="https://cism.it/media/filer_public/24/b9/24b90c25-eb59-4198-9fc2-996ab5353302/flyer_c2602_eccomas.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-arrow-down" aria-label="Icon file-arrow-down from fa6-solid Iconify.design set." title="Icon file-arrow-down from fa6-solid Iconify.design set."></iconify-icon> Course flyer</a></p>
 </div>
@@ -732,7 +730,7 @@ ul.task-list li input[type="checkbox"] {
       ticking = true;
       requestAnimationFrame(function () {
         var y = Math.min(window.scrollY, 800);
-        img.style.transform = 'translateY(' + (y * 0.25) + 'px) scale(1.04)';
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
         ticking = false;
       });
     }, { passive: true });
