@@ -1,16 +1,31 @@
 ---
 title: "Thomas Lavigne, PhD"
 pagetitle: "Thomas Lavigne, PhD"
+description-meta: "Mechanics of soft biological tissues under large transformations: skin, collagen hydrogels, cornea, brain. Thomas Lavigne, CNRS post-doctoral researcher, LMS, École polytechnique."
 toc: false
 title-block-style: none
 page-layout: custom
 # Carousel: slides are listed in resources/carousel/carousel.yml
+# Latest news: the most recent posts, automatic. Latest papers: entries of bibliography.yml with a `home:` field.
 listing:
-  id: home-carousel
-  contents: resources/carousel/carousel.yml
-  template: resources/templates/carousel.ejs
-  sort: false
-  page-size: 50
+  - id: home-carousel
+    contents: resources/carousel/carousel.yml
+    template: resources/templates/carousel.ejs
+    sort: false
+    page-size: 50
+  - id: home-news
+    contents: posts
+    template: resources/templates/home-latest.ejs
+    sort: "date desc"
+    max-items: 3
+    page-size: 3
+  - id: home-papers
+    contents: resources/biblio/bibliography.yml
+    template: resources/templates/home-latest.ejs
+    include:
+      home: "*"
+    sort: false
+    page-size: 50
 format:
   html:
     include-in-header:
@@ -31,18 +46,21 @@ format:
      ===================================================================== -->
 ```{=html}
 <section class="stm-hero" aria-label="Thomas Lavigne">
-  <img class="stm-hero-img"
-       src="resources/images/backgrounds/background_skin_1600.jpg"
-       srcset="resources/images/backgrounds/background_skin_900.jpg 900w,
-               resources/images/backgrounds/background_skin_1600.jpg 1600w,
-               resources/images/backgrounds/background_skin_2048.jpg 2048w"
-       sizes="100vw" alt="" fetchpriority="high">
+  <picture>
+    <!-- the whole picture in the centre, extended on both sides by tools/background/extend.py -->
+    <source media="(max-width: 767px)" srcset="resources/images/backgrounds/background_skin_phone.webp">
+    <img class="stm-hero-img" src="resources/images/backgrounds/background_skin_wide_640.webp"
+         srcset="resources/images/backgrounds/background_skin_wide_640.webp 3006w,
+                 resources/images/backgrounds/background_skin_wide_1200.webp 5637w"
+         sizes="max(100vw, 272vh)" alt="" fetchpriority="high">
+  </picture>
+  <span class="stm-credit">Background generated with AI (Adobe Firefly)</span>
   <div class="stm-hero-text">
     <img class="stm-hero-avatar" src="resources/images/profile/avatar_480.jpg" alt="Portrait of Thomas Lavigne">
     <div>
-      <p class="stm-kicker">Post-doctoral researcher · Laboratoire de Mécanique des Solides · École polytechnique · IP Paris</p>
+      <p class="stm-kicker">Post-doctoral researcher · LMS · CNRS · École polytechnique · IP Paris</p>
       <h1>Thomas Lavigne,<span class="phd"> PhD</span></h1>
-      <p class="stm-tagline">Researcher in Biomechanics &amp; Computational Modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.</p>
+      <p class="stm-tagline">Researcher in biomechanics &amp; computational modeling, specializing in poromechanics and multiscale modeling of soft biological tissues.</p>
       <div class="stm-hero-links">
         <a href="https://orcid.org/0000-0003-2690-3542" class="btn btn-sm" aria-label="ORCID" title="ORCID"><iconify-icon icon="fa-brands:orcid"></iconify-icon><span class="lbl"> ORCID</span></a>
         <a href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ" class="btn btn-sm" aria-label="Scholar" title="Scholar"><iconify-icon icon="fa6-brands:google-scholar"></iconify-icon><span class="lbl"> Scholar</span></a>
@@ -61,15 +79,26 @@ format:
 <!-- =====================================================================
      2. WELCOME (left) + CAROUSEL (right)
      ===================================================================== -->
-::::::: {.grid .stm-home-grid .align-items-center}
+::::::: {.grid .stm-home-grid}
 
-:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-left}
+:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-left .home-left}
 
 [Welcome!]{.h2 .d-block .stm-welcome}
 
-My research focuses on characterizing the complex time-dependent mechanical behavior of soft biological tissues like human skin and skeletal muscle. I utilize advanced numerical simulation alongside theoretical developments and experiments to create models with direct applications in fields such as pressure ulcer prevention and tissue engineering.
+I mainly study the mechanics of **soft biological tissues under large transformations**: how they deform, let fluids flow through them, grow and contract. More specifically, I develop poromechanical models to understand the behavior of these materials under complex loading conditions. I combine theory, experiments, full-field measurements and numerical simulation, and I share the resulting data and codes (FEniCS/FEniCSx) as open source materials.
 
-I combine theoretical developments, *in vivo* experimental campaigns, full-field measurements and high-performance open-source implementations (FEniCS/FEniCSx). I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique, extending this framework to cell-laden collagen hydrogels.
+This work serves concrete health questions:
+
+::: {.home-stakes}
+-   **Pressure ulcers:** [skin](projects.qmd#skin) and [muscle](projects.qmd#muscle) under load
+-   **Aneurysms:** [collagen gels](projects.qmd#rosaly) pulled by their cells
+-   **Cancer:** [brain tumours](projects.qmd#glioblastoma) and [breast](projects.qmd#breast-mechanics) mechanics
+-   **Vision:** [cornea](projects.qmd#cornea) and refractive surgery
+-   **Brain development:** folding of the [cortex](projects.qmd#brain)
+-   **Concussion:** [neck muscles](projects.qmd#rugby) in rugby
+:::
+
+I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique.
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:flask >}} Projects](projects.qmd){.btn .btn-primary .btn-sm}
@@ -80,9 +109,30 @@ I combine theoretical developments, *in vivo* experimental campaigns, full-field
 
 ::::::
 
-:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-right}
+:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-right .home-right}
 ::: {#home-carousel}
 :::
+
+<!-- Discreet line: latest news (automatic) and papers (`home:` field of bibliography.yml) -->
+::::: {.home-latest}
+:::: {.latest-row}
+[News]{.what}
+
+::: {#home-news}
+:::
+
+[All news](news.qmd){.all}
+::::
+
+:::: {.latest-row}
+[Papers]{.what}
+
+::: {#home-papers}
+:::
+
+[All papers](publications.qmd){.all}
+::::
+:::::
 ::::::
 
 :::::::
@@ -100,7 +150,7 @@ I combine theoretical developments, *in vivo* experimental campaigns, full-field
 
 -   **CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.
 -   **Development lead of [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft)**, a finite element library for soft, biological and porous materials (>95% test coverage, Sphinx docs, Docker/Spack, MPI).
--   **Post-doc at [I2M Bordeaux](https://www.bdx-poromechanics.com/involved-persons.html) (09–11/2025):** multi-compartment poromechanics and HPC deployment of FEniCSx.
+-   **Post-doc at [I2M Bordeaux](https://www.bdx-poromechanics.com/involved-persons.html), ANR MATISSE (09–11/2025):** porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.
 -   **At LMS:** co-organiser of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) and of internal Git trainings; collaborations with LadHyX and SAINBIOSE.
 
 ::: {.btn-row}
@@ -160,7 +210,7 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
     { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-Doc / PhD (co-tutelle) / Internship" },
     { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (co-tutelle) / Internship" },
     { name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
-    { name: "IMT Atlantique (Rennes)", coords: [48.1173, -1.6778], type: "Collab (Brain)" },
+    { name: "IMT Atlantique (Brest)", coords: [48.3590, -4.5700], type: "Collab (Brain)" },
     { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },
     { name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)" },
     { name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
@@ -179,10 +229,11 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
     { name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024" },
     { name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
     { name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
-    { name: "CMBBE / SB (Paris/St-Etienne)", coords: [48.8566, 2.3522], date: "2021-2023" },
+    { name: "CMBBE (Paris)", coords: [48.8339, 2.3585], date: "2023" },
     { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
     { name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
-    { name: "F2M-MSP scientific days (Paris)", coords: [48.8467, 2.3557], date: "2023-2024" }
+    { name: "F2M-MSP scientific day (Jussieu, Paris)", coords: [48.8467, 2.3557], date: "2023" },
+    { name: "F2M-MSP scientific day (École polytechnique, Palaiseau)", coords: [48.7110, 2.2170], date: "2024" }
   ];
   /* -------------------------------------------------------------------- */
   var map, initialView = [48, 10], initialZoom = 4;
@@ -210,21 +261,26 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
      5. COLLABORATIONS
      ===================================================================== -->
 ::::: {.info-card .reveal}
-### 🤝 Collaborations & Mentoring
+### Collaborations, Teaching & Mentoring
 
-I am deeply dedicated to open science and committed to sharing knowledge and fostering new research. I actively participate in **student mentoring**, guiding interns and junior researchers in computational mechanics and biomechanics.
+Based at the [LMS](https://softtissuemechanix.github.io/home.html), I work with several teams, many of them met during my PhD and my first post-doc: the [Legato Team](https://legato-research.stephane-bordas.chatgpt.site) (Luxembourg), the [IBHGC](https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp) (Paris) and the [I2M Porous Modelling team](https://www.bdx-poromechanics.com/involved-persons.html) (Bordeaux). My current and past collaborations include:
 
-As part of the [Legato Team](https://sites.google.com/view/legato-team/team/luxembourg-team/thomas-lavigne), the [IBHGC](https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp), and the [I2M Porous Modelling team](https://www.bdx-poromechanics.com/involved-persons.html), I designed and maintain tutorials to help researchers master tools like **Git** and **FEniCSx**. I also collaborate on multidisciplinary studies, including:
+-   **Hydrogels** embedded with contractile cells (LadHyX, SAINBIOSE)
+-   **Cornea** and refractive surgery (LMS)
+-   **Brain**: glioblastoma (Univ. of Luxembourg), cortical folding (IMT Atlantique), and a neurosurgical navigation system ([patent LU509777](publications.qmd#patents), co-inventor)
+-   **Porous liquids, two-phase flow and microfluidic chips** (I2M, Univ. de Bordeaux)
+-   **Breast** chemotherapy (Univ. of Leeds)
 
--   Breast chemotherapy modeling (Univ. of Leeds)
--   Brain growth & porous modeling (IMT Atlantique / Univ. of Luxembourg)
--   Microfluidic chip design (Univ. de Bordeaux)
+**Teaching.** After 88 h at Arts et Métiers (2022–2025), I continue in January 2027 at **École polytechnique** (MECENCLI programme) with the basics of continuum mechanics for the clinical track. The [interactive course notes](courses.qmd) are open to all, in French and English.
+
+I also guide interns and junior researchers in computational mechanics and biomechanics, and I maintain tutorials on **Git** and **FEniCSx**.
 
 **I am always open to new collaborations and student mentoring opportunities.** Feel free to contact me!
 
 ::: {.btn-row}
 <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a>
 [{{< iconify fa6-solid:chalkboard-user >}} Teaching & supervision](teaching.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa-solid:book-open >}} Course resources](courses.qmd){.btn .btn-outline-primary .btn-sm}
 [{{< iconify ion:flame-sharp >}} FEniCSx tutorials](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
 :::
 :::::
