@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange.">
+<meta name="description" content="Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, strain measures (Green-Lagrange, Biot, Hencky, Almansi).">
 
 <title>3. Strains – Thomas Lavigne, PhD</title>
 <style>
@@ -125,7 +125,7 @@ window.Quarto = {
 <link rel="stylesheet" href="../assets/meca-visuels.css">
 <link rel="stylesheet" href="../assets/meca-print.css">
 <meta property="og:title" content="3. Strains – Thomas Lavigne, PhD">
-<meta property="og:description" content="Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange.">
+<meta property="og:description" content="Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, strain measures (Green-Lagrange, Biot, Hencky, Almansi).">
 <meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli/images/artere-gonflement-en.svg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
 <meta property="og:image:alt" content="Two cross-sections of an artery: at rest, a thin ring of radius R and thickness dR is highlighted in the wall; under pressure, the wall is larger and thinner, the ring has radius r and thickness dr. Below, a segment of length L becomes a longer segment of length ℓ.">
@@ -635,7 +635,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange.
+    Configurations, transformation, displacement, deformation gradient F, right Cauchy-Green tensor C, interpretation, volume, strain measures (Green-Lagrange, Biot, Hencky, Almansi).
   </div>
 </div>
 
@@ -892,6 +892,217 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <li><strong>Advantage</strong>: <span class="math inline">\(\tens{e} = \tens{0}\)</span> when nothing happens (whereas <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C} = \Id\)</span>).</span></li>
 <li><strong>Drawback</strong>: its geometric interpretation is less direct than that of <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>.</span></li>
 </ul>
+<section id="mesures-deformation" class="level3">
+<h3 class="anchored" data-anchor-id="mesures-deformation">Other measures exist</h3>
+<p>Measuring a strain means comparing a final length <span class="math inline">\(\ell\)</span> with an initial length <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(L\)</span>.</span> There are several ways to do so, and they do not give the same number. In a healthy subject, the wall of the left ventricle shortens lengthwise by about 20 % at each beat (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda = 0.8\)</span>):</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: center;">Green-Lagrange</th>
+<th style="text-align: center;">Biot (relative elongation)</th>
+<th style="text-align: center;">Hencky (logarithmic)</th>
+<th style="text-align: center;">Almansi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Strain for <span class="math inline">\(\lambda = 0.8\)</span></td>
+<td style="text-align: center;">−18 %</td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: center;">−22 %</td>
+<td style="text-align: center;">−28 %</td>
+</tr>
+</tbody>
+</table>
+<p>It is the same muscle, and the four numbers are right. One must therefore always say <strong>which measure</strong> is used, and <strong>from which state</strong> (here, the end of diastole).</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Going further: which measure, in which configuration, in which context?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>The definitions.</strong> Let us follow a segment placed along a principal direction: it goes from <span class="math inline">\(L\)</span> to <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ell = \lambda L\)</span>,</span> without shear.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: left;">Along a principal direction</th>
+<th style="text-align: left;">Tensor</th>
+<th style="text-align: left;">Configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Green-Lagrange</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span></td>
+<td style="text-align: left;">reference</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Biot</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell - L}{L} = \lambda - 1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tens{e}_B = \tens{U} - \Id\)</span></td>
+<td style="text-align: left;">reference</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hencky</td>
+<td style="text-align: left;"><span class="math inline">\(\displaystyle\int_L^{\ell} \frac{\mathrm{d}s}{s} = \ln\lambda\)</span></td>
+<td style="text-align: left;"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e}_H = \ln\tens{U}\)</span>,</span> or <span class="math inline">\(\ln\tens{V}\)</span></td>
+<td style="text-align: left;">reference (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{U}\)</span>),</span> or current (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{V}\)</span>)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Almansi</td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\left(1 - \dfrac{1}{\lambda^2}\right)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\tens{e}_A = \tfrac12(\Id - \tens{V}^{-2})\)</span></td>
+<td style="text-align: left;">current</td>
+</tr>
+</tbody>
+</table>
+<p>It all lies in the <strong>denominator</strong>: the initial length (Green-Lagrange, Biot), the final length (Almansi), or the length of the moment, updated at each small elongation (Hencky). <span class="math inline">\(\tens{U}\)</span> and <span class="math inline">\(\tens{V}\)</span> are the stretches of the polar decomposition (box above): <span class="math inline">\(\tens{U}^2 = \trans{\tens{F}}\,\tens{F} = \tens{C}\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{V}^2 = \tens{F}\,\trans{\tens{F}}\)</span>.</span> The logarithm of a tensor is taken in its <strong>principal directions</strong>, not term by term.</p>
+<p><strong>The configuration.</strong> The four measures ignore rotations, but they are not read on the same drawing:</p>
+<ul>
+<li><strong>reference</strong> measures (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e}_B\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ln\tens{U}\)</span>):</span> the directions are those of the tissue <strong>at rest</strong>. <span class="math inline">\(e_{xx}\)</span> is about the segment that <strong>was</strong> along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\vect{E}_x\)</span>,</span> wherever it is now;</li>
+<li><strong>current</strong> measures (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e}_A\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ln\tens{V}\)</span>):</span> the directions are those of the <strong>deformed</strong> tissue, the ones seen on the image. They rotate with the organ.</li>
+</ul>
+<p>Green-Lagrange and Almansi in fact describe the same change of length, one from the initial segment, the other from the final segment: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ell^2 - L^2 = 2\,\trans{\Delta\vect{X}}\,\tens{e}\,\Delta\vect{X} = 2\,\trans{\Delta\vect{x}}\,\tens{e}_A\,\Delta\vect{x}\)</span>.</span></p>
+<div class="meca" data-widget="choix-mesure">
+<p><strong>Try it.</strong> Bring the stretch back to the middle and rotate the tissue: nothing lights up. Stretch, then rotate: with Green-Lagrange, the arrows stay on the tissue at rest; with Almansi, they follow the deformed tissue. Finally compare a lengthening and a shortening: the order of the four points is reversed.</p>
+</div>
+<p><strong>The context.</strong> No measure is better than the others; each one is convenient somewhere.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: left;">Where it is used</th>
+<th style="text-align: left;">Its advantage</th>
+<th style="text-align: left;">Its limit</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Green-Lagrange</td>
+<td style="text-align: left;">laws of soft tissues and finite elements written on the reference (with <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{S}\)</span>,</span> <a href="../../../teaching/mecencli/en/06-comportement.html">chapter 6</a>); marker tracking, image correlation</td>
+<td style="text-align: left;">computed directly from <span class="math inline">\(\tens{F}\)</span></td>
+<td style="text-align: left;">hard to picture; never goes below <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(-\tfrac12\)</span>,</span> even when fully crushed</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Biot</td>
+<td style="text-align: left;">tensile testing machine; strain in speckle-tracking echocardiography</td>
+<td style="text-align: left;">it is the relative elongation</td>
+<td style="text-align: left;">in 3D, <span class="math inline">\(\tens{U}\)</span> must be computed first</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hencky</td>
+<td style="text-align: left;">very large strains, metals; displayed by default by some finite element software (Abaqus); tissue Doppler, which measures a strain rate that is then accumulated</td>
+<td style="text-align: left;">successive steps add up, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2\)</span>;</span> doubling <span class="math inline">\((+0.69)\)</span> and halving <span class="math inline">\((-0.69)\)</span> mirror each other; <span class="math inline">\(\tr\tens{e}_H = \ln J\)</span> gives the volume</td>
+<td style="text-align: left;">needs the principal directions</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Almansi</td>
+<td style="text-align: left;">maps drawn on the deformed shape; only the image of the deformed tissue is known</td>
+<td style="text-align: left;">read on what one sees</td>
+<td style="text-align: left;">never exceeds <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(+\tfrac12\)</span>,</span> even under extreme stretch</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\tens{\varepsilon}\)</span> (<a href="../../../teaching/mecencli/en/04-petites-transformations.html">chapter 4</a>)</td>
+<td style="text-align: left;">bone, teeth, implants</td>
+<td style="text-align: left;">the simplest</td>
+<td style="text-align: left;">small transformations only: it sees rotations</td>
+</tr>
+</tbody>
+</table>
+<p><strong>When does the choice matter?</strong> Little at 1 % stretch, a lot at 50 %:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+<col style="width: 14%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Stretch <span class="math inline">\(\lambda\)</span></th>
+<th style="text-align: center;">0.5</th>
+<th style="text-align: center;">0.8 (ventricle)</th>
+<th style="text-align: center;">1.01</th>
+<th style="text-align: center;">1.1 (artery, one beat)</th>
+<th style="text-align: center;">1.5 (skin)</th>
+<th style="text-align: center;">2</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Green-Lagrange</td>
+<td style="text-align: center;">−0.375</td>
+<td style="text-align: center;">−0.180</td>
+<td style="text-align: center;">0.01005</td>
+<td style="text-align: center;">0.105</td>
+<td style="text-align: center;">0.625</td>
+<td style="text-align: center;">1.500</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Biot</td>
+<td style="text-align: center;">−0.500</td>
+<td style="text-align: center;">−0.200</td>
+<td style="text-align: center;">0.01000</td>
+<td style="text-align: center;">0.100</td>
+<td style="text-align: center;">0.500</td>
+<td style="text-align: center;">1.000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hencky</td>
+<td style="text-align: center;">−0.693</td>
+<td style="text-align: center;">−0.223</td>
+<td style="text-align: center;">0.00995</td>
+<td style="text-align: center;">0.095</td>
+<td style="text-align: center;">0.405</td>
+<td style="text-align: center;">0.693</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Almansi</td>
+<td style="text-align: center;">−1.500</td>
+<td style="text-align: center;">−0.281</td>
+<td style="text-align: center;">0.00985</td>
+<td style="text-align: center;">0.087</td>
+<td style="text-align: center;">0.278</td>
+<td style="text-align: center;">0.375</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Remarks:</strong></p>
+<ul>
+<li><strong>Notations vary.</strong> Many articles write <span class="math inline">\(\tens{E}\)</span> for Green-Lagrange and <span class="math inline">\(\tens{e}\)</span> for Almansi; in this course, <span class="math inline">\(\tens{e}\)</span> is Green-Lagrange.</li>
+<li><strong>A modulus only holds for the measure used to identify it.</strong> “Stress is proportional to strain” does not describe the same material with <span class="math inline">\(\tens{e}\)</span> and with <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e}_H\)</span>.</span></li>
+<li><strong>Only compare numbers with the same measure and the same reference.</strong> To convert, go back to the stretch: <span class="math inline">\(\lambda = 1 + e_B = \exp(e_H) = \sqrt{1 + 2e}\)</span> along a principal direction.</li>
+</ul>
+<p>With numbers: the <a href="../../../teaching/mecencli/en/labo.html#transformation">numerical lab</a> computes the four measures for the <span class="math inline">\(\tens{F}\)</span> of your choice. For the heart, the definitions are those of the EACVI/ASE consensus (Voigt et al., 2015) and the 20 % value comes from the recommendations of Lang et al.&nbsp;(2015).</p>
+</div>
+</div>
+</div>
+</section>
 </section>
 <section id="key-points" class="level2">
 <h2 class="anchored" data-anchor-id="key-points">Key points</h2>
@@ -910,6 +1121,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <li><span class="math inline">\(\tens{F}\)</span> ignores translations but not rotations; <span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F}\)</span> ignores both.</li>
 <li>Diagonal of <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>:</span> squared stretches; off-diagonal: shears.</li>
 <li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = \det\tens{F}\)</span>:</span> change of volume.</li>
+<li>A strain comes with its <strong>measure</strong> (Green-Lagrange, Biot, Hencky, Almansi) and its <strong>reference state</strong>.</li>
 </ul>
 </div>
 </div>
@@ -917,7 +1129,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <section id="check-your-understanding" class="level2">
 <h2 class="anchored" data-anchor-id="check-your-understanding">Check your understanding</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -926,25 +1138,9 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><span class="math inline">\(\tens{F}\)</span> is the rotation matrix (different from <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\Id\)</span>),</span> but <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F} = \Id\)</span>:</span> no deformation. Try the “Rotation” button of the figure.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span><span class="math inline">\(C_{xx} = 1\)</span> at a point. Has the segment along <span class="math inline">\(\vect{E}_x\)</span> stayed horizontal?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
 <div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Not necessarily: <span class="math inline">\(C_{xx} = 1\)</span> only says that its <strong>length</strong> has not changed. It may have rotated, and formed another angle with its neighbours (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(C_{xy} \neq 0\)</span>).</span></p>
+<p><span class="math inline">\(\tens{F}\)</span> is the rotation matrix (different from <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\Id\)</span>),</span> but <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C} = \trans{\tens{F}}\tens{F} = \Id\)</span>:</span> no deformation. Try the “Rotation” button of the figure.</p>
 </div>
 </div>
 </div>
@@ -954,13 +1150,13 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>An artery with an inner radius of 10 mm goes to 11 mm under pressure, without lengthening. What are <span class="math inline">\(\lambda_\theta\)</span> on the inner wall and, if the wall is incompressible, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_r\)</span>?</span>
+<span class="screen-reader-only">Note</span><span class="math inline">\(C_{xx} = 1\)</span> at a point. Has the segment along <span class="math inline">\(\vect{E}_x\)</span> stayed horizontal?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_\theta = 11/10 = 1.1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_z = 1\)</span>,</span> so, on the inner wall, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_r \approx 1/1.1 \approx 0.91\)</span>:</span> the wall gets about 9 % thinner there. The square of the circumferential stretch is <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(C_{\theta\theta} = 1.21\)</span>.</span></p>
+<p>Not necessarily: <span class="math inline">\(C_{xx} = 1\)</span> only says that its <strong>length</strong> has not changed. It may have rotated, and formed another angle with its neighbours (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(C_{xy} \neq 0\)</span>).</span></p>
 </div>
 </div>
 </div>
@@ -970,11 +1166,43 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Why can <span class="math inline">\(J\)</span> not be negative?
+<span class="screen-reader-only">Note</span>An artery with an inner radius of 10 mm goes to 11 mm under pressure, without lengthening. What are <span class="math inline">\(\lambda_\theta\)</span> on the inner wall and, if the wall is incompressible, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_r\)</span>?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_\theta = 11/10 = 1.1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_z = 1\)</span>,</span> so, on the inner wall, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda_r \approx 1/1.1 \approx 0.91\)</span>:</span> the wall gets about 9 % thinner there. The square of the circumferential stretch is <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(C_{\theta\theta} = 1.21\)</span>.</span></p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>For the same beat, an echocardiography device displays −20 % and a finite element computation <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(e = -0.18\)</span>.</span> Do they contradict each other?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>No.&nbsp;The device gives the relative elongation <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda - 1\)</span>,</span> the computation the Green-Lagrange measure <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tfrac12(\lambda^2 - 1)\)</span>.</span> With <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda = 0.8\)</span>:</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tfrac12(0.64 - 1) = -0.18\)</span>.</span> It is the same shortening.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Why can <span class="math inline">\(J\)</span> not be negative?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p><span class="math inline">\(J &lt; 0\)</span> would mean that a small volume has been “turned inside out” (passed through itself), which is physically impossible. <span class="math inline">\(J = 0\)</span> would mean that it has been crushed to zero volume.</p>
 </div>
@@ -1845,7 +2073,7 @@ e_{xx} = \tfrac{1}{2}\left(C_{xx} - 1\right) = \tfrac{1}{2}\left(\lambda_x^2 - 1
   var css = document.querySelector('link[href*="meca-widgets.css"]');
   var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
   var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
-    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-choix-mesure.js", "mw-gradient.js", "mw-essais.js",
     "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
     "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
   window.MW_DEFER_START = true;

@@ -857,6 +857,21 @@ window.Quarto = {
 <td style="text-align: center;"><span class="math inline">\(\tens{e}\)</span></td>
 </tr>
 <tr class="even">
+<td style="text-align: left;">Biot (nominal, engineering) strain</td>
+<td style="text-align: left;"><em>déformation de Biot, allongement relatif</em></td>
+<td style="text-align: center;"><span class="math inline">\(\tens{e}_B = \tens{U} - \Id\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Hencky (logarithmic, natural, true) strain</td>
+<td style="text-align: left;"><em>déformation de Hencky (logarithmique, naturelle, «&nbsp;vraie&nbsp;»)</em></td>
+<td style="text-align: center;"><span class="math inline">\(\tens{e}_H = \ln\tens{U}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">(Euler–)Almansi strain tensor</td>
+<td style="text-align: left;"><em>tenseur d’Almansi (Euler-Almansi)</em></td>
+<td style="text-align: center;"><span class="math inline">\(\tens{e}_A\)</span></td>
+</tr>
+<tr class="odd">
 <td style="text-align: left;">polar decomposition</td>
 <td style="text-align: left;"><em>décomposition polaire</em></td>
 <td style="text-align: center;"><span class="math inline">\(\tens{F} = \tens{R}\cdot\tens{U}\)</span></td>
@@ -1942,7 +1957,7 @@ window.Quarto = {
   var css = document.querySelector('link[href*="meca-widgets.css"]');
   var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
   var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
-    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-choix-mesure.js", "mw-gradient.js", "mw-essais.js",
     "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
     "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
   window.MW_DEFER_START = true;

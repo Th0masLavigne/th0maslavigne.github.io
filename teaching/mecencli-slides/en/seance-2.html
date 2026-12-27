@@ -138,7 +138,7 @@
   } } });
   </script>
 <meta property="og:title" content="Introduction to continuum mechanics – Thomas Lavigne, PhD">
-<meta property="og:description" content="Slides of session 2 of the MECENCLI course: configurations, transformation, gradient F, right Cauchy-Green tensor C, interpretation, volume, Green-Lagrange.">
+<meta property="og:description" content="Slides of session 2 of the MECENCLI course: configurations, transformation, gradient F, right Cauchy-Green tensor C, interpretation, volume, strain measures.">
 <meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli-slides/en/resources/images/profile/profile_1200.jpg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
 </head>
@@ -707,6 +707,97 @@
 </div>
 </div>
 </section>
+<section class="slide level2" data-menu-title="4 · Choosing a measure">
+<h2>One deformation, four numbers <span class="etiquette">going further</span></h2>
+<p>The wall of a left ventricle goes from <span class="math inline">\(L\)</span> to <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ell = 0.8\,L\)</span>.</span> How large is its strain?</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Measure</th>
+<th style="text-align: left;">Definition</th>
+<th style="text-align: center;">Ventricle</th>
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: left;">Where it is used</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Green-Lagrange</strong> <span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)\)</span></td>
+<td style="text-align: center;">−18%</td>
+<td style="text-align: left;">reference</td>
+<td style="text-align: left;">laws of soft tissues, finite elements, marker tracking</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Biot</strong> <span class="math inline">\(\tens{U} - \Id\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell - L}{L} = \lambda - 1\)</span></td>
+<td style="text-align: center;">−20%</td>
+<td style="text-align: left;">reference</td>
+<td style="text-align: left;">tensile testing machine, strain in echocardiography</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Hencky</strong> <span class="math inline">\(\ln\tens{U}\)</span> or <span class="math inline">\(\ln\tens{V}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln\dfrac{\ell}{L} = \ln\lambda\)</span></td>
+<td style="text-align: center;">−22%</td>
+<td style="text-align: left;">reference or current</td>
+<td style="text-align: left;">very large strains, metals, tissue Doppler</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Almansi</strong> <span class="math inline">\(\tfrac12(\Id - \tens{V}^{-2})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\left(1 - \dfrac{1}{\lambda^2}\right)\)</span></td>
+<td style="text-align: center;">−28%</td>
+<td style="text-align: left;">current</td>
+<td style="text-align: left;">maps drawn on the deformed shape</td>
+</tr>
+</tbody>
+</table>
+<p><span class="petit muted"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{U}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{V}\)</span>:</span> the stretch alone, without the rotation, seen on the tissue at rest (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{U}^2 = \tens{C}\)</span>)</span> or on the deformed tissue (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{V}\)</span>).</span></span></p>
+<div class="warning-box fragment">
+<p><iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon></p>
+<div class="warning-content">
+<p><strong>Same muscle, four correct numbers.</strong> Always say which measure is used, and from which state (here, the end of diastole).</p>
+</div>
+</div>
+<aside class="notes">
+<p>Going further, to keep if time allows. Only the denominator changes: initial length, final length, or length of the moment (Hencky). U and V: F = R·U = V·R, stretch seen on the tissue at rest (U) or on the deformed tissue (V). No measure is better; in small strains, they coincide. In many articles, E is Green-Lagrange and e Almansi. Value of 20%: Lang et al.&nbsp;2015; definitions of strain in echocardiography: Voigt et al.&nbsp;2015.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 figure" data-menu-title="4 · Figure: measures">
+<h2>Which measure, on which configuration? <span class="etiquette">going further</span></h2>
+<div class="meca" data-widget="choix-mesure">
+
+</div>
+<aside class="notes">
+<p>Rotation only: the four measures stay at zero. Stretch, then rotate: with Green-Lagrange, the arrows stay on the tissue at rest; with Almansi, they follow the deformed tissue; Hencky exists in both. Going from lengthening to shortening reverses the order of the four points.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section class="slide level2" data-menu-title="Key points">
 <h2>Key points</h2>
 <div class="recap">
@@ -728,7 +819,7 @@
 <p>Volume</p>
 <ul>
 <li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}\)</span>;</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = 1\)</span>:</span> incompressible</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span>:</span> Green-Lagrange</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span>:</span> Green-Lagrange, one measure among others</li>
 </ul>
 </div>
 <div>
@@ -1148,7 +1239,7 @@
       var css = document.querySelector('link[href*="meca-widgets.css"]');
       var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
       var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
-        "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+        "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-choix-mesure.js", "mw-gradient.js", "mw-essais.js",
         "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
         "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
       window.MW_DEFER_START = true;

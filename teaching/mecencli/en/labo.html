@@ -763,7 +763,7 @@ window.Quarto = {
 <section id="transformation" class="level2">
 <h2 class="anchored" data-anchor-id="transformation">2. Transformation: from <span class="math inline">\(\tens{F}\)</span> to <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C}\)</span>,</span> <span class="math inline">\(\tens{e}\)</span> and <span class="math inline">\(\tens{\varepsilon}\)</span></h2>
 <p>We are given the deformation gradient <span class="math inline">\(\tens{F}\)</span> (<a href="../../../teaching/mecencli/en/03-deformations.html">chapter 3</a>) — or, if preferred, the displacement gradient <span class="math inline">\(\grad\vect{u} = \tens{F} - \Id\)</span> (<a href="../../../teaching/mecencli/en/04-petites-transformations.html">chapter 4</a>). The <strong>columns</strong> of <span class="math inline">\(\tens{F}\)</span> are the images of the sides of the square: <span class="math inline">\(\vect{a} = \tens{F}\cdot\vect{E}_x\)</span> (green) and <span class="math inline">\(\vect{b} = \tens{F}\cdot\vect{E}_y\)</span> (pink). The circle becomes an ellipse whose axes are the principal directions.</p>
-<p>We then compare the <strong>exact</strong> strain <span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span> and its <strong>linearised</strong> version <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>.</span></p>
+<p>We then compare the <strong>exact</strong> strain <span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span> and its <strong>linearised</strong> version <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon} = \tfrac12(\grad\vect{u} + \trans{\grad\vect{u}})\)</span>.</span> The buttons “Biot”, “Hencky” and “Almansi” replace <span class="math inline">\(\tens{e}\)</span> by another <a href="../../../teaching/mecencli/en/03-deformations.html#mesures-deformation">strain measure</a>.</p>
 <div class="meca" data-widget="pg-transformation">
 <p><strong>Try it.</strong> Type <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{xx} = 1.1\)</span>:</span> the square lengthens by 10 %. Then add an off-diagonal term (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{xy} = 0.3\)</span>):</span> the right angle closes, <span class="math inline">\(C_{xy}\)</span> lights up. Finally try the rotations.</p>
 </div>
@@ -805,13 +805,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In <span class="math inline">\(\grad\vect{u}\)</span> mode, type <span class="math inline">\(\partial u_x/\partial Y = 0.1\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\partial u_y/\partial X = -0.1\)</span>.</span> What is <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon}\)</span>?</span> Why?
+<span class="screen-reader-only">Note</span>Going further: type <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{xx} = 0\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{xy} = -1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{yx} = 1.5\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{yy} = 0\)</span>.</span> Which term lights up with Green-Lagrange? And with Almansi?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>:</span> this <span class="math inline">\(\grad\vect{u}\)</span> is <strong>skew-symmetric</strong>, it describes a (small) rotation and its symmetric part is zero. The exact calculation gives <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C} = 1.01\,\Id\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(e_{xx} = e_{yy} = 0.005\)</span>:</span> a small second-order error, because a true rotation is not quite linear.</p>
+<p>This <span class="math inline">\(\tens{F}\)</span> stretches the horizontal side by 50 %, then turns the square by a quarter turn. Green-Lagrange gives <span class="math inline">\(e_{xx} = 0.625\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(e_{yy} = 0\)</span>:</span> the segment that <strong>was</strong> along <span class="math inline">\(x\)</span> has lengthened. Almansi gives <span class="math inline">\(e_{A,xx} = 0\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(e_{A,yy} = 0.278\)</span>:</span> this segment <strong>is now</strong> along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(y\)</span>.</span> Same stretch, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\lambda = 1.5\)</span>,</span> read in two configurations. Hencky gives <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ln 1.5 = 0.405\)</span>,</span> on <span class="math inline">\(xx\)</span> with <span class="math inline">\(\ln\tens{U}\)</span> and on <span class="math inline">\(yy\)</span> with <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ln\tens{V}\)</span>.</span> As for <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon}\)</span>,</span> it has no meaning after such a rotation.</p>
 </div>
 </div>
 </div>
@@ -821,11 +821,27 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Find an <span class="math inline">\(\tens{F}\)</span> that is not a rotation and does not change the area. And what if we type <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{xx} = -1\)</span>?</span>
+<span class="screen-reader-only">Note</span>In <span class="math inline">\(\grad\vect{u}\)</span> mode, type <span class="math inline">\(\partial u_x/\partial Y = 0.1\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\partial u_y/\partial X = -0.1\)</span>.</span> What is <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon}\)</span>?</span> Why?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{\varepsilon} = \tens{0}\)</span>:</span> this <span class="math inline">\(\grad\vect{u}\)</span> is <strong>skew-symmetric</strong>, it describes a (small) rotation and its symmetric part is zero. The exact calculation gives <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{C} = 1.01\,\Id\)</span>,</span> so <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(e_{xx} = e_{yy} = 0.005\)</span>:</span> a small second-order error, because a true rotation is not quite linear.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Find an <span class="math inline">\(\tens{F}\)</span> that is not a rotation and does not change the area. And what if we type <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{xx} = -1\)</span>?</span>
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>It suffices that <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = F_{xx}F_{yy} - F_{xy}F_{yx} = 1\)</span>:</span> for example “Area-preserving” (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(1.25 \times 0.8 = 1\)</span>)</span> or “Shear” (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(F_{xy} = 0.3\)</span>,</span> <span class="math inline">\(J = 1\)</span> although the angle changes). With <span class="math inline">\(F_{xx} = -1\)</span> (the rest unchanged), <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = -1\)</span>:</span> the square is flipped as in a mirror, which is impossible for matter.</p>
 </div>
@@ -846,7 +862,7 @@ window.Quarto = {
 <p><strong>Try it.</strong> Type <span class="math inline">\(\sigma_{xx} = 10\)</span> kPa: the sample lengthens along <span class="math inline">\(x\)</span> and gets thinner along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(y\)</span>.</span> Change <span class="math inline">\(E\)</span> (stiffer, less deformed), then <span class="math inline">\(\nu\)</span> (more or less Poisson effect). The displacements are drawn <strong>at true scale</strong>; for a stiff material, amplify them.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -855,25 +871,9 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-11" class="callout-11-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} = 10/100 = 0.1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.3 \times 0.1 = -0.03\)</span>,</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tr\tens{\varepsilon} = 0.04\)</span>:</span> the volume increases by 4 %. With <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu = 0.5\)</span>:</span> <span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.05\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>,</span> the volume does not change (incompressible material).</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Same 10 kPa tension on cortical bone (<span class="math inline">\(E \approx 20\)</span> GPa). Which stress is needed to lengthen it by 0.1 %?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
 <div id="callout-12" class="callout-12-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} = 10 / (2 \times 10^7) = 5 \times 10^{-7}\)</span>:</span> invisible, even amplified a thousand times. For <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} = 0.001\)</span>,</span> one needs <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 2 \times 10^7 \times 0.001 = 2 \times 10^4\)</span> kPa <span class="math inline">\(= 20\)</span> MPa.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} = 10/100 = 0.1\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.3 \times 0.1 = -0.03\)</span>,</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tr\tens{\varepsilon} = 0.04\)</span>:</span> the volume increases by 4 %. With <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\nu = 0.5\)</span>:</span> <span class="math inline">\(\varepsilon_{yy} = \varepsilon_{zz} = -0.05\)</span> and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tr\tens{\varepsilon} = 0\)</span>,</span> the volume does not change (incompressible material).</p>
 </div>
 </div>
 </div>
@@ -883,13 +883,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>“Stretch x, sides blocked”: why is a stress <span class="math inline">\(\sigma_{yy}\)</span> needed although we only stretch along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(x\)</span>?</span>
+<span class="screen-reader-only">Note</span>Same 10 kPa tension on cortical bone (<span class="math inline">\(E \approx 20\)</span> GPa). Which stress is needed to lengthen it by 0.1 %?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>Left free, the sample would get thinner along <span class="math inline">\(y\)</span> (Poisson effect, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{yy} = -\nu\,\varepsilon_{xx}\)</span>).</span> To keep <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{yy} = 0\)</span>,</span> one must pull along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(y\)</span>:</span> <span class="math inline">\(\sigma_{yy} = \nu\,\sigma_{xx} \approx 1.65\)</span> kPa, with <span class="math inline">\(\sigma_{xx} = \dfrac{E\,\varepsilon_{xx}}{1 - \nu^2} \approx 5.49\)</span> kPa. Compare with “sides free”: <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 5\)</span> kPa and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{yy} = 0\)</span>.</span> Blocking the sides makes the sample stiffer.</p>
+<p><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} = 10 / (2 \times 10^7) = 5 \times 10^{-7}\)</span>:</span> invisible, even amplified a thousand times. For <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{xx} = 0.001\)</span>,</span> one needs <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 2 \times 10^7 \times 0.001 = 2 \times 10^4\)</span> kPa <span class="math inline">\(= 20\)</span> MPa.</p>
 </div>
 </div>
 </div>
@@ -899,13 +899,13 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Double <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{xx}\)</span>:</span> how do <span class="math inline">\(\varepsilon_{xx}\)</span> and the energy <span class="math inline">\(\psi\)</span> change?
+<span class="screen-reader-only">Note</span>“Stretch x, sides blocked”: why is a stress <span class="math inline">\(\sigma_{yy}\)</span> needed although we only stretch along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(x\)</span>?</span>
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p><span class="math inline">\(\varepsilon_{xx}\)</span> doubles (the law is linear) and <span class="math inline">\(\psi = \tfrac12\,\tens{\sigma}:\tens{\varepsilon}\)</span> is multiplied by 4, like the energy <span class="math inline">\(\tfrac12 k x^2\)</span> of a spring.</p>
+<p>Left free, the sample would get thinner along <span class="math inline">\(y\)</span> (Poisson effect, <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{yy} = -\nu\,\varepsilon_{xx}\)</span>).</span> To keep <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon_{yy} = 0\)</span>,</span> one must pull along <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(y\)</span>:</span> <span class="math inline">\(\sigma_{yy} = \nu\,\sigma_{xx} \approx 1.65\)</span> kPa, with <span class="math inline">\(\sigma_{xx} = \dfrac{E\,\varepsilon_{xx}}{1 - \nu^2} \approx 5.49\)</span> kPa. Compare with “sides free”: <span class="math inline">\(\sigma_{xx} = E\,\varepsilon_{xx} = 5\)</span> kPa and <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{yy} = 0\)</span>.</span> Blocking the sides makes the sample stiffer.</p>
 </div>
 </div>
 </div>
@@ -915,11 +915,27 @@ window.Quarto = {
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>In figure 2, choose “Rotation 45°” then “Send ε to the constitutive law”. What is wrong?
+<span class="screen-reader-only">Note</span>Double <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\sigma_{xx}\)</span>:</span> how do <span class="math inline">\(\varepsilon_{xx}\)</span> and the energy <span class="math inline">\(\psi\)</span> change?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-15" class="callout-15-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><span class="math inline">\(\varepsilon_{xx}\)</span> doubles (the law is linear) and <span class="math inline">\(\psi = \tfrac12\,\tens{\sigma}:\tens{\varepsilon}\)</span> is multiplied by 4, like the energy <span class="math inline">\(\tfrac12 k x^2\)</span> of a spring.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-16-contents" aria-controls="callout-16" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>In figure 2, choose “Rotation 45°” then “Send ε to the constitutive law”. What is wrong?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-16" class="callout-16-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Hooke’s law predicts a compression of about <span class="math inline">\(-42\)</span> kPa in both directions… for a body that has only <strong>rotated</strong> without deforming. These stresses are wrong: <span class="math inline">\(\tens{\varepsilon}\)</span> is only valid in small transformations (small strains <strong>and</strong> small rotations). In large transformations, the constitutive law must be written with <span class="math inline">\(\tens{C}\)</span> or <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e}\)</span>,</span> which do not see rotations (chapter 6).</p>
 </div>
@@ -946,7 +962,7 @@ window.Quarto = {
 <p><strong>Try it.</strong> For the artery, type your blood pressure (in mmHg) and compare Laplace’s law with the exact calculation. For the plate with a hole, hover over the edge of the hole: <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(3\sigma_\infty\)</span>.</span> For the contact, look for the depth of the maximum shear.</p>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-17-contents" aria-controls="callout-17" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-18-contents" aria-controls="callout-18" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -955,7 +971,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-17" class="callout-17-contents callout-collapse collapse">
+<div id="callout-18" class="callout-18-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
 <li><strong>Artery</strong>: long, thick, isotropic linear elastic tube, held axially (plane strain); internal pressure, free outer wall.</li>
@@ -1818,7 +1834,7 @@ window.Quarto = {
   var css = document.querySelector('link[href*="meca-widgets.css"]');
   var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "assets/";
   var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
-    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+    "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-choix-mesure.js", "mw-gradient.js", "mw-essais.js",
     "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
     "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js", "lang-switch.js", "parcours.js", "mobile.js"];
   window.MW_DEFER_START = true;

@@ -417,6 +417,13 @@ body.quarto-dark .mw-btn.active { background: var(--mw-hl); color: #0b1220; }
 .mw .mw-btn.ms-again { margin-left: .8rem; }
 @media (max-width: 700px) { .mw .ms-info { grid-template-columns: repeat(2, 1fr); } }
 
+/* ---------- widget "choix-mesure" (four strain measures; cards of the widget "mesures") ---------- */
+.mw[data-widget="choix-mesure"] .mw-panel { background: none; padding: 0; }
+.mw[data-widget="choix-mesure"] .ms-info { grid-template-columns: repeat(2, 1fr); }
+.mw .cx-sliders { gap: .3rem 1.8rem; }
+.mw .cx-sliders .mw-slider { width: 200px; }
+@media (max-width: 480px) { .mw[data-widget="choix-mesure"] .ms-info { grid-template-columns: 1fr; } }
+
 /* ---------- widget "elastographie" (strain elastography: the probe palpates) ---------- */
 .mw[data-widget="elastographie"] .mw-body > .mw-draw { flex: 2 1 520px; max-width: 760px; }
 .mw .el-imgs { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }

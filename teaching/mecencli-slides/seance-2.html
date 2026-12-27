@@ -138,7 +138,7 @@
   } } });
   </script>
 <meta property="og:title" content="Introduction à la mécanique des milieux continus – Thomas Lavigne, PhD">
-<meta property="og:description" content="Diaporama de la séance 2 du cours MECENCLI&nbsp;: configurations, transformation, gradient F, tenseur des dilatations C, interprétation, volume, Green-Lagrange.">
+<meta property="og:description" content="Diaporama de la séance 2 du cours MECENCLI&nbsp;: configurations, transformation, gradient F, tenseur des dilatations C, interprétation, volume, mesures de déformation.">
 <meta property="og:image" content="https://th0maslavigne.github.io/teaching/mecencli-slides/resources/images/profile/profile_1200.jpg">
 <meta property="og:site_name" content="Thomas Lavigne, PhD">
 </head>
@@ -707,6 +707,97 @@
 </div>
 </div>
 </section>
+<section class="slide level2" data-menu-title="4 · Choisir sa mesure">
+<h2>Une déformation, quatre chiffres <span class="etiquette">pour aller plus loin</span></h2>
+<p>La paroi d’un ventricule gauche passe de <span class="math inline">\(L\)</span> à <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\ell = 0{,}8\,L\)</span>.</span> De combien s’est-elle déformée ?</p>
+<table class="caption-top">
+<colgroup>
+<col style="width: 23%">
+<col style="width: 23%">
+<col style="width: 10%">
+<col style="width: 12%">
+<col style="width: 29%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Mesure</th>
+<th style="text-align: left;">Définition</th>
+<th style="text-align: center;">Ventricule</th>
+<th style="text-align: left;">Configuration</th>
+<th style="text-align: left;">On la rencontre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Green-Lagrange</strong> <span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)\)</span></td>
+<td style="text-align: center;">−18 %</td>
+<td style="text-align: left;">référence</td>
+<td style="text-align: left;">lois des tissus mous, éléments finis, suivi de marqueurs</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Biot</strong> <span class="math inline">\(\tens{U} - \Id\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell - L}{L} = \lambda - 1\)</span></td>
+<td style="text-align: center;">−20 %</td>
+<td style="text-align: left;">référence</td>
+<td style="text-align: left;">machine de traction, <em>strain</em> en échocardiographie</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Hencky</strong> <span class="math inline">\(\ln\tens{U}\)</span> ou <span class="math inline">\(\ln\tens{V}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\ln\dfrac{\ell}{L} = \ln\lambda\)</span></td>
+<td style="text-align: center;">−22 %</td>
+<td style="text-align: left;">référence ou actuelle</td>
+<td style="text-align: left;">très grandes déformations, métaux, Doppler tissulaire</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Almansi</strong> <span class="math inline">\(\tfrac12(\Id - \tens{V}^{-2})\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\left(1 - \dfrac{1}{\lambda^2}\right)\)</span></td>
+<td style="text-align: center;">−28 %</td>
+<td style="text-align: left;">actuelle</td>
+<td style="text-align: left;">cartes tracées sur la forme déformée</td>
+</tr>
+</tbody>
+</table>
+<p><span class="petit muted"><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{U}\)</span>,</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{V}\)</span>&nbsp;:</span> l’étirement seul, sans la rotation, vu sur le tissu au repos (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{U}^2 = \tens{C}\)</span>)</span> ou sur le tissu déformé (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{V}\)</span>).</span></span></p>
+<div class="warning-box fragment">
+<p><iconify-icon class="warning-icon" icon="mdi:alert"></iconify-icon></p>
+<div class="warning-content">
+<p><strong>Même muscle, quatre chiffres justes.</strong> Toujours dire quelle mesure on utilise, et à partir de quel état (ici, la fin de la diastole).</p>
+</div>
+</div>
+<aside class="notes">
+<p>Pour aller plus loin, à garder si le temps le permet. Seul le dénominateur change&nbsp;: longueur de départ, longueur finale, ou longueur du moment (Hencky). U et V&nbsp;: F = R·U = V·R, étirement vu sur le tissu au repos (U) ou sur le tissu déformé (V). Aucune mesure n’est meilleure ; en petites déformations, elles se confondent. Dans beaucoup d’articles, E est Green-Lagrange et e Almansi. Valeur de 20 %&nbsp;: Lang et al.&nbsp;2015 ; définitions du strain en échocardiographie&nbsp;: Voigt et al.&nbsp;2015.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level2 figure" data-menu-title="4 · Figure : mesures">
+<h2>Quelle mesure, sur quelle configuration ? <span class="etiquette">pour aller plus loin</span></h2>
+<div class="meca" data-widget="choix-mesure">
+
+</div>
+<aside class="notes">
+<p>Rotation seule&nbsp;: les quatre mesures restent nulles. Étirer puis tourner&nbsp;: avec Green-Lagrange, les flèches restent sur le tissu au repos ; avec Almansi, elles suivent le tissu déformé ; Hencky existe dans les deux. Passer de l’étirement au raccourcissement&nbsp;: l’ordre des quatre points s’inverse.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section class="slide level2" data-menu-title="À retenir">
 <h2>À retenir</h2>
 <div class="recap">
@@ -728,7 +819,7 @@
 <p>Volume</p>
 <ul>
 <li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}\)</span> ;</span> <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = 1\)</span>&nbsp;:</span> incompressible</li>
-<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span>&nbsp;:</span> Green-Lagrange</li>
+<li><span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{e} = \tfrac12(\tens{C} - \Id)\)</span>&nbsp;:</span> Green-Lagrange, une mesure parmi d’autres</li>
 </ul>
 </div>
 <div>
@@ -1148,7 +1239,7 @@
       var css = document.querySelector('link[href*="meca-widgets.css"]');
       var base = css ? css.href.replace(/meca-widgets\.css.*$/, "") : "../mecencli/assets/";
       var files = ["mw-core.js", "mw-i18n.js", "mw-produit.js", "mw-coupure.js", "mw-contraintes.js",
-        "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-gradient.js", "mw-essais.js",
+        "mw-composantes.js", "mw-configurations.js", "mw-deformations.js", "mw-choix-mesure.js", "mw-gradient.js", "mw-essais.js",
         "mw-cl.js", "mw-materiau.js", "mw-courbe.js", "mw-pont.js", "mw-etapes.js", "mw-playground.js", "mw-cartographie.js",
         "mw-viscoelasticite.js", "mw-mesures.js", "mw-elastographie.js", "mw-td.js"];
       window.MW_DEFER_START = true;
