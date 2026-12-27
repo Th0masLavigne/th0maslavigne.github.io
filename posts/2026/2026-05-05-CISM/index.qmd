@@ -5,7 +5,9 @@ date: "2026-05-05"
 categories: ["Education"]
 location: "Udine, Italy"
 image: "cism.png"
+caption: "Visual of the course. Source: [CISM](https://cism.it), Udine."
 banner-fit: contain
+thumb-position: "100% 50%"
 ---
 
 I am currently in Udine, Italy, attending the CISM-ECCOMAS Advanced School: **Parameter Identification Using Full-Field Measurements**. This intensive course covers how full-field measurement techniques—including Digital Image Correlation (DIC) and **Digital Volume Correlation (DVC)**—provide the spatially distributed data necessary to identify material parameters for complex constitutive models.

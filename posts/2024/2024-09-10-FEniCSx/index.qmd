@@ -1,10 +1,11 @@
 ---
 title: "First FEniCSx-Gmsh Training-Symposium"
-description: "Co-organized a successful symposium at I2M Bordeaux focused on open-source finite element modeling."
+description: "Co-organized a mini-symposium at I2M Bordeaux focused on open-source finite element modeling."
 date: "2024-09-10"
 categories: ["Technical"]
 location: "Talence, France"
 image: "Simposium.jpg"
+caption: "Training-symposium at I2M, Talence, September 2024."
 ---
 
 We had an inspiring time at the **First FEniCSx-Gmsh Training-Symposium** at I2M, Université de Bordeaux. I had the pleasure of co-organizing this event, which brought together researchers from Luxembourg and France for three days of scientific exchange.

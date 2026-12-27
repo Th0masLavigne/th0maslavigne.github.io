@@ -4,6 +4,7 @@ description: "Achieved certification in reproducible research methodologies for 
 date: "2025-08-01"
 categories: ["Education"]
 image: "mooc.png"
+caption: "Completion badge of the MOOC. Source: FUN-MOOC / Inria."
 banner-fit: contain
 ---
 

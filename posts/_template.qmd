@@ -3,21 +3,24 @@
 # NEWS TEMPLATE — how to add a news item:
 #   1. create a folder  posts/<YEAR>/<YYYY-MM-DD-short-name>/
 #   2. copy this file into it and rename it  index.qmd
-#   3. put your pictures in the same folder
+#   3. put the pictures in the same folder
 #   4. edit the fields below and write the text
 # The news page (news.qmd) picks it up automatically. A date in the
 # future shows the item under "Upcoming" until that day has passed.
 # =====================================================================
-title: "Your news title"
+title: "News title"
 description: "One or two sentences shown on the news page."
 date: "2026-01-31"              # YYYY-MM-DD (event date)
 # end-date: "2026-02-02"        # optional: last day of a multi-day event
 location: "City, Country"       # optional
 categories: ["Award"]           # e.g. Award, Conferences, Education, Graduation, Technical, Visiting
 image: "picture.jpg"            # optional: thumbnail on the news page + banner on top of the post
+caption: "What it shows. Source: …"   # legend and source of the picture, under the banner
 # banner-fit: contain           # optional: show the whole picture (logos, portrait photos)
+# thumb-position: "50% 30%"     # optional: part of the picture kept in the small frame of the news page (left-right, top-bottom); also fills the frame when banner-fit is contain
 # banner: false                 # optional: no banner on the post page
 # gallery: ["photo2.jpg", "photo3.jpg"]   # optional: extra pictures at the bottom
+# gallery-caption: "What they show. Source: …"
 ---
 
 Write the news here in Markdown: **bold**, *italic*, [links](https://example.org), lists…

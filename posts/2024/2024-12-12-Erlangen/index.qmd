@@ -6,6 +6,8 @@ categories: ["Visiting"]
 location: "Erlangen, Germany"
 image: "furth_1400.jpg"
 gallery: ["erlangen_1400.jpg", "nuremberg_1400.jpg"]
+caption: "Preparation of pig brain tissue, visit of the FAU laboratory, December 2024."
+gallery-caption: "Erlangen and Nuremberg, December 2024."
 ---
 
 Thanks to collaborations with **Pr. Silvia Budday**, I spent a productive week visiting the state-of-the-art laboratory of the **Brainiacs** research team at the University of Erlangen-Nuremberg (FAU). This highly collaborative visit allowed me to gain in-depth exposure to advanced brain experimentation and modeling techniques.

@@ -5,7 +5,9 @@ date: "2026-04-08"
 categories: ["Graduation"]
 location: "Paris, France"
 image: "group_picture.jpeg"
+caption: "Graduation ceremony of Arts et Métiers, Paris, April 2026."
 banner-fit: contain
+thumb-position: "50% 68%"
 ---
 
 Following my graduation in Luxembourg last December, I was honored to attend my second ceremony—this time in France. Receiving my French doctoral diploma officially marks the conclusion of my **cotutelle journey** between the University of Luxembourg and **Arts et Métiers (ENSAM Paris)**, in collaboration with I2M Bordeaux.
@@ -14,7 +16,7 @@ Navigating a joint PhD across borders was a challenging but incredibly rewarding
 
 None of this would have been possible without the support of many incredible people. A heartfelt thank you to:
 
-- **My Funding:** The FNR (Grant AFR-FNR 17013812) for believing in this project.
+- **My Funding:** The FNR (Grant AFR-FNR 17013182) for believing in this project.
 - **My Mentors:** My supervisors for their guidance.
 - **My Network:** My colleagues, friends, and family for their unwavering support.
 - **The Unsung Heroes:** The admin support, IT teams, HR, and doctoral schools who work behind the scenes to make projects like this come to life.

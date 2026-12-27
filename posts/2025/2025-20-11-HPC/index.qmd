@@ -5,6 +5,7 @@ date: "2025-11-20"
 categories: ["Technical"]
 location: "Bordeaux, France"
 image: "fenics2.png"
+caption: "Logo of the [FEniCS Project](https://fenicsproject.org)."
 banner-fit: contain
 ---
 

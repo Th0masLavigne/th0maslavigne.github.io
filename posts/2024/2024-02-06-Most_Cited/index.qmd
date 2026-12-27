@@ -5,6 +5,8 @@ date: "2024-02-06"
 categories: ["Award"]
 image: "2024_01_Most-cited-paper.jpg"
 banner-fit: contain
+thumb-position: "50% 10%"
+caption: "Our team in front of the 3D bed powder printer."
 ---
 
 Our 2020 article, **'Poynting Effects in Pantographic Metamaterials Captured via Multiscale DVC'**, has been distinguished by the **'Most Cited Paper'** prize in the *Journal of Strain Analysis for Engineering Design*.

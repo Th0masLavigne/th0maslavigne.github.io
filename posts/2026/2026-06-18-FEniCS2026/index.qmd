@@ -5,6 +5,7 @@ date: "2026-06-18"
 categories: ["Conferences"]
 location: "Paris, France"
 image: "fenics2026.png"
+caption: "Logo of the [FEniCS Project](https://fenicsproject.org)."
 banner-fit: contain
 ---
 
