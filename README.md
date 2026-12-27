@@ -15,7 +15,7 @@ the others with Chrome (`teaching/mecencli/tools/export_pdf.py`, see `teaching/m
 
 Most updates only touch **one data file** — no HTML, no CSS:
 
-| I want to…                         | Edit                                                     |
+| Task                               | Edit                                                     |
 |------------------------------------|----------------------------------------------------------|
 | add a news item                    | new folder `posts/<YEAR>/<YYYY-MM-DD-name>/index.qmd` (copy `posts/_template.qmd`) |
 | add a talk                         | `resources/talks/talks.yml`                              |
@@ -46,6 +46,9 @@ and moves to **Past** by itself once the date is over (this is computed in the v
 so no re-render is needed). Category buttons are generated from `categories`.
 Each post page automatically gets its picture banner, location, gallery and a "← All news" button
 (`posts/_metadata.yml` + `posts/_post-layout.lua`).
+
+On the news page, every picture has the same frame (16:10). Photos fill it, logos (`banner-fit: contain`) are shown whole.
+`thumb-position: "50% 30%"` chooses the part of the picture that is kept (left-right, top-bottom).
 
 ## Talks (`talks.qmd`)
 
@@ -80,13 +83,38 @@ Edit `projects/projects.yml`. Each project has an `id`, so `projects.html#skin` 
 (the carousel uses this). `publications: "Skin"` adds a "Related publications" button that opens
 `publications.html?search=Skin`; put that word in the papers' `keywords`. `demo: "skin-press"` shows the
 interactive figure of the skin (`resources/demos/skin-press/`) in place of the picture; remove the line to
-get the picture back.
+get the picture back. The other animated figures are `gel-contraction` (springs and cells, computed live),
+`porous-liquid` (replay of the channel simulation of the article next to an ordinary liquid, fields in `data.js`), `micromodel` (drainage of the
+chip of the article) and `cornea` (bulge test, finite element fields in `data.js`).
+
+A project with an animated figure, or with two pictures (`image-2:`), is shown over the whole width: text on two
+columns, figure below. A project with one picture keeps the text and the picture side by side. Nothing to set.
+How each animated figure is computed: see `tools/demos/README.md` (in French).
+
+`image:` also accepts a silent video in a loop (`.mp4`, with a still picture in a `.jpg` of the same name; a click pauses it).
+
+## Legends and sources of the pictures
+
+Every picture says where it comes from: `caption:` in `projects.yml`, `caption:` / `gallery-caption:` in the front
+matter of a news post, `credit:` in `carousel.yml`, and a `::: {.pic-credit}` block in the cards of `teaching.qmd`
+and `publications.qmd`. Logos alone do not need one.
+
+## Home page: latest news and papers
+
+The small box under the carousel is automatic. News: the three most recent posts, without their date (the text before
+the colon of the title is shown). Papers: the entries of `bibliography.yml` that have a `home: "Short name"` field.
 
 ## Home carousel
 
 Edit `resources/carousel/carousel.yml` (one entry per slide, in display order). Landscape pictures
 ≥ 1200 px wide work best; use `fit: contain` for diagrams or square pictures (whole picture on a
 blurred background) and `position: "50% 70%"` to choose which part stays visible otherwise.
+
+## Home background
+
+`resources/images/backgrounds/background_skin.JPG` is the original (2048 × 2048). The banner shows it whole, in the centre,
+extended on both sides by pieces of the same picture. `python3 tools/background/extend.py` writes the three files that the
+page loads: `background_skin_wide_1200.webp`, `background_skin_wide_640.webp` and `background_skin_phone.webp`.
 
 ---
 
