@@ -1,0 +1,40 @@
+/* =====================================================================
+   Animated figures of the project page (gel-contraction, porous-liquid,
+   micromodel, cornea):
+   layout and colours. The figure of the skin has its own file.
+   They take the place of the picture of a project: field `demo` of
+   projects/projects.yml, HTML in resources/templates/projects.ejs.
+   ===================================================================== */
+.sim-demo {
+  --d-back: #0b2566; --d-label: #e6edfa;
+  overflow: hidden; text-align: left; background: var(--stm-surface);
+  border: 1px solid var(--stm-border); border-radius: var(--stm-radius); box-shadow: var(--stm-shadow);
+}
+body.quarto-dark .sim-demo { --d-back: #0a0f1d; }
+.sim-demo canvas { display: block; width: 100%; }
+.sim-demo .demo-side { padding: 0 1rem; }
+.sim-demo p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }
+.sim-demo .bar { display: flex; flex-wrap: wrap; gap: .5rem .7rem; align-items: center; margin-top: .8rem; }
+.sim-demo .bar .btn { min-height: 40px; padding: 0 1.1rem; }
+.sim-demo .seg { display: flex; margin: 0; padding: 0; border: 0; }
+.sim-demo .seg input { position: absolute; opacity: 0; }
+.sim-demo .seg span { display: grid; place-items: center; height: 100%; text-align: center; line-height: 1.2; min-height: 40px; padding: 0 .8rem; border: 1px solid var(--stm-border); margin-left: -1px; color: var(--stm-strong); font-weight: 600; font-size: .85rem; cursor: pointer; }
+.sim-demo .seg label:first-of-type span { border-radius: 999px 0 0 999px; margin-left: 0; }
+.sim-demo .seg label:last-of-type span { border-radius: 0 999px 999px 0; }
+.sim-demo .seg input:checked + span { background: var(--stm-soft-2); box-shadow: inset 0 0 0 1px var(--stm-blue); }
+.sim-demo .seg input:focus-visible + span, .sim-demo .btn:focus-visible { outline: 3px solid var(--stm-blue); outline-offset: 2px; }
+.sim-demo [hidden] { display: none !important; }
+.sim-demo .keys { display: flex; flex-wrap: wrap; gap: .2rem 1rem; margin-top: .7rem; margin-bottom: 0; padding: 0; list-style: none; font-size: .82rem; font-weight: 600; color: var(--stm-strong); }
+.sim-demo .keys li { display: flex; align-items: center; gap: .4rem; margin: 0; }
+.sim-demo .keys li::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--c); border: 1px solid var(--stm-border); }
+.sim-demo .keys .hatch::before { background: repeating-linear-gradient(135deg, var(--c) 0 3px, #5a84cf 3px 4.5px); }
+.sim-demo .slide { display: flex; align-items: center; gap: .6rem; margin-top: .8rem; font-size: .82rem; font-weight: 600; color: var(--stm-strong); }
+.sim-demo .slide input { flex: 1; min-width: 0; accent-color: var(--stm-blue); }
+.sim-demo .slide .value { min-width: 4.6em; text-align: right; font-variant-numeric: tabular-nums; }
+.sim-demo canvas.trace { width: calc(100% - 0px); margin-top: .4rem; }
+.sim-demo .gauges { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1.2rem; margin-top: .8rem; font-size: .82rem; font-weight: 600; color: var(--stm-strong); }
+.sim-demo .gauges b { display: block; height: 8px; margin-top: .25rem; border-radius: 99px; background: var(--stm-soft-2); overflow: hidden; }
+.sim-demo .gauges i { display: block; height: 100%; width: 100%; transform-origin: left; border-radius: 99px; background: var(--stm-blue); }
+.sim-demo .g-pull i { background: #e8743b; }
+.sim-demo .say { min-height: 3em; margin-top: .6rem; margin-bottom: 0; font-weight: 600; color: var(--stm-strong); font-size: .92rem; line-height: 1.5; }
+.sim-demo .src { margin-top: .3rem; margin-bottom: .8rem; font-size: .82rem; line-height: 1.45; opacity: .85; }

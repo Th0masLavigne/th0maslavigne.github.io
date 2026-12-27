@@ -1,0 +1,8 @@
+# written by the scripts, not to be kept
+*.bin
+*.npz
+fields.json
+frames/
+list.txt
+micromodel/percolation
+brain/growth

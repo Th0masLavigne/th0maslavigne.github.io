@@ -12,7 +12,7 @@ listing:
 ---
 
 ::: {.page-intro}
-From skin micro-circulation to hydrogels, brain and cornea mechanics: an overview of the projects I lead or contribute to. Click on a card to jump to its details.
+From skin micro-circulation to hydrogels, brain and cornea mechanics: an overview of the projects I am involved in. Click on a card to jump to its details.
 :::
 
 ::: {#projects-list}

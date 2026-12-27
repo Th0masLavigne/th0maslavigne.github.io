@@ -40,11 +40,11 @@
   # publications: "Hydrogel"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: cornea
-  title: "Corneal Mechanics & Refractive Surgery"
+  title: "Corneal Mechanics & Surgery"
   emoji: "👁️"
   status: "Ongoing"
   role: "Collab"
-  funding: "Internal"
+  funding: ""
   themes: "Ocular Mechanics, Digital Volume Correlation"
   demo: "cornea"
   summary: "Investigating the intricate lamellar microstructure of the healthy and pathological cornea to predict surgical responses."
@@ -72,7 +72,7 @@
   emoji: "🧠"
   status: "Past"
   role: "Collab"
-  funding: "NS"
+  funding: ""
   themes: "Brain Mechanics, Growth, Contact Mechanics"
   image: "resources/images/projects/brain_growth.mp4"
   caption: "The cortex grows faster than the inner tissue: it buckles and folds. Simplified finite element model computed for this page, on the fetal brain mesh of [BrainGrowth](https://github.com/rousseau/BrainGrowth). It illustrates the mechanism and is not a result of [Kerachni et al., 2024](https://doi.org/10.23967/eccomas.2024.168). µ: shear modulus of the inner tissue."
@@ -88,7 +88,7 @@
   emoji: "🎯"
   status: "Past"
   role: "Collab"
-  funding: "NS"
+  funding: ""
   themes: "Brain Mechanics, Digital Volume Correlation"
   image: "resources/images/projects/glioblastoma_fig1.png"
   caption: "Post-treatment MRI slice: brain (yellow), oedema (green) and tumour (blue), and contour of the tumour used in the analysis (red). Fig. 1 of [Abbad Andaloussi et al., 2026](https://doi.org/10.1016/j.brainresbull.2026.111991), [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)."
@@ -102,7 +102,7 @@
   publications: "Glioblastoma"
 
 - id: micromodels
-  title: "Two-Phase Flow in Porous Micromodels"
+  title: "Two-Phase Flow in Pores"
   emoji: "💧"
   status: "Ongoing"
   role: "Collab"
@@ -112,7 +112,7 @@
   description: |
     With G. Sciumè, H. Pi and A. Omari (I2M Bordeaux), we simulate how one fluid displaces another in confined environments, by coupling the Cahn–Hilliard and Navier–Stokes equations in FEniCS. The model is validated on the retraction of an oil droplet from a capillary tube and on the drainage of water-wet microfluidic chips.
 
-    The project also includes the computational mentoring of M. Lacour on the design of microfluidic chips.
+    The project also includes the computational mentoring of M. Lacour on the design of microfluidic chips for cell culture.
   publications: "Microfluidic"
 
 # - id: patent
@@ -157,7 +157,7 @@
   emoji: "🎗️"
   status: "Past"
   role: "Collab"
-  funding: "NS"
+  funding: ""
   themes: "Breast Oncology, Mass Transport"
   summary: "Collaborative research on image segmentation, and diffusive modeling of chemotherapeutic drugs."
   description: |
@@ -167,7 +167,7 @@
   # publications: "Chemotherapy"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: breast-mechanics
-  title: "Soft Tissue Modelling: DVC, Inverse Finite Elements & Breast Application"
+  title: "Soft Tissue Modelling: DVC, Inverse FE & Breast Application"
   emoji: "🎀"
   status: "Past"
   role: "Lead (Intern)"
