@@ -19,7 +19,7 @@ Multiplying by a \textbf{basis vector} extracts a \textbf{column}: $\tens{M}\,\v
 
 The \textbf{product of two matrices} follows the same rule: the term $(i, j)$ of $\tens{A}\,\tens{B}$ is row $i$ of $\tens{A}$ times column $j$ of $\tens{B}$.
 \[ \mat{1 & 2\\ 0 & 3}\mat{4 & 1\\ 5 & 0} = \mat{1\times4 + 2\times5 & 1\times1 + 2\times0\\ 0\times4 + 3\times5 & 0\times1 + 3\times0} = \mat{14 & 1\\ 15 & 0}\qquad\text{(the order matters!)} \]
-The \textbf{double contraction} “:” multiplies term by term and adds everything up: $\ \tens{A} : \tens{B} = \sum_{i,j}A_{ij}B_{ij}$, a number. Example: the energy $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$.
+The \textbf{double contraction} “:” multiplies term by term and adds everything up: \saut$\ \tens{A} : \tens{B} = \sum_{i,j}A_{ij}B_{ij}$, a number. Example: the energy $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$.
 
 \subsection*{Transpose and symmetry}
 The \textbf{transpose} swaps rows and columns: $\ \tens{M} = \mat{a & b\\ c & d} \to \trans{\tens{M}} = \mat{a & c\\ b & d}$, and $\trans{(\tens{A}\,\tens{B})} = \trans{\tens{B}}\,\trans{\tens{A}}$. A matrix is \textbf{symmetric} if $\tens{M} = \trans{\tens{M}}$. $\tens{\sigma}$, $\tens{C}$, $\tens{e}$ and $\tens{\varepsilon}$ are; $\tens{F}$ and $\grad\vect{u}$ generally are not.

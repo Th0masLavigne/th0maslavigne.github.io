@@ -58,6 +58,7 @@ end
 \newcommand{\soustitre}{\dire{Contraintes, déformations et comportement des tissus}{Stresses, strains and the behaviour of tissues}}
 \newcommand{\lecours}{\dire{Polycopié du cours MECENCLI}{MECENCLI course notes}}
 \newcommand{\filiere}{\dire{Filière clinique, École polytechnique}{Clinical track, École polytechnique}}
+\newcommand{\mentionprof}{\ifprof\\[3pt]\color{encre}\textbf{\dire{Version \nomprof}{Teacher's version}}\fi}   % sous le nom du cours, en couverture
 \newcommand{\enligne}{\dire{figures interactives, labo numérique et TD corrigés}{interactive figures, digital lab and solved exercises}}
 
 % Les deux faces s'écrivent sur les mêmes lignes : première et deuxième ligne du titre (36 mm du haut, puis 42 pt), sous-titre, bas de page.
@@ -67,7 +68,7 @@ end
 \newcommand{\titrehaut}{%
   \node[anchor=base west,font=\sansbold\fontsize{36}{42}\selectfont,align=flush left,text width=172mm]at([xshift=20mm,yshift=\lignetitre]current page.north west){\titrecours};
   \node[anchor=base west,text=gris,font=\sffamily\Large,align=flush left,text width=165mm]at([xshift=20.5mm,yshift=\lignesoustitre]current page.north west){\soustitre};}
-\newcommand{\auteurhaut}{\node[anchor=north west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=-76mm]current page.north west){\textbf{Thomas Lavigne}\\[2pt]\color{gris}\lecours{} · \filiere};}
+\newcommand{\auteurhaut}{\node[anchor=north west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=-76mm]current page.north west){\textbf{Thomas Lavigne}\\[2pt]\color{gris}\lecours{} · \filiere\mentionprof};}
 \newcommand{\premiere}{\thispagestyle{empty}\noindent\begin{tikzpicture}[remember picture,overlay]\contenupremiere\end{tikzpicture}}
 \newcommand{\contenupremiere}{\begin{scope}[every node/.append style={inner sep=0pt}]
 \ifcase\couverture\begin{scope}[every node/.append style={inner sep=.3333em}]
@@ -89,15 +90,15 @@ end
   \ifen\node[anchor=south east,text=gris,font=\sffamily\small,align=right]at([xshift=-47mm,yshift=26mm]current page.south east){online: interactive figures,\\digital lab and solved exercises};\else\node[anchor=south east,text=gris,font=\sffamily\small,align=right]at([xshift=-47mm,yshift=26mm]current page.south east){en ligne : figures interactives,\\labo numérique et TD corrigés};\fi
   \end{scope}
 \or\ifdim\latranche=0pt \begin{scope}[shift={(current page.south west)},x=1mm,y=1mm]\cercles{avant}\end{scope}\fi\titrehaut
-  \node[anchor=west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=\lignebas]current page.south west){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours{} · \filiere};
+  \node[anchor=west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=\lignebas]current page.south west){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours{} · \filiere\mentionprof};
 \or\dessin{fibres-avant}\titrehaut
   \auteurhaut
 \or\dessin{artere-avant}
   \node[font=\sansbold\fontsize{31}{37}\selectfont,align=center]at([yshift=14.5mm]current page.center){\dire{Introduction\\à la mécanique\\des milieux\\continus}{Introduction\\to Continuum\\Mechanics}};
   \node[text=gris,font=\sffamily\large,align=center]at([yshift=-27mm]current page.center){\dire{Contraintes, déformations\\et comportement des tissus}{Stresses, strains and\\the behaviour of tissues}};
-  \node[font=\sffamily\large,align=center]at([yshift=31mm]current page.south){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours\\[1pt]\color{gris}\filiere};
+  \node[font=\sffamily\large,align=center]at([yshift=31mm]current page.south){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours\\[1pt]\color{gris}\filiere\mentionprof};
 \or\dessin{femur-avant}\titrehaut
-  \node[anchor=north west,font=\sffamily\large,align=left]at([xshift=132mm,yshift=-84mm]current page.north west){\textbf{Thomas Lavigne}\\[4pt]\color{gris}\lecours\\[1pt]\color{gris}\dire{Filière clinique}{Clinical track}\\[1pt]\color{gris}École polytechnique};
+  \node[anchor=north west,font=\sffamily\large,align=left]at([xshift=132mm,yshift=-84mm]current page.north west){\textbf{Thomas Lavigne}\\[4pt]\color{gris}\lecours\\[1pt]\color{gris}\dire{Filière clinique}{Clinical track}\\[1pt]\color{gris}École polytechnique\mentionprof};
 \fi\end{scope}}
 
 % --- la quatrième : une question, sa réponse en quelques lignes, le lien vers le site ------
@@ -161,5 +162,5 @@ end
 % --- l'intérieur à imprimer (impression.tex) : la couverture est à part, une page de titre et une page de notes prennent sa place
 \ifdefined\versionimpression
 \renewcommand{\premiere}{\thispagestyle{empty}\noindent\begin{tikzpicture}[remember picture,overlay,every node/.append style={inner sep=0pt}]
-  \titrehaut\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=17mm]current page.south west){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours{} · \filiere\\[3pt]\color{gris}CC BY-NC-SA 4.0};\end{tikzpicture}}
+  \titrehaut\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=17mm]current page.south west){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours{} · \filiere\\[3pt]\color{gris}CC BY-NC-SA 4.0\mentionprof};\end{tikzpicture}}
 \fi

@@ -4,7 +4,7 @@
 \hors*{Comment lire ce document}
 Ce document présente les bases de la mécanique des milieux continus, appliquées aux tissus vivants. Chaque notion est introduite avant d'être utilisée, et les outils mathématiques nécessaires sont rappelés page~\pageref{maths}. Ses sept chapitres correspondent à ceux du site, où les figures sont interactives. Ici, des schémas les remplacent, à lire ou à refaire à la main.
 
-\begin{description}[font=\sffamily\bfseries,leftmargin=32mm,style=sameline,labelsep=2mm,itemsep=3pt]
+\begin{description}[font=\sffamily\bfseries,leftmargin=\bcinq{37mm}{32mm},style=sameline,labelsep=2mm,itemsep=3pt]
 \item[\nompasapas\ 2.4] Entre deux petits carrés noirs, un calcul ou une construction \textbf{en détail}. Les étapes \nb{1}, \nb{2}, \nb{3} gagnent à être refaites soi-même, sur une feuille.
 \item[Encadré] Les résultats à \textbf{retenir}.
 \item[Cas d'étude] Donne l'exemple d'une \textbf{artère}, mise sous pression à chaque battement.
@@ -19,7 +19,7 @@ Dans les schémas, le noir dessine l'objet et la couleur montre la grandeur que 
 
 \subsection*{Notations}
 \begin{center}\small\renewcommand{\arraystretch}{1.25}\makebox[\linewidth][l]{%
-\begin{tabular}{@{}p{56mm}p{36mm}p{67mm}@{}}\toprule
+\begin{tabular}{@{}G{56mm}G{36mm}G{67mm}@{}}\toprule
 \textbf{Objet} & \textbf{Notation} & \textbf{Exemple}\\\midrule
 Scalaire & lettre simple & $J$, $\lambda$\\
 Vecteur & flèche & $\vect{n}$, $\vect{T}$, $\vect{u}$\\
@@ -34,7 +34,7 @@ Accélération & $\vect{a}$ & $\rho\,\vect{a} = \vect{f}_{\text{vol}} + \dive\te
 
 \clearpage\phantomsection\markboth{Table des matières}{}\thispagestyle{plain}
 {\sansbold\fontsize{24}{28}\selectfont Table des matières\par}\vskip3mm\hrule height .9pt\vskip2mm
-{\makeatletter\setlength{\parskip}{0pt}\lineskiplimit=-3pt\@starttoc{toc}\makeatother}
+{\makeatletter\setlength{\parskip}{0pt}\lineskiplimit=-3pt\ifbcinq\let\small\petitdessin\let\footnotesize\minidessin\linespread{.95}\fi\@starttoc{toc}\makeatother}
 
 \vskip18pt
 \subsection*{Crédits et licence}

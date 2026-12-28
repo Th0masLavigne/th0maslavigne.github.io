@@ -130,23 +130,23 @@ Les deux mécanismes comptent dans le développement des organes et dans certain
 \partie{L'homéostasie}
 Quand le tissu croît-il ? Une hypothèse classique : il existe un état mécanique « cible », et le tissu s'adapte tant qu'il s'en écarte.
 
+\newsavebox{\graphehom}\sbox\graphehom{\begin{minipage}[c]{\bcinq{58mm}{62mm}}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=\bcinq{60mm}{64mm},height=\bcinq{50mm}{54mm},xmin=0,xmax=8.4,ymin=1.9,ymax=2.85,xtick=\empty,ytick={2,2.667},yticklabels={2,{2,7}},xlabel={temps},ylabel={$h$ (mm)}]
+\addplot[trac,smooth]coordinates{(0.00,2.000)(0.50,2.138)(1.00,2.242)(1.50,2.323)(2.00,2.386)(2.50,2.437)(3.00,2.478)(3.50,2.511)(4.00,2.538)(4.50,2.560)(5.00,2.578)(5.50,2.593)(6.00,2.606)(6.50,2.616)(7.00,2.624)(7.50,2.631)(8.00,2.637)};
+\addplot[gris,dashed,line width=.8pt]coordinates{(0,2.667)(8.2,2.667)};\node[leg]at(axis cs:2.6,2.74){$\sigma_{\theta\theta} = \sigma_0$};\node[leg,align=flush left]at(axis cs:5.0,2.25){d'abord vite, puis de plus\\en plus lentement};
+\end{axis}\end{tikzpicture}\end{minipage}}%
 \begin{pasapas}{Homéostasie et hypertension}{5 · Au tableau : homéostasie}
-\begin{minipage}[c]{98mm}
+\begin{minipage}[c]{\bcinq{100mm}{98mm}}
 \begin{etapes}
 \item \textbf{Loi de croissance}, avec $g$ l'épaisseur de la paroi, $\sigma_0$ la contrainte cible et $A > 0$ :
 \[ \cadre{\dot g = \frac{\dd g}{\dd t} = A\,(\sigma - \sigma_0)} \]
 $\sigma > \sigma_0$ : le tissu \textbf{croît} ; $\sigma < \sigma_0$ : il se \textbf{résorbe} ; $\sigma = \sigma_0$ : équilibre.
 \item \textbf{Artère saine.} Laplace : $\sigma_{\theta\theta} \approx p\,r_i/h$ avec $p = 16$~kPa, $r_i = 12$~mm, $h = 2$~mm : $\ \sigma_0 = 96$~kPa.
-\item \textbf{Hypertension.} $p = 21{,}3$~kPa (160~mmHg) : $\ \sigma_{\theta\theta} = 21{,}3\times12/2 \approx 128$~kPa $> \sigma_0$, la paroi s'épaissit.
+\bcinq{\end{etapes}\end{minipage}\hfill\usebox\graphehom\par\begin{etapes}[beginpenalty=0,start=3]}{}\item \textbf{Hypertension.} $p = 21{,}3$~kPa (160~mmHg) : $\ \sigma_{\theta\theta} = 21{,}3\times12/2 \approx 128$~kPa $> \sigma_0$, la paroi s'épaissit.
 \item \textbf{Nouvel équilibre}, $\sigma_{\theta\theta} = \sigma_0$ :
 \[ h = \frac{p\,r_i}{\sigma_0} = \frac{21{,}3\times12}{96} \approx 2{,}7\ \text{mm}\qquad\text{: un tiers de plus.} \]
 \end{etapes}
-\end{minipage}\hfill
-\begin{minipage}[c]{62mm}\centering
-\begin{tikzpicture}\begin{axis}[poly,width=64mm,height=54mm,xmin=0,xmax=8.4,ymin=1.9,ymax=2.85,xtick=\empty,ytick={2,2.667},yticklabels={2,{2,7}},xlabel={temps},ylabel={$h$ (mm)}]
-\addplot[trac,smooth]coordinates{(0.00,2.000)(0.50,2.138)(1.00,2.242)(1.50,2.323)(2.00,2.386)(2.50,2.437)(3.00,2.478)(3.50,2.511)(4.00,2.538)(4.50,2.560)(5.00,2.578)(5.50,2.593)(6.00,2.606)(6.50,2.616)(7.00,2.624)(7.50,2.631)(8.00,2.637)};
-\addplot[gris,dashed,line width=.8pt]coordinates{(0,2.667)(8.2,2.667)};\node[leg]at(axis cs:2.6,2.74){$\sigma_{\theta\theta} = \sigma_0$};\node[leg,align=flush left]at(axis cs:5.0,2.25){d'abord vite, puis de plus\\en plus lentement};
-\end{axis}\end{tikzpicture}\end{minipage}
+\bcinq{}{\end{minipage}\hfill\usebox\graphehom}
 
 \smallskip
 \ctr{\textbf{Anévrisme}} : la paroi s'affaiblit et $r_i$ augmente, donc $\sigma_{\theta\theta}$ augmente encore, donc $r_i$ augmente : le mécanisme devient \textbf{instable}.

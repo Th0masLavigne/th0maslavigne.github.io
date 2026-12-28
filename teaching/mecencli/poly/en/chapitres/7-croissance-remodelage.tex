@@ -130,23 +130,23 @@ Both mechanisms matter in the development of organs and in some diseases: a grow
 \partie{Homeostasis}
 When does the tissue grow? A classical assumption: there is a “target” mechanical state, and the tissue adapts as long as it is away from it.
 
+\newsavebox{\graphehom}\sbox\graphehom{\begin{minipage}[c]{\bcinq{58mm}{62mm}}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=\bcinq{60mm}{64mm},height=\bcinq{50mm}{54mm},xmin=0,xmax=8.4,ymin=1.9,ymax=2.85,xtick=\empty,ytick={2,2.667},yticklabels={2,2.7},xlabel={time},ylabel={$h$ (mm)}]
+\addplot[trac,smooth]coordinates{(0.00,2.000)(0.50,2.138)(1.00,2.242)(1.50,2.323)(2.00,2.386)(2.50,2.437)(3.00,2.478)(3.50,2.511)(4.00,2.538)(4.50,2.560)(5.00,2.578)(5.50,2.593)(6.00,2.606)(6.50,2.616)(7.00,2.624)(7.50,2.631)(8.00,2.637)};
+\addplot[gris,dashed,line width=.8pt]coordinates{(0,2.667)(8.2,2.667)};\node[leg]at(axis cs:2.6,2.74){$\sigma_{\theta\theta} = \sigma_0$};\node[leg,align=flush left]at(axis cs:5.0,2.25){fast at first, then\\more and more slowly};
+\end{axis}\end{tikzpicture}\end{minipage}}%
 \begin{pasapas}{Homeostasis and hypertension}{5 · Au tableau : homéostasie}
-\begin{minipage}[c]{98mm}
+\begin{minipage}[c]{\bcinq{100mm}{98mm}}
 \begin{etapes}
 \item \textbf{Growth law}, with $g$ the thickness of the wall, $\sigma_0$ the target stress and $A > 0$:
 \[ \cadre{\dot g = \frac{\dd g}{\dd t} = A\,(\sigma - \sigma_0)} \]
 $\sigma > \sigma_0$: the tissue \textbf{grows}; $\sigma < \sigma_0$: it is \textbf{resorbed}; $\sigma = \sigma_0$: equilibrium.
 \item \textbf{Healthy artery.} Laplace: $\sigma_{\theta\theta} \approx p\,r_i/h$ with $p = 16$~kPa, $r_i = 12$~mm, $h = 2$~mm: $\ \sigma_0 = 96$~kPa.
-\item \textbf{Hypertension.} $p = 21.3$~kPa (160~mmHg): $\ \sigma_{\theta\theta} = 21.3\times12/2 \approx 128$~kPa $> \sigma_0$, the wall thickens.
+\bcinq{\end{etapes}\end{minipage}\hfill\usebox\graphehom\par\begin{etapes}[beginpenalty=0,start=3]}{}\item \textbf{Hypertension.} $p = 21.3$~kPa (160~mmHg): $\ \sigma_{\theta\theta} = 21.3\times12/2 \approx 128$~kPa $> \sigma_0$, the wall thickens.
 \item \textbf{New equilibrium}, $\sigma_{\theta\theta} = \sigma_0$:
 \[ h = \frac{p\,r_i}{\sigma_0} = \frac{21.3\times12}{96} \approx 2.7\ \text{mm}\qquad\text{(one third more).} \]
 \end{etapes}
-\end{minipage}\hfill
-\begin{minipage}[c]{62mm}\centering
-\begin{tikzpicture}\begin{axis}[poly,width=64mm,height=54mm,xmin=0,xmax=8.4,ymin=1.9,ymax=2.85,xtick=\empty,ytick={2,2.667},yticklabels={2,2.7},xlabel={time},ylabel={$h$ (mm)}]
-\addplot[trac,smooth]coordinates{(0.00,2.000)(0.50,2.138)(1.00,2.242)(1.50,2.323)(2.00,2.386)(2.50,2.437)(3.00,2.478)(3.50,2.511)(4.00,2.538)(4.50,2.560)(5.00,2.578)(5.50,2.593)(6.00,2.606)(6.50,2.616)(7.00,2.624)(7.50,2.631)(8.00,2.637)};
-\addplot[gris,dashed,line width=.8pt]coordinates{(0,2.667)(8.2,2.667)};\node[leg]at(axis cs:2.6,2.74){$\sigma_{\theta\theta} = \sigma_0$};\node[leg,align=flush left]at(axis cs:5.0,2.25){fast at first, then\\more and more slowly};
-\end{axis}\end{tikzpicture}\end{minipage}
+\bcinq{}{\end{minipage}\hfill\usebox\graphehom}
 
 \smallskip
 \ctr{\textbf{Aneurysm}}: the wall weakens and $r_i$ grows, so $\sigma_{\theta\theta}$ increases further, so $r_i$ grows: the mechanism becomes \textbf{unstable}.

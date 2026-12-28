@@ -88,7 +88,7 @@ To describe a deformation is to compare two states of the same object: before an
 To ignore translations, it is enough to look at the \textbf{gap} between two neighbouring points, rather than at their position.
 
 \begin{pasapas}{The deformation gradient}{2 · Au tableau : F}
-\begin{minipage}[c]{74mm}\centering
+\newsavebox{\dessA}\newsavebox{\dessB}\sbox\dessA{%
 \begin{tikzpicture}[scale=.86]
 \draw[mat]plot[smooth cycle,tension=.8]coordinates{(0,.2)(.3,1.9)(1.7,2.4)(2.9,1.6)(2.6,.1)(1.2,-.4)};
 \draw[mat,fill=matb]plot[smooth cycle,tension=.8]coordinates{(4.6,-.3)(4.6,1.6)(6.3,2.5)(8.0,1.7)(7.7,-.1)(6.2,-.7)};
@@ -96,21 +96,21 @@ To ignore translations, it is enough to look at the \textbf{gap} between two nei
 \fill[marine](A)circle(.06)node[below]{$\vect{X}$}(B)circle(.06)node[right]{$\vect{X}'$};\fill[dep](a)circle(.06)node[below]{\cde{$\vect{x}$}}(b)circle(.06)node[right]{\cde{$\vect{x}'$}};
 \draw[vk](A)--(B)node[midway,above left=-2pt]{$\Delta\vect{X}$};\draw[vu](a)--(b)node[midway,above left=-2pt]{\cde{$\Delta\vect{x}$}};
 \draw[->,marine,line width=.9pt](2.6,2.3)to[bend left=20]node[midway,above]{$\phib$}(5.1,2.3);
-\end{tikzpicture}
-
-\smallskip
+\end{tikzpicture}}%
+%
+\sbox\dessB{%
 \begin{tikzpicture}[scale=.86]
 \draw[axe](0,0)--(4.4,0)node[right]{$x$};\draw[axe](0,0)--(0,2.3)node[left]{$f$};
 \draw[marine,line width=1.1pt]plot[domain=.2:4,samples=30](\x,{.45+.1*\x*\x});
 \draw[trac,line width=.9pt](.8,.05)--(4.1,1.86);
 \draw[tir](1.8,0)node[below]{$x$}--(1.8,.774);\draw[tir](3.0,0)node[below]{$x{+}\dd x$}--(3.0,1.35);\fill[marine](1.8,.774)circle(.05)(3,1.35)circle(.05);
 \node[text=trac,font=\sffamily\footnotesize]at(4.35,1.55){$f'(x)$};
-\end{tikzpicture}\end{minipage}\hfill
+\end{tikzpicture}}\begin{minipage}[c]{74mm}\centering\usebox\dessA\bcinq{}{\par\smallskip\usebox\dessB}\end{minipage}\hfill
 \begin{minipage}[c]{88mm}
 \begin{etapes}
 \item Two neighbouring points, $\vect{X}$ and $\vect{X}' = \vect{X} + \Delta\vect{X}$:
 \[ \cde{\Delta\vect{x}} = \vect{x}' - \vect{x} = \phib(\vect{X} + \Delta\vect{X}) - \phib(\vect{X}) \]
-\item This is how a derivative is defined:
+\bcinq{\end{etapes}\end{minipage}\par\smallskip\begin{minipage}[c]{74mm}\centering\usebox\dessB\end{minipage}\hfill\begin{minipage}[c]{88mm}\begin{etapes}[start=2]}{}\item This is how a derivative is defined:
 \[ f(x + \dd x) - f(x) \simeq f'(x)\,\dd x \]
 \item In 3D, each component of $\phib$ varies with $X$, $Y$ and $Z$. For the first one:
 \[ \Delta x \simeq \dpart{\phi_x}{X}\Delta X + \dpart{\phi_x}{Y}\Delta Y + \dpart{\phi_x}{Z}\Delta Z \]
@@ -162,7 +162,7 @@ and if an already deformed object is rotated, $\tens{F}' = \tens{R}\,\tens{F}$: 
 \newcommand{\entete}[1]{\parbox[b]{26mm}{\centering #1}}
 \setlength{\tabcolsep}{1.1mm}\setlength{\arraycolsep}{2.4pt}\footnotesize
 \begin{tabular}{@{}*{6}{c}@{}}
-\entete{\textbf{translation}} & \entete{\textbf{rotation} by 30°} & \entete{\textbf{stretching} along $x$} & \entete{\textbf{shear} along $x$} & \entete{\textbf{stretching, then rotation} by 30°} & \entete{\textbf{stretching and shear}}\\
+\entete{\textbf{translation}} & \entete{\textbf{rotation} by 30°} & \entete{\textbf{stretching} along $x$} & \entete{\textbf{shear} along $x$} & \entete{\textbf{stretching, then rotation} by 30°} & \entete{\textbf{\mbox{stretching} and shear}}\\
 \carredef{}{1}{0}{0}{1}{.6}{.45}{} & \carredef{}{.866}{-.5}{.5}{.866}{0}{0}{} & \carredef{}{1.4}{0}{0}{.85}{0}{0}{} & \carredef{}{1}{.4}{0}{1}{0}{0}{} & \carredef{}{1.212}{-.425}{.7}{.736}{0}{0}{} & \carredef{}{1.2}{.3}{0}{.9}{0}{0}{}\\
 $\tens{F} = \mat{1&0\\0&1}$ & $\tens{F} = \mat{0.87&-0.5\\0.5&0.87}$ & $\tens{F} = \mat{1.4&0\\0&0.85}$ & $\tens{F} = \mat{1&0.4\\0&1}$ & $\tens{F} = \mat{1.21&-0.43\\0.7&0.74}$ & $\tens{F} = \mat{1.2&0.3\\0&0.9}$\\[2.6mm]
 $\tens{C} = \mat{1&0\\0&1}$ & $\tens{C} = \mat{1&0\\0&1}$ & $\tens{C} = \mat{1.96&0\\0&0.72}$ & $\tens{C} = \mat{1&0.4\\0.4&1.16}$ & $\tens{C} = \mat{1.96&0\\0&0.72}$ & $\tens{C} = \mat{1.44&0.36\\0.36&0.90}$
@@ -260,7 +260,7 @@ $\tens{C}$ is symmetric, like $\tens{\sigma}$: everything established in chapter
 \end{etapes}
 \end{minipage}
 \begin{etapes}[beginpenalty=0,start=2]
-\item Volume before: $\dd\Omega_0 = L_1L_2L_3$. Volume after: $\dd\Omega = (\lambda_IL_1)(\lambda_{II}L_2)(\lambda_{III}L_3)$. So $\ J = \dfrac{\dd\Omega}{\dd\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III}$.
+\item Volume before: $\dd\Omega_0 = L_1L_2L_3$. Volume after: $\dd\Omega = (\lambda_IL_1)(\lambda_{II}L_2)(\lambda_{III}L_3)$. So \saut$\ J = \dfrac{\dd\Omega}{\dd\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III}$.
 \item But $\det\tens{C} = \lambda_I^2\lambda_{II}^2\lambda_{III}^2 = J^2$, and $\det\tens{C} = \det(\trans{\tens{F}})\det\tens{F} = (\det\tens{F})^2$:
 \end{etapes}
 \[ \cadre{J = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}}}\qquad
@@ -303,7 +303,7 @@ Cylindrical coordinates, local basis $(\vect{e}_r, \vect{e}_\theta, \vect{e}_z)$
 \end{etapes}
 \end{minipage}
 \begin{etapes}[beginpenalty=0,start=5]
-\item The wall is nearly incompressible, $J = \lambda_r\lambda_\theta\lambda_z \approx 1$: $\quad\cadre{\lambda_r \approx \dfrac{1}{\lambda_\theta\,\lambda_z} < 1}\quad$ the wall \textbf{gets thinner}.
+\item The wall is nearly incompressible, $J = \lambda_r\lambda_\theta\lambda_z \approx 1$: $\quad\cadre{\lambda_r \approx \dfrac{1}{\lambda_\theta\,\lambda_z} < 1}\quad$ \saut the wall \textbf{gets thinner}.
 \end{etapes}
 
 \smallskip
@@ -336,22 +336,22 @@ In articles and software, another measure is common, built on $\tens{C}$:
 \partie{Which strain measure?}
 \ecran{2}{4 · Choisir sa mesure}{One deformation, four numbers}In a healthy subject, the wall of the left ventricle shortens lengthwise by about 20\% at each beat: $\lambda = \ell/L = 0.8$. Yet, depending on the article or the device, one reads $-18$, $-20$, $-22$ or $-28\%$. The four numbers are right: it all depends on the length to which the elongation is referred.
 
+\newsavebox{\graphemes}\sbox\graphemes{\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=62mm,height=80mm,xmin=.42,xmax=2.2,ymin=-1.62,ymax=1.62,axis lines=middle,axis y line=none,xtick={.5,1,1.5,2},xticklabels={{0.5},1,{1.5},2},xlabel={$\lambda$},xlabel style={anchor=west,xshift=.5mm,yshift=2.6mm},clip=false]
+\draw[tir](axis cs:1,-1.55)--(axis cs:1,1.5);\node[leg,anchor=south]at(axis cs:1,1.5){strain};
+\addplot[trac,domain=.5:2,samples=50]{.5*(x^2-1)}node[pos=1,right=1pt]{$e$};\addplot[encre,domain=.5:2]{x-1}node[pos=1,right=1pt]{$e_B$};
+\addplot[encre,densely dashed,domain=.5:2,samples=50]{ln(x)}node[pos=1,right=1pt]{$e_H$};\addplot[gris,domain=.5:2,samples=80]{.5*(1-1/x^2)}node[pos=1,right=1pt]{$e_A$};
+\end{axis}\end{tikzpicture}\end{minipage}}%
 \begin{pasapas}{Four ways to compare $\ell$ with $L$}{}
 \begin{minipage}[c]{98mm}
 A segment placed along a principal direction goes from $L$ to $\ell = \lambda L$, without shear.
 \begin{etapes}
 \item \textbf{Biot.} The elongation is referred to the \textbf{initial} length: $\ e_B = \dfrac{\ell - L}{L} = \lambda - 1$.
 \item \textbf{Green-Lagrange.} The \textbf{squares} are compared, still with the initial length: $\ e = \dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)$.\\[2pt] Why the 2? $\lambda^2 - 1 = (\lambda - 1)(\lambda + 1) \simeq 2(\lambda - 1)$ if $\lambda$ is close to 1.
-\item \textbf{Almansi.} The same squares, referred to the \textbf{final} length: $\ e_A = \dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\Big(1 - \dfrac{1}{\lambda^2}\Big)$.
-\item \textbf{Hencky.} We stretch in small steps, each referred to the length \textbf{of the moment}: $\ \dd e_H = \dfrac{\dd s}{s}\ \Rightarrow\ e_H = \displaystyle\int_L^{\ell}\frac{\dd s}{s} = \ln\frac{\ell}{L} = \ln\lambda$.\\[2pt] Two successive stretches add up: $\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2$.
+\bcinq{\end{etapes}\end{minipage}\hfill\usebox\graphemes\par\begin{etapes}[beginpenalty=0,start=3]}{}\item \textbf{Almansi.} The same squares, referred to the \textbf{final} length: $\ e_A = \dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\Big(1 - \dfrac{1}{\lambda^2}\Big)$.
+\item \textbf{Hencky.} We stretch in small steps, each referred to the length \textbf{of the moment}: \saut$\ \dd e_H = \dfrac{\dd s}{s}\ \Rightarrow\ e_H = \displaystyle\int_L^{\ell}\frac{\dd s}{s} = \ln\frac{\ell}{L} = \ln\lambda$.\\[2pt] Two successive stretches add up: $\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2$.
 \end{etapes}
-\end{minipage}\hfill
-\begin{minipage}[c]{64mm}\centering
-\begin{tikzpicture}\begin{axis}[poly,width=62mm,height=80mm,xmin=.42,xmax=2.2,ymin=-1.62,ymax=1.62,axis lines=middle,axis y line=none,xtick={.5,1,1.5,2},xticklabels={{0.5},1,{1.5},2},xlabel={$\lambda$},xlabel style={anchor=west,xshift=.5mm,yshift=2.6mm},clip=false]
-\draw[tir](axis cs:1,-1.55)--(axis cs:1,1.5);\node[leg,anchor=south]at(axis cs:1,1.5){strain};
-\addplot[trac,domain=.5:2,samples=50]{.5*(x^2-1)}node[pos=1,right=1pt]{$e$};\addplot[encre,domain=.5:2]{x-1}node[pos=1,right=1pt]{$e_B$};
-\addplot[encre,densely dashed,domain=.5:2,samples=50]{ln(x)}node[pos=1,right=1pt]{$e_H$};\addplot[gris,domain=.5:2,samples=80]{.5*(1-1/x^2)}node[pos=1,right=1pt]{$e_A$};
-\end{axis}\end{tikzpicture}\end{minipage}
+\bcinq{}{\end{minipage}\hfill\usebox\graphemes}
 
 \smallskip
 \begin{center}\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}
@@ -398,7 +398,7 @@ Almansi & $\tens{e}_A = \tfrac12(\Id - \tens{V}^{-2})$ & current & maps drawn on
 \item $\vect{x} = \phib(\vect{X})$ and $\vect{u} = \vect{x} - \vect{X}$, which contains rigid-body motions.
 \item $\Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}$: $\tens{F}$ ignores translations, \textbf{not} rotations.
 \item $\tens{C} = \trans{\tens{F}}\,\tens{F}$ is symmetric and ignores both. Without deformation, $\tens{C} = \Id$.
-\item Diagonal: \textbf{squared} stretches, $C_{xx} = \lambda_x^2$; off the diagonal: shears, $\sin\gamma = C_{xy}/\sqrt{C_{xx}C_{yy}}$.
+\item Diagonal: \textbf{squared} stretches, $C_{xx} = \lambda_x^2$; off the diagonal: shears, \saut$\sin\gamma = C_{xy}/\sqrt{C_{xx}C_{yy}}$.
 \item $J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}$: volume ratio; $J = 1$: incompressible.
 \item A strain comes with its \textbf{measure} (Green-Lagrange, Biot, Hencky, Almansi) and its \textbf{reference state}.
 \item Artery: $\lambda_\theta = r/R$, $\lambda_z = \ell/L$, and $\lambda_r \approx 1/(\lambda_\theta\lambda_z)$: the wall gets thinner.

@@ -1,16 +1,19 @@
-% L'intérieur à relier, en A4 ou en B5, à partir des pages A4. Lancé par compiler.sh, avec pdflatex :
-%   \source   le PDF des pages A4        \titre   son titre        \formatpapier   A4 ou B5
-% B5 : les pages réduites à 84 %, au milieu d'une page de 176 x 250 mm (même rapport, à 1 mm près).
-% Dans les deux formats, les pages sont décalées vers l'extérieur, à droite pour les impaires, à gauche pour les paires :
+% L'intérieur à relier, à partir des pages composées par impression.tex. Lancé par compiler.sh, avec pdflatex :
+%   \source   le PDF de ces pages        \titre   son titre        \formatpapier   A4 ou B5
+%   \versionprof   défini pour le professeur : un décalage plus petit, parce que les numéros des diapositives sont dans la marge extérieure
+% En B5, les pages (composées exprès, en plus gros) sont réduites à 87 % pour faire 176 x 250 mm.
+% Dans les deux formats, elles sont décalées vers l'extérieur, à droite pour les impaires, à gauche pour les paires :
 % une reliure collée cache quelques millimètres de la marge intérieure.
 \documentclass[twoside]{article}
 \def\formatB{B5}
 \ifx\formatpapier\formatB
   \usepackage[paperwidth=176mm,paperheight=250mm,margin=0pt]{geometry}
-  \newcommand{\reduction}{0.838095}\newcommand{\decalage}{3.5mm}          % marges : 21 mm dedans, 14 mm dehors
+  \newcommand{\reduction}{0.87}\newcommand{\decalage}{3mm}                % marges : 18 mm dedans, 12 mm dehors
+  \ifdefined\versionprof\renewcommand{\decalage}{2mm}\fi                  % 17 et 13 mm
 \else
   \usepackage[a4paper,margin=0pt]{geometry}
   \newcommand{\reduction}{1}\newcommand{\decalage}{4mm}                   % marges : 25 mm dedans, 17 mm dehors
+  \ifdefined\versionprof\renewcommand{\decalage}{2.5mm}\fi                % 23,5 et 18,5 mm
 \fi
 \usepackage{pdfpages}
 \usepackage[hidelinks]{hyperref}

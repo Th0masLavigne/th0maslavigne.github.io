@@ -12,10 +12,18 @@
 \ProvidesPackage{poly}
 \newif\ifprof \ifdefined\versionprof\proftrue\fi
 \newif\ifen \ifdefined\versionen\entrue\fi
+\newif\ifbcinq \ifdefined\versionBcinq\bcinqtrue\fi
+\newcommand{\bcinq}[2]{\ifbcinq#1\else#2\fi}       % \bcinq{en B5}{en A4} : les rares réglages propres à un format
+\newcommand{\saut}{\ifbcinq\unskip\hfil\break\fi}   % en B5 seulement, passe à la ligne avant une formule longue
+\newlength{\mmb}\ifbcinq\setlength{\mmb}{1mm}\fi             % 1 mm en B5, 0 en A4 : pour les largeurs de colonnes, G{\dimexpr29mm+6\mmb}
 \newcommand{\dire}[2]{\ifen#2\else#1\fi}          % \dire{français}{anglais} : les mots fixes de la mise en page
 \newcommand{\dossier}{\ifen en/\fi}               % le texte anglais est dans en/
+\newcommand{\nomprof}{enseignant.e}               % sur la couverture et la tranche : « Version … » (en anglais : Teacher's version)
 \providecommand{\couverture}{1}                   % la couverture, de 0 à 4 : voir annexes/couvertures.tex
 \RequirePackage[a4paper,left=21mm,textwidth=168mm,top=24mm,bottom=22mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
+% B5 : une page de 202,3 x 287,4 mm, réduite ensuite à 87 % (outils/reduire.tex). Le texte y est composé plus gros qu'en A4 (11,5 pt au
+% lieu de 10,5) pour faire 10 pt une fois imprimé ; il occupe la même largeur, donc les schémas et les colonnes gardent leur place.
+\ifbcinq\geometry{paperwidth=202.3mm,paperheight=287.4mm,left=17.15mm,textwidth=168mm}\fi
 \RequirePackage{amsmath,mathtools}
 \RequirePackage{fontspec}
 \RequirePackage[math-style=ISO,bold-style=ISO]{unicode-math}
@@ -38,6 +46,24 @@
 \renewcommand{\normalsize}{\@setfontsize\normalsize{10.5}{13.6}\abovedisplayskip 8pt plus 2pt minus 4pt\belowdisplayskip\abovedisplayskip
   \abovedisplayshortskip 0pt plus 2pt\belowdisplayshortskip 5pt plus 2pt minus 2pt\let\@listi\@listI}
 \DeclareMathSizes{10.5}{10.5}{7.6}{5.8}
+\ifbcinq
+  \let\petitdessin\small\let\minidessin\footnotesize\let\tinydessin\scriptsize   % les corps des schémas, qui ne changent pas
+  \renewcommand{\normalsize}{\@setfontsize\normalsize{11.5}{14.8}\abovedisplayskip 8pt plus 2pt minus 4pt\belowdisplayskip\abovedisplayskip
+    \abovedisplayshortskip 0pt plus 2pt\belowdisplayshortskip 5pt plus 2pt minus 2pt\let\@listi\@listI}
+  \renewcommand{\small}{\@setfontsize\small{9.9}{12.4}\let\@listi\@listI}
+  \renewcommand{\footnotesize}{\@setfontsize\footnotesize{8.8}{10.8}\let\@listi\@listI}
+  \renewcommand{\scriptsize}{\@setfontsize\scriptsize{7.7}{9.4}}
+  \DeclareMathSizes{11.5}{11.5}{8.3}{6.4}\DeclareMathSizes{9.9}{9.9}{7.4}{5.8}
+  % une formule centrée plus large que la ligne est réduite juste ce qu'il faut (12 % au plus ; le fichier .log dit lesquelles)
+  \newsavebox{\@formule}\let\@ouvre\[ \let\@ferme\]
+  \newcommand{\@ajuste}[1]{\sbox\@formule{$\displaystyle #1$}\ifdim\wd\@formule>\linewidth
+    \typeout{B5, formule trop large : \the\wd\@formule\space pour \the\linewidth, ligne \the\inputlineno}%
+    \@ouvre\resizebox{\linewidth}{!}{$\displaystyle #1$}\@ferme\else\@ouvre#1\@ferme\fi}
+  \def\[#1\]{\@ajuste{#1}}
+  \AtBeginDocument{\RenewDocumentEnvironment{align*}{+b}{\@ajuste{\begin{aligned}#1\end{aligned}}}{}}
+  % dans une colonne étroite, pas de justification : les mots s'écarteraient trop
+  \g@addto@macro\@parboxrestore{\ifdim\hsize<130mm \rightskip=0pt plus 60mm\relax\fi}
+\fi
 \normalsize
 
 % --- couleurs : noir, gris et une seule couleur ------------------------------
@@ -92,7 +118,7 @@
 \setlist{topsep=2pt,itemsep=2.2pt,parsep=0pt,partopsep=0pt,leftmargin=*}
 \setlist[itemize,1]{label={\raisebox{.15ex}{\footnotesize\textbullet}}}
 \setlist[itemize,2]{label={\color{gris}--}}
-\setlength{\emergencystretch}{2em}
+\setlength{\emergencystretch}{\bcinq{4em}{2em}}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=5000 \brokenpenalty=5000
 % dans une ligne, une formule ne se coupe ni après « = » ni après « + »
 \relpenalty=10000 \binoppenalty=10000
@@ -151,7 +177,7 @@ end, "poly.lignes")
 \newcommand{\pastille}[1]{\tikz[baseline=(p.base)]\node[circle,draw=encre,text=encre,line width=.45pt,inner sep=0pt,minimum size=4.3mm,font=\sffamily\bfseries\scriptsize](p){#1};}
 \newlist{etapes}{enumerate}{1}
 \setlist[etapes]{label=\protect\pastille{\arabic*},leftmargin=6.6mm,labelsep=2.2mm,itemsep=4.5pt,topsep=2pt,
-  first={\ifdim\linewidth<130mm \rightskip=0pt plus 15mm\relax\fi}}% colonne étroite : sans justification forcée, pas de trous entre les mots
+  first={\ifdim\linewidth<130mm \rightskip=0pt plus \bcinq{60mm}{15mm}\relax\fi}}% colonne étroite : sans justification forcée, pas de trous entre les mots
 
 % --- diaporama : visible dans la version du professeur seulement ----------------
 \input{diapos.tex}      % engendré par outils/diapos.py
@@ -162,6 +188,15 @@ end, "poly.lignes")
 % le numéro est posé dans la marge après la ligne, dans une boîte sans dimension : les pages sont les mêmes dans les deux versions
 \providecommand{\newmarginnote}[2]{}% (anciens fichiers .aux)
 \newcommand{\@margediapo}[2]{\ifprof\vadjust{\vbox to 0pt{\vss\hbox to 0pt{\hss\badge{#1}{#2}\hspace{2.5mm}}\kern1.6pt}}\fi}
+% imprimé et relié, il est du côté extérieur, loin de la colle : à droite sur les pages impaires (le numéro de page vient du fichier .aux)
+\ifdefined\versionimpression
+\newcounter{badgenb}
+\renewcommand{\@margediapo}[2]{\ifprof\stepcounter{badgenb}\edef\@cote{\getpagerefnumber{badge\thebadgenb}}%
+  \edef\@tmpb{\noexpand\label{badge\thebadgenb}}%
+  \vadjust{\vbox to 0pt{\vss\@tmpb\ifodd\@cote\relax\hbox to 0pt{\hspace{\textwidth}\hspace{1.5mm}\badgemarge{#1}{#2}\hss}\else\hbox to 0pt{\hss\badgemarge{#1}{#2}\hspace{1.5mm}}\fi\kern1.6pt}}\fi}
+% en B5 la marge est étroite : une icône d'écran et le numéro
+\newcommand{\badgemarge}[2]{\bcinq{\tikz[baseline=(b.base)]\node[rounded corners=1pt,draw=gris,text=encre,line width=.4pt,inner xsep=1.8pt,inner ysep=1.6pt,font=\sffamily\fontsize{7.5}{8}\selectfont\bfseries](b){{\fontsize{5.5}{6}\selectfont\faDesktop}\,\numdiapo{#1}{#2}};}{\badge{#1}{#2}}}
+\fi
 % \seance{n} : les chapitres qui suivent sont traités à la séance n (pour la trame du professeur)
 \newcommand{\laseance}{0}
 \newcommand{\seance}[1]{\gdef\laseance{#1}}
@@ -265,7 +300,7 @@ end, "poly.lignes")
 \newcommand{\credit}[1]{{\color{gris}\itshape #1}}
 
 \tikzset{
-  every picture/.append style={execute at begin picture={\figuretrue},font=\sffamily\small,line cap=round,line join=round},
+  every picture/.append style={execute at begin picture={\figuretrue\ifbcinq\let\small\petitdessin\let\footnotesize\minidessin\let\scriptsize\tinydessin\fi},font=\sffamily\small,line cap=round,line join=round},
   >={Stealth[length=2.2mm,width=1.7mm]},
   mat/.style={fill=mat,draw=encre,line width=.7pt},
   matl/.style={draw=encre,line width=.7pt},
@@ -295,7 +330,7 @@ end, "poly.lignes")
 \newcommand{\nb}[1]{\pastille{#1}}
 % section avec inscription dans le fil de la séance
 \preto{\subsection}{\place{8\baselineskip}}
-\newcommand{\partie}[2][13\baselineskip]{\place{#1}\section{#2}\addcontentsline{fil\laseance}{filsec}{\thesection\enspace #2}}% [hauteur] : la place à garder sous le titre
+\newcommand{\partie}[2][\bcinq{11}{13}\baselineskip]{\place{#1}\section{#2}\addcontentsline{fil\laseance}{filsec}{\thesection\enspace #2}}% [hauteur] : la place à garder sous le titre
 
 % \chapitre{titre}{clé du label}{page du site}{question}{objectifs}
 \newcommand{\chapitre}[5]{%

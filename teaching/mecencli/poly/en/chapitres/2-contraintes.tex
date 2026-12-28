@@ -317,7 +317,7 @@ Mohr's circle shows, in a $(\sigma_n, \tau)$ plane, \textbf{all the facets} pass
 
 \begin{pasapas}{Why a circle?}{}
 \begin{etapes}
-\item For the facet at the angle $\theta$, with $c_\theta = \cos\theta$ and $s_\theta = \sin\theta$: $\quad\vect{T} = \mat{\sigma_{xx} & \sigma_{xy}\\ \sigma_{xy} & \sigma_{yy}}\col{c_\theta\\ s_\theta} = \col{\sigma_{xx}c_\theta + \sigma_{xy}s_\theta\\ \sigma_{xy}c_\theta + \sigma_{yy}s_\theta}$.
+\item For the facet at the angle $\theta$, with $c_\theta = \cos\theta$ and $s_\theta = \sin\theta$: \saut$\quad\vect{T} = \mat{\sigma_{xx} & \sigma_{xy}\\ \sigma_{xy} & \sigma_{yy}}\col{c_\theta\\ s_\theta} = \col{\sigma_{xx}c_\theta + \sigma_{xy}s_\theta\\ \sigma_{xy}c_\theta + \sigma_{yy}s_\theta}$.
 \item We project onto $\vect{n} = (c_\theta, s_\theta)$ and onto $\vect{t} = (-s_\theta, c_\theta)$:
 \begin{align*}
 \sigma_n = \vect{T}\cdot\vect{n} &= \sigma_{xx}\,c_\theta^2 + \sigma_{yy}\,s_\theta^2 + 2\,\sigma_{xy}\,s_\theta c_\theta \\
@@ -423,12 +423,12 @@ Software often displays a single “stress map”: \textbf{one} positive value p
 \[ \sigma_{VM} = \sqrt{\tfrac12\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]} \]
 
 \begin{pasapas}{Von Mises for four states}{5 · von Mises}
-\renewcommand{\arraystretch}{1.7}
-\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\renewcommand{\arraystretch}{1.7}\setlength{\tabcolsep}{\dimexpr.5em-.9\mmb}
+\begin{tabular}{@{}lll@{}}
 \ctr{\textbf{Tension}} $\sigma$ & $(\sigma, 0, 0)$ & $\sigma_{VM} = \sqrt{\tfrac12[(\sigma - 0)^2 + 0 + (0 - \sigma)^2]} = \sqrt{\tfrac12\times2\sigma^2} = \sigma$\\
 \ccp{\textbf{Compression}} $-\sigma$ & $(0, 0, -\sigma)$ & $\sigma_{VM} = \sqrt{\tfrac12[0 + (0 + \sigma)^2 + (-\sigma - 0)^2]} = \sigma$ \quad (the same value!)\\
 \cci{\textbf{Shear}} $\tau$ & $(\tau, 0, -\tau)$ & $\sigma_{VM} = \sqrt{\tfrac12[\tau^2 + \tau^2 + (-2\tau)^2]} = \sqrt{\tfrac12\times6\tau^2} = \sqrt3\,\tau$\\
-\textbf{Pressure} $p$ & $(-p, -p, -p)$ & $\sigma_{VM} = \sqrt{\tfrac12[0 + 0 + 0]} = 0$ \quad (yet the tissue is compressed!)
+\textbf{Pressure} $p$ & $(-p, -p, -p)$ & $\sigma_{VM} = \sqrt{\tfrac12[0 + 0 + 0]} = 0$ \bcinq{\ }{\quad}(yet the tissue is compressed!)
 \end{tabular}
 
 \smallskip An equal compression \emph{in the plane only} ($\sigma_{zz} = 0$) gives $(0, -p, -p)$, so $\sigma_{VM} = p$, not zero.
@@ -489,7 +489,7 @@ with $\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r$, $\ \sigma_{\th
 \caption{Plate with a hole of radius $a = 2$~mm, pulled at 20~MPa (Kirsch's solution). The principal directions go around the hole and the stress is \textbf{three times higher} on its sides. The effect is strong but local: one radius away from the edge, only 22\% of excess stress is left.}
 \end{figlarge}
 
-\place{100mm}\subsection{Local equilibrium}
+\place{\bcinq{62mm}{100mm}}\subsection{Local equilibrium}
 We still have to write Newton's law for a small piece of matter inside a stress field.
 
 \begin{pasapas}{From Newton to local equilibrium}{5 · Au tableau : équilibre}\label{tab:equi}

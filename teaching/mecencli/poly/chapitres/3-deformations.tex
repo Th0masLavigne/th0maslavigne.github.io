@@ -88,7 +88,7 @@ Déformer, c'est comparer deux états du même objet : avant et après.
 Si l'on ne veut pas voir les translations, il suffit de regarder l'\textbf{écart} entre deux points voisins, plutôt que leur position.
 
 \begin{pasapas}{Le gradient de la transformation}{2 · Au tableau : F}
-\begin{minipage}[c]{74mm}\centering
+\newsavebox{\dessA}\newsavebox{\dessB}\sbox\dessA{%
 \begin{tikzpicture}[scale=.86]
 \draw[mat]plot[smooth cycle,tension=.8]coordinates{(0,.2)(.3,1.9)(1.7,2.4)(2.9,1.6)(2.6,.1)(1.2,-.4)};
 \draw[mat,fill=matb]plot[smooth cycle,tension=.8]coordinates{(4.6,-.3)(4.6,1.6)(6.3,2.5)(8.0,1.7)(7.7,-.1)(6.2,-.7)};
@@ -96,21 +96,21 @@ Si l'on ne veut pas voir les translations, il suffit de regarder l'\textbf{écar
 \fill[marine](A)circle(.06)node[below]{$\vect{X}$}(B)circle(.06)node[right]{$\vect{X}'$};\fill[dep](a)circle(.06)node[below]{\cde{$\vect{x}$}}(b)circle(.06)node[right]{\cde{$\vect{x}'$}};
 \draw[vk](A)--(B)node[midway,above left=-2pt]{$\Delta\vect{X}$};\draw[vu](a)--(b)node[midway,above left=-2pt]{\cde{$\Delta\vect{x}$}};
 \draw[->,marine,line width=.9pt](2.6,2.3)to[bend left=20]node[midway,above]{$\phib$}(5.1,2.3);
-\end{tikzpicture}
-
-\smallskip
+\end{tikzpicture}}%
+%
+\sbox\dessB{%
 \begin{tikzpicture}[scale=.86]
 \draw[axe](0,0)--(4.4,0)node[right]{$x$};\draw[axe](0,0)--(0,2.3)node[left]{$f$};
 \draw[marine,line width=1.1pt]plot[domain=.2:4,samples=30](\x,{.45+.1*\x*\x});
 \draw[trac,line width=.9pt](.8,.05)--(4.1,1.86);
 \draw[tir](1.8,0)node[below]{$x$}--(1.8,.774);\draw[tir](3.0,0)node[below]{$x{+}\dd x$}--(3.0,1.35);\fill[marine](1.8,.774)circle(.05)(3,1.35)circle(.05);
 \node[text=trac,font=\sffamily\footnotesize]at(4.35,1.55){$f'(x)$};
-\end{tikzpicture}\end{minipage}\hfill
+\end{tikzpicture}}\begin{minipage}[c]{74mm}\centering\usebox\dessA\bcinq{}{\par\smallskip\usebox\dessB}\end{minipage}\hfill
 \begin{minipage}[c]{88mm}
 \begin{etapes}
 \item Deux points voisins, $\vect{X}$ et $\vect{X}' = \vect{X} + \Delta\vect{X}$ :
 \[ \cde{\Delta\vect{x}} = \vect{x}' - \vect{x} = \phib(\vect{X} + \Delta\vect{X}) - \phib(\vect{X}) \]
-\item C'est la situation de la dérivée :
+\bcinq{\end{etapes}\end{minipage}\par\smallskip\begin{minipage}[c]{74mm}\centering\usebox\dessB\end{minipage}\hfill\begin{minipage}[c]{88mm}\begin{etapes}[start=2]}{}\item C'est la situation de la dérivée :
 \[ f(x + \dd x) - f(x) \simeq f'(x)\,\dd x \]
 \item En 3D, chaque composante de $\phib$ varie avec $X$, $Y$ et $Z$. Pour la première :
 \[ \Delta x \simeq \dpart{\phi_x}{X}\Delta X + \dpart{\phi_x}{Y}\Delta Y + \dpart{\phi_x}{Z}\Delta Z \]
@@ -260,7 +260,7 @@ $\tens{C}$ est symétrique, comme $\tens{\sigma}$ : tout ce qui est établi au c
 \end{etapes}
 \end{minipage}
 \begin{etapes}[beginpenalty=0,start=2]
-\item Volume avant : $\dd\Omega_0 = L_1L_2L_3$. Volume après : $\dd\Omega = (\lambda_IL_1)(\lambda_{II}L_2)(\lambda_{III}L_3)$. Donc $\ J = \dfrac{\dd\Omega}{\dd\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III}$.
+\item Volume avant : $\dd\Omega_0 = L_1L_2L_3$. Volume après : $\dd\Omega = (\lambda_IL_1)(\lambda_{II}L_2)(\lambda_{III}L_3)$. Donc \saut$\ J = \dfrac{\dd\Omega}{\dd\Omega_0} = \lambda_I\,\lambda_{II}\,\lambda_{III}$.
 \item Or $\det\tens{C} = \lambda_I^2\lambda_{II}^2\lambda_{III}^2 = J^2$, et $\det\tens{C} = \det(\trans{\tens{F}})\det\tens{F} = (\det\tens{F})^2$ :
 \end{etapes}
 \[ \cadre{J = \lambda_I\,\lambda_{II}\,\lambda_{III} = \det\tens{F} = \sqrt{\det\tens{C}}}\qquad
@@ -336,22 +336,22 @@ Dans les articles et les logiciels, on rencontre souvent une autre mesure, const
 \partie{Quelle mesure de déformation ?}
 \ecran{2}{4 · Choisir sa mesure}{Une déformation, quatre chiffres}Chez un sujet sain, la paroi du ventricule gauche se raccourcit d'environ 20\,\% dans le sens de la longueur à chaque battement : $\lambda = \ell/L = 0{,}8$. Selon l'article ou l'appareil, on lira pourtant $-18$, $-20$, $-22$ ou $-28\,\%$. Les quatre chiffres sont justes : tout dépend de la longueur à laquelle on rapporte l'allongement.
 
+\newsavebox{\graphemes}\sbox\graphemes{\begin{minipage}[c]{64mm}\centering
+\begin{tikzpicture}\begin{axis}[poly,width=62mm,height=80mm,xmin=.42,xmax=2.2,ymin=-1.62,ymax=1.62,axis lines=middle,axis y line=none,xtick={.5,1,1.5,2},xticklabels={{0{,}5},1,{1{,}5},2},xlabel={$\lambda$},xlabel style={anchor=west,xshift=.5mm,yshift=2.6mm},clip=false]
+\draw[tir](axis cs:1,-1.55)--(axis cs:1,1.5);\node[leg,anchor=south]at(axis cs:1,1.5){déformation};
+\addplot[trac,domain=.5:2,samples=50]{.5*(x^2-1)}node[pos=1,right=1pt]{$e$};\addplot[encre,domain=.5:2]{x-1}node[pos=1,right=1pt]{$e_B$};
+\addplot[encre,densely dashed,domain=.5:2,samples=50]{ln(x)}node[pos=1,right=1pt]{$e_H$};\addplot[gris,domain=.5:2,samples=80]{.5*(1-1/x^2)}node[pos=1,right=1pt]{$e_A$};
+\end{axis}\end{tikzpicture}\end{minipage}}%
 \begin{pasapas}{Quatre façons de comparer $\ell$ à $L$}{}
 \begin{minipage}[c]{98mm}
 Un segment placé selon une direction principale passe de $L$ à $\ell = \lambda L$, sans glisser.
 \begin{etapes}
 \item \textbf{Biot.} On rapporte l'allongement à la longueur de \textbf{départ} : $\ e_B = \dfrac{\ell - L}{L} = \lambda - 1$.
 \item \textbf{Green-Lagrange.} On compare les \textbf{carrés}, toujours à la longueur de départ : $\ e = \dfrac{\ell^2 - L^2}{2L^2} = \tfrac12(\lambda^2 - 1)$.\\[2pt] Pourquoi le 2 ? $\lambda^2 - 1 = (\lambda - 1)(\lambda + 1) \simeq 2(\lambda - 1)$ si $\lambda$ est proche de 1.
-\item \textbf{Almansi.} Les mêmes carrés, rapportés à la longueur \textbf{finale} : $\ e_A = \dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\Big(1 - \dfrac{1}{\lambda^2}\Big)$.
-\item \textbf{Hencky.} On allonge par petites étapes, chacune rapportée à la longueur \textbf{du moment} : $\ \dd e_H = \dfrac{\dd s}{s}\ \Rightarrow\ e_H = \displaystyle\int_L^{\ell}\frac{\dd s}{s} = \ln\frac{\ell}{L} = \ln\lambda$.\\[2pt] Deux étirements successifs s'additionnent : $\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2$.
+\bcinq{\end{etapes}\end{minipage}\hfill\usebox\graphemes\par\begin{etapes}[beginpenalty=0,start=3]}{}\item \textbf{Almansi.} Les mêmes carrés, rapportés à la longueur \textbf{finale} : $\ e_A = \dfrac{\ell^2 - L^2}{2\ell^2} = \tfrac12\Big(1 - \dfrac{1}{\lambda^2}\Big)$.
+\item \textbf{Hencky.} On allonge par petites étapes, chacune rapportée à la longueur \textbf{du moment} : \saut$\ \dd e_H = \dfrac{\dd s}{s}\ \Rightarrow\ e_H = \displaystyle\int_L^{\ell}\frac{\dd s}{s} = \ln\frac{\ell}{L} = \ln\lambda$.\\[2pt] Deux étirements successifs s'additionnent : $\ln(\lambda_1\lambda_2) = \ln\lambda_1 + \ln\lambda_2$.
 \end{etapes}
-\end{minipage}\hfill
-\begin{minipage}[c]{64mm}\centering
-\begin{tikzpicture}\begin{axis}[poly,width=62mm,height=80mm,xmin=.42,xmax=2.2,ymin=-1.62,ymax=1.62,axis lines=middle,axis y line=none,xtick={.5,1,1.5,2},xticklabels={{0{,}5},1,{1{,}5},2},xlabel={$\lambda$},xlabel style={anchor=west,xshift=.5mm,yshift=2.6mm},clip=false]
-\draw[tir](axis cs:1,-1.55)--(axis cs:1,1.5);\node[leg,anchor=south]at(axis cs:1,1.5){déformation};
-\addplot[trac,domain=.5:2,samples=50]{.5*(x^2-1)}node[pos=1,right=1pt]{$e$};\addplot[encre,domain=.5:2]{x-1}node[pos=1,right=1pt]{$e_B$};
-\addplot[encre,densely dashed,domain=.5:2,samples=50]{ln(x)}node[pos=1,right=1pt]{$e_H$};\addplot[gris,domain=.5:2,samples=80]{.5*(1-1/x^2)}node[pos=1,right=1pt]{$e_A$};
-\end{axis}\end{tikzpicture}\end{minipage}
+\bcinq{}{\end{minipage}\hfill\usebox\graphemes}
 
 \smallskip
 \begin{center}\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{7pt}
@@ -398,7 +398,7 @@ Almansi & $\tens{e}_A = \tfrac12(\Id - \tens{V}^{-2})$ & actuelle & cartes trac�
 \item $\vect{x} = \phib(\vect{X})$ et $\vect{u} = \vect{x} - \vect{X}$, qui contient les mouvements de corps rigide.
 \item $\Delta\vect{x} = \tens{F}\cdot\Delta\vect{X}$ : $\tens{F}$ ignore les translations, \textbf{pas} les rotations.
 \item $\tens{C} = \trans{\tens{F}}\,\tens{F}$ est symétrique et ignore les deux. Sans déformation, $\tens{C} = \Id$.
-\item Diagonale : dilatations \textbf{au carré}, $C_{xx} = \lambda_x^2$ ; hors diagonale : glissements, $\sin\gamma = C_{xy}/\sqrt{C_{xx}C_{yy}}$.
+\item Diagonale : dilatations \textbf{au carré}, $C_{xx} = \lambda_x^2$ ; hors diagonale : glissements, \saut$\sin\gamma = C_{xy}/\sqrt{C_{xx}C_{yy}}$.
 \item $J = \det\tens{F} = \lambda_I\lambda_{II}\lambda_{III}$ : variation de volume ; $J = 1$ : incompressible.
 \item Une déformation se donne avec sa \textbf{mesure} (Green-Lagrange, Biot, Hencky, Almansi) et son \textbf{état de référence}.
 \item Artère : $\lambda_\theta = r/R$, $\lambda_z = \ell/L$, et $\lambda_r \approx 1/(\lambda_\theta\lambda_z)$ : la paroi s'amincit.

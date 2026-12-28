@@ -317,7 +317,7 @@ Le cercle de Mohr représente, dans un plan $(\sigma_n, \tau)$, \textbf{toutes l
 
 \begin{pasapas}{Pourquoi un cercle ?}{}
 \begin{etapes}
-\item Pour la facette d'angle $\theta$, avec $c_\theta = \cos\theta$ et $s_\theta = \sin\theta$ : $\quad\vect{T} = \mat{\sigma_{xx} & \sigma_{xy}\\ \sigma_{xy} & \sigma_{yy}}\col{c_\theta\\ s_\theta} = \col{\sigma_{xx}c_\theta + \sigma_{xy}s_\theta\\ \sigma_{xy}c_\theta + \sigma_{yy}s_\theta}$.
+\item Pour la facette d'angle $\theta$, avec $c_\theta = \cos\theta$ et $s_\theta = \sin\theta$ : \saut$\quad\vect{T} = \mat{\sigma_{xx} & \sigma_{xy}\\ \sigma_{xy} & \sigma_{yy}}\col{c_\theta\\ s_\theta} = \col{\sigma_{xx}c_\theta + \sigma_{xy}s_\theta\\ \sigma_{xy}c_\theta + \sigma_{yy}s_\theta}$.
 \item On projette sur $\vect{n} = (c_\theta, s_\theta)$ et sur $\vect{t} = (-s_\theta, c_\theta)$ :
 \begin{align*}
 \sigma_n = \vect{T}\cdot\vect{n} &= \sigma_{xx}\,c_\theta^2 + \sigma_{yy}\,s_\theta^2 + 2\,\sigma_{xy}\,s_\theta c_\theta \\
@@ -423,8 +423,8 @@ Les logiciels affichent souvent une seule « carte de contrainte » : \textbf{un
 \[ \sigma_{VM} = \sqrt{\tfrac12\left[(\sigma_I - \sigma_{II})^2 + (\sigma_{II} - \sigma_{III})^2 + (\sigma_{III} - \sigma_I)^2\right]} \]
 
 \begin{pasapas}{Von Mises pour quatre états}{5 · von Mises}
-\renewcommand{\arraystretch}{1.7}
-\begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+\renewcommand{\arraystretch}{1.7}\setlength{\tabcolsep}{\dimexpr.5em-.9\mmb}
+\begin{tabular}{@{}lll@{}}
 \ctr{\textbf{Traction}} $\sigma$ & $(\sigma, 0, 0)$ & $\sigma_{VM} = \sqrt{\tfrac12[(\sigma - 0)^2 + 0 + (0 - \sigma)^2]} = \sqrt{\tfrac12\times2\sigma^2} = \sigma$\\
 \ccp{\textbf{Compression}} $-\sigma$ & $(0, 0, -\sigma)$ & $\sigma_{VM} = \sqrt{\tfrac12[0 + (0 + \sigma)^2 + (-\sigma - 0)^2]} = \sigma$ \quad : la même valeur !\\
 \cci{\textbf{Cisaillement}} $\tau$ & $(\tau, 0, -\tau)$ & $\sigma_{VM} = \sqrt{\tfrac12[\tau^2 + \tau^2 + (-2\tau)^2]} = \sqrt{\tfrac12\times6\tau^2} = \sqrt3\,\tau$\\
@@ -489,7 +489,7 @@ avec $\sigma_{rr} = \vect{e}_r\cdot\tens{\sigma}\cdot\vect{e}_r$, $\ \sigma_{\th
 \caption{Plaque percée d'un trou de rayon $a = 2$~mm, tirée à 20~MPa (solution de Kirsch). Les directions principales contournent le trou et la contrainte est \textbf{triplée} sur ses flancs. L'effet est intense mais local : à un rayon du bord, il ne reste que 22\,\% de surcontrainte.}
 \end{figlarge}
 
-\place{100mm}\subsection{L'équilibre local}
+\place{\bcinq{62mm}{100mm}}\subsection{L'équilibre local}
 Reste à écrire la loi de Newton pour un petit morceau de matière à l'intérieur d'un champ de contrainte.
 
 \begin{pasapas}{De Newton à l'équilibre local}{5 · Au tableau : équilibre}\label{tab:equi}

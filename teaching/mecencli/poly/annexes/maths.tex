@@ -19,7 +19,7 @@ Multiplier par un \textbf{vecteur de base} extrait une \textbf{colonne} : $\tens
 
 Le \textbf{produit de deux matrices} suit la même règle : le terme $(i, j)$ de $\tens{A}\,\tens{B}$ est la ligne $i$ de $\tens{A}$ fois la colonne $j$ de $\tens{B}$.
 \[ \mat{1 & 2\\ 0 & 3}\mat{4 & 1\\ 5 & 0} = \mat{1\times4 + 2\times5 & 1\times1 + 2\times0\\ 0\times4 + 3\times5 & 0\times1 + 3\times0} = \mat{14 & 1\\ 15 & 0}\qquad\text{(l'ordre compte !)} \]
-Le \textbf{produit doublement contracté} « : » multiplie terme à terme et additionne tout : $\ \tens{A} : \tens{B} = \sum_{i,j}A_{ij}B_{ij}$, un nombre. Exemple : l'énergie $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$.
+Le \textbf{produit doublement contracté} « : » multiplie terme à terme et additionne tout : \saut$\ \tens{A} : \tens{B} = \sum_{i,j}A_{ij}B_{ij}$, un nombre. Exemple : l'énergie $\psi = \tfrac12\,\tens{\sigma} : \tens{\varepsilon}$.
 
 \subsection*{Transposée et symétrie}
 La \textbf{transposée} échange lignes et colonnes : $\ \tens{M} = \mat{a & b\\ c & d} \to \trans{\tens{M}} = \mat{a & c\\ b & d}$, et $\trans{(\tens{A}\,\tens{B})} = \trans{\tens{B}}\,\trans{\tens{A}}$. Une matrice est \textbf{symétrique} si $\tens{M} = \trans{\tens{M}}$. $\tens{\sigma}$, $\tens{C}$, $\tens{e}$ et $\tens{\varepsilon}$ le sont ; $\tens{F}$ et $\grad\vect{u}$ ne le sont pas en général.

@@ -1,16 +1,18 @@
 % !TEX TS-program = lualatex
 % !TeX program = lualatex
 % La couverture à imprimer, d'un seul tenant : quatrième, tranche, première, avec 3 mm de fond perdu et les traits de coupe.
-% Compiler avec outils/compiler.sh impression, après le polycopié : le nombre de pages est lu dans poly.aux.
-% Deux formats, A4 et B5 (176 x 250 mm) : \formatpapier. Le B5 est la page A4 réduite à 84 % ; la tranche, elle, dépend du papier
-% et garde son épaisseur. Elle est calculée, ou donnée en millimètres (celle de l'imprimeur) : outils/compiler.sh impression 5,2
+% Compiler avec outils/compiler.sh impression, après l'intérieur : le nombre de pages est lu dans son fichier .aux.
+% Deux formats, A4 et B5 (176 x 250 mm) : \formatpapier. Le dessin est fait en A4 et réduit en B5 ; la tranche, elle, garde l'épaisseur
+% du papier. Elle est calculée, ou donnée en millimètres (celle de l'imprimeur) : outils/compiler.sh impression 5,2
 \documentclass[10pt,oneside]{book}
 \usepackage{poly}
+\ifdefined\interieur\else\def\interieur{impression}\fi                 % l'intérieur qui va avec : compiler.sh le donne
 \begin{luacode*}
-local f = io.open(token.is_defined("versionen") and "poly-en.aux" or "poly.aux")
+local aux = token.get_macro("interieur") .. ".aux"
+local f = io.open(aux)
 local n = f and f:read("a"):match("\\newlabel{LastPage}{{[^{}]*}{(%d+)}")
 if f then f:close() end
-if not n then tex.error("Compiler d'abord le polycopié : le nombre de pages manque dans poly.aux") end
+if not n then tex.error("Compiler d'abord l'intérieur : le nombre de pages manque dans " .. aux) end
 function calculertranche(feuille) tex.sprint(string.format("%.1f", math.ceil((n or 80)/2)*feuille)) end
 -- le format rogné et le fond perdu, écrits dans le PDF pour l'imprimeur
 function boites(marge, larg, haut, fond)
@@ -31,7 +33,7 @@ end
 \paperwidth=\dimexpr\larg+\marge+\marge\relax \paperheight=\dimexpr\hp+\marge+\marge\relax \pagewidth=\paperwidth \pageheight=\paperheight
 \newcommand{\enbp}[1]{\number\dimexpr#1\relax/65781.76}
 \directlua{boites(\enbp{\marge}, \enbp{\larg}, \enbp{\hp}, \enbp{\fondperdu})}
-\hypersetup{pdftitle={\dire{Introduction à la mécanique des milieux continus, couverture à imprimer en \formatpapier\space(tranche de \tranche\space mm)}{Introduction to Continuum Mechanics, cover to print, \formatpapier\space(\tranche\space mm spine)}},pdfauthor={Thomas Lavigne},pdflang={\dire{fr}{en}}}
+\hypersetup{pdftitle={\dire{Introduction à la mécanique des milieux continus\ifprof, version \nomprof\fi, couverture à imprimer en \formatpapier\space(tranche de \tranche\space mm)}{Introduction to Continuum Mechanics\ifprof, teacher's version\fi, cover to print, \formatpapier\space(\tranche\space mm spine)}},pdfauthor={Thomas Lavigne},pdflang={\dire{fr}{en}}}
 \pagestyle{empty}
 \begin{document}
 \input{annexes/couvertures}
@@ -46,7 +48,7 @@ end
 % la tranche, dans le blanc du haut : de bas en haut en français, de haut en bas en anglais ; rien sous 3,5 mm
 \ifdim\vraietranche<3.5mm\else
   \node[rotate=\dire{90}{-90},font=\sffamily\fontsize{\corpstranche}{\corpstranche}\selectfont,inner sep=0pt]at(\dimexpr210mm+.5\dimexpr\latranche\relax\relax,251mm)
-    {T. Lavigne\hspace{4mm}{\sansbold\dire{Introduction à la mécanique des milieux continus}{Introduction to Continuum Mechanics}}};\fi
+    {\ifprof\dire{\nomprof}{teacher}\else T. Lavigne\fi\hspace{4mm}{\sansbold\dire{Introduction à la mécanique des milieux continus}{Introduction to Continuum Mechanics}}};\fi
 \end{tikzpicture}}
 % la page entière, posée depuis son coin (sans « remember picture » : \posee a pris le nom de la page)
 \newsavebox{\pageentiere}

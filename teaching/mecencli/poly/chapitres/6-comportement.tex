@@ -29,8 +29,8 @@
 
 \ecran{4}{1 · Lire une courbe}{Cinq questions à poser à une courbe}Une loi de comportement est d'abord une façon de \textbf{résumer des observations}. Avant toute équation, on pose cinq questions.
 
-\begin{center}\small\renewcommand{\arraystretch}{1.3}\makebox[\linewidth][l]{%
-\begin{tabular}{@{}G{48mm}G{30mm}G{47mm}G{30mm}@{}}\toprule
+\bcinq{\par\penalty0}{}\begin{center}\small\renewcommand{\arraystretch}{1.3}\makebox[\linewidth][l]{%
+\begin{tabular}{@{}G{\dimexpr48mm-4\mmb}G{\dimexpr30mm+4\mmb}G{47mm}G{30mm}@{}}\toprule
 \textbf{Question} & \textbf{Si oui, il est\dots} & \textbf{Sur la courbe} & \textbf{Exemple}\\\midrule
 Revient-il à sa forme initiale ? & \textbf{élastique} & la décharge revient à l'origine & peau, artère\\
 La raideur change-t-elle ? & \textbf{non linéaire} & la pente $\dd\sigma/\dd\varepsilon$ varie : courbe en J & tendon, vaisseau\\
@@ -302,7 +302,7 @@ Ici $J \approx 1$ et $\bar I_4 \approx I_4$. Mais si le volume peut vraiment cha
 \item Hooke isotrope : $\tens{\varepsilon} = \tfrac{1 + \nu}{E}\,\tens{\sigma} - \tfrac{\nu}{E}(\tr\tens{\sigma})\,\Id$. Selon les symétries : 2, 5, 9 ou 21 paramètres, \textbf{dans la base du matériau}.
 \item Viscoélasticité : fluage, relaxation, hystérésis. Zener reproduit les trois.
 \item Tissus conjonctifs : courbe en J (recrutement des fibres). Préciser contrainte \textbf{vraie} ou \textbf{nominale}, $\sigma_{\text{vraie}} = \lambda\,\sigma_{\text{nom}}$.
-\item Hyperélasticité : une énergie $\psi$ des invariants, puis on dérive. Néo-hookéen : $\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})$, $E = 6c_1$. Fibres : $I_4 = \lambda_f^2$.
+\item Hyperélasticité : une énergie $\psi$ des invariants, puis on dérive. Néo-hookéen : \saut$\sigma_{\text{nom}} = 2c_1(\lambda - \lambda^{-2})$, $E = 6c_1$. Fibres : $I_4 = \lambda_f^2$.
 \end{itemize}
 \end{essentiel}
 

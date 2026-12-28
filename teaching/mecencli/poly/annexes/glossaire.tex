@@ -10,7 +10,7 @@
 \end{attention}
 \newcommand{\gl}[3]{\par\noindent\hangindent=4mm\RaggedRight #1\ifstrempty{#3}{}{ {\color{gris}(#3)}} : \emph{#2}\par}
 \newcommand{\gt}[1]{\par\addvspace{7pt}{\sffamily\bfseries\color{marine}#1}\par\nobreak\vskip1pt}
-\begin{figlarge}\small\setlength{\columnsep}{9mm}\setlength{\parskip}{1.6pt}\begin{multicols}{2}\RaggedRight
+\bcinq{\begingroup\hyphenpenalty10000 }{\begin{figlarge}}\small\setlength{\columnsep}{9mm}\setlength{\parskip}{1.6pt}\begin{multicols}{2}\RaggedRight
 \gt{Introduction et contraintes (chapitres 1 et 2)}
 \gl{milieu continu}{continuum}{}
 \gl{volume élémentaire représentatif}{representative volume element (RVE)}{VER}
@@ -77,4 +77,4 @@
 \gl{loi de Wolff}{Wolff's law}{}
 \gl{déviation des contraintes}{stress shielding}{}
 \gl{concentration de contraintes}{stress concentration}{}
-\end{multicols}\end{figlarge}
+\end{multicols}\bcinq{\endgroup\notes}{\end{figlarge}}
