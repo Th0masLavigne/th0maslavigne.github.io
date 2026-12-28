@@ -46,9 +46,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-ffddb4d044761647499b8396d9765133.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-053371e98209ad5c621d2f7358d56f26.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-45ca94e2784a4440687fb9d8b6b1da4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <script src="../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
@@ -705,9 +705,9 @@ window.Quarto = {
 </tr>
 <tr class="odd">
 <td style="text-align: left;">La réponse dépend-elle du temps ou de la vitesse ?</td>
-<td style="text-align: left;"><strong>viscoélastique</strong></td>
+<td style="text-align: left;"><strong>viscoélastique</strong> et/ou <strong>poroélastique</strong></td>
 <td style="text-align: left;">fluage, relaxation, courbe plus raide si on va vite</td>
-<td style="text-align: left;">cartilage, disque intervertébral</td>
+<td style="text-align: left;">ligament ; cartilage, disque intervertébral</td>
 </tr>
 <tr class="even">
 <td style="text-align: left;">Dépend-elle de la direction de traction ?</td>
@@ -872,9 +872,27 @@ window.Quarto = {
 <div class="meca" data-widget="viscoelasticite">
 <p><strong>À essayer.</strong> Comparez le fluage des trois modèles&nbsp;: seul Maxwell s’écoule sans fin (un fluide). En relaxation, Kelvin–Voigt ne relaxe pas, Zener relaxe jusqu’à <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(E_\infty\,\varepsilon_0\)</span>.</span> En cycles, faites varier la vitesse&nbsp;: pour Zener, la boucle (énergie dissipée) est la plus grosse quand <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\omega\,\tau \approx 1\)</span>,</span> c’est-à-dire pour une période d’environ <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(2\pi\tau\)</span> ;</span> pour Kelvin–Voigt, elle grossit sans limite avec la vitesse.</p>
 </div>
-<p>Le modèle de Zener est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques (de la seconde à l’heure&nbsp;: réorganisation du réseau, écoulement de l’eau) ; on combine alors plusieurs branches, ou l’on utilise la <strong>poroélasticité</strong> (un squelette solide traversé par un fluide), très utilisée pour le cartilage.</p>
+<p>Le modèle de Zener est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques (de la seconde à l’heure) ; on combine alors plusieurs branches.</p>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Avertissement</span>Viscoélastique, poroélastique, ou les deux ?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Fluage et relaxation ont deux origines possibles&nbsp;:</p>
+<ul>
+<li><strong>viscoélastique</strong>&nbsp;: le réseau solide (collagène, protéoglycanes) se réorganise. Le temps caractéristique <span class="math inline">\(\tau = \eta/E\)</span> ne dépend que du matériau ;</li>
+<li><strong>poroélastique</strong>&nbsp;: l’eau s’écoule à travers ce réseau, de perméabilité <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(k\)</span>,</span> et le volume change (voir <a href="../../teaching/mecencli/03-deformations.html">«&nbsp;Incompressible… aux temps courts&nbsp;»</a>). Le temps <span class="math inline">\(\tau \approx L^2/(k\,E)\)</span> croît comme le <strong>carré de la distance</strong> <span class="math inline">\(L\)</span> à parcourir&nbsp;: environ deux heures pour 2 mm de cartilage (<span class="math inline">\(E \approx 0{,}5\)</span> MPa, <span class="math inline">\(k \approx 10^{-15}\)</span> m²/(Pa·s)).</li>
+</ul>
+<p>Une seule courbe ne les distingue pas&nbsp;: il faut <strong>changer la taille</strong> de l’échantillon ou de l’appui. Souvent les deux coexistent&nbsp;: dans le cartilage, l’écoulement domine en compression, la viscosité du réseau en traction (<a href="https://doi.org/10.1115/1.2206201">Park et Ateshian, 2006</a>).</p>
+</div>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -883,7 +901,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>On impose <span class="math inline">\(\sigma(t) = \sigma_0\)</span> pour <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(t &gt; 0\)</span>,</span> avec <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\varepsilon(0) = 0\)</span>.</span> L’équation <span class="math inline">\(\eta\,\dot\varepsilon + E\,\varepsilon = \sigma_0\)</span> est linéaire du premier ordre&nbsp;:</p>
 <p><span class="math display">\[
@@ -918,7 +936,7 @@ window.Quarto = {
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -927,7 +945,7 @@ window.Quarto = {
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Contrainte vraie et contrainte nominale sont les versions à une dimension de <strong>tenseurs</strong> différents. Une force s’exerce toujours dans la configuration <strong>actuelle</strong> ; la question est&nbsp;: par quelle surface la divise-t-on, et dans quelle configuration écrit-on le résultat ?</p>
 <table class="caption-top table">
@@ -1002,7 +1020,7 @@ I_3 &amp;= \det\tens{C} = J^2 .
 \bar I_1 = J^{-2/3}\,I_1, \qquad \bar I_2 = J^{-4/3}\,I_2 .
 \]</span></p>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1011,7 +1029,7 @@ I_3 &amp;= \det\tens{C} = J^2 .
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Un simple gonflement uniforme (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\tens{F} = \alpha\,\Id\)</span>)</span> ne les change pas (ils restent égaux à 3)&nbsp;: ils ne voient que la forme. Ce n’est pas un détail. Avec <span class="math inline">\(I_1\)</span> au lieu de <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I_1\)</span>,</span> le terme <span class="math inline">\(c_1\,(I_1 - 3)\)</span> réagirait aussi au volume, et l’état de référence ne serait plus libre de contraintes&nbsp;: au repos, ce terme produirait une traction égale dans toutes les directions, de <span class="math inline">\(2\,c_1\)</span> au lieu de 0.</p>
 </div>
@@ -1047,7 +1065,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 \]</span></p>
 <p>puis un terme d’énergie des fibres, souvent une exponentielle de <span class="math inline">\((\bar I_4 - 1)^2\)</span> pour retrouver la courbe en J. Ce terme n’agit qu’en tension (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I_4 &gt; 1\)</span>)&nbsp;:</span> une fibre comprimée flambe et ne porte presque rien.</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Pour aller plus loin : les modèles HGO et GOH">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1056,7 +1074,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Le modèle de Holzapfel-Gasser-Ogden (HGO) s’écrit par exemple</p>
 <p><span class="math display">\[
@@ -1071,7 +1089,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 </div>
 </div>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1080,7 +1098,7 @@ I_4 = \vect{a}_0\cdot\tens{C}\,\vect{a}_0 = \lambda_f^2 , \qquad \bar I_4 = J^{-
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>En traction simple selon <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(x\)</span>,</span> un matériau incompressible (<span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(J = 1\)</span>,</span> donc <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I_1 = I_1\)</span>)</span> s’allonge de <span class="math inline">\(\lambda\)</span> et s’amincit de <span class="math inline">\(1/\sqrt{\lambda}\)</span> dans les deux autres directions&nbsp;:</p>
 <p><span class="math display">\[
@@ -1111,7 +1129,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <p>Le modèle HGO en tient compte avec un terme de fibres par famille, en plus du terme en <span class="math inline">\(c_1\)</span> de la matrice (l’élastine).</p>
 <div class="callout callout-style-default callout-note callout-titled" title="Pour aller plus loin : l'énergie HGO de la paroi">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1120,7 +1138,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>Avec un invariant par famille, <span class="math inline">\(\bar I_4 = J^{-2/3}\,\vect{a}_0\cdot\tens{C}\,\vect{a}_0\)</span> et <span class="math-punct" style="display:inline-block;white-space:nowrap;text-indent:0"><span class="math inline">\(\bar I_6 = J^{-2/3}\,\vect{g}_0\cdot\tens{C}\,\vect{g}_0\)</span>&nbsp;:</span></p>
 <p><span class="math display">\[
@@ -1159,7 +1177,7 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 <section id="pour-vérifier" class="level2">
 <h2 class="anchored" data-anchor-id="pour-vérifier">Pour vérifier</h2>
 <div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
@@ -1168,25 +1186,9 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
-<div id="callout-12" class="callout-12-contents callout-collapse collapse">
-<div class="callout-body-container callout-body">
-<p>Parce que les fibres de collagène sont initialement <strong>ondulées</strong>&nbsp;: on commence par les déplier, ce qui ne demande presque aucun effort. La raideur augmente à mesure qu’elles deviennent droites et s’étirent.</p>
-</div>
-</div>
-</div>
-<div class="callout callout-style-default callout-note callout-titled">
-<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-13-contents" aria-controls="callout-13" aria-expanded="false" aria-label="Toggle callout">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>On étire un ligament par paliers, en attendant à chaque palier. Que voit-on sur la force ?
-</div>
-<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
-</div>
 <div id="callout-13" class="callout-13-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<p>À chaque palier, la force monte puis <strong>diminue</strong> (relaxation) avant de se stabiliser&nbsp;: la courbe force–allongement «&nbsp;en escalier&nbsp;» dépend du temps d’attente. Une courbe obtenue à vitesse constante dépend de cette vitesse&nbsp;: il faut toujours la préciser.</p>
+<p>Parce que les fibres de collagène sont initialement <strong>ondulées</strong>&nbsp;: on commence par les déplier, ce qui ne demande presque aucun effort. La raideur augmente à mesure qu’elles deviennent droites et s’étirent.</p>
 </div>
 </div>
 </div>
@@ -1196,11 +1198,27 @@ I_1 = \lambda^2 + \frac{2}{\lambda}, \qquad \psi(\lambda) = c_1\left(\lambda^2 +
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-<span class="screen-reader-only">Note</span>Que se passe-t-il si l’on mesure un tissu fibreux dans une direction qui n’est pas celle des fibres ?
+<span class="screen-reader-only">Note</span>On étire un ligament par paliers, en attendant à chaque palier. Que voit-on sur la force ?
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-14" class="callout-14-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>À chaque palier, la force monte puis <strong>diminue</strong> (relaxation) avant de se stabiliser&nbsp;: la courbe force–allongement «&nbsp;en escalier&nbsp;» dépend du temps d’attente. Une courbe obtenue à vitesse constante dépend de cette vitesse&nbsp;: il faut toujours la préciser.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center collapsed" data-bs-toggle="collapse" data-bs-target=".callout-15-contents" aria-controls="callout-15" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Que se passe-t-il si l’on mesure un tissu fibreux dans une direction qui n’est pas celle des fibres ?
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-15" class="callout-15-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <p>On mesure un mélange de la réponse de la matrice et des fibres, qui dépend de l’angle&nbsp;: les paramètres obtenus ne sont pas ceux du matériau dans sa base naturelle.</p>
 </div>

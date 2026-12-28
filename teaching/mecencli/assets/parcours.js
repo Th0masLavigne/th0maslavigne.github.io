@@ -7,10 +7,9 @@
    2. « PDF » button next to the title. Chapters: the course notes
       ../pdf/mecencli-cours-complet.pdf or mecencli-en-cours-complet.pdf
       (LaTeX, see ../poly/), opened at the right chapter (POLY). Problem sets:
-      ../pdf/mecencli-….pdf, made by tools/export_pdf.py when the site is
-      published. When the file does not exist (local preview), the print window of the browser opens
-      instead: « Save as PDF » gives nearly the same document.
-   3. ?pdf (used by tools/export_pdf.py) prepares the page for printing:
+      ../pdf/mecencli-td….pdf, statement and solution, from the same LaTeX texts.
+      When the file does not exist (local preview), the print window of the browser opens instead.
+   3. ?pdf in the address prepares the page itself for printing (the PDFs of the site no longer come from there):
       ?pdf=cours   answers of the questions shown
       ?pdf=enonce  problem set without its solutions
       ?pdf=corrige problem set with its solutions
@@ -84,8 +83,8 @@
         if (a.classList.contains("bouton-pdf")) { window.print(); return; }
         let m = document.querySelector(".pdf-absent");
         if (!m) { m = el("p", "pdf-absent"); m.setAttribute("role", "status"); a.closest(".telecharger").insertAdjacentElement("afterend", m); }
-        m.textContent = T("Ce PDF est fabriqué à la publication du site. En local : python3 teaching/mecencli/tools/export_pdf.py après quarto render.",
-          "This PDF is made when the site is published. Locally: python3 teaching/mecencli/tools/export_pdf.py after quarto render.");
+        m.textContent = T("Ce PDF est fabriqué à la publication du site. En local : teaching/mecencli/poly/outils/compiler.sh (cours, TD) ou teaching/mecencli/tools/export_pdf.py (diaporamas).",
+          "This PDF is made when the site is published. Locally: teaching/mecencli/poly/outils/compiler.sh (course, problem sets) or teaching/mecencli/tools/export_pdf.py (slides).");
       });
     });
   }
