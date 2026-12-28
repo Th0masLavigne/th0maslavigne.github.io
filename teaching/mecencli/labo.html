@@ -989,13 +989,246 @@ window.Quarto = {
 
 <a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Retour au sommet</a></main> <!-- /main -->
 <!-- =====================================================================
+     French labels, shown when a browser (Safari, Chrome, Firefox…) translates a page into French.
+     Isolated words are often translated badly ("Home" → "Maison"): the labels listed here are kept
+     away from the translator and replaced by the French text below (code: site-scripts.html, part 9).
+     One line per label: "English": "French". Capital letters, icons, arrows and numbers around the label do not matter.
+     ===================================================================== -->
+<script>
+window.LABELS_FR = {
+  /* menu */
+  "Home": "Accueil",
+  "News": "Actualités",
+  "Research": "Recherche",
+  "Projects": "Projets",
+  "Publications": "Publications",
+  "Publications & Outreach": "Publications & vulgarisation",
+  "Conference Talks": "Conférences",
+  "Software & Open Data": "Logiciels & données ouvertes",
+  "Academia": "Enseignement & parcours",
+  "Teaching & Supervision": "Enseignement & encadrement",
+  "Course Resources": "Ressources de cours",
+  "Positions, Education & Awards": "Postes, formation & distinctions",
+  "Academic CV (EN)": "CV académique (EN)",
+  "Academic CV (FR)": "CV académique (FR)",
+  "Narrative CV (2025)": "CV narratif (2025)",
+  "Back to top": "Haut de page",
+
+  /* home page */
+  "Post-doctoral researcher · LMS · CNRS · École polytechnique · IP Paris": "Chercheur post-doctorant · LMS · CNRS · École polytechnique · IP Paris",
+  "Email": "E-mail",
+  "Welcome!": "Bienvenue !",
+  "This work serves concrete health questions:": "Ces travaux répondent à des questions de santé concrètes :",
+  "Academic CV": "CV académique",
+  "Discover the project": "Découvrir le projet",
+  "Open the course": "Ouvrir le cours",
+  "See the group's research": "Voir les recherches du groupe",
+  "Press on the skin yourself": "Appuyer soi-même sur la peau",
+  "Get the code": "Voir le code",
+  "Figures of the course": "Figures du cours",
+  "Illustration generated with AI": "Illustration générée par IA",
+  "Simplified simulation made for this site": "Simulation simplifiée faite pour ce site",
+  "Teaching · École polytechnique": "Enseignement · École polytechnique",
+  "Poromechanics": "Poromécanique",
+  "Articles": "Articles",
+  "All news": "Toutes les actualités",
+  "All articles": "Tous les articles",
+  "My Thesis in the News": "Ma thèse dans les médias",
+  "Rolf Tarrach Award": "Prix Rolf Tarrach",
+  "Porous liquids": "Liquides poreux",
+  "Two-phase flow": "Écoulement diphasique",
+  "Glioblastoma": "Glioblastome",
+  "Micromodel drainage": "Drainage d'un micromodèle",
+  "Current and Recent Research": "Recherches actuelles et récentes",
+  "LMS group website": "Site du groupe au LMS",
+  "Software": "Logiciels",
+  "The PhD Journey": "Le parcours de thèse",
+  "Rolf Tarrach Prize": "Prix Rolf Tarrach",
+  "Excellent Thesis Award": "Prix d'excellence de thèse",
+  "Prix Pierre Bézier candidate": "Candidat au prix Pierre Bézier",
+  "Manuscript": "Manuscrit",
+  "Full manuscript": "Manuscrit complet",
+  "Thesis defence slides": "Diapositives de soutenance",
+  "Summary": "Résumé",
+  "General-public slides": "Diapositives grand public",
+  "International Research Footprint": "Parcours de recherche international",
+  "Reset view": "Recentrer la carte",
+  "Research labs & education": "Laboratoires & formation",
+  "Conferences & symposiums": "Conférences & symposiums",
+  "Collaborations, Teaching & Mentoring": "Collaborations, enseignement & encadrement",
+  "Contact me": "Me contacter",
+  "FEniCSx tutorials": "Tutoriels FEniCSx",
+
+  /* news and talks */
+  "Upcoming": "À venir",
+  "Past": "Passé",
+  "All": "Tout",
+  "Award": "Prix",
+  "Conferences": "Conférences",
+  "Conference": "Conférence",
+  "Education": "Formation",
+  "Graduation": "Remise de diplôme",
+  "Outreach": "Vulgarisation",
+  "Technical": "Technique",
+  "Visiting": "Séjour",
+  "Invited": "Invité",
+  "Organised": "Organisé",
+  "Poster": "Poster",
+  "Symposium": "Symposium",
+  "Published": "Publié le",
+  "Read more": "Lire la suite",
+  "Nothing here yet.": "Rien ici pour l'instant.",
+  "Today": "Aujourd'hui",
+  "Tomorrow": "Demain",
+  "Happening now": "En ce moment",
+  "Abstract": "Résumé",
+  "Slides": "Diapositives",
+  "Video": "Vidéo",
+  "Code": "Code",
+  "Read the paper": "Lire l'article",
+  "Read the abstract": "Lire le résumé",
+  "Code on GitHub": "Code sur GitHub",
+  "Conference website": "Site de la conférence",
+  "Course flyer": "Brochure du cours",
+  "View tutorials": "Voir les tutoriels",
+  "HPC tutorials": "Tutoriels HPC",
+  "Watch the ceremony recording": "Voir la cérémonie en vidéo",
+  "Uni.lu article": "Article d'Uni.lu",
+  "Short video": "Courte vidéo",
+  "Legato Team news": "Actualités de l'équipe Legato",
+  "LinkedIn post": "Publication LinkedIn",
+  "Journal article": "Article scientifique",
+  "Jan": "janv.", "Feb": "févr.", "Mar": "mars", "Apr": "avr.", "May": "mai", "Jun": "juin",
+  "Jul": "juil.", "Aug": "août", "Sep": "sept.", "Oct": "oct.", "Nov": "nov.", "Dec": "déc.",
+
+  /* projects */
+  "Projects & Research Themes": "Projets & thèmes de recherche",
+  "Ongoing projects": "Projets en cours",
+  "Past projects": "Projets passés",
+  "Project details": "Détail des projets",
+  "Ongoing": "En cours",
+  "Research themes:": "Thèmes de recherche :",
+  "All projects": "Tous les projets",
+  "Related publications": "Publications associées",
+  "Lead Post-doc": "Responsable (post-doc)",
+  "Lead (PhD)": "Responsable (thèse)",
+  "Lead (Intern)": "Responsable (stage)",
+  "Lead (MSc)": "Responsable (master)",
+  "Co-Lead (Intern)": "Coresponsable (stage)",
+  "Collab": "Collaboration",
+  "AFR-FNR Grant": "Bourse AFR-FNR",
+  "Not held": "Libre",
+  "Held all around": "Tenu tout autour",
+  "Sides cut off": "Côtés coupés",
+  "Relax the cells": "Relâcher les cellules",
+  "Make the cells pull": "Faire tirer les cellules",
+  "Size of the gel": "Taille du gel",
+  "Pull on the pillars": "Traction sur les piliers",
+  "Healthy": "Saine",
+  "After laser surgery": "Après laser",
+  "Keratoconus": "Kératocône",
+  "Pressure": "Pression",
+  "Inject the oil": "Injecter l'huile",
+  "Reachable zones": "Zones accessibles",
+  "Replay": "Rejouer",
+  "injected oil": "huile injectée",
+  "water": "eau",
+  "out of reach": "hors d'atteinte",
+  "grains": "grains",
+  "low pressure": "basse pression",
+  "high pressure": "haute pression",
+  "blood vessels": "vaisseaux sanguins",
+  "interstitial fluid": "liquide interstitiel",
+  "fluid under pressure": "liquide sous pression",
+  "push on the vessels": "poussée sur les vaisseaux",
+  "Hold to press": "Maintenir pour appuyer",
+  "Light pressure": "Appui léger",
+  "Firm pressure": "Appui ferme",
+
+  /* publications */
+  "Clear filter": "Effacer le filtre",
+  "Under review": "En évaluation",
+  "PhD thesis": "Thèse de doctorat",
+  "Conf proceedings": "Actes de conférence",
+  "Authors:": "Auteurs :",
+  "Keywords:": "Mots-clés :",
+  "Copy BibTeX": "Copier le BibTeX",
+  "Copied": "Copié",
+  "Most Cited Paper": "Article le plus cité",
+  "Patents": "Brevets",
+  "Current and Recent Work": "Travaux actuels et récents",
+  "Cellular Hydrogels": "Hydrogels cellularisés",
+  "Brain Mechanics": "Mécanique du cerveau",
+  "Public Outreach": "Vulgarisation scientifique",
+  "Dissemination of my PhD": "Ma thèse pour le grand public",
+  "Articles in Eduscol [French]": "Articles sur Éduscol [en français]",
+  "Read on Eduscol": "Lire sur Éduscol",
+  "Academic Service & Open Science": "Vie scientifique & science ouverte",
+
+  /* teaching and courses */
+  "Student Supervision": "Encadrement d'étudiants",
+  "Research & Computational Mentorship": "Accompagnement en recherche et en calcul",
+  "University Teaching": "Enseignement universitaire",
+  "Lecturer & Teaching Assistant — Biomechanics": "Chargé de cours et de TD — Biomécanique",
+  "Part-time Lecturer & Teaching Assistant (vacataire)": "Chargé de cours et de TD (vacataire)",
+  "Interactive course notes (FR)": "Cours interactif (FR)",
+  "English version": "Version anglaise",
+  "Detailed teaching record in my CV": "Détail des enseignements dans mon CV",
+  "Academic Tutor": "Tuteur",
+  "Preparatory Classes & Publications": "Classes préparatoires & publications",
+  "Textbook Co-Author": "Coauteur d'un ouvrage",
+  "View the book": "Voir le livre",
+  "Oral Examiner (Khôlleur)": "Khôlleur",
+  "Training in Numerical Tools": "Formation aux outils numériques",
+  "Tutorial website": "Site des tutoriels",
+  "GitHub repository": "Dépôt GitHub",
+  "Courses": "Cours",
+  "Open the course (FR)": "Ouvrir le cours (FR)",
+  "Exercises (FR)": "Exercices (FR)",
+  "Slides (FR)": "Diapositives (FR)",
+  "Slides (EN)": "Diapositives (EN)",
+  "Tutorials": "Tutoriels",
+  "FEniCSx & GMSH tutorials": "Tutoriels FEniCSx & GMSH",
+
+  /* positions, education, awards */
+  "Research Positions": "Postes de recherche",
+  "CNRS Post-Doctoral Researcher (ANR ROSALY)": "Chercheur post-doctorant CNRS (ANR ROSALY)",
+  "Post-Doctoral Researcher (ANR MATISSE)": "Chercheur post-doctorant (ANR MATISSE)",
+  "Doctoral Researcher (AFR-FNR Grant N°17013182)": "Doctorant (bourse AFR-FNR n° 17013182)",
+  "Research Internships": "Stages de recherche",
+  "Cotutelle PhD in Engineering Sciences (Biomechanics)": "Doctorat en cotutelle, sciences pour l'ingénieur (biomécanique)",
+  "Read the manuscript": "Lire le manuscrit",
+  "Read the news": "Lire l'actualité",
+  "Fellowships & Awards": "Bourses & distinctions",
+  "Skills & Languages": "Compétences & langues",
+  "Numerical mechanics": "Mécanique numérique",
+  "Software engineering": "Génie logiciel",
+  "Specialised methods": "Méthodes spécialisées",
+  "Other tools": "Autres outils",
+  "Languages": "Langues",
+  "Personal interests": "Centres d'intérêt",
+
+  /* software */
+  "Library": "Bibliothèque",
+  "fenicsoft on GitHub": "fenicsoft sur GitHub",
+  "Public repositories (author & maintainer)": "Dépôts publics (auteur & mainteneur)",
+  "Repository": "Dépôt",
+  "Website": "Site web",
+  "Related article": "Article associé",
+  "Related preprint": "Prépublication associée",
+  "All my repositories": "Tous mes dépôts",
+  "Contributions & HPC": "Contributions & calcul intensif"
+};
+</script>
+<!-- =====================================================================
      Global scripts — inlined in every page through `include-after-body`
      in _quarto.yml (so no relative-path problems in posts/ sub-folders).
      Each block only runs if its element exists on the page:
        1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
        2. navbar height (sticky offsets)      5. publications (#pub-app)
        3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
-       8. printing in dark mode               7. news post category links
+       7. news post category links            8. printing in dark mode
+       9. French labels (labels-fr.html)
      You normally never need to edit this file.
      ===================================================================== -->
 <script>
@@ -1327,6 +1560,64 @@ window.Quarto = {
     window.addEventListener('afterprint', function () { if (dark) toggleColorMode(true); });
   }
 
+  /* 9. French labels. When a browser translates a page into French, the labels listed in labels-fr.html show the French
+        text written there. They are marked translate="no", so the browser leaves them alone. Safari, Chrome and Firefox
+        change <html lang>; for the others, the first paragraph of the page is checked for French words.            */
+  function initLabels() {
+    var html = document.documentElement, list = window.LABELS_FR || {}, dict = {}, items = [], swapped = [], fr = false, watch;
+    if (!/^en/i.test(html.lang)) return;
+    var parts = function (t) { return /^([^A-Za-zÀ-ÿ]*)([\s\S]*?)([\s\d→↓↑✕]*)$/.exec(t); };      // icons and numbers | label | arrows and numbers
+    var key = function (t) { return parts(t)[2].replace(/\s+/g, ' ').replace(/’/g, "'").toLowerCase(); };
+    Object.keys(list).forEach(function (k) { dict[key(k)] = list[k]; });
+    var find = function (t) { var k = t.length < 120 && key(t); return k && dict.hasOwnProperty(k) ? dict[k] : null; };
+
+    var root = /\/teaching\/mecencli/.test(location.pathname) ? '#quarto-header ' : '';                // course pages: only the menu
+    document.querySelectorAll('h1,h2,h3,h4,h5,p,li,div,a,span,strong,button,label'.split(',').map(function (t) { return root + t; }).join(',')).forEach(function (e) {
+      if (!find(e.textContent) || e.closest('[translate="no"],svg,pre')) return;
+      if (Array.prototype.some.call(e.children, function (c) { return find(c.textContent); })) return;      // the element inside is the label
+      var block = e.closest('p,li');                                                                       // not in the middle of a sentence
+      if (block && block !== e && e.tagName !== 'SPAN' && !e.closest('header,button,.btn,.what,.all,.proj-badges') && key(block.textContent) !== key(e.textContent)
+          && !(/:$/.test(key(e.textContent)) && block.textContent.trim().indexOf(e.textContent.trim()) === 0)) return;
+      var p = parts(e.textContent.trim());
+      e.setAttribute('translate', 'no'); e.classList.add('notranslate');
+      items.push({ e: e, en: e.textContent.trim(), fr: p[1] + find(e.textContent), after: p[3], tries: 0 });
+    });
+
+    function write(n, t, en) { if (n.data.toLowerCase() !== t.toLowerCase()) { swapped.push([n, en || n.data, t]); n.data = t; } }
+    function toFrench(it) {
+      var e = it.e, text = find(e.textContent), nodes = [], n, w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while ((n = w.nextNode())) if (/[A-Za-zÀ-ÿ]/.test(n.data)) nodes.push(n);
+      if (!nodes.length) return;
+      if (text) {
+        var main = nodes.filter(function (n) { return find(n.data); })[0], p = parts((main || nodes[0]).data);
+        write(main || nodes[0], p[1] + text + (main ? p[3] : ''));
+        if (!main) nodes.slice(1).forEach(function (n) { write(n, ''); });
+      } else if (e.textContent !== it.out && it.tries++ < 4) {                                            // the browser translated it all the same
+        write(nodes[0], it.fr + (/[→↓↑✕]/.test(it.after) ? it.after : ''), it.en); nodes.slice(1).forEach(function (n) { write(n, ''); });
+      }
+      it.out = e.textContent;
+    }
+    function check() {
+      var probe = document.querySelector('main p:not([translate="no"])'), words = probe && probe.textContent.match(/(^|\s)(le|la|les|des|du|et|une?|pour|dans|sur|qui)(?=\s)/gi);
+      var now = /^fr/i.test(html.lang) || !!(words && words.length > 2);
+      if (now === fr) return;
+      fr = now;
+      if (fr) {
+        items.forEach(toFrench);
+        watch = new MutationObserver(function (m) { items.forEach(function (it) { if (m.some(function (r) { return it.e.contains(r.target); })) toFrench(it); }); });
+        items.forEach(function (it) { watch.observe(it.e, { childList: true, characterData: true, subtree: true }); });      // labels changed later by a script or by the browser
+      } else {
+        watch.disconnect();
+        swapped.reverse().forEach(function (s) { if (s[0].data === s[2]) s[0].data = s[1]; }); swapped = [];
+        items.forEach(function (it) { it.tries = 0; it.out = null; });
+      }
+    }
+    new MutationObserver(check).observe(html, { attributes: true, attributeFilter: ['lang', 'class'] });
+    var first = document.querySelector('main p:not([translate="no"])');
+    if (first) new MutationObserver(check).observe(first, { childList: true, characterData: true, subtree: true });
+    check();
+  }
+
   function init() {
     navHeight();
     initPrint();
@@ -1337,6 +1628,7 @@ window.Quarto = {
     var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
     // "PhD" stays as it is when a browser translates the page (Google writes "docteur en philosophie")
     document.querySelectorAll('.navbar-brand, .navbar-title').forEach(function (el) { el.setAttribute('translate', 'no'); el.classList.add('notranslate'); });
+    initLabels();
     window.stmReveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
