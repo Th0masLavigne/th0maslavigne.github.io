@@ -41,7 +41,7 @@
   image: "resources/images/carousel/course_mecencli.jpg"
   alt: "Figures of the course: stress map in the wall of a pressurised artery, a small cube of tissue, and the nine terms of the stress matrix"
   chip: "Teaching · École polytechnique"
-  text: "Stresses and strains in living tissues, with figures to play with."
+  text: "Stress and deformation in living tissues, with interactive figures."
   link: "courses.html"
   link-text: "Open the course"
   credit: "Figures of the course"
