@@ -1,10 +1,20 @@
-% L'intérieur en B5 : les pages A4 réduites à 84 %, au milieu d'une page de 176 x 250 mm (même rapport, à 1 mm près).
-% Lancé par compiler.sh, avec pdflatex : \source est le PDF des pages A4, \titre son titre.
-\documentclass{article}
-\usepackage[paperwidth=176mm,paperheight=250mm,margin=0pt]{geometry}
+% L'intérieur à relier, en A4 ou en B5, à partir des pages A4. Lancé par compiler.sh, avec pdflatex :
+%   \source   le PDF des pages A4        \titre   son titre        \formatpapier   A4 ou B5
+% B5 : les pages réduites à 84 %, au milieu d'une page de 176 x 250 mm (même rapport, à 1 mm près).
+% Dans les deux formats, les pages sont décalées vers l'extérieur, à droite pour les impaires, à gauche pour les paires :
+% une reliure collée cache quelques millimètres de la marge intérieure.
+\documentclass[twoside]{article}
+\def\formatB{B5}
+\ifx\formatpapier\formatB
+  \usepackage[paperwidth=176mm,paperheight=250mm,margin=0pt]{geometry}
+  \newcommand{\reduction}{0.838095}\newcommand{\decalage}{3.5mm}          % marges : 21 mm dedans, 14 mm dehors
+\else
+  \usepackage[a4paper,margin=0pt]{geometry}
+  \newcommand{\reduction}{1}\newcommand{\decalage}{4mm}                   % marges : 25 mm dedans, 17 mm dehors
+\fi
 \usepackage{pdfpages}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{pdftitle={\titre},pdfauthor={Thomas Lavigne}}
 \begin{document}
-\includepdf[pages=-,noautoscale,scale=0.838095]{\source.pdf}
+\includepdf[pages=-,noautoscale,scale=\reduction,offset=\decalage\space 0mm]{\source.pdf}
 \end{document}

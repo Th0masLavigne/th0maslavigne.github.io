@@ -75,7 +75,7 @@ Les pages des étudiants, avec le numéro des diapositives dans la marge et, à 
 | A4, en anglais | [couverture]($depot/raw/$BRANCHE/mecencli-en-impression-A4-couverture.pdf) | [intérieur]($depot/raw/$BRANCHE/mecencli-en-impression-A4-interieur.pdf) |
 | B5, en anglais | [couverture]($depot/raw/$BRANCHE/mecencli-en-impression-B5-couverture.pdf) | [intérieur]($depot/raw/$BRANCHE/mecencli-en-impression-B5-interieur.pdf) |
 
-L'intérieur s'imprime recto verso, à 100 %. Le B5 (176 x 250 mm) est la page A4 réduite à 84 %. La couverture porte la quatrième, la
+L'intérieur s'imprime recto verso, à 100 % (« taille réelle », sans ajustement à la page). Ses marges sont plus larges du côté de la reliure. Le B5 (176 x 250 mm) est la page A4 réduite à 84 %. La couverture porte la quatrième, la
 tranche et la première, avec 3 mm de fond perdu et les traits de coupe et de pli. L'épaisseur de la tranche est calculée pour du papier
 de 80 g/m² ; si l'imprimeur en donne une autre : \`teaching/mecencli/poly/outils/compiler.sh impression 5,2\` (en millimètres).
 

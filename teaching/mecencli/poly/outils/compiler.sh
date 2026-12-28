@@ -75,12 +75,15 @@ impression() {                                 # impression <-en ou rien> <préf
   local f avant="" ; [ -z "$tranche" ] || avant="\\def\\tranche{$tranche}"
   [ -f "poly$1.aux" ] || compile "poly$1"      # le nombre de pages, pour l'épaisseur de la tranche
   for f in A4 B5; do compile "couverture$1" "$2impression-$f-couverture" "\\def\\formatpapier{$f}$avant"; done
-  compile "impression$1" "$2impression-A4-interieur"
-  if ! pdflatex -interaction=nonstopmode -halt-on-error -jobname=reduire "\\def\\source{impression$1}\\def\\titre{$3}\\input{outils/reduire}" >/dev/null; then
-    echo "Erreur LaTeX (détails dans reduire.log)"; echo reduire.log >erreur.txt; exit 1
-  fi
-  mv reduire.pdf "../pdf/$2impression-B5-interieur.pdf"
-  echo "-> teaching/mecencli/pdf/$2impression-B5-interieur.pdf"
+  compile "impression$1"
+  for f in A4 B5; do                           # les pages, décalées vers l'extérieur pour la reliure, et réduites en B5
+    if ! pdflatex -interaction=nonstopmode -halt-on-error -jobname=reduire \
+        "\\def\\source{impression$1}\\def\\formatpapier{$f}\\def\\titre{$3}\\input{outils/reduire}" >/dev/null; then
+      echo "Erreur LaTeX (détails dans reduire.log)"; echo reduire.log >erreur.txt; exit 1
+    fi
+    mv reduire.pdf "../pdf/$2impression-$f-interieur.pdf"
+    echo "-> teaching/mecencli/pdf/$2impression-$f-interieur.pdf"
+  done
 }
 case "${1:-tout}" in tout|profs|impression)
   impression "" mecencli- "Introduction à la mécanique des milieux continus"

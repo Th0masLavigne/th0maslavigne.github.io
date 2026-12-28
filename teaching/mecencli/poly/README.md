@@ -112,7 +112,9 @@ régler). Une figure et les étapes à côté d'elle ne se coupent pas : pour é
 **Faire relier.** `couverture.tex` pose la quatrième, la tranche et la première côte à côte (3 mm de fond perdu, traits de coupe et de
 pli, formats rognés écrits dans le PDF) ; `impression.tex` donne les pages intérieures, avec une page de titre et une page de notes à la
 place de la couverture, donc les mêmes numéros. Deux formats : A4, et B5 (176 × 250 mm), qui est la page A4 réduite à 84 % (le texte de
-10,5 pt y fait 8,8 pt) : la mise en page n'est pas refaite, les pages sont les mêmes. La tranche est calculée d'après le nombre de pages (0,1 mm par feuille, `\epaisseurfeuille`) ;
+10,5 pt y fait 8,8 pt) : la mise en page n'est pas refaite, les pages sont les mêmes. `outils/reduire.tex`
+décale aussi les pages vers l'extérieur, parce que la colle cache une partie de la marge intérieure : 25 mm dedans et 17 mm dehors en A4,
+21 et 14 mm en B5. La tranche est calculée d'après le nombre de pages (0,1 mm par feuille, `\epaisseurfeuille`) ;
 la même dans les deux formats ; celle que donne l'imprimeur s'écrit `outils/compiler.sh impression 5,2`. Son texte disparaît sous 3,5 mm.
 
 **Impression en livret.** Chaque chapitre commence sur une page de droite (`\droite`), les TD, les corrigés et les annexes aussi. Il finit
