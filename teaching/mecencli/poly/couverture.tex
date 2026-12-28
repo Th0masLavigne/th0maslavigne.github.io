@@ -1,0 +1,63 @@
+% !TEX TS-program = lualatex
+% !TeX program = lualatex
+% La couverture à imprimer, d'un seul tenant : quatrième, tranche, première, avec 3 mm de fond perdu et les traits de coupe.
+% Compiler avec outils/compiler.sh impression, après le polycopié : le nombre de pages est lu dans poly.aux.
+% Deux formats, A4 et B5 (176 x 250 mm) : \formatpapier. Le B5 est la page A4 réduite à 84 % ; la tranche, elle, dépend du papier
+% et garde son épaisseur. Elle est calculée, ou donnée en millimètres (celle de l'imprimeur) : outils/compiler.sh impression 5,2
+\documentclass[10pt,oneside]{book}
+\usepackage{poly}
+\begin{luacode*}
+local f = io.open(token.is_defined("versionen") and "poly-en.aux" or "poly.aux")
+local n = f and f:read("a"):match("\\newlabel{LastPage}{{[^{}]*}{(%d+)}")
+if f then f:close() end
+if not n then tex.error("Compiler d'abord le polycopié : le nombre de pages manque dans poly.aux") end
+function calculertranche(feuille) tex.sprint(string.format("%.1f", math.ceil((n or 80)/2)*feuille)) end
+-- le format rogné et le fond perdu, écrits dans le PDF pour l'imprimeur
+function boites(marge, larg, haut, fond)
+  local function boite(d) return string.format("[%.3f %.3f %.3f %.3f]", marge-d, marge-d, marge+larg+d, marge+haut+d) end
+  pdf.setpageattributes("/TrimBox " .. boite(0) .. " /BleedBox " .. boite(fond))
+end
+\end{luacode*}
+\newcommand{\epaisseurfeuille}{0.1}                                      % en mm : papier de 80 g/m² (0,11 pour 90 g, 0,12 pour 100 g)
+\ifdefined\tranche\else\edef\tranche{\directlua{calculertranche(\epaisseurfeuille)}}\fi
+\ifdefined\formatpapier\else\def\formatpapier{A4}\fi \def\formatB{B5}
+\newlength{\lp}\newlength{\hp}\setlength{\lp}{210mm}\setlength{\hp}{297mm}\newcommand{\corpstranche}{7.5}
+\ifx\formatpapier\formatB\setlength{\lp}{176mm}\setlength{\hp}{250mm}\renewcommand{\corpstranche}{8.2}\fi
+\newlength{\vraietranche}\setlength{\vraietranche}{\tranche mm}
+\pgfmathsetmacro{\echelle}{\lp/210mm}
+\pgfmathsetlengthmacro{\latranche}{\vraietranche/\echelle}             % dans le dessin, fait en A4 puis réduit
+\newcommand{\fondperdu}{3mm}\newcommand{\marge}{10mm}                    % la marge porte les traits de coupe
+\newlength{\larg}\setlength{\larg}{\dimexpr\lp+\lp+\vraietranche\relax}  % la largeur rognée
+\paperwidth=\dimexpr\larg+\marge+\marge\relax \paperheight=\dimexpr\hp+\marge+\marge\relax \pagewidth=\paperwidth \pageheight=\paperheight
+\newcommand{\enbp}[1]{\number\dimexpr#1\relax/65781.76}
+\directlua{boites(\enbp{\marge}, \enbp{\larg}, \enbp{\hp}, \enbp{\fondperdu})}
+\hypersetup{pdftitle={\dire{Introduction à la mécanique des milieux continus, couverture à imprimer en \formatpapier\space(tranche de \tranche\space mm)}{Introduction to Continuum Mechanics, cover to print, \formatpapier\space(\tranche\space mm spine)}},pdfauthor={Thomas Lavigne},pdflang={\dire{fr}{en}}}
+\pagestyle{empty}
+\begin{document}
+\input{annexes/couvertures}
+% \posee{abscisse}{contenu} : une page A4 dont le bord gauche est à cette abscisse ; « current page » la désigne
+\newcommand{\posee}[2]{\begin{scope}\node[minimum width=210mm,minimum height=297mm,inner sep=0pt,outer sep=0pt,anchor=south west](current page)at(#1,0){};#2\end{scope}}
+\newsavebox{\dessinentier}
+\pgfmathsetlengthmacro{\fp}{\fondperdu/\echelle}\pgfmathsetlengthmacro{\fpv}{(\hp/\echelle-297mm)/2+\fp} % en B5, 0,5 mm de plus en haut et en bas
+\sbox{\dessinentier}{\begin{tikzpicture}
+\clip(-\fp,-\fpv)rectangle(\dimexpr420mm+\latranche+\fp\relax,\dimexpr297mm+\fpv\relax);
+\posee{0mm}{\contenuquatrieme}
+\posee{\dimexpr210mm+\latranche\relax}{\contenupremiere}
+% la tranche, dans le blanc du haut : de bas en haut en français, de haut en bas en anglais ; rien sous 3,5 mm
+\ifdim\vraietranche<3.5mm\else
+  \node[rotate=\dire{90}{-90},font=\sffamily\fontsize{\corpstranche}{\corpstranche}\selectfont,inner sep=0pt]at(\dimexpr210mm+.5\dimexpr\latranche\relax\relax,251mm)
+    {T. Lavigne\hspace{4mm}{\sansbold\dire{Introduction à la mécanique des milieux continus}{Introduction to Continuum Mechanics}}};\fi
+\end{tikzpicture}}
+% la page entière, posée depuis son coin (sans « remember picture » : \posee a pris le nom de la page)
+\newsavebox{\pageentiere}
+\sbox{\pageentiere}{\begin{tikzpicture}
+\useasboundingbox(-\marge,-\marge)rectangle(\dimexpr\larg+\marge\relax,\dimexpr\hp+\marge\relax);
+\node[inner sep=0pt]at(.5\larg,.5\hp){\scalebox{\echelle}{\usebox{\dessinentier}}};
+% traits de coupe aux quatre coins, traits de pli de chaque côté de la tranche
+\foreach \x in {0mm,\larg}{\draw[line width=.25pt,black](\x,-4mm)--++(0,-5mm)(\x,\hp+4mm)--++(0,5mm);}
+\foreach \y in {0mm,\hp}{\draw[line width=.25pt,black](-4mm,\y)--++(-5mm,0)(\larg+4mm,\y)--++(5mm,0);}
+\foreach \x in {\lp,\lp+\vraietranche}{\draw[line width=.25pt,black,densely dashed](\x,-4mm)--++(0,-5mm)(\x,\hp+4mm)--++(0,5mm);}
+\end{tikzpicture}}
+\AddToHook{shipout/foreground}{\put(0pt,-\paperheight){\usebox{\pageentiere}}}
+\null
+\end{document}

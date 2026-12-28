@@ -3,6 +3,7 @@
 %  - texte : TeX Gyre Pagella ; titres et schémas : Source Sans ; maths : Pagella Math
 %  - noir, gris et UNE couleur (accent) : tout doit rester lisible en noir et blanc
 %  - blocs : pasapas (calcul détaillé), essentiel, attention, cas, plusloin
+%  - filets horizontaux : un sous le titre d'un chapitre, un sous la première ligne d'un tableau, et c'est tout
 %  - deux langues : poly.tex (français), poly-en.tex (anglais, textes dans en/)
 %  - deux versions, mêmes pages : poly.tex pour les étudiants ; prof.tex y ajoute le numéro des
 %    diapositives dans la marge et, à la fin, la trame des quatre séances
@@ -13,6 +14,7 @@
 \newif\ifen \ifdefined\versionen\entrue\fi
 \newcommand{\dire}[2]{\ifen#2\else#1\fi}          % \dire{français}{anglais} : les mots fixes de la mise en page
 \newcommand{\dossier}{\ifen en/\fi}               % le texte anglais est dans en/
+\providecommand{\couverture}{1}                   % la couverture, de 0 à 4 : voir annexes/couvertures.tex
 \RequirePackage[a4paper,left=21mm,textwidth=168mm,top=24mm,bottom=22mm,headheight=14pt,headsep=7mm,footskip=11mm]{geometry}
 \RequirePackage{amsmath,mathtools}
 \RequirePackage{fontspec}
@@ -65,6 +67,9 @@
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\phib}{\vect{\mathrm{ϕ}}}
 \newcommand{\norm}[1]{\lVert #1\rVert}
+% tableaux : un seul filet, sous la ligne de titre ; \toprule et \bottomrule ne laissent que leur blanc
+\renewcommand{\toprule}{\noalign{\vskip\abovetopsep\vskip\heavyrulewidth\vskip\belowrulesep}}
+\renewcommand{\bottomrule}{\noalign{\vskip\aboverulesep\vskip\heavyrulewidth\vskip\belowbottomsep}}
 \newcolumntype{G}[1]{>{\RaggedRight\hyphenpenalty10000 \arraybackslash}p{#1}} % colonne de texte, sans justification ni mot coupé
 \newcommand{\mat}[1]{\begin{bmatrix}#1\end{bmatrix}}
 \newcommand{\col}[1]{\begin{pmatrix}#1\end{pmatrix}}
@@ -189,17 +194,17 @@ end, "poly.lignes")
   filetgauche/.style={polybase,top=.8mm,left=3.6mm,borderline west={.6pt}{0pt}{gris}}}
 \newcounter{tableaunb}[chapter]
 \renewcommand{\thetableaunb}{\thechapter.\arabic{tableaunb}}
-% \begin{pasapas}{titre}{clé de la diapositive qui récapitule, ou vide} : un filet en haut, un filet en bas
+% \begin{pasapas}{titre}{clé de la diapositive qui récapitule, ou vide} : un petit carré noir devant le titre, un autre à la fin
+\newcommand{\carre}{\tikz[baseline=0pt]\fill[encre](0,.1mm)rectangle(1.9mm,2mm);}
+\newcommand{\@finpasapas}{\fill[encre]([yshift=.5mm]frame.south east)rectangle++(-1.9mm,1.9mm);}
 \newenvironment{pasapas}[2]{%
   \refstepcounter{tableaunb}%
   \def\@tmpcle{#2}%
   \ifx\@tmpcle\@empty\def\@renvoi{}\def\@recap{}%
   \else\def\@renvoi{\ifprof\enspace\smash{\badge{\laseance}{#2}}\fi}\edef\@recap{\numdiapo{\laseance}{#2}}\fi
   \begin{tcolorbox}[polybase,before skip=14pt plus 2pt,after skip=13pt plus 2pt,top=1.2mm,bottom=2.8mm,toptitle=2mm,
-    overlay unbroken={\draw[encre,line width=.9pt](frame.north west)--(frame.north east);\draw[encre,line width=.4pt](frame.south west)--(frame.south east);},
-    overlay first={\draw[encre,line width=.9pt](frame.north west)--(frame.north east);},
-    overlay last={\draw[encre,line width=.4pt](frame.south west)--(frame.south east);},
-    title={\nompasapas\ \thetableaunb\enspace\textperiodcentered\enspace #1\@renvoi}]%
+    overlay unbroken={\@finpasapas},overlay last={\@finpasapas},
+    title={\carre\hspace{1.6mm}\nompasapas\ \thetableaunb\enspace\textperiodcentered\enspace #1\@renvoi}]%
   % écrit dans le bloc, et non avant : sinon la trame donne la page précédente quand le bloc passe à la page suivante
   \phantomsection\addcontentsline{fil\laseance}{filtab}{\protect\filT{\thetableaunb}{#1}{\@recap}}%
 }{\end{tcolorbox}}
@@ -245,6 +250,9 @@ end, "poly.lignes")
   \ifnum\@tempcnta=\@nq\else\advance\@np1 \repeat
   \@lignes{\dimexpr\textheight-24mm\relax/\dimexpr8mm\relax-1}%
   \loop\advance\@np-1 \ifnum\@np>0 {\@pagelignes}\repeat\endgroup}
+
+% la dernière page de l'intérieur à imprimer, à la place de la quatrième de couverture
+\newcommand{\dernierepage}{\begingroup\setlength{\parskip}{0pt}\@pagelignes\endgroup}
 
 \newcounter{casenb}
 % --- figures ------------------------------------------------------------------
@@ -315,7 +323,7 @@ end, "poly.lignes")
 % --- en-têtes et pieds de page -----------------------------------------------------
 \RequirePackage{lastpage}
 \pagestyle{fancy}\fancyhf{}
-\renewcommand{\headrulewidth}{.4pt}\renewcommand{\headrule}{\color{filet}\hrule width\headwidth height\headrulewidth}
+\renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\sffamily\footnotesize\color{gris}\leftmark}
 \fancyhead[R]{\sffamily\footnotesize\color{gris}MECENCLI · \dire{Mécanique des milieux continus}{Continuum mechanics}}
 % le numéro est du côté extérieur : à droite sur les pages impaires, à gauche sur les pages paires
@@ -323,16 +331,16 @@ end, "poly.lignes")
 \newcommand{\@auteur}{\sffamily\footnotesize\color{gris}T. Lavigne · CC BY-NC-SA 4.0}
 \newcommand{\@pied}{\fancyfoot[L]{\ifodd\value{page}\@auteur\else\@numpage\fi}\fancyfoot[R]{\ifodd\value{page}\@numpage\else\@auteur\fi}}
 \@pied
-\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\@pied}
+\fancypagestyle{plain}{\fancyhf{}\@pied}
 % --- travaux dirigés ------------------------------------------------------------
 \newcommand{\nomtd}{\dire{TD}{Exercise}}
 \newcounter{tdnb}\newcounter{tdq}[tdnb]
-\newcommand{\td}[3]{\par\place{12\baselineskip}\addvspace{18pt}\refstepcounter{tdnb}\setcounter{tdq}{0}\phantomsection\label{td\thetdnb}\hypertarget{td-\thetdnb}{}%
+\newcommand{\td}[3]{\par\place{12\baselineskip}\addvspace{22pt}\refstepcounter{tdnb}\setcounter{tdq}{0}\phantomsection\label{td\thetdnb}\hypertarget{td-\thetdnb}{}%
   \addcontentsline{toc}{section}{\protect\numberline{\dire{TD}{Ex.} \thetdnb}#1}%
-  \hrule height .9pt\nobreak\vskip2mm\noindent{\sansbold\Large \nomtd\ \thetdnb\enspace #1}\par\nobreak\vskip1pt{\sffamily\small\color{gris}#2\enspace\textperiodcentered\enspace #3}\par\nobreak\vskip5pt}
-\newcommand{\corrige}[2]{\par\place{12\baselineskip}\addvspace{16pt}\phantomsection\label{cor#1}\hypertarget{corrige-#1}{}%
+  \noindent{\sansbold\Large \nomtd\ \thetdnb\enspace #1}\par\nobreak\vskip1pt{\sffamily\small\color{gris}#2\enspace\textperiodcentered\enspace #3}\par\nobreak\vskip5pt}
+\newcommand{\corrige}[2]{\par\place{12\baselineskip}\addvspace{21pt}\phantomsection\label{cor#1}\hypertarget{corrige-#1}{}%
   \addcontentsline{toc}{section}{\protect\numberline{\dire{TD}{Ex.} #1}#2\dire{ : corrigé}{: solution}}%
-  \hrule height .9pt\nobreak\vskip2mm\noindent{\sansbold\Large \nomtd\ #1\enspace #2}\enspace{\sffamily\small\color{gris}(\dire{énoncé}{statement} p.~\pageref{td#1})}\par\nobreak\vskip4pt}
+  \noindent{\sansbold\Large \nomtd\ #1\enspace #2}\enspace{\sffamily\small\color{gris}(\dire{énoncé}{statement} p.~\pageref{td#1})}\par\nobreak\vskip4pt}
 \newcommand{\etape}[1]{\par\place{5\baselineskip}\addvspace{8pt}{\sffamily\bfseries#1}\par\nobreak\vskip1pt}
 \newcommand{\tdqn}{\refstepcounter{tdq}\par\vskip3pt{\sffamily\bfseries\alph{tdq})}\enspace}
 \newcommand{\trou}[1][16mm]{\makebox[#1]{\color{gris}\dotfill}}

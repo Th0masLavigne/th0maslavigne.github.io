@@ -14,11 +14,11 @@
 
 \begin{figlarge}
 \begin{tikzpicture}
-\begin{axis}[poly,name=m,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.2},xticklabel={0{,}2\,\%},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries un métal}]
+\begin{axis}[poly,name=m,width=72mm,height=45mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.2},xticklabel={0{,}2\,\%},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries un métal}]
 \addplot[marine]coordinates{(0,0)(.2,.72)};\addplot[marine,smooth]coordinates{(.2,.72)(.28,.81)(.45,.9)(.7,.97)(.85,1.0)};\addplot[marine,dashed]coordinates{(.85,1.0)(.57,0)};
 \node[leg,anchor=west]at(axis cs:.2,.42){pente $E$};\draw[vu,<->](axis cs:0,-.2)--(axis cs:.57,-.2)node[midway,below=-1pt,font=\sffamily\footnotesize]{\cde{déformation permanente}};\node[leg]at(axis cs:.88,.45){décharge};
 \end{axis}
-\begin{axis}[poly,at={(m.south east)},anchor=south west,xshift=16mm,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.35,.85},xticklabels={{3\,\%},{8\,\%}},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries un tendon}]
+\begin{axis}[poly,at={(m.south east)},anchor=south west,xshift=16mm,width=72mm,height=45mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.35,.85},xticklabels={{3\,\%},{8\,\%}},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries un tendon}]
 \addplot[trac,smooth]coordinates{(0,0)(.12,.012)(.22,.045)(.32,.115)(.42,.24)(.52,.40)(.62,.575)(.74,.785)(.85,.98)};
 \addplot[trac,dashed,smooth]coordinates{(.85,.98)(.76,.70)(.66,.45)(.55,.255)(.42,.115)(.28,.04)(.14,.008)(0,0)};
 \node[leg]at(axis cs:.2,.33){pied de courbe};\node[leg,anchor=west]at(axis cs:.74,.42){décharge};
@@ -30,11 +30,11 @@
 \ecran{4}{1 · Lire une courbe}{Cinq questions à poser à une courbe}Une loi de comportement est d'abord une façon de \textbf{résumer des observations}. Avant toute équation, on pose cinq questions.
 
 \begin{center}\small\renewcommand{\arraystretch}{1.3}\makebox[\linewidth][l]{%
-\begin{tabular}{@{}G{48mm}G{24mm}G{47mm}G{35mm}@{}}\toprule
+\begin{tabular}{@{}G{48mm}G{30mm}G{47mm}G{30mm}@{}}\toprule
 \textbf{Question} & \textbf{Si oui, il est\dots} & \textbf{Sur la courbe} & \textbf{Exemple}\\\midrule
 Revient-il à sa forme initiale ? & \textbf{élastique} & la décharge revient à l'origine & peau, artère\\
 La raideur change-t-elle ? & \textbf{non linéaire} & la pente $\dd\sigma/\dd\varepsilon$ varie : courbe en J & tendon, vaisseau\\
-Dépend-il du temps, de la vitesse ? & \textbf{viscoélastique} & fluage, relaxation & cartilage, disque\\
+Dépend-il du temps, de la vitesse ? & \textbf{viscoélastique} et/ou \textbf{poroélastique} & fluage, relaxation & ligament ; cartilage, disque\\
 Dépend-il de la direction ? & \textbf{anisotrope} & courbes différentes selon l'orientation & tendon, muscle, paroi artérielle\\
 Charge et décharge diffèrent-elles ? & \textbf{dissipatif} & une boucle (hystérésis) ; son aire est l'énergie dissipée & la plupart des tissus mous\\\bottomrule
 \end{tabular}}\end{center}
@@ -164,7 +164,11 @@ En une dimension, on assemble des ressorts ($\sigma = E\,\varepsilon$) et des am
 \end{minipage}
 \end{pasapas}
 
-\ecran{4}{3 · Figure : viscoélasticité}{Comparer les trois modèles}\textbf{Quel modèle choisir ?} En fluage, seul Maxwell s'écoule sans fin ($\dot\varepsilon = \sigma_0/\eta$) : c'est un fluide. En relaxation, Kelvin–Voigt ne relaxe pas. \textbf{Zener} est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques, de la seconde à l'heure : on combine plusieurs branches, ou l'on utilise la \textbf{poroélasticité} (un squelette traversé par un fluide), très utilisée pour le cartilage.
+\ecran{4}{3 · Figure : viscoélasticité}{Comparer les trois modèles}\textbf{Quel modèle choisir ?} En fluage, seul Maxwell s'écoule sans fin ($\dot\varepsilon = \sigma_0/\eta$) : c'est un fluide. En relaxation, Kelvin–Voigt ne relaxe pas. \textbf{Zener} est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques, de la seconde à l'heure : on combine plusieurs branches.
+
+\begin{attention}[Viscoélastique, poroélastique, ou les deux ?]
+Fluage et relaxation ont deux origines. \textbf{Viscoélastique} : le réseau solide se réorganise, en un temps $\tau = \eta/E$ propre au matériau. \textbf{Poroélastique} : l'eau s'écoule dans ce réseau, de perméabilité $k$, en un temps $\tau \approx L^2/(k\,E)$ qui croît comme le \textbf{carré de la distance} $L$ à parcourir : environ deux heures pour 2~mm de cartilage ($E \approx 0{,}5$~MPa, $k \approx 10^{-15}$~m²/(Pa·s)). Une courbe seule ne les distingue pas, il faut \textbf{changer la taille} de l'échantillon ou de l'appui. Les deux coexistent souvent : dans le cartilage, l'écoulement domine en compression, le réseau en traction.
+\end{attention}
 
 \question{On étire un ligament par paliers, en attendant à chaque palier. Que voit-on sur la force ?}
 
@@ -175,13 +179,13 @@ En une dimension, on assemble des ressorts ($\sigma = E\,\varepsilon$) et des am
 
 \begin{figlarge}
 \begin{tikzpicture}
-\begin{axis}[poly,name=j,width=84mm,height=56mm,xmin=1,xmax=1.72,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={étirement $\lambda$},xlabel style={yshift=-8.5mm},ylabel={$\sigma$}]
+\begin{axis}[poly,name=j,width=84mm,height=51mm,xmin=1,xmax=1.72,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={étirement $\lambda$},xlabel style={yshift=-8.5mm},ylabel={$\sigma$}]
 \addplot[trac,domain=1:1.6,samples=60]{x<1.42?.0045*(exp(9.3*(x-1))-1):.2192+2.08*(x-1.42)+2.2*(x-1.42)^2+.0}node[pos=.93,left=5pt]{\ctr{tissu conjonctif : J}};\addplot[only marks,mark=x,mark size=3.5pt,trac,line width=1.3pt]coordinates{(1.6,.665)};
 \addplot[comp,domain=1:1.66,samples=60]{.62*(1-exp(-7.5*(x-1)))*.55+.9*max(0,x-1.42)^1.5*3.0}node[pos=.42,above=1pt]{\ccp{élastomère : S}};
 \node[leg]at(axis cs:1.17,.06){};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.0,-.05)--(axis cs:1.26,-.05)node[midway,below=3pt,leg]{pied};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.27,-.05)--(axis cs:1.43,-.05)node[midway,below=3pt,leg]{recrutement};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.44,-.05)--(axis cs:1.6,-.05)node[midway,below=3pt,leg]{linéaire};
 \end{axis}
-\begin{scope}[shift={(9.3,.1)}]
-\foreach \y/\n/\amp/\len/\lab in {2.9/7/.13/3.0/{pied : on déplie les fibres},1.55/5/.06/3.9/{recrutement : certaines sont tendues},.2/3/.0/4.9/{linéaire : toutes s'étirent}}{
+\begin{scope}[shift={(9.3,-.3)},yscale=.9]
+\foreach \y/\n/\amp/\len/\lab in {3.2/7/.13/3.0/{pied : on déplie les fibres},1.65/5/.06/3.9/{recrutement : certaines sont tendues},.1/3/.0/4.9/{linéaire : toutes s'étirent}}{
 \draw[mat](0,\y)rectangle(\len,\y+.95);\foreach \k in {.2,.475,.75}{\pgfmathsetmacro{\am}{\amp*(1+(\k>.5?.35:-.25))}\draw[trac,line width=1.1pt]plot[domain=0:\len,samples=60](\x,{\y+\k+\am*sin(360*\x/\len*\n)});}
 \node[leg,anchor=west]at(\len+.1,\y+.48){};\node[leg,anchor=south west]at(-.05,\y+.93){\lab};}
 \end{scope}

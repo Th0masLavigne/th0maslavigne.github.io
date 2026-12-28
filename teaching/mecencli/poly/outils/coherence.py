@@ -43,7 +43,8 @@ def squelette(f):
         yield nom, len(re.findall(motif, t))
 
 
-for f in sorted(p for d in ("chapitres", "td", "annexes") for p in (poly / d).glob("*.tex")):
+for f in sorted(p for d in ("chapitres", "td", "annexes") for p in (poly / d).glob("*.tex")
+               if p.name != "couvertures.tex"):                    # un seul fichier pour les deux langues
     en = poly / "en" / f.relative_to(poly)
     if not en.exists():
         alertes.append(f"{f.name} n'existe pas en anglais")

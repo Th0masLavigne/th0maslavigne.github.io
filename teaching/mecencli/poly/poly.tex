@@ -6,6 +6,7 @@
 \usepackage{poly}
 \hypersetup{pdftitle={\dire{Introduction à la mécanique des milieux continus}{Introduction to Continuum Mechanics}},pdfauthor={Thomas Lavigne},pdflang={\dire{fr}{en}},bookmarksnumbered}
 \begin{document}
+\input{annexes/couvertures}
 \input{\dossier annexes/avant}
 \input{\dossier chapitres/1-introduction}
 \input{\dossier chapitres/2-contraintes}
@@ -20,5 +21,5 @@
 \input{\dossier annexes/glossaire}
 \notesfin
 \ifprof\trame\fi
-\input{\dossier annexes/quatrieme}
+\ifdefined\versionimpression\dernierepage\else\input{\dossier annexes/quatrieme}\fi
 \end{document}

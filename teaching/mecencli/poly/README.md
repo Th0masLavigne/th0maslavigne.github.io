@@ -4,23 +4,28 @@ Le support papier du cours, en LaTeX : les sept chapitres du site avec tous les 
 et leurs corrigés. Il se lit seul : ni séances, ni renvois aux diapositives, ni consignes de cours dans le texte des étudiants.
 Il a son **propre texte** : une correction faite dans les pages `.qmd` du site n'y passe pas toute seule.
 
-Quatre PDF en sortent, refaits par la publication du site à chaque `push` qui les concerne :
+Des PDF en sortent, refaits par la publication du site à chaque `push` qui les concerne :
 
 | PDF | Pour | Où |
 |---|---|---|
 | `mecencli-cours-complet.pdf` | les étudiants | sur le site |
 | `mecencli-en-cours-complet.pdf` | les étudiants, en anglais (textes dans `en/`) | sur le site |
 | `mecencli-cours-prof.pdf` | le professeur | branche [`poly-prof`](https://github.com/Th0masLavigne/th0maslavigne.github.io/tree/poly-prof) du dépôt : [télécharger](https://github.com/Th0masLavigne/th0maslavigne.github.io/raw/poly-prof/mecencli-cours-prof.pdf) |
+| `mecencli-td….pdf`, `mecencli-en-td….pdf` | les étudiants : les TD en feuilles, avec ou sans corrigé, un par un ou les six | sur le site |
 | `mecencli-en-cours-prof.pdf` | le professeur, en anglais | même branche : [télécharger](https://github.com/Th0masLavigne/th0maslavigne.github.io/raw/poly-prof/mecencli-en-cours-prof.pdf) |
+| `mecencli-impression-A4-couverture.pdf`, `mecencli-impression-A4-interieur.pdf`, les mêmes en `B5` et en `mecencli-en-…` | faire relier le cours des étudiants | même branche `poly-prof` |
 
 La version du professeur a les mêmes pages que celle des étudiants, avec le numéro des diapositives dans la marge et, à la fin, la trame
 des quatre séances : ce qui s'écrit au tableau, ce qui est à l'écran, à quelle page. Rien sur le site n'y mène, mais le dépôt est public :
 qui le parcourt peut la trouver.
 
+Les feuilles de TD (`td.tex`, `td-en.tex`) reprennent les textes de `td/` : une page d'énoncé, puis une page de corrigé, soit une feuille
+recto verso. Elles remplacent l'impression des pages du site, qui, elles, restent interactives.
+
 ## Modifier le texte
 
 1. Changer le texte dans `chapitres/` (ou `td/`, `annexes/`), et la même ligne dans `en/chapitres/`… pour l'anglais.
-2. Pousser. La publication du site compile les quatre PDF, met ceux des étudiants en ligne et range ceux du professeur dans la branche `poly-prof`.
+2. Pousser. La publication du site compile les PDF, met ceux des étudiants en ligne et range ceux du professeur dans la branche `poly-prof`.
 
 Les fichiers français et anglais ont les mêmes noms et les mêmes numéros de ligne. `compiler.sh` prévient si l'un des deux a un calcul,
 une question ou une formule de plus que l'autre.
@@ -32,8 +37,8 @@ sinon). En cas d'erreur LaTeX, le site est publié avec le PDF précédent, et l
 Pour relire avant de pousser, avec TeX Live ou MacTeX complet :
 
 ```bash
-teaching/mecencli/poly/outils/compiler.sh       # quatre minutes environ, écrit les quatre PDF dans teaching/mecencli/pdf/
-teaching/mecencli/poly/outils/compiler.sh fr    # un seul : fr, en, prof ou prof-en
+teaching/mecencli/poly/outils/compiler.sh       # six minutes environ, écrit tous les PDF dans teaching/mecencli/pdf/
+teaching/mecencli/poly/outils/compiler.sh fr    # un seul : fr, en, prof, prof-en, td (feuilles de TD) ou impression (couverture avec tranche, intérieur)
 ```
 
 Ces PDF ne sont pas versionnés : ceux du site sont toujours refaits à partir des sources.
@@ -44,7 +49,9 @@ Ces PDF ne sont pas versionnés : ceux du site sont toujours refaits à partir d
 | `poly.sty` | mise en page, couleurs, notations (`\vect`, `\tens`, `\trans`…), blocs |
 | `chapitres/1-introduction.tex` … `7-croissance-remodelage.tex` | les sept chapitres |
 | `td/enonces.tex`, `td/corriges.tex` | les six TD |
-| `annexes/` | couverture et « Comment lire ce document », outils mathématiques, glossaire, quatrième de couverture |
+| `td.tex`, `td-en.tex` | les mêmes, en feuilles ; `outils/feuille.tex` en tire un PDF par bouton du site |
+| `annexes/` | couverture et « Comment lire ce document », outils mathématiques, glossaire, quatrième de couverture ; `couvertures.tex` : les autres couvertures |
+| `figures/couverture-*.pdf` | leurs dessins, sans texte, écrits par `outils/couvertures.py` |
 | `en/` | les textes anglais, avec les mêmes noms de fichiers |
 | `figures/carte-*.pdf` | cartographies, calculées par `outils/cartes.py` |
 | `figures/site/` | figures du site, converties en PDF par `outils/figures.py` |
@@ -89,12 +96,24 @@ contrainte, déplacement, courbe étudiée). Le texte et les formules restent no
 une étiquette, un trait plus épais ou un tireté dit la même chose, pour que le document se lise imprimé en noir et blanc.
 Dans une cartographie, la compression va du blanc au noir (lignes tiretées), la traction du blanc au rouge (lignes pleines).
 
+**Filets.** Un sous le titre d'un chapitre, un sous la première ligne d'un tableau, et pas d'autre : `\toprule` et `\bottomrule` ne
+laissent que leur blanc. Un « pas à pas » est compris entre deux petits carrés noirs, les blancs font le reste.
+
+**Couverture.** `\couverture`, dans `poly.sty`, choisit la première et la quatrième ensemble : 0 le corps coupé, 1 les cercles et les ellipses,
+2 les fibres, 3 l'artère, 4 le fémur. La 1 est retenue ; les autres restent disponibles.
+
 **Lignes.** `poly.sty` empêche les coupures dans une formule, les signes (=, +, :…) en début de ligne, « = » en fin de ligne et les mots
 seuls en fin de paragraphe. Entre un nombre et son unité, écrire un espace insécable : `12~mm`.
 
 **Pages.** Un titre n'est jamais seul en bas de page : `\partie` et `\subsection` gardent de la place sous eux (`\partie[52mm]{…}` pour la
 régler). Une figure et les étapes à côté d'elle ne se coupent pas : pour éviter un grand blanc avant un pas à pas, mettre les dernières
 étapes sous la figure, dans un second `\begin{etapes}[beginpenalty=0,start=3]`.
+
+**Faire relier.** `couverture.tex` pose la quatrième, la tranche et la première côte à côte (3 mm de fond perdu, traits de coupe et de
+pli, formats rognés écrits dans le PDF) ; `impression.tex` donne les pages intérieures, avec une page de titre et une page de notes à la
+place de la couverture, donc les mêmes numéros. Deux formats : A4, et B5 (176 × 250 mm), qui est la page A4 réduite à 84 % (le texte de
+10,5 pt y fait 8,8 pt) : la mise en page n'est pas refaite, les pages sont les mêmes. La tranche est calculée d'après le nombre de pages (0,1 mm par feuille, `\epaisseurfeuille`) ;
+la même dans les deux formats ; celle que donne l'imprimeur s'écrit `outils/compiler.sh impression 5,2`. Son texte disparaît sous 3,5 mm.
 
 **Impression en livret.** Chaque chapitre commence sur une page de droite (`\droite`), les TD, les corrigés et les annexes aussi. Il finit
 par des lignes et des pages de notes (`\notes`), en nombre voulu pour que le suivant tombe à droite. Le document finit par quatre à sept

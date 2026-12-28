@@ -30,8 +30,8 @@ quarto preview teaching/mecencli/index.qmd   # live preview of the course only
 | `assets/meca-visuels.css` | visual layer on top of `meca-widgets.css`: larger drawings, cards, labels, question of the chapter, « what next » box, PDF buttons |
 | `assets/meca-print.css` | the pages on paper (PDF export, or « Print » in the browser) |
 | `poly/` | the **course notes on paper** (LaTeX, French and English): the seven chapters with every step of the calculations, the problem sets and their solutions; a second version, for the teacher only, adds the numbers of the slides and the outline of the four sessions (see `poly/README.md`) |
-| `pdf/` | not in the repository: the course notes compiled from `poly/`, that Quarto copies to the site |
-| `tools/export_pdf.py` | makes the other PDFs (see « PDF versions ») |
+| `pdf/` | not in the repository: the course notes and the problem sets compiled from `poly/`, that Quarto copies to the site |
+| `tools/export_pdf.py` | makes the PDFs of the slides (see « PDF versions ») |
 | `assets/meca-widgets.css` | all the styles of the figures (colours = variables at the top, dark mode included) |
 | `assets/mw-core.js` | shared helpers + start-up (load first) |
 | `assets/mw-<name>.js` | one file per interactive figure |
@@ -70,19 +70,22 @@ them at the right chapter (`POLY` in `assets/parcours.js`, named destinations `c
 `glossaire`). The slide numbers are read from the decks at each compilation; `compiler.sh` warns when the notes no longer follow the
 decks, or when the English notes no longer follow the French ones.
 
-**The others.** `tools/export_pdf.py` prints the rendered pages with Chrome (no LaTeX) into `docs/teaching/mecencli/pdf/`: one PDF per
-problem set (statement and `-corrige`) and per deck, all the problem sets, FR and EN.
-The GitHub Action runs it at each publication and only prints again the pages that changed. Locally:
+**Problem sets.** The pages of the site stay interactive; what the « PDF énoncé » and « PDF corrigé » buttons download is a sheet
+in the style of the course notes, from the same texts (`poly/td/`, `poly/en/td/`, sheets laid out by `poly/td.tex`): one PDF per
+problem set (statement, and statement + solution), and the six together, FR and EN. Compiled with the notes; alone, `poly/outils/compiler.sh td`.
+A correction made in a page of `entrainement/` must also be made in `poly/td/`.
+
+**Slides.** `tools/export_pdf.py` prints the rendered decks with Chrome (no LaTeX) into `docs/teaching/mecencli/pdf/`, FR and EN.
+The GitHub Action runs it at each publication and only prints again the decks that changed. Locally:
 
 ```bash
 quarto render                                    # empties docs/, so the PDFs come after it
-python3 -m pip install pypdf                     # once, for the merged files
-python3 teaching/mecencli/tools/export_pdf.py    # about 2 minutes; add « 02 » or « seance-1 » for a part
+python3 -m pip install pypdf                     # once, to check the formulas
+python3 teaching/mecencli/tools/export_pdf.py    # about a minute; add « seance-1 » for a part
 ```
 
-Without the PDFs (`quarto preview`), the buttons of the pages open the print window instead. New chapter or problem set →
-add its name to the lists at the top of the script. The foldable boxes are printed open, the tabs one after the other;
-in a statement, the boxes titled « Solution » and the figures that compute the answers are left out.
+Without the PDFs (`quarto preview`), the buttons of the pages open the print window instead: there, the foldable boxes are open and
+the tabs one after the other. New problem set → add its name to `\pagetd` (`poly/td.tex`) and to `TD` (`poly/outils/publier.sh`).
 
 ## Sequence of the course
 
@@ -166,8 +169,7 @@ Title images: `resources/scripts/title_images.py` (matplotlib, same colour maps 
 1. Create `teaching/mecencli/08-mon-chapitre.qmd` (copy an existing chapter: front matter + sections).
 2. Add it to the `sidebar` list in `_quarto.yml` (the order of the list = order of the menu and of the
    « previous / next » links).
-3. Add a card in `index.qmd`, a picture `images/cartes/8.svg` (240 × 130), a line in `CH` (`assets/parcours.js`) and in
-   `CHAPTERS` (`tools/export_pdf.py`).
+3. Add a card in `index.qmd`, a picture `images/cartes/8.svg` (240 × 130) and a line in `CH` (`assets/parcours.js`).
 
 Useful blocks inside a chapter:
 

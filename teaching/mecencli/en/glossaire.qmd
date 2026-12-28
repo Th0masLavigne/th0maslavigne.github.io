@@ -89,6 +89,7 @@ To read an article or a textbook in the other language. Terms are grouped by cha
 | linear elasticity, Hooke's law | *élasticité linéaire, loi de Hooke* | $\tens{\sigma} = \mathbb{C} : \tens{\varepsilon}$ |
 | transverse isotropy, orthotropy | *isotropie transverse, orthotropie* |  |
 | viscoelasticity | *viscoélasticité* |  |
+| poroelasticity | *poroélasticité* |  |
 | creep / (stress) relaxation | *fluage / relaxation* |  |
 | hysteresis | *hystérésis* |  |
 | J-shaped curve, toe region | *courbe en J, pied de courbe* |  |

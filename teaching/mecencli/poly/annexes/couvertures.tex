@@ -1,0 +1,165 @@
+% !TEX root = ../poly.tex
+% Première et quatrième de couverture, dans les deux langues. \couverture (dans poly.sty) choisit la paire :
+%   0  le corps coupé et l'anneau ouvert
+%   1  configurations : les cercles et les ellipses, un seul dessin qui passe de l'une à l'autre
+%   2  fibres : ondulées, puis tendues
+%   3  artère : sous pression, puis coupée
+%   4  fémur : les travées et les directions principales
+% Les dessins des paires 2 à 4 viennent de outils/couvertures.py (figures/couverture-*.pdf, 5 mm de plus que la page de chaque
+% côté), ceux des paires 0 et 1 sont faits ici. couverture.tex pose les deux pages côte à côte, de part et d'autre de la tranche.
+\providecommand{\latranche}{0mm}                                         % l'épaisseur du dos, dans couverture.tex
+\newcommand{\dessin}[1]{\node[inner sep=0pt]at(current page.center){\includegraphics{figures/couverture-#1.pdf}};}
+% le dessin d'une quatrième, élargi pour couvrir aussi la tranche : il touche celui de la première
+\newcommand{\dessinplie}[1]{\begin{scope}\clip([xshift=-5mm,yshift=-5mm]current page.south west)rectangle([xshift=\latranche,yshift=5mm]current page.north east);
+  \pgfmathsetmacro{\ech}{(210+\latranche/1mm)/210}\node[inner sep=0pt,anchor=west]at([xshift=-\ech*5mm]current page.west){\scalebox{\ech}[1]{\includegraphics{figures/couverture-#1.pdf}}};\end{scope}}
+% paire 1 : une grille de cercles, tous les 15 mm, et son image par une transformation phi (traction locale, nulle loin d'elle).
+% L'origine est au pli de la première, en bas ; la quatrième est à gauche. Chaque ellipse est l'image exacte de son cercle.
+\begin{luacode*}
+local PAS, R, K = 15, 5.6, 0.5523                       -- mm ; K : quart de cercle en courbe de Bézier
+local X0, Y0, S, A, B = 92, 130, 44, 44, 25              -- centre, étendue et amplitude de la traction
+local function phi(x, y)                                 -- l'image du point et le gradient F
+  local u, v = x - X0, y - Y0
+  local w = math.exp(-(u*u + v*v) / (2*S*S)); local wx, wy = -u*w/(S*S), -v*w/(S*S)
+  return x + A*w, y + B*w, 1 + A*wx, A*wy, B*wx, 1 + B*wy
+end
+local function rond(x, y, repere)
+  local _, _, a, b, c, d = phi(x, y)
+  local s, det = a*a + b*b + c*c + d*d, a*d - b*c
+  local l = math.sqrt((s + math.sqrt(math.max(s*s - 4*det*det, 0))) / 2)       -- la plus grande dilatation principale
+  local gris = math.floor(5 + 50*math.min(math.max((l - 1)/.75, 0), 1) + .5)
+  local t = { repere and "\\path[fill=accent]" or "\\path[draw=encre,line width=.22mm,fill=black!" .. gris .. "]" }
+  local function bout(k)                                 -- point du cercle et tangente, transportés par phi et F
+    local cx, cy = math.cos(k*math.pi/2), math.sin(k*math.pi/2)
+    local px, py, a, b, c, d = phi(x + R*cx, y + R*cy)
+    return px, py, K*R*(-a*cy + b*cx), K*R*(-c*cy + d*cx)
+  end
+  local px, py, tx, ty = bout(0); t[#t+1] = string.format("(%.3f,%.3f)", px, py)
+  for k = 1, 4 do
+    local qx, qy, ux, uy = bout(k)
+    t[#t+1] = string.format("..controls(%.3f,%.3f)and(%.3f,%.3f)..(%.3f,%.3f)", px+tx, py+ty, qx-ux, qy-uy, qx, qy)
+    px, py, tx, ty = qx, qy, ux, uy
+  end
+  tex.sprint(table.concat(t) .. "--cycle;")
+end
+-- « arriere » : la quatrième et la tranche (toutes les colonnes si le dos a une épaisseur) ; « avant » : la première
+function cercles(page, tranche)
+  local pas4 = (210 + tranche) / 14                      -- les colonnes de la quatrième gardent leur place sur la page
+  for i = (page == "avant" and 0 or -15), (page == "avant" or tranche > 0) and 15 or 0 do
+    for j = 0, 10 do
+      local x, y = i*(i < 0 and pas4 or PAS), 49 + 15*j
+      local texte = i > -14 and i < -3 and y > 50 and y < 100      -- la fenêtre du texte : trois rangées, dix colonnes
+      if not texte then rond(x, y, y == 124 and (i == 5 or i == -9)) end
+    end
+  end
+end
+\end{luacode*}
+\newcommand{\cercles}[1]{\directlua{cercles("#1", \number\dimexpr\latranche\relax/\number\dimexpr1mm\relax)}}
+\newcommand{\titrecours}{\dire{Introduction à la mécanique\\des milieux continus}{Introduction to\\Continuum Mechanics}}
+\newcommand{\soustitre}{\dire{Contraintes, déformations et comportement des tissus}{Stresses, strains and the behaviour of tissues}}
+\newcommand{\lecours}{\dire{Polycopié du cours MECENCLI}{MECENCLI course notes}}
+\newcommand{\filiere}{\dire{Filière clinique, École polytechnique}{Clinical track, École polytechnique}}
+\newcommand{\enligne}{\dire{figures interactives, labo numérique et TD corrigés}{interactive figures, digital lab and solved exercises}}
+
+% Les deux faces s'écrivent sur les mêmes lignes : première et deuxième ligne du titre (36 mm du haut, puis 42 pt), sous-titre, bas de page.
+\newcommand{\lignetitre}{-36mm}\newcommand{\lignesoustitre}{-64mm}\newcommand{\lignebas}{25.5mm}
+
+% --- la première : titre en haut, dessin dessous ---------------------------------
+\newcommand{\titrehaut}{%
+  \node[anchor=base west,font=\sansbold\fontsize{36}{42}\selectfont,align=flush left,text width=172mm]at([xshift=20mm,yshift=\lignetitre]current page.north west){\titrecours};
+  \node[anchor=base west,text=gris,font=\sffamily\Large,align=flush left,text width=165mm]at([xshift=20.5mm,yshift=\lignesoustitre]current page.north west){\soustitre};}
+\newcommand{\auteurhaut}{\node[anchor=north west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=-76mm]current page.north west){\textbf{Thomas Lavigne}\\[2pt]\color{gris}\lecours{} · \filiere};}
+\newcommand{\premiere}{\thispagestyle{empty}\noindent\begin{tikzpicture}[remember picture,overlay]\contenupremiere\end{tikzpicture}}
+\newcommand{\contenupremiere}{\begin{scope}[every node/.append style={inner sep=0pt}]
+\ifcase\couverture\begin{scope}[every node/.append style={inner sep=.3333em}]
+  \ifen\node[anchor=north west,font=\sansbold\fontsize{34}{41}\selectfont,align=flush left,text width=165mm]at([xshift=21mm,yshift=-34mm]current page.north west){Introduction to\\Continuum Mechanics};\else\node[anchor=north west,font=\sansbold\fontsize{34}{41}\selectfont,align=flush left,text width=165mm]at([xshift=21mm,yshift=-34mm]current page.north west){Introduction à la mécanique des milieux continus};\fi
+  \draw[encre,line width=1.2pt]([xshift=21mm,yshift=-68mm]current page.north west)--++(168mm,0);
+  \ifen\node[anchor=north west,text=gris,font=\sffamily\Large,align=flush left,text width=160mm]at([xshift=21mm,yshift=-72mm]current page.north west){Stresses, strains and the behaviour of tissues};\else\node[anchor=north west,text=gris,font=\sffamily\Large,align=flush left,text width=160mm]at([xshift=21mm,yshift=-72mm]current page.north west){Contraintes, déformations et comportement des tissus};\fi
+  \begin{scope}[shift={(current page.center)},yshift=-14mm,x=8.6mm,y=8.6mm,>={Stealth[length=3.6mm,width=2.7mm]}]
+  % la même patate que dans tout le cours : charges, coupure, facette, n et T
+  \draw[encre,line width=1pt,fill=mat]plot[smooth cycle,tension=.8]coordinates{(-6.6,-1.0)(-5.4,2.9)(-1.6,4.3)(3.0,3.8)(6.4,1.8)(6.2,-2.0)(2.8,-3.9)(-3.4,-3.7)};
+  \draw[encre,line width=.8pt,dashed](1.05,4.25)--(-.35,-4.05);
+  \foreach \x/\y/\a in {-6.35/.9/174,-5.6/2.6/150,-5.9/-2.3/206}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.35);
+  \foreach \x/\y/\a in {6.45/1.1/12,6.6/-.4/0,6.25/-1.9/-14}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.5);
+  \begin{scope}[shift={(.32,-.1)},rotate=-9.6]\fill[encre](-.07,-.75)rectangle(.07,.75);
+  \draw[->,encre,line width=1.3pt](0,0)--(2.2,0)node[below=2pt]{\LARGE$\vect{n}$};
+  \draw[->,accent,line width=2pt](0,0)--(38:3.0)node[above=1pt,text=accent]{\LARGE$\vect{T} = \tens{\sigma}\cdot\vect{n}$};\end{scope}
+  \end{scope}
+  \ifen\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20mm,yshift=26mm]current page.south west){\textbf{MECENCLI course notes}\\[2pt]Clinical track, École polytechnique\\[7pt]Thomas Lavigne};\else\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20mm,yshift=26mm]current page.south west){\textbf{Polycopié du cours MECENCLI}\\[2pt]Filière clinique, École polytechnique\\[7pt]Thomas Lavigne};\fi
+  \ifen\node[anchor=south east,inner sep=0pt]at([xshift=-21mm,yshift=27mm]current page.south east){\qrcode[height=22mm]{\urlsite/mecencli/en/index.html}};\else\node[anchor=south east,inner sep=0pt]at([xshift=-21mm,yshift=27mm]current page.south east){\qrcode[height=22mm]{\urlsite/mecencli/index.html}};\fi
+  \ifen\node[anchor=south east,text=gris,font=\sffamily\small,align=right]at([xshift=-47mm,yshift=26mm]current page.south east){online: interactive figures,\\digital lab and solved exercises};\else\node[anchor=south east,text=gris,font=\sffamily\small,align=right]at([xshift=-47mm,yshift=26mm]current page.south east){en ligne : figures interactives,\\labo numérique et TD corrigés};\fi
+  \end{scope}
+\or\ifdim\latranche=0pt \begin{scope}[shift={(current page.south west)},x=1mm,y=1mm]\cercles{avant}\end{scope}\fi\titrehaut
+  \node[anchor=west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=\lignebas]current page.south west){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours{} · \filiere};
+\or\dessin{fibres-avant}\titrehaut
+  \auteurhaut
+\or\dessin{artere-avant}
+  \node[font=\sansbold\fontsize{31}{37}\selectfont,align=center]at([yshift=14.5mm]current page.center){\dire{Introduction\\à la mécanique\\des milieux\\continus}{Introduction\\to Continuum\\Mechanics}};
+  \node[text=gris,font=\sffamily\large,align=center]at([yshift=-27mm]current page.center){\dire{Contraintes, déformations\\et comportement des tissus}{Stresses, strains and\\the behaviour of tissues}};
+  \node[font=\sffamily\large,align=center]at([yshift=31mm]current page.south){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours\\[1pt]\color{gris}\filiere};
+\or\dessin{femur-avant}\titrehaut
+  \node[anchor=north west,font=\sffamily\large,align=left]at([xshift=132mm,yshift=-84mm]current page.north west){\textbf{Thomas Lavigne}\\[4pt]\color{gris}\lecours\\[1pt]\color{gris}\dire{Filière clinique}{Clinical track}\\[1pt]\color{gris}École polytechnique};
+\fi\end{scope}}
+
+% --- la quatrième : une question, sa réponse en quelques lignes, le lien vers le site ------
+\newcommand{\adresse}{\href{\urlsite/mecencli/\dossier index.html}{th0maslavigne.github.io}}
+% \questionreponse{question}{réponse} : en haut de la page ; dessous, le QR code et la licence
+\newcommand{\questionreponse}[2]{%
+  \node[anchor=base west,font=\sansbold\fontsize{24}{30}\selectfont,align=flush left,text width=158mm](q)at([xshift=20mm,yshift=\lignetitre]current page.north west){#1};
+  \node[anchor=north west,align=flush left,text width=150mm,font=\fontsize{12}{17.5}\selectfont](r)at([yshift=-7mm]q.south west){#2};}
+\newcommand{\lien}[2]{\node[anchor=north west](qr)at(#1){\qrcode[height=17mm]{\urlsite/mecencli/\dossier index.html}};
+  \node[anchor=west,font=\sffamily\small,align=left]at([xshift=4mm]qr.east){\adresse\\[1pt]\color{gris}#2\\[1pt]\color{gris}T. Lavigne · CC BY-NC-SA 4.0};}
+\newcommand{\quatrieme}{\clearpage\thispagestyle{empty}\null\begin{tikzpicture}[remember picture,overlay]\contenuquatrieme\end{tikzpicture}}
+\newcommand{\contenuquatrieme}{\begin{scope}[every node/.append style={inner sep=0pt}]
+\ifcase\couverture
+  \ifen\node[anchor=north west,font=\sansbold\fontsize{25}{32}\selectfont,align=flush left,text width=150mm]at([xshift=21mm,yshift=-34mm]current page.north west){Why does a cut artery open by itself?};\else\node[anchor=north west,font=\sansbold\fontsize{25}{32}\selectfont,align=flush left,text width=150mm]at([xshift=21mm,yshift=-34mm]current page.north west){Pourquoi une artère coupée s'ouvre-t-elle d'elle-même ?};\fi
+  % l'anneau d'artère du chapitre 7, ouvert de 100° ; les traits fins séparent les trois couches de la paroi
+  \begin{scope}[shift={(current page.center)},xshift=-6mm,yshift=16mm,x=12mm,y=12mm,rotate=18]
+  \draw[encre,line width=1pt,fill=mat](50:4.0)arc(50:310:4.0)--(310:3.05)arc(310:50:3.05)--cycle;
+  \foreach \r in {3.22,3.66}\draw[gris,line width=.45pt](50:\r)arc(50:310:\r);
+  \draw[gris,line width=.6pt,dashed](0,0)--(50:4.7)(0,0)--(-50:4.7);
+  \draw[accent,line width=1.6pt,{Stealth[length=3.2mm,width=2.4mm]}-{Stealth[length=3.2mm,width=2.4mm]}](48.5:3.5)arc(48.5:-48.5:3.5);
+  \node[text=accent]at(0:3.95){\LARGE$\alpha$};
+  \fill[encre](0,0)circle(.06);
+  \end{scope}
+  \ifen\node[anchor=north west,align=flush left,text width=136mm,font=\fontsize{12.5}{18}\selectfont]at([xshift=21mm,yshift=-196mm]current page.north west){Because its cells built it under load. A living tissue is a material: we can measure what it bears, predict how it deforms, understand why it fails.\\[7pt] This course gives the tools, one calculation at a time: stresses, strains, constitutive laws, growth.};\else\node[anchor=north west,align=flush left,text width=136mm,font=\fontsize{12.5}{18}\selectfont]at([xshift=21mm,yshift=-196mm]current page.north west){Parce que ses cellules l'ont construite sous charge. Un tissu vivant est un matériau : on peut mesurer ce qu'il supporte, prévoir comment il se déforme, comprendre pourquoi il se rompt.\\[7pt] Ce cours en donne les outils, un calcul à la fois : contraintes, déformations, lois de comportement, croissance.};\fi
+  \draw[encre,line width=1.2pt]([xshift=21mm,yshift=40mm]current page.south west)--++(168mm,0);
+  \ifen\node[anchor=north west,font=\sffamily,align=left]at([xshift=21mm,yshift=36mm]current page.south west){\textbf{Thomas Lavigne}\\[2pt]\color{gris}MECENCLI course, clinical track, École polytechnique};\else\node[anchor=north west,font=\sffamily,align=left]at([xshift=21mm,yshift=36mm]current page.south west){\textbf{Thomas Lavigne}\\[2pt]\color{gris}Cours MECENCLI, filière clinique, École polytechnique};\fi
+  \node[anchor=north east,font=\sffamily,text=gris,align=right]at([xshift=-21mm,yshift=36mm]current page.south east){\href{\urlsite/mecencli/\dossier index.html}{th0maslavigne.github.io}\\[2pt]CC BY-NC-SA 4.0};
+\or\begin{scope}[shift={([xshift=\latranche]current page.south east)},x=1mm,y=1mm]\cercles{arriere}\end{scope}
+  \node[anchor=base west,font=\sansbold\fontsize{31}{42}\selectfont,align=flush left,text width=172mm]at([xshift=20mm,yshift=\lignetitre]current page.north west){\dire{Pourquoi une artère coupée\\s'ouvre-t-elle d'elle-même ?}{Why does a cut artery\\open by itself?}};
+  \node[anchor=base west,font=\sansbold\fontsize{14.5}{22}\selectfont,align=flush left,text width=172mm]at([xshift=20.3mm,yshift=\lignesoustitre]current page.north west){\dire
+    {Pourquoi un tendon, si souple au début, devient-il si raide ?\\Pourquoi un os se casse-t-il à l'endroit où était la vis ?}
+    {Why does a tendon, so compliant at first, become so stiff?\\Why does a bone break where the screw used to be?}};
+  \node[anchor=north west,align=flush left,text width=134mm,font=\fontsize{11.5}{16}\selectfont](r)at([xshift=20mm,yshift=98.5mm]current page.south west){\dire
+    {\textbf{Un tissu vivant est un matériau.} On peut mesurer ce qu'il supporte, prévoir comment il se déforme, comprendre pourquoi il se rompt. Mais c'est un matériau qui se construit sous charge, et qui se répare. Ce cours donne les outils pour l'étudier, un calcul à la fois : contraintes, déformations, lois de comportement, croissance.}
+    {\textbf{A living tissue is a material.} We can measure what it bears, predict how it deforms, understand why it fails. But it is a material that builds itself under load, and that repairs itself. This course gives the tools to study it, one calculation at a time: stresses, strains, constitutive laws, growth.}};
+  \node[anchor=north west,align=flush left,text width=130mm,font=\sffamily\small,text=gris]at([yshift=-3.5mm]r.south west){\dire
+    {Ci-dessus, la matière au repos. En couverture, les mêmes cercles après une transformation : chacun est devenu une ellipse, dont les axes disent où et de combien la matière s'est étirée.}
+    {Above, the material at rest. On the front cover, the same circles after a transformation: each has become an ellipse, whose axes tell where and how much the material has stretched.}};
+  \lien{[xshift=20mm,yshift=34mm]current page.south west}{\enligne}
+\or\dessinplie{fibres-arriere}
+  \questionreponse{\dire{Pourquoi un tendon, si souple au début, devient-il si raide ?}{Why does a tendon, so compliant at first, become so stiff?}}{\dire
+    {Au repos, ses fibres de collagène ondulent. Quand on tire, elles se déplient presque sans effort, puis se tendent une à une. Sur la première page, la limite entre les fibres ondulées et les fibres tendues dessine sa courbe de traction : une courbe en J.}
+    {At rest, its collagen fibres are wavy. When it is pulled, they uncrimp almost without effort, then become taut one after the other. On the front cover, the boundary between the wavy fibres and the taut ones draws its tensile curve: \mbox{a J-shaped} curve.}}
+  \lien{[xshift=20mm,yshift=-84mm]current page.north west}{\enligne}
+\or\dessin{artere-arriere}
+  \questionreponse{\dire{Pourquoi une artère coupée s'ouvre-t-elle d'elle-même ?}{Why does a cut artery open by itself?}}{\dire
+    {Parce que ses cellules l'ont construite sous charge. Sur la première page, la pression tend la paroi. Ici, plus de pression, et une coupure : la paroi se raccourcit, s'épaissit et s'ouvre. L'angle d'ouverture révèle les contraintes qui y restaient.}
+    {Because its cells built it under load. On the front cover, the pressure stretches the wall. Here, no pressure any more, and one cut: the wall shortens, thickens and opens. The opening angle reveals the stresses that remained in it.}}
+  \node[text=accent,font=\fontsize{20}{20}\selectfont]at([xshift=182mm,yshift=131mm]current page.south west){$\alpha$};
+  \node(qr)at([xshift=100mm,yshift=112mm]current page.south west){\qrcode[height=20mm]{\urlsite/mecencli/\dossier index.html}};
+  \node[anchor=north,font=\sffamily\small,align=center]at([yshift=-4mm]qr.south){\adresse\\[1pt]\color{gris}\dire{figures interactives,\\\color{gris}labo numérique et TD corrigés}{interactive figures,\\\color{gris}digital lab and solved exercises}\\[1pt]\color{gris}T. Lavigne · CC BY-NC-SA 4.0};
+\or\dessin{femur-arriere}
+  \questionreponse{\dire{Pourquoi les travées d'un fémur dessinent-elles des courbes ?}{Why do the trabeculae\\of a femur draw curves?}}{\dire
+    {Parce que l'os se construit là où il travaille. En noir, les directions de compression, en rouge, celles de traction, calculées pour l'appui sur une jambe. Elles se croisent partout à angle droit, comme les travées de la première page : c'est la loi de Wolff.}
+    {Because bone builds itself where it works. In black, the directions of compression, in red, those of tension, calculated for standing on one leg. They cross at right angles everywhere, like the trabeculae of the front cover: this is Wolff's law.}}
+  \node[anchor=north west](qr)at([xshift=20mm,yshift=-164mm]current page.north west){\qrcode[height=17mm]{\urlsite/mecencli/\dossier index.html}};
+  \node[anchor=north west,font=\sffamily\small,align=flush left,text width=52mm]at([yshift=-3mm]qr.south west){\adresse\\[1pt]\color{gris}\enligne\\[1pt]\color{gris}T. Lavigne · CC BY-NC-SA 4.0};
+  \node[anchor=south west,font=\sffamily\fontsize{6.8}{9}\selectfont,text=gris,align=flush left,text width=62mm]at([xshift=20mm,yshift=12mm]current page.south west){\dire{Première page : image de synthèse, dont les travées suivent ces mêmes directions. Forme du fémur : BodyParts3D 4.0, © The Database Center for Life Science, CC BY 4.0.}{Front cover: computer-generated image, whose trabeculae follow these same directions. Shape of the femur: BodyParts3D 4.0, © The Database Center for Life Science, CC BY 4.0.}};
+\fi\end{scope}}
+
+% --- l'intérieur à imprimer (impression.tex) : la couverture est à part, une page de titre et une page de notes prennent sa place
+\ifdefined\versionimpression
+\renewcommand{\premiere}{\thispagestyle{empty}\noindent\begin{tikzpicture}[remember picture,overlay,every node/.append style={inner sep=0pt}]
+  \titrehaut\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20.5mm,yshift=17mm]current page.south west){\textbf{Thomas Lavigne}\\[3pt]\color{gris}\lecours{} · \filiere\\[3pt]\color{gris}CC BY-NC-SA 4.0};\end{tikzpicture}}
+\fi

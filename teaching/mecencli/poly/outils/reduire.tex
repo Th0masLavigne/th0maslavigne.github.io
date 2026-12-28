@@ -1,0 +1,10 @@
+% L'intérieur en B5 : les pages A4 réduites à 84 %, au milieu d'une page de 176 x 250 mm (même rapport, à 1 mm près).
+% Lancé par compiler.sh, avec pdflatex : \source est le PDF des pages A4, \titre son titre.
+\documentclass{article}
+\usepackage[paperwidth=176mm,paperheight=250mm,margin=0pt]{geometry}
+\usepackage{pdfpages}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\titre},pdfauthor={Thomas Lavigne}}
+\begin{document}
+\includepdf[pages=-,noautoscale,scale=0.838095]{\source.pdf}
+\end{document}

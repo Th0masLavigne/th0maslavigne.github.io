@@ -75,7 +75,7 @@ In December: the tensile curve of the metal. Pull into the plastic range, ask wh
 |:--|:--|:--|:--|
 | Does it return to its initial shape? | **elastic** | unloading returns to the origin | skin, artery |
 | Does the stiffness change? | **nonlinear** | varying slope: J-shaped curve | tendon, vessel |
-| Does it depend on time, on rate? | **viscoelastic** | creep, relaxation | cartilage, disc |
+| Does it depend on time, on rate? | **viscoelastic** and/or **poroelastic** | creep, relaxation | ligament; cartilage, disc |
 | Does it depend on direction? | **anisotropic** | different curves depending on orientation | tendon, arterial wall |
 | Do loading and unloading differ? | **dissipative** | a loop (hysteresis) | most soft tissues |
 
@@ -85,6 +85,10 @@ In December: the tensile curve of the metal. Pull into the plastic range, ask wh
 ::: {.warning-content}
 **Fitting is not identifying**: a model with several parameters almost always matches a curve; it must **predict other tests** with the same parameters.
 :::
+:::
+
+::: {.notes}
+Time and rate: two origins. Viscoelastic, the solid network reorganises, over a time that belongs to the material. Poroelastic, water flows through the network, over a time that grows as the square of the distance to travel (about two hours for 2 mm of cartilage). To tell them apart, change the size of the sample or of the indenter.
 :::
 
 ## Linear elasticity: Hooke's law [partly seen]{.etiquette .partiel} {data-menu-title="2 · Hooke"}

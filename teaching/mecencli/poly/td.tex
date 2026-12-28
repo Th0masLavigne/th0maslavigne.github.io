@@ -1,0 +1,66 @@
+% !TEX TS-program = lualatex
+% !TeX program = lualatex
+% Les TD en feuilles, à imprimer ou à distribuer : chaque énoncé, puis son corrigé sur la page suivante.
+% Les textes sont ceux du polycopié (td/enonces.tex et td/corriges.tex) : rien à écrire ici. En anglais : td-en.tex.
+% Compiler avec outils/compiler.sh td, qui en tire les PDF des boutons « énoncé » et « corrigé » du site (outils/feuille.tex).
+\documentclass[10pt,a4paper,oneside,openany]{book}
+\usepackage{poly}
+\makeatletter
+\begin{luacode*}
+local en = token.is_defined("versionen")
+local dossier = en and "en/" or ""
+local function lire(nom)
+  local f = io.open(nom) or tex.error("Fichier introuvable : " .. nom)
+  local t = f:read("a"); f:close(); return t
+end
+-- les numéros de chapitre et de calcul du polycopié
+local aux = lire(en and "poly-en.aux" or "poly.aux")
+function numero(cle)
+  local n = aux:match("\\newlabel{" .. cle:gsub("%p", "%%%0") .. "}{{([^{}]*)}")
+  if n then tex.sprint(n .. (cle:match("^tab:") and "\\dire{ du cours}{ of the course}" or "")) else tex.error("Renvoi inconnu dans le polycopié : " .. cle) end
+end
+-- le texte de chaque TD : de \td{ (ou \corrige{) jusqu'au suivant
+local function decoupe(nom, debut)
+  local blocs, courant = {}, nil
+  for ligne in (lire(dossier .. "td/" .. nom) .. "\n"):gmatch("(.-)\n") do
+    if ligne:sub(1, #debut) == debut then courant = {}; blocs[#blocs + 1] = courant
+    elseif ligne:match("^\\notes") then courant = nil end
+    if courant then courant[#courant + 1] = ligne end
+  end
+  return blocs
+end
+local enonces, corriges = decoupe("enonces.tex", "\\td{"), decoupe("corriges.tex", "\\corrige{")
+if #enonces ~= 6 or #corriges ~= 6 then tex.error("td.tex attend six TD, il en trouve " .. #enonces .. " et " .. #corriges) end
+function enonce(n) tex.print(enonces[n]) end
+function corrige(n) tex.print(corriges[n]) end
+\end{luacode*}
+\AtBeginDocument{\renewcommand{\ref}[1]{\directlua{numero("\luaescapestring{#1}")}}}% après hyperref, qui le redéfinit aussi
+\newcommand{\pagetd}{\ifcase\value{tdnb}\or td1-contraintes\or td2-deformations\or td3-petites-grandes\or td4-artere\or td5-identification\or td6-concentration\fi}
+% la première page ressemble à celle d'un chapitre : le titre, et le lien vers la version interactive
+% dans le fichier .aux : la première page de chaque énoncé et de chaque corrigé, pour compiler.sh
+\newcommand{\feuille}[1]{}
+\newcommand{\noter}[2]{\immediate\write\@auxout{\string\feuille{#1 \the\numexpr\ReadonlyShipoutCounter+1\relax\space#2}}}
+\renewcommand{\td}[3]{\clearpage\setcounter{page}{1}\setcounter{figure}{0}\refstepcounter{tdnb}\setcounter{tdq}{0}\noter{enonce}{\pagetd}\phantomsection\hypertarget{td-\thetdnb}{}%
+  \pdfbookmark[0]{\nomtd\ \thetdnb}{td\thetdnb}\markboth{\nomtd\ \thetdnb\enspace·\enspace #1}{}\thispagestyle{plain}%
+  \noindent\begin{minipage}[t]{138mm}\vspace{0pt}\RaggedRight{\sffamily\large\color{gris}\nomtd\ \thetdnb\par}\vskip1mm
+  {\sansbold\fontsize{24}{28}\selectfont\hyphenpenalty10000 #1\par}\vskip1.5mm{\sffamily\small\color{gris}#2\enspace\textperiodcentered\enspace #3 \dire{du cours}{of the course}\par}\end{minipage}\hfill
+  \begin{minipage}[t]{26mm}\vspace{0pt}\RaggedLeft\href{\urlsite/mecencli/\dossier entrainement/\pagetd.html}{\qrcode[height=17mm]{\urlsite/mecencli/\dossier entrainement/\pagetd.html}}\\[2pt]{\sffamily\fontsize{6.5}{7.6}\selectfont\color{gris}\dire{la version interactive}{the interactive version}\par}\end{minipage}\par
+  \vskip3mm\hrule height .9pt\vskip3.5mm}
+\renewcommand{\corrige}[2]{\clearpage\noter{corrige}{\pagetd}\phantomsection\hypertarget{corrige-#1}{}\pdfbookmark[1]{\dire{Corrigé}{Solution}}{corrige#1}%
+  \noindent{\sansbold\Large \dire{Corrigé}{Solution}}\enspace{\sffamily\small\color{gris}(\dire{les résultats attendus sont en}{the expected results are in} \textbf{\dire{gras}{bold}})}\par\nobreak\vskip4pt}
+\renewcommand{\thefigure}{\thetdnb}
+% la fin de la dernière page de l'énoncé : des lignes pour les calculs
+\newcommand{\lignesfin}{\par\begingroup\setlength{\parskip}{0pt}\dimen0=\pagegoal\advance\dimen0-\pagetotal\advance\dimen0-20mm
+  \ifdim\dimen0>24mm \vskip12pt\@titrenotes\@lignes{\dimen0/\dimexpr8mm\relax-1}\fi\endgroup}
+% les conversions, dans les TD qui en demandent une
+\newcommand{\unites}{\ifcase\value{tdnb}\or N\or\or\or P\or N\or N\fi}
+\newcommand{\unefeuille}[1]{\directlua{enonce(#1)}\par
+  \edef\@u{\unites}\ifx\@u\@empty\else{\sffamily\footnotesize\color{gris}\if P\@u 1~mmHg $\approx$ 133\dire{,}{.}3~Pa\else 1~N/mm² = 1~MPa\fi\par}\fi\lignesfin\directlua{corrige(#1)}}
+% des feuilles séparées : pas de nombre total de pages
+\renewcommand{\@numpage}{\sffamily\small\bfseries\thepage}
+\makeatother
+\hypersetup{pdftitle={MECENCLI, \dire{TD avec corrigés}{Exercises with solutions}},pdfauthor={Thomas Lavigne},pdflang={\dire{fr}{en}}}
+\begin{document}
+\unefeuille{1}\unefeuille{2}\unefeuille{3}\unefeuille{4}\unefeuille{5}\unefeuille{6}\clearpage
+\makeatletter\noter{fin}{-}\makeatother
+\end{document}

@@ -1,0 +1,15 @@
+% Un PDF tiré des feuilles de TD, sans les recompiler. Lancé par compiler.sh, avec pdflatex :
+%   \source   le PDF des feuilles (td ou td-en)       \pages   les pages à garder
+%   \liens    parmi elles, celles qui portent un QR code, et le TD du site où il mène : {rang/page}
+%   \dossier  en/ pour l'anglais
+\documentclass{article}
+\usepackage[a4paper,margin=0pt]{geometry}
+\usepackage{pdfpages,eso-pic,pgffor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={\titre},pdfauthor={Thomas Lavigne}}
+% l'inclusion perd les liens : celui du QR code (17 mm, en haut à droite) est remis à sa place
+\AddToShipoutPictureFG{\foreach \rang/\page in \liens{\ifnum\value{page}=\rang
+  \AtPageUpperLeft{\put(\LenToUnit{172mm},\LenToUnit{-41mm}){\href{https://th0maslavigne.github.io/teaching/mecencli/\dossier entrainement/\page.html}{\makebox(\LenToUnit{17mm},\LenToUnit{17mm}){}}}}\fi}}
+\begin{document}
+\edef\inclure{\noexpand\includepdf[pages={\pages}]{\source.pdf}}\inclure
+\end{document}

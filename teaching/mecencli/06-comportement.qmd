@@ -36,7 +36,7 @@ Une loi de comportement est d'abord une façon de **résumer des observations**.
 |:--|:--|:--|:--|
 | Revient-il à sa forme initiale quand on le décharge ? | **élastique** | la courbe de décharge revient à l'origine | peau, artère (sous charge modérée) |
 | La raideur change-t-elle avec la déformation ? | **non linéaire** | la pente $\mathrm{d}\sigma/\mathrm{d}\varepsilon$ varie : courbe en J | tendon, peau, vaisseau |
-| La réponse dépend-elle du temps ou de la vitesse ? | **viscoélastique** | fluage, relaxation, courbe plus raide si on va vite | cartilage, disque intervertébral |
+| La réponse dépend-elle du temps ou de la vitesse ? | **viscoélastique** et/ou **poroélastique** | fluage, relaxation, courbe plus raide si on va vite | ligament ; cartilage, disque intervertébral |
 | Dépend-elle de la direction de traction ? | **anisotrope** | deux courbes différentes selon l'orientation | tendon, muscle, paroi artérielle |
 | Charge et décharge suivent-elles le même chemin ? | **dissipatif** (hystérésis) | une boucle ; son aire = énergie dissipée par cycle | la plupart des tissus mous |
 
@@ -118,7 +118,17 @@ où $\dot{\tens{\varepsilon}} = \mathrm{d}\tens{\varepsilon}/\mathrm{d}t$ ; souv
 **À essayer.** Comparez le fluage des trois modèles : seul Maxwell s'écoule sans fin (un fluide). En relaxation, Kelvin–Voigt ne relaxe pas, Zener relaxe jusqu'à $E_\infty\,\varepsilon_0$. En cycles, faites varier la vitesse : pour Zener, la boucle (énergie dissipée) est la plus grosse quand $\omega\,\tau \approx 1$, c'est-à-dire pour une période d'environ $2\pi\tau$ ; pour Kelvin–Voigt, elle grossit sans limite avec la vitesse.
 :::
 
-Le modèle de Zener est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques (de la seconde à l'heure : réorganisation du réseau, écoulement de l'eau) ; on combine alors plusieurs branches, ou l'on utilise la **poroélasticité** (un squelette solide traversé par un fluide), très utilisée pour le cartilage.
+Le modèle de Zener est le plus simple qui reproduise les trois observations à la fois. Les tissus réels ont plusieurs temps caractéristiques (de la seconde à l'heure) ; on combine alors plusieurs branches.
+
+::: {.callout-warning}
+## Viscoélastique, poroélastique, ou les deux ?
+Fluage et relaxation ont deux origines possibles :
+
+- **viscoélastique** : le réseau solide (collagène, protéoglycanes) se réorganise. Le temps caractéristique $\tau = \eta/E$ ne dépend que du matériau ;
+- **poroélastique** : l'eau s'écoule à travers ce réseau, de perméabilité $k$, et le volume change (voir [« Incompressible… aux temps courts »](03-deformations.qmd)). Le temps $\tau \approx L^2/(k\,E)$ croît comme le **carré de la distance** $L$ à parcourir : environ deux heures pour 2 mm de cartilage ($E \approx 0{,}5$ MPa, $k \approx 10^{-15}$ m²/(Pa·s)).
+
+Une seule courbe ne les distingue pas : il faut **changer la taille** de l'échantillon ou de l'appui. Souvent les deux coexistent : dans le cartilage, l'écoulement domine en compression, la viscosité du réseau en traction ([Park et Ateshian, 2006](https://doi.org/10.1115/1.2206201)).
+:::
 
 ::: {.callout-note collapse="true"}
 ## Calcul : le fluage du modèle de Kelvin–Voigt

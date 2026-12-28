@@ -14,11 +14,11 @@
 
 \begin{figlarge}
 \begin{tikzpicture}
-\begin{axis}[poly,name=m,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.2},xticklabel={0.2\%},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries a metal}]
+\begin{axis}[poly,name=m,width=72mm,height=45mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.2},xticklabel={0.2\%},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries a metal}]
 \addplot[marine]coordinates{(0,0)(.2,.72)};\addplot[marine,smooth]coordinates{(.2,.72)(.28,.81)(.45,.9)(.7,.97)(.85,1.0)};\addplot[marine,dashed]coordinates{(.85,1.0)(.57,0)};
 \node[leg,anchor=west]at(axis cs:.2,.42){slope $E$};\draw[vu,<->](axis cs:0,-.2)--(axis cs:.57,-.2)node[midway,below=-1pt,font=\sffamily\footnotesize]{\cde{permanent strain}};\node[leg]at(axis cs:.88,.45){unloading};
 \end{axis}
-\begin{axis}[poly,at={(m.south east)},anchor=south west,xshift=16mm,width=72mm,height=48mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.35,.85},xticklabels={{3\%},{8\%}},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries a tendon}]
+\begin{axis}[poly,at={(m.south east)},anchor=south west,xshift=16mm,width=72mm,height=45mm,xmin=0,xmax=1.12,ymin=0,ymax=1.2,xtick={.35,.85},xticklabels={{3\%},{8\%}},ytick=\empty,xlabel={$\varepsilon$},ylabel={$\sigma$},title={\sffamily\small\bfseries a tendon}]
 \addplot[trac,smooth]coordinates{(0,0)(.12,.012)(.22,.045)(.32,.115)(.42,.24)(.52,.40)(.62,.575)(.74,.785)(.85,.98)};
 \addplot[trac,dashed,smooth]coordinates{(.85,.98)(.76,.70)(.66,.45)(.55,.255)(.42,.115)(.28,.04)(.14,.008)(0,0)};
 \node[leg]at(axis cs:.2,.33){toe region};\node[leg,anchor=west]at(axis cs:.74,.42){unloading};
@@ -30,11 +30,11 @@
 \ecran{4}{1 · Lire une courbe}{Five questions to ask a curve}A constitutive law is first of all a way to \textbf{summarise observations}. Before any equation, ask five questions.
 
 \begin{center}\small\renewcommand{\arraystretch}{1.3}\makebox[\linewidth][l]{%
-\begin{tabular}{@{}G{48mm}G{24mm}G{47mm}G{35mm}@{}}\toprule
+\begin{tabular}{@{}G{48mm}G{30mm}G{47mm}G{30mm}@{}}\toprule
 \textbf{Question} & \textbf{If so, it is\dots} & \textbf{On the curve} & \textbf{Example}\\\midrule
 Does it recover its initial shape? & \textbf{elastic} & unloading returns to the origin & skin, artery\\
 Does the stiffness change? & \textbf{nonlinear} & the slope $\dd\sigma/\dd\varepsilon$ varies: \mbox{J-shaped} curve & tendon, vessel\\
-Does it depend on time, on speed? & \textbf{viscoelastic} & creep, relaxation & cartilage, disc\\
+Does it depend on time, on speed? & \textbf{viscoelastic} and/or \textbf{poroelastic} & creep, relaxation & ligament; cartilage, disc\\
 Does it depend on the direction? & \textbf{anisotropic} & different curves for different orientations & tendon, muscle, arterial wall\\
 Do loading and unloading differ? & \textbf{dissipative} & a loop (hysteresis); its area is the dissipated energy & most soft tissues\\\bottomrule
 \end{tabular}}\end{center}
@@ -164,7 +164,11 @@ In one dimension, we combine springs ($\sigma = E\,\varepsilon$) and dashpots ($
 \end{minipage}
 \end{pasapas}
 
-\ecran{4}{3 · Figure : viscoélasticité}{Compare the three models}\textbf{Which model to choose?} In creep, only Maxwell flows endlessly ($\dot\varepsilon = \sigma_0/\eta$): it is a fluid. In relaxation, Kelvin–Voigt does not relax. \textbf{Zener} is the simplest one that reproduces all three observations. Real tissues have several characteristic times, from seconds to hours: several branches are combined, or \textbf{poroelasticity} is used (a skeleton with a fluid flowing through it), very common for cartilage.
+\ecran{4}{3 · Figure : viscoélasticité}{Compare the three models}\textbf{Which model to choose?} In creep, only Maxwell flows endlessly ($\dot\varepsilon = \sigma_0/\eta$): it is a fluid. In relaxation, Kelvin–Voigt does not relax. \textbf{Zener} is the simplest one that reproduces all three observations. Real tissues have several characteristic times, from seconds to hours: several branches are then combined.
+
+\begin{attention}[Viscoelastic, poroelastic, or both?]
+Creep and relaxation have two origins. \textbf{Viscoelastic}: the solid network reorganises, over a time $\tau = \eta/E$ that belongs to the material. \textbf{Poroelastic}: water flows through this network, of permeability $k$, over a time $\tau \approx L^2/(k\,E)$ that grows as the \textbf{square of the distance} $L$ to travel: about two hours for 2~mm of cartilage ($E \approx 0.5$~MPa, $k \approx 10^{-15}$~m²/(Pa·s)). A single curve cannot tell them apart; \textbf{change the size} of the sample or of the indenter. Both often coexist: in cartilage, the flow dominates in compression, the network in tension.
+\end{attention}
 
 \question{A ligament is stretched in steps, with a pause at each step. What happens to the force?}
 
@@ -175,13 +179,13 @@ In one dimension, we combine springs ($\sigma = E\,\varepsilon$) and dashpots ($
 
 \begin{figlarge}
 \begin{tikzpicture}
-\begin{axis}[poly,name=j,width=84mm,height=56mm,xmin=1,xmax=1.72,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={stretch $\lambda$},xlabel style={yshift=-8.5mm},ylabel={$\sigma$}]
+\begin{axis}[poly,name=j,width=84mm,height=51mm,xmin=1,xmax=1.72,ymin=0,ymax=1.15,xtick=\empty,ytick=\empty,xlabel={stretch $\lambda$},xlabel style={yshift=-8.5mm},ylabel={$\sigma$}]
 \addplot[trac,domain=1:1.6,samples=60]{x<1.42?.0045*(exp(9.3*(x-1))-1):.2192+2.08*(x-1.42)+2.2*(x-1.42)^2+.0}node[pos=.93,left=5pt]{\ctr{connective tissue: J}};\addplot[only marks,mark=x,mark size=3.5pt,trac,line width=1.3pt]coordinates{(1.6,.665)};
 \addplot[comp,domain=1:1.66,samples=60]{.62*(1-exp(-7.5*(x-1)))*.55+.9*max(0,x-1.42)^1.5*3.0}node[pos=.42,above=1pt]{\ccp{elastomer: S}};
 \node[leg]at(axis cs:1.17,.06){};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.0,-.05)--(axis cs:1.26,-.05)node[midway,below=3pt,leg]{toe};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.27,-.05)--(axis cs:1.43,-.05)node[midway,below=3pt,leg]{recruitment};\draw[decorate,decoration={brace,amplitude=3pt,mirror},gris](axis cs:1.44,-.05)--(axis cs:1.6,-.05)node[midway,below=3pt,leg]{linear};
 \end{axis}
-\begin{scope}[shift={(9.3,.1)}]
-\foreach \y/\n/\amp/\len/\lab in {2.9/7/.13/3.0/{toe: the fibres uncrimp},1.55/5/.06/3.9/{recruitment: some are taut},.2/3/.0/4.9/{linear: all of them stretch}}{
+\begin{scope}[shift={(9.3,-.3)},yscale=.9]
+\foreach \y/\n/\amp/\len/\lab in {3.2/7/.13/3.0/{toe: the fibres uncrimp},1.65/5/.06/3.9/{recruitment: some are taut},.1/3/.0/4.9/{linear: all of them stretch}}{
 \draw[mat](0,\y)rectangle(\len,\y+.95);\foreach \k in {.2,.475,.75}{\pgfmathsetmacro{\am}{\amp*(1+(\k>.5?.35:-.25))}\draw[trac,line width=1.1pt]plot[domain=0:\len,samples=60](\x,{\y+\k+\am*sin(360*\x/\len*\n)});}
 \node[leg,anchor=west]at(\len+.1,\y+.48){};\node[leg,anchor=south west]at(-.05,\y+.93){\lab};}
 \end{scope}

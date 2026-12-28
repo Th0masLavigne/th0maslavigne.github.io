@@ -75,7 +75,7 @@ En décembre : la courbe de traction du métal. Tirer jusqu'à la zone de plasti
 |:--|:--|:--|:--|
 | Revient-il à sa forme initiale ? | **élastique** | la décharge revient à l'origine | peau, artère |
 | La raideur change-t-elle ? | **non linéaire** | pente variable : courbe en J | tendon, vaisseau |
-| Dépend-il du temps, de la vitesse ? | **viscoélastique** | fluage, relaxation | cartilage, disque |
+| Dépend-il du temps, de la vitesse ? | **viscoélastique** et/ou **poroélastique** | fluage, relaxation | ligament ; cartilage, disque |
 | Dépend-il de la direction ? | **anisotrope** | courbes différentes selon l'orientation | tendon, paroi artérielle |
 | Charge et décharge diffèrent ? | **dissipatif** | une boucle (hystérésis) | la plupart des tissus mous |
 
@@ -85,6 +85,10 @@ En décembre : la courbe de traction du métal. Tirer jusqu'à la zone de plasti
 ::: {.warning-content}
 **Ajuster n'est pas identifier** : un modèle à plusieurs paramètres épouse presque toujours une courbe ; il doit **prédire d'autres essais** avec les mêmes paramètres.
 :::
+:::
+
+::: {.notes}
+Temps et vitesse : deux origines. Viscoélastique, le réseau solide se réorganise, en un temps propre au matériau. Poroélastique, l'eau s'écoule à travers le réseau, en un temps qui croît comme le carré de la distance à parcourir (environ deux heures pour 2 mm de cartilage). Pour les distinguer, changer la taille de l'échantillon ou de l'appui.
 :::
 
 ## Élasticité linéaire : la loi de Hooke [en partie vu]{.etiquette .partiel} {data-menu-title="2 · Hooke"}

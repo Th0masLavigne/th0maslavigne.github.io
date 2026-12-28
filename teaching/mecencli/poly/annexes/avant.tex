@@ -1,29 +1,11 @@
 % !TEX root = ../poly.tex
-\thispagestyle{empty}\noindent
-\begin{tikzpicture}[remember picture,overlay]
-\node[anchor=north west,font=\sansbold\fontsize{34}{41}\selectfont,align=flush left,text width=165mm]at([xshift=21mm,yshift=-34mm]current page.north west){Introduction à la mécanique des milieux continus};
-\draw[encre,line width=1.2pt]([xshift=21mm,yshift=-68mm]current page.north west)--++(168mm,0);
-\node[anchor=north west,text=gris,font=\sffamily\Large,align=flush left,text width=160mm]at([xshift=21mm,yshift=-72mm]current page.north west){Contraintes, déformations et comportement des tissus};
-\begin{scope}[shift={(current page.center)},yshift=-14mm,x=8.6mm,y=8.6mm,>={Stealth[length=3.6mm,width=2.7mm]}]
-% la même patate que dans tout le cours : charges, coupure, facette, n et T
-\draw[encre,line width=1pt,fill=mat]plot[smooth cycle,tension=.8]coordinates{(-6.6,-1.0)(-5.4,2.9)(-1.6,4.3)(3.0,3.8)(6.4,1.8)(6.2,-2.0)(2.8,-3.9)(-3.4,-3.7)};
-\draw[encre,line width=.8pt,dashed](1.05,4.25)--(-.35,-4.05);
-\foreach \x/\y/\a in {-6.35/.9/174,-5.6/2.6/150,-5.9/-2.3/206}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.35);
-\foreach \x/\y/\a in {6.45/1.1/12,6.6/-.4/0,6.25/-1.9/-14}\draw[->,encre,line width=1.3pt](\x,\y)--++(\a:1.5);
-\begin{scope}[shift={(.32,-.1)},rotate=-9.6]\fill[encre](-.07,-.75)rectangle(.07,.75);
-\draw[->,encre,line width=1.3pt](0,0)--(2.2,0)node[below=2pt]{\LARGE$\vect{n}$};
-\draw[->,accent,line width=2pt](0,0)--(38:3.0)node[above=1pt,text=accent]{\LARGE$\vect{T} = \tens{\sigma}\cdot\vect{n}$};\end{scope}
-\end{scope}
-\node[anchor=south west,font=\sffamily\large,align=left]at([xshift=20mm,yshift=26mm]current page.south west){\textbf{Polycopié du cours MECENCLI}\\[2pt]Filière clinique, École polytechnique\\[7pt]Thomas Lavigne};
-\node[anchor=south east,inner sep=0pt]at([xshift=-21mm,yshift=27mm]current page.south east){\qrcode[height=22mm]{\urlsite/mecencli/index.html}};
-\node[anchor=south east,text=gris,font=\sffamily\small,align=right]at([xshift=-47mm,yshift=26mm]current page.south east){en ligne : figures interactives,\\labo numérique et TD corrigés};
-\end{tikzpicture}
+\premiere % les couvertures : annexes/couvertures.tex
 
 \hors*{Comment lire ce document}
 Ce document présente les bases de la mécanique des milieux continus, appliquées aux tissus vivants. Chaque notion est introduite avant d'être utilisée, et les outils mathématiques nécessaires sont rappelés page~\pageref{maths}. Ses sept chapitres correspondent à ceux du site, où les figures sont interactives. Ici, des schémas les remplacent, à lire ou à refaire à la main.
 
 \begin{description}[font=\sffamily\bfseries,leftmargin=32mm,style=sameline,labelsep=2mm,itemsep=3pt]
-\item[\nompasapas\ 2.4] Entre deux filets, un calcul ou une construction \textbf{en détail}. Les étapes \nb{1}, \nb{2}, \nb{3} gagnent à être refaites soi-même, sur une feuille.
+\item[\nompasapas\ 2.4] Entre deux petits carrés noirs, un calcul ou une construction \textbf{en détail}. Les étapes \nb{1}, \nb{2}, \nb{3} gagnent à être refaites soi-même, sur une feuille.
 \item[Encadré] Les résultats à \textbf{retenir}.
 \item[Cas d'étude] Donne l'exemple d'une \textbf{artère}, mise sous pression à chaque battement.
 \item[Attention] Les erreurs classiques et les limites des modèles.

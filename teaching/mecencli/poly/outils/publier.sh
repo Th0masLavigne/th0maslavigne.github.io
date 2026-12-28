@@ -1,7 +1,9 @@
 #!/bin/bash
 # Lancé par la publication du site (.github/workflows/publish.yml), avant « quarto render ».
-#   - le polycopié des étudiants, en français et en anglais, est rangé dans teaching/mecencli/pdf/ : Quarto le copie sur le site ;
-#   - celui du professeur, en français et en anglais, va dans la branche « poly-prof » du dépôt, et pas sur le site.
+#   - le polycopié des étudiants et les feuilles de TD, en français et en anglais, sont rangés dans teaching/mecencli/pdf/ :
+#     Quarto les copie sur le site ;
+#   - celui du professeur, et de quoi faire relier le cours (couverture avec tranche, pages intérieures), en français et en
+#     anglais, vont dans la branche « poly-prof » du dépôt, et pas sur le site.
 # Si rien n'a changé dans poly/ ni dans les diaporamas, les PDF déjà en ligne sont repris (quelques secondes) ;
 # sinon LaTeX est installé et ce qui manque est compilé (quelques minutes).
 # Si une compilation échoue, les PDF déjà en ligne restent en place et le script sort en erreur : le site est
@@ -12,7 +14,10 @@ cd "$(dirname "$0")/../../../.." || exit 1
 PDF=teaching/mecencli/pdf
 FR=$PDF/mecencli-cours-complet.pdf
 EN=$PDF/mecencli-en-cours-complet.pdf
-CLE=$PDF/mecencli-cours-complet.cle      # empreinte des sources des deux PDF du site, publiée avec eux
+TD=$(for pre in mecencli- mecencli-en-; do   # les feuilles de TD : énoncés et corrigés, un par un puis les six ensemble
+  for t in td1-contraintes td2-deformations td3-petites-grandes td4-artere td5-identification td6-concentration; do
+    echo "$PDF/$pre$t.pdf $PDF/$pre$t-corrige.pdf"; done; echo "$PDF/${pre}td-enonces.pdf $PDF/${pre}td-corriges.pdf"; done)
+CLE=$PDF/mecencli-cours-complet.cle      # empreinte des sources des PDF du site, publiée avec eux
 BRANCHE=poly-prof                        # un seul commit, remplacé à chaque fois : l'historique du dépôt ne grossit pas
 
 # Ce dont dépendent les PDF : les fichiers de poly/ (sauf la notice) et les diaporamas français (numéros des diapositives)
@@ -23,11 +28,12 @@ cle=$(sha256sum <<<"$sources" | cut -d' ' -f1)
 # qu'est-ce qui est déjà à jour ?
 mkdir -p "$PDF"
 if git fetch -q --depth 1 origin gh-pages; then
-  for f in "$FR" "$EN" "$CLE"; do git show "FETCH_HEAD:$f" >"$f" 2>/dev/null || rm -f "$f"; done
+  for f in $FR $EN $TD $CLE; do git show "FETCH_HEAD:$f" >"$f" 2>/dev/null || rm -f "$f"; done
 fi
-site=non; [ -s "$FR" ] && [ -s "$EN" ] && [ "$(cat "$CLE" 2>/dev/null)" = "$cle" ] && site=oui
+site=non; [ "$(cat "$CLE" 2>/dev/null)" = "$cle" ] && site=oui
+for f in $FR $EN $TD; do [ -s "$f" ] || site=non; done
 profs=non; git fetch -q --depth 1 origin "$BRANCHE" 2>/dev/null && [ "$(git show FETCH_HEAD:empreinte 2>/dev/null)" = "$cle" ] && profs=oui
-[ $site = oui ] && echo "Polycopié des étudiants inchangé : les PDF en ligne sont repris."
+[ $site = oui ] && echo "Polycopié des étudiants et TD inchangés : les PDF en ligne sont repris."
 [ $profs = oui ] && echo "Polycopié du professeur inchangé."
 [ $site = oui ] && [ $profs = oui ] && exit 0
 
@@ -60,12 +66,25 @@ Les pages des étudiants, avec le numéro des diapositives dans la marge et, à 
 - [en français]($depot/raw/$BRANCHE/mecencli-cours-prof.pdf)
 - [en anglais]($depot/raw/$BRANCHE/mecencli-en-cours-prof.pdf)
 
+## Pour faire imprimer et relier la version des étudiants
+
+| | Couverture, d'un seul tenant | Pages intérieures |
+|---|---|---|
+| A4, en français | [couverture]($depot/raw/$BRANCHE/mecencli-impression-A4-couverture.pdf) | [intérieur]($depot/raw/$BRANCHE/mecencli-impression-A4-interieur.pdf) |
+| B5, en français | [couverture]($depot/raw/$BRANCHE/mecencli-impression-B5-couverture.pdf) | [intérieur]($depot/raw/$BRANCHE/mecencli-impression-B5-interieur.pdf) |
+| A4, en anglais | [couverture]($depot/raw/$BRANCHE/mecencli-en-impression-A4-couverture.pdf) | [intérieur]($depot/raw/$BRANCHE/mecencli-en-impression-A4-interieur.pdf) |
+| B5, en anglais | [couverture]($depot/raw/$BRANCHE/mecencli-en-impression-B5-couverture.pdf) | [intérieur]($depot/raw/$BRANCHE/mecencli-en-impression-B5-interieur.pdf) |
+
+L'intérieur s'imprime recto verso, à 100 %. Le B5 (176 x 250 mm) est la page A4 réduite à 84 %. La couverture porte la quatrième, la
+tranche et la première, avec 3 mm de fond perdu et les traits de coupe et de pli. L'épaisseur de la tranche est calculée pour du papier
+de 80 g/m² ; si l'imprimeur en donne une autre : \`teaching/mecencli/poly/outils/compiler.sh impression 5,2\` (en millimètres).
+
 Branche écrite par la publication du site (\`teaching/mecencli/poly/outils/publier.sh\`), à partir de $(git rev-parse --short HEAD). Ne pas la modifier à la main."
   # un commit sans parent, fait dans un index à part : le dossier de travail n'est pas touché
   export GIT_INDEX_FILE; GIT_INDEX_FILE=$(mktemp -u)
   ajoute() { git update-index --add --cacheinfo "100644,$(git hash-object -w --stdin),$1"; }
-  if ajoute mecencli-cours-prof.pdf <$PDF/mecencli-cours-prof.pdf &&
-     ajoute mecencli-en-cours-prof.pdf <$PDF/mecencli-en-cours-prof.pdf &&
+  ajoutepdf() { local f; for f in "$@"; do ajoute "$f" <"$PDF/$f" || return 1; done; }
+  if ajoutepdf mecencli-{,en-}{cours-prof,impression-{A4,B5}-{couverture,interieur}}.pdf &&
      ajoute README.md <<<"$notice" && ajoute empreinte <<<"$cle" &&
      arbre=$(git write-tree) &&
      commit=$(git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
@@ -78,5 +97,5 @@ Branche écrite par la publication du site (\`teaching/mecencli/poly/outils/publ
   fi
   rm -f "$GIT_INDEX_FILE"
 fi
-# les PDF du professeur ne vont pas sur le site
-rm -f "$PDF/mecencli-cours-prof.pdf" "$PDF/mecencli-en-cours-prof.pdf"
+# les PDF du professeur et de l'impression ne vont pas sur le site
+rm -f "$PDF"/mecencli-{,en-}{cours-prof,impression-{A4,B5}-{couverture,interieur}}.pdf

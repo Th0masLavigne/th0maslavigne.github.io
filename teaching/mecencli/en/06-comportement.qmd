@@ -36,7 +36,7 @@ A constitutive law is first a way of **summarising observations**. Before writin
 |:--|:--|:--|:--|
 | Does it return to its initial shape when unloaded? | **elastic** | the unloading curve comes back to the origin | skin, artery (under moderate load) |
 | Does the stiffness change with the strain? | **nonlinear** | the slope $\mathrm{d}\sigma/\mathrm{d}\varepsilon$ varies: J-shaped curve | tendon, skin, vessel |
-| Does the response depend on time or on the rate? | **viscoelastic** | creep, relaxation, stiffer curve when loaded faster | cartilage, intervertebral disc |
+| Does the response depend on time or on the rate? | **viscoelastic** and/or **poroelastic** | creep, relaxation, stiffer curve when loaded faster | ligament; cartilage, intervertebral disc |
 | Does it depend on the direction of pulling? | **anisotropic** | two different curves depending on the orientation | tendon, muscle, arterial wall |
 | Do loading and unloading follow the same path? | **dissipative** (hysteresis) | a loop; its area = energy dissipated per cycle | most soft tissues |
 
@@ -118,7 +118,17 @@ where $\dot{\tens{\varepsilon}} = \mathrm{d}\tens{\varepsilon}/\mathrm{d}t$; oft
 **Try it.** Compare the creep of the three models: only Maxwell flows endlessly (a fluid). In relaxation, Kelvin–Voigt does not relax, Zener relaxes down to $E_\infty\,\varepsilon_0$. In cycles, vary the rate: for Zener, the loop (dissipated energy) is largest when $\omega\,\tau \approx 1$, i.e. for a period of about $2\pi\tau$; for Kelvin–Voigt, it grows without limit with the rate.
 :::
 
-The Zener model is the simplest one that reproduces all three observations at once. Real tissues have several characteristic times (from a second to an hour: reorganisation of the network, flow of water); several branches are then combined, or **poroelasticity** is used (a solid skeleton through which a fluid flows), widely used for cartilage.
+The Zener model is the simplest one that reproduces all three observations at once. Real tissues have several characteristic times (from a second to an hour); several branches are then combined.
+
+::: {.callout-warning}
+## Viscoelastic, poroelastic, or both?
+Creep and relaxation have two possible origins:
+
+- **viscoelastic**: the solid network (collagen, proteoglycans) reorganises. The characteristic time $\tau = \eta/E$ depends only on the material;
+- **poroelastic**: water flows through this network, of permeability $k$, and the volume changes (see [“Incompressible… at short times”](03-deformations.qmd)). The time $\tau \approx L^2/(k\,E)$ grows as the **square of the distance** $L$ to travel: about two hours for 2 mm of cartilage ($E \approx 0.5$ MPa, $k \approx 10^{-15}$ m²/(Pa·s)).
+
+A single curve cannot tell them apart: the **size must be changed**, that of the sample or of the indenter. Both often coexist: in cartilage, the flow dominates in compression and the viscosity of the network in tension ([Park and Ateshian, 2006](https://doi.org/10.1115/1.2206201)).
+:::
 
 ::: {.callout-note collapse="true"}
 ## Calculation: creep of the Kelvin–Voigt model
