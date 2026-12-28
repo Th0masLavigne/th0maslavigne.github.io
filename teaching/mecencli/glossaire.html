@@ -1728,19 +1728,30 @@ window.LABELS_FR = {
       }
       it.out = e.textContent;
     }
+    // title of the page (browser tab and its preview): the name stays "Thomas Lavigne, PhD", the part before it is a label or is left to the browser
+    var title = document.querySelector('title'), titleEn = document.title, me = titleEn.split(' – ').pop(), page = titleEn.slice(0, -me.length - 3), titleTries = 0;
+    function keepTitle() {
+      var label = fr && page && find(page), t = !page ? me : label ? label + ' – ' + me : document.title.replace(/(Dr\.? )?Thomas Lavigne.*$/i, me);
+      if (t !== document.title && titleTries++ < 6) document.title = t;
+    }
+    if (title && /Thomas Lavigne/.test(me)) {
+      if (!page || find(page)) { title.setAttribute('translate', 'no'); title.classList.add('notranslate'); }
+      new MutationObserver(keepTitle).observe(title, { childList: true, characterData: true, subtree: true });
+    }
     function check() {
       var probe = document.querySelector('main p:not([translate="no"])'), words = probe && probe.textContent.match(/(^|\s)(le|la|les|des|du|et|une?|pour|dans|sur|qui)(?=\s)/gi);
       var now = /^fr/i.test(html.lang) || !!(words && words.length > 2);
       if (now === fr) return;
       fr = now;
       if (fr) {
-        items.forEach(toFrench);
+        items.forEach(toFrench); keepTitle();
         watch = new MutationObserver(function (m) { items.forEach(function (it) { if (m.some(function (r) { return it.e.contains(r.target); })) toFrench(it); }); });
         items.forEach(function (it) { watch.observe(it.e, { childList: true, characterData: true, subtree: true }); });      // labels changed later by a script or by the browser
       } else {
         watch.disconnect();
         swapped.reverse().forEach(function (s) { if (s[0].data === s[2]) s[0].data = s[1]; }); swapped = [];
         items.forEach(function (it) { it.tries = 0; it.out = null; });
+        titleTries = 0; document.title = titleEn;
       }
     }
     new MutationObserver(check).observe(html, { attributes: true, attributeFilter: ['lang', 'class'] });
