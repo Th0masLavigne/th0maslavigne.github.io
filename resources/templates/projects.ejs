@@ -60,7 +60,7 @@ const wide = !!(p.demo || p['image-2']), flip = p.image && !wide && (withImage++
 <div class="demo-side">
 <p class="keys"><span><i class="v"></i>blood vessels</span><span><i></i>interstitial fluid</span><span><i class="p"></i>fluid under pressure</span><span><i class="a"></i>push on the vessels</span></p>
 <div class="bar"><button class="btn btn-primary btn-sm press" type="button">Hold to press</button>
-<fieldset class="seg" aria-label="Pressure"><label><input type="radio" name="load" value="15.8"><span>Light</span></label><label><input type="radio" name="load" value="31.6" checked><span>Firm</span></label></fieldset></div>
+<fieldset class="seg" aria-label="Pressure"><label><input type="radio" name="load" value="15.8"><span>Light pressure</span></label><label><input type="radio" name="load" value="31.6" checked><span>Firm pressure</span></label></fieldset></div>
 <p class="say" role="status"></p>
 <canvas class="trace" role="img" aria-label="Two curves. The pressure of the interstitial fluid rises during the press, then falls on release. The blood flow under the probe stops during the press, exceeds its resting level on release, then settles back."></canvas>
 <p class="src">Qualitative illustration: simplified 2D version of the two-compartment model of <a href="publications.html#pub_skin_2025">Lavigne et al., 2025</a>. The movement of the interstitial fluid is enlarged about 40 times.</p>
@@ -73,7 +73,7 @@ const wide = !!(p.demo || p['image-2']), flip = p.image && !wide && (withImage++
 <div class="sim-demo gel-demo" id="pull-on-gel">
 <canvas role="img" aria-label="Sheet of collagen fibres seen from above, with contractile cells. The cells pull: a free gel shrinks, a gel held by pillars builds up tension, and once its sides are cut off the cells line up."></canvas>
 <div class="demo-side">
-<div class="bar"><fieldset class="seg" aria-label="How the gel is held"><label><input type="radio" name="hold" value="free"><span>Free</span></label><label><input type="radio" name="hold" value="all" checked><span>Held all around</span></label><label><input type="radio" name="hold" value="cut"><span>Sides cut off</span></label></fieldset>
+<div class="bar"><fieldset class="seg" aria-label="How the gel is held"><label><input type="radio" name="hold" value="free"><span>Not held</span></label><label><input type="radio" name="hold" value="all" checked><span>Held all around</span></label><label><input type="radio" name="hold" value="cut"><span>Sides cut off</span></label></fieldset>
 <button class="btn btn-primary btn-sm press" type="button">Relax the cells</button></div>
 <div class="gauges" aria-hidden="true"><div class="g-size">Size of the gel<b><i></i></b></div><div class="g-pull">Pull on the pillars<b><i></i></b></div></div>
 <p class="say" role="status"></p>
@@ -99,7 +99,7 @@ const wide = !!(p.demo || p['image-2']), flip = p.image && !wide && (withImage++
 <div class="demo-side">
 <div class="bar"><fieldset class="seg" aria-label="View"><label><input type="radio" name="view" value="inject" checked><span>Inject the oil</span></label><label><input type="radio" name="view" value="reach"><span>Reachable zones</span></label></fieldset>
 <button class="btn btn-primary btn-sm press" type="button">Replay</button></div>
-<ul class="keys" aria-hidden="true"><li style="--c:#d64228">oil</li><li style="--c:#5ebee8">water</li><li class="hatch" style="--c:#183a80">out of reach</li><li style="--c:#ece5d9">grains</li></ul>
+<ul class="keys" aria-hidden="true"><li style="--c:#d64228">injected oil</li><li style="--c:#5ebee8">water</li><li class="hatch" style="--c:#183a80">out of reach</li><li style="--c:#ece5d9">grains</li></ul>
 <label class="slide" hidden><span>low pressure</span><input type="range" min="0" max="254" value="0" aria-label="Injection pressure"><span>high pressure</span></label>
 <canvas class="trace" role="img" aria-label="Pressure at the inlet: it rises before each narrow throat and drops once the throat is passed."></canvas>
 <p class="say" role="status"></p>

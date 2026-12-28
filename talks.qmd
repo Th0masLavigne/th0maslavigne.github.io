@@ -1,5 +1,5 @@
 ---
-title: "Talks"
+title: "Conference Talks"
 toc: false
 # Talks are listed in resources/talks/talks.yml (instructions at the top of that file).
 listing:

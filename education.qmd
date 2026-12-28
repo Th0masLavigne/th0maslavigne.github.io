@@ -1,5 +1,5 @@
 ---
-title: "Appointments, Education & Awards"
+title: "Positions, Education & Awards"
 toc: false
 page-layout: full
 ---
@@ -7,7 +7,7 @@ page-layout: full
 <!-- Each entry is a `timeline-card`: copy one block (from ::::: to :::::) to add a new one.
      Styles: section 9 of resources/style_css_files/styles.css -->
 
-## {{< iconify fa-solid:flask >}} Research Appointments {.section-heading}
+## {{< iconify fa-solid:flask >}} Research Positions {.section-heading}
 
 ::::: {.timeline-card .reveal}
 ::: {.timeline-logo-zone}
@@ -116,7 +116,7 @@ Full-field measurements (DIC, Digital Volume Correlation, infrared thermography)
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:book >}} Read the manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify academicons:hal >}} HAL (tel-05351779)](https://hal.science/tel-05351779v1){.btn .btn-outline-primary .btn-sm}
+[{{< iconify academicons:hal >}} HAL (tel-05351779)](https://hal.science/tel-05351779v1){.btn .btn-outline-primary .btn-sm .notranslate translate="no"}
 :::
 :::
 :::::
@@ -149,7 +149,7 @@ One-year research fellowship on the surrogate modelling of breast tissue deforma
 
 **Thesis:** *Poromechanical modelling of muscle tissue to account for its apparent viscoelastic behaviour.*
 
--   Graduated with high honours, ranking **4th out of 27 students**.
+-   High honours, **4th out of 27 students**.
 -   Specialised in computational biomechanics, soft tissue mechanics, and advanced finite element modelling.
 :::
 :::::
@@ -163,7 +163,7 @@ One-year research fellowship on the surrogate modelling of breast tissue deforma
 [[2018 – 2020]{.badge} École Normale Supérieure (ENS) Paris-Saclay — *Normalien* (civil servant trainee)]{.timeline-meta}
 
 -   **Master 1 (MIP — Mechanical Sciences & Manufacturing):** Ranked **1st out of 18 students**. Thesis focused on a numerical dummy for impact and concussion risk in rugby (IBHGC, Supervisors: S. Laporte, B. Sandoz).
--   **Bachelor's Degree (SAPHIRE):** Received with high honours, ranking **12th out of 70 students**. Thesis focused on the Poynting Effect of 3D printed metal pantographs using in situ experiments and DVC (LMPS, Supervisor: F. Hild).
+-   **Bachelor's Degree (SAPHIRE):** High honours, **12th out of 70 students**. Thesis focused on the Poynting Effect of 3D printed metal pantographs using in situ experiments and DVC (LMPS, Supervisor: F. Hild).
 :::
 :::::
 

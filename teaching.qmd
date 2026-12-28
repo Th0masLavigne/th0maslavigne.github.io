@@ -50,7 +50,7 @@ Interactive course notes (in French and English): stresses, strains, boundary co
 ![](resources/images/places/ensam.jpg){fig-alt="ENSAM Paris"}
 :::
 ::: {.card-text}
-### Lecturer & Teaching Assistant (*vacataire*)
+### Part-time Lecturer & Teaching Assistant (*vacataire*)
 [Arts et Métiers, Paris campus | 2022 – 2025]{.card-subtitle}
 
 **88 h** (TD-equivalent) of lectures, tutorials and assessments across three levels, for the apprenticeship engineering track, the Mechanics M1, the national Master *Ingénierie de la santé* and the Biomechanics track (BME Paris).

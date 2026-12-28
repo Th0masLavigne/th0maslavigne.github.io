@@ -54,21 +54,21 @@ const sorted = items.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
 <div class="pub-filter-note" hidden>Showing publications related to <strong></strong> <button type="button" class="btn btn-outline-primary btn-sm">Clear filter ✕</button></div>
 <% for (const pub of sorted) { const [status, title] = split(pub.title); const url = doiUrl(pub.doi); const search = [pub.title, plain(pub.authors), pub.journal, pub.keywords, pub.abstract, pub.year, pub.hal].join(' ').toLowerCase(); %>
 <article class="pub-card" id="<%- pub.id %>" data-year="<%- pub.year %>" data-search="<%- search %>" tabindex="0" role="button" aria-label="<%- title %>">
-<% if (pub.image) { %><img class="pub-card-img" src="<%- pub.image %>" alt="" loading="lazy"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal"><%- pub.journal %></span></div><% } %>
+<% if (pub.image) { %><img class="pub-card-img" src="<%- pub.image %>" alt="" loading="lazy"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal notranslate" translate="no"><%- pub.journal %></span></div><% } %>
 <div class="pub-card-info">
 <% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
 <div class="pub-card-title"><%- title %></div>
-<div class="pub-card-authors"><%- plain(pub.authors) %></div>
-<div class="pub-card-journal"><%- pub.journal %> · <%- pub.year %></div>
+<div class="pub-card-authors notranslate" translate="no"><%- plain(pub.authors) %></div>
+<div class="pub-card-journal notranslate" translate="no"><%- pub.journal %> · <%- pub.year %></div>
 </div>
 <div class="pub-detail-content">
 <div class="pub-detail-layout">
-<div class="pub-detail-media"><% if (pub.image) { %><img src="<%- pub.image %>" alt="First page of the article"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal"><%- pub.journal %></span></div><% } %></div>
+<div class="pub-detail-media"><% if (pub.image) { %><img src="<%- pub.image %>" alt="First page of the article"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal notranslate" translate="no"><%- pub.journal %></span></div><% } %></div>
 <div class="pub-detail-info">
 <% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
 <h3 class="pub-detail-title"><%- title %></h3>
-<p><strong>Authors:</strong> <%- plain(pub.authors) %></p>
-<p><span class="pub-tag"><%- pub.journal %></span><span class="pub-tag alt"><%- pub.year %></span></p>
+<p><strong>Authors:</strong> <span class="notranslate" translate="no"><%- plain(pub.authors) %></span></p>
+<p><span class="pub-tag notranslate" translate="no"><%- pub.journal %></span><span class="pub-tag alt"><%- pub.year %></span></p>
 <% if (pub.keywords) { %><p style="font-size:.9rem"><strong>Keywords:</strong> <em><%- String(pub.keywords).split('|').map(k => k.trim()).join(' · ') %></em></p><% } %>
 <div class="btn-row">
 <% if (url) { %><a class="btn btn-primary btn-sm" href="<%- url %>" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (<%- pub.doi %>)</a><% } %>

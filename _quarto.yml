@@ -42,7 +42,7 @@ website:
           - href: publications.qmd
             text: Publications & Outreach
           - href: talks.qmd
-            text: Talks
+            text: Conference Talks
           - href: software.qmd
             text: Software & Open Data
       - text: Academia
@@ -52,7 +52,7 @@ website:
           - href: courses.qmd
             text: Course Resources
           - href: education.qmd
-            text: Appointments, Education & Awards
+            text: Positions, Education & Awards
       - text: CV
         menu:
           - text: Academic CV (EN)

@@ -21,5 +21,5 @@ None of this would have been possible without the support of many incredible peo
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:book >}} Full manuscript](/resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Defence slides](/resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Thesis defence slides](/resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
 :::

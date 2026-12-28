@@ -1,5 +1,5 @@
 ---
-title: "Visiting Brainiacs Laboratory at FAU"
+title: "Visiting the Brainiacs Laboratory in Erlangen"
 description: "A collaborative week in Erlangen exploring brain experimentation and computational modelling."
 date: "2024-12-12"
 categories: ["Visiting"]

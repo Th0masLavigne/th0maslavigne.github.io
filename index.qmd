@@ -93,7 +93,7 @@ This work serves concrete health questions:
 -   **Pressure ulcers:** [skin](projects.qmd#skin) and [muscle](projects.qmd#muscle) under load
 -   **Aneurysms:** [collagen gels](projects.qmd#rosaly) pulled by their cells
 -   **Cancer:** [brain tumours](projects.qmd#glioblastoma) and [breast](projects.qmd#breast-mechanics) mechanics
--   **Vision:** [cornea](projects.qmd#cornea) and refractive surgery
+-   **Vision:** the [cornea](projects.qmd#cornea) and refractive surgery
 -   **Brain development:** folding of the [cortex](projects.qmd#brain)
 -   **Concussion:** [neck muscles](projects.qmd#rugby) in rugby
 :::
@@ -103,7 +103,7 @@ I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laborato
 ::: {.btn-row}
 [{{< iconify fa6-solid:flask >}} Projects](projects.qmd){.btn .btn-primary .btn-sm}
 [{{< iconify fa6-solid:book >}} Publications](publications.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Talks](talks.qmd){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Conference talks](talks.qmd){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:file-lines >}} Academic CV](resources/documents/cv/thomas_lavigne_cv_2.pdf){.btn .btn-outline-primary .btn-sm}
 :::
 
@@ -125,12 +125,12 @@ I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laborato
 ::::
 
 :::: {.latest-row}
-[Papers]{.what}
+[Articles]{.what}
 
 ::: {#home-papers}
 :::
 
-[All papers](publications.qmd){.all}
+[All articles](publications.qmd){.all}
 ::::
 :::::
 ::::::
@@ -178,9 +178,9 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
 
 ::: {.btn-row}
 [{{< iconify fa6-solid:book >}} Manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Defence slides](resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-lines >}} Lay abstract](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Lay slides](resources/documents/phd/Lavigne_tarrach_split.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} Thesis defence slides](resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:file-lines >}} Summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} General-public slides](resources/documents/phd/Lavigne_tarrach_split.pdf){.btn .btn-outline-primary .btn-sm}
 :::
 :::::
 ::::::
@@ -275,7 +275,7 @@ Based at the [LMS](https://softtissuemechanix.github.io/home.html), I work with 
 
 I also guide interns and junior researchers in computational mechanics and biomechanics, and I maintain tutorials on **Git** and **FEniCSx**.
 
-**I am always open to new collaborations and student mentoring opportunities.** Feel free to contact me!
+**New collaborations and student projects are always welcome.** Feel free to contact me!
 
 ::: {.btn-row}
 <a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a>

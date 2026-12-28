@@ -64,9 +64,9 @@ Material presenting my PhD research to a broader public.
 <!-- TODO (from the previous version): add the thesis summary and the Tarrach presentation here -->
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:person-chalkboard >}} Lay slides](resources/documents/phd/Lavigne_tarrach_template_ppt_split.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-lines >}} Lay summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-regular:newspaper >}} Uni.lu story](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:person-chalkboard >}} General-public slides](resources/documents/phd/Lavigne_tarrach_template_ppt_split.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:file-lines >}} Summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-regular:newspaper >}} Uni.lu article](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-brands:youtube >}} Short video](https://www.youtube.com/shorts/sIZ6D4cih04){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:film >}} Legato Team news](https://legato-research.stephane-bordas.chatgpt.site/news){.btn .btn-outline-primary .btn-sm}
 :::

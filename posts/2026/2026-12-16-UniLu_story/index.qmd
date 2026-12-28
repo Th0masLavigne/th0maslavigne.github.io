@@ -17,9 +17,9 @@ The University of Luxembourg published a story on my PhD: [How a digital sponge 
 This work received the [Rolf Tarrach Award 2026](../RolfTarrach/index.qmd). All the codes, tutorials and anonymised data are [open](../../../software.qmd). Many thanks to the communication team of the University and to the Legato Team!
 
 ::: {.btn-row}
-[{{< iconify fa6-regular:newspaper >}} Uni.lu story](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-primary .btn-sm}
+[{{< iconify fa6-regular:newspaper >}} Uni.lu article](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-primary .btn-sm}
 [{{< iconify fa6-brands:youtube >}} Short video](https://www.youtube.com/shorts/sIZ6D4cih04){.btn .btn-outline-primary .btn-sm}
 [{{< iconify fa6-solid:film >}} Legato Team news](https://legato-research.stephane-bordas.chatgpt.site/news){.btn .btn-outline-primary .btn-sm}
 [{{< iconify ion:logo-linkedin >}} LinkedIn post](https://lnkd.in/p/eaAmczxr){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-regular:file-lines >}} Paper](../../../publications.qmd#pub_skin_2025){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-regular:file-lines >}} Journal article](../../../publications.qmd#pub_skin_2025){.btn .btn-outline-primary .btn-sm}
 :::

@@ -38,3 +38,4 @@ body.quarto-dark .sim-demo { --d-back: #0a0f1d; }
 .sim-demo .g-pull i { background: #e8743b; }
 .sim-demo .say { min-height: 3em; margin-top: .6rem; margin-bottom: 0; font-weight: 600; color: var(--stm-strong); font-size: .92rem; line-height: 1.5; }
 .sim-demo .src { margin-top: .3rem; margin-bottom: .8rem; font-size: .82rem; line-height: 1.45; opacity: .85; }
+@media (max-width: 430px) { .sim-demo .seg span { padding: 0 .6rem; } }   /* phone: the three choices on one line */

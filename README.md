@@ -116,6 +116,15 @@ blurred background) and `position: "50% 70%"` to choose which part stays visible
 extended on both sides by pieces of the same picture. `python3 tools/background/extend.py` writes the three files that the
 page loads: `background_skin_wide_1200.webp`, `background_skin_wide_640.webp` and `background_skin_phone.webp`.
 
+## Automatic translation
+
+Many visitors read the site through the page translation of their browser. Names that must stay as they are carry
+`translate="no"` and the class `notranslate` (name and title, authors, journals, repositories):
+`[Skin_porous_modelling]{.notranslate translate="no"}` in Markdown. Some English words are translated badly and are avoided:
+"lay" (use "plain-language"), "talks" ("conference talks"), "papers" ("articles"), "appointments" ("positions"), "strain" next to "stress"
+in short texts ("deformation"), and first-person sentences with an adjective ("I am open to…"), which can come out in the feminine.
+To check a page: `https://th0maslavigne-github-io.translate.goog/?_x_tr_sl=en&_x_tr_tl=fr`.
+
 ---
 
 ## Buttons and icons

@@ -27,7 +27,7 @@ Finite element library for soft, biological and porous materials, built on `dolf
 
 :::::: {.repo-grid}
 ::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} FEniCSx_GMSH_tutorials
+#### {{< iconify ion:logo-github >}} [FEniCSx_GMSH_tutorials]{.notranslate translate="no"}
 Tutorials for installing and using FEniCSx and Gmsh: local installation, Docker, and Spack for HPC clusters.
 
 ::: {.btn-row}
@@ -37,37 +37,37 @@ Tutorials for installing and using FEniCSx and Gmsh: local installation, Docker,
 :::
 
 ::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} Dolfinx_Porous_Media
+#### {{< iconify ion:logo-github >}} [Dolfinx_Porous_Media]{.notranslate translate="no"}
 Single and bi-compartment poroelastic models of perfused soft tissues in FEniCSx (DOLFINx): companion code of the tutorial paper.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/Dolfinx_Porous_Media){.btn .btn-outline-primary .btn-sm}
-[Related paper](publications.qmd#pub_fenics_2023){.btn .btn-outline-secondary .btn-sm}
+[Related article](publications.qmd#pub_fenics_2023){.btn .btn-outline-secondary .btn-sm}
 :::
 :::
 
 ::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} 2-compartment-poromechanical-and-LDF-measurement
+#### {{< iconify ion:logo-github >}} [2-compartment-poromechanical-and-LDF-measurement]{.notranslate translate="no"}
 Bi-compartment poromechanical model of human skin micro-circulation, with anonymised Laser Doppler Flowmetry data.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement){.btn .btn-outline-primary .btn-sm}
-[Related paper](publications.qmd#pub_skin_2025){.btn .btn-outline-secondary .btn-sm}
+[Related article](publications.qmd#pub_skin_2025){.btn .btn-outline-secondary .btn-sm}
 :::
 :::
 
 ::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} Skin_porous_modelling
+#### {{< iconify ion:logo-github >}} [Skin_porous_modelling]{.notranslate translate="no"}
 Poromechanical model of *in vivo* human skin during extension tests.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/Skin_porous_modelling){.btn .btn-outline-primary .btn-sm}
-[Related paper](publications.qmd#pub_strain_2024){.btn .btn-outline-secondary .btn-sm}
+[Related article](publications.qmd#pub_strain_2024){.btn .btn-outline-secondary .btn-sm}
 :::
 :::
 
 ::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} Porous_media_Generation
+#### {{< iconify ion:logo-github >}} [Porous_media_Generation]{.notranslate translate="no"}
 *In silico* generation of synthetic porous microstructures and permeability simulations.
 
 ::: {.btn-row}
