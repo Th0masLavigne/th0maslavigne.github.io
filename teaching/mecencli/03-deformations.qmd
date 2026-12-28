@@ -276,7 +276,7 @@ Green-Lagrange et Almansi décrivent d'ailleurs le même changement de longueur,
 | Hencky | −0,693 | −0,223 | 0,00995 | 0,095 | 0,405 | 0,693 |
 | Almansi | −1,500 | −0,281 | 0,00985 | 0,087 | 0,278 | 0,375 |
 
-**Remarques~:**
+**Remarques :**
 
 - **Les notations changent.** Beaucoup d'articles écrivent $\tens{E}$ pour Green-Lagrange et $\tens{e}$ pour Almansi ; dans ce cours, $\tens{e}$ est Green-Lagrange.
 - **Un module ne vaut que pour la mesure qui a servi à l'identifier.** « La contrainte est proportionnelle à la déformation » ne décrit pas le même matériau avec $\tens{e}$ et avec $\tens{e}_H$.
