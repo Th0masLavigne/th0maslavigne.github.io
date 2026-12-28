@@ -49,7 +49,9 @@ format:
           <script type="text/x-mathjax-config">
           // SVG output: the double underlines of the tensors are drawn by MathJax itself
           // (the HTML output misplaced them in some browsers, e.g. Safari)
-          MathJax.Hub.Config({ menuSettings: { renderer: "SVG" }, SVG: { font: "TeX", blacker: 0 } });
+          // useGlobalCache false: each formula carries its own letters. Otherwise they are stored once in the
+          // page, and the formulas of the notes are blank in the speaker view (key S), which is another window
+          MathJax.Hub.Config({ menuSettings: { renderer: "SVG" }, SVG: { font: "TeX", blacker: 0, useGlobalCache: false } });
           // no quick draft of the formulas before the final one: it failed (« Math Processing Error ») when
           // reveal.js moved the slide at the same time, mostly in the print view (PDF export)
           MathJax.Hub.Config({ "fast-preview": { disabled: true } });
