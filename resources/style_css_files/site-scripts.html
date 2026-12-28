@@ -5,7 +5,8 @@
        1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
        2. navbar height (sticky offsets)      5. publications (#pub-app)
        3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
-       8. printing in dark mode               7. news post category links
+       7. news post category links            8. printing in dark mode
+       9. French labels (labels-fr.html)
      You normally never need to edit this file.
      ===================================================================== -->
 <script>
@@ -337,6 +338,64 @@
     window.addEventListener('afterprint', function () { if (dark) toggleColorMode(true); });
   }
 
+  /* 9. French labels. When a browser translates a page into French, the labels listed in labels-fr.html show the French
+        text written there. They are marked translate="no", so the browser leaves them alone. Safari, Chrome and Firefox
+        change <html lang>; for the others, the first paragraph of the page is checked for French words.            */
+  function initLabels() {
+    var html = document.documentElement, list = window.LABELS_FR || {}, dict = {}, items = [], swapped = [], fr = false, watch;
+    if (!/^en/i.test(html.lang)) return;
+    var parts = function (t) { return /^([^A-Za-zÀ-ÿ]*)([\s\S]*?)([\s\d→↓↑✕]*)$/.exec(t); };      // icons and numbers | label | arrows and numbers
+    var key = function (t) { return parts(t)[2].replace(/\s+/g, ' ').replace(/’/g, "'").toLowerCase(); };
+    Object.keys(list).forEach(function (k) { dict[key(k)] = list[k]; });
+    var find = function (t) { var k = t.length < 120 && key(t); return k && dict.hasOwnProperty(k) ? dict[k] : null; };
+
+    var root = /\/teaching\/mecencli/.test(location.pathname) ? '#quarto-header ' : '';                // course pages: only the menu
+    document.querySelectorAll('h1,h2,h3,h4,h5,p,li,div,a,span,strong,button,label'.split(',').map(function (t) { return root + t; }).join(',')).forEach(function (e) {
+      if (!find(e.textContent) || e.closest('[translate="no"],svg,pre')) return;
+      if (Array.prototype.some.call(e.children, function (c) { return find(c.textContent); })) return;      // the element inside is the label
+      var block = e.closest('p,li');                                                                       // not in the middle of a sentence
+      if (block && block !== e && e.tagName !== 'SPAN' && !e.closest('header,button,.btn,.what,.all,.proj-badges') && key(block.textContent) !== key(e.textContent)
+          && !(/:$/.test(key(e.textContent)) && block.textContent.trim().indexOf(e.textContent.trim()) === 0)) return;
+      var p = parts(e.textContent.trim());
+      e.setAttribute('translate', 'no'); e.classList.add('notranslate');
+      items.push({ e: e, en: e.textContent.trim(), fr: p[1] + find(e.textContent), after: p[3], tries: 0 });
+    });
+
+    function write(n, t, en) { if (n.data.toLowerCase() !== t.toLowerCase()) { swapped.push([n, en || n.data, t]); n.data = t; } }
+    function toFrench(it) {
+      var e = it.e, text = find(e.textContent), nodes = [], n, w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while ((n = w.nextNode())) if (/[A-Za-zÀ-ÿ]/.test(n.data)) nodes.push(n);
+      if (!nodes.length) return;
+      if (text) {
+        var main = nodes.filter(function (n) { return find(n.data); })[0], p = parts((main || nodes[0]).data);
+        write(main || nodes[0], p[1] + text + (main ? p[3] : ''));
+        if (!main) nodes.slice(1).forEach(function (n) { write(n, ''); });
+      } else if (e.textContent !== it.out && it.tries++ < 4) {                                            // the browser translated it all the same
+        write(nodes[0], it.fr + (/[→↓↑✕]/.test(it.after) ? it.after : ''), it.en); nodes.slice(1).forEach(function (n) { write(n, ''); });
+      }
+      it.out = e.textContent;
+    }
+    function check() {
+      var probe = document.querySelector('main p:not([translate="no"])'), words = probe && probe.textContent.match(/(^|\s)(le|la|les|des|du|et|une?|pour|dans|sur|qui)(?=\s)/gi);
+      var now = /^fr/i.test(html.lang) || !!(words && words.length > 2);
+      if (now === fr) return;
+      fr = now;
+      if (fr) {
+        items.forEach(toFrench);
+        watch = new MutationObserver(function (m) { items.forEach(function (it) { if (m.some(function (r) { return it.e.contains(r.target); })) toFrench(it); }); });
+        items.forEach(function (it) { watch.observe(it.e, { childList: true, characterData: true, subtree: true }); });      // labels changed later by a script or by the browser
+      } else {
+        watch.disconnect();
+        swapped.reverse().forEach(function (s) { if (s[0].data === s[2]) s[0].data = s[1]; }); swapped = [];
+        items.forEach(function (it) { it.tries = 0; it.out = null; });
+      }
+    }
+    new MutationObserver(check).observe(html, { attributes: true, attributeFilter: ['lang', 'class'] });
+    var first = document.querySelector('main p:not([translate="no"])');
+    if (first) new MutationObserver(check).observe(first, { childList: true, characterData: true, subtree: true });
+    check();
+  }
+
   function init() {
     navHeight();
     initPrint();
@@ -347,6 +406,7 @@
     var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
     // "PhD" stays as it is when a browser translates the page (Google writes "docteur en philosophie")
     document.querySelectorAll('.navbar-brand, .navbar-title').forEach(function (el) { el.setAttribute('translate', 'no'); el.classList.add('notranslate'); });
+    initLabels();
     window.stmReveal();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();

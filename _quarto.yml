@@ -197,7 +197,9 @@ format:
     respect-user-color-scheme: true   # first visit: theme of the visitor's computer; then their choice (button)
     css: resources/style_css_files/styles.css
     # Global JavaScript (carousel, news/talks timeline, publications, animations)
-    include-after-body: resources/style_css_files/site-scripts.html
+    include-after-body:
+      - resources/style_css_files/labels-fr.html      # French labels for translated pages
+      - resources/style_css_files/site-scripts.html
     email-obfuscation: javascript
     link-external-newwindow: true   # every external link opens in a new tab
     toc: true

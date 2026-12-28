@@ -121,9 +121,14 @@ page loads: `background_skin_wide_1200.webp`, `background_skin_wide_640.webp` an
 Many visitors read the site through the page translation of their browser. Names that must stay as they are carry
 `translate="no"` and the class `notranslate` (name and title, authors, journals, repositories):
 `[Skin_porous_modelling]{.notranslate translate="no"}` in Markdown. Some English words are translated badly and are avoided:
-"lay" (use "plain-language"), "talks" ("conference talks"), "papers" ("articles"), "appointments" ("positions"), "strain" next to "stress"
+"lay" (use "general-public"), "talks" ("conference talks"), "papers" ("articles"), "appointments" ("positions"), "strain" next to "stress"
 in short texts ("deformation"), and first-person sentences with an adjective ("I am open to…"), which can come out in the feminine.
-To check a page: `https://th0maslavigne-github-io.translate.goog/?_x_tr_sl=en&_x_tr_tl=fr`.
+To check a page: `https://th0maslavigne-github-io.translate.goog/?_x_tr_sl=en&_x_tr_tl=fr` (Google; Safari uses the engine of Apple).
+
+Short labels (menu, buttons, headings, filters) have a fixed French text in `resources/style_css_files/labels-fr.html`, one line per
+label: `"Home": "Accueil",`. When Safari, Chrome or Firefox translates a page into French, this text is shown in place of the
+browser's own translation. A label that is renamed in English must be renamed there too; a label that is not listed is simply
+translated by the browser. A badly translated label is fixed by adding a line.
 
 ---
 
