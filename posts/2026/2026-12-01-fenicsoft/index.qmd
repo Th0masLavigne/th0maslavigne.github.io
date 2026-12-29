@@ -1,0 +1,23 @@
+---
+title: "fenicsoft is Now on GitHub"
+description: "The finite element library I develop at LMS for soft, active and porous materials is now public, with its documentation and demos."
+date: "2026-12-01"
+categories: ["Technical"]
+location: "Palaiseau, France"
+image: "microtissue_pillars.jpg"
+image-dark: "microtissue_pillars-dark.jpg"
+caption: "Gel held by twelve pillars and contracted by its cells, computed with fenicsoft (qualitative view): the redder, the higher the tension of the cells. The dark marks are some of the cells, drawn larger than in reality for visualisation only."
+---
+
+**fenicsoft**, the finite element library I develop at LMS within the ANR ROSALY project, is now available on GitHub, under the LGPL-3.0 licence.
+
+It is dedicated to the mechanics of soft and active materials: hyperelastic and poro-elastic gels, gels whose cells contract, migrate, proliferate and reorient, and the identification of their parameters from experiments. It is built on `dolfin_mech` and FEniCS. The physics is split into independent, reusable blocks (meshes, kinematics, operators, materials, problem, time integration): a simulation is composed, not hard-coded.
+
+The repository comes with demos (Terzaghi consolidation, gel slab contracted by its cells, microtissue on pillars, cornea indentation), an online documentation and a Docker image to run them.
+
+**Authors:** T. Lavigne, J.-M. Allain and J. Dichamp. **Contributors:** G. Deremble and P. Namazian.
+
+::: {.btn-row}
+[{{< iconify ion:logo-github >}} Code](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-outline-primary .btn-sm}
+[{{< iconify fa6-solid:book >}} Documentation](https://softtissuemechanix.github.io/fenicsoft){.btn .btn-outline-primary .btn-sm}
+:::

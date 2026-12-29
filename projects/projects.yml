@@ -2,7 +2,10 @@
 # PROJECTS — shown on projects.qmd in THIS order (ongoing first, then past).
 #
 #   id           : short name without spaces, used in links: projects.html#<id>
-#   title, emoji : card title and icon
+#   title        : title of the project
+#   thumb        : small picture of the overview, 4:3 (default: `image`); without background: the site gives it, in both modes       thumb-position : visible part, "x% y%"
+#   thumb-crop   : "left top width" in % of the picture: shows only this part (the file is not changed)
+#   emoji        : kept, not shown at the moment
 #   status       : Ongoing | Past
 #   role         : e.g. "Lead Post-doc", "Collab"
 #   funding      : e.g. "ANR ROSALY"        funding-url : optional link
@@ -13,16 +16,18 @@
 #   caption      : legend and source of the picture (Markdown). ALWAYS give the source of a figure taken from a paper.
 #                  A picture can also be a silent video in a loop (.mp4, with its first image in a .jpg of the same name)
 #   image-2, caption-2 : second picture under the first one (optional)
-#   summary      : one or two sentences for the overview card
+#   image-dark, image-2-dark : version of the picture for the dark mode, when it has a white background (tools/dark_pictures.py)
+#   summary      : one or two sentences, shown only if there is no description
 #   description  : full text (Markdown: paragraphs, **bold**, lists, [links](url))
-#   publications : word used to filter the publications page
-#                  (button "Related publications" → publications.html?search=<word>)
+#   publications : word searched in the title, authors, journal, keywords and abstract of bibliography.yml, as in the
+#                  search box of the publications page. The papers found are listed under "Related publications".
 #   demo         : animated figure in place of the picture (optional): "skin-press" (skin),
 #                  "gel-contraction" (hydrogel), "porous-liquid" (porous liquids),
 #                  "micromodel" (two-phase flow) or "cornea" (bulge test)
 # =====================================================================
 
 - id: rosaly
+  thumb: "resources/images/projects/thumbs/rosaly.webp"
   title: "ANR Rosaly: Hydrogel Mechanics"
   emoji: "🧫"
   status: "Ongoing"
@@ -40,6 +45,7 @@
   # publications: "Hydrogel"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: cornea
+  thumb: "resources/images/projects/thumbs/cornea.webp"
   title: "Corneal Mechanics & Surgery"
   emoji: "👁️"
   status: "Ongoing"
@@ -53,9 +59,10 @@
   # publications: "Cornea"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: matisse
+  thumb: "resources/images/projects/thumbs/matisse.webp"
   title: "ANR MATISSE: Porous Liquids & HPC"
   emoji: "💻"
-  status: "Past"
+  status: "Ongoing"
   role: "Lead Post-doc"
   funding: "ANR MATISSE"
   themes: "Poromechanics"
@@ -65,71 +72,11 @@
     I primarily focused on simulating the mechanical behaviour of porous fluids (e.g., poroelastic models for fluids) using the advanced finite element software FEniCSx. In addition to leading these simulations, I provide essential computational and numerical support to four specific PhD students to help them overcome technical hurdles in their research.
 
     A key institutional responsibility involves installing and configuring the FEniCSx environment on the available MCIA HPC (High-Performance Computing) cluster.
-  publications: "MATISSE"
-
-- id: brain
-  title: "Brain Development: Cortical Folding"
-  emoji: "🧠"
-  status: "Past"
-  role: "Collab"
-  funding: ""
-  themes: "Brain Mechanics, Growth, Contact Mechanics"
-  image: "resources/images/projects/brain_growth.mp4"
-  caption: "The cortex grows faster than the inner tissue: it buckles and folds. Simplified finite element model computed for this page, on the fetal brain mesh of [BrainGrowth](https://github.com/rousseau/BrainGrowth). It illustrates the mechanism and is not a result of [Kerachni et al., 2024](https://doi.org/10.23967/eccomas.2024.168). µ: shear modulus of the inner tissue."
-  summary: "MRI-informed finite element modelling of the folding of the fetal cortex."
-  description: |
-    This collaborative project, led by A. Kerachni and F. Rousseau (IMT Atlantique), models how the smooth cortex of the fetus folds during pregnancy. Growth is simulated with finite elements on brain geometries obtained from fetal MRI, and MRI also informs parameters of the model such as the cortical growth rate.
-
-    Robust contact methods are needed to follow the folds once they touch each other. The simulated surfaces are compared with those of healthy fetuses, a step towards understanding atypical folding.
-  publications: "Cortical Folding"
-
-- id: glioblastoma
-  title: "Brain Oncology: Mass Effect of Glioblastoma"
-  emoji: "🎯"
-  status: "Past"
-  role: "Collab"
-  funding: ""
-  themes: "Brain Mechanics, Digital Volume Correlation"
-  image: "resources/images/projects/glioblastoma_fig1.png"
-  caption: "Post-treatment MRI slice: brain (yellow), oedema (green) and tumour (blue), and contour of the tumour used in the analysis (red). Fig. 1 of [Abbad Andaloussi et al., 2026](https://doi.org/10.1016/j.brainresbull.2026.111991), [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)."
-  image-2: "resources/images/projects/glioblastoma_fig15.png"
-  caption-2: "Displacement of the brain between the two scans, taken 63 days apart, measured by DVC with separate properties for the tumour, the ventricles and the healthy tissue. Fig. 15 of the same article."
-  summary: "Mapping the displacements and strains caused by a brain tumour from serial MRI scans."
-  description: |
-    With M. Abbad Andaloussi (Univ. Luxembourg), we use Digital Volume Correlation (DVC) on serial MRI scans of a patient to measure, without any invasive procedure, how a glioblastoma displaces and strains the surrounding brain tissue. The meshes separate healthy tissue, tumour and ventricles, and the correlation is regularised mechanically.
-
-    This proof of concept opens the way to a quantitative follow-up of tumour growth and of the response to treatment.
-  publications: "Glioblastoma"
-
-- id: micromodels
-  title: "Two-Phase Flow in Pores"
-  emoji: "💧"
-  status: "Ongoing"
-  role: "Collab"
-  themes: "Porous Media, Microfluidics"
-  demo: "micromodel"
-  summary: "Pore-scale simulation of immiscible fluids in confined environments and microfluidic chips."
-  description: |
-    With G. Sciumè, H. Pi and A. Omari (I2M Bordeaux), we simulate how one fluid displaces another in confined environments, by coupling the Cahn–Hilliard and Navier–Stokes equations in FEniCS. The model is validated on the retraction of an oil droplet from a capillary tube and on the drainage of water-wet microfluidic chips.
-
-    The project also includes the computational mentoring of M. Lacour on the design of microfluidic chips for cell culture.
-  publications: "Microfluidic"
-
-# - id: patent
-#   title: "Patent: Neurosurgical Navigation System"
-#   emoji: "📜"
-#   status: "Past"
-#   role: "Co-Inventor"
-#   funding: "Patent LU509777 (accepted)"
-#   themes: "Patent, Brain Mechanics, Surgical Navigation"
-#   summary: "Accepted patent for a neurosurgical navigation system using physics-informed intraoperative brain deformation tracking."
-#   description: |
-#     This patent (application LU509777, Luxembourg — status: accepted) covers a novel neurosurgical navigation system designed to accurately track intraoperative brain deformation (commonly known as 'brain shift'). By integrating physics-informed computational modelling, the system dynamically updates the brain's geometric and mechanical state during surgery.
-
-#     This approach bridges advanced biomechanics and clinical practice, enhancing surgical precision and safety by providing surgeons with real-time, highly accurate navigational guidance.
+  publications: "Porous Liquids"
 
 - id: skin
-  title: "Unravelling Mechano-Biological Couplings"
+  thumb: "resources/images/projects/thumbs/skin.webp"
+  title: "Microcirculation of the skin under pressure"
   emoji: "🩸"
   status: "Past"
   role: "Lead (PhD)"
@@ -152,6 +99,73 @@
   publications: "Skin"
   demo: "skin-press"
 
+- id: micromodels
+  thumb: "resources/images/projects/thumbs/micromodels.webp"
+  title: "Two-Phase Flow in Pores"
+  emoji: "💧"
+  status: "Past"
+  role: "Collab"
+  themes: "Porous Media, Microfluidics"
+  demo: "micromodel"
+  summary: "Pore-scale simulation of immiscible fluids in confined environments and microfluidic chips."
+  description: |
+    With G. Sciumè, H. Pi and A. Omari (I2M Bordeaux), we simulate how one fluid displaces another in confined environments, by coupling the Cahn–Hilliard and Navier–Stokes equations in FEniCS. The model is validated on the retraction of an oil droplet from a capillary tube and on the drainage of water-wet microfluidic chips.
+
+    The project also includes the computational mentoring of M. Lacour on the design of microfluidic chips for cell culture.
+  publications: "Microfluidic"
+
+- id: brain
+  thumb: "resources/images/projects/thumbs/brain.webp"
+  title: "Brain Development: Cortical Folding"
+  emoji: "🧠"
+  status: "Past"
+  role: "Collab"
+  funding: ""
+  themes: "Brain Mechanics, Growth, Contact Mechanics"
+  image: "resources/images/projects/brain_growth.mp4"
+  image-dark: "resources/images/projects/brain_growth-dark.mp4"
+  caption: "The cortex grows faster than the inner tissue: it buckles and folds. Simplified finite element model computed for this page, on the fetal brain mesh of [BrainGrowth](https://github.com/rousseau/BrainGrowth). It illustrates the mechanism and is not a result of [Kerachni et al., 2024](https://doi.org/10.23967/eccomas.2024.168). µ: shear modulus of the inner tissue."
+  summary: "MRI-informed finite element modelling of the folding of the fetal cortex."
+  description: |
+    This collaborative project, led by A. Kerachni and F. Rousseau (IMT Atlantique), models how the smooth cortex of the fetus folds during pregnancy. Growth is simulated with finite elements on brain geometries obtained from fetal MRI, and MRI also informs parameters of the model such as the cortical growth rate.
+
+    Robust contact methods are needed to follow the folds once they touch each other. The simulated surfaces are compared with those of healthy fetuses, a step towards understanding atypical folding.
+  publications: "Cortical Folding"
+
+- id: glioblastoma
+  thumb: "resources/images/projects/glioblastoma_fig1.png"   # CC BY-NC-ND: the figure itself, never a modified copy
+  thumb-crop: "1.2 10.9 46"   # left slice only
+  title: "Brain Oncology: Mass Effect of Glioblastoma"
+  emoji: "🎯"
+  status: "Past"
+  role: "Collab"
+  funding: ""
+  themes: "Brain Mechanics, Digital Volume Correlation"
+  image: "resources/images/projects/glioblastoma_fig1.png"
+  caption: "Post-treatment MRI slice: brain (yellow), oedema (green) and tumour (blue), and contour of the tumour used in the analysis (red). Fig. 1 of [Abbad Andaloussi et al., 2026](https://doi.org/10.1016/j.brainresbull.2026.111991), [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/)."
+  image-2: "resources/images/projects/glioblastoma_fig15.png"
+  caption-2: "Displacement of the brain between the two scans, taken 63 days apart, measured by DVC with separate properties for the tumour, the ventricles and the healthy tissue. Fig. 15 of the same article."
+  summary: "Mapping the displacements and strains caused by a brain tumour from serial MRI scans."
+  description: |
+    With M. Abbad Andaloussi (Univ. Luxembourg), we use Digital Volume Correlation (DVC) on serial MRI scans of a patient to measure, without any invasive procedure, how a glioblastoma displaces and strains the surrounding brain tissue. The meshes separate healthy tissue, tumour and ventricles, and the correlation is regularised mechanically.
+
+    This proof of concept opens the way to a quantitative follow-up of tumour growth and of the response to treatment.
+  publications: "Glioblastoma"
+
+
+# - id: patent
+#   title: "Patent: Neurosurgical Navigation System"
+#   emoji: "📜"
+#   status: "Past"
+#   role: "Co-Inventor"
+#   funding: "Patent LU509777 (accepted)"
+#   themes: "Patent, Brain Mechanics, Surgical Navigation"
+#   summary: "Accepted patent for a neurosurgical navigation system using physics-informed intraoperative brain deformation tracking."
+#   description: |
+#     This patent (application LU509777, Luxembourg — status: accepted) covers a novel neurosurgical navigation system designed to accurately track intraoperative brain deformation (commonly known as 'brain shift'). By integrating physics-informed computational modelling, the system dynamically updates the brain's geometric and mechanical state during surgery.
+
+#     This approach bridges advanced biomechanics and clinical practice, enhancing surgical precision and safety by providing surgeons with real-time, highly accurate navigational guidance.
+
 # - id: breast-oncology
 #   title: "Breast Oncology & Chemotherapy"
 #   emoji: "🎗️"
@@ -167,6 +181,7 @@
 #   # publications: "Chemotherapy"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: breast-mechanics
+  thumb: "resources/images/projects/thumbs/breast-mechanics.webp"
   title: "Soft Tissue Modelling: DVC, Inverse FE & Breast Application"
   emoji: "🎀"
   status: "Past"
@@ -174,8 +189,10 @@
   funding: "ARPE ENS"
   themes: "Inverse Finite Elements, Digital Volume Correlation, Contact Mechanics, Breast Mechanics"
   image: "resources/images/misc/mesh.png"
+  image-dark: "resources/images/misc/mesh-dark.png"
   caption: "From the CT scan of a breast sample to the mesh used for DVC: volume, segmented phases and multipart mesh. After [Lavigne et al., JMBBM 2022](https://doi.org/10.1016/j.jmbbm.2022.105490), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)."
   image-2: "resources/images/misc/breast_scheme.png"
+  image-2-dark: "resources/images/misc/breast_scheme-dark.png"
   caption-2: "Inverse finite elements: from a known deformed shape to the unloaded one, then to a new load. Method of [Lavigne et al., CMAME 2023](https://doi.org/10.1016/j.cma.2023.115889)."
   summary: "Measuring and identifying soft bodies under large deformation and contact: DVC and inverse finite elements, with the breast as an application."
   description: |
@@ -187,6 +204,7 @@
   publications: "Breast"
 
 - id: muscle
+  thumb: "resources/images/projects/thumbs/muscle.webp"
   title: "Skeletal Muscle Tissue Modelling"
   emoji: "💪"
   status: "Past"
@@ -194,6 +212,7 @@
   funding: "ENS"
   themes: "Muscle Mechanics, Poromechanics"
   image: "resources/images/misc/indent.png"
+  image-dark: "resources/images/misc/indent-dark.png"
   caption: "Confined compression of a muscle sample and stress relaxation: experiments against visco- and poroelastic models. Source: [Lavigne et al., Clin. Biomech. 2022](https://doi.org/10.1016/j.clinbiomech.2022.105592); experimental data of [Vaidya & Wheatley, 2020](https://doi.org/10.1016/j.jmbbm.2019.103526)."
   summary: "Numerical investigation of the time-dependent stress–strain mechanical behaviour in the context of pressure ulcer prevention."
   description: |
@@ -203,6 +222,7 @@
   publications: "Muscle"
 
 - id: rugby
+  thumb: "resources/images/projects/thumbs/rugby.jpg"
   title: "Neck Muscle Response in Rugby Impacts"
   emoji: "🏉"
   status: "Past"
@@ -220,6 +240,7 @@
   # publications: "Impact"   # disabled: only matched an unrelated skin paper — uncomment once a matching paper is in bibliography.yml
 
 - id: pantograph
+  thumb: "resources/images/projects/thumbs/pantograph.webp"
   title: "Poynting Effects in Pantographic Metamaterials"
   emoji: "🏗️"
   status: "Past"
@@ -227,6 +248,7 @@
   funding: "ENS"
   themes: "Digital Volume Correlation"
   image: "resources/images/projects/pantograph_auger2020.png"
+  image-dark: "resources/images/projects/pantograph_auger2020-dark.png"
   caption: "3D-printed Inconel pantograph (30 mm × 90 mm) twisted by 180°, and shear strain field measured by DVC on its central part. Source: [Auger et al., J. Strain Analysis 2020](https://doi.org/10.1177/0309324720976625)."
   summary: "Experimental analysis into the complex mechanical behaviour of pantographic metamaterials via Multiscale DVC."
   description: |

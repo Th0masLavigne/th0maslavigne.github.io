@@ -1,22 +1,26 @@
 ---
 title: "Course Resources"
 toc: false
-page-layout: full
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
 
-<!-- Each course is a `teaching-card`: copy one block (from ::::: to :::::) to add a new one.
-     Same styles as teaching.qmd (section 9 of resources/style_css_files/styles.css). -->
+<!-- Each course is a `feature`: copy one block (from :::::: {.feature} to ::::::) to add a new one.
+     Styles: section 10 of resources/style_css_files/styles.css -->
+
+::::::: {.stm-band .page-head}
+# Course Resources {.page-title}
 
 ::: {.page-intro}
 Open teaching material for my courses: interactive course notes and tutorials.
 :::
 
-## {{< iconify fa-solid:book-open >}} Courses {.section-heading}
+:::::: {.feature}
+::::: {.feature-text}
+[Courses]{.kick}
 
-::::: {.teaching-card .reveal}
-::: {.card-text}
-### Introduction to Continuum Mechanics (MECENCLI)
-[École polytechnique — clinical track & Master BME | Course notes in French and English]{.card-subtitle}
+## Introduction to Continuum Mechanics (MECENCLI)
+[École polytechnique — clinical track & Master BME | Course notes in French and English]{.where}
 
 Introduction to stresses, strains, boundary conditions and constitutive laws of soft tissues, built around a clinical case study (the artery). The figures are interactive: in the chapters, students pull on the arrows of a drawing and watch which terms of the stress or strain matrix light up (symbols only); colour maps show stress and strain fields (pressurised artery, screw hole in bone, bending, contact); a numerical lab and six interactive problem sets (multiple-choice questions, checked calculations, clinical cases) bring in the numbers.
 
@@ -26,29 +30,48 @@ Introduction to stresses, strains, boundary conditions and constitutive laws of 
 -   Lecture slides for each session, with the derivations done on the board
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:shapes >}} Open the course (FR)](teaching/mecencli/index.qmd){.btn .btn-primary .btn-sm}
-[{{< iconify fa6-solid:language >}} English version](teaching/mecencli/en/index.qmd){.btn .btn-outline-primary .btn-sm}
-<!-- [{{< iconify fa6-solid:pen-to-square >}} Exercises (FR)](teaching/mecencli/entrainement/index.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-pdf >}} PDF (FR)](teaching/mecencli/index.qmd#telecharger){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-pdf >}} PDF (EN)](teaching/mecencli/en/index.qmd#telecharger){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Slides (FR)](teaching/mecencli-slides/seance-1.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Slides (EN)](teaching/mecencli-slides/en/seance-1.qmd){.btn .btn-outline-primary .btn-sm} -->
-:::
+[Open the course (FR)](teaching/mecencli/index.qmd){.btn .btn-primary .btn-sm}
+[English version](teaching/mecencli/en/index.qmd){.btn .btn-outline-primary .btn-sm}
+<!-- [Exercises (FR)](teaching/mecencli/entrainement/index.qmd){.btn .btn-outline-primary .btn-sm}
+[PDF (FR)](teaching/mecencli/index.qmd#telecharger){.btn .btn-outline-primary .btn-sm}
+[PDF (EN)](teaching/mecencli/en/index.qmd#telecharger){.btn .btn-outline-primary .btn-sm}
+[Slides (FR)](teaching/mecencli-slides/seance-1.qmd){.btn .btn-outline-primary .btn-sm}
+[Slides (EN)](teaching/mecencli-slides/en/seance-1.qmd){.btn .btn-outline-primary .btn-sm} -->
 :::
 :::::
 
-## {{< iconify fa-solid:laptop-code >}} Tutorials {.section-heading}
+<!-- Covers = first page of teaching/mecencli/pdf/mecencli-en-cours-complet.pdf and mecencli-cours-complet.pdf (pdftoppm -r 80 -f 1 -l 1 -png …) -->
+::::: {.feature-pic}
+::: {.covers}
+![](resources/images/courses/mecencli_cover_en.png){fig-alt="Cover of the course notes in English: Introduction to Continuum Mechanics" data-dark="resources/images/courses/mecencli_cover_en-dark.png"}
+![](resources/images/courses/mecencli_cover_fr.png){fig-alt="Cover of the course notes in French: Introduction à la mécanique des milieux continus" data-dark="resources/images/courses/mecencli_cover_fr-dark.png"}
+:::
+:::::
+::::::
+:::::::
 
-::::: {.teaching-card .reveal}
-::: {.card-text}
-### FEniCSx & GMSH tutorials
-[Online tutorials and Jupyter notebooks]{.card-subtitle}
+::::::: {.stm-wrap}
+:::::: {.feature}
+::::: {.feature-text}
+[Tutorials]{.kick}
+
+## FEniCSx & GMSH tutorials
+[Online tutorials and Jupyter notebooks]{.where}
 
 Finite element modelling with **FEniCSx** and meshing with **GMSH**: installation (local, Docker, Spack for HPC) and worked examples.
 
 ::: {.btn-row}
-[{{< iconify fa-solid:globe >}} Tutorial website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
-[{{< iconify ion:logo-github >}} GitHub repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git){.btn .btn-outline-primary .btn-sm}
-:::
+[Tutorial website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
+[GitHub repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git){.btn .btn-outline-primary .btn-sm}
 :::
 :::::
+
+::::: {.feature-pic .whole}
+![](resources/images/misc/fenics_logo.png){fig-alt="Logo of the FEniCS Project" data-dark="resources/images/misc/fenics_logo-dark.png"}
+
+::: {.pic-credit}
+Logo of the [FEniCS Project](https://fenicsproject.org).
+:::
+:::::
+::::::
+:::::::

@@ -6,11 +6,10 @@
    projects/projects.yml, HTML in resources/templates/projects.ejs.
    ===================================================================== */
 .sim-demo {
-  --d-back: #0b2566; --d-label: #e6edfa;
+  --d-back: var(--stm-figure); --d-label: #e6edfa;
   overflow: hidden; text-align: left; background: var(--stm-surface);
   border: 1px solid var(--stm-border); border-radius: var(--stm-radius); box-shadow: var(--stm-shadow);
 }
-body.quarto-dark .sim-demo { --d-back: #0a0f1d; }
 .sim-demo canvas { display: block; width: 100%; }
 .sim-demo .demo-side { padding: 0 1rem; }
 .sim-demo p { text-align: left; hyphens: manual; -webkit-hyphens: manual; }

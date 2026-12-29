@@ -1,7 +1,6 @@
 ---
 title: "Publications & Outreach"
 toc: false
-page-layout: full
 # Publications are listed in resources/biblio/bibliography.yml (instructions at the top of that file).
 # Deep links: publications.html?search=Skin  (filter)   publications.html#pub_skin_2025  (open one paper)
 listing:
@@ -10,52 +9,62 @@ listing:
   template: resources/templates/publications.ejs
   sort: false
   page-size: 500
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
 
-## {{< iconify fa-solid:book >}} Publications {.section-heading}
+::::::: {.stm-band .page-head}
+# Publications & Outreach {.page-title}
 
+::: {.page-intro}
 **Peer-reviewed journal articles**, plus preprints, submitted work and my PhD thesis. Search by title, author or keyword, or browse by year; click on a paper to read its abstract. Full list also on [HAL](https://hal.science/search/index/q/*/authIdHal_s/thomas-lavigne) and [Google Scholar](https://scholar.google.com/citations?user=FYXQf_UAAAAJ).
+:::
+:::::::
 
+::::::: {.stm-wrap}
 ::: {#pub-list}
 :::
+:::::::
 
+::::::: {.stm-wrap}
+## Patents
 
-## {{< iconify coolicons:certificate >}} **Patents** {.section-heading}
-
-::: {.wip-card}
-#### {{< iconify fa6-solid:brain >}} Neurosurgical Navigation System Using Physics-Informed Intraoperative Brain Deformation Tracking
+:::: {.topics .one}
+::: {.topic}
+### Neurosurgical Navigation System Using Physics-Informed Intraoperative Brain Deformation Tracking
 ID : LU509777 (Luxembourg) – Status : accepted – Inventors: A. Obeidat, T. Lavigne, M. Ayek, S. Urcun,
 M. Abbad Andaloussi. [EspaceNet](https://worldwide.espacenet.com/publicationDetails/biblio?II=0&ND=3&adjacent=true&locale=fr_EP&FT=D&date=20260720&CC=LU&NR=509777B1&KC=B1)
 :::
+::::
+:::::::
 
-
-
-
-## {{< iconify fa6-regular:pen-to-square >}} Current and Recent Work {#current-and-recent-work .section-heading}
+::::::: {.stm-band}
+## Current and Recent Work {#current-and-recent-work}
 
 I am currently actively developing or collaborating on several exciting research avenues that are in preparation for submission and publication:
 
-:::::: {.wip-grid}
+:::::: {.topics}
 
-::: {.wip-card}
-#### {{< iconify fa6-solid:dna >}} Cellular Hydrogels
+::: {.topic}
+### Cellular Hydrogels
 **Force & Remodelling:** Investigating the active mechanics of smooth muscle cells, specifically focusing on how they exert force and dynamically remodel their surrounding collagen network. Paper in preparation with J.-M. Allain: *A poro-hyperelastic model of cell-laden collagen hydrogels with Hill-type contractile cells: theory, finite element implementation, and the role of the mechanical constraint*.
 :::
 
-::: {.wip-card}
-#### {{< iconify fa6-solid:water >}} Porous Liquids
+::: {.topic}
+### Porous Liquids
 **Viscous Matrices:** Developing and implementing novel computational frameworks to model poromechanical systems where the "matrix" itself behaves as a highly viscous fluid. Collaboration with G. Sciumè.
 :::
 
-
-::: {.wip-card}
-#### {{< iconify fa6-solid:brain >}} Brain Mechanics
+::: {.topic}
+### Brain Mechanics
 **Cortical Folding & DVC:** Quantifying brain tissue strain and simulating fetal cortical folding using advanced Digital Volume Correlation (DVC) and complex contact mechanics. Lead: M. Abbad Andaloussi and A. Kerachni.
 :::
 
 ::::::
+:::::::
 
-## {{< iconify ion:share-social-sharp >}} Public Outreach {.section-heading}
+::::::: {.stm-wrap}
+## Public Outreach
 
 ### Dissemination of my PhD
 
@@ -64,56 +73,61 @@ Material presenting my PhD research to a broader public.
 <!-- TODO (from the previous version): add the thesis summary and the Tarrach presentation here -->
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:person-chalkboard >}} General-public slides](resources/documents/phd/Lavigne_tarrach_template_ppt_split.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-lines >}} Summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-regular:newspaper >}} Uni.lu article](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-brands:youtube >}} Short video](https://www.youtube.com/shorts/sIZ6D4cih04){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:film >}} Legato Team news](https://legato-research.stephane-bordas.chatgpt.site/news){.btn .btn-outline-primary .btn-sm}
+[General-public slides](resources/documents/phd/Lavigne_tarrach_template_ppt_split.pdf){.btn .btn-outline-primary .btn-sm}
+[Summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
+[Uni.lu article](https://www.uni.lu/en/news/how-a-digital-sponge-skin-model-could-prevent-bedsores/){.btn .btn-outline-primary .btn-sm}
+[Short video](https://www.youtube.com/shorts/sIZ6D4cih04){.btn .btn-outline-primary .btn-sm}
+[Legato Team news](https://legato-research.stephane-bordas.chatgpt.site/news){.btn .btn-outline-primary .btn-sm}
 :::
 
 ### Articles in Eduscol [French] {#articles-in-eduscol-french}
 
-::::: {.outreach-card}
-::: {.card-media .contain}
+::::: {.entry}
+:::: {.entry-side .whole}
 ![](resources/images/misc/muscle.png){fig-alt="Muscle passif"}
-:::
-::: {.card-text}
-#### Caractérisation mécanique d'un tissu mou : le muscle passif
-
-This resource aims to present the scientific approach in biomechanics for modelling a soft tissue, namely muscle, at the macroscopic scale subjected to external loading (tension/compression). It was designed to complement the resource "Introduction to Biomechanics," which covers several important points of this discipline. The present resource is based on research work conducted during the authors' master's degree in biomechanics.
 
 ::: {.pic-credit}
 Picture: Hill-type muscle model of the neck on a numerical dummy, Fig. 6 of the resource (T. Lavigne, B. Sauty, S. Laporte, 2022).
 :::
+::::
+::: {.entry-main}
+### Caractérisation mécanique d'un tissu mou : le muscle passif
+
+This resource aims to present the scientific approach in biomechanics for modelling a soft tissue, namely muscle, at the macroscopic scale subjected to external loading (tension/compression). It was designed to complement the resource "Introduction to Biomechanics," which covers several important points of this discipline. The present resource is based on research work conducted during the authors' master's degree in biomechanics.
 
 ::: {.btn-row}
-[Read on Eduscol {{< iconify fa-solid:arrow-right >}}](https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/caracterisation-mecanique-dun-tissu-mou-le-muscle-passif){.btn .btn-outline-primary .btn-sm}
+[Read on Eduscol](https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/caracterisation-mecanique-dun-tissu-mou-le-muscle-passif){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
 
-::::: {.outreach-card}
-::: {.card-media .contain}
+::::: {.entry}
+:::: {.entry-side .whole}
 ![](resources/images/misc/Biomecanique.png){fig-alt="Introduction à la Biomécanique"}
-:::
-::: {.card-text}
-#### Introduction à la Biomécanique
-
-Biomechanics, in its commonly accepted definition, consists of applying the tools, methods, and principles of mechanics to biological tissues and organs and their associated medical problems. It is an ancient discipline, studied since antiquity, but it became established as a distinct field in its own right during the 1960s and 1970s. This resource aims to present the main challenges, their associated analyses and measurement tools, and their clinical applications.
 
 ::: {.pic-credit}
 Picture: G. A. Borelli, *De Motu Animalium*, *Tabula Quarta* (17th century, public domain).
 :::
+::::
+::: {.entry-main}
+### Introduction à la Biomécanique
+
+Biomechanics, in its commonly accepted definition, consists of applying the tools, methods, and principles of mechanics to biological tissues and organs and their associated medical problems. It is an ancient discipline, studied since antiquity, but it became established as a distinct field in its own right during the 1960s and 1970s. This resource aims to present the main challenges, their associated analyses and measurement tools, and their clinical applications.
 
 ::: {.btn-row}
-[Read on Eduscol {{< iconify fa-solid:arrow-right >}}](https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/introduction-a-la-biomecanique){.btn .btn-outline-primary .btn-sm}
+[Read on Eduscol](https://sti.eduscol.education.fr/si-ens-paris-saclay/ressources_pedagogiques/introduction-a-la-biomecanique){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
+:::::::
 
-## {{< iconify fa6-solid:people-group >}} Academic Service & Open Science {.section-heading}
+::::::: {.stm-band}
+## Academic Service & Open Science
 
+::: {.plain-list}
 -   **Peer reviewer:** *Journal of Biomechanics*, *Applied Mathematical Modelling*.
 -   **Event organisation:** member of the organising team of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) (LMS, since 2025); co-organiser & animator of the FEniCSx–Gmsh Training Symposium (I2M Bordeaux, September 2024); organising committee helper, CMBBE 2023 (Arts et Métiers Paris, May 2023).
 -   **Reproducible research:** MOOC *"Recherche reproductible : principes méthodologiques pour une science transparente"* (Inria / FUN-MOOC); co-animator of the *Git Training* workshop (LMS, 2026). All codes and anonymised data are public — see [Software & Open Data](software.qmd).
 -   **Outreach:** resources for high-school teachers and students on Eduscol (above); [LMS soft tissue biomechanics website](https://softtissuemechanix.github.io); formerly managed the Legato Team website and YouTube channel.
+:::
+:::::::

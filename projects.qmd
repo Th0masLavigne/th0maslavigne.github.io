@@ -1,19 +1,26 @@
 ---
 title: "Projects & Research Themes"
 toc: false
-page-layout: full
 # Projects are listed in projects/projects.yml (instructions at the top of that file).
 listing:
   id: projects-list
-  contents: projects/projects.yml
+  contents:
+    - projects/projects.yml
+    - resources/biblio/bibliography.yml     # related publications of each project
   template: resources/templates/projects.ejs
   sort: false
   page-size: 500
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
 
+::::::: {.stm-band .page-head}
+# Projects & Research Themes {.page-title}
+
 ::: {.page-intro}
-From skin micro-circulation to hydrogels, brain and cornea mechanics: an overview of the projects I am involved in. Click on a card to jump to its details.
+From skin micro-circulation to hydrogels, brain and cornea mechanics: an overview of the projects I am involved in.
 :::
+:::::::
 
 ::: {#projects-list}
 :::

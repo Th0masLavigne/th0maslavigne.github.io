@@ -10,11 +10,17 @@ listing:
   sort: "date desc"
   fields: [date, title, description, categories, image, path]
   page-size: 500
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
+
+::::::: {.stm-band .page-head}
+# News {.page-title}
 
 ::: {.page-intro}
 Awards, conferences, visits and other milestones. Click on a card to read the full story.
 :::
+:::::::
 
 ::: {#news-list}
 :::

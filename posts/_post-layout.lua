@@ -15,6 +15,7 @@ function Pandoc(doc)
   if m.image and str(m.banner) ~= "false" then
     local fit = str(m["banner-fit"]) or "cover"
     local img = pandoc.Image({}, str(m.image), "")
+    if m["image-dark"] then img.attributes["data-dark"] = str(m["image-dark"]) end   -- version for the dark mode
     table.insert(blocks, pandoc.Div({ pandoc.Para({ img }) }, pandoc.Attr("", { "post-banner", fit })))
     if m.caption then   -- legend / source of the picture
       table.insert(blocks, pandoc.Div({ pandoc.Para(pandoc.utils.type(m.caption) == "Inlines" and m.caption or { pandoc.Str(str(m.caption)) }) }, pandoc.Attr("", { "post-caption" })))

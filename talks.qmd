@@ -9,11 +9,17 @@ listing:
   date-format: "YYYY-MM-DD"   # keep ISO: the page compares it with today's date
   sort: "date desc"
   page-size: 500
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
 
+::::::: {.stm-band .page-head}
+# Conference Talks {.page-title}
+
 ::: {.page-intro}
-A selection of conference talks, symposium presentations and co-organised events. 
+A selection of conference talks, symposium presentations and co-organised events.
 :::
+:::::::
 
 ::: {#talks-list}
 :::
