@@ -2,7 +2,7 @@
 title: "PhD Defence: Biomechanical Response of Human Skin"
 description: "Successfully defended my thesis on hierarchical poromechanical modelling of skin micro-circulation."
 date: "2025-06-24"
-categories: ["Award"]
+categories: ["Education"]
 image: "defense3.jpg"
 caption: "PhD defence, 24 June 2025."
 ---
