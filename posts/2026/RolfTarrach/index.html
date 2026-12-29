@@ -462,10 +462,12 @@ window.LABELS_FR = {
   "Get the code": "Voir le code",
   "Figures of the course": "Figures du cours",
   "Illustration generated with AI": "Illustration générée par IA",
-  "Simplified simulation made for this site": "Simulation simplifiée faite pour ce site",
+  "Computed with fenicsoft": "Calculé avec fenicsoft",
   "Teaching · École polytechnique": "Enseignement · École polytechnique",
   "Poromechanics": "Poromécanique",
   "Articles": "Articles",
+  "Latest news": "Dernières actualités",
+  "Latest articles": "Derniers articles",
   "All news": "Toutes les actualités",
   "All articles": "Tous les articles",
   "My Thesis in the News": "Ma thèse dans les médias",
@@ -487,10 +489,10 @@ window.LABELS_FR = {
   "Summary": "Résumé",
   "General-public slides": "Diapositives grand public",
   "International Research Footprint": "Parcours de recherche international",
-  "Reset view": "Recentrer la carte",
   "Research labs & education": "Laboratoires & formation",
   "Conferences & symposiums": "Conférences & symposiums",
-  "Collaborations, Teaching & Mentoring": "Collaborations, enseignement & encadrement",
+  "Collaborations": "Collaborations",
+  "Teaching & Mentoring": "Enseignement & encadrement",
   "Contact me": "Me contacter",
   "FEniCSx tutorials": "Tutoriels FEniCSx",
 
@@ -582,6 +584,8 @@ window.LABELS_FR = {
 
   /* publications */
   "Clear filter": "Effacer le filtre",
+  "First author": "Premier auteur",
+  "Accepted": "Accepté",
   "Under review": "En évaluation",
   "PhD thesis": "Thèse de doctorat",
   "Conf proceedings": "Actes de conférence",
@@ -646,6 +650,12 @@ window.LABELS_FR = {
   /* software */
   "Library": "Bibliothèque",
   "fenicsoft on GitHub": "fenicsoft sur GitHub",
+  "Documentation": "Documentation",
+  "PhD thesis, Part V": "Thèse, partie V",
+  "Lavigne, PhD thesis, 2025": "Lavigne, thèse de doctorat, 2025",
+  "Tension of the cells": "Tension des cellules",
+  "low": "faible",
+  "high": "forte",
   "Public repositories (author & maintainer)": "Dépôts publics (auteur & mainteneur)",
   "Repository": "Dépôt",
   "Website": "Site web",
@@ -663,7 +673,9 @@ window.LABELS_FR = {
        2. navbar height (sticky offsets)      5. publications (#pub-app)
        3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
        7. news post category links            8. printing in dark mode
-       9. French labels (labels-fr.html)
+       9. French labels (labels-fr.html)     10. pictures of the dark mode (data-dark)
+      11. map of the home page (.collab-map)
+      12. links to a part of a page (#…)
      You normally never need to edit this file.
      ===================================================================== -->
 <script>
@@ -769,19 +781,11 @@ window.LABELS_FR = {
       return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
     }).filter(function (c) { return c.start; });
 
-    cards.forEach(function (c) {
-      var b = c.el.querySelector('.news-date');
-      if (!b) return;
-      if (c.el.dataset.monthOnly === 'true') {               // `month-only: true`: no day shown
-        b.classList.add('month-only');
-        b.querySelector('.d').textContent = MONTHS[c.start.getMonth()];
-        b.querySelector('.m').textContent = '';
-      } else {
-        b.querySelector('.d').textContent = c.start.getDate();
-        b.querySelector('.m').textContent = MONTHS[c.start.getMonth()];
-      }
-      b.querySelector('.y').textContent = c.start.getFullYear();
-    });
+    /* date of an entry: "16 Dec" under the title of its year, with the year elsewhere; `month-only: true`: no day */
+    function writeDate(el, c, withYear) {
+      var b = el.querySelector('.news-date');
+      if (b) b.textContent = (c.el.dataset.monthOnly === 'true' ? '' : c.start.getDate() + ' ') + MONTHS[c.start.getMonth()] + (withYear ? ' ' + c.start.getFullYear() : '');
+    }
 
     var upcoming = cards.filter(function (c) { return c.end >= today; })
                         .sort(function (a, b) { return a.start - b.start; });   // soonest first
@@ -789,6 +793,7 @@ window.LABELS_FR = {
                      .sort(function (a, b) { return b.start - a.start; });      // newest first
 
     upcoming.forEach(function (c) {
+      writeDate(c.el, c, true);
       var days = Math.round((c.start - today) / DAY);
       var cd = c.el.querySelector('.news-countdown');
       if (cd) {
@@ -802,15 +807,26 @@ window.LABELS_FR = {
     older.forEach(function (c) {
       var y = c.start.getFullYear();
       if (y !== lastYear) {
-        var h = document.createElement('div');
+        var h = document.createElement('h2');
         h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
         past.appendChild(h); lastYear = y;
       }
+      writeDate(c.el, c);
       c.el.dataset.year = y;
       past.appendChild(c.el);
     });
 
-    /* category filter chips (?cat=Award preselects one) */
+    /* news: a copy of the latest one is shown in large in the strip of the title; its own tile then appears only when a filter is on */
+    var first = app.querySelector('.news-first'), latest = first && older[0];
+    if (latest) {
+      var copy = latest.el.cloneNode(true);
+      copy.removeAttribute('data-index'); copy.removeAttribute('data-categories');
+      copy.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; });
+      writeDate(copy, latest, true);
+      first.appendChild(copy);
+    }
+
+    /* category filter buttons (?cat=Award preselects one) */
     var cats = [];
     cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
     cats.sort();
@@ -822,24 +838,22 @@ window.LABELS_FR = {
     if (box && cats.length > 1) {
       ['All'].concat(cats).forEach(function (k) {
         var bt = document.createElement('button');
-        bt.type = 'button'; bt.textContent = k; if (k === start) bt.classList.add('active');
+        bt.type = 'button'; bt.textContent = k; bt.classList.toggle('active', k === start); bt.setAttribute('aria-pressed', k === start);
         bt.addEventListener('click', function () {
-          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); });
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); x.setAttribute('aria-pressed', x === bt); });
           apply(k);
         });
         box.appendChild(bt);
       });
     }
     function apply(k) {
-      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k !== 'All' && c.cats.indexOf(k) < 0); });
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k === 'All' ? c === latest : c.cats.indexOf(k) < 0); });
       past.querySelectorAll('.news-year').forEach(function (h) {
         var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
         h.classList.toggle('news-hidden', !any);
       });
       var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
       var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
-      app.querySelector('.count-upcoming').textContent = nUp;
-      app.querySelector('.count-past').textContent = nPast;
       app.querySelector('.empty-upcoming').hidden = nUp > 0;
       app.querySelector('.empty-past').hidden = nPast > 0;
       var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
@@ -866,7 +880,8 @@ window.LABELS_FR = {
     var body = dialog.querySelector('.pub-dialog-body');
     var params = new URLSearchParams(location.search);
     var query = params.get('search') || '';
-    var year = 'All';
+    var year = 'All', mine = false;
+    var firstBt = app.querySelector('.pub-first');                   // button "First author"
 
     var years = [];
     cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
@@ -878,10 +893,9 @@ window.LABELS_FR = {
     else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
     else if (years.length) year = years[0];
     ['All'].concat(years).forEach(function (y) {
-      var n = y === 'All' ? cards.length : cards.filter(function (c) { return c.dataset.year === y; }).length;
       var t = document.createElement('button');
       t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
-      t.innerHTML = y + '<span class="n">' + n + '</span>';
+      t.innerHTML = '<span>' + y + '</span><span class="n"></span>';
       t.addEventListener('click', function () {
         year = y;
         tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
@@ -891,16 +905,25 @@ window.LABELS_FR = {
     });
 
     function apply() {
-      var q = query.trim().toLowerCase(), shown = 0;
+      var q = query.trim().toLowerCase(), shown = 0, total = {};
       cards.forEach(function (c) {
-        var ok = (year === 'All' || c.dataset.year === year) && (!q || c.dataset.search.indexOf(q) >= 0);
+        var found = (!q || c.dataset.search.indexOf(q) >= 0) && (!mine || c.dataset.first === 'true');
+        var ok = found && (year === 'All' || c.dataset.year === year);
         c.hidden = !ok; if (ok) shown++;
+        if (found) { total.All = (total.All || 0) + 1; total[c.dataset.year] = (total[c.dataset.year] || 0) + 1; }
       });
+      tabsBox.querySelectorAll('.pub-tab').forEach(function (t) { t.querySelector('.n').textContent = total[t.dataset.year] || 0; });
       counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
       empty.hidden = shown > 0;
       note.hidden = !query;
       if (query) note.querySelector('strong').textContent = query;
     }
+    if (firstBt) firstBt.addEventListener('click', function () {      // my papers as first author, in every year
+      mine = !mine;
+      firstBt.classList.toggle('btn-primary', mine); firstBt.classList.toggle('btn-outline-primary', !mine); firstBt.setAttribute('aria-pressed', mine);
+      if (mine) { year = 'All'; tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); }); }
+      apply();
+    });
     input.value = query;
     input.addEventListener('input', function () {
       query = input.value;
@@ -1026,7 +1049,10 @@ window.LABELS_FR = {
       if (text) {
         var main = nodes.filter(function (n) { return find(n.data); })[0], p = parts((main || nodes[0]).data);
         write(main || nodes[0], p[1] + text + (main ? p[3] : ''));
-        if (!main) nodes.slice(1).forEach(function (n) { write(n, ''); });
+        if (!main) {
+          nodes.slice(1).forEach(function (n) { write(n, ''); });
+          for (var a = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); (n = a.nextNode());) if (/^[\s()]+$/.test(n.data) && /[()]/.test(n.data)) write(n, '');
+        }
       } else if (e.textContent !== it.out && it.tries++ < 4) {                                            // the browser translated it all the same
         write(nodes[0], it.fr + (/[→↓↑✕]/.test(it.after) ? it.after : ''), it.en); nodes.slice(1).forEach(function (n) { write(n, ''); });
       }
@@ -1064,6 +1090,110 @@ window.LABELS_FR = {
     check();
   }
 
+  /* 10. Dark mode: a picture on a white background is replaced by its version for the dark page, <img data-dark="…">
+         (made by tools/dark_pictures.py), and gets back its own file in light mode. Same for a film: <video data-dark="….mp4">, whose
+         still picture is the .jpg of the same name. */
+  function initDarkPictures() {
+    var imgs = document.querySelectorAll('img[data-dark], video[data-dark]'), was = null;
+    if (!imgs.length) return;
+    imgs.forEach(function (i) { i.dataset.light = i.getAttribute('src'); });
+    function swap() {
+      var dark = document.body.classList.contains('quarto-dark');
+      if (dark === was) return;
+      was = dark;
+      imgs.forEach(function (i) {
+        var src = dark ? i.dataset.dark : i.dataset.light;
+        i.classList.toggle('is-dark', dark);
+        if (i.getAttribute('src') === src) return;
+        if (i.tagName === 'VIDEO') i.poster = src.replace(/\.\w+$/, '.jpg');
+        i.setAttribute('src', src);
+      });
+    }
+    swap();
+    new MutationObserver(swap).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* 11. Map of the home page: places of index.qmd (window.STM_PLACES) on the drawing resources/images/misc/map_europe.svg.
+         Same projection as the drawing (conic conformal, parallels 43° and 58°, centre 4° E). A place outside the drawing
+         is put on its edge, with an arrow. The places of one city share one dot. */
+  function initMap(box) {
+    var data = window.STM_PLACES, info = document.querySelector('.map-info');
+    if (!data || !info) return;
+    var R = Math.PI / 180, tany = function (y) { return Math.tan((Math.PI / 2 + y) / 2); };
+    var y0 = 43 * R, y1 = 58 * R, n = Math.log(Math.cos(y0) / Math.cos(y1)) / Math.log(tany(y1) / tany(y0)), F = Math.cos(y0) * Math.pow(tany(y0), n) / n;
+    var W = 760, H = 640, K = 2293.71, X0 = 366.93, Y0 = 2601.32;
+    function project(c) {
+      var x = (c[1] - 4) * R, r = F / Math.pow(tany(c[0] * R), n);
+      return [X0 + K * r * Math.sin(n * x), Y0 - K * (F - r * Math.cos(n * x))];
+    }
+    var cities = [], byName = {};
+    [['labs', 'lab'], ['conferences', 'conf']].forEach(function (g) {
+      (data[g[0]] || []).forEach(function (p) {
+        var c = byName[p.city];
+        if (!c) { c = byName[p.city] = { name: p.city, pts: [], lab: [], conf: [], side: p.side || '' }; cities.push(c); }
+        c.pts.push(project(p.coords)); c[g[1]].push(p); if (p.side) c.side = p.side;
+      });
+    });
+    var pins = cities.map(function (c) {
+      var x = 0, y = 0; c.pts.forEach(function (p) { x += p[0] / c.pts.length; y += p[1] / c.pts.length; });
+      var name = c.name, side = c.side, m = 26;
+      if (x < 0 || x > W) y = project([c.lab.concat(c.conf)[0].coords[0], x < 0 ? -8 : 16])[1];      // height of its latitude
+      if (x < 0) { name = '← ' + name; x = m; } else if (x > W) { name += ' →'; x = W - m; side = 'left'; }
+      y = Math.max(m, Math.min(H - m, y));
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'map-pin' + (c.lab.length ? ' lab' : '') + (c.conf.length ? ' conf' : '') + (/left/.test(side) ? ' to-left' : '') + (/up/.test(side) ? ' up' : /down/.test(side) ? ' down' : '');
+      b.style.left = (100 * x / W) + '%'; b.style.top = (100 * y / H) + '%';
+      b.setAttribute('aria-label', c.name); b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="dot"></span><span class="name notranslate" translate="no"></span>';
+      b.querySelector('.name').textContent = name;
+      ['click', 'mouseenter', 'focus'].forEach(function (e) { b.addEventListener(e, function () { show(c, b); }); });
+      box.appendChild(b);
+      return b;
+    });
+    function line(strong, text, cls) {
+      var p = document.createElement('p'), s = document.createElement('strong');
+      if (cls) { p.className = cls; p.textContent = strong; return p; }
+      s.className = 'notranslate'; s.setAttribute('translate', 'no'); s.textContent = strong + ': ';
+      var v = document.createElement('span'); v.textContent = text;
+      p.appendChild(s); p.appendChild(v); return p;
+    }
+    function show(c, b) {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      pins.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      info.textContent = '';
+      info.appendChild(line(c.name, '', 'city notranslate'));
+      c.lab.forEach(function (p) { info.appendChild(line(p.name, p.type)); });
+      c.conf.forEach(function (p) { info.appendChild(line(p.name, 'Conference / symposium ' + p.date)); });
+    }
+    /* the panel keeps the height of its longest text: nothing moves below when another city is chosen */
+    function room() {
+      var on = pins.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0], h = 0;
+      info.style.minHeight = '0';
+      cities.forEach(function (c, i) { show(c, pins[i]); h = Math.max(h, info.offsetHeight); });
+      info.style.minHeight = h + 'px';
+      show(cities[pins.indexOf(on)] || cities[0], on || pins[0]);
+    }
+    room();
+    var w = info.offsetWidth;
+    window.addEventListener('resize', function () { if (info.offsetWidth !== w) { w = info.offsetWidth; room(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(room);
+  }
+
+  /* 12. Page opened on one of its parts (projects.html#cornea): the pictures above load after the jump and push the part away.
+         It is put back in place while the page settles, until the visitor scrolls, clicks or types. */
+  function initAnchor() {
+    var pics = document.querySelectorAll('.stm-wrap img[loading="lazy"]');
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var id = decodeURIComponent(location.hash.slice(1)), target = id && !/^pub_/.test(id) && document.getElementById(id);
+    if (!target || !target.closest('.stm-wrap, .stm-band') || !window.ResizeObserver || (nav && nav.type !== 'navigate')) return;
+    pics.forEach(function (i) { if (target.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_PRECEDING) i.loading = 'eager'; });
+    var obs = new ResizeObserver(function () { target.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+    var stop = function () { obs.disconnect(); };
+    obs.observe(document.body);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, stop, { once: true, passive: true }); });
+    window.addEventListener('load', function () { setTimeout(stop, 4000); });
+  }
+
   function init() {
     navHeight();
     initPrint();
@@ -1071,11 +1201,14 @@ window.LABELS_FR = {
     document.querySelectorAll('.stm-carousel').forEach(initCarousel);
     document.querySelectorAll('.news-app').forEach(initTimeline);
     var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    initDarkPictures();
+    document.querySelectorAll('.collab-map').forEach(initMap);
     var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
     // "PhD" stays as it is when a browser translates the page (Google writes "docteur en philosophie")
     document.querySelectorAll('.navbar-brand, .navbar-title').forEach(function (el) { el.setAttribute('translate', 'no'); el.classList.add('notranslate'); });
     initLabels();
     window.stmReveal();
+    initAnchor();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.addEventListener('resize', navHeight);

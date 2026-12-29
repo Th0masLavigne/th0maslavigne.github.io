@@ -8,6 +8,10 @@
 #   end-date  : "YYYY-MM-DD" last day of a multi-day event (optional)
 #   location  : "City, Country"
 #   category  : Conference | Poster | Symposium | Invited | Organised   (= filter buttons)
+#   image     : picture on the left: first slide or page of the talk, photo… (images/ folder next to this file).
+#               image-fit: page → top of a page   contain → logo, whole     image-dark: version for the dark mode
+#   credit    : source of the picture, written under it (Markdown links allowed)
+#   short     : short name of the event, written on a blue cover when there is no picture
 #   month-only: true  → only the month is known (the card shows "FEB 2023" instead of a day)
 #   website   : event website (the event name becomes a link)
 #
@@ -22,6 +26,10 @@
 # =====================================================================
 
 - event: "FEniCS 2026"
+  image: "resources/images/misc/fenics_logo.png"
+  image-dark: "resources/images/misc/fenics_logo-dark.png"
+  credit: "Logo of the [FEniCS Project](https://fenicsproject.org)."
+  image-fit: contain
   date: "2026-06-18"
   location: "Paris, France"
   category: "Conference"
@@ -32,6 +40,7 @@
   code: "https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement.git"
 
 - event: "Euromech 670 — Breaking barriers in soft tissue research: Collaborative insights and future directions"
+  image: "resources/talks/images/euromech2026.jpg"
   date: "2026-04-08"
   location: "Rennes, France"
   category: "Conference"
@@ -43,6 +52,7 @@
   code: "https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement.git"
 
 - event: "EPUAP — European Pressure Ulcer Advisory Panel"
+  image: "resources/talks/images/epuap2024.jpg"
   date: "2024-09-25"
   location: "Lausanne, Switzerland"
   category: "Conference"
@@ -54,6 +64,7 @@
     - "https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement.git"
 
 - event: "Interpore BeNeLux 2024"
+  short: "Interpore BeNeLux"
   date: "2024-04-11"
   location: "Esch-sur-Alzette, Luxembourg"
   category: "Poster"
@@ -65,6 +76,7 @@
       authors: "R. Collet, T. Lavigne, et al."
 
 - event: "BSSM 17th International Conference on Advances in Experimental Mechanics"
+  image: "resources/talks/images/bssm2023.jpg"
   date: "2023-08-20"
   location: "Glasgow, UK"
   category: "Conference"
@@ -75,6 +87,7 @@
   abstract: "resources/documents/conferences/British_Society_LAVIGNE.pdf"
 
 - event: "18th International Symposium CMBBE — Computer Methods in Biomechanics and Biomedical Engineering"
+  short: "CMBBE"
   date: "2023-05-03"
   location: "Paris, France"
   category: "Poster"
@@ -84,6 +97,7 @@
   abstract: "https://www.cmbbe-symposium.com/2023/wp-content/uploads/sites/14/2023/04/CMBBE23_Abstract_book_posters_small.pdf"
 
 - event: "9th World Congress of Biomechanics (WCB 2022)"
+  image: "resources/talks/images/wcb2022.jpg"
   date: "2022-07-10"
   location: "Taipei, Taiwan"
   category: "Conference"
@@ -98,6 +112,8 @@
   abstract: "resources/documents/conferences/WCB2022-Abstract-LAVIGNE.pdf"
 
 - event: "46th Congress of the Société de Biomécanique"
+  image: "resources/talks/images/sb2021.jpg"
+  image-fit: page
   date: "2021-10-27"
   location: "Saint-Étienne, France"
   category: "Conference"
@@ -107,6 +123,7 @@
   abstract: "https://doi.org/10.1080/10255842.2021.1978758"
 
 - event: "Journée scientifique F2M-MSP — Fédération Francilienne de Mécanique"
+  image: "resources/images/conferences_visitings/f2M.jpg"
   date: "2024-04-04"
   location: "École polytechnique, Palaiseau, France"
   category: "Symposium"
@@ -115,6 +132,7 @@
   code: "https://github.com/Th0masLavigne/Skin_porous_modelling.git"
 
 - event: "Journée scientifique F2M-MSP — Fédération Francilienne de Mécanique"
+  short: "F2M-MSP"
   date: "2023-02-01"
   month-only: true
   location: "Jussieu, Paris, France"
@@ -123,6 +141,7 @@
   authors: "T. Lavigne, et al."
 
 - event: "FEniCSx-GMSH tutorials at I2M Bordeaux (co-organised)"
+  image: "resources/talks/images/fenicsx2024.jpg"
   date: "2024-09-01"
   location: "Talence, France"
   category: "Organised"
@@ -132,6 +151,7 @@
   code: "https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git"
 
 - event: "PhD Day — University of Luxembourg"
+  short: "PhD Day"
   date: "2024-06-01"
   month-only: true
   location: "Luxembourg"
@@ -141,6 +161,7 @@
   award: "Best Poster Award (2nd place)"
 
 - event: "PhD Graduation Ceremony — University of Luxembourg"
+  image: "resources/talks/images/eta2025.jpg"
   date: "2025-12-10"
   location: "Luxembourg"
   category: "Invited"

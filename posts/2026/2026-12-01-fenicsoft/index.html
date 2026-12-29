@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.8.27">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-01">
+<meta name="description" content="The finite element library I develop at LMS for soft, active and porous materials is now public, with its documentation and demos.">
+
+<title>fenicsoft is Now on GitHub – Thomas Lavigne, PhD</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../">
+<link href="../../../resources/images/profile/favicon.png" rel="icon" type="image/png">
+<script src="../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-dark-4d9afe2b8d18ee9fa5d0d57b5ed4214d.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../../../site_libs/quarto-html/quarto-syntax-highlighting-ed96de9b727972fe78a7b5d16c58bf87.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../../site_libs/bootstrap/bootstrap-dark-45ca94e2784a4440687fb9d8b6b1da4a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../../site_libs/bootstrap/bootstrap-0638bac7c8e05e1bf12c3ad6f46e0cff.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="../../../site_libs/quarto-contrib/iconify-3.0.0/iconify-icon.min.js"></script>
+<script src="../../../site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="../../../site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="../../../site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="../../../resources/style_css_files/styles.css">
+<meta property="og:title" content="fenicsoft is Now on GitHub – Thomas Lavigne, PhD">
+<meta property="og:description" content="The finite element library I develop at LMS for soft, active and porous materials is now public, with its documentation and demos.">
+<meta property="og:image" content="https://th0maslavigne.github.io/posts/2026/2026-12-01-fenicsoft/microtissue_pillars.jpg">
+<meta property="og:site_name" content="Thomas Lavigne, PhD">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const queryPrefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+    const darkModeDefault = queryPrefersDark.matches;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    queryPrefersDark.addEventListener("change", e => {
+      if(window.localStorage.getItem("quarto-color-scheme") !== null)
+        return;
+      const alternate = e.matches
+      toggleColorMode(alternate);
+      localAlternateSentinel = e.matches ? 'alternate' : 'default'; // this is used alongside local storage!
+      toggleGiscusIfUsed(alternate, darkModeDefault);
+    });
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../index.html">
+    <span class="navbar-title">Thomas Lavigne, PhD</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../news.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="../../../projects.html">
+ <span class="dropdown-text">Projects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../publications.html">
+ <span class="dropdown-text">Publications &amp; Outreach</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../talks.html">
+ <span class="dropdown-text">Conference Talks</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../software.html">
+ <span class="dropdown-text">Software &amp; Open Data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-academia" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Academia</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-academia">    
+        <li>
+    <a class="dropdown-item" href="../../../teaching.html">
+ <span class="dropdown-text">Teaching &amp; Supervision</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../courses.html">
+ <span class="dropdown-text">Course Resources</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../education.html">
+ <span class="dropdown-text">Positions, Education &amp; Awards</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-cv" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">CV</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-cv">    
+        <li>
+    <a class="dropdown-item" href="../../../resources/documents/cv/thomas_lavigne_cv_2.pdf">
+ <span class="dropdown-text">Academic CV (EN)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../resources/documents/cv/thomas_lavigne_cv_fr.pdf">
+ <span class="dropdown-text">Academic CV (FR)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../../../resources/documents/cv/Narrative_CV_Lavigne.pdf">
+ <span class="dropdown-text">Narrative CV (2025)</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="https://github.com/Th0masLavigne"> 
+<span class="menu-text"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html"> 
+<span class="menu-text"><iconify-icon role="img" inline="" icon="ion:flame-sharp" aria-label="Icon flame-sharp from ion Iconify.design set." title="Icon flame-sharp from ion Iconify.design set."></iconify-icon></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">fenicsoft is Now on GitHub</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Technical</div>
+  </div>
+  </div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">1 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="post-banner cover">
+<p><a href="microtissue_pillars.jpg" class="lightbox" data-gallery="quarto-lightbox-gallery-1"><img src="microtissue_pillars.jpg" class="img-fluid" data-dark="microtissue_pillars-dark.jpg"></a></p>
+</div>
+<div class="post-caption">
+<p>Gel held by twelve pillars and contracted by its cells, computed with fenicsoft (qualitative view): the redder, the higher the tension of the cells. The dark marks are some of the cells, drawn larger than in reality for visualisation only.</p>
+</div>
+<div class="post-meta">
+📍 Palaiseau, France
+</div>
+<p><strong>fenicsoft</strong>, the finite element library I develop at LMS within the ANR ROSALY project, is now available on GitHub, under the LGPL-3.0 licence.</p>
+<p>It is dedicated to the mechanics of soft and active materials: hyperelastic and poro-elastic gels, gels whose cells contract, migrate, proliferate and reorient, and the identification of their parameters from experiments. It is built on <code>dolfin_mech</code> and FEniCS. The physics is split into independent, reusable blocks (meshes, kinematics, operators, materials, problem, time integration): a simulation is composed, not hard-coded.</p>
+<p>The repository comes with demos (Terzaghi consolidation, gel slab contracted by its cells, microtissue on pillars, cornea indentation), an online documentation and a Docker image to run them.</p>
+<p><strong>Authors:</strong> T. Lavigne, J.-M. Allain and J. Dichamp. <strong>Contributors:</strong> G. Deremble and P. Namazian.</p>
+<div class="btn-row">
+<p><a href="https://github.com/SoftTissueMechaniX/fenicsoft" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> Code</a> <a href="https://softtissuemechanix.github.io/fenicsoft" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Documentation</a></p>
+</div>
+
+
+<div class="post-back">
+<p><a href="../../../news.html" class="btn btn-outline-primary btn-sm">← All news</a></p>
+</div>
+
+<a onclick="window.scrollTo(0, 0); return false;" role="button" id="quarto-back-to-top"><i class="bi bi-arrow-up"></i> Back to top</a></main> <!-- /main -->
+<!-- =====================================================================
+     French labels, shown when a browser (Safari, Chrome, Firefox…) translates a page into French.
+     Isolated words are often translated badly ("Home" → "Maison"): the labels listed here are kept
+     away from the translator and replaced by the French text below (code: site-scripts.html, part 9).
+     One line per label: "English": "French". Capital letters, icons, arrows and numbers around the label do not matter.
+     ===================================================================== -->
+<script>
+window.LABELS_FR = {
+  /* menu */
+  "Home": "Accueil",
+  "News": "Actualités",
+  "Research": "Recherche",
+  "Projects": "Projets",
+  "Publications": "Publications",
+  "Publications & Outreach": "Publications & vulgarisation",
+  "Conference Talks": "Conférences",
+  "Software & Open Data": "Logiciels & données ouvertes",
+  "Academia": "Enseignement & parcours",
+  "Teaching & Supervision": "Enseignement & encadrement",
+  "Course Resources": "Ressources de cours",
+  "Positions, Education & Awards": "Postes, formation & distinctions",
+  "Academic CV (EN)": "CV académique (EN)",
+  "Academic CV (FR)": "CV académique (FR)",
+  "Narrative CV (2025)": "CV narratif (2025)",
+  "Back to top": "Haut de page",
+
+  /* home page */
+  "Post-doctoral researcher · LMS · CNRS · École polytechnique · IP Paris": "Chercheur post-doctorant · LMS · CNRS · École polytechnique · IP Paris",
+  "Email": "E-mail",
+  "Welcome!": "Bienvenue !",
+  "This work serves concrete health questions:": "Ces travaux répondent à des questions de santé concrètes :",
+  "Academic CV": "CV académique",
+  "Discover the project": "Découvrir le projet",
+  "Open the course": "Ouvrir le cours",
+  "See the group's research": "Voir les recherches du groupe",
+  "Press on the skin yourself": "Appuyer soi-même sur la peau",
+  "Get the code": "Voir le code",
+  "Figures of the course": "Figures du cours",
+  "Illustration generated with AI": "Illustration générée par IA",
+  "Computed with fenicsoft": "Calculé avec fenicsoft",
+  "Teaching · École polytechnique": "Enseignement · École polytechnique",
+  "Poromechanics": "Poromécanique",
+  "Articles": "Articles",
+  "Latest news": "Dernières actualités",
+  "Latest articles": "Derniers articles",
+  "All news": "Toutes les actualités",
+  "All articles": "Tous les articles",
+  "My Thesis in the News": "Ma thèse dans les médias",
+  "Rolf Tarrach Award": "Prix Rolf Tarrach",
+  "Porous liquids": "Liquides poreux",
+  "Two-phase flow": "Écoulement diphasique",
+  "Glioblastoma": "Glioblastome",
+  "Micromodel drainage": "Drainage d'un micromodèle",
+  "Current and Recent Research": "Recherches actuelles et récentes",
+  "LMS group website": "Site du groupe au LMS",
+  "Software": "Logiciels",
+  "The PhD Journey": "Le parcours de thèse",
+  "Rolf Tarrach Prize": "Prix Rolf Tarrach",
+  "Excellent Thesis Award": "Prix d'excellence de thèse",
+  "Prix Pierre Bézier candidate": "Candidat au prix Pierre Bézier",
+  "Manuscript": "Manuscrit",
+  "Full manuscript": "Manuscrit complet",
+  "Thesis defence slides": "Diapositives de soutenance",
+  "Summary": "Résumé",
+  "General-public slides": "Diapositives grand public",
+  "International Research Footprint": "Parcours de recherche international",
+  "Research labs & education": "Laboratoires & formation",
+  "Conferences & symposiums": "Conférences & symposiums",
+  "Collaborations": "Collaborations",
+  "Teaching & Mentoring": "Enseignement & encadrement",
+  "Contact me": "Me contacter",
+  "FEniCSx tutorials": "Tutoriels FEniCSx",
+
+  /* news and talks */
+  "Upcoming": "À venir",
+  "Past": "Passé",
+  "All": "Tout",
+  "Award": "Prix",
+  "Conferences": "Conférences",
+  "Conference": "Conférence",
+  "Education": "Formation",
+  "Graduation": "Remise de diplôme",
+  "Outreach": "Vulgarisation",
+  "Technical": "Technique",
+  "Visiting": "Séjour",
+  "Invited": "Invité",
+  "Organised": "Organisé",
+  "Poster": "Poster",
+  "Symposium": "Symposium",
+  "Published": "Publié le",
+  "Read more": "Lire la suite",
+  "Nothing here yet.": "Rien ici pour l'instant.",
+  "Today": "Aujourd'hui",
+  "Tomorrow": "Demain",
+  "Happening now": "En ce moment",
+  "Abstract": "Résumé",
+  "Slides": "Diapositives",
+  "Video": "Vidéo",
+  "Code": "Code",
+  "Read the paper": "Lire l'article",
+  "Read the abstract": "Lire le résumé",
+  "Code on GitHub": "Code sur GitHub",
+  "Conference website": "Site de la conférence",
+  "Course flyer": "Brochure du cours",
+  "View tutorials": "Voir les tutoriels",
+  "HPC tutorials": "Tutoriels HPC",
+  "Watch the ceremony recording": "Voir la cérémonie en vidéo",
+  "Uni.lu article": "Article d'Uni.lu",
+  "Short video": "Courte vidéo",
+  "Legato Team news": "Actualités de l'équipe Legato",
+  "LinkedIn post": "Publication LinkedIn",
+  "Journal article": "Article scientifique",
+  "Jan": "janv.", "Feb": "févr.", "Mar": "mars", "Apr": "avr.", "May": "mai", "Jun": "juin",
+  "Jul": "juil.", "Aug": "août", "Sep": "sept.", "Oct": "oct.", "Nov": "nov.", "Dec": "déc.",
+
+  /* projects */
+  "Projects & Research Themes": "Projets & thèmes de recherche",
+  "Ongoing projects": "Projets en cours",
+  "Past projects": "Projets passés",
+  "Project details": "Détail des projets",
+  "Ongoing": "En cours",
+  "Research themes:": "Thèmes de recherche :",
+  "All projects": "Tous les projets",
+  "Related publications": "Publications associées",
+  "Lead Post-doc": "Responsable (post-doc)",
+  "Lead (PhD)": "Responsable (thèse)",
+  "Lead (Intern)": "Responsable (stage)",
+  "Lead (MSc)": "Responsable (master)",
+  "Co-Lead (Intern)": "Coresponsable (stage)",
+  "Collab": "Collaboration",
+  "AFR-FNR Grant": "Bourse AFR-FNR",
+  "Not held": "Libre",
+  "Held all around": "Tenu tout autour",
+  "Sides cut off": "Côtés coupés",
+  "Relax the cells": "Relâcher les cellules",
+  "Make the cells pull": "Faire tirer les cellules",
+  "Size of the gel": "Taille du gel",
+  "Pull on the pillars": "Traction sur les piliers",
+  "Healthy": "Saine",
+  "After laser surgery": "Après laser",
+  "Keratoconus": "Kératocône",
+  "Pressure": "Pression",
+  "Inject the oil": "Injecter l'huile",
+  "Reachable zones": "Zones accessibles",
+  "Replay": "Rejouer",
+  "injected oil": "huile injectée",
+  "water": "eau",
+  "out of reach": "hors d'atteinte",
+  "grains": "grains",
+  "low pressure": "basse pression",
+  "high pressure": "haute pression",
+  "blood vessels": "vaisseaux sanguins",
+  "interstitial fluid": "liquide interstitiel",
+  "fluid under pressure": "liquide sous pression",
+  "push on the vessels": "poussée sur les vaisseaux",
+  "Hold to press": "Maintenir pour appuyer",
+  "Light pressure": "Appui léger",
+  "Firm pressure": "Appui ferme",
+
+  /* publications */
+  "Clear filter": "Effacer le filtre",
+  "First author": "Premier auteur",
+  "Accepted": "Accepté",
+  "Under review": "En évaluation",
+  "PhD thesis": "Thèse de doctorat",
+  "Conf proceedings": "Actes de conférence",
+  "Authors:": "Auteurs :",
+  "Keywords:": "Mots-clés :",
+  "Copy BibTeX": "Copier le BibTeX",
+  "Copied": "Copié",
+  "Most Cited Paper": "Article le plus cité",
+  "Patents": "Brevets",
+  "Current and Recent Work": "Travaux actuels et récents",
+  "Cellular Hydrogels": "Hydrogels cellularisés",
+  "Brain Mechanics": "Mécanique du cerveau",
+  "Public Outreach": "Vulgarisation scientifique",
+  "Dissemination of my PhD": "Ma thèse pour le grand public",
+  "Articles in Eduscol [French]": "Articles sur Éduscol [en français]",
+  "Read on Eduscol": "Lire sur Éduscol",
+  "Academic Service & Open Science": "Vie scientifique & science ouverte",
+
+  /* teaching and courses */
+  "Student Supervision": "Encadrement d'étudiants",
+  "Research & Computational Mentorship": "Accompagnement en recherche et en calcul",
+  "University Teaching": "Enseignement universitaire",
+  "Lecturer & Teaching Assistant — Biomechanics": "Chargé de cours et de TD — Biomécanique",
+  "Part-time Lecturer & Teaching Assistant (vacataire)": "Chargé de cours et de TD (vacataire)",
+  "Interactive course notes (FR)": "Cours interactif (FR)",
+  "English version": "Version anglaise",
+  "Detailed teaching record in my CV": "Détail des enseignements dans mon CV",
+  "Academic Tutor": "Tuteur",
+  "Preparatory Classes & Publications": "Classes préparatoires & publications",
+  "Textbook Co-Author": "Coauteur d'un ouvrage",
+  "View the book": "Voir le livre",
+  "Oral Examiner (Khôlleur)": "Khôlleur",
+  "Training in Numerical Tools": "Formation aux outils numériques",
+  "Tutorial website": "Site des tutoriels",
+  "GitHub repository": "Dépôt GitHub",
+  "Courses": "Cours",
+  "Open the course (FR)": "Ouvrir le cours (FR)",
+  "Exercises (FR)": "Exercices (FR)",
+  "Slides (FR)": "Diapositives (FR)",
+  "Slides (EN)": "Diapositives (EN)",
+  "Tutorials": "Tutoriels",
+  "FEniCSx & GMSH tutorials": "Tutoriels FEniCSx & GMSH",
+
+  /* positions, education, awards */
+  "Research Positions": "Postes de recherche",
+  "CNRS Post-Doctoral Researcher (ANR ROSALY)": "Chercheur post-doctorant CNRS (ANR ROSALY)",
+  "Post-Doctoral Researcher (ANR MATISSE)": "Chercheur post-doctorant (ANR MATISSE)",
+  "Doctoral Researcher (AFR-FNR Grant N°17013182)": "Doctorant (bourse AFR-FNR n° 17013182)",
+  "Research Internships": "Stages de recherche",
+  "Cotutelle PhD in Engineering Sciences (Biomechanics)": "Doctorat en cotutelle, sciences pour l'ingénieur (biomécanique)",
+  "Read the manuscript": "Lire le manuscrit",
+  "Read the news": "Lire l'actualité",
+  "Fellowships & Awards": "Bourses & distinctions",
+  "Skills & Languages": "Compétences & langues",
+  "Numerical mechanics": "Mécanique numérique",
+  "Software engineering": "Génie logiciel",
+  "Specialised methods": "Méthodes spécialisées",
+  "Other tools": "Autres outils",
+  "Languages": "Langues",
+  "Personal interests": "Centres d'intérêt",
+
+  /* software */
+  "Library": "Bibliothèque",
+  "fenicsoft on GitHub": "fenicsoft sur GitHub",
+  "Documentation": "Documentation",
+  "PhD thesis, Part V": "Thèse, partie V",
+  "Lavigne, PhD thesis, 2025": "Lavigne, thèse de doctorat, 2025",
+  "Tension of the cells": "Tension des cellules",
+  "low": "faible",
+  "high": "forte",
+  "Public repositories (author & maintainer)": "Dépôts publics (auteur & mainteneur)",
+  "Repository": "Dépôt",
+  "Website": "Site web",
+  "Related article": "Article associé",
+  "Related preprint": "Prépublication associée",
+  "All my repositories": "Tous mes dépôts",
+  "Contributions & HPC": "Contributions & calcul intensif"
+};
+</script>
+<!-- =====================================================================
+     Global scripts — inlined in every page through `include-after-body`
+     in _quarto.yml (so no relative-path problems in posts/ sub-folders).
+     Each block only runs if its element exists on the page:
+       1. reveal-on-scroll (.reveal)          4. news / talks timeline (.news-app)
+       2. navbar height (sticky offsets)      5. publications (#pub-app)
+       3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
+       7. news post category links            8. printing in dark mode
+       9. French labels (labels-fr.html)     10. pictures of the dark mode (data-dark)
+      11. map of the home page (.collab-map)
+      12. links to a part of a page (#…)
+     You normally never need to edit this file.
+     ===================================================================== -->
+<script>
+(function () {
+  document.documentElement.classList.add('stm-js');
+  var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* 1. Reveal-on-scroll ------------------------------------------------ */
+  var revealObserver = ('IntersectionObserver' in window)
+    ? new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add('is-visible'); revealObserver.unobserve(e.target); }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' })
+    : null;
+  window.stmReveal = function (root) {
+    (root || document).querySelectorAll('.reveal:not(.is-visible)').forEach(function (el) {
+      if (revealObserver) revealObserver.observe(el); else el.classList.add('is-visible');
+    });
+  };
+
+  /* 2. Real navbar height (for scroll offsets) ------------------------- */
+  function navHeight() {
+    var h = document.getElementById('quarto-header');
+    if (h) document.documentElement.style.setProperty('--stm-nav-h', h.offsetHeight + 'px');
+  }
+
+  /* 3. Carousel: autoplay, fade, dots, arrows, swipe, keyboard ---------- */
+  function initCarousel(root) {
+    var slides = root.querySelectorAll('.stm-slide');
+    if (!slides.length) return;
+    var dotsBox = root.querySelector('.stm-dots');
+    var bar = root.querySelector('.stm-progress span');
+    var delay = +root.dataset.interval || 6000;
+    var i = 0, t0 = 0, paused = false;
+    slides[0].classList.add('is-active');
+    if (slides.length < 2) { root.querySelectorAll('.stm-nav, .stm-dots, .stm-progress').forEach(function (x) { x.hidden = true; }); return; }
+
+    slides.forEach(function (s, k) {
+      var d = document.createElement('button');
+      d.type = 'button'; d.setAttribute('aria-label', 'Go to slide ' + (k + 1));
+      d.addEventListener('click', function () { go(k); });
+      dotsBox.appendChild(d);
+    });
+    var dots = dotsBox.querySelectorAll('button');
+    dots[0].classList.add('active');
+
+    function go(k) {
+      slides[i].classList.remove('is-active'); dots[i].classList.remove('active');
+      i = (k + slides.length) % slides.length;
+      slides[i].classList.add('is-active'); dots[i].classList.add('active');
+      t0 = performance.now();
+    }
+    function tick(now) {
+      if (!paused && !reduceMotion) {
+        var p = (now - t0) / delay;
+        if (p >= 1) { go(i + 1); p = 0; }
+        if (bar) bar.style.width = (p * 100) + '%';
+      } else { t0 = now - (parseFloat(bar && bar.style.width) || 0) / 100 * delay; }
+      requestAnimationFrame(tick);
+    }
+    t0 = performance.now(); requestAnimationFrame(tick);
+
+    root.querySelector('.stm-prev').addEventListener('click', function () { go(i - 1); });
+    root.querySelector('.stm-next').addEventListener('click', function () { go(i + 1); });
+    root.addEventListener('mouseenter', function () { paused = true; });
+    root.addEventListener('mouseleave', function () { paused = false; });
+    root.addEventListener('focusin', function () { paused = true; });
+    root.addEventListener('focusout', function () { paused = false; });
+    root.tabIndex = 0;
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') go(i - 1);
+      if (e.key === 'ArrowRight') go(i + 1);
+    });
+    var x0 = null;
+    root.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    root.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    document.addEventListener('visibilitychange', function () { paused = document.hidden; });
+  }
+
+  /* 4. News / talks timeline -------------------------------------------
+     Cards are rendered (hidden) by Quarto; here they are moved to
+     "Upcoming" or "Past" by comparing their date with TODAY, so an event
+     switches automatically without re-rendering the site.             */
+  function parse(s) {                       // "YYYY-MM-DD" -> local midnight
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || '');
+    return m ? new Date(+m[1], +m[2] - 1, +m[3]) : null;
+  }
+  function initTimeline(app) {
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var DAY = 864e5;
+    var src = app.querySelector('.news-source');
+    var up = app.querySelector('.news-upcoming');
+    var past = app.querySelector('.news-past');
+    var cards = Array.prototype.slice.call(src.querySelectorAll('.news-card')).map(function (el) {
+      var start = parse(el.dataset.date), end = parse(el.dataset.end) || start;
+      return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
+    }).filter(function (c) { return c.start; });
+
+    /* date of an entry: "16 Dec" under the title of its year, with the year elsewhere; `month-only: true`: no day */
+    function writeDate(el, c, withYear) {
+      var b = el.querySelector('.news-date');
+      if (b) b.textContent = (c.el.dataset.monthOnly === 'true' ? '' : c.start.getDate() + ' ') + MONTHS[c.start.getMonth()] + (withYear ? ' ' + c.start.getFullYear() : '');
+    }
+
+    var upcoming = cards.filter(function (c) { return c.end >= today; })
+                        .sort(function (a, b) { return a.start - b.start; });   // soonest first
+    var older = cards.filter(function (c) { return c.end < today; })
+                     .sort(function (a, b) { return b.start - a.start; });      // newest first
+
+    upcoming.forEach(function (c) {
+      writeDate(c.el, c, true);
+      var days = Math.round((c.start - today) / DAY);
+      var cd = c.el.querySelector('.news-countdown');
+      if (cd) {
+        cd.hidden = false;
+        cd.textContent = days <= 0 ? (c.end > c.start ? 'Happening now' : 'Today')
+                       : days === 1 ? 'Tomorrow' : 'In ' + days + ' days';
+      }
+      up.appendChild(c.el);
+    });
+    var lastYear = null;
+    older.forEach(function (c) {
+      var y = c.start.getFullYear();
+      if (y !== lastYear) {
+        var h = document.createElement('h2');
+        h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
+        past.appendChild(h); lastYear = y;
+      }
+      writeDate(c.el, c);
+      c.el.dataset.year = y;
+      past.appendChild(c.el);
+    });
+
+    /* news: a copy of the latest one is shown in large in the strip of the title; its own tile then appears only when a filter is on */
+    var first = app.querySelector('.news-first'), latest = first && older[0];
+    if (latest) {
+      var copy = latest.el.cloneNode(true);
+      copy.removeAttribute('data-index'); copy.removeAttribute('data-categories');
+      copy.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; });
+      writeDate(copy, latest, true);
+      first.appendChild(copy);
+    }
+
+    /* category filter buttons (?cat=Award preselects one) */
+    var cats = [];
+    cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
+    cats.sort();
+    var box = app.querySelector('.news-filters');
+    var wanted = new URLSearchParams(location.search).get('cat');
+    var hashCat = /#category=([^&]+)/.exec(location.hash);          // links from a post's category chips
+    if (!wanted && hashCat) wanted = decodeURIComponent(hashCat[1]);
+    var start = cats.indexOf(wanted) >= 0 ? wanted : 'All';
+    if (box && cats.length > 1) {
+      ['All'].concat(cats).forEach(function (k) {
+        var bt = document.createElement('button');
+        bt.type = 'button'; bt.textContent = k; bt.classList.toggle('active', k === start); bt.setAttribute('aria-pressed', k === start);
+        bt.addEventListener('click', function () {
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); x.setAttribute('aria-pressed', x === bt); });
+          apply(k);
+        });
+        box.appendChild(bt);
+      });
+    }
+    function apply(k) {
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k === 'All' ? c === latest : c.cats.indexOf(k) < 0); });
+      past.querySelectorAll('.news-year').forEach(function (h) {
+        var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
+        h.classList.toggle('news-hidden', !any);
+      });
+      var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
+      var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
+      app.querySelector('.empty-upcoming').hidden = nUp > 0;
+      app.querySelector('.empty-past').hidden = nPast > 0;
+      var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
+      if (upSection && app.dataset.hideEmptyUpcoming === 'true') upSection.hidden = nUp === 0;
+    }
+    apply(start);
+    window.stmReveal(app);
+  }
+
+  /* 5. Publications: year tabs, search, detail pop-up ------------------ */
+  function initPublications(app) {
+    var cards = Array.prototype.slice.call(app.querySelectorAll('.pub-card'));
+    var grid = app.querySelector('.pub-grid');
+    var tabsBox = app.querySelector('.pub-tabs');
+    var input = app.querySelector('.pub-search');
+    var counter = app.querySelector('.pub-count');
+    var note = app.querySelector('.pub-filter-note');
+    var empty = app.querySelector('.pub-empty');
+    var dialog = document.createElement('dialog');                    // detail pop-up
+    dialog.className = 'pub-dialog';
+    dialog.setAttribute('aria-label', 'Publication details');
+    dialog.innerHTML = '<div class="pub-dialog-inner"><button type="button" class="pub-dialog-close" aria-label="Close">×</button><div class="pub-dialog-body"></div></div>';
+    document.body.appendChild(dialog);
+    var body = dialog.querySelector('.pub-dialog-body');
+    var params = new URLSearchParams(location.search);
+    var query = params.get('search') || '';
+    var year = 'All', mine = false;
+    var firstBt = app.querySelector('.pub-first');                   // button "First author"
+
+    var years = [];
+    cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
+    years.sort(function (a, b) { return b - a; });
+    /* opening tab: the most recent year with publications,
+       "All" when a search is given (?search=Skin), the paper's year for publications.html#<id> */
+    var linked = location.hash && document.getElementById(location.hash.slice(1));
+    if (query) year = 'All';
+    else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
+    else if (years.length) year = years[0];
+    ['All'].concat(years).forEach(function (y) {
+      var t = document.createElement('button');
+      t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
+      t.innerHTML = '<span>' + y + '</span><span class="n"></span>';
+      t.addEventListener('click', function () {
+        year = y;
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
+        apply();
+      });
+      tabsBox.appendChild(t);
+    });
+
+    function apply() {
+      var q = query.trim().toLowerCase(), shown = 0, total = {};
+      cards.forEach(function (c) {
+        var found = (!q || c.dataset.search.indexOf(q) >= 0) && (!mine || c.dataset.first === 'true');
+        var ok = found && (year === 'All' || c.dataset.year === year);
+        c.hidden = !ok; if (ok) shown++;
+        if (found) { total.All = (total.All || 0) + 1; total[c.dataset.year] = (total[c.dataset.year] || 0) + 1; }
+      });
+      tabsBox.querySelectorAll('.pub-tab').forEach(function (t) { t.querySelector('.n').textContent = total[t.dataset.year] || 0; });
+      counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
+      empty.hidden = shown > 0;
+      note.hidden = !query;
+      if (query) note.querySelector('strong').textContent = query;
+    }
+    if (firstBt) firstBt.addEventListener('click', function () {      // my papers as first author, in every year
+      mine = !mine;
+      firstBt.classList.toggle('btn-primary', mine); firstBt.classList.toggle('btn-outline-primary', !mine); firstBt.setAttribute('aria-pressed', mine);
+      if (mine) { year = 'All'; tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); }); }
+      apply();
+    });
+    input.value = query;
+    input.addEventListener('input', function () {
+      query = input.value;
+      if (query.trim() && year !== 'All') {                         // a search looks in every year
+        year = 'All';
+        tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); });
+      }
+      apply();
+    });
+    note.querySelector('button').addEventListener('click', function () {
+      query = ''; input.value = '';
+      history.replaceState(null, '', location.pathname);
+      apply();
+    });
+
+    function open(card) {
+      body.innerHTML = card.querySelector('.pub-detail-content').innerHTML;
+      if (dialog.showModal) dialog.showModal(); else dialog.setAttribute('open', '');
+      history.replaceState(null, '', location.pathname + location.search + '#' + card.id);
+    }
+    cards.forEach(function (c) {
+      c.addEventListener('click', function () { open(c); });
+      c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(c); } });
+    });
+    dialog.querySelector('.pub-dialog-close').addEventListener('click', function () { dialog.close(); });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname + location.search); });
+
+    /* "Copy BibTeX": copies the entry and shows it (selected when the browser refuses to copy) */
+    dialog.addEventListener('click', function (e) {
+      var bt = e.target.closest('.pub-bib-btn');
+      if (!bt) return;
+      var text = decodeURIComponent(bt.dataset.bib), label = bt.querySelector('.lbl');
+      var pre = bt.closest('.pub-detail-info').querySelector('.pub-bib');
+      pre.textContent = text; pre.hidden = false;
+      function done(ok) {
+        label.textContent = ok ? 'Copied' : 'Press Ctrl/Cmd + C';
+        if (!ok) { var s = getSelection(); s.removeAllRanges(); s.selectAllChildren(pre); }
+        clearTimeout(bt._t);
+        bt._t = setTimeout(function () { label.textContent = 'Copy BibTeX'; }, 2500);
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+      else done(false);
+    });
+
+    apply();
+    function openFromHash() {                                       // publications.html#<id>
+      var target = location.hash && document.getElementById(location.hash.slice(1));
+      if (target && target.classList.contains('pub-card') && !dialog.open) open(target);
+    }
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+  }
+
+  /* 6. Subtle parallax on the home hero picture (desktop only) ---------- */
+  function initParallax(img) {
+    if (reduceMotion) return;
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking || window.innerWidth < 768) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY, 800);
+        img.style.transform = 'translateY(' + Math.round(y * 0.25) + 'px)';   // whole pixels and no zoom: the picture stays sharp
+        ticking = false;
+      });
+    }, { passive: true });
+  }
+
+  /* 7. News post: category chips link to the news page filtered on that category */
+  function linkPostCategories() {
+    var back = document.querySelector('.post-back a');
+    if (!back) return;
+    var newsUrl = back.getAttribute('href');
+    document.querySelectorAll('.quarto-category').forEach(function (el) {
+      if (el.closest('a')) return;
+      var a = document.createElement('a');
+      a.href = newsUrl + '?cat=' + encodeURIComponent(el.textContent.trim());
+      a.style.textDecoration = 'none'; a.style.color = 'inherit';
+      el.parentNode.insertBefore(a, el); a.appendChild(el);
+    });
+  }
+
+  /* 8. Printing: always the light colours (dark text on white paper), then back to the reader's theme.
+        `toggleColorMode` is Quarto's own function; the saved choice of the reader is not changed. */
+  function initPrint() {
+    var dark = false;
+    window.addEventListener('beforeprint', function () {
+      dark = document.body.classList.contains('quarto-dark') && typeof toggleColorMode === 'function';
+      if (dark) toggleColorMode(false);
+    });
+    window.addEventListener('afterprint', function () { if (dark) toggleColorMode(true); });
+  }
+
+  /* 9. French labels. When a browser translates a page into French, the labels listed in labels-fr.html show the French
+        text written there. They are marked translate="no", so the browser leaves them alone. Safari, Chrome and Firefox
+        change <html lang>; for the others, the first paragraph of the page is checked for French words.            */
+  function initLabels() {
+    var html = document.documentElement, list = window.LABELS_FR || {}, dict = {}, items = [], swapped = [], fr = false, watch;
+    if (!/^en/i.test(html.lang)) return;
+    var parts = function (t) { return /^([^A-Za-zÀ-ÿ]*)([\s\S]*?)([\s\d→↓↑✕]*)$/.exec(t); };      // icons and numbers | label | arrows and numbers
+    var key = function (t) { return parts(t)[2].replace(/\s+/g, ' ').replace(/’/g, "'").toLowerCase(); };
+    Object.keys(list).forEach(function (k) { dict[key(k)] = list[k]; });
+    var find = function (t) { var k = t.length < 120 && key(t); return k && dict.hasOwnProperty(k) ? dict[k] : null; };
+
+    var root = /\/teaching\/mecencli/.test(location.pathname) ? '#quarto-header ' : '';                // course pages: only the menu
+    document.querySelectorAll('h1,h2,h3,h4,h5,p,li,div,a,span,strong,button,label'.split(',').map(function (t) { return root + t; }).join(',')).forEach(function (e) {
+      if (!find(e.textContent) || e.closest('[translate="no"],svg,pre')) return;
+      if (Array.prototype.some.call(e.children, function (c) { return find(c.textContent); })) return;      // the element inside is the label
+      var block = e.closest('p,li');                                                                       // not in the middle of a sentence
+      if (block && block !== e && e.tagName !== 'SPAN' && !e.closest('header,button,.btn,.what,.all,.proj-badges') && key(block.textContent) !== key(e.textContent)
+          && !(/:$/.test(key(e.textContent)) && block.textContent.trim().indexOf(e.textContent.trim()) === 0)) return;
+      var p = parts(e.textContent.trim());
+      e.setAttribute('translate', 'no'); e.classList.add('notranslate');
+      items.push({ e: e, en: e.textContent.trim(), fr: p[1] + find(e.textContent), after: p[3], tries: 0 });
+    });
+
+    function write(n, t, en) { if (n.data.toLowerCase() !== t.toLowerCase()) { swapped.push([n, en || n.data, t]); n.data = t; } }
+    function toFrench(it) {
+      var e = it.e, text = find(e.textContent), nodes = [], n, w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      while ((n = w.nextNode())) if (/[A-Za-zÀ-ÿ]/.test(n.data)) nodes.push(n);
+      if (!nodes.length) return;
+      if (text) {
+        var main = nodes.filter(function (n) { return find(n.data); })[0], p = parts((main || nodes[0]).data);
+        write(main || nodes[0], p[1] + text + (main ? p[3] : ''));
+        if (!main) {
+          nodes.slice(1).forEach(function (n) { write(n, ''); });
+          for (var a = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); (n = a.nextNode());) if (/^[\s()]+$/.test(n.data) && /[()]/.test(n.data)) write(n, '');
+        }
+      } else if (e.textContent !== it.out && it.tries++ < 4) {                                            // the browser translated it all the same
+        write(nodes[0], it.fr + (/[→↓↑✕]/.test(it.after) ? it.after : ''), it.en); nodes.slice(1).forEach(function (n) { write(n, ''); });
+      }
+      it.out = e.textContent;
+    }
+    // title of the page (browser tab and its preview): the name stays "Thomas Lavigne, PhD", the part before it is a label or is left to the browser
+    var title = document.querySelector('title'), titleEn = document.title, me = titleEn.split(' – ').pop(), page = titleEn.slice(0, -me.length - 3), titleTries = 0;
+    function keepTitle() {
+      var label = fr && page && find(page), t = !page ? me : label ? label + ' – ' + me : document.title.replace(/(Dr\.? )?Thomas Lavigne.*$/i, me);
+      if (t !== document.title && titleTries++ < 6) document.title = t;
+    }
+    if (title && /Thomas Lavigne/.test(me)) {
+      if (!page || find(page)) { title.setAttribute('translate', 'no'); title.classList.add('notranslate'); }
+      new MutationObserver(keepTitle).observe(title, { childList: true, characterData: true, subtree: true });
+    }
+    function check() {
+      var probe = document.querySelector('main p:not([translate="no"])'), words = probe && probe.textContent.match(/(^|\s)(le|la|les|des|du|et|une?|pour|dans|sur|qui)(?=\s)/gi);
+      var now = /^fr/i.test(html.lang) || !!(words && words.length > 2);
+      if (now === fr) return;
+      fr = now;
+      if (fr) {
+        items.forEach(toFrench); keepTitle();
+        watch = new MutationObserver(function (m) { items.forEach(function (it) { if (m.some(function (r) { return it.e.contains(r.target); })) toFrench(it); }); });
+        items.forEach(function (it) { watch.observe(it.e, { childList: true, characterData: true, subtree: true }); });      // labels changed later by a script or by the browser
+      } else {
+        watch.disconnect();
+        swapped.reverse().forEach(function (s) { if (s[0].data === s[2]) s[0].data = s[1]; }); swapped = [];
+        items.forEach(function (it) { it.tries = 0; it.out = null; });
+        titleTries = 0; document.title = titleEn;
+      }
+    }
+    new MutationObserver(check).observe(html, { attributes: true, attributeFilter: ['lang', 'class'] });
+    var first = document.querySelector('main p:not([translate="no"])');
+    if (first) new MutationObserver(check).observe(first, { childList: true, characterData: true, subtree: true });
+    check();
+  }
+
+  /* 10. Dark mode: a picture on a white background is replaced by its version for the dark page, <img data-dark="…">
+         (made by tools/dark_pictures.py), and gets back its own file in light mode. Same for a film: <video data-dark="….mp4">, whose
+         still picture is the .jpg of the same name. */
+  function initDarkPictures() {
+    var imgs = document.querySelectorAll('img[data-dark], video[data-dark]'), was = null;
+    if (!imgs.length) return;
+    imgs.forEach(function (i) { i.dataset.light = i.getAttribute('src'); });
+    function swap() {
+      var dark = document.body.classList.contains('quarto-dark');
+      if (dark === was) return;
+      was = dark;
+      imgs.forEach(function (i) {
+        var src = dark ? i.dataset.dark : i.dataset.light;
+        i.classList.toggle('is-dark', dark);
+        if (i.getAttribute('src') === src) return;
+        if (i.tagName === 'VIDEO') i.poster = src.replace(/\.\w+$/, '.jpg');
+        i.setAttribute('src', src);
+      });
+    }
+    swap();
+    new MutationObserver(swap).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* 11. Map of the home page: places of index.qmd (window.STM_PLACES) on the drawing resources/images/misc/map_europe.svg.
+         Same projection as the drawing (conic conformal, parallels 43° and 58°, centre 4° E). A place outside the drawing
+         is put on its edge, with an arrow. The places of one city share one dot. */
+  function initMap(box) {
+    var data = window.STM_PLACES, info = document.querySelector('.map-info');
+    if (!data || !info) return;
+    var R = Math.PI / 180, tany = function (y) { return Math.tan((Math.PI / 2 + y) / 2); };
+    var y0 = 43 * R, y1 = 58 * R, n = Math.log(Math.cos(y0) / Math.cos(y1)) / Math.log(tany(y1) / tany(y0)), F = Math.cos(y0) * Math.pow(tany(y0), n) / n;
+    var W = 760, H = 640, K = 2293.71, X0 = 366.93, Y0 = 2601.32;
+    function project(c) {
+      var x = (c[1] - 4) * R, r = F / Math.pow(tany(c[0] * R), n);
+      return [X0 + K * r * Math.sin(n * x), Y0 - K * (F - r * Math.cos(n * x))];
+    }
+    var cities = [], byName = {};
+    [['labs', 'lab'], ['conferences', 'conf']].forEach(function (g) {
+      (data[g[0]] || []).forEach(function (p) {
+        var c = byName[p.city];
+        if (!c) { c = byName[p.city] = { name: p.city, pts: [], lab: [], conf: [], side: p.side || '' }; cities.push(c); }
+        c.pts.push(project(p.coords)); c[g[1]].push(p); if (p.side) c.side = p.side;
+      });
+    });
+    var pins = cities.map(function (c) {
+      var x = 0, y = 0; c.pts.forEach(function (p) { x += p[0] / c.pts.length; y += p[1] / c.pts.length; });
+      var name = c.name, side = c.side, m = 26;
+      if (x < 0 || x > W) y = project([c.lab.concat(c.conf)[0].coords[0], x < 0 ? -8 : 16])[1];      // height of its latitude
+      if (x < 0) { name = '← ' + name; x = m; } else if (x > W) { name += ' →'; x = W - m; side = 'left'; }
+      y = Math.max(m, Math.min(H - m, y));
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'map-pin' + (c.lab.length ? ' lab' : '') + (c.conf.length ? ' conf' : '') + (/left/.test(side) ? ' to-left' : '') + (/up/.test(side) ? ' up' : /down/.test(side) ? ' down' : '');
+      b.style.left = (100 * x / W) + '%'; b.style.top = (100 * y / H) + '%';
+      b.setAttribute('aria-label', c.name); b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="dot"></span><span class="name notranslate" translate="no"></span>';
+      b.querySelector('.name').textContent = name;
+      ['click', 'mouseenter', 'focus'].forEach(function (e) { b.addEventListener(e, function () { show(c, b); }); });
+      box.appendChild(b);
+      return b;
+    });
+    function line(strong, text, cls) {
+      var p = document.createElement('p'), s = document.createElement('strong');
+      if (cls) { p.className = cls; p.textContent = strong; return p; }
+      s.className = 'notranslate'; s.setAttribute('translate', 'no'); s.textContent = strong + ': ';
+      var v = document.createElement('span'); v.textContent = text;
+      p.appendChild(s); p.appendChild(v); return p;
+    }
+    function show(c, b) {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      pins.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      info.textContent = '';
+      info.appendChild(line(c.name, '', 'city notranslate'));
+      c.lab.forEach(function (p) { info.appendChild(line(p.name, p.type)); });
+      c.conf.forEach(function (p) { info.appendChild(line(p.name, 'Conference / symposium ' + p.date)); });
+    }
+    /* the panel keeps the height of its longest text: nothing moves below when another city is chosen */
+    function room() {
+      var on = pins.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0], h = 0;
+      info.style.minHeight = '0';
+      cities.forEach(function (c, i) { show(c, pins[i]); h = Math.max(h, info.offsetHeight); });
+      info.style.minHeight = h + 'px';
+      show(cities[pins.indexOf(on)] || cities[0], on || pins[0]);
+    }
+    room();
+    var w = info.offsetWidth;
+    window.addEventListener('resize', function () { if (info.offsetWidth !== w) { w = info.offsetWidth; room(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(room);
+  }
+
+  /* 12. Page opened on one of its parts (projects.html#cornea): the pictures above load after the jump and push the part away.
+         It is put back in place while the page settles, until the visitor scrolls, clicks or types. */
+  function initAnchor() {
+    var pics = document.querySelectorAll('.stm-wrap img[loading="lazy"]');
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var id = decodeURIComponent(location.hash.slice(1)), target = id && !/^pub_/.test(id) && document.getElementById(id);
+    if (!target || !target.closest('.stm-wrap, .stm-band') || !window.ResizeObserver || (nav && nav.type !== 'navigate')) return;
+    pics.forEach(function (i) { if (target.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_PRECEDING) i.loading = 'eager'; });
+    var obs = new ResizeObserver(function () { target.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+    var stop = function () { obs.disconnect(); };
+    obs.observe(document.body);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, stop, { once: true, passive: true }); });
+    window.addEventListener('load', function () { setTimeout(stop, 4000); });
+  }
+
+  function init() {
+    navHeight();
+    initPrint();
+    linkPostCategories();
+    document.querySelectorAll('.stm-carousel').forEach(initCarousel);
+    document.querySelectorAll('.news-app').forEach(initTimeline);
+    var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    initDarkPictures();
+    document.querySelectorAll('.collab-map').forEach(initMap);
+    var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
+    // "PhD" stays as it is when a browser translates the page (Google writes "docteur en philosophie")
+    document.querySelectorAll('.navbar-brand, .navbar-title').forEach(function (el) { el.setAttribute('translate', 'no'); el.classList.add('notranslate'); });
+    initLabels();
+    window.stmReveal();
+    initAnchor();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  window.addEventListener('resize', navHeight);
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/th0maslavigne\.github\.io\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p><small> © 2026 Thomas Lavigne — <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> unless otherwise noted.<br> <a href="https://quarto.org/">Built with Quarto</a>, .css redesigned with help of Claude Opus 5.5 (2026) </small></p>
+</div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Th0masLavigne">
+      <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://x.com/Thomas_Lavigne_">
+      <i class="bi bi-twitter-x" role="img" aria-label="X (Twitter)">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/thomas-l-7a6608109/">
+      <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://orcid.org/0000-0003-2690-3542">
+<p><iconify-icon role="img" inline="" icon="fa-brands:orcid" aria-label="Icon orcid from fa-brands Iconify.design set." title="Icon orcid from fa-brands Iconify.design set."></iconify-icon></p>
+</a>
+  </li>  
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=FYXQf_UAAAAJ">
+      <i class="bi bi-mortarboard" role="img" aria-label="Google Scholar">
+</i> 
+    </a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="https://www.researchgate.net/profile/Thomas-Lavigne-2">
+<p><iconify-icon role="img" inline="" icon="simple-icons:researchgate" aria-label="Icon researchgate from simple-icons Iconify.design set." title="Icon researchgate from simple-icons Iconify.design set."></iconify-icon></p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+<ul style="list-style-type: none; padding: 0; margin: 0;">
+<li>
+📍 <a href="https://lms.ip-paris.fr">Laboratoire de Mécanique des Solides</a>
+</li>
+<li>
+📧 <a href="mailto:thomas.lavigne@polytechnique.edu">thomas.lavigne@polytechnique.edu</a>
+</li>
+</ul>
+</div>
+  </div>
+</footer>
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+<script src="../../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

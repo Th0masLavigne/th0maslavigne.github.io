@@ -87,9 +87,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-image','listing-alt','listing-chip','listing-text','listing-link','listing-link-text','listing-credit','listing-fit',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-title','listing-image','listing-fit','listing-alt','listing-chip','listing-text','listing-link','listing-link-text','listing-credit',{ data: ['index'] },{ data: ['categories'] }],
       
-      searchColumns: ["listing-title","listing-image","listing-alt","listing-chip","listing-text","listing-link","listing-link-text","listing-credit","listing-fit"],
+      searchColumns: ["listing-title","listing-image","listing-fit","listing-alt","listing-chip","listing-text","listing-link","listing-link-text","listing-credit"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -115,10 +115,10 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-project','listing-website','listing-format','listing-language','listing-toc','listing-lightbox','listing-date-format','listing-filters','listing-title','listing-description','listing-date','listing-categories','listing-image','listing-banner-fit','listing-thumb-position','listing-caption','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-location','listing-gallery','listing-gallery-caption',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
-      page: 3,
+      valueNames: ['listing-project','listing-website','listing-format','listing-language','listing-toc','listing-lightbox','listing-date-format','listing-filters','listing-title','listing-description','listing-date','listing-categories','listing-image','listing-banner-fit','listing-thumb-position','listing-caption','listing-path','listing-outputHref','listing-date-modified','listing-author','listing-filename','listing-file-modified','listing-reading-time','listing-word-count','listing-location','listing-gallery','listing-gallery-caption','listing-image-dark',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      page: 2,
     pagination: { item: "<li class='page-item'><a class='page page-link' href='#'></a></li>" },
-      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-toc","listing-lightbox","listing-date-format","listing-filters","listing-title","listing-description","listing-date","listing-categories","listing-image","listing-banner-fit","listing-thumb-position","listing-caption","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-location","listing-gallery","listing-gallery-caption"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-language","listing-toc","listing-lightbox","listing-date-format","listing-filters","listing-title","listing-description","listing-date","listing-categories","listing-image","listing-banner-fit","listing-thumb-position","listing-caption","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-location","listing-gallery","listing-gallery-caption","listing-image-dark"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -144,9 +144,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-id','listing-home','listing-year','listing-title','listing-authors','listing-journal','listing-journal-full','listing-doi','listing-keywords','listing-abstract','listing-volume','listing-number','listing-pages','listing-hal','listing-image','listing-pdf',{ data: ['index'] },{ data: ['categories'] }],
+      valueNames: ['listing-id','listing-image','listing-image-dark','listing-image-alt','listing-year','listing-date','listing-title','listing-authors','listing-journal','listing-journal-full','listing-doi','listing-keywords','listing-abstract','listing-volume','listing-number','listing-pages','listing-hal','listing-pdf',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
       
-      searchColumns: ["listing-id","listing-home","listing-year","listing-title","listing-authors","listing-journal","listing-journal-full","listing-doi","listing-keywords","listing-abstract","listing-volume","listing-number","listing-pages","listing-hal","listing-image","listing-pdf"],
+      searchColumns: ["listing-id","listing-image","listing-image-dark","listing-image-alt","listing-year","listing-date","listing-title","listing-authors","listing-journal","listing-journal-full","listing-doi","listing-keywords","listing-abstract","listing-volume","listing-number","listing-pages","listing-hal","listing-pdf"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -165,8 +165,6 @@ ul.task-list li input[type="checkbox"] {
   </script>
 <style>html{ scroll-behavior: smooth; }</style>
 <meta name="google-site-verification" content="tU9wtzWA1tzRdwTl-Sqo-j5PqUVDTz4gUn_Xy9Pji1Q">
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
@@ -523,31 +521,20 @@ window.Quarto = {
     </div>
   </div>
 </section>
-<div class="stm-home-body">
 <!-- =====================================================================
-     2. WELCOME (left) + CAROUSEL (right)
+     2. WELCOME (left) + CAROUSEL (right), then the health questions
      ===================================================================== -->
-<div class="grid stm-home-grid">
-<div class="g-col-12 g-col-lg-6 reveal reveal-left home-left">
-<p><span class="h2 d-block stm-welcome">Welcome!</span></p>
+<div class="stm-wrap">
+<div class="two home-top">
+<section id="welcome" class="level2 home-welcome">
+<h2 data-anchor-id="welcome">Welcome!</h2>
 <p>I mainly study the mechanics of <strong>soft biological tissues under large transformations</strong>: how they deform, let fluids flow through them, grow and contract. More specifically, I develop poromechanical models to understand the behaviour of these materials under complex loading conditions. I combine theory, experiments, full-field measurements and numerical simulation, and I share the resulting data and codes (FEniCS/FEniCSx) as open source materials.</p>
-<p>This work serves concrete health questions:</p>
-<div class="home-stakes">
-<ul>
-<li><strong>Pressure ulcers:</strong> <a href="./projects.html#skin">skin</a> and <a href="./projects.html#muscle">muscle</a> under load</li>
-<li><strong>Aneurysms:</strong> <a href="./projects.html#rosaly">collagen gels</a> pulled by their cells</li>
-<li><strong>Cancer:</strong> <a href="./projects.html#glioblastoma">brain tumours</a> and <a href="./projects.html#breast-mechanics">breast</a> mechanics</li>
-<li><strong>Vision:</strong> the <a href="./projects.html#cornea">cornea</a> and refractive surgery</li>
-<li><strong>Brain development:</strong> folding of the <a href="./projects.html#brain">cortex</a></li>
-<li><strong>Concussion:</strong> <a href="./projects.html#rugby">neck muscles</a> in rugby</li>
-</ul>
-</div>
 <p>I am currently a <strong>CNRS post-doctoral researcher (ANR ROSALY)</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique.</p>
 <div class="btn-row">
-<p><a href="./projects.html" class="btn btn-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:flask" aria-label="Icon flask from fa6-solid Iconify.design set." title="Icon flask from fa6-solid Iconify.design set."></iconify-icon> Projects</a> <a href="./publications.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Publications</a> <a href="./talks.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Conference talks</a> <a href="resources/documents/cv/thomas_lavigne_cv_2.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Academic CV</a></p>
+<p><a href="./projects.html" class="btn btn-primary btn-sm">Projects</a> <a href="./publications.html" class="btn btn-outline-primary btn-sm">Publications</a> <a href="./talks.html" class="btn btn-outline-primary btn-sm">Conference talks</a> <a href="resources/documents/cv/thomas_lavigne_cv_2.pdf" class="btn btn-outline-primary btn-sm">Academic CV</a></p>
 </div>
-</div>
-<div class="g-col-12 g-col-lg-6 reveal reveal-right home-right">
+</section>
+<div class="home-carousel">
 <div id="listing-home-carousel" class="quarto-listing quarto-listing-container-custom">
 <!--
   Home-page carousel template (used by index.qmd).
@@ -558,8 +545,8 @@ window.Quarto = {
 -->
 <div class="stm-carousel" data-interval="6000" role="region" aria-roledescription="carousel" aria-label="Research highlights">
 <div class="stm-slides">
-<div class="stm-slide">
-<a class="stm-slide-link" href="projects.html#rosaly" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/rosaly_hydrogel.jpg" alt="Collagen gel held by round pillars: red cells pull on the fibres, the most stretched ones are orange" loading="lazy"></a> <span class="stm-credit">Simplified simulation made for this site</span>
+<div class="stm-slide fit-drawing">
+<a class="stm-slide-link" href="projects.html#rosaly" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/microtissue_cut.webp" alt="Gel on pillars, just after its two sides are cut off: the colour shows the tension of the cells, the dark spindles are cells" loading="lazy"></a> <span class="stm-credit">Computed with fenicsoft</span>
 <div class="stm-caption">
 <span class="stm-chip">ANR ROSALY · Post-doc</span>
 <h3>
@@ -571,8 +558,8 @@ How cells deform a collagen hydrogel, to understand aneurysms.
 <p><a class="stm-more" href="projects.html#rosaly">Discover the project →</a></p>
 </div>
 </div>
-<div class="stm-slide">
-<a class="stm-slide-link" href="projects.html#breast-mechanics" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/dvc_inverse_fe.jpg" alt="CT scan of a breast sample, mesh with its different tissues, and displacement field measured by Digital Volume Correlation" loading="lazy"></a> <span class="stm-credit">After Lavigne et al., JMBBM 2022, CC BY 4.0</span>
+<div class="stm-slide fit-drawing">
+<a class="stm-slide-link" href="projects.html#breast-mechanics" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/dvc_inverse_fe-cut.webp" alt="CT scan of a breast sample, mesh with its different tissues, and displacement field measured by Digital Volume Correlation" loading="lazy"></a> <span class="stm-credit">After Lavigne et al., JMBBM 2022, CC BY 4.0</span>
 <div class="stm-caption">
 <span class="stm-chip">DVC &amp; inverse finite elements</span>
 <h3>
@@ -584,8 +571,8 @@ Measuring large deformations, then finding stiffness and contact forces.
 <p><a class="stm-more" href="projects.html#breast-mechanics">Discover the project →</a></p>
 </div>
 </div>
-<div class="stm-slide">
-<a class="stm-slide-link" href="courses.html" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/course_mecencli.jpg" alt="Figures of the course: stress map in the wall of a pressurised artery, a small cube of tissue, and the nine terms of the stress matrix" loading="lazy"></a> <span class="stm-credit">Figures of the course</span>
+<div class="stm-slide fit-drawing">
+<a class="stm-slide-link" href="courses.html" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/course_mecencli-cut.webp" alt="Figures of the course: stress map in the wall of a pressurised artery, a small cube of tissue, and the nine terms of the stress matrix" loading="lazy"></a> <span class="stm-credit">Figures of the course</span>
 <div class="stm-caption">
 <span class="stm-chip">Teaching · École polytechnique</span>
 <h3>
@@ -597,8 +584,8 @@ Stress and deformation in living tissues, with interactive figures.
 <p><a class="stm-more" href="courses.html">Open the course →</a></p>
 </div>
 </div>
-<div class="stm-slide fit-contain">
-<img class="stm-slide-bg" src="resources/images/carousel/soft_matter_methods.jpg" alt="" aria-hidden="true" loading="lazy"> <a class="stm-slide-link" href="https://softtissuemechanix.github.io/research.html#others" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/soft_matter_methods.jpg" alt="Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy" loading="lazy"></a> <span class="stm-credit">Illustration: LMS, Soft Tissue Biomechanics group</span>
+<div class="stm-slide fit-drawing">
+<a class="stm-slide-link" href="https://softtissuemechanix.github.io/research.html#others" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/soft_matter_methods-cut.webp" alt="Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy" loading="lazy"></a> <span class="stm-credit">Illustration generated with AI</span>
 <div class="stm-caption">
 <span class="stm-chip">LMS · Soft Tissue Biomechanics</span>
 <h3>
@@ -623,8 +610,8 @@ Coupling biology and mechanics in human skin to understand pressure-ulcer onset.
 <p><a class="stm-more" href="projects.html#press-on-skin">Press on the skin yourself →</a></p>
 </div>
 </div>
-<div class="stm-slide">
-<a class="stm-slide-link" href="software.html#porous_media_generation" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/porous_flow.jpg" alt="Generated porous cylinder, then pressure and velocity of the fluid in its pores" loading="lazy"></a> <span class="stm-credit">Lavigne et al., arXiv 2502.14518</span>
+<div class="stm-slide fit-drawing">
+<a class="stm-slide-link" href="software.html#porous_media_generation" tabindex="-1" aria-hidden="true"><img class="stm-slide-main" src="resources/images/carousel/porous_flow-cut.webp" alt="Generated porous cylinder, then pressure and velocity of the fluid in its pores" loading="lazy"></a> <span class="stm-credit">Lavigne, PhD thesis, 2025</span>
 <div class="stm-caption">
 <span class="stm-chip">Poromechanics</span>
 <h3>
@@ -652,167 +639,126 @@ Generated and meshed automatically to compute their permeability.
 </div>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
-<!-- Discreet line: latest news (automatic) and papers (`home:` field of bibliography.yml) -->
-<div class="home-latest">
-<div class="latest-row">
-<p><span class="what">News</span></p>
+</div>
+</div>
+<div class="home-stakes">
+<p>This work serves concrete health questions:</p>
+<ul>
+<li><strong>Pressure ulcers:</strong> <a href="./projects.html#skin">skin</a> and <a href="./projects.html#muscle">muscle</a> under load</li>
+<li><strong>Aneurysms:</strong> <a href="./projects.html#rosaly">collagen gels</a> pulled by their cells</li>
+<li><strong>Cancer:</strong> <a href="./projects.html#glioblastoma">brain tumours</a> and <a href="./projects.html#breast-mechanics">breast</a> mechanics</li>
+<li><strong>Vision:</strong> the <a href="./projects.html#cornea">cornea</a> and refractive surgery</li>
+<li><strong>Brain development:</strong> folding of the <a href="./projects.html#brain">cortex</a></li>
+<li><strong>Concussion:</strong> <a href="./projects.html#rugby">neck muscles</a> in rugby</li>
+</ul>
+</div>
+</div>
+<!-- =====================================================================
+     3. LATEST NEWS AND ARTICLES (automatic, by date)
+     ===================================================================== -->
+<div class="stm-band">
+<div class="two">
+<div class="home-news">
+<div class="latest-head">
+<p><span class="what">Latest news</span> <a href="./news.html" class="all">All news</a></p>
+</div>
 <div id="listing-home-news" class="quarto-listing quarto-listing-container-custom">
 <!--
-  Discreet "latest" lists of the home page (used twice by index.qmd):
-  - news: the most recent posts, without their date;
-  - papers: the entries of bibliography.yml that have a `home:` field (short name shown here).
+  Lists of the home page (used twice by index.qmd):
+  - news: the most recent posts, title and month;
+  - papers: the most recent articles of bibliography.yml (`date`, or `year` without it), title and journal; number: `count` in index.qmd.
+    Not listed: what is not an article yet (submitted, under review, preprint), conference proceedings and thesis.
   Template lines must NOT be indented (Markdown turns them into code blocks).
 -->
-<ul>
+<ul class="latest-list">
 <li>
-<a href="./posts/2026/2026-12-16-UniLu_story/index.html" title="My Thesis in the News: a Digital Sponge Skin Model against Bedsores">My Thesis in the News</a>
+<a class="quiet" href="./posts/2026/2026-12-16-UniLu_story/index.html"><span>My Thesis in the News: a Digital Sponge Skin Model against Bedsores</span></a> <span class="when">Dec</span>
 </li>
 <li>
-<a href="./posts/2026/RolfTarrach/index.html" title="Rolf Tarrach Award 2026: Best PhD Award at University of Luxembourg">Rolf Tarrach Award 2026</a>
-</li>
-<li>
-<a href="./posts/2026/2026-06-18-FEniCS2026/index.html" title="FEniCS 2026: Poromechanics and Skin Micro-circulation">FEniCS 2026</a>
+<a class="quiet" href="./posts/2026/2026-12-01-fenicsoft/index.html"><span>fenicsoft is Now on GitHub</span></a> <span class="when">Dec</span>
 </li>
 </ul>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
-<p><a href="./news.html" class="all">All news</a></p>
 </div>
-<div class="latest-row">
-<p><span class="what">Articles</span></p>
+<div class="home-papers">
+<div class="latest-head">
+<p><span class="what">Latest articles</span> <a href="./publications.html" class="all">All articles</a></p>
+</div>
 <div id="listing-home-papers" class="quarto-listing quarto-listing-container-custom">
 <!--
-  Discreet "latest" lists of the home page (used twice by index.qmd):
-  - news: the most recent posts, without their date;
-  - papers: the entries of bibliography.yml that have a `home:` field (short name shown here).
+  Lists of the home page (used twice by index.qmd):
+  - news: the most recent posts, title and month;
+  - papers: the most recent articles of bibliography.yml (`date`, or `year` without it), title and journal; number: `count` in index.qmd.
+    Not listed: what is not an article yet (submitted, under review, preprint), conference proceedings and thesis.
   Template lines must NOT be indented (Markdown turns them into code blocks).
 -->
-<ul>
+<ul class="latest-list">
 <li>
-<a href="publications.html#pub_porous_liquid_2026" title="[ACCEPTED 19-12] Mechanics of porous liquids with strain-dependent porosity">Porous liquids</a>
+<a class="quiet" href="publications.html#pub_porous_liquid_2026"><span>Mechanics of porous liquids with strain-dependent porosity</span></a> <em class="when notranslate" translate="no">Int. J. Multiphase Flow</em>
 </li>
 <li>
-<a href="publications.html#pub_two_phase_2024" title="A mathematical model for two-phase flow in confined environments: numerical solution and validation">Two-phase flow</a>
-</li>
-<li>
-<a href="publications.html#pub_glioblastoma_2025" title="Non-invasive mapping of glioblastoma mass effect using digital volume correlation combined with MRI: Proof-of-concept">Glioblastoma</a>
-</li>
-<li>
-<a href="publications.html#pub_pi_2026" title="Domain-scale transferability and hydraulic–spatial consistency of pore-scale simulations of immiscible drainage in a water-wet porous micromodel">Micromodel drainage</a>
+<a class="quiet" href="publications.html#pub_pi_2026"><span>Domain-scale transferability and hydraulic–spatial consistency of pore-scale simulations of immiscible drainage in a water-wet porous micromodel</span></a> <em class="when notranslate" translate="no">Journal of Hydrology</em>
 </li>
 </ul>
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
-<p><a href="./publications.html" class="all">All articles</a></p>
-</div>
 </div>
 </div>
 </div>
 <!-- =====================================================================
-     3. INFORMATION CARDS
+     4. RESEARCH AND PHD — one `home-row` per line: date (.when, or .when .past), then the text
      ===================================================================== -->
-<div class="grid stm-home-cards">
-<!-- Both cards stretch to the same height; their buttons stay aligned at the bottom.
-     Keep the two texts roughly the same length. -->
-<div class="g-col-12 g-col-lg-6 reveal">
-<section id="current-and-recent-research" class="level3 info-card">
-<h3 data-anchor-id="current-and-recent-research">🔬 Current and Recent Research</h3>
-<ul>
-<li><strong>CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.</li>
-<li><strong>Development lead of <a href="https://github.com/SoftTissueMechaniX/fenicsoft">fenicsoft</a></strong>, a finite element library for soft, biological and porous materials (&gt;95% test coverage, Sphinx docs, Docker/Spack, MPI).</li>
-<li><strong>Post-doc at I2M Bordeaux with <a href="https://gsciume.weebly.com/">G. Sciumè</a>, ANR MATISSE (09–11/2025):</strong> porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.</li>
-<li><strong>At LMS:</strong> co-organiser of the <a href="https://polemecanique.github.io/internal_seminars/">Pôle Mécanique seminars</a> and of internal Git training sessions; collaborations with LadHyX and SAINBIOSE.</li>
-</ul>
+<div class="stm-wrap">
+<section id="current-and-recent-research" class="level2 home-section">
+<h2 data-anchor-id="current-and-recent-research">Current and Recent Research</h2>
+<div class="home-journey">
+<div class="home-rows">
+<div class="home-row">
+<p><span class="when">12/2025–11/2027</span></p>
+<p><strong>CNRS post-doctoral researcher, ANR ROSALY</strong> at the <a href="https://lms.ip-paris.fr/">Laboratoire de Mécanique des Solides</a>, École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.</p>
+<p><strong>At LMS:</strong> co-organiser of the <a href="https://polemecanique.github.io/internal_seminars/">Pôle Mécanique seminars</a> and of internal Git training sessions; collaborations with LadHyX and SAINBIOSE.</p>
+</div>
+<div class="home-row">
+<p><span class="when">2025–</span></p>
+<p><strong>Development lead of <a href="https://github.com/SoftTissueMechaniX/fenicsoft">fenicsoft</a></strong>, a finite element library for soft, biological and porous materials (&gt;95% test coverage, Sphinx docs, Docker/Spack, MPI).</p>
+</div>
+<div class="home-row">
+<p><span class="when past">09–11/2025</span></p>
+<p><strong>Post-doc at I2M Bordeaux with <a href="https://gsciume.weebly.com/">G. Sciumè</a>, ANR MATISSE:</strong> porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.</p>
+</div>
+</div>
 <div class="btn-row">
-<p><a href="https://softtissuemechanix.github.io/home.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:users" aria-label="Icon users from fa6-solid Iconify.design set." title="Icon users from fa6-solid Iconify.design set."></iconify-icon> LMS group website</a> <a href="https://github.com/SoftTissueMechaniX/fenicsoft" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:logo-github" aria-label="Icon logo-github from ion Iconify.design set." title="Icon logo-github from ion Iconify.design set."></iconify-icon> fenicsoft</a> <a href="./software.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:code" aria-label="Icon code from fa6-solid Iconify.design set." title="Icon code from fa6-solid Iconify.design set."></iconify-icon> Software</a></p>
+<p><a href="https://softtissuemechanix.github.io/home.html" class="btn btn-outline-primary btn-sm">LMS group website</a> <a href="https://github.com/SoftTissueMechaniX/fenicsoft" class="btn btn-outline-primary btn-sm">fenicsoft</a> <a href="./software.html" class="btn btn-outline-primary btn-sm">Software</a></p>
+</div>
 </div>
 </section>
-</div>
-<div class="g-col-12 g-col-lg-6 reveal">
-<section id="the-phd-journey" class="level3 info-card">
-<h3 data-anchor-id="the-phd-journey">🎓 The PhD Journey</h3>
+<section id="the-phd-journey" class="level2 home-section">
+<h2 data-anchor-id="the-phd-journey">The PhD Journey</h2>
+<div class="home-journey">
+<div class="home-rows">
+<div class="home-row">
+<p><span class="when past">2022–2025</span></p>
 <p>Former <em>normalien</em> of <strong>ENS Paris-Saclay</strong>, I earned a <strong>dual doctoral degree</strong> through a cotutelle PhD (2022–2025) between <strong>Arts et Métiers (ENSAM)</strong> and the <strong>Université du Luxembourg</strong>, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).</p>
 <p>My thesis, <em>Biomechanical response of human skin: a hierarchical porous media framework</em>, links the mechanical loading of human skin to its micro-circulation — combining theory, an <em>in vivo</em> campaign and open-source FEniCSx simulations to better understand pressure ulcers.</p>
-<div class="award-chips">
-<p><span class="chip">🏆 Rolf Tarrach Prize 2026</span> <span class="chip">🏅 Excellent Thesis Award 2025</span> <span class="chip outline">Prix Pierre Bézier candidate</span></p>
+<div class="chips">
+<p><span class="chip">Rolf Tarrach Prize 2026</span> <span class="chip">Excellent Thesis Award 2025</span> <span class="chip outline">Prix Pierre Bézier candidate</span></p>
+</div>
+</div>
 </div>
 <div class="btn-row">
-<p><a href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:book" aria-label="Icon book from fa6-solid Iconify.design set." title="Icon book from fa6-solid Iconify.design set."></iconify-icon> Manuscript</a> <a href="resources/documents/phd/main_VF.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> Thesis defence slides</a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:file-lines" aria-label="Icon file-lines from fa6-solid Iconify.design set." title="Icon file-lines from fa6-solid Iconify.design set."></iconify-icon> Summary</a> <a href="resources/documents/phd/Lavigne_tarrach_split.pdf" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:person-chalkboard" aria-label="Icon person-chalkboard from fa6-solid Iconify.design set." title="Icon person-chalkboard from fa6-solid Iconify.design set."></iconify-icon> General-public slides</a></p>
+<p><a href="resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf" class="btn btn-outline-primary btn-sm">Manuscript</a> <a href="resources/documents/phd/main_VF.pdf" class="btn btn-outline-primary btn-sm">Thesis defence slides</a> <a href="resources/documents/phd/summary_thesis_lavigne.pdf" class="btn btn-outline-primary btn-sm">Summary</a> <a href="resources/documents/phd/Lavigne_tarrach_split.pdf" class="btn btn-outline-primary btn-sm">General-public slides</a></p>
+</div>
 </div>
 </section>
 </div>
-</div>
 <!-- =====================================================================
-     4. MAP — edit the two lists `labs` and `conferences` in the script below
+     5. COLLABORATIONS (left) + MAP (right)
      ===================================================================== -->
-<section id="international-research-footprint" class="level3 map-head reveal">
-<h3 data-anchor-id="international-research-footprint">🌍 International Research Footprint</h3>
-<button type="button" onclick="resetMap()" class="btn btn-outline-primary btn-sm">
-<iconify-icon role="img" inline="" icon="fa6-solid:arrows-rotate" aria-label="Icon arrows-rotate from fa6-solid Iconify.design set." title="Icon arrows-rotate from fa6-solid Iconify.design set."></iconify-icon> Reset view
-</button>
-</section>
-<div class="map-legend">
-<p><span><span class="dot" style="background:#2A81CB"></span>Research labs &amp; education</span> <span><span class="dot" style="background:#E84C3D"></span>Conferences &amp; symposiums</span></p>
-</div>
-<div id="collab-map" class="reveal"></div>
-<script>
-  /* ---- Map data: add / remove places here ---------------------------- */
-  var labs = [   // blue markers
-    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-doc (current)" },
-    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (cotutelle) / Internship" },
-    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-doc / PhD (cotutelle) / Internship" },
-    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (cotutelle) / Internship" },
-    { name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
-    { name: "IMT Atlantique (Brest)", coords: [48.3590, -4.5700], type: "Collab (Brain)" },
-    { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },
-    { name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)" },
-    { name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
-    // { name: "University of Leeds", coords: [53.8067, -1.5550], type: "Collab (Breast)" },
-    { name: "Euler Institute (Lugano, Switzerland)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
-    { name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Collab (Muscle modelling)" },
-    { name: "LadHyX, École polytechnique (Palaiseau)", coords: [48.7148, 2.2150], type: "Collab (Hydrogels)" },
-    { name: "SAINBIOSE (Saint-Étienne)", coords: [45.4237, 4.3906], type: "Collab (Hydrogels)" },
-    { name: "LMPS, Université Paris-Saclay (Gif-sur-Yvette)", coords: [48.7096, 2.1640], type: "Internships / Collab (DVC)" },
-    { name: "CISM (Udine, Italy)", coords: [46.0711, 13.2346], type: "Education (Advanced School 2026)" }
-  ];
-  var conferences = [   // red dots
-    { name: "WCB 2022 (Taipei)", coords: [25.0330, 121.5654], date: "2022" },
-    { name: "Euromech 670 (Rennes)", coords: [48.1173, -1.6778], date: "2026" },
-    { name: "FEniCS 2026 (Paris)", coords: [48.8566, 2.3522], date: "2026" },
-    { name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024" },
-    { name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
-    { name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
-    { name: "CMBBE (Paris)", coords: [48.8339, 2.3585], date: "2023" },
-    { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
-    { name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
-    { name: "F2M-MSP scientific day (Jussieu, Paris)", coords: [48.8467, 2.3557], date: "2023" },
-    { name: "F2M-MSP scientific day (École polytechnique, Palaiseau)", coords: [48.7110, 2.2170], date: "2024" }
-  ];
-  /* -------------------------------------------------------------------- */
-  var map, initialView = [48, 10], initialZoom = 4;
-  document.addEventListener('DOMContentLoaded', function () {
-    if (!window.L) { document.getElementById('collab-map').style.display = 'none'; return; }
-    map = L.map('collab-map', { scrollWheelZoom: false }).setView(initialView, initialZoom);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
-    labs.forEach(function (loc) {
-      L.marker(loc.coords).addTo(map).bindPopup('<b>' + loc.name + '</b><br>' + loc.type);
-    });
-    conferences.forEach(function (c) {
-      L.circleMarker(c.coords, { color: '#E84C3D', fillColor: '#E84C3D', fillOpacity: 0.8, radius: 7 })
-        .addTo(map).bindPopup('<b>' + c.name + '</b><br>Conference / symposium ' + c.date);
-    });
-    setTimeout(function () { map.invalidateSize(); }, 500);
-  });
-  function resetMap() { if (map) map.flyTo(initialView, initialZoom); }
-</script>
-<!-- =====================================================================
-     5. COLLABORATIONS
-     ===================================================================== -->
-<section id="collaborations-teaching-mentoring" class="level3 info-card reveal">
-<h3 data-anchor-id="collaborations-teaching-mentoring">Collaborations, Teaching &amp; Mentoring</h3>
+<div class="stm-wrap">
+<div class="two home-places">
+<section id="collaborations" class="level2 home-collab">
+<h2 data-anchor-id="collaborations">Collaborations</h2>
 <p>Based at the <a href="https://softtissuemechanix.github.io/home.html">LMS</a>, I work with several teams, many of them met during my PhD and my first post-doc: the <a href="https://legato-research.stephane-bordas.chatgpt.site">Legato Team</a> (Luxembourg), the <a href="https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp">IBHGC</a> (Paris) and the <a href="https://gsciume.weebly.com/">I2M Porous Modelling team</a> (Bordeaux). My current and past collaborations include:</p>
 <ul>
 <li><strong>Hydrogels</strong> embedded with contractile cells (LadHyX, SAINBIOSE)</li>
@@ -820,14 +766,82 @@ Generated and meshed automatically to compute their permeability.
 <li><strong>Brain</strong>: glioblastoma (Univ. of Luxembourg), cortical folding (IMT Atlantique), and a neurosurgical navigation system (<a href="./publications.html#patents">patent LU509777</a>, co-inventor)</li>
 <li><strong>Porous liquids, two-phase flow and microfluidic chips</strong> (I2M, Univ. de Bordeaux) <!-- -   **Breast** chemotherapy (Univ. of Leeds) --></li>
 </ul>
-<p><strong>Teaching.</strong> After 88 h at Arts et Métiers (2022–2025), I continue in January 2027 at <strong>École polytechnique</strong> (MECENCLI programme) with the basics of continuum mechanics for the clinical track. The <a href="./courses.html">interactive course notes</a> are open to all, in French and English.</p>
-<p>I also guide interns and junior researchers in computational mechanics and biomechanics, and I maintain tutorials on <strong>Git</strong> and <strong>FEniCSx</strong>.</p>
-<p><strong>New collaborations and student projects are always welcome.</strong> Feel free to contact me!</p>
-<div class="btn-row">
-<p><a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a> <a href="./teaching.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa6-solid:chalkboard-user" aria-label="Icon chalkboard-user from fa6-solid Iconify.design set." title="Icon chalkboard-user from fa6-solid Iconify.design set."></iconify-icon> Teaching &amp; supervision</a> <a href="./courses.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="fa-solid:book-open" aria-label="Icon book-open from fa-solid Iconify.design set." title="Icon book-open from fa-solid Iconify.design set."></iconify-icon> Course resources</a> <a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" class="btn btn-outline-primary btn-sm"><iconify-icon role="img" inline="" icon="ion:flame-sharp" aria-label="Icon flame-sharp from ion Iconify.design set." title="Icon flame-sharp from ion Iconify.design set."></iconify-icon> FEniCSx tutorials</a></p>
+<div class="map-info" role="status">
+
 </div>
 </section>
+<section id="international-research-footprint" class="level2 home-map">
+<h2 data-anchor-id="international-research-footprint">International Research Footprint</h2>
+<div class="collab-map"><img src="resources/images/misc/map_europe.svg" alt="Map of western Europe" width="760" height="640"></div>
+<p class="map-legend"><span><i class="dot"></i><span>Research labs &amp; education</span></span><span><i class="dot conf"></i><span>Conferences &amp; symposiums</span></span></p>
+<script>
+/* ---- Map data: add / remove places here -----------------------------------
+   city   : places with the same city share one dot; the first one is shown when the page opens
+   coords : [latitude, longitude]; outside western Europe, the dot is put on the edge of the map with an arrow
+   side   : "left", "up", "down": where to write the name of the city when it hides another one (optional)   */
+window.STM_PLACES = {
+  labs: [
+    { city: "Paris", name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-doc (current)" },
+    { city: "Paris", name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (cotutelle) / Internship" },
+    { city: "Bordeaux", name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-doc / PhD (cotutelle) / Internship", side: "left" },
+    { city: "Luxembourg", name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (cotutelle) / Internship" },
+    { city: "Paris", name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
+    { city: "Brest", name: "IMT Atlantique (Brest)", coords: [48.3590, -4.5700], type: "Collab (Brain)", side: "left" },
+    { city: "Lyon", name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)", side: "left" },
+    { city: "Besançon", name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)", side: "left" },
+    { city: "Erlangen", name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
+    { city: "Lugano", name: "Euler Institute (Lugano, Switzerland)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
+    { city: "Bucknell (PA, USA)", name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Experimental data (MSc internship)" },
+    { city: "Paris", name: "LadHyX, École polytechnique (Palaiseau)", coords: [48.7148, 2.2150], type: "Collab (Hydrogels)" },
+    { city: "Saint-Étienne", name: "SAINBIOSE (Saint-Étienne)", coords: [45.4237, 4.3906], type: "Collab (Hydrogels)", side: "down" },
+    { city: "Paris", name: "LMPS, Université Paris-Saclay (Gif-sur-Yvette)", coords: [48.7096, 2.1640], type: "Internships / Collab (DVC)" },
+    { city: "Udine", name: "CISM (Udine, Italy)", coords: [46.0711, 13.2346], type: "Education (Advanced School 2026)" }
+  ],
+  conferences: [
+    { city: "Taipei", name: "WCB 2022 (Taipei)", coords: [25.0330, 121.5654], date: "2022" },
+    { city: "Rennes", name: "Euromech 670 (Rennes)", coords: [48.1173, -1.6778], date: "2026" },
+    { city: "Paris", name: "FEniCS 2026 (Paris)", coords: [48.8566, 2.3522], date: "2026" },
+    { city: "Lausanne", name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024", side: "up" },
+    { city: "Luxembourg", name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
+    { city: "Glasgow", name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
+    { city: "Paris", name: "CMBBE (Paris)", coords: [48.8339, 2.3585], date: "2023" },
+    { city: "Bordeaux", name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
+    { city: "Luxembourg", name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
+    { city: "Paris", name: "F2M-MSP scientific day (Jussieu, Paris)", coords: [48.8467, 2.3557], date: "2023" },
+    { city: "Paris", name: "F2M-MSP scientific day (École polytechnique, Palaiseau)", coords: [48.7110, 2.2170], date: "2024" }
+  ]
+};
+</script>
+</section>
 </div>
+</div>
+<!-- =====================================================================
+     6. TEACHING, MENTORING, CONTACT
+     ===================================================================== -->
+<section id="teaching-mentoring" class="level2 stm-band">
+<h2 data-anchor-id="teaching-mentoring">Teaching &amp; Mentoring</h2>
+<div class="three">
+<div class="col">
+<p>After 88 h at Arts et Métiers (2022–2025), I continue in January 2027 at <strong>École polytechnique</strong> (MECENCLI programme) with the basics of continuum mechanics for the clinical track. The <a href="./courses.html">interactive course notes</a> are open to all, in French and English.</p>
+<div class="btn-row">
+<p><a href="./courses.html" class="btn btn-outline-primary btn-sm">Course resources</a> <a href="./teaching.html" class="btn btn-outline-primary btn-sm">Teaching &amp; supervision</a></p>
+</div>
+</div>
+<div class="col">
+<p>I also guide interns and junior researchers in computational mechanics and biomechanics, and I maintain tutorials on <strong>Git</strong> and <strong>FEniCSx</strong>.</p>
+<div class="btn-row">
+<p><a href="https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html" class="btn btn-outline-primary btn-sm">FEniCSx tutorials</a></p>
+</div>
+</div>
+<div class="col">
+<p><span class="big">New collaborations and student projects are always welcome.</span></p>
+<p>Feel free to contact me!</p>
+<div class="btn-row">
+<p><a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm">Contact me</a></p>
+</div>
+</div>
+</div>
+</section>
 
 
 
@@ -872,10 +886,12 @@ window.LABELS_FR = {
   "Get the code": "Voir le code",
   "Figures of the course": "Figures du cours",
   "Illustration generated with AI": "Illustration générée par IA",
-  "Simplified simulation made for this site": "Simulation simplifiée faite pour ce site",
+  "Computed with fenicsoft": "Calculé avec fenicsoft",
   "Teaching · École polytechnique": "Enseignement · École polytechnique",
   "Poromechanics": "Poromécanique",
   "Articles": "Articles",
+  "Latest news": "Dernières actualités",
+  "Latest articles": "Derniers articles",
   "All news": "Toutes les actualités",
   "All articles": "Tous les articles",
   "My Thesis in the News": "Ma thèse dans les médias",
@@ -897,10 +913,10 @@ window.LABELS_FR = {
   "Summary": "Résumé",
   "General-public slides": "Diapositives grand public",
   "International Research Footprint": "Parcours de recherche international",
-  "Reset view": "Recentrer la carte",
   "Research labs & education": "Laboratoires & formation",
   "Conferences & symposiums": "Conférences & symposiums",
-  "Collaborations, Teaching & Mentoring": "Collaborations, enseignement & encadrement",
+  "Collaborations": "Collaborations",
+  "Teaching & Mentoring": "Enseignement & encadrement",
   "Contact me": "Me contacter",
   "FEniCSx tutorials": "Tutoriels FEniCSx",
 
@@ -992,6 +1008,8 @@ window.LABELS_FR = {
 
   /* publications */
   "Clear filter": "Effacer le filtre",
+  "First author": "Premier auteur",
+  "Accepted": "Accepté",
   "Under review": "En évaluation",
   "PhD thesis": "Thèse de doctorat",
   "Conf proceedings": "Actes de conférence",
@@ -1056,6 +1074,12 @@ window.LABELS_FR = {
   /* software */
   "Library": "Bibliothèque",
   "fenicsoft on GitHub": "fenicsoft sur GitHub",
+  "Documentation": "Documentation",
+  "PhD thesis, Part V": "Thèse, partie V",
+  "Lavigne, PhD thesis, 2025": "Lavigne, thèse de doctorat, 2025",
+  "Tension of the cells": "Tension des cellules",
+  "low": "faible",
+  "high": "forte",
   "Public repositories (author & maintainer)": "Dépôts publics (auteur & mainteneur)",
   "Repository": "Dépôt",
   "Website": "Site web",
@@ -1073,7 +1097,9 @@ window.LABELS_FR = {
        2. navbar height (sticky offsets)      5. publications (#pub-app)
        3. carousel (.stm-carousel)            6. hero parallax (.stm-hero-img)
        7. news post category links            8. printing in dark mode
-       9. French labels (labels-fr.html)
+       9. French labels (labels-fr.html)     10. pictures of the dark mode (data-dark)
+      11. map of the home page (.collab-map)
+      12. links to a part of a page (#…)
      You normally never need to edit this file.
      ===================================================================== -->
 <script>
@@ -1179,19 +1205,11 @@ window.LABELS_FR = {
       return { el: el, start: start, end: end, cats: el.dataset.cats ? el.dataset.cats.split('|').filter(Boolean) : [] };
     }).filter(function (c) { return c.start; });
 
-    cards.forEach(function (c) {
-      var b = c.el.querySelector('.news-date');
-      if (!b) return;
-      if (c.el.dataset.monthOnly === 'true') {               // `month-only: true`: no day shown
-        b.classList.add('month-only');
-        b.querySelector('.d').textContent = MONTHS[c.start.getMonth()];
-        b.querySelector('.m').textContent = '';
-      } else {
-        b.querySelector('.d').textContent = c.start.getDate();
-        b.querySelector('.m').textContent = MONTHS[c.start.getMonth()];
-      }
-      b.querySelector('.y').textContent = c.start.getFullYear();
-    });
+    /* date of an entry: "16 Dec" under the title of its year, with the year elsewhere; `month-only: true`: no day */
+    function writeDate(el, c, withYear) {
+      var b = el.querySelector('.news-date');
+      if (b) b.textContent = (c.el.dataset.monthOnly === 'true' ? '' : c.start.getDate() + ' ') + MONTHS[c.start.getMonth()] + (withYear ? ' ' + c.start.getFullYear() : '');
+    }
 
     var upcoming = cards.filter(function (c) { return c.end >= today; })
                         .sort(function (a, b) { return a.start - b.start; });   // soonest first
@@ -1199,6 +1217,7 @@ window.LABELS_FR = {
                      .sort(function (a, b) { return b.start - a.start; });      // newest first
 
     upcoming.forEach(function (c) {
+      writeDate(c.el, c, true);
       var days = Math.round((c.start - today) / DAY);
       var cd = c.el.querySelector('.news-countdown');
       if (cd) {
@@ -1212,15 +1231,26 @@ window.LABELS_FR = {
     older.forEach(function (c) {
       var y = c.start.getFullYear();
       if (y !== lastYear) {
-        var h = document.createElement('div');
+        var h = document.createElement('h2');
         h.className = 'news-year'; h.textContent = y; h.dataset.year = y;
         past.appendChild(h); lastYear = y;
       }
+      writeDate(c.el, c);
       c.el.dataset.year = y;
       past.appendChild(c.el);
     });
 
-    /* category filter chips (?cat=Award preselects one) */
+    /* news: a copy of the latest one is shown in large in the strip of the title; its own tile then appears only when a filter is on */
+    var first = app.querySelector('.news-first'), latest = first && older[0];
+    if (latest) {
+      var copy = latest.el.cloneNode(true);
+      copy.removeAttribute('data-index'); copy.removeAttribute('data-categories');
+      copy.querySelectorAll('img').forEach(function (i) { i.loading = 'eager'; });
+      writeDate(copy, latest, true);
+      first.appendChild(copy);
+    }
+
+    /* category filter buttons (?cat=Award preselects one) */
     var cats = [];
     cards.forEach(function (c) { c.cats.forEach(function (k) { if (cats.indexOf(k) < 0) cats.push(k); }); });
     cats.sort();
@@ -1232,24 +1262,22 @@ window.LABELS_FR = {
     if (box && cats.length > 1) {
       ['All'].concat(cats).forEach(function (k) {
         var bt = document.createElement('button');
-        bt.type = 'button'; bt.textContent = k; if (k === start) bt.classList.add('active');
+        bt.type = 'button'; bt.textContent = k; bt.classList.toggle('active', k === start); bt.setAttribute('aria-pressed', k === start);
         bt.addEventListener('click', function () {
-          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); });
+          box.querySelectorAll('button').forEach(function (x) { x.classList.toggle('active', x === bt); x.setAttribute('aria-pressed', x === bt); });
           apply(k);
         });
         box.appendChild(bt);
       });
     }
     function apply(k) {
-      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k !== 'All' && c.cats.indexOf(k) < 0); });
+      cards.forEach(function (c) { c.el.classList.toggle('news-hidden', k === 'All' ? c === latest : c.cats.indexOf(k) < 0); });
       past.querySelectorAll('.news-year').forEach(function (h) {
         var any = past.querySelector('.news-card[data-year="' + h.dataset.year + '"]:not(.news-hidden)');
         h.classList.toggle('news-hidden', !any);
       });
       var nUp = up.querySelectorAll('.news-card:not(.news-hidden)').length;
       var nPast = past.querySelectorAll('.news-card:not(.news-hidden)').length;
-      app.querySelector('.count-upcoming').textContent = nUp;
-      app.querySelector('.count-past').textContent = nPast;
       app.querySelector('.empty-upcoming').hidden = nUp > 0;
       app.querySelector('.empty-past').hidden = nPast > 0;
       var upSection = app.querySelector('.news-upcoming-section');   // news page: hide "Upcoming" when empty
@@ -1276,7 +1304,8 @@ window.LABELS_FR = {
     var body = dialog.querySelector('.pub-dialog-body');
     var params = new URLSearchParams(location.search);
     var query = params.get('search') || '';
-    var year = 'All';
+    var year = 'All', mine = false;
+    var firstBt = app.querySelector('.pub-first');                   // button "First author"
 
     var years = [];
     cards.forEach(function (c) { if (years.indexOf(c.dataset.year) < 0) years.push(c.dataset.year); });
@@ -1288,10 +1317,9 @@ window.LABELS_FR = {
     else if (linked && linked.classList.contains('pub-card')) year = linked.dataset.year;
     else if (years.length) year = years[0];
     ['All'].concat(years).forEach(function (y) {
-      var n = y === 'All' ? cards.length : cards.filter(function (c) { return c.dataset.year === y; }).length;
       var t = document.createElement('button');
       t.type = 'button'; t.className = 'pub-tab' + (y === year ? ' active' : ''); t.dataset.year = y;
-      t.innerHTML = y + '<span class="n">' + n + '</span>';
+      t.innerHTML = '<span>' + y + '</span><span class="n"></span>';
       t.addEventListener('click', function () {
         year = y;
         tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x === t); });
@@ -1301,16 +1329,25 @@ window.LABELS_FR = {
     });
 
     function apply() {
-      var q = query.trim().toLowerCase(), shown = 0;
+      var q = query.trim().toLowerCase(), shown = 0, total = {};
       cards.forEach(function (c) {
-        var ok = (year === 'All' || c.dataset.year === year) && (!q || c.dataset.search.indexOf(q) >= 0);
+        var found = (!q || c.dataset.search.indexOf(q) >= 0) && (!mine || c.dataset.first === 'true');
+        var ok = found && (year === 'All' || c.dataset.year === year);
         c.hidden = !ok; if (ok) shown++;
+        if (found) { total.All = (total.All || 0) + 1; total[c.dataset.year] = (total[c.dataset.year] || 0) + 1; }
       });
+      tabsBox.querySelectorAll('.pub-tab').forEach(function (t) { t.querySelector('.n').textContent = total[t.dataset.year] || 0; });
       counter.textContent = shown + (shown === 1 ? ' publication' : ' publications');
       empty.hidden = shown > 0;
       note.hidden = !query;
       if (query) note.querySelector('strong').textContent = query;
     }
+    if (firstBt) firstBt.addEventListener('click', function () {      // my papers as first author, in every year
+      mine = !mine;
+      firstBt.classList.toggle('btn-primary', mine); firstBt.classList.toggle('btn-outline-primary', !mine); firstBt.setAttribute('aria-pressed', mine);
+      if (mine) { year = 'All'; tabsBox.querySelectorAll('.pub-tab').forEach(function (x) { x.classList.toggle('active', x.dataset.year === 'All'); }); }
+      apply();
+    });
     input.value = query;
     input.addEventListener('input', function () {
       query = input.value;
@@ -1436,7 +1473,10 @@ window.LABELS_FR = {
       if (text) {
         var main = nodes.filter(function (n) { return find(n.data); })[0], p = parts((main || nodes[0]).data);
         write(main || nodes[0], p[1] + text + (main ? p[3] : ''));
-        if (!main) nodes.slice(1).forEach(function (n) { write(n, ''); });
+        if (!main) {
+          nodes.slice(1).forEach(function (n) { write(n, ''); });
+          for (var a = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); (n = a.nextNode());) if (/^[\s()]+$/.test(n.data) && /[()]/.test(n.data)) write(n, '');
+        }
       } else if (e.textContent !== it.out && it.tries++ < 4) {                                            // the browser translated it all the same
         write(nodes[0], it.fr + (/[→↓↑✕]/.test(it.after) ? it.after : ''), it.en); nodes.slice(1).forEach(function (n) { write(n, ''); });
       }
@@ -1474,6 +1514,110 @@ window.LABELS_FR = {
     check();
   }
 
+  /* 10. Dark mode: a picture on a white background is replaced by its version for the dark page, <img data-dark="…">
+         (made by tools/dark_pictures.py), and gets back its own file in light mode. Same for a film: <video data-dark="….mp4">, whose
+         still picture is the .jpg of the same name. */
+  function initDarkPictures() {
+    var imgs = document.querySelectorAll('img[data-dark], video[data-dark]'), was = null;
+    if (!imgs.length) return;
+    imgs.forEach(function (i) { i.dataset.light = i.getAttribute('src'); });
+    function swap() {
+      var dark = document.body.classList.contains('quarto-dark');
+      if (dark === was) return;
+      was = dark;
+      imgs.forEach(function (i) {
+        var src = dark ? i.dataset.dark : i.dataset.light;
+        i.classList.toggle('is-dark', dark);
+        if (i.getAttribute('src') === src) return;
+        if (i.tagName === 'VIDEO') i.poster = src.replace(/\.\w+$/, '.jpg');
+        i.setAttribute('src', src);
+      });
+    }
+    swap();
+    new MutationObserver(swap).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
+
+  /* 11. Map of the home page: places of index.qmd (window.STM_PLACES) on the drawing resources/images/misc/map_europe.svg.
+         Same projection as the drawing (conic conformal, parallels 43° and 58°, centre 4° E). A place outside the drawing
+         is put on its edge, with an arrow. The places of one city share one dot. */
+  function initMap(box) {
+    var data = window.STM_PLACES, info = document.querySelector('.map-info');
+    if (!data || !info) return;
+    var R = Math.PI / 180, tany = function (y) { return Math.tan((Math.PI / 2 + y) / 2); };
+    var y0 = 43 * R, y1 = 58 * R, n = Math.log(Math.cos(y0) / Math.cos(y1)) / Math.log(tany(y1) / tany(y0)), F = Math.cos(y0) * Math.pow(tany(y0), n) / n;
+    var W = 760, H = 640, K = 2293.71, X0 = 366.93, Y0 = 2601.32;
+    function project(c) {
+      var x = (c[1] - 4) * R, r = F / Math.pow(tany(c[0] * R), n);
+      return [X0 + K * r * Math.sin(n * x), Y0 - K * (F - r * Math.cos(n * x))];
+    }
+    var cities = [], byName = {};
+    [['labs', 'lab'], ['conferences', 'conf']].forEach(function (g) {
+      (data[g[0]] || []).forEach(function (p) {
+        var c = byName[p.city];
+        if (!c) { c = byName[p.city] = { name: p.city, pts: [], lab: [], conf: [], side: p.side || '' }; cities.push(c); }
+        c.pts.push(project(p.coords)); c[g[1]].push(p); if (p.side) c.side = p.side;
+      });
+    });
+    var pins = cities.map(function (c) {
+      var x = 0, y = 0; c.pts.forEach(function (p) { x += p[0] / c.pts.length; y += p[1] / c.pts.length; });
+      var name = c.name, side = c.side, m = 26;
+      if (x < 0 || x > W) y = project([c.lab.concat(c.conf)[0].coords[0], x < 0 ? -8 : 16])[1];      // height of its latitude
+      if (x < 0) { name = '← ' + name; x = m; } else if (x > W) { name += ' →'; x = W - m; side = 'left'; }
+      y = Math.max(m, Math.min(H - m, y));
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'map-pin' + (c.lab.length ? ' lab' : '') + (c.conf.length ? ' conf' : '') + (/left/.test(side) ? ' to-left' : '') + (/up/.test(side) ? ' up' : /down/.test(side) ? ' down' : '');
+      b.style.left = (100 * x / W) + '%'; b.style.top = (100 * y / H) + '%';
+      b.setAttribute('aria-label', c.name); b.setAttribute('aria-pressed', 'false');
+      b.innerHTML = '<span class="dot"></span><span class="name notranslate" translate="no"></span>';
+      b.querySelector('.name').textContent = name;
+      ['click', 'mouseenter', 'focus'].forEach(function (e) { b.addEventListener(e, function () { show(c, b); }); });
+      box.appendChild(b);
+      return b;
+    });
+    function line(strong, text, cls) {
+      var p = document.createElement('p'), s = document.createElement('strong');
+      if (cls) { p.className = cls; p.textContent = strong; return p; }
+      s.className = 'notranslate'; s.setAttribute('translate', 'no'); s.textContent = strong + ': ';
+      var v = document.createElement('span'); v.textContent = text;
+      p.appendChild(s); p.appendChild(v); return p;
+    }
+    function show(c, b) {
+      if (b.getAttribute('aria-pressed') === 'true') return;
+      pins.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      info.textContent = '';
+      info.appendChild(line(c.name, '', 'city notranslate'));
+      c.lab.forEach(function (p) { info.appendChild(line(p.name, p.type)); });
+      c.conf.forEach(function (p) { info.appendChild(line(p.name, 'Conference / symposium ' + p.date)); });
+    }
+    /* the panel keeps the height of its longest text: nothing moves below when another city is chosen */
+    function room() {
+      var on = pins.filter(function (b) { return b.getAttribute('aria-pressed') === 'true'; })[0], h = 0;
+      info.style.minHeight = '0';
+      cities.forEach(function (c, i) { show(c, pins[i]); h = Math.max(h, info.offsetHeight); });
+      info.style.minHeight = h + 'px';
+      show(cities[pins.indexOf(on)] || cities[0], on || pins[0]);
+    }
+    room();
+    var w = info.offsetWidth;
+    window.addEventListener('resize', function () { if (info.offsetWidth !== w) { w = info.offsetWidth; room(); } });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(room);
+  }
+
+  /* 12. Page opened on one of its parts (projects.html#cornea): the pictures above load after the jump and push the part away.
+         It is put back in place while the page settles, until the visitor scrolls, clicks or types. */
+  function initAnchor() {
+    var pics = document.querySelectorAll('.stm-wrap img[loading="lazy"]');
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    var id = decodeURIComponent(location.hash.slice(1)), target = id && !/^pub_/.test(id) && document.getElementById(id);
+    if (!target || !target.closest('.stm-wrap, .stm-band') || !window.ResizeObserver || (nav && nav.type !== 'navigate')) return;
+    pics.forEach(function (i) { if (target.compareDocumentPosition(i) & Node.DOCUMENT_POSITION_PRECEDING) i.loading = 'eager'; });
+    var obs = new ResizeObserver(function () { target.scrollIntoView({ block: 'start', behavior: 'instant' }); });
+    var stop = function () { obs.disconnect(); };
+    obs.observe(document.body);
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (e) { window.addEventListener(e, stop, { once: true, passive: true }); });
+    window.addEventListener('load', function () { setTimeout(stop, 4000); });
+  }
+
   function init() {
     navHeight();
     initPrint();
@@ -1481,11 +1625,14 @@ window.LABELS_FR = {
     document.querySelectorAll('.stm-carousel').forEach(initCarousel);
     document.querySelectorAll('.news-app').forEach(initTimeline);
     var pubs = document.getElementById('pub-app'); if (pubs) initPublications(pubs);
+    initDarkPictures();
+    document.querySelectorAll('.collab-map').forEach(initMap);
     var hero = document.querySelector('.stm-hero-img'); if (hero) initParallax(hero);
     // "PhD" stays as it is when a browser translates the page (Google writes "docteur en philosophie")
     document.querySelectorAll('.navbar-brand, .navbar-title').forEach(function (el) { el.setAttribute('translate', 'no'); el.classList.add('notranslate'); });
     initLabels();
     window.stmReveal();
+    initAnchor();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
   window.addEventListener('resize', navHeight);

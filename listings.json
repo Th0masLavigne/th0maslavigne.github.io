@@ -8,9 +8,14 @@
     "items": []
   },
   {
+    "listing": "/talks.html",
+    "items": []
+  },
+  {
     "listing": "/news.html",
     "items": [
       "/posts/2026/2026-12-16-UniLu_story/index.html",
+      "/posts/2026/2026-12-01-fenicsoft/index.html",
       "/posts/2026/RolfTarrach/index.html",
       "/posts/2026/2026-06-18-FEniCS2026/index.html",
       "/posts/2026/2026-05-05-CISM/index.html",
@@ -25,13 +30,10 @@
     ]
   },
   {
-    "listing": "/talks.html",
-    "items": []
-  },
-  {
     "listing": "/index.html",
     "items": [
       "/posts/2026/2026-12-16-UniLu_story/index.html",
+      "/posts/2026/2026-12-01-fenicsoft/index.html",
       "/posts/2026/RolfTarrach/index.html",
       "/posts/2026/2026-06-18-FEniCS2026/index.html",
       "/posts/2026/2026-05-05-CISM/index.html",
