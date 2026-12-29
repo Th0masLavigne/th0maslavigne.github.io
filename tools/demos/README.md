@@ -175,7 +175,8 @@ n'a pas de valeur physique.
   change pas la contrainte.
 
 **Recalculer** (environ 15 minutes) : `python3 1_prepare.py …/brain_simp.mesh`, puis la compilation et la commande écrites
-en tête de `2_growth.c`, puis `python3 3_render.py`.
+en tête de `2_growth.c`, puis `python3 3_render.py`. Ensuite `python3 4_dark.py` refait la version du mode sombre
+(`brain_growth-dark.mp4`) : seul le fond uni change.
 
 ---
 
