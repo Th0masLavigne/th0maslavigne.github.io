@@ -1,97 +1,156 @@
 ---
 title: "Software & Open Data"
 toc: false
-page-layout: full
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
 
-<!-- One `repo-card` per repository: copy a block (from ::: {.repo-card} to :::) to add one. -->
+<!-- One `repo-card` per repository: copy a block (from ::::: {.repo-card} to :::::) to add one.
+     Its picture: .contain = logo or drawing, .page = first page of the article, .cover = text on a blue cover -->
+
+::::::: {.stm-band .page-head}
+# Software & Open Data {.page-title}
 
 ::: {.page-intro}
 Codes, anonymised *in vivo* data (GDPR-compliant) and tutorials of my work which are publicly released.
 :::
 
-## {{< iconify fa6-solid:cubes >}} Library {.section-heading}
+:::::: {.feature}
+::::: {.feature-text}
+[Library]{.kick}
 
-:::::: {.repo-grid}
-::: {.repo-card .featured .reveal}
-#### {{< iconify ion:logo-github >}} fenicsoft — development lead (2025–)
+## fenicsoft — development lead (2025–)
+
 Finite element library for soft, biological and porous materials, built on `dolfin_mech` and FEniCS: compositional architecture (meshing, kinematics, materials, operators, problems, time integration), unit & integration tests (>95% coverage), Sphinx documentation, pre-commit (ruff, typing), Docker & Spack deployment, MPI compatibility. Developed at LMS (ANR ROSALY); the Git review workflow is also used to supervise interns.
 
 ::: {.btn-row}
-[{{< iconify ion:logo-github >}} fenicsoft on GitHub](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-primary .btn-sm}
+[fenicsoft on GitHub](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-primary .btn-sm}
 :::
-:::
-::::::
+:::::
 
-## {{< iconify fa6-solid:code-branch >}} Public repositories (author & maintainer) {.section-heading}
+::::: {.feature-pic}
+<!-- Film made by resources/images/software/microtissue_pillars.py (PyVista) from the fenicsoft results of
+     demos/applications/mostert2026_constraints: twelve pillars, then the cut to the core patch. Qualitative on purpose (article in preparation): no values, no time, displacements × 2.
+     Dark page: same name with -dark; still pictures: .jpg -->
+```{=html}
+<video src="resources/images/software/microtissue_pillars.mp4" data-dark="resources/images/software/microtissue_pillars-dark.mp4" poster="resources/images/software/microtissue_pillars.jpg" width="1280" height="720" autoplay loop muted playsinline preload="metadata" title="Click to pause or play" aria-label="Square gel held by twelve pillars: the cells contract and their tension rises, highest between the pillars. The two sides are then cut off: the strip left on four pillars narrows and the cells turn along it" onclick="this.paused ? this.play() : this.pause()" onloadedmetadata="if (matchMedia('(prefers-reduced-motion: reduce)').matches) { this.autoplay = false; this.pause(); }"></video>
+```
+
+::: {.film-scale}
+[Tension of the cells]{} [low]{} []{.bar} [high]{}
+:::
+
+::: {.pic-credit}
+Gel held by pillars, contracted by its cells, then cut to its central strip: computed with fenicsoft. The dark marks are some of the cells, drawn larger than in reality for visualisation only: after the cut, they turn along the strip. Qualitative view, displacements × 2. Set-up of the experiments of [Mostert et al., 2026](https://doi.org/10.1038/s42003-026-10121-2).
+:::
+:::::
+::::::
+:::::::
+
+:::::::: {.stm-wrap}
+## Public repositories (author & maintainer)
 
 :::::: {.repo-grid}
-::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} [FEniCSx_GMSH_tutorials]{.notranslate translate="no"}
+::::: {.repo-card}
+:::: {.pic .contain}
+![](resources/images/misc/fenics_logo.png){fig-alt="Logo of the FEniCS Project" data-dark="resources/images/misc/fenics_logo-dark.png"}
+
+::: {.pic-credit}
+Logo of the [FEniCS Project](https://fenicsproject.org).
+:::
+::::
+
+### [FEniCSx_GMSH_tutorials]{.notranslate translate="no"}
 Tutorials for installing and using FEniCSx and Gmsh: local installation, Docker, and Spack for HPC clusters.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials){.btn .btn-outline-primary .btn-sm}
 [Website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
 :::
-:::
+:::::
 
-::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} [Dolfinx_Porous_Media]{.notranslate translate="no"}
+::::: {.repo-card}
+:::: {.pic .page}
+![](resources/images/publications/tutos.png){fig-alt="First page of the article"}
+::::
+
+### [Dolfinx_Porous_Media]{.notranslate translate="no"}
 Single and bi-compartment poroelastic models of perfused soft tissues in FEniCSx (DOLFINx): companion code of the tutorial paper.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/Dolfinx_Porous_Media){.btn .btn-outline-primary .btn-sm}
-[Related article](publications.qmd#pub_fenics_2023){.btn .btn-outline-secondary .btn-sm}
+[Related article](publications.qmd#pub_fenics_2023){.btn .btn-outline-primary .btn-sm}
 :::
-:::
+:::::
 
-::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} [2-compartment-poromechanical-and-LDF-measurement]{.notranslate translate="no"}
+::::: {.repo-card}
+:::: {.pic .page}
+![](resources/images/publications/hierarch.png){fig-alt="First page of the article"}
+::::
+
+### [2-compartment-poromechanical-and-LDF-measurement]{.notranslate translate="no"}
 Bi-compartment poromechanical model of human skin micro-circulation, with anonymised Laser Doppler Flowmetry data.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement){.btn .btn-outline-primary .btn-sm}
-[Related article](publications.qmd#pub_skin_2025){.btn .btn-outline-secondary .btn-sm}
+[Related article](publications.qmd#pub_skin_2025){.btn .btn-outline-primary .btn-sm}
 :::
-:::
+:::::
 
-::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} [Skin_porous_modelling]{.notranslate translate="no"}
+::::: {.repo-card}
+:::: {.pic .page}
+![](resources/images/publications/besancon.png){fig-alt="First page of the article"}
+::::
+
+### [Skin_porous_modelling]{.notranslate translate="no"}
 Poromechanical model of *in vivo* human skin during extension tests.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/Skin_porous_modelling){.btn .btn-outline-primary .btn-sm}
-[Related article](publications.qmd#pub_strain_2024){.btn .btn-outline-secondary .btn-sm}
+[Related article](publications.qmd#pub_strain_2024){.btn .btn-outline-primary .btn-sm}
 :::
-:::
+:::::
 
-::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} [Porous_media_Generation]{.notranslate translate="no"}
+::::: {.repo-card}
+:::: {.pic .contain}
+![](resources/images/carousel/porous_flow_crop.png){fig-alt="Generated porous cylinder, then pressure and velocity of the fluid in its pores" data-dark="resources/images/carousel/porous_flow_crop-dark.png"}
+::::
+
+### [Porous_media_Generation]{.notranslate translate="no"}
 *In silico* generation of synthetic porous microstructures and permeability simulations.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/Porous_media_Generation){.btn .btn-outline-primary .btn-sm}
-[Related preprint](https://doi.org/10.48550/arXiv.2502.14518){.btn .btn-outline-secondary .btn-sm}
+[PhD thesis, Part V](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf#page=225){.btn .btn-outline-primary .btn-sm}
 :::
-:::
+:::::
 
-::: {.repo-card .reveal}
-#### {{< iconify ion:logo-github >}} Porous liquids
+::::: {.repo-card}
+:::: {.pic .contain}
+<!-- TODO: replace by the first page of the article once it is published (.pic .contain → .pic .page, and no data-dark) -->
+![](resources/images/publications/porous_liquid_provisional.png){fig-alt="Porous liquid in a T-shaped channel: the scaffold goes into the dead end while the liquid comes out" data-dark="resources/images/publications/porous_liquid_provisional-dark.png"}
+::::
+
+### Porous liquids
 Codes of *Mechanics of porous liquids with strain-dependent porosity*.
 
 ::: {.btn-row}
 [Repository](https://github.com/Th0masLavigne/mechanics_of_porous_liquids_with_strain-dependent_porosity){.btn .btn-outline-primary .btn-sm}
-[Related preprint](publications.qmd#pub_porous_liquid_2026){.btn .btn-outline-secondary .btn-sm}
+[Related preprint](publications.qmd#pub_porous_liquid_2026){.btn .btn-outline-primary .btn-sm}
 :::
-:::
+:::::
 ::::::
+::::::::
 
-## {{< iconify fa6-solid:handshake-angle >}} Contributions & HPC {.section-heading}
+:::::::: {.stm-band}
+## Contributions & HPC
 
+::: {.plain-list}
 -   **`dolfin_mech`** (M. Genet, LMS): MPI fixes, refactoring proposal, Sphinx documentation.
 -   **HPC deployments of FEniCSx:** MCIA regional cluster (Bordeaux), Cassiopée (Arts et Métiers) and AION (Uni.lu) — see the [news post](posts/2025/2025-20-11-HPC/index.qmd).
+:::
 
 ::: {.btn-row}
-[{{< iconify ion:logo-github >}} All my repositories](https://github.com/Th0masLavigne){.btn .btn-primary .btn-sm}
+[All my repositories](https://github.com/Th0masLavigne){.btn .btn-primary .btn-sm}
 :::
+::::::::

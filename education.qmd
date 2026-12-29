@@ -1,23 +1,32 @@
 ---
 title: "Positions, Education & Awards"
 toc: false
-page-layout: full
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
 
-<!-- Each entry is a `timeline-card`: copy one block (from ::::: to :::::) to add a new one.
+<!-- Each line is an `entry`: copy one block (from ::::: to :::::) to add a new one.
+     Left: date and logos (data-dark = version of the logo for the dark mode, made by tools/dark_pictures.py). Right: text.
      Styles: section 9 of resources/style_css_files/styles.css -->
 
-## {{< iconify fa-solid:flask >}} Research Positions {.section-heading}
+::::::: {.stm-band .page-head}
+# Positions, Education & Awards {.page-title}
+:::::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/lms-logo.png){fig-alt="LMS"}
-![](resources/images/logos/x.png){fig-alt="Polytechnique"}
-![](resources/images/logos/cnrs.png){fig-alt="CNRS"}
+:::::::: {.stm-wrap}
+## Research Positions
+
+::::: {.entry}
+::: {.entry-side .logos}
+[Dec 2025 – Nov 2027]{.when}
+
+![](resources/images/logos/lms-logo.png){fig-alt="LMS" data-dark="resources/images/logos/lms-logo-dark.png"}
+![](resources/images/logos/x.png){fig-alt="Polytechnique" data-dark="resources/images/logos/x-dark.png"}
+![](resources/images/logos/cnrs_logo.png){fig-alt="CNRS" data-dark="resources/images/logos/cnrs_logo-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### CNRS Post-Doctoral Researcher (ANR ROSALY)
-[[Dec 2025 – Nov 2027]{.badge} Laboratoire de Mécanique des Solides (LMS), CNRS UMR 7649, École polytechnique, Institut Polytechnique de Paris]{.timeline-meta}
+[Laboratoire de Mécanique des Solides (LMS), CNRS UMR 7649, École polytechnique, Institut Polytechnique de Paris]{.where}
 
 **Supervisor:** Jean-Marc Allain
 
@@ -29,15 +38,17 @@ page-layout: full
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/I2M_logo.png){fig-alt="I2M"}
-![](resources/images/logos/ub.png){fig-alt="Univ Bordeaux"}
-![](resources/images/logos/cnrs.png){fig-alt="CNRS"}
+::::: {.entry}
+::: {.entry-side .logos}
+[Sept 2025 – Nov 2025]{.when}
+
+![](resources/images/logos/I2M_logo.png){fig-alt="I2M" data-dark="resources/images/logos/I2M_logo-dark.png"}
+![](resources/images/logos/ub_logo.png){fig-alt="Univ Bordeaux" data-dark="resources/images/logos/ub_logo-dark.png"}
+![](resources/images/logos/cnrs_logo.png){fig-alt="CNRS" data-dark="resources/images/logos/cnrs_logo-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Post-Doctoral Researcher (ANR MATISSE)
-[[Sept 2025 – Nov 2025]{.badge} Univ. Bordeaux, CNRS, Bordeaux INP, I2M, UMR 5295]{.timeline-meta}
+[Univ. Bordeaux, CNRS, Bordeaux INP, I2M, UMR 5295]{.where}
 
 **Supervisor:** Giuseppe Sciumè
 
@@ -46,16 +57,18 @@ page-layout: full
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/FNR_LOGO_BIG.png){fig-alt="FNR"}
-![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Uni Lu"}
-![](resources/images/logos/Logo_couleur_RVB_EN.png){fig-alt="ENSAM"}
-![](resources/images/logos/I2M_logo.png){fig-alt="I2M"}
+::::: {.entry}
+::: {.entry-side .logos}
+[Sept 2022 – June 2025]{.when}
+
+![](resources/images/logos/FNR_LOGO_BIG.png){fig-alt="FNR" data-dark="resources/images/logos/FNR_LOGO_BIG-dark.png"}
+![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Uni Lu" data-dark="resources/images/logos/university-of-luxembourg-logo-dark.png"}
+![](resources/images/logos/Logo_couleur_RVB_EN.png){fig-alt="ENSAM" data-dark="resources/images/logos/Logo_couleur_RVB_EN-dark.png"}
+![](resources/images/logos/I2M_logo.png){fig-alt="I2M" data-dark="resources/images/logos/I2M_logo-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Doctoral Researcher (AFR-FNR Grant N°17013182)
-[[Sept 2022 – June 2025]{.badge} Legato Team (Univ. Luxembourg) / IBHGC (Arts et Métiers, Paris) / I2M (Univ. Bordeaux)]{.timeline-meta}
+[Legato Team (Univ. Luxembourg) / IBHGC (Arts et Métiers, Paris) / I2M (Univ. Bordeaux)]{.where}
 
 -   **Model development:** bi-compartment poromechanical framework (TCAT-based, finite strain) distinguishing interstitial fluid from blood flow to simulate mechanically induced ischaemia and reactive hyperaemia.
 -   **Experimental campaign:** gender-inclusive *in vivo* campaign on 11 volunteers combining controlled indentation and Laser Doppler Flowmetry (ethics RCB 2023-A00418-37), with IBHGC and LBTI.
@@ -66,15 +79,17 @@ page-layout: full
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Uni Lu"}
-![](resources/images/logos/ibhgc.png){fig-alt="IBHGC"}
-![](resources/images/logos/LOGOS_ENS-PARIS-SACLAY.png){fig-alt="ENS Paris-Saclay"}
+::::: {.entry}
+::: {.entry-side .logos}
+[2019 – 2022]{.when}
+
+![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Uni Lu" data-dark="resources/images/logos/university-of-luxembourg-logo-dark.png"}
+![](resources/images/logos/ibhgc.png){fig-alt="IBHGC" data-dark="resources/images/logos/ibhgc-dark.png"}
+![](resources/images/logos/LOGOS_ENS-PARIS-SACLAY.png){fig-alt="ENS Paris-Saclay" data-dark="resources/images/logos/LOGOS_ENS-PARIS-SACLAY-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Research Internships
-[[2019 – 2022]{.badge} Legato Team (Univ. Luxembourg), LMPS, IBHGC (Arts et Métiers) & LMT (ENS Paris-Saclay)]{.timeline-meta}
+[Legato Team (Univ. Luxembourg), LMPS, IBHGC (Arts et Métiers) & LMT (ENS Paris-Saclay)]{.where}
 
 -   **Legato Team & LMPS (Sept 2021 – Sept 2022, supervisor: Pr. S. Bordas):** surrogate modelling of breast tissue deformation with finite element-based Digital Volume Correlation for large deformations from CT scans; inverse finite element identification of material parameters and contact traction field, with an end-to-end pipeline (image processing, patient-specific meshing, inverse/forward hyperelasticity).
 -   **IBHGC (Sept 2020 – Aug 2021, supervisor: Dr. P.-Y. Rohan):** poromechanical framework for skeletal muscle under compression (consolidation theory), evaluated on porcine muscle confined compression tests; contributed to the supervisor's 2021 Société de Biomécanique Young Investigator Award.
@@ -82,31 +97,37 @@ page-layout: full
 -   **LMT (2019 – 2020, supervisor: F. Hild):** tomographic torsion tests on pantographic metamaterials and multiscale DVC — *J. Strain Analysis* Most Cited Paper Prize 2024.
 :::
 :::::
+::::::::
 
-## {{< iconify fa-solid:graduation-cap >}} Education {.section-heading}
+:::::::: {.stm-band}
+## Education
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
+::::: {.entry}
+::: {.entry-side}
+[May 2026]{.when}
+
 ![](resources/images/misc/cism.png){fig-alt="CISM"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### CISM-ECCOMAS Advanced School: *Parameter Identification Using Full-Field Data*
-[[May 2026]{.badge} International Centre for Mechanical Sciences (CISM), Udine, Italy — Coord.: S. Hartmann, F. Hild]{.timeline-meta}
+[International Centre for Mechanical Sciences (CISM), Udine, Italy — Coord.: S. Hartmann, F. Hild]{.where}
 
 Full-field measurements (DIC, Digital Volume Correlation, infrared thermography), integrated/FE-based correlation, finite element model updating and virtual fields method, Bayesian uncertainty quantification and identifiability.
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/FNR_LOGO_BIG.png){fig-alt="FNR"}
-![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Uni Lu"}
-![](resources/images/logos/Logo_couleur_RVB_EN.png){fig-alt="ENSAM"}
-![](resources/images/logos/I2M_logo.png){fig-alt="I2M"}
+::::: {.entry}
+::: {.entry-side .logos}
+[Sept 2022 – June 2025]{.when}
+
+![](resources/images/logos/FNR_LOGO_BIG.png){fig-alt="FNR" data-dark="resources/images/logos/FNR_LOGO_BIG-dark.png"}
+![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Uni Lu" data-dark="resources/images/logos/university-of-luxembourg-logo-dark.png"}
+![](resources/images/logos/Logo_couleur_RVB_EN.png){fig-alt="ENSAM" data-dark="resources/images/logos/Logo_couleur_RVB_EN-dark.png"}
+![](resources/images/logos/I2M_logo.png){fig-alt="I2M" data-dark="resources/images/logos/I2M_logo-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Cotutelle PhD in Engineering Sciences (Biomechanics)
-[[Sept 2022 – June 2025]{.badge} ENSAM Paris (IBHGC, France) & Université du Luxembourg (DSSE), with I2M (Univ. Bordeaux, France)]{.timeline-meta}
+[ENSAM Paris (IBHGC, France) & Université du Luxembourg (DSSE), with I2M (Univ. Bordeaux, France)]{.where}
 
 -   **Thesis:** *Biomechanical Response of Human Skin: A Hierarchical Porous Media Framework* (*Réponse biomécanique de la peau humaine : une approche multi-compartiment des milieux poreux*). **Defended on 24 June 2025.**
 -   **Degrees:** Docteur en Sciences pour l'Ingénieur (ENSAM) and Docteur en Sciences de l'Ingénieur (Univ. Luxembourg).
@@ -115,20 +136,22 @@ Full-field measurements (DIC, Digital Volume Correlation, infrared thermography)
 -   **Awards:** Rolf Tarrach Prize 2026; Excellent Thesis Award 2025 (Uni.lu); unanimously proposed by the committee for the Prix Pierre Bézier (Arts et Métiers).
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:book >}} Read the manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify academicons:hal >}} HAL (tel-05351779)](https://hal.science/tel-05351779v1){.btn .btn-outline-primary .btn-sm .notranslate translate="no"}
+[Read the manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
+[HAL (tel-05351779)](https://hal.science/tel-05351779v1){.btn .btn-outline-primary .btn-sm .notranslate translate="no"}
 :::
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/LOGOS_ENS-PARIS-SACLAY.png){fig-alt="ENS Paris-Saclay"}
-![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Univ Lu"}
+::::: {.entry}
+::: {.entry-side .logos}
+[Sept 2021 – Sept 2022]{.when}
+
+![](resources/images/logos/LOGOS_ENS-PARIS-SACLAY.png){fig-alt="ENS Paris-Saclay" data-dark="resources/images/logos/LOGOS_ENS-PARIS-SACLAY-dark.png"}
+![](resources/images/logos/university-of-luxembourg-logo.png){fig-alt="Univ Lu" data-dark="resources/images/logos/university-of-luxembourg-logo-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Pre-Doctoral Research Year (ARPE — ENS International Mobility)
-[[Sept 2021 – Sept 2022]{.badge} Legato Team (Univ. Luxembourg) & École Normale Supérieure (ENS) Paris-Saclay]{.timeline-meta}
+[Legato Team (Univ. Luxembourg) & École Normale Supérieure (ENS) Paris-Saclay]{.where}
 
 **Supervisors:** J. Lengiewicz, S. P-A. Bordas, A. Mazier, S. Deshpande
 
@@ -136,14 +159,16 @@ One-year research fellowship on the surrogate modelling of breast tissue deforma
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/Logo_couleur_RVB_EN.png){fig-alt="ENSAM"}
-![](resources/images/logos/LOGO_BME.png){fig-alt="BME Paris"}
+::::: {.entry}
+::: {.entry-side .logos}
+[2020 – 2021]{.when}
+
+![](resources/images/logos/Logo_couleur_RVB_EN.png){fig-alt="ENSAM" data-dark="resources/images/logos/Logo_couleur_RVB_EN-dark.png"}
+![](resources/images/logos/LOGO_BME.png){fig-alt="BME Paris" data-dark="resources/images/logos/LOGO_BME-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Master of Science in Biomechanics (BME Paris)
-[[2020 – 2021]{.badge} École Nationale Supérieure des Arts et Métiers (ENSAM), Paris]{.timeline-meta}
+[École Nationale Supérieure des Arts et Métiers (ENSAM), Paris]{.where}
 
 **Supervisors:** P-Y. Rohan, G. Sciumè, H. Pillet (at IBHGC, Paris)
 
@@ -154,72 +179,84 @@ One-year research fellowship on the surrogate modelling of breast tissue deforma
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/LOGOS_ENS-PARIS-SACLAY.png){fig-alt="ENS Paris-Saclay"}
+::::: {.entry}
+::: {.entry-side .logos}
+[2018 – 2020]{.when}
+
+![](resources/images/logos/LOGOS_ENS-PARIS-SACLAY.png){fig-alt="ENS Paris-Saclay" data-dark="resources/images/logos/LOGOS_ENS-PARIS-SACLAY-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Master 1 & Bachelor's in Mechanical Engineering Sciences
-[[2018 – 2020]{.badge} École Normale Supérieure (ENS) Paris-Saclay — *Normalien* (civil servant trainee)]{.timeline-meta}
+[École Normale Supérieure (ENS) Paris-Saclay — *Normalien* (civil servant trainee)]{.where}
 
 -   **Master 1 (MIP — Mechanical Sciences & Manufacturing):** Ranked **1st out of 18 students**. Thesis focused on a numerical dummy for impact and concussion risk in rugby (IBHGC, Supervisors: S. Laporte, B. Sandoz).
 -   **Bachelor's Degree (SAPHIRE):** High honours, **12th out of 70 students**. Thesis focused on the Poynting Effect of 3D printed metal pantographs using in situ experiments and DVC (LMPS, Supervisor: F. Hild).
 :::
 :::::
 
-::::: {.timeline-card .reveal}
-::: {.timeline-logo-zone}
-![](resources/images/logos/LOGO_HOCHE.png){fig-alt="Lycée Hoche"}
+::::: {.entry}
+::: {.entry-side .logos}
+[2016 – 2018]{.when}
+
+![](resources/images/logos/LOGO_HOCHE.png){fig-alt="Lycée Hoche" data-dark="resources/images/logos/LOGO_HOCHE-dark.png"}
 :::
-::: {.timeline-content}
+::: {.entry-main}
 ### Classes Préparatoires aux Grandes Écoles (PCSI/PSI*)
-[[2016 – 2018]{.badge} Lycée Hoche, Versailles]{.timeline-meta}
+[Lycée Hoche, Versailles]{.where}
 
 Intensive two-year academic programme in advanced mathematics, physics, and engineering sciences. Rigorous preparation for the highly competitive national entrance exams to the French Grandes Écoles (leading to admission at ENS Paris-Saclay).
 
-[*Prior to this: General Baccalauréat in Engineering Sciences (High Honours) at Lycée Emilie de Breteuil (June 2016).*]{.timeline-note}
+*Prior to this: General Baccalauréat in Engineering Sciences (High Honours) at Lycée Emilie de Breteuil (June 2016).*
 :::
 :::::
+::::::::
 
-## {{< iconify fa6-solid:trophy >}} Fellowships & Awards {.section-heading}
+:::::::: {.stm-wrap}
+## Fellowships & Awards
 
-<!-- One line per award: [YEAR]{.year} **Name** — details -->
-::: {.awards-list .reveal}
+<!-- Fellowships first, then awards. One line each: [YEAR]{.year} **Name** — details -->
+::: {.awards-list}
+-   [2022]{.year} **AFR-FNR Doctoral Fellowship** N°17013182
+-   [2022]{.year} Contrat Doctoral Spécifique Normalien (**CDSN**, ENS) — declined in favour of the AFR-FNR
+:::
+
+::: {.awards-list}
 -   [2026]{.year} **Rolf Tarrach Prize** — Les Amis de l'Université du Luxembourg (best doctoral thesis of the year, all faculties combined). [Read the news](posts/2026/RolfTarrach/index.qmd)
 -   [2026]{.year} **Prix Pierre Bézier candidate** — thesis unanimously proposed by the PhD committee (Arts et Métiers)
 -   [2025]{.year} **Excellent Thesis Award**, University of Luxembourg — best 10% of doctoral theses of the Faculty of Science, Technology and Medicine. [Read the news](posts/2025/2025-10-12-ETA/index.qmd)
 -   [2025]{.year} **PhD Graduation Talk**, University of Luxembourg — one of 5 graduates selected to give a pitch at the PhD graduation ceremony
 -   [2024]{.year} **Best Poster Award** (2nd place), PhD Day, Luxembourg
 -   [2024]{.year} **Most Cited Paper**, *Journal of Strain Analysis* (2020 paper on pantographic metamaterials). [Read the news](posts/2024/2024-02-06-Most_Cited/index.qmd)
--   [2022]{.year} **AFR-FNR Doctoral Fellowship** N°17013182
--   [2022]{.year} Contrat Doctoral Spécifique Normalien (**CDSN**, ENS) — declined in favour of the AFR-FNR
 :::
+::::::::
 
-## {{< iconify fa6-solid:screwdriver-wrench >}} Skills & Languages {.section-heading}
+:::::::: {.stm-band}
+## Skills & Languages
 
-:::::: {.skills-grid .reveal}
-::: {.skill-card}
-#### Numerical mechanics
+:::::: {.topics}
+::: {.topic}
+### Numerical mechanics
 FEniCS/FEniCSx, `dolfin_mech`, Gmsh, deal.II (user), Cast3M, Abaqus, Mathematica (AceFEM/AceGEN)
 :::
-::: {.skill-card}
-#### Software engineering
+::: {.topic}
+### Software engineering
 Python (advanced), Matlab, C++ (basic); Git workflows & code review, pytest, CI/CD, pre-commit (ruff), Sphinx; Docker, Spack; MPI; HPC deployment (Cassiopée, AION, MCIA)
 :::
-::: {.skill-card}
-#### Specialised methods
+::: {.topic}
+### Specialised methods
 Poromechanics (multi-compartment, finite strain), inverse identification, Digital Volume Correlation (DVC), medical image processing (Slicer3D), *in vivo* testing (indentation, extension, Laser Doppler Flowmetry)
 :::
-::: {.skill-card}
-#### Other tools
+::: {.topic}
+### Other tools
 CATIA, SolidWorks, LaTeX
 :::
-::: {.skill-card}
-#### Languages
+::: {.topic}
+### Languages
 French (native), English (CAE C1), Spanish (basic)
 :::
-::: {.skill-card}
-#### Personal interests
+::: {.topic}
+### Personal interests
 Cycling · Scuba diving (3rd level national licence) · Skiing · Guitar · Photography
 :::
 ::::::
+::::::::

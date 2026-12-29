@@ -3,7 +3,9 @@
 #
 #   id        : unique name, also a direct link: publications.html#<id>
 #   year      : 2026
-#   title     : "My title"  — start with "[PREPRINT]", "[SUBMITTED]"… to show a red label
+#   date      : "2026-12-19", date of acceptance or publication: the home page shows the latest two articles.
+#               Without it, the article comes after the dated ones of the same year
+#   title     : "My title"  — start with "[Preprint]", "[Submitted]"… to show a red label
 #   authors   : "T. Lavigne, A. Author, …"  — put a family name of several words in braces
 #               (M. {Abbad Andaloussi}): needed by BibTeX, not shown on the page
 #   journal   : journal name (or "arXiv Preprint", "Submitted"…)
@@ -15,7 +17,8 @@
 #   pdf       : link to a PDF on this site (optional, adds a PDF button)
 #   image     : first page picture, e.g. resources/images/publications/<file>.png
 #               (optional: a coloured cover is generated otherwise)
-#   home      : short name shown in the "Papers" line of the home page (optional; no field, not shown there)
+#   image-alt : description of the picture, only when it is not a first page
+#   image-dark: version of the picture for the dark mode, only for a drawing (then shown whole)
 #
 # The search box, the project pages (?search=Skin) and the year tabs all
 # work from these fields: put the project word (Skin, Brain, Hydrogel…)
@@ -23,9 +26,12 @@
 # =====================================================================
 
 - id: "pub_porous_liquid_2026"
-  home: "Porous liquids"
+  image: "resources/images/publications/porous_liquid_provisional.png"   # TODO: first page of the article once it is published, then remove the two lines below
+  image-dark: "resources/images/publications/porous_liquid_provisional-dark.png"
+  image-alt: "Porous liquid in a T-shaped channel: the scaffold goes into the dead end while the liquid comes out"
   year: 2026
-  title: "[ACCEPTED 19-12] Mechanics of porous liquids with strain-dependent porosity"
+  date: "2026-12-19"
+  title: "[Accepted] Mechanics of porous liquids with strain-dependent porosity"
   authors: "G. Sciumè, T. Lavigne, W. G. Gray"
   journal: "Int. J. Multiphase Flow (SSRN preprint)"
   journal-full: "International Journal of Multiphase Flow"
@@ -34,7 +40,6 @@
   abstract: "The field of porous liquids (PLs) has introduced materials that combine fluidity with permanent, intrinsic porosity, offering significant potential in several engineering applications such as gas separation and catalysis. Current PL models assume a non-deforming porous architecture. This work broadens the concept to adaptive or dynamic porous liquids where internal porosity evolves dynamically under flow and deformation. To address this, we propose a physics-based, bi-phasic mathematical model founded on Biot's poroelasticity, extended for a fluid-like porous scaffold using background provided by the Thermodynamically Constrained Averaging Theory (TCAT). This framework explicitly couples the liquid scaffold deformation and interstitial fluid flow, providing a mechanistic explanation for the emergent apparent viscoelastic rheology. Two illustrative applications are presented. In the first one the model demonstrates formal consistency by recovering the classical response of a poroelastic solid in a one-dimensional consolidation case. In the second application the numerical simulation of flow in a bifurcated channel reveal a unique capacity for transient infiltration into dead-end microchannels driven by coupled pressure redistribution and dynamic porosity changes. This work establishes a unified poromechanical formulation for PLs, bridging the gap between molecular porous liquids and dynamic soft porous materials, and offering new insights into how microscale phase redistribution governs the macroscopic rheological behavior of the liquid."
 
 - id: "pub_two_phase_2024"
-  home: "Two-phase flow"
   year: 2026
   title: "A mathematical model for two-phase flow in confined environments: numerical solution and validation"
   authors: "G. Sciumè, Haohong Pi, Abdelaziz Omari, Thomas Lavigne"
@@ -159,7 +164,6 @@
   image: "resources/images/publications/jsa.png"
 
 - id: "pub_glioblastoma_2025"
-  home: "Glioblastoma"
   year: 2026
   title: "Non-invasive mapping of glioblastoma mass effect using digital volume correlation combined with MRI: Proof-of-concept"
   authors: "Meryem {Abbad Andaloussi}, M. {Lontsie Zanmene}, Thomas Lavigne, V. Lubrano, Stéphane Urcun, François Hild, Stéphane P.A. Bordas"
@@ -184,7 +188,7 @@
 
 - id: "pub_kerachni_scipedia_2024"
   year: 2024
-  title: "[CONF PROCEEDINGS] MRI-based computational modeling of human cortical folding"
+  title: "[Conf proceedings] MRI-based computational modeling of human cortical folding"
   authors: "A. Kerachni, Thomas Lavigne, S. Urcun, M. Alenya, O. Camara, J. Lefèvre, F. Rousseau"
   journal: "ECCOMAS Congress 2024 (Scipedia)"
   doi: "10.23967/eccomas.2024.168"
@@ -195,7 +199,7 @@
 
 - id: "pub_kerachni_submitted_2025"
   year: 2026
-  title: "[UNDER REVIEW] Open-source MRI-informed computational model of human cortical folding"
+  title: "[Under review] Open-source MRI-informed computational model of human cortical folding"
   authors: "A. Kerachni, Thomas Lavigne, S. Urcun, M. Alenya, O. Camara, J. Lefèvre, F. Rousseau"
   journal: "Submitted to Journal of Biomechanics"
   doi: "10.48550/arXiv.2607.08534"
@@ -204,7 +208,7 @@
 
 - id: "pub_phd_thesis_2025"
   year: 2025
-  title: "[PhD THESIS] Biomechanical response of human skin: a hierarchical porous media framework"
+  title: "[PhD thesis] Biomechanical response of human skin: a hierarchical porous media framework"
   authors: "Thomas Lavigne"
   journal: "PhD thesis, Arts et Métiers / Université du Luxembourg"
   doi: ""
@@ -214,7 +218,6 @@
 
 
 - id: "pub_pi_2026"
-  home: "Micromodel drainage"
   year: 2026
   title: "Domain-scale transferability and hydraulic–spatial consistency of pore-scale simulations of immiscible drainage in a water-wet porous micromodel"
   authors: "Haohong Pi, Giuseppe Sciumè, Shaolin Liu, Abdelaziz Omari, Thomas Lavigne"

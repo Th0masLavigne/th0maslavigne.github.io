@@ -4,6 +4,10 @@
 #   title      : slide title (mandatory)
 #   image      : picture path from the site root (mandatory).
 #                Landscape pictures ≥ 1200 px wide work best.
+#                A photo fills the slide. A drawing is best without its background, in the upper half of a
+#                1600 x 1000 picture (…-cut.webp, made by tools/dark_pictures.py, list SLIDES): the slide
+#                gives the same background to all of them, in the light and in the dark mode.
+#   image-dark : another picture for the dark mode (optional)
 #   text       : one short sentence (Markdown allowed, hidden on phones)
 #   chip       : small red label above the title (optional)
 #   link       : page opened by the picture and by the link under the text (optional)
@@ -11,6 +15,7 @@
 #   fit        : "cover"   → fills the frame, edges may be cropped (default)
 #                "contain" → whole picture visible on a blurred background
 #                            (use it for diagrams and square pictures)
+#                "drawing" → whole picture on the background of the slide, for a picture without background (…-cut.webp)
 #   position   : which part stays visible with fit: cover, e.g. "50% 70%"
 #                (horizontal% vertical%), default "50% 50%"
 #   credit     : source of the picture, shown in the corner
@@ -19,16 +24,18 @@
 
 
 - title: "Collagen Gels Pulled by Their Cells"
-  image: "resources/images/carousel/rosaly_hydrogel.jpg"
-  alt: "Collagen gel held by round pillars: red cells pull on the fibres, the most stretched ones are orange"
+  image: "resources/images/carousel/microtissue_cut.webp"
+  fit: "drawing"
+  alt: "Gel on pillars, just after its two sides are cut off: the colour shows the tension of the cells, the dark spindles are cells"
   chip: "ANR ROSALY · Post-doc"
   text: "How cells deform a collagen hydrogel, to understand aneurysms."
   link: "projects.html#rosaly"
   link-text: "Discover the project"
-  credit: "Simplified simulation made for this site"
+  credit: "Computed with fenicsoft"   # picture made by resources/images/software/microtissue_pillars.py
 
 - title: "From Images to Material Properties"
-  image: "resources/images/carousel/dvc_inverse_fe.jpg"
+  image: "resources/images/carousel/dvc_inverse_fe-cut.webp"
+  fit: "drawing"
   alt: "CT scan of a breast sample, mesh with its different tissues, and displacement field measured by Digital Volume Correlation"
   chip: "DVC & inverse finite elements"
   text: "Measuring large deformations, then finding stiffness and contact forces."
@@ -38,7 +45,8 @@
 
 
 - title: "An Interactive Course in Continuum Mechanics"
-  image: "resources/images/carousel/course_mecencli.jpg"
+  image: "resources/images/carousel/course_mecencli-cut.webp"
+  fit: "drawing"
   alt: "Figures of the course: stress map in the wall of a pressurised artery, a small cube of tissue, and the nine terms of the stress matrix"
   chip: "Teaching · École polytechnique"
   text: "Stress and deformation in living tissues, with interactive figures."
@@ -47,14 +55,14 @@
   credit: "Figures of the course"
 
 - title: "Soft Matter & Numerical Methods"
-  image: "resources/images/carousel/soft_matter_methods.jpg"
+  image: "resources/images/carousel/soft_matter_methods-cut.webp"
+  fit: "drawing"
   alt: "Pipeline from poroviscoelastic microstructure to OCT imaging, digital volume correlation and 3D traction force microscopy"
-  fit: "contain"
   chip: "LMS · Soft Tissue Biomechanics"
   text: "Poroviscoelasticity, OCT-based DVC and 3D traction force microscopy, implemented in the open-source fenicsoft package."
   link: "https://softtissuemechanix.github.io/research.html#others"
   link-text: "See the group's research"
-  credit: "Illustration: LMS, Soft Tissue Biomechanics group"
+  credit: "Illustration generated with AI"
 
 
 - title: "PhD Graphical Abstract"
@@ -67,12 +75,13 @@
   credit: "Illustration generated with AI"
 
 - title: "Synthetic Porous Microstructures"
-  image: "resources/images/carousel/porous_flow.jpg"
+  image: "resources/images/carousel/porous_flow-cut.webp"
+  fit: "drawing"
   alt: "Generated porous cylinder, then pressure and velocity of the fluid in its pores"
   chip: "Poromechanics"
   text: "Generated and meshed automatically to compute their permeability."
   link: "software.html#porous_media_generation"
   link-text: "Get the code"
-  credit: "Lavigne et al., arXiv 2502.14518"
+  credit: "Lavigne, PhD thesis, 2025"
 
 

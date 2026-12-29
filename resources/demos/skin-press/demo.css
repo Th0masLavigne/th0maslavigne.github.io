@@ -4,7 +4,7 @@
    resources/templates/projects.ejs (field `demo` of projects/projects.yml).
    ===================================================================== */
 .skin-demo {
-  --d-bg: var(--stm-surface); --d-air: #0b2566; --d-label: #e6edfa;
+  --d-bg: var(--stm-surface); --d-air: var(--stm-figure); --d-label: #e6edfa;
   --d-pale: #f7ebdf; --d-rest: #eeb0a6; --d-flush: #de6a64; --d-epi: #c98374;
   --d-vessel: #a51f34; --d-cell: #ff9a86; --d-bone: #efe6d2; --d-boneink: #4a4130;
   --d-ink: var(--stm-strong); --d-muted: #5b6783; --d-band: #e1eaf6; --d-curve: #c8452c; --d-fluid: #2473c8; --d-tint: #5ea4e6; --d-push: #0b2f7a;
@@ -13,7 +13,7 @@
   border: 1px solid var(--stm-border); border-radius: var(--stm-radius); box-shadow: var(--stm-shadow);
 }
 body.quarto-dark .skin-demo {
-  --d-air: #0a0f1d; --d-pale: #e9dccf; --d-rest: #cf8f87; --d-flush: #c9524f; --d-epi: #a4675c;
+  --d-pale: #e9dccf; --d-rest: #cf8f87; --d-flush: #c9524f; --d-epi: #a4675c;
   --d-vessel: #8e1a2d; --d-cell: #ff917d; --d-bone: #c9bfa9; --d-muted: #a3b0cb; --d-band: #2a3553; --d-curve: #ee8f76; --d-fluid: #4f9df0; --d-tint: #4a8fd8; --d-push: #0b2f7a;
 }
 .skin-demo canvas { display: block; width: 100%; }

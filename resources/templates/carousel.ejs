@@ -8,9 +8,9 @@
 <div class="stm-carousel" data-interval="6000" role="region" aria-roledescription="carousel" aria-label="Research highlights">
 <div class="stm-slides">
 <% for (const s of items) { const contain = s.fit === 'contain'; %>
-<div class="stm-slide<%= contain ? ' fit-contain' : '' %>">
+<div class="stm-slide<%= contain ? ' fit-contain' : s.fit === 'drawing' ? ' fit-drawing' : '' %>">
 <% if (contain) { %><img class="stm-slide-bg" src="<%- s.image %>" alt="" aria-hidden="true" loading="lazy"><% } %>
-<% if (s.link) { %><a class="stm-slide-link" href="<%- s.link %>" tabindex="-1" aria-hidden="true"><% } %><img class="stm-slide-main" src="<%- s.image %>" alt="<%- s.alt || '' %>" loading="lazy"<% if (s.position) { %> style="object-position: <%- s.position %>"<% } %>><% if (s.link) { %></a><% } %>
+<% if (s.link) { %><a class="stm-slide-link" href="<%- s.link %>" tabindex="-1" aria-hidden="true"><% } %><img class="stm-slide-main" src="<%- s.image %>"<% if (s['image-dark']) { %> data-dark="<%- s['image-dark'] %>"<% } %> alt="<%- s.alt || '' %>" loading="lazy"<% if (s.position) { %> style="object-position: <%- s.position %>"<% } %>><% if (s.link) { %></a><% } %>
 <% if (s.credit) { %><span class="stm-credit"><%- s.credit %></span><% } %>
 <div class="stm-caption">
 <% if (s.chip) { %><span class="stm-chip"><%- s.chip %></span><% } %>

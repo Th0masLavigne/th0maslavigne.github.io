@@ -1,22 +1,33 @@
 ---
 title: "Teaching & Supervision"
 toc: false
-page-layout: full
+title-block-style: none   # the title is written in the blue strip, see styles.css (section 4)
+page-layout: custom
 ---
 
-<!-- Each entry is a `teaching-card`: copy one block (from ::::: to :::::) to add a new one.
-     The `card-media` part (picture) is optional. Styles: section 9 of resources/style_css_files/styles.css -->
+<!-- Each line is an `entry`: copy one block (from ::::: to :::::) to add a new one.
+     Left: date and picture (add .whole for a cover or a drawing that must stay whole). Right: text.
+     Styles: section 9 of resources/style_css_files/styles.css -->
+
+::::::: {.stm-band .page-head}
+# Teaching & Supervision {.page-title}
 
 ::: {.page-intro}
 My teaching project covers continuum mechanics, the finite element method and biomechanics, with a pedagogy based on numerical simulation and open resources.
 :::
+:::::::
 
-## {{< iconify fa-solid:users >}} Student Supervision {.section-heading}
+:::::::: {.stm-wrap}
+## Student Supervision
 
-::::: {.teaching-card .reveal}
-::: {.card-text}
+::::: {.entry}
+:::: {.entry-side}
+[2024 – present]{.when}
+
+::::
+::: {.entry-main}
 ### Research & Computational Mentorship
-[LMS (École polytechnique, CNRS) & I2M (Univ. Bordeaux) | 2024 – present]{.card-subtitle}
+[LMS (École polytechnique, CNRS) & I2M (Univ. Bordeaux)]{.where}
 
 -   **Lohitz Martinez De Marañon (L3, LMS, 2026):** computational modelling of an indented hydrogel — meshing and hyperelastic parameter identification compared with hydrogel indentation tests.
 -   **Gaspard Deremble (L3, École polytechnique Bachelor, LMS, 2025–26):** computational modelling of the cornea — advanced meshing and hyperelastic parameter gradient compared with corneal inflation tests.
@@ -26,32 +37,45 @@ My teaching project covers continuum mechanics, the finite element method and bi
 -   Training of students in collaborative development (Git issues/branches, code review, testing, documentation).
 :::
 :::::
+::::::::
 
-## {{< iconify fa-solid:chalkboard-user >}} University Teaching {.section-heading}
+:::::::: {.stm-band}
+## University Teaching
 
-::::: {.teaching-card .reveal}
-::: {.card-text}
+::::: {.entry}
+:::: {.entry-side}
+[January 2027]{.when}
+
+![](resources/images/places/polytechnique.jpg){fig-alt="Main building of École polytechnique behind the lake"}
+
+::: {.pic-credit}
+Photo: [© École polytechnique – J. Barande](https://www.polytechnique.edu/ecole/presentation-de-lecole-polytechnique), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), cropped.
+:::
+::::
+::: {.entry-main}
 ### Lecturer & Teaching Assistant — Biomechanics
-[École polytechnique — MECENCLI programme | January 2027]{.card-subtitle}
+[École polytechnique — MECENCLI programme]{.where}
 
 -   **Biomechanics:** *Basis of continuum mechanics for the clinical track*.
 
 Interactive course notes (in French and English): stresses, strains, boundary conditions and constitutive laws of soft tissues, with figures where students pull on the arrows and watch the terms of the matrices react, colour maps of stress fields, interactive problem sets and lecture slides.
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:shapes >}} Interactive course notes (FR)](teaching/mecencli/index.qmd){.btn .btn-primary .btn-sm}
-[{{< iconify fa6-solid:language >}} English version](teaching/mecencli/en/index.qmd){.btn .btn-outline-primary .btn-sm}
+[Interactive course notes (FR)](teaching/mecencli/index.qmd){.btn .btn-primary .btn-sm}
+[English version](teaching/mecencli/en/index.qmd){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
 
-::::: {.teaching-card .reveal}
-::: {.card-media}
+::::: {.entry}
+:::: {.entry-side}
+[2022 – 2025]{.when}
+
 ![](resources/images/places/ensam.jpg){fig-alt="ENSAM Paris"}
-:::
-::: {.card-text}
+::::
+::: {.entry-main}
 ### Part-time Lecturer & Teaching Assistant (*vacataire*)
-[Arts et Métiers, Paris campus | 2022 – 2025]{.card-subtitle}
+[Arts et Métiers, Paris campus]{.where}
 
 **88 h** (TD-equivalent) of lectures, tutorials and assessments across three levels, for the apprenticeship engineering track, the Mechanics M1, the national Master *Ingénierie de la santé* and the Biomechanics track (BME Paris).
 
@@ -60,67 +84,84 @@ Interactive course notes (in French and English): stresses, strains, boundary co
 -   **M2:** Dynamics, experimental methods, anatomy of the musculo-skeletal system, mechanical behaviour of biological tissues, mechanics of complex materials, mathematics for engineering
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:file-lines >}} Detailed teaching record in my CV](resources/documents/cv/thomas_lavigne_cv_2.pdf){.btn .btn-outline-primary .btn-sm}
+[Detailed teaching record in my CV](resources/documents/cv/thomas_lavigne_cv_2.pdf){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
 
-::::: {.teaching-card .reveal}
-::: {.card-media}
+::::: {.entry}
+:::: {.entry-side}
+[2019 – 2020]{.when}
+
 ![](resources/images/places/ens.jpg){fig-alt="ENS Paris-Saclay"}
-:::
-::: {.card-text}
+::::
+::: {.entry-main}
 ### Academic Tutor
-[École Normale Supérieure (ENS) Paris-Saclay | 2019 – 2020]{.card-subtitle}
+[École Normale Supérieure (ENS) Paris-Saclay]{.where}
 
 Provided dedicated, tutored sessions for M1 students requiring additional academic support.
 
 -   **Subjects covered:** Physics, Mathematics, Mechanics, Practical Works, and Reporting methods.
 :::
 :::::
+::::::::
 
-## {{< iconify fa-solid:book-open-reader >}} Preparatory Classes & Publications {.section-heading}
+:::::::: {.stm-wrap}
+## Preparatory Classes & Publications
 
-::::: {.teaching-card .reveal}
-::: {.card-media .contain}
+::::: {.entry}
+:::: {.entry-side .whole}
+[2026]{.when}
+
 ![](resources/images/livre_prepa.jpg){fig-alt="Physics Prep Book"}
+
+::: {.pic-credit}
+Cover: © Éditions Ellipses.
 :::
-::: {.card-text}
+::::
+::: {.entry-main}
 ### Textbook Co-Author
-[Éditions Ellipses | Physique-chimie PSI-PSI* | 2026]{.card-subtitle}
+[Éditions Ellipses | Physique-chimie PSI-PSI*]{.where}
 
 Co-authored the physics preparatory book *Oraux corrigés et commentés de Physique-Chimie PSI/PSI\** (Ellipses, 2026) for undergraduate students (Classes Préparatoires aux Grandes Écoles).
 
 The book provides physics problems, detailed corrections, and methodological comments to help students prepare for highly competitive entrance exams to prestigious French "Grandes Écoles" (X, ENS, CentraleSupélec, Mines-Ponts).
 
-::: {.pic-credit}
-Cover: © Éditions Ellipses.
-:::
-
 ::: {.btn-row}
-[View the book {{< iconify fa-solid:arrow-right >}}](https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche){.btn .btn-outline-primary .btn-sm}
+[View the book](https://www.editions-ellipses.fr/accueil/16845-31310-oraux-corriges-et-commentes-de-physique-chimie-psi-2e-edition-9782340111981.html#/1-format_disponible-broche){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
 
-::::: {.teaching-card .reveal}
-::: {.card-media}
+::::: {.entry}
+:::: {.entry-side}
+[2018 – 2020]{.when}
+
 ![](resources/images/places/hoche.jpg){fig-alt="Lycée Hoche"}
-:::
-::: {.card-text}
+::::
+::: {.entry-main}
 ### Oral Examiner (Khôlleur)
-[Lycée Hoche, Versailles | 2018 – 2020]{.card-subtitle}
+[Lycée Hoche, Versailles]{.where}
 
 Conducted weekly oral examinations in Physics, Chemistry, and Engineering Sciences for *classes préparatoires* PCSI/PSI* students. Evaluated and guided students preparing for competitive national engineering entrance exams.
 :::
 :::::
+::::::::
 
-## {{< iconify fa-solid:laptop-code >}} Training in Numerical Tools {.section-heading}
+:::::::: {.stm-band}
+## Training in Numerical Tools
 
-::::: {.teaching-card .reveal}
-::: {.card-text}
+::::: {.entry}
+:::: {.entry-side .whole}
+![](resources/images/misc/fenics_logo.png){fig-alt="Logo of the FEniCS Project" data-dark="resources/images/misc/fenics_logo-dark.png"}
+
+::: {.pic-credit}
+Logo of the [FEniCS Project](https://fenicsproject.org).
+:::
+::::
+::: {.entry-main}
 ### FEniCSx & GMSH Open-Source Tutorials and Trainings
-[Online tutorials (v0.9.0, v0.10.0 in progress) | I2M Bordeaux 2024 | LMS 2026]{.card-subtitle}
+[Online tutorials (v0.9.0, v0.10.0 in progress) | I2M Bordeaux 2024 | LMS 2026]{.where}
 
 Designed comprehensive open-source Jupyter notebooks and tutorials teaching the use of **FEniCSx** and **GMSH** for finite element modelling. The course covers local installation, Docker deployment, and using Spack for High-Performance Computing (HPC) environments.
 
@@ -128,8 +169,9 @@ Designed comprehensive open-source Jupyter notebooks and tutorials teaching the 
 -   Co-animator of the **Git Training** workshop (LMS, 2026).
 
 ::: {.btn-row}
-[{{< iconify fa-solid:globe >}} Tutorial website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
-[{{< iconify ion:logo-github >}} GitHub repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git){.btn .btn-outline-primary .btn-sm}
+[Tutorial website](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
+[GitHub repository](https://github.com/Th0masLavigne/FEniCSx_GMSH_tutorials.git){.btn .btn-outline-primary .btn-sm}
 :::
 :::
 :::::
+::::::::

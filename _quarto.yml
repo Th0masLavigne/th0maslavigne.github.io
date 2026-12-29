@@ -5,6 +5,9 @@ project:
   # Pictures used inside posts/*.qmd are copied automatically.
   resources:
     - "resources"
+    # versions of the pictures of the posts for the dark mode (tools/dark_pictures.py)
+    - "posts/**/*-dark.png"
+    - "posts/**/*-dark.jpg"
     # scripts of the MECENCLI course figures (loaded by a small loader, see teaching/mecencli/_metadata.yml)
     - "teaching/mecencli/assets/*.js"
     # published figures of the course (introduction), used by the pages and the slides

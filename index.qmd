@@ -17,22 +17,22 @@ listing:
     contents: posts
     template: resources/templates/home-latest.ejs
     sort: "date desc"
-    max-items: 3
-    page-size: 3
+    date-format: "YYYY-MM-DD"
+    max-items: 2          # number of news on the home page
+    page-size: 2
   - id: home-papers
     contents: resources/biblio/bibliography.yml
     template: resources/templates/home-latest.ejs
-    include:
-      home: "*"
     sort: false
-    page-size: 50
+    date-format: "YYYY-MM-DD"
+    page-size: 100
+    template-params:
+      count: 2            # number of articles on the home page
 format:
   html:
     include-in-header:
       - text: |
           <meta name="google-site-verification" content="tU9wtzWA1tzRdwTl-Sqo-j5PqUVDTz4gUn_Xy9Pji1Q" />
-          <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-          <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 ---
 
 <style>
@@ -74,194 +74,144 @@ format:
 </section>
 ```
 
-:::::::: {.stm-home-body}
-
 <!-- =====================================================================
-     2. WELCOME (left) + CAROUSEL (right)
+     2. WELCOME (left) + CAROUSEL (right), then the health questions
      ===================================================================== -->
-::::::: {.grid .stm-home-grid}
-
-:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-left .home-left}
-
-[Welcome!]{.h2 .d-block .stm-welcome}
+:::::::: {.stm-wrap}
+::::::: {.two .home-top}
+:::::: {.home-welcome}
+## Welcome!
 
 I mainly study the mechanics of **soft biological tissues under large transformations**: how they deform, let fluids flow through them, grow and contract. More specifically, I develop poromechanical models to understand the behaviour of these materials under complex loading conditions. I combine theory, experiments, full-field measurements and numerical simulation, and I share the resulting data and codes (FEniCS/FEniCSx) as open source materials.
 
+I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique.
+
+::: {.btn-row}
+[Projects](projects.qmd){.btn .btn-primary .btn-sm}
+[Publications](publications.qmd){.btn .btn-outline-primary .btn-sm}
+[Conference talks](talks.qmd){.btn .btn-outline-primary .btn-sm}
+[Academic CV](resources/documents/cv/thomas_lavigne_cv_2.pdf){.btn .btn-outline-primary .btn-sm}
+:::
+::::::
+
+:::::: {.home-carousel}
+::: {#home-carousel}
+:::
+::::::
+:::::::
+
+:::::: {.home-stakes}
 This work serves concrete health questions:
 
-::: {.home-stakes}
 -   **Pressure ulcers:** [skin](projects.qmd#skin) and [muscle](projects.qmd#muscle) under load
 -   **Aneurysms:** [collagen gels](projects.qmd#rosaly) pulled by their cells
 -   **Cancer:** [brain tumours](projects.qmd#glioblastoma) and [breast](projects.qmd#breast-mechanics) mechanics
 -   **Vision:** the [cornea](projects.qmd#cornea) and refractive surgery
 -   **Brain development:** folding of the [cortex](projects.qmd#brain)
 -   **Concussion:** [neck muscles](projects.qmd#rugby) in rugby
-:::
-
-I am currently a **CNRS post-doctoral researcher (ANR ROSALY)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique.
-
-::: {.btn-row}
-[{{< iconify fa6-solid:flask >}} Projects](projects.qmd){.btn .btn-primary .btn-sm}
-[{{< iconify fa6-solid:book >}} Publications](publications.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Conference talks](talks.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-lines >}} Academic CV](resources/documents/cv/thomas_lavigne_cv_2.pdf){.btn .btn-outline-primary .btn-sm}
-:::
-
 ::::::
+::::::::
 
-:::::: {.g-col-12 .g-col-lg-6 .reveal .reveal-right .home-right}
-::: {#home-carousel}
+<!-- =====================================================================
+     3. LATEST NEWS AND ARTICLES (automatic, by date)
+     ===================================================================== -->
+:::::::: {.stm-band}
+::::::: {.two}
+:::::: {.home-news}
+::: {.latest-head}
+[Latest news]{.what} [All news](news.qmd){.all}
 :::
-
-<!-- Discreet line: latest news (automatic) and papers (`home:` field of bibliography.yml) -->
-::::: {.home-latest}
-:::: {.latest-row}
-[News]{.what}
 
 ::: {#home-news}
 :::
+::::::
 
-[All news](news.qmd){.all}
-::::
-
-:::: {.latest-row}
-[Articles]{.what}
+:::::: {.home-papers}
+::: {.latest-head}
+[Latest articles]{.what} [All articles](publications.qmd){.all}
+:::
 
 ::: {#home-papers}
 :::
-
-[All articles](publications.qmd){.all}
-::::
-:::::
 ::::::
-
 :::::::
+::::::::
 
 <!-- =====================================================================
-     3. INFORMATION CARDS
+     4. RESEARCH AND PHD — one `home-row` per line: date (.when, or .when .past), then the text
      ===================================================================== -->
-::::::: {.grid .stm-home-cards}
+:::::::: {.stm-wrap}
+::::::: {.home-section}
+## Current and Recent Research
 
-<!-- Both cards stretch to the same height; their buttons stay aligned at the bottom.
-     Keep the two texts roughly the same length. -->
-:::::: {.g-col-12 .g-col-lg-6 .reveal}
-::::: {.info-card}
-### 🔬 Current and Recent Research
+:::::: {.home-journey}
+::::: {.home-rows}
+::: {.home-row}
+[12/2025–11/2027]{.when}
 
--   **CNRS post-doctoral researcher, ANR ROSALY (12/2025–11/2027)** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.
--   **Development lead of [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft)**, a finite element library for soft, biological and porous materials (>95% test coverage, Sphinx docs, Docker/Spack, MPI).
--   **Post-doc at I2M Bordeaux with [G. Sciumè](https://gsciume.weebly.com/), ANR MATISSE (09–11/2025):** porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.
--   **At LMS:** co-organiser of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) and of internal Git training sessions; collaborations with LadHyX and SAINBIOSE.
+**CNRS post-doctoral researcher, ANR ROSALY** at the [Laboratoire de Mécanique des Solides](https://lms.ip-paris.fr/), École polytechnique: poromechanical modelling of collagen hydrogels embedded with contractile smooth muscle cells (aneurysm context) — a triphasic matrix–fluid–cell model with active cell stress, diffusion, haptotaxis and proliferation.
 
-::: {.btn-row}
-[{{< iconify fa6-solid:users >}} LMS group website](https://softtissuemechanix.github.io/home.html){.btn .btn-outline-primary .btn-sm}
-[{{< iconify ion:logo-github >}} fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:code >}} Software](software.qmd){.btn .btn-outline-primary .btn-sm}
+**At LMS:** co-organiser of the [Pôle Mécanique seminars](https://polemecanique.github.io/internal_seminars/) and of internal Git training sessions; collaborations with LadHyX and SAINBIOSE.
+:::
+
+::: {.home-row}
+[2025–]{.when}
+
+**Development lead of [fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft)**, a finite element library for soft, biological and porous materials (>95% test coverage, Sphinx docs, Docker/Spack, MPI).
+:::
+
+::: {.home-row}
+[09–11/2025]{.when .past}
+
+**Post-doc at I2M Bordeaux with [G. Sciumè](https://gsciume.weebly.com/), ANR MATISSE:** porous liquids, multi-compartment poromechanics and HPC deployment of FEniCSx.
 :::
 :::::
-::::::
 
-:::::: {.g-col-12 .g-col-lg-6 .reveal}
-::::: {.info-card}
-### 🎓 The PhD Journey
+::: {.btn-row}
+[LMS group website](https://softtissuemechanix.github.io/home.html){.btn .btn-outline-primary .btn-sm}
+[fenicsoft](https://github.com/SoftTissueMechaniX/fenicsoft){.btn .btn-outline-primary .btn-sm}
+[Software](software.qmd){.btn .btn-outline-primary .btn-sm}
+:::
+::::::
+:::::::
+
+::::::: {.home-section}
+## The PhD Journey
+
+:::::: {.home-journey}
+::::: {.home-rows}
+:::: {.home-row}
+[2022–2025]{.when .past}
 
 Former *normalien* of **ENS Paris-Saclay**, I earned a **dual doctoral degree** through a cotutelle PhD (2022–2025) between **Arts et Métiers (ENSAM)** and the **Université du Luxembourg**, with I2M Bordeaux, funded by an AFR grant of the Luxembourg National Research Fund (FNR).
 
 My thesis, *Biomechanical response of human skin: a hierarchical porous media framework*, links the mechanical loading of human skin to its micro-circulation — combining theory, an *in vivo* campaign and open-source FEniCSx simulations to better understand pressure ulcers.
 
-::: {.award-chips}
-[🏆 Rolf Tarrach Prize 2026]{.chip}
-[🏅 Excellent Thesis Award 2025]{.chip}
+::: {.chips}
+[Rolf Tarrach Prize 2026]{.chip}
+[Excellent Thesis Award 2025]{.chip}
 [Prix Pierre Bézier candidate]{.chip .outline}
 :::
-
+::::
+:::::
 
 ::: {.btn-row}
-[{{< iconify fa6-solid:book >}} Manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} Thesis defence slides](resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:file-lines >}} Summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa6-solid:person-chalkboard >}} General-public slides](resources/documents/phd/Lavigne_tarrach_split.pdf){.btn .btn-outline-primary .btn-sm}
+[Manuscript](resources/documents/phd/Thomas_PhD_Manuscript_A4_Final.pdf){.btn .btn-outline-primary .btn-sm}
+[Thesis defence slides](resources/documents/phd/main_VF.pdf){.btn .btn-outline-primary .btn-sm}
+[Summary](resources/documents/phd/summary_thesis_lavigne.pdf){.btn .btn-outline-primary .btn-sm}
+[General-public slides](resources/documents/phd/Lavigne_tarrach_split.pdf){.btn .btn-outline-primary .btn-sm}
 :::
-:::::
 ::::::
-
 :::::::
+::::::::
 
 <!-- =====================================================================
-     4. MAP — edit the two lists `labs` and `conferences` in the script below
+     5. COLLABORATIONS (left) + MAP (right)
      ===================================================================== -->
-::: {.map-head .reveal}
-### 🌍 International Research Footprint
-<button type="button" onclick="resetMap()" class="btn btn-outline-primary btn-sm">{{< iconify fa6-solid:arrows-rotate >}} Reset view</button>
-:::
-
-::: {.map-legend}
-<span><span class="dot" style="background:#2A81CB"></span>Research labs & education</span>
-<span><span class="dot" style="background:#E84C3D"></span>Conferences & symposiums</span>
-:::
-
-```{=html}
-<div id="collab-map" class="reveal"></div>
-<script>
-  /* ---- Map data: add / remove places here ---------------------------- */
-  var labs = [   // blue markers
-    { name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-doc (current)" },
-    { name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (cotutelle) / Internship" },
-    { name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-doc / PhD (cotutelle) / Internship" },
-    { name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (cotutelle) / Internship" },
-    { name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
-    { name: "IMT Atlantique (Brest)", coords: [48.3590, -4.5700], type: "Collab (Brain)" },
-    { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },
-    { name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)" },
-    { name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
-    // { name: "University of Leeds", coords: [53.8067, -1.5550], type: "Collab (Breast)" },
-    { name: "Euler Institute (Lugano, Switzerland)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
-    { name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Collab (Muscle modelling)" },
-    { name: "LadHyX, École polytechnique (Palaiseau)", coords: [48.7148, 2.2150], type: "Collab (Hydrogels)" },
-    { name: "SAINBIOSE (Saint-Étienne)", coords: [45.4237, 4.3906], type: "Collab (Hydrogels)" },
-    { name: "LMPS, Université Paris-Saclay (Gif-sur-Yvette)", coords: [48.7096, 2.1640], type: "Internships / Collab (DVC)" },
-    { name: "CISM (Udine, Italy)", coords: [46.0711, 13.2346], type: "Education (Advanced School 2026)" }
-  ];
-  var conferences = [   // red dots
-    { name: "WCB 2022 (Taipei)", coords: [25.0330, 121.5654], date: "2022" },
-    { name: "Euromech 670 (Rennes)", coords: [48.1173, -1.6778], date: "2026" },
-    { name: "FEniCS 2026 (Paris)", coords: [48.8566, 2.3522], date: "2026" },
-    { name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024" },
-    { name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
-    { name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
-    { name: "CMBBE (Paris)", coords: [48.8339, 2.3585], date: "2023" },
-    { name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
-    { name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
-    { name: "F2M-MSP scientific day (Jussieu, Paris)", coords: [48.8467, 2.3557], date: "2023" },
-    { name: "F2M-MSP scientific day (École polytechnique, Palaiseau)", coords: [48.7110, 2.2170], date: "2024" }
-  ];
-  /* -------------------------------------------------------------------- */
-  var map, initialView = [48, 10], initialZoom = 4;
-  document.addEventListener('DOMContentLoaded', function () {
-    if (!window.L) { document.getElementById('collab-map').style.display = 'none'; return; }
-    map = L.map('collab-map', { scrollWheelZoom: false }).setView(initialView, initialZoom);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-    }).addTo(map);
-    labs.forEach(function (loc) {
-      L.marker(loc.coords).addTo(map).bindPopup('<b>' + loc.name + '</b><br>' + loc.type);
-    });
-    conferences.forEach(function (c) {
-      L.circleMarker(c.coords, { color: '#E84C3D', fillColor: '#E84C3D', fillOpacity: 0.8, radius: 7 })
-        .addTo(map).bindPopup('<b>' + c.name + '</b><br>Conference / symposium ' + c.date);
-    });
-    setTimeout(function () { map.invalidateSize(); }, 500);
-  });
-  function resetMap() { if (map) map.flyTo(initialView, initialZoom); }
-</script>
-```
-
-<!-- =====================================================================
-     5. COLLABORATIONS
-     ===================================================================== -->
-::::: {.info-card .reveal}
-### Collaborations, Teaching & Mentoring
+:::::::: {.stm-wrap}
+::::::: {.two .home-places}
+:::::: {.home-collab}
+## Collaborations
 
 Based at the [LMS](https://softtissuemechanix.github.io/home.html), I work with several teams, many of them met during my PhD and my first post-doc: the [Legato Team](https://legato-research.stephane-bordas.chatgpt.site) (Luxembourg), the [IBHGC](https://biomecanique.ensam.eu/accueil-biomeca-100770.kjsp) (Paris) and the [I2M Porous Modelling team](https://gsciume.weebly.com/) (Bordeaux). My current and past collaborations include:
 
@@ -271,18 +221,91 @@ Based at the [LMS](https://softtissuemechanix.github.io/home.html), I work with 
 -   **Porous liquids, two-phase flow and microfluidic chips** (I2M, Univ. de Bordeaux)
 <!-- -   **Breast** chemotherapy (Univ. of Leeds) -->
 
-**Teaching.** After 88 h at Arts et Métiers (2022–2025), I continue in January 2027 at **École polytechnique** (MECENCLI programme) with the basics of continuum mechanics for the clinical track. The [interactive course notes](courses.qmd) are open to all, in French and English.
+::: {.map-info role="status"}
+:::
+::::::
 
-I also guide interns and junior researchers in computational mechanics and biomechanics, and I maintain tutorials on **Git** and **FEniCSx**.
+:::::: {.home-map}
+## International Research Footprint
 
-**New collaborations and student projects are always welcome.** Feel free to contact me!
+```{=html}
+<div class="collab-map"><img src="resources/images/misc/map_europe.svg" alt="Map of western Europe" width="760" height="640"></div>
+<p class="map-legend"><span><i class="dot"></i><span>Research labs &amp; education</span></span><span><i class="dot conf"></i><span>Conferences &amp; symposiums</span></span></p>
+<script>
+/* ---- Map data: add / remove places here -----------------------------------
+   city   : places with the same city share one dot; the first one is shown when the page opens
+   coords : [latitude, longitude]; outside western Europe, the dot is put on the edge of the map with an arrow
+   side   : "left", "up", "down": where to write the name of the city when it hides another one (optional)   */
+window.STM_PLACES = {
+  labs: [
+    { city: "Paris", name: "LMS, Polytechnique (Palaiseau/Paris)", coords: [48.7135, 2.2105], type: "Post-doc (current)" },
+    { city: "Paris", name: "IBHGC, ENSAM (Paris)", coords: [48.8315, 2.3610], type: "PhD (cotutelle) / Internship" },
+    { city: "Bordeaux", name: "I2M (Bordeaux)", coords: [44.8378, -0.5792], type: "Post-doc / PhD (cotutelle) / Internship", side: "left" },
+    { city: "Luxembourg", name: "University of Luxembourg", coords: [49.5042, 5.9479], type: "PhD (cotutelle) / Internship" },
+    { city: "Paris", name: "ENS Paris-Saclay", coords: [48.7126, 2.1663], type: "Education" },
+    { city: "Brest", name: "IMT Atlantique (Brest)", coords: [48.3590, -4.5700], type: "Collab (Brain)", side: "left" },
+    { city: "Lyon", name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)", side: "left" },
+    { city: "Besançon", name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)", side: "left" },
+    { city: "Erlangen", name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
+    { city: "Lugano", name: "Euler Institute (Lugano, Switzerland)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
+    { city: "Bucknell (PA, USA)", name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Experimental data (MSc internship)" },
+    { city: "Paris", name: "LadHyX, École polytechnique (Palaiseau)", coords: [48.7148, 2.2150], type: "Collab (Hydrogels)" },
+    { city: "Saint-Étienne", name: "SAINBIOSE (Saint-Étienne)", coords: [45.4237, 4.3906], type: "Collab (Hydrogels)", side: "down" },
+    { city: "Paris", name: "LMPS, Université Paris-Saclay (Gif-sur-Yvette)", coords: [48.7096, 2.1640], type: "Internships / Collab (DVC)" },
+    { city: "Udine", name: "CISM (Udine, Italy)", coords: [46.0711, 13.2346], type: "Education (Advanced School 2026)" }
+  ],
+  conferences: [
+    { city: "Taipei", name: "WCB 2022 (Taipei)", coords: [25.0330, 121.5654], date: "2022" },
+    { city: "Rennes", name: "Euromech 670 (Rennes)", coords: [48.1173, -1.6778], date: "2026" },
+    { city: "Paris", name: "FEniCS 2026 (Paris)", coords: [48.8566, 2.3522], date: "2026" },
+    { city: "Lausanne", name: "EPUAP (Lausanne)", coords: [46.5197, 6.6323], date: "2024", side: "up" },
+    { city: "Luxembourg", name: "Interpore BeneLux (Esch)", coords: [49.4967, 5.9522], date: "2024" },
+    { city: "Glasgow", name: "BSSM (Glasgow)", coords: [55.8642, -4.2518], date: "2023" },
+    { city: "Paris", name: "CMBBE (Paris)", coords: [48.8339, 2.3585], date: "2023" },
+    { city: "Bordeaux", name: "FEniCSx Symposium (Talence)", coords: [44.8066, -0.5891], date: "2024" },
+    { city: "Luxembourg", name: "PhD Day (Belval, Luxembourg)", coords: [49.5050, 5.9440], date: "2024" },
+    { city: "Paris", name: "F2M-MSP scientific day (Jussieu, Paris)", coords: [48.8467, 2.3557], date: "2023" },
+    { city: "Paris", name: "F2M-MSP scientific day (École polytechnique, Palaiseau)", coords: [48.7110, 2.2170], date: "2024" }
+  ]
+};
+</script>
+```
+::::::
+:::::::
+::::::::
+
+<!-- =====================================================================
+     6. TEACHING, MENTORING, CONTACT
+     ===================================================================== -->
+:::::::: {.stm-band}
+## Teaching & Mentoring
+
+::::::: {.three}
+:::::: {.col}
+After 88 h at Arts et Métiers (2022–2025), I continue in January 2027 at **École polytechnique** (MECENCLI programme) with the basics of continuum mechanics for the clinical track. The [interactive course notes](courses.qmd) are open to all, in French and English.
 
 ::: {.btn-row}
-<a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm"><iconify-icon icon="fa6-solid:envelope"></iconify-icon> Contact me</a>
-[{{< iconify fa6-solid:chalkboard-user >}} Teaching & supervision](teaching.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify fa-solid:book-open >}} Course resources](courses.qmd){.btn .btn-outline-primary .btn-sm}
-[{{< iconify ion:flame-sharp >}} FEniCSx tutorials](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
+[Course resources](courses.qmd){.btn .btn-outline-primary .btn-sm}
+[Teaching & supervision](teaching.qmd){.btn .btn-outline-primary .btn-sm}
 :::
-:::::
+::::::
 
+:::::: {.col}
+I also guide interns and junior researchers in computational mechanics and biomechanics, and I maintain tutorials on **Git** and **FEniCSx**.
+
+::: {.btn-row}
+[FEniCSx tutorials](https://th0maslavigne.github.io/FEniCSx_GMSH_tutorials/README.html){.btn .btn-outline-primary .btn-sm}
+:::
+::::::
+
+:::::: {.col}
+[New collaborations and student projects are always welcome.]{.big}
+
+Feel free to contact me!
+
+::: {.btn-row}
+<a href="mailto:thomas.lavigne@polytechnique.edu" class="btn btn-primary btn-sm">Contact me</a>
+:::
+::::::
+:::::::
 ::::::::

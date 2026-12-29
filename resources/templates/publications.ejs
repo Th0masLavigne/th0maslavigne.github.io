@@ -2,7 +2,8 @@
   Publications template (used by publications.qmd). Data: resources/biblio/bibliography.yml
   Every publication becomes a card; the year tabs, the search box and the
   detail pop-up are handled by resources/style_css_files/site-scripts.html.
-  A leading "[...]" in a title (e.g. "[PREPRINT] My title") is shown as a red label.
+  A leading "[...]" in a title (e.g. "[Preprint] My title") is shown as a red label.
+  The button "First author" keeps the papers whose first author is ME (below).
   Quarto templates: the "percent-equals" tag prints raw HTML, the "percent-dash" tag prints escaped text.
   Template lines must NOT be indented (Markdown turns them into code blocks).
 -->
@@ -41,29 +42,39 @@ function bibtex(pub, status, title) {
   if (note.length) f.push(['note', note.join('; ')]);
   return '@' + type + '{' + word(family.split(' ')[0]) + pub.year + word(lead.split('-')[0]) + ',\n' + f.map(([k, v]) => '  ' + k + ' = {' + v + '}').join(',\n') + '\n}';
 }
+/* short names on the cards ("Thomas Lavigne" → "T. Lavigne"); the pop-up keeps the names of bibliography.yml */
+const ME = 'Lavigne';
+const people = pub => String(pub.authors || '').split(',').map(a => a.trim()).filter(Boolean).map(a => {
+  const m = /\{([^}]*)\}/.exec(a), family = m ? m[1] : a.split(/\s+/).pop(), given = (m ? a.replace(m[0], '') : a.replace(/\S+$/, '')).trim();
+  const initials = given.split(/\s+/).filter(Boolean).map(g => /\./.test(g) ? g.replace(/\.(?=[A-Z])/g, '.\u00a0') : g.split('-').map(h => h[0] + '.').join('-')).join('\u00a0');
+  return { family, short: (initials ? initials + '\u00a0' : '') + family.replace(/ /g, '\u00a0') };
+});
+const authors = pub => people(pub).map(a => a.family === ME ? '<b>' + a.short + '</b>' : a.short).join(', ');
+const isFirst = pub => { const a = people(pub)[0]; return !!a && a.family === ME; };
 const sorted = items.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
 %>
 <section id="pub-app" class="pub-app">
 <div class="pub-toolbar">
 <input type="search" class="pub-search" placeholder="Search a title, an author, a keyword…" aria-label="Search publications">
-<span class="pub-count"></span>
+<button type="button" class="btn btn-outline-primary btn-sm pub-first" aria-pressed="false">First author <span class="count"><%- items.filter(isFirst).length %></span></button>
+<span class="pub-count" role="status"></span>
 </div>
 <div class="pub-tabs" role="tablist" aria-label="Filter by year"></div>
 <div class="pub-folder">
 <div class="pub-grid">
 <div class="pub-filter-note" hidden>Showing publications related to <strong></strong> <button type="button" class="btn btn-outline-primary btn-sm">Clear filter ✕</button></div>
 <% for (const pub of sorted) { const [status, title] = split(pub.title); const url = doiUrl(pub.doi); const search = [pub.title, plain(pub.authors), pub.journal, pub.keywords, pub.abstract, pub.year, pub.hal].join(' ').toLowerCase(); %>
-<article class="pub-card" id="<%- pub.id %>" data-year="<%- pub.year %>" data-search="<%- search %>" tabindex="0" role="button" aria-label="<%- title %>">
-<% if (pub.image) { %><img class="pub-card-img" src="<%- pub.image %>" alt="" loading="lazy"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal notranslate" translate="no"><%- pub.journal %></span></div><% } %>
+<article class="pub-card" id="<%- pub.id %>" data-year="<%- pub.year %>" data-first="<%- isFirst(pub) %>" data-search="<%- search %>" tabindex="0" role="button" aria-label="<%- title %>">
+<% if (pub.image) { %><img class="pub-card-img<%- pub['image-dark'] ? ' whole' : '' %>" src="<%- pub.image %>"<% if (pub['image-dark']) { %> data-dark="<%- pub['image-dark'] %>"<% } %> alt="" loading="lazy"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal notranslate" translate="no"><%- pub.journal %></span></div><% } %>
 <div class="pub-card-info">
 <% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
 <div class="pub-card-title"><%- title %></div>
-<div class="pub-card-authors notranslate" translate="no"><%- plain(pub.authors) %></div>
-<div class="pub-card-journal notranslate" translate="no"><%- pub.journal %> · <%- pub.year %></div>
+<div class="pub-card-authors notranslate" translate="no"><%= authors(pub) %></div>
+<div class="pub-card-journal notranslate" translate="no"><em><%- pub.journal %></em>, <%- pub.year %></div>
 </div>
 <div class="pub-detail-content">
 <div class="pub-detail-layout">
-<div class="pub-detail-media"><% if (pub.image) { %><img src="<%- pub.image %>" alt="First page of the article"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal notranslate" translate="no"><%- pub.journal %></span></div><% } %></div>
+<div class="pub-detail-media"><% if (pub.image) { %><img<% if (pub['image-dark']) { %> class="whole" data-dark="<%- pub['image-dark'] %>"<% } %> src="<%- pub.image %>" alt="<%- pub['image-alt'] || 'First page of the article' %>"><% } else { %><div class="pub-cover"><span class="pc-year"><%- pub.year %></span><span class="pc-journal notranslate" translate="no"><%- pub.journal %></span></div><% } %></div>
 <div class="pub-detail-info">
 <% if (status) { %><span class="pub-card-status"><%- status %></span><% } %>
 <h3 class="pub-detail-title"><%- title %></h3>
@@ -71,10 +82,10 @@ const sorted = items.slice().sort((a, b) => (b.year || 0) - (a.year || 0));
 <p><span class="pub-tag notranslate" translate="no"><%- pub.journal %></span><span class="pub-tag alt"><%- pub.year %></span></p>
 <% if (pub.keywords) { %><p style="font-size:.9rem"><strong>Keywords:</strong> <em><%- String(pub.keywords).split('|').map(k => k.trim()).join(' · ') %></em></p><% } %>
 <div class="btn-row">
-<% if (url) { %><a class="btn btn-primary btn-sm" href="<%- url %>" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:arrow-up-right-from-square"></iconify-icon> Read the article (<%- pub.doi %>)</a><% } %>
-<% if (pub.hal) { %><a class="btn btn-outline-primary btn-sm" href="https://hal.science/<%- pub.hal %>" target="_blank" rel="noopener"><iconify-icon icon="academicons:hal"></iconify-icon> HAL (<%- pub.hal %>)</a><% } %>
-<% if (pub.pdf) { %><a class="btn btn-outline-primary btn-sm" href="<%- pub.pdf %>" target="_blank" rel="noopener"><iconify-icon icon="fa6-solid:file-pdf"></iconify-icon> PDF</a><% } %>
-<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="<%- encodeURIComponent(bibtex(pub, status, title)) %>"><iconify-icon icon="fa6-solid:quote-right"></iconify-icon> <span class="lbl">Copy BibTeX</span></button>
+<% if (url) { %><a class="btn btn-primary btn-sm" href="<%- url %>" target="_blank" rel="noopener">Read the article (<%- pub.doi %>)</a><% } %>
+<% if (pub.hal) { %><a class="btn btn-outline-primary btn-sm" href="https://hal.science/<%- pub.hal %>" target="_blank" rel="noopener">HAL (<%- pub.hal %>)</a><% } %>
+<% if (pub.pdf) { %><a class="btn btn-outline-primary btn-sm" href="<%- pub.pdf %>" target="_blank" rel="noopener">PDF</a><% } %>
+<button type="button" class="btn btn-outline-secondary btn-sm pub-bib-btn" data-bib="<%- encodeURIComponent(bibtex(pub, status, title)) %>"><span class="lbl">Copy BibTeX</span></button>
 </div>
 <pre class="pub-bib" tabindex="0" aria-label="BibTeX entry" hidden></pre>
 <% if (pub.abstract) { %><h4 style="margin-top:1.4rem">Abstract</h4><p class="pub-abstract"><%- pub.abstract %></p><% } %>
