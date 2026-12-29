@@ -214,7 +214,7 @@ My thesis, *Biomechanical response of human skin: a hierarchical porous media fr
     { name: "LBTI (Lyon)", coords: [45.7795, 4.8750], type: "Collab (Skin Biology)" },
     { name: "FEMTO-ST (Besançon)", coords: [47.2500, 5.9900], type: "Collab (Skin Experiments)" },
     { name: "FAU Erlangen-Nuremberg", coords: [49.5978, 11.0037], type: "Visiting" },
-    { name: "University of Leeds", coords: [53.8067, -1.5550], type: "Collab (Breast)" },
+    // { name: "University of Leeds", coords: [53.8067, -1.5550], type: "Collab (Breast)" },
     { name: "Euler Institute (Lugano, Switzerland)", coords: [46.0037, 8.9511], type: "Collab (Porous media)" },
     { name: "Bucknell University (PA, USA)", coords: [40.9548, -76.8814], type: "Collab (Muscle modelling)" },
     { name: "LadHyX, École polytechnique (Palaiseau)", coords: [48.7148, 2.2150], type: "Collab (Hydrogels)" },
@@ -269,7 +269,7 @@ Based at the [LMS](https://softtissuemechanix.github.io/home.html), I work with 
 -   **Cornea** and refractive surgery (LMS)
 -   **Brain**: glioblastoma (Univ. of Luxembourg), cortical folding (IMT Atlantique), and a neurosurgical navigation system ([patent LU509777](publications.qmd#patents), co-inventor)
 -   **Porous liquids, two-phase flow and microfluidic chips** (I2M, Univ. de Bordeaux)
--   **Breast** chemotherapy (Univ. of Leeds)
+<!-- -   **Breast** chemotherapy (Univ. of Leeds) -->
 
 **Teaching.** After 88 h at Arts et Métiers (2022–2025), I continue in January 2027 at **École polytechnique** (MECENCLI programme) with the basics of continuum mechanics for the clinical track. The [interactive course notes](courses.qmd) are open to all, in French and English.
 

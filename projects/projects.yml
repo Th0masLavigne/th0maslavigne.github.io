@@ -152,19 +152,19 @@
   publications: "Skin"
   demo: "skin-press"
 
-- id: breast-oncology
-  title: "Breast Oncology & Chemotherapy"
-  emoji: "🎗️"
-  status: "Past"
-  role: "Collab"
-  funding: ""
-  themes: "Breast Oncology, Mass Transport"
-  summary: "Collaborative research on image segmentation, and diffusive modelling of chemotherapeutic drugs."
-  description: |
-    This collaboration (with R. Collet, Univ. Leeds) investigates the efficacy of chemotherapy treatments in breast oncology through advanced computational modelling. The project involves precise image segmentation of breast tissues to create patient-specific geometries.
+# - id: breast-oncology
+#   title: "Breast Oncology & Chemotherapy"
+#   emoji: "🎗️"
+#   status: "Past"
+#   role: "Collab"
+#   funding: ""
+#   themes: "Breast Oncology, Mass Transport"
+#   summary: "Collaborative research on image segmentation, and diffusive modelling of chemotherapeutic drugs."
+#   description: |
+#     This collaboration (with R. Collet, Univ. Leeds) investigates the efficacy of chemotherapy treatments in breast oncology through advanced computational modelling. The project involves precise image segmentation of breast tissues to create patient-specific geometries.
 
-    We then develop diffusive models to simulate the transport and absorption of chemotherapeutic drugs within the tumour microenvironment. By analysing these diffusion patterns, we aim to optimise drug delivery strategies and personalise oncological treatments for better clinical outcomes.
-  # publications: "Chemotherapy"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
+#     We then develop diffusive models to simulate the transport and absorption of chemotherapeutic drugs within the tumour microenvironment. By analysing these diffusion patterns, we aim to optimise drug delivery strategies and personalise oncological treatments for better clinical outcomes.
+#   # publications: "Chemotherapy"   # disabled: no paper with this word yet — uncomment once a matching paper is in bibliography.yml
 
 - id: breast-mechanics
   title: "Soft Tissue Modelling: DVC, Inverse FE & Breast Application"
