@@ -35,7 +35,7 @@
   category: "Conference"
   website: "https://fenicsproject.org/fenics-2026/"
   title: "Poromechanics to investigate the impact of mechanical loading on human skin micro-circulation: a FEniCSx implementation"
-  authors: "T. Lavigne, et al."
+  authors: "T. Lavigne, S. Urcun, B. Fromy, A. Josset-Lamaugarny, A. Lagache, C.A. Suarez-Afanador, S.P.A. Bordas, P-Y. Rohan, G. Sciumè"
   abstract: "https://zenodo.org/records/20632492"
   code: "https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement.git"
 
@@ -46,7 +46,7 @@
   category: "Conference"
   website: "https://euromech.org/colloquia/all-events/670/"
   title: "Poromechanics to investigate the impact of mechanical loading on human skin micro-circulation"
-  authors: "T. Lavigne, et al."
+  authors: "T. Lavigne, S. Urcun, B. Fromy, A. Josset-Lamaugarny, A. Lagache, C.A. Suarez-Afanador, S.P.A. Bordas, P-Y. Rohan, G. Sciumè"
   slides: "resources/presentations/euromech/euromech_670_2026_lavigne.pptx"
   abstract: "resources/documents/conferences/Euromech_670_abstracts.pdf"
   code: "https://github.com/Th0masLavigne/2-compartment-poromechanical-and-LDF-measurement.git"
@@ -87,13 +87,15 @@
   abstract: "resources/documents/conferences/British_Society_LAVIGNE.pdf"
 
 - event: "18th International Symposium CMBBE — Computer Methods in Biomechanics and Biomedical Engineering"
-  short: "CMBBE"
+  image: "resources/talks/images/cmbbe2023.jpg"
+  image-fit: page
   date: "2023-05-03"
   location: "Paris, France"
   category: "Poster"
   website: "https://www.cmbbe-symposium.com/2023/"
   title: "On the feasibility of using FE-based Digital Volume Correlation to map breast deformation"
-  authors: "T. Lavigne, et al."
+  authors: "T. Lavigne, A. Perney, A. Mazier, S.P.A. Bordas, F. Hild, J. Lengiewicz"
+  poster: "resources/documents/conferences/CMBBE2023_poster_LAVIGNE.pdf"
   abstract: "https://www.cmbbe-symposium.com/2023/wp-content/uploads/sites/14/2023/04/CMBBE23_Abstract_book_posters_small.pdf"
 
 - event: "9th World Congress of Biomechanics (WCB 2022)"
@@ -128,17 +130,19 @@
   location: "École polytechnique, Palaiseau, France"
   category: "Symposium"
   title: "Modélisation poro-élastique de la peau humaine in vivo"
-  authors: "T. Lavigne, et al."
+  authors: "T. Lavigne, S. Urcun, E. Jacquet, J. Chambert, A. Elouneg, S.P.A. Bordas, G. Sciumè, P-Y. Rohan"
+  slides: "resources/documents/conferences/F2M2024_LAVIGNE.pdf"
   code: "https://github.com/Th0masLavigne/Skin_porous_modelling.git"
 
 - event: "Journée scientifique F2M-MSP — Fédération Francilienne de Mécanique"
-  short: "F2M-MSP"
+  image: "resources/talks/images/f2m2023.jpg"
   date: "2023-02-01"
   month-only: true
   location: "Jussieu, Paris, France"
   category: "Symposium"
   title: "Multiscale modelling of the muscle"
-  authors: "T. Lavigne, et al."
+  authors: "T. Lavigne, S.P.A. Bordas, P-Y. Rohan, G. Sciumè, J. Lengiewicz, S. Urcun, B. Fromy, B. Wheatley, F. Hild, B. Smaniotto, G. Dubois"
+  slides: "resources/documents/conferences/F2M2023_LAVIGNE.pdf"
 
 - event: "FEniCSx-GMSH tutorials at I2M Bordeaux (co-organised)"
   image: "resources/talks/images/fenicsx2024.jpg"
