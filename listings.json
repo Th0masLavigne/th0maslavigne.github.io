@@ -1,9 +1,5 @@
 [
   {
-    "listing": "/publications.html",
-    "items": []
-  },
-  {
     "listing": "/projects.html",
     "items": []
   },
@@ -12,7 +8,11 @@
     "items": []
   },
   {
-    "listing": "/news.html",
+    "listing": "/publications.html",
+    "items": []
+  },
+  {
+    "listing": "/index.html",
     "items": [
       "/posts/2026/2026-12-16-UniLu_story/index.html",
       "/posts/2026/2026-12-01-fenicsoft/index.html",
@@ -30,7 +30,7 @@
     ]
   },
   {
-    "listing": "/index.html",
+    "listing": "/news.html",
     "items": [
       "/posts/2026/2026-12-16-UniLu_story/index.html",
       "/posts/2026/2026-12-01-fenicsoft/index.html",
